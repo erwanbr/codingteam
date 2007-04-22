@@ -192,14 +192,4 @@ echo "<a href=\"".$racine."/profil,".ObtainLastPost("ubunture")."_".$ct_lang.".h
 <?php echo CODINGTEAM_FORUM_16; ?><b><?php echo $z7; ?></b>
 </p>
 
-
-<?php if (!IsLogged()) { ?>
-<p>&nbsp;</p>
-<div style="text-align:center;">
-<IFRAME SRC="http://www.allosponsor.com/cgi-bin/iframe_sponsor.eur?num_site_aff=18176" FRAMEBORDER="0" width="467" height="60" SCROLLING="no"></IFRAME>
-<br />
-<a href="http://www.allosponsor.com/accueil.php?ref=13198" target="_blank">AlloSponsor</a>
-</div>
-<?php } ?>
-
 <?php require(dirname(__FILE__).'/append.core.php'); ?>
