@@ -467,3 +467,25 @@ CREATE TABLE `member_mess` (
   `open` text NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+-- 
+-- Structure de la table `pastebin`
+-- 
+
+CREATE TABLE `pastebin` (
+  `pid` int(11) NOT NULL auto_increment,
+  `poster` varchar(16) default NULL,
+  `posted` datetime default NULL,
+  `code` text,
+  `parent_pid` int(11) default '0',
+  `format` varchar(16) default NULL,
+  `codefmt` mediumtext,
+  `codecss` text,
+  `domain` varchar(255) default '',
+  `expires` datetime default NULL,
+  `expiry_flag` enum('d','m','f') NOT NULL default 'm',
+  PRIMARY KEY  (`pid`),
+  KEY `domain` (`domain`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
