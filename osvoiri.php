@@ -59,6 +59,9 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
    <h2><?php echo utf8_encode(htmlspecialchars($titre)); ?> - <?php echo CODINGTEAM_GAUCHE_22; ?></h2>
 
 <?php
+if(file_exists(dirname(__FILE__).'/code/'.$url.'')) {
+
+
 if(mysql_num_rows(mysql_query("SELECT * FROM ct2_os_svn WHERE idprojet = '$numero' ")) == 0)
 {
 
@@ -98,7 +101,15 @@ if (IsProjectAdmin()) { ?>
 <br /><input type="submit" value="<?php echo CODINGTEAM_FORUM_31; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </form>
 
-<?php } ?>
+<?php } 
+} else {
+
+echo '<h3>'.CODINGTEAM_PROJETLIBRE_138.'</h3>
+<p>'.CODINGTEAM_PROJETLIBRE_139.'</p>';
+
+echo '<p><i>'.CODINGTEAM_PROJETLIBRE_140.'</i></p>';
+}
+?>
 
 <div style="margin:50px;border: 1px #6DA6E2 dashed;">
 <p style="padding-left:30px;font-weight:bold;text-transform:uppercase;"><?php echo CODINGTEAM_PROJETLIBRE_78; ?></p>

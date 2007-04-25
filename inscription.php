@@ -270,7 +270,7 @@ while (list ($key, $fichiers) = each ($list_fichiers))
 		$sel = "";
 		}
 		ereg(".gif|.jpg",$fichiers);
-	if ($fichiers == "." || $fichiers == "..") 
+	if ($fichiers == "." || $fichiers == ".." || $fichiers == ".svn") 
 		{
 		$a=1;
 		}

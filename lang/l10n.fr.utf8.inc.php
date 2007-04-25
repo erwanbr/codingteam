@@ -276,6 +276,9 @@ define ('CODINGTEAM_PROJETLIBRE_134', "Ceci n'est pas une page du wiki mais une 
 define ('CODINGTEAM_PROJETLIBRE_135', "Toutes les versions sont sauvegardées, vous ne pouvez pas modifier cette page.");
 define ('CODINGTEAM_PROJETLIBRE_136', "Accéder à la page dans sa version actuelle");
 define ('CODINGTEAM_PROJETLIBRE_137', "Le code wiki de cette page, pour une éventuelle réutilisation.");
+define ('CODINGTEAM_PROJETLIBRE_138', "Pas de dépôt SVN");
+define ('CODINGTEAM_PROJETLIBRE_139', "Ce projet n'a pas de dépôt Subversion.");
+define ('CODINGTEAM_PROJETLIBRE_140', "Contactez nous à <b>info</b>@<b>codingteam.net</b> pour mettre en place gratuitement votre SVN.");
 
 define ('CODINGTEAM_INSCRIPTION_1', "Inscription");
 define ('CODINGTEAM_INSCRIPTION_2', "Inscription sur le site");

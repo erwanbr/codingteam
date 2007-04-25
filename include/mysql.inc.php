@@ -25,9 +25,9 @@ $myhost='localhost';
 # Le nom de votre base de données
 $mybdd='codingteambd1';
 # Votre nom d'utilisateur
-$myname='';
+$myname='coding';
 # Votre mot de passe
-$mypass='';
+$mypass='totot';
 
 #Connexion
 $db = mysql_connect($myhost,$myname,$mypass); 
