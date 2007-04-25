@@ -19,8 +19,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 # ***** END LICENSE BLOCK *****
-echo"	<a onclick=\"ajsmiley('[jamagic]jamagic code[/jamagic]');\"><img src=\"images/bb_code_jamagic.png\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley('[php]php code[/php]');\"><img src=\"images/bb_code_php.gif\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a>
+echo"	<a onclick=\"ajsmiley('[php]php code[/php]');\"><img src=\"images/bb_code_php.gif\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a>
 	<a onclick=\"ajsmiley('[cpp]c++ code[/cpp]');\"><img src=\"images/bb_code_cpp.gif\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a>
 	<a onclick=\"ajsmiley('[code]code[/code]');\"><img src=\"images/bb_code_code.gif\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a><br />
 	<a onclick=\"ajsmiley('[g]text[/g]');\"><img src=\"images/bb_bold.gif\" style=\"width:23px;height:22px:cursor:hand;\" alt=\"pixmap\" /></a>
@@ -72,5 +71,5 @@ echo"	<a onclick=\"ajsmiley('[jamagic]jamagic code[/jamagic]');\"><img src=\"ima
 	<a onclick=\"ajsmiley(' :)');\"><img src=\"".$racine."/images/smileys/face-smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
 	<a onclick=\"ajsmiley(' :(');\"><img src=\"".$racine."/images/smileys/face-sad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
 	<a onclick=\"ajsmiley(' :|');\"><img src=\"".$racine."/images/smileys/face-plain.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' ;(');\"><img src=\"".$racine."/images/smileys/face-crying.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>";
+	<a onclick=\"ajsmiley(' ;(');\"><img src=\"".$racine."/images/smileys/face-crying.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a><br />";
 ?>
