@@ -130,6 +130,11 @@ RewriteRule ^modprofil-([a-z]+)-([0-9]+)_([-a-z]{2,5})\.html$  /modprofil.php?ac
 
 ##################################
 
+##codingbin
+RewriteRule ^paste/([0-9]+)$ /codingbin/public_html/pastebin.php?show=$1  [L]
+RewriteRule ^paste(.*)$ /codingbin/public_html/pastebin.php$1  [L]
+
+
 ##RSS
 RewriteRule ^rss/rss([0-9]+)-projets-([0-9]+)\.xml$  /rss/rss$1-projets.php?id=$2  [L]
 RewriteRule ^rss/rss-(.*)\.xml$  /rss/rss-$1.php  [L]

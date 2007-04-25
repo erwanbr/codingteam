@@ -80,8 +80,8 @@ $CONF['dbsystem']='mysql';
  */
 $recup = explode('/pastebin.php', $_SERVER['PHP_SELF']);
 
-$CONF['url_format']= $recup[0].'/%d';
-
+//$CONF['url_format']= $recup[0].'/%d';
+$CONF['url_format']= '/paste/%d';
 
 
 /**
@@ -94,7 +94,8 @@ $CONF['default_expiry']='m';
 * to use / for even shorter urls if the main script
 * is renamed to index.php
 */
-$CONF['this_script']= $_SERVER['PHP_SELF'];
+//$CONF['this_script']= $_SERVER['PHP_SELF'];
+$CONF['this_script']= '/paste';
 
 /**
 * what's the maximum number of posts we want to keep?

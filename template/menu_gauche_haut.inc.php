@@ -179,7 +179,7 @@ if ($stock == "ok")
 
     <div class="rubtopropr"><a href="<?php echo $racine; ?>/forum_<?php echo $ct_lang; ?>.php" style="text-decoration:none;"><span class="propose18"><?php echo CODINGTEAM_GAUCHE_28; ?></span></a></div>
     <div class="rubtopropr"><a href="<?php echo $racine; ?>/forum_<?php echo $ct_lang; ?>.php" style="text-decoration:none;"><a href="<?php echo $racine; ?>/jabber_<?php echo $ct_lang; ?>.php" style="text-decoration:none;"><span class="propose24"><?php echo CODINGTEAM_GAUCHE_32; ?></span></a></div>
-    <div style="margin-right:10px;margin-top:5px;margin-bottom:10px;padding-bottom:10px;border-bottom: 1px #8e8e8e dashed;"><a href="<?php echo $racine; ?>/codingbin/public_html/pastebin.php" style="text-decoration:none;"><span class="propose7">codingbin</span></a></div>
+    <div style="margin-right:10px;margin-top:5px;margin-bottom:10px;padding-bottom:10px;border-bottom: 1px #8e8e8e dashed;"><a href="<?php echo $racine; ?>/paste" style="text-decoration:none;"><span class="propose7">codingbin</span></a></div>
     <div class="rubtopropr"><a href="<?php echo $racine; ?>/members_<?php echo $ct_lang; ?>.php" style="text-decoration:none;"><span class="propose21"><?php echo CODINGTEAM_GAUCHE_30; ?></span></a></div>
 
     <div class="rubtopropr"><a href="<?php echo $racine; ?>/equipe_<?php echo $ct_lang; ?>.php" style="text-decoration:none;"><span class="propose20"><?php echo CODINGTEAM_GAUCHE_29; ?></span></a></div>

@@ -33,7 +33,7 @@ pastebin.com Copyright 2006 Paul Dixon - email suggestions to lordelph at gmail.
 <head>
 <title><?php echo $page['title'] ?></title>
 <meta name="ROBOTS" content="NOARCHIVE"/>
-<link rel="stylesheet" type="text/css" media="screen" href="pastebin.css?ver=4" />
+<link rel="stylesheet" type="text/css" media="screen" href="/codingbin/public_html/pastebin.css?ver=4" />
 
 <?php if (isset($page['post']['codecss']))
 {
@@ -42,7 +42,7 @@ pastebin.com Copyright 2006 Paul Dixon - email suggestions to lordelph at gmail.
 	echo '</style>';
 }
 ?>
-<script type="text/javascript" src="pastebin.js?ver=3"></script>
+<script type="text/javascript" src="/codingbin/public_html/pastebin.js?ver=3"></script>
 </head>
 
 
@@ -112,7 +112,7 @@ to go to the CodingTeam website.</p>
   font-size: 14px;
   color: #ff9933;
   margin-bottom: 10px;
-  background-color: transparent;">codingbin</span>
+  background-color: transparent;">collaborative debugging tool</span>
 <br/>
 <br/>
 <?php
@@ -218,7 +218,7 @@ if (strlen($page['post']['posttitle']))
 		
 		echo "<span id=\"copytoclipboard\"></span>";
 		
-		echo "<a href=\"/\" title=\"make new post\">new post</a>";
+		echo "<a href=\"".$CONF['this_script']."\" title=\"make new post\">new post</a>";
 		
 		echo "</h1>";
 }
