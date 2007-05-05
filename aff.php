@@ -394,7 +394,7 @@ while ($row = mysql_fetch_array($newsite))
 ?>
 <b><?php echo utf8_encode(htmlspecialchars($row['titre'])); ?></b><br />
 <?php
-echo "<p style=\"margin-left:10px;padding-left:10px;border-left:1px #8e8e8e dotted;\">".bb_parse($row['texte'])."</p>";
+echo "<div style=\"margin-left:10px;padding-left:10px;border-left:1px #8e8e8e dotted;\">".bb_parse($row['texte'])."</div>";
  echo "<i>".$row['date']." @ ".$row['heure']." <a href=\"".$racine."/profil,".$row['auteur']."_".$ct_lang.".html\">";
  echo $row['auteur'];
 echo"</a></i>";
