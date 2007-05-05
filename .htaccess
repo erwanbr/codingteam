@@ -146,3 +146,7 @@ RewriteRule ^faireundon.html$ https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&
 RewriteRule ^member/upload/(.*)$  /upload/$1  [L]
 RewriteRule ^member/mod_profil.php$ /modprofil.php  [R=301,L]
 RewriteRule ^forum/images/(.*)$ /images/$1 [L]
+
+##Réécriture pour les images
+RewriteRule ^(.*)404.jpg$  images/error404.png  [L]
+RewriteRule ^(.*)images/avatar/(.*)$  images/error404.png  [L]

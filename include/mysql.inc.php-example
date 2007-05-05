@@ -21,9 +21,9 @@
 # ***** END LICENSE BLOCK *****
 
 # Le nom de votre serveur
-$myhost='localhost';
+$myhost='';
 # Le nom de votre base de données
-$mybdd='codingteambd1';
+$mybdd='';
 # Votre nom d'utilisateur
 $myname='';
 # Votre mot de passe

@@ -21,6 +21,9 @@
 # ***** END LICENSE BLOCK *****
 
 // Ce fichier contient les chaines de texte en Anglais
+// Traducteurs pour cette langue : 
+//    - Erwan Briand <xbright2005@gmail.com>
+
 
 define ('CODINGTEAM_TOUT_TITLE', "Free software");
 define ('CODINGTEAM_TOUT_META', "presentation, management and collaborative development for your free software projects");

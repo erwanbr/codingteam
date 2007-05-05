@@ -20,81 +20,77 @@
 #
 # ***** END LICENSE BLOCK *****
 
+// Ce fichier contient les noms de langues en Anglais
+// Traducteurs pour cette langue : 
+//    - Stéphane Marguet <stephane.marguet@gmail.com>
 
-//		Pour ajouter une nouvelle langue sur TOUS les formulaires
-//		et pour tous les projets, il suffit de l'ajouter dans ce
-//		tableau.
-//		Par contre, l'ordre NE doit PAS être modifié car certains
-//		scripts utilisent l'ID de la langue dans le tableau.
-//		De fait, les nouveaux langages sont à ajouter à la fin
-//		du tableau. De toute façon, l'ordre importe peu.
-
+//		Pour ajouter un nouveau langage, le faire à LA FIN du tableau
 
 
 $projects_language_list[0] = "French";
 $projects_language_list[1] = "Esperanto";
 $projects_language_list[2] = "English";
 $projects_language_list[3] = "Spanish";
-$projects_language_list[4] = "Allemand";
-$projects_language_list[5] = "Italien";
-$projects_language_list[6] = "Irlandais";
-$projects_language_list[7] = "Portugais";
-$projects_language_list[8] = "Portuguais brésilien";
-$projects_language_list[9] = "Créole";
+$projects_language_list[4] = "German";
+$projects_language_list[5] = "Italian";
+$projects_language_list[6] = "Irish";
+$projects_language_list[7] = "Portuguese";
+$projects_language_list[8] = "Brazilian Portuguese";
+$projects_language_list[9] = "Creole";
 $projects_language_list[10] = "Catalan";
 
-$projects_language_list[11] = "Russe";
-$projects_language_list[12] = "Coréen";
-$projects_language_list[13] = "Chinois simplifié";
-$projects_language_list[14] = "Chinois traditionnel";
-$projects_language_list[15] = "Japonais";
-$projects_language_list[16] = "Thaï";
-$projects_language_list[17] = "Vietnamien";
+$projects_language_list[11] = "Russian";
+$projects_language_list[12] = "Korean";
+$projects_language_list[13] = "Simplified Chinese";
+$projects_language_list[14] = "Traditionnal Chinese";
+$projects_language_list[15] = "Japanese";
+$projects_language_list[16] = "Thai";
+$projects_language_list[17] = "Vietnamese";
 $projects_language_list[18] = "Hindi";
-$projects_language_list[19] = "Indonésien";
+$projects_language_list[19] = "Indonesian";
 
-$projects_language_list[20] = "Polonais";
-$projects_language_list[21] = "Hongrois";
-$projects_language_list[22] = "Roumain";
-$projects_language_list[23] = "Slovaque";
-$projects_language_list[24] = "Croate";
-$projects_language_list[25] = "Tchèque";
-$projects_language_list[26] = "Slovène";
-$projects_language_list[27] = "Albanais";
-$projects_language_list[28] = "Serbe";
-$projects_language_list[29] = "Estonien";
-$projects_language_list[30] = "Lituanien";
-$projects_language_list[31] = "Bulgare";
-$projects_language_list[32] = "Macédonien";
-$projects_language_list[33] = "Bosnien";
-$projects_language_list[34] = "Géorgien";
-$projects_language_list[35] = "Letton";
-$projects_language_list[36] = "Ukrainien";
+$projects_language_list[20] = "Polish";
+$projects_language_list[21] = "Hungarian";
+$projects_language_list[22] = "Romanian";
+$projects_language_list[23] = "Slovak";
+$projects_language_list[24] = "Croatian";
+$projects_language_list[25] = "Czech";
+$projects_language_list[26] = "Slovenian";
+$projects_language_list[27] = "Albanian";
+$projects_language_list[28] = "Serbian";
+$projects_language_list[29] = "Estonian";
+$projects_language_list[30] = "Lithuanian";
+$projects_language_list[31] = "Bulgarian";
+$projects_language_list[32] = "Macedonian";
+$projects_language_list[33] = "Bosnian";
+$projects_language_list[34] = "Georgian";
+$projects_language_list[35] = "Latvian";
+$projects_language_list[36] = "Ukrainian";
 
-$projects_language_list[37] = "Néerlandais";
-$projects_language_list[38] = "Suédois";
-$projects_language_list[39] = "Finnois";
-$projects_language_list[40] = "Norvégien";
-$projects_language_list[41] = "Danois";
-$projects_language_list[42] = "Islandais";
+$projects_language_list[37] = "Dutch";
+$projects_language_list[38] = "Swedish";
+$projects_language_list[39] = "Finnish";
+$projects_language_list[40] = "Norwegian";
+$projects_language_list[41] = "Danish";
+$projects_language_list[42] = "Icelandic";
 
-$projects_language_list[43] = "Turc";
-$projects_language_list[44] = "Arabe";
+$projects_language_list[43] = "Turkish";
+$projects_language_list[44] = "Arabic";
 
-$projects_language_list[45] = "Néware";
+$projects_language_list[45] = "Newari";
 $projects_language_list[46] = "Klingon";
-$projects_language_list[47] = "Nepalais";
-$projects_language_list[48] = "Ourdou";
-$projects_language_list[49] = "Mongol";
-$projects_language_list[50] = "Malais";
+$projects_language_list[47] = "Nepali";
+$projects_language_list[48] = "Urdu";
+$projects_language_list[49] = "Mongolian";
+$projects_language_list[50] = "Malay";
 $projects_language_list[51] = "Afrikaans";
-$projects_language_list[52] = "Féringien";
-$projects_language_list[53] = "Kurde";
-$projects_language_list[54] = "Persan";
-$projects_language_list[55] = "Azéri";
+$projects_language_list[52] = "Faroese";
+$projects_language_list[53] = "Kurdish";
+$projects_language_list[54] = "Persian";
+$projects_language_list[55] = "Azerbaijani";
 
-$projects_language_list[56] = "Hébreu";
-$projects_language_list[57] = "Grec";
+$projects_language_list[56] = "Hebrew";
+$projects_language_list[57] = "Greek";
 $projects_language_list[58] = "Latin";
 
 $projects_language_list[59] = "Breton";

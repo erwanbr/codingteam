@@ -20,6 +20,9 @@
 #
 # ***** END LICENSE BLOCK *****
 
+// Ce fichier contient les noms de langues en Anglais
+// Traducteurs pour cette langue : 
+//    - Erwan Briand <xbright2005@gmail.com>
 
 //		Pour ajouter un nouveau langage, le faire à LA FIN du tableau
 

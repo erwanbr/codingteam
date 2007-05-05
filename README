@@ -33,7 +33,11 @@ Vous devez donc posséder un serveur Apache ainsi que l'interpréteur PHP.
 
 INSTALLER CODINGTEAM SUR VOTRE PROPRE SERVEUR
 
-1) Configurer les fichiers :
+1) Renommer le fichier :
+	/include/mysql.inc.php-example
+			/include/mysql.inc.php
+
+2) Configurer les fichiers :
 	/include/mysql.inc.php
 		$myhost - le serveur de base de données
 		$mybdd - le nom de la base
@@ -47,7 +51,7 @@ INSTALLER CODINGTEAM SUR VOTRE PROPRE SERVEUR
 	/include/mail.inc.php
 		$admin - pour les mails sortants
 
-2) Configurer les variables :
+3) Configurer les variables :
 	/include/config.inc.php
 		$ct_domainname - votre nom de domaine
 		$ct_localname - pour le travail en local
@@ -59,23 +63,23 @@ INSTALLER CODINGTEAM SUR VOTRE PROPRE SERVEUR
 		Décommenter lignes 35 à 44
 	(TODO: implémantation des unlink() à faire)
 
-3) Vérifier les chmod :
+5) Vérifier les chmod :
 	/upload - 777
 	/cache - 777
 	/rss/cache - 777
 
-4) Pour modifier l'affichage, modifiez les fichiers :
+6) Pour modifier l'affichage, modifiez les fichiers :
 	/template/style.css
 	/template/menu_gauche_haut.inc.php
 	/template/menus_droite_bas.inc.php
 	
-5) Ajoutez les tables via
+7) Ajoutez les tables via
 	codingteam.sql
 	
-6) Inscrivez vous et remplacez dans le champ « niveau » :
+8) Inscrivez vous et remplacez dans le champ « niveau » :
 	« Membre » => « Administrateur » 
 	
-7) Go on!
+9) Go on!
 
 ---------------------------------------------------------------------------
 
