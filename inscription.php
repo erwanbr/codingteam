@@ -249,7 +249,7 @@ if ($redo == 'ok')
 <div style="float:right;">
 <table><tr><td style="padding:5px;margin:5px;border-right:1px #8e8e8e dashed;width:300px;">
 <b><?php echo CODINGTEAM_INSCRIPTION_28; ?></b><br /><br />
-<input type="radio" id="rad_1" name="typetraitement" value="avatar" checked="checked" /><label for="rad_1"><?php echo CODINGTEAM_INSCRIPTION_29; ?></label><br />
+<?php /* ?><input type="radio" id="rad_1" name="typetraitement" value="avatar" checked="checked" /><label for="rad_1"><?php echo CODINGTEAM_INSCRIPTION_29; ?></label><br />
 <select name='predef' onchange='showimage()'>
 <?php
 $rep_dir = "images/avatar/";
@@ -280,14 +280,14 @@ while (list ($key, $fichiers) = each ($list_fichiers))
 		} 
 }
 echo"</select><br />";
-?>
+*/ ?>
 
-<input type="radio" id="rad_0" name="typetraitement" value="upload" /><label for="rad_0"><?php echo CODINGTEAM_INSCRIPTION_30; ?></label><br /><input name="userfile" type='file' />
+<input type="radio" id="rad_0" name="typetraitement" value="upload" checked="checked" /><label for="rad_0"><?php echo CODINGTEAM_INSCRIPTION_30; ?></label><br /><input name="userfile" type='file' />
 <br /><i><?php echo CODINGTEAM_INSCRIPTION_31; ?></i>
-</td><td style="padding:5px;margin:5px;width:110px;">
+</td><td style="padding:5px;margin:5px;width:110px;"><?php /* ?>
 <img src="../images/avatar/1.gif" id="predef_name" style="width:100px;" alt="avatar" /><br />
 <?php echo"<a href='#' onclick=\"window.open('".$racine."/liste_avatars.php','_blank','toolbar=0, location=0, directories=0, status=0, scrollbars=1, resizable=0, copyhistory=0, menuBar=0, width=500, height=400');return(false)\">".CODINGTEAM_INSCRIPTION_32."</a>"; ?>
-</td></tr></table>
+<?php */ ?></td></tr></table>
 </div>
 
 <h4><?php echo CODINGTEAM_INSCRIPTION_33; ?></h4>

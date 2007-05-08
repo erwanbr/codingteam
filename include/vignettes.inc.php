@@ -81,7 +81,9 @@ function vignette($file, $maxWidth, $maxHeight){
       case 3:
          imagepng($imgThumb, $imgThumbName);
    }
-   unlink($file);
+   if (file_exists($file)) {
+   	unlink($file);
+   }
    return $imgThumbName;
    
    }

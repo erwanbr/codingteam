@@ -33,7 +33,7 @@ Vous devez donc posséder un serveur Apache ainsi que l'interpréteur PHP.
 
 INSTALLER CODINGTEAM SUR VOTRE PROPRE SERVEUR
 
-1) Renommer le fichier :
+1) Renommer les fichiers :
 	/include/mysql.inc.php-example
 			/include/mysql.inc.php
 

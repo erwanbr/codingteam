@@ -33,10 +33,12 @@ if (isset($_GET['action']))
 		$TYPEDETRAITEMENT = $_POST['typetraitement'];
 
 		$rw1 = mysql_fetch_array(mysql_query("SELECT * FROM member WHERE id = '$idtomodif' "));
-		if (dirname($rw1['avatar']) != "../images/avatar")
+		if ($rw1['avatar'] != "" && dirname($rw1['avatar']) != "../images/avatar")
 		{
 			$stock = explode("../member/",$rw1['avatar']);
-			unlink(realpath($stock[1]));
+			if(file_exists($stock[1])) {
+				unlink($stock[1]);
+			}
 		}
 
 		if($TYPEDETRAITEMENT == "upload")
@@ -150,6 +152,7 @@ $id = $row['id'];
 
 <form id="form1" action="<?php echo $racine; ?>/modprofil-avatar-<?php echo $row['id']; ?>_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data">
 
+<?php /* ?>
 <div style="float:right;text-align:center;">
 <img src="../images/avatar/1.gif" id="predef_name" style="width:100px;" alt="avatar" /><br />
 <?php echo"<a href='#' onclick=\"window.open('".$racine."/liste_avatars.php','_blank','toolbar=0, location=0, directories=0, status=0, scrollbars=1, resizable=0, copyhistory=0, menuBar=0, width=500, height=400');return(false)\">".CODINGTEAM_INSCRIPTION_32."</a>"; ?>
@@ -187,9 +190,10 @@ while (list ($key, $fichiers) = each ($list_fichiers))
 		} 
 }
 echo"</select><br />";
+*/
 ?>
 
-<input type="radio" id="rad_0" name="typetraitement" value="upload" /><label for="rad_0"><?php echo CODINGTEAM_INSCRIPTION_30; ?></label><br /><input name="userfile" type='file' />
+<input type="radio" id="rad_0" name="typetraitement" value="upload" checked="checked" /><label for="rad_0"><?php echo CODINGTEAM_INSCRIPTION_30; ?></label><br /><input name="userfile" type='file' />
 </p>
 
 <p><br />

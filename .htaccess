@@ -149,4 +149,4 @@ RewriteRule ^forum/images/(.*)$ /images/$1 [L]
 
 ##Réécriture pour les images
 RewriteRule ^(.*)404.jpg$  images/error404.png  [L]
-RewriteRule ^(.*)images/avatar/(.*)$  images/error404.png  [L]
+RewriteRule ^(.*)images/avatar/(.*)$  images/face-smile.png  [L]

@@ -20,73 +20,8 @@
 #
 # ***** END LICENSE BLOCK *****
  session_start();
- require(dirname(__FILE__).'/include/config.inc.php');
- 
+   require(dirname(__FILE__).'/include/config.inc.php');
 
-if(isset($_GET['zid'])) {
- require(dirname(__FILE__).'/include/members.inc.php');
- $id = $_GET['zid'];
- $numero = $_GET['zid'];
- 
- if(!empty($_POST['titre']) && !empty($_POST['texte'])) {
- 				
- if (IsProjectAdmin()) {
-
-		$titre = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['titre'])));
-		$type = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['type'])));
-		$license = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['license'])));
-		
-$traduction = "";
-$choix0 = $_POST['traduc'];
-$n = 0;
-for ($n = 0 ; $n <= 50 ; $n ++) {
-if (isset($choix0[$n])) { 
-$traduction .= $choix0[$n].", "; 
-} }
-
-$lang = "";
-$choix01 = $_POST['lang'];
-$n = 0;
-for ($n = 0 ; $n <= 50 ; $n ++) {
-if (isset($choix01[$n])) { 
-$lang .= $choix01[$n].", "; 
-} }
-
-if(!empty($_POST['weblink']) OR $_POST['weblink'] != 'http://') { $image =utf8_decode($_POST['weblink']); }
-	else { $image = "n/a"; }
-
-		$description = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['texte'])));
- 
-	if ( $_POST['TEST'] == 'TEST1') { //multiplateformes
-		$operating = $_POST['osfacile01'];
-	}
-	
-	elseif ( $_POST['TEST'] == 'TEST2') { //seulement
-		$operating = $_POST['osfacile'];
-	}
-
-	elseif ( $_POST['TEST'] == 'TEST3') { //assemblage
-		$operating = "";
-		$choix01 = $_POST['osfacile0'];
-		$n = 0;
-		for ($n = 0 ; $n <= 50 ; $n ++) {
-			if (isset($choix01[$n])) { 
-				$operating .= $choix01[$n].", "; 
-			}
-		}
-	}	
-
-			mysql_query("UPDATE ct2_os SET titre = '$titre', type = '$type', license = '$license', traduction = '$traduction', langage = '$lang', logo = '$image', operating = '$operating', description = '$description' WHERE id = '$numero' LIMIT 1 ")or die(mysql_error());
-
-		Header('Location: '.$_GET['p'].'-aff_'.$_GET['ct_lang'].'.html');
- } else { exit('Error'); }
- 
- } else {
- 	exit('Error (1).');
- }
-}
- 
- 
  $code = $_GET['p'];
  
  $code2 = 'OUI';
@@ -129,9 +64,9 @@ $cadreonecat = "os";
 if ($code != "projetslibres") {
 
 
- if ($mb['logo'] != "n/a" AND $mb['logo'] != "http://") { echo"<a href=\"".$mb['logo']."\"><img src=\"".$mb['logo']."\" alt=\"libre open source free software\" style=\"width:150px;height:100px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; } 
+ if ($mb['logo'] != "n/a" AND $mb['logo'] != "http://") { echo"<a href=\"".$mb['logo']."\"><img src=\"".$mb['logo']."\" alt=\"libre open source free software\" style=\"width:90px;height:89px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; } 
  else {
-echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:150px;height:100px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
+echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:90px;height:89px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
 ?>
 <p>
 <?php echo CODINGTEAM_PROJETLIBRE_3; ?><b><a href="<?php echo $racine; ?>/profil,<?php echo $mb['auteur']; ?>.html"><?php echo $mb['auteur']; ?></a></b><br />
@@ -408,7 +343,7 @@ echo"</a></i>";
 		<h4><?php echo CODINGTEAM_GAUCHE_27; ?></h4>
 		<b><?php echo CODINGTEAM_PROJETLIBRE_120; ?></b>
 		
-		<form action="<?php echo $racine; ?>/aff.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
+		<form action="<?php echo $racine; ?>/osverif17.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
 			<p style="padding-left:15px;">
 
     <b><?php echo CODINGTEAM_PROJETLIBRE_43; ?></b><br />
@@ -606,11 +541,30 @@ $url = $mb['adresse'];
 <p>
 <?php if ($mb['logo'] != "n/a" AND $mb['logo'] != "http://") { echo"<a href=\"".$mb['logo']."\"><img src=\"".$mb['logo']."\" alt=\"libre open source free software\" style=\"width:90px;height:70px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; } 
  else {
-echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:90px;height:70px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
+echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:90px;height:89px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
 ?>
 <p>
 <b><?php echo utf8_encode(htmlspecialchars($titre)); ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_3; ?><b><a href="<?php echo $racine; ?>/profil,<?php echo $mb['auteur']; ?>_<?php echo $ct_lang; ?>.html"><?php echo $mb['auteur']; ?></a></b><br />
+<?php echo CODINGTEAM_PROJETLIBRE_5; ?><b><?php 
+$coptype = utf8_encode($mb['type']); 
+if ($coptype == "Bases de données") { $toto = CODINGTEAM_CATLOG_1; }
+if ($coptype == "Administration") { $toto = CODINGTEAM_CATLOG_2; }
+if ($coptype == "Sécurité") { $toto = CODINGTEAM_CATLOG_3; }
+if ($coptype == "Entreprise et finances") { $toto = CODINGTEAM_CATLOG_4; }
+if ($coptype == "Programmation") { $toto = CODINGTEAM_CATLOG_5; }
+if ($coptype == "Internet") { $toto = CODINGTEAM_CATLOG_6; }
+if ($coptype == "Jeux") { $toto = CODINGTEAM_CATLOG_7; }
+if ($coptype == "Bureau") { $toto = CODINGTEAM_CATLOG_8; }
+if ($coptype == "Multimédia") { $toto = CODINGTEAM_CATLOG_9; }
+if ($coptype == "Image et graphisme") { $toto = CODINGTEAM_CATLOG_10; }
+if ($coptype == "Matériel") { $toto = CODINGTEAM_CATLOG_11; }
+if ($coptype == "Calcul") { $toto = CODINGTEAM_CATLOG_12; }
+if ($coptype == "CAO") { $toto = CODINGTEAM_CATLOG_13; }
+if ($coptype == "Systèmes d'exploitation") { $toto = CODINGTEAM_CATLOG_14; }
+if ($coptype == "Autre") { $toto = CODINGTEAM_CATLOG_15; }
+echo $toto;
+?></b>
 </p>
 <p>
 <?php echo CODINGTEAM_PROJETLIBRE_4; ?><b><?php echo $mb['date']." @ ".$mb['heure']; ?></b><br />

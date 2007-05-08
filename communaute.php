@@ -72,13 +72,32 @@ while ($mb = mysql_fetch_array($newsite))
 $titre = $mb['titre'];
 $url = $mb['adresse'];
 ?>
-<?php if ($mb['logo'] != "n/a") { echo"<a href=\"javascript:AfficherImage('".$mb['logo']."')\"><img src=\"".$mb['logo']."\" alt=\"libre open source free software\" style=\"width:90px;height:70px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; } 
+<?php if ($mb['logo'] != "n/a" AND $mb['logo'] != "http://") { echo"<a href=\"javascript:AfficherImage('".$mb['logo']."')\"><img src=\"".$mb['logo']."\" alt=\"libre open source free software\" style=\"width:90px;height:70px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; } 
  else {
-echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:90px;height:70px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
+echo"<a href=\"".$racine."/images/404.jpg\"><img src=\"".$racine."/images/404.jpg\" alt=\"libre open source free software\" style=\"width:90px;height:89px;float:left;border:0px;margin-right:10px;border-right:1px #8e8e8e dashed;margin-right:10px;padding-right:10px;\" /></a>"; }
 ?>
 <p>
 <b><?php echo utf8_encode(htmlspecialchars($titre)); ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_3; ?><b><a href="<?php echo $racine; ?>/profil,<?php echo $mb['auteur']; ?>_<?php echo $ct_lang; ?>.html"><?php echo $mb['auteur']; ?></a></b><br />
+<?php echo CODINGTEAM_PROJETLIBRE_5; ?><b><?php 
+$coptype = utf8_encode($mb['type']); 
+if ($coptype == "Bases de données") { $toto = CODINGTEAM_CATLOG_1; }
+if ($coptype == "Administration") { $toto = CODINGTEAM_CATLOG_2; }
+if ($coptype == "Sécurité") { $toto = CODINGTEAM_CATLOG_3; }
+if ($coptype == "Entreprise et finances") { $toto = CODINGTEAM_CATLOG_4; }
+if ($coptype == "Programmation") { $toto = CODINGTEAM_CATLOG_5; }
+if ($coptype == "Internet") { $toto = CODINGTEAM_CATLOG_6; }
+if ($coptype == "Jeux") { $toto = CODINGTEAM_CATLOG_7; }
+if ($coptype == "Bureau") { $toto = CODINGTEAM_CATLOG_8; }
+if ($coptype == "Multimédia") { $toto = CODINGTEAM_CATLOG_9; }
+if ($coptype == "Image et graphisme") { $toto = CODINGTEAM_CATLOG_10; }
+if ($coptype == "Matériel") { $toto = CODINGTEAM_CATLOG_11; }
+if ($coptype == "Calcul") { $toto = CODINGTEAM_CATLOG_12; }
+if ($coptype == "CAO") { $toto = CODINGTEAM_CATLOG_13; }
+if ($coptype == "Systèmes d'exploitation") { $toto = CODINGTEAM_CATLOG_14; }
+if ($coptype == "Autre") { $toto = CODINGTEAM_CATLOG_15; }
+echo $toto;
+?></b>
 </p>
 <p>
 <?php echo CODINGTEAM_PROJETLIBRE_4; ?><b><?php echo $mb['date']." @ ".$mb['heure']; ?></b><br />

@@ -127,8 +127,12 @@ echo "</font></b>";
 <?php echo CODINGTEAM_MEMBER_35; ?><b><?php echo $mess + $rep; ?></b><br />
 <?php echo CODINGTEAM_MEMBER_36; ?><b><?php
 $TOTAL = mysql_num_rows(mysql_query("SELECT id FROM forum_sujet")) + mysql_num_rows(mysql_query("SELECT id FROM forum_commentaire "));
+if ($TOTAL != 0) {
 $calcul = ( $mess + $rep ) / $TOTAL * 100;
 echo number_format($calcul,2);
+} else {
+echo $TOTAL;
+}
 ?>%</b>
 </td>
 

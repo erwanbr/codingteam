@@ -67,8 +67,13 @@ if (strpos($_SERVER['REQUEST_URI'], 'admin/') == FALSE &&
 		strpos($_SERVER['PHP_SELF'], 'rss-fortunes.php') == FALSE &&
 		strpos($_SERVER['PHP_SELF'], 'rss-forum.php') == FALSE &&
 		strpos($_SERVER['PHP_SELF'], 'rss-projets.php') == FALSE &&
+			strpos($_SERVER['PHP_SELF'], 'verifmodif.php') == FALSE &&
+			strpos($_SERVER['PHP_SELF'], 'osverif17.php') == FALSE &&
 			strpos($_SERVER['PHP_SELF'], 'osverif15.php') == FALSE &&
 			strpos($_SERVER['PHP_SELF'], 'osverif16.php') == FALSE &&
+			strpos($_SERVER['PHP_SELF'], 'osverif12.php') == FALSE &&
+			strpos($_SERVER['PHP_SELF'], 'osverif13.php') == FALSE &&
+			strpos($_SERVER['PHP_SELF'], 'osverif14.php') == FALSE &&
 				strpos($_SERVER['PHP_SELF'], 'osvoirharchives.php') == FALSE &&
 				strpos($_SERVER['REQUEST_URI'], 'osvoirh.php') == FALSE )
 {

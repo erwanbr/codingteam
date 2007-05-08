@@ -180,7 +180,7 @@ if (mysql_num_rows($testeuh) == 0)
 
 if (IsProjectAdmin())
 {
-echo"<li><a href=\"".$racine."/osverif15.php?idprojet=".$numero."&idpage=".$IDPOURPLUSTARD."\" style=\"color:#ff0000;font-weight:bold;\">".CODINGTEAM_DIVERS_68."</a></li>";
+echo"<li><a href=\"".$racine."/osverif15.php?idprojet=".$numero."&idpage=".$IDPOURPLUSTARD."&ct_lang=".$ct_lang."\" style=\"color:#ff0000;font-weight:bold;\">".CODINGTEAM_DIVERS_68."</a></li>";
 }
 echo "<li><a href=\"#nogo\" onclick=\"showparoles(2);\" >".CODINGTEAM_DIVERS_69."</a></li>";
 
@@ -190,7 +190,7 @@ else
 
 if (IsProjectAdmin())
 {
-echo"<li><a href=\"".$racine."/osverif15.php?idprojet=".$numero."&idpage=".$IDPOURPLUSTARD."\" style=\"color:#0f0f0;font-weight:bold;\">".CODINGTEAM_DIVERS_70."</a></li>";
+echo"<li><a href=\"".$racine."/osverif15.php?idprojet=".$numero."&idpage=".$IDPOURPLUSTARD."&ct_lang=".$ct_lang."\" style=\"color:#0f0f0;font-weight:bold;\">".CODINGTEAM_DIVERS_70."</a></li>";
 echo "<li><a href=\"#nogo\" onclick=\"showparoles(2);\" >".CODINGTEAM_DIVERS_69."</a></li>";
 }
 
