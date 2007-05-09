@@ -36,8 +36,8 @@
 <h4><?php echo CODINGTEAM_DIVERS_2; ?></h4>
 <ul>
 <li><a href="<?php echo $racine; ?>/profil,xbright_<?php echo $ct_lang; ?>.html">xbright (Erwan BRIAND)</a><br /><i><?php echo CODINGTEAM_MEMBER_17; ?></i></li>
-<!--    <li><a href="<?php echo $racine; ?>/profil,encrusted_<?php echo $ct_lang; ?>.html">encrusted (John COURTEAUD)</a><br /><i><?php echo CODINGTEAM_MEMBER_18; ?></i></li>
-<li><a href="<?php echo $racine; ?>/profil,Zerocool_<?php echo $ct_lang; ?>.html">Zerocool (Jean-Jacques LEPERLIER)</a><br /><i><?php echo CODINGTEAM_MEMBER_18; ?></i></li>	-->
+<li><a href="<?php echo $racine; ?>/profil,jpaul_<?php echo $ct_lang; ?>.html">jpaul (Jérémy PAUL)</a><br /><i><?php echo CODINGTEAM_MEMBER_18; ?></i></li>
+<li><a href="<?php echo $racine; ?>/profil,MsieurHappy_<?php echo $ct_lang; ?>.html">MsieurHappy (Vincent BERSET)</a><br /><i><?php echo CODINGTEAM_MEMBER_18; ?></i></li>
 </ul>
 
 <p>&nbsp;</p>
@@ -45,7 +45,7 @@
 <ul>
 <li><a href="<?php echo $racine; ?>/profil,xbright_<?php echo $ct_lang; ?>.html">xbright (Erwan BRIAND)</a><br /><i><?php echo CODINGTEAM_DIVERS_4; ?></i></li>
 <li><a href="<?php echo $racine; ?>/profil,jpaul_<?php echo $ct_lang; ?>.html">jpaul (Jérémy PAUL)</a><br /><i><?php echo CODINGTEAM_MEMBER_17; ?></i></li>
-<!--    <li><a href="<?php echo $racine; ?>/profil,Neustradamus_<?php echo $ct_lang; ?>.html">Neustradamus (Ludovic BOCQUET)</a><br /><i><?php echo CODINGTEAM_MEMBER_17; ?></i></li>	--> 
+<li><a href="<?php echo $racine; ?>/profil,MsieurHappy_<?php echo $ct_lang; ?>.html">MsieurHappy (Vincent BERSET)</a><br /><i><?php echo CODINGTEAM_MEMBER_17; ?></i></li> 
 </ul>
 
 <p>&nbsp;</p>
