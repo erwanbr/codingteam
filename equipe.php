@@ -55,6 +55,10 @@
 <ul>
 <li><a href="<?php echo $racine; ?>/profil,xbright_<?php echo $ct_lang; ?>.html">xbright (Erwan BRIAND)</a></li>
 </ul>
+<ul>
+<li><i><?php echo CODINGTEAM_PROJETLIBRE_191; ?></i></li>
+<li><a href="<?php echo $racine; ?>/profil,emixam_<?php echo $ct_lang; ?>.html">emixam (Maxime MARTINEAU)</a></li>
+</ul>
 <p>&nbsp;</p>
 
 <b><?php echo CODINGTEAM_DIVERS_80; ?></b>

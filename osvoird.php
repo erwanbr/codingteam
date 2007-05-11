@@ -19,6 +19,16 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 # ***** END LICENSE BLOCK *****
+
+########
+##
+## Contributeurs pour ce fichier :
+##  Erwan Briand <xbright2005@gmail.com>
+##  Maxime MARTINEAU <emixam.agp@gmail.com>
+##
+########
+
+
  session_start();
  require(dirname(__FILE__).'/include/config.inc.php');
 
@@ -41,18 +51,18 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 <?php
 $lang_menu = '<p><b>Proposez :</b></p>
 <p>
-<a href="'.$racine.'/'.$code.'-trad-add_'.$ct_lang.'.html"><b>Ajouter des textes</b></a><br />
-<a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>Importer</b></a>
+<a href="'.$racine.'/'.$code.'-trad-add_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_141 . '</b></a><br />
+<a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_142 . '</b></a>
 </p>
 <p><b>Utilisez :</b></p>
 <p>
-<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>Bloquer</b></a><br />
-<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>Exporter</b></a><br />
-<a href="'.$racine.'/'.$code.'-trad-mod_'.$ct_lang.'.html"><b>Modèle</b></a>
+<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_143 . '</b></a><br />
+<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_144 . '</b></a><br />
+<a href="'.$racine.'/'.$code.'-trad-mod_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_145 . '</b></a>
 </p>
 <p><b>Traduction :</b></p>
 <p>
-<a href="'.$racin.'/'.$code.'-trad-l_'.$ct_lang.'.html"><b>Liste des traducteurs</b></a>
+<a href="'.$racin.'/'.$code.'-trad-l_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_146 . '</b></a>
 </p>';
 
 
@@ -75,8 +85,8 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4>Modèle</h4>
-<p>&nbsp;</p>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_145; ?></h4>
+<p>&nbsp;</p> <!-- argh -->
 
 <?php
 if(isset($_POST['description']))
@@ -92,15 +102,14 @@ else
 mysql_query("UPDATE ct2_os_trad_tem SET template = '$modele' WHERE idprojet = '$numero' ") or die (mysql_error()); 
 }
 
-echo "<p><i>Modèle mis à jour !</i></p>";
-
+echo "<p><i>" . CODINGTEAM_PROJETLIBRE_152 . "</i></p>";
 }
 else
 {
 ?>
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-mod.html" method="post" enctype="multipart/form-data" id="form">
 <p>
-Modèle :<br />
+<?php echo CODINGTEAM_PROJETLIBRE_145; ?> :<br />
 <textarea rows="1" cols="1" style="width:550px;height:400px;" name="description"><?php
 $sel = mysql_query("SELECT * FROM ct2_os_trad_tem WHERE idprojet = '$numero'");
 $row = mysql_fetch_array($sel);
@@ -108,15 +117,15 @@ echo $row['template'];
 ?></textarea>
 </p>
 <p>
-<input type="submit" value="Mettre à jour le modèle" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_147; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 
-<p><b>Aide :</b></p>
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_148; ?> :</b></p>
 <ul>
-<li>Pour insérer le texte traduit, écrivez <b>[txtid=X]</b> ou X est le numéro du texte (affiché sur la gauche).</li>
-<li>Pour insérer le texte non traduit, écrivez <b>[notxtid=X]</b> ou X est le numéro du texte (affiché sur la gauche).</li>
-<li>La dernière proposition est prise en compte.</li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_149; ?></li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_150; ?></li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_151; ?></li>
 </ul>
 <?php
 }
@@ -137,7 +146,7 @@ if (IsProjectAdmin())
 {
 ?>
   <div class="cadre-bordure2">
-<p><b>Administration :</b></p>
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_152; ?> :</b></p>
 <p>
 <?php echo $lang_menu; ?>
 </p>
@@ -146,7 +155,7 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4>Exporter</h4>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_144; ?></h4>
 <p>&nbsp;</p>
 
 <?php 
@@ -215,65 +224,36 @@ else
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-e.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 Choisissez la langue :<br /><select name="lang" style="width:200px;">
-<option value="Français">Français</option>
-<option value="Anglais">Anglais</option>
-<option value="Portugais">Portugais</option>
-<option value="Russe">Russe</option>
-<option value="Espagnol">Espagnol</option>
-<option value="Chinois simplifié">Chinois simplifié</option>
-<option value="Japonais">Japonais</option>
-<option value="Allemand">Allemand</option>
-<option value="Polonais">Polonais</option>
-<option value="Hongrois">Hongrois</option>
-<option value="Néerlandais">Néerlandais</option>
-<option value="Roumain">Roumain</option>
-<option value="Turc">Turc</option>
-<option value="Suédois">Suédois</option>
-<option value="Italien">Italien</option>
-<option value="Finnois">Finnois</option>
-<option value="Hébreu">Hébreu</option>
-<option value="Norvégien">Norvégien</option>
-<option value="Slovaque">Slovaque</option>
-<option value="Croate">Croate</option>
-<option value="Arabe">Arabe</option>
-<option value="Grec">Grec</option>
-<option value="Coréen">Coréen</option>
-<option value="Tchèque">Tchèque</option>
-<option value="Danois">Danois</option>
-<option value="Esperanto">Esperanto</option>
-<option value="Slovène">Slovène</option>
-<option value="Catalan">Catalan</option>
-<option value="Albanais">Albanais</option>
-<option value="Serbe">Serbe</option>
-<option value="Chinois traditionnel">Chinois traditionnel</option>
-<option value="Irlandais">Irlandais</option>
-<option value="Klingon">Klingon</option>
-<option value="Estonien">Estonien</option>
-<option value="Hindi">Hindi</option>
-<option value="Nepalais">Nepalais</option>
-<option value="Lituanien">Lituanien</option>
-<option value="Néware">Néware</option>
-<option value="Thaï">Thaï</option>
-<option value="Ourdou">Ourdou</option>
-<option value="Vietnamien">Vietnamien</option>
-<option value="Bulgare">Bulgare</option>
-<option value="Portuguais brésilien">Portuguais brésilien</option>
-<option value="Latin">Latin</option>
-<option value="Islandais">Islandais</option>
-<option value="Afrikaans">Afrikaans</option>
-<option value="Féringien">Féringien</option>
-<option value="Kurde">Kurde</option>
-<option value="Persan">Persan</option>
-<option value="Macédonien">Macédonien</option>
-<option value="Bosnien">Bosnien</option>
-<option value="Azéri">Azéri</option>
-<option value="Géorgien">Géorgien</option>
-<option value="Letton">Letton</option>
-<option value="Indonésien">Indonésien</option>
-<option value="Ukrainien">Ukrainien</option>
-<option value="Mongol">Mongol</option>
-<option value="Malais">Malais</option>
-<option value="Créole">Créole</option>
+<?php
+
+	include('lang/languagelist.fr.utf8.inc.php');
+
+	$orig = $projects_language_list;
+
+
+for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
+
+	$langid = $projects_language_list[$a];
+	
+	if($ct_lang == 'fr') {
+		$val = '<option value="'.$langid.'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';	
+		$rendu_langues[$a] = $val;
+	}
+	else {
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+
+		$val = '<option value="'.$orig[$a].'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';		
+		$rendu_langues[$a] = $val;
+	}						
+}
+
+sort($rendu_langues);
+for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
+	echo $rendu_langues[$a];
+}
+?>
 </select><br /><br />
 <input type="radio" name="type" value="0" />&nbsp;selon le modèle<br />
 <input type="radio" name="type" value="1" checked="checked" />&nbsp;un texte par ligne<br />
@@ -320,7 +300,7 @@ if (IsProjectAdmin())
 {
 ?>
   <div class="cadre-bordure2">
-<p><b>Administration :</b></p>
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_153; ?> :</b></p>
 <p>
 <?php echo $lang_menu; ?>
 </p>
@@ -329,7 +309,7 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4>Importer</h4>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_142; ?></h4>
 <p>&nbsp;</p>
 
 <?php
@@ -378,7 +358,7 @@ mysql_query("INSERT INTO ct2_os_trad (projet,texte,lang,auteur,idtexteprojet) VA
 mysql_insert_id();
   }
  }
-echo "<p><i>Tous les textes ont été importés !<br /><a href=\"".$racine."/".$code."-trad-lang-0.html\">Aller aux textes.</a></i></p>";
+echo "<p><i>Tous les textes ont été importés !<br /><a href=\"".$racine."/".$code."-trad-lang_" . $ct_lang . ".html\">Aller aux textes.</a></i></p>";
 unlink($avatar);
 }
 elseif(isset($_POST['sepa']))
@@ -398,7 +378,7 @@ $avatar = "upload/".$file;
 
 ////
 
-echo "<p>Vérifiez si tous les textes sont corrects :</p>";
+echo "<p>" . CODINGTEAM_PROJETLIBRE_154 . " :</p>";
 $Fnm = $avatar;
 if (file_exists($Fnm))
 {
@@ -421,7 +401,7 @@ $array=explode($sep1,$val);
 $texte = $array[1];
 }
 else {
-echo "<p><i>Algorythme des séparateurs incorrect ! Vérifiez votre configuration.</i></p>";
+echo "<p><i>" . CODINGTEAM_PROJETLIBRE_155 . "</i></p>";
 }
 
 if ($texte != "" && $texte != "\n")
@@ -430,78 +410,49 @@ echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$i."<
 $i++;
   }
  }
-if ($i == 0) { echo "<p><i>Aucun texte n'a pu être récupéré !</i></p>"; } else {
+if ($i == 0) { echo "<p><i>" . CODINGTEAM_PROJETLIBRE_156 . "</i></p>"; } else {
 ?>
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <?php /* ?> <input type="hidden" name="lang" value="Français" /> <?php */ ?>
-Choisissez la langue dans laquelle vous allez importer les textes :<br /><select name="lang" style="width:200px;">
-<option value="Français">Français</option>
-<option value="Anglais">Anglais</option>
-<option value="Portugais">Portugais</option>
-<option value="Russe">Russe</option>
-<option value="Espagnol">Espagnol</option>
-<option value="Chinois simplifié">Chinois simplifié</option>
-<option value="Japonais">Japonais</option>
-<option value="Allemand">Allemand</option>
-<option value="Polonais">Polonais</option>
-<option value="Hongrois">Hongrois</option>
-<option value="Néerlandais">Néerlandais</option>
-<option value="Roumain">Roumain</option>
-<option value="Turc">Turc</option>
-<option value="Suédois">Suédois</option>
-<option value="Italien">Italien</option>
-<option value="Finnois">Finnois</option>
-<option value="Hébreu">Hébreu</option>
-<option value="Norvégien">Norvégien</option>
-<option value="Slovaque">Slovaque</option>
-<option value="Croate">Croate</option>
-<option value="Arabe">Arabe</option>
-<option value="Grec">Grec</option>
-<option value="Coréen">Coréen</option>
-<option value="Tchèque">Tchèque</option>
-<option value="Danois">Danois</option>
-<option value="Esperanto">Esperanto</option>
-<option value="Slovène">Slovène</option>
-<option value="Catalan">Catalan</option>
-<option value="Albanais">Albanais</option>
-<option value="Serbe">Serbe</option>
-<option value="Chinois traditionnel">Chinois traditionnel</option>
-<option value="Irlandais">Irlandais</option>
-<option value="Klingon">Klingon</option>
-<option value="Estonien">Estonien</option>
-<option value="Hindi">Hindi</option>
-<option value="Nepalais">Nepalais</option>
-<option value="Lituanien">Lituanien</option>
-<option value="Néware">Néware</option>
-<option value="Thaï">Thaï</option>
-<option value="Ourdou">Ourdou</option>
-<option value="Vietnamien">Vietnamien</option>
-<option value="Bulgare">Bulgare</option>
-<option value="Portuguais brésilien">Portuguais brésilien</option>
-<option value="Latin">Latin</option>
-<option value="Islandais">Islandais</option>
-<option value="Afrikaans">Afrikaans</option>
-<option value="Féringien">Féringien</option>
-<option value="Kurde">Kurde</option>
-<option value="Persan">Persan</option>
-<option value="Macédonien">Macédonien</option>
-<option value="Bosnien">Bosnien</option>
-<option value="Azéri">Azéri</option>
-<option value="Géorgien">Géorgien</option>
-<option value="Letton">Letton</option>
-<option value="Indonésien">Indonésien</option>
-<option value="Ukrainien">Ukrainien</option>
-<option value="Mongol">Mongol</option>
-<option value="Malais">Malais</option>
-<option value="Créole">Créole</option>
+<?php echo CODINGTEAM_PROJETLIBRE_157; ?> :<br /><select name="lang" style="width:200px;">
+<?php
+
+	include('lang/languagelist.fr.utf8.inc.php');
+
+	$orig = $projects_language_list;
+
+
+for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
+
+	$langid = $projects_language_list[$a];
+	
+	if($ct_lang == 'fr') {
+		$val = '<option value="'.$langid.'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';	
+		$rendu_langues[$a] = $val;
+	}
+	else {
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+
+		$val = '<option value="'.$orig[$a].'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';		
+		$rendu_langues[$a] = $val;
+	}						
+}
+
+sort($rendu_langues);
+for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
+	echo $rendu_langues[$a];
+}
+?>
 </select>
 </p>
 <p>
 <input type="hidden" name="sep1" value='<?php echo stripslashes($sep1); ?>' />
 <input type="hidden" name="sep2" value='<?php echo stripslashes($sep2); ?>' />
 <input type="hidden" name="avatar" value="<?php echo $avatar; ?>" />
-<input type="submit" value="Confirmer l'importation de ces textes" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_158; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 <?php
@@ -513,7 +464,7 @@ Choisissez la langue dans laquelle vous allez importer les textes :<br /><select
 		}
    else
 		{
-echo "<p><i>Erreur !<br />Le fichier n'a pas été correctement uploadé.</i></p>";
+echo "<p><i>" . CODINGTEAM_PROJETLIBRE_159 . "</i></p>";
 		}
 }
 else
@@ -522,21 +473,21 @@ else
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <input type="hidden" name="lang" value="Français" />
-Séparateurs :<br /><input type="text" name="sepa" value=">" style="width:15px;" />&nbsp;&nbsp;Texte&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:15px;" /><br /><br />
-Fichier :<br /><input type="file" name="file" />
+<?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:15px;" />&nbsp;&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_161; ?>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:15px;" /><br /><br />
+<?php echo CODINGTEAM_PROJETLIBRE_162; ?> :<br /><input type="file" name="file" />
 </p>
 <p>
-<input type="submit" value="Traduire ce texte" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_163; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 <p>&nbsp;</p>
-<p><b>Aide :</b><br />
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_148; ?> :</b><br />
 Voici comment utiliser les séparateurs :
 </p>
 <ul>
-<li>en choisissant deux séparateurs, de cette manière, le texte est récupéré entre ces deux séparateurs.<br />Exemple : ><b>Texte</b><</li>
-<li>en ne choisissant pas de séparateurs, ainsi, le texte est récupéré à chaque nouvelle ligne.<br />Exemple : <b>Texte</b></li>
-<li>en ne choisissant que le premier séparateur, là, le texte est récupéré après celui çi.<br />Exemple : =<b>Texte</b></li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_164; ?></li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_165; ?></li>
+<li><?php echo CODINGTEAM_PROJETLIBRE_166; ?></li>
 </ul>
 <?php
 }
@@ -559,7 +510,7 @@ $cause = $_POST['cause'];
 mysql_query("INSERT INTO ct2_os_trad_prop (idtexte,texte,auteur,idprojet,lang,cause) VALUES ('$texte','$posting','$pseudo','$numero','$langtouse','$cause') ") or die (mysql_error()); 
 mysql_insert_id();
 
-echo "<p><i>Votre traduction est en ligne !</i></p>";
+echo "<p><i>" . CODINGTEAM_PROJETLIBRE_167 . "</i></p>";
 }
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE id = '$numero' ");
@@ -582,8 +533,7 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4>Traduction du projet en <?php
- echo $langtouse; ?></h4>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_168 . ' ' . $langtouse; ?></h4>
 <p>&nbsp;</p>
 
 <?php
@@ -646,31 +596,31 @@ if ($new == 0)
 if($langtouse == $langtextechaine)
 {
 ?>
-<input type="radio" name="cause" value="Traduction" disabled="disabled" />&nbsp;Traduction
-<input type="radio" name="cause" value="Correction" checked="checked" />&nbsp;Correction
-<input type="radio" name="cause" value="Reformulation" />&nbsp;Reformulation<br />
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_169; ?>" disabled="disabled" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?>
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_170; ?>" checked="checked" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?>
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_171; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br />
 <?php
 }
 else
 {
 ?>
-<input type="radio" name="cause" value="Traduction" checked="checked" />&nbsp;Traduction
-<input type="radio" name="cause" value="Correction" />&nbsp;Correction
-<input type="radio" name="cause" value="Reformulation" />&nbsp;Reformulation<br />
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_169; ?>" checked="checked" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?>
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_170; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?>
+<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_171; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br />
 <?php
 }
 ?>
-<input type="submit" value="Traduire ce texte" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_163; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 <?php
 }
 else
 {
-echo "<i>Les traductions sont momentanément interrompues !</i>";
+echo "<i>" . CODINGTEAM_PROJETLIBRE_172 . "</i>";
 }
 }
 else
 {
-echo "<i>Connectez vous pour traduire ce texte !</i>";
+echo "<i>" . CODINGTEAM_PROJETLIBRE_173 . "</i>";
 }
 ?>
 </p></form><?php
@@ -719,7 +669,7 @@ if (IsProjectAdmin())
 {
 ?>
   <div class="cadre-bordure2">
-<p><b>Administration :</b></p>
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_153; ?> :</b></p>
 <p>
 <?php echo $lang_menu; ?>
 </p>
@@ -728,7 +678,7 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4>Ajouter des textes</h4>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_141; ?></h4>
 <p>&nbsp;</p>
 
 <?php 
@@ -758,7 +708,7 @@ mysql_insert_id();
 
 }
 
-echo"<p><i>Texte(s) ajouté(s) !</i></p>";
+echo"<p><i>" . CODINGTEAM_PROJETLIBRE_174 . "</i></p>";
 
 }
 elseif (isset($_POST['nbtexte'])) { ?>
@@ -767,82 +717,53 @@ elseif (isset($_POST['nbtexte'])) { ?>
 Texte n°<b><?php echo $a; ?></b> :<br /><input name="texte<?php echo $a; ?>" style="width:500px;"><br /><br />
 <?php $a++; } ?></p>
 <p>
-Choisissez la langue :<br /><select name="lang" style="width:200px;">
-<option value="Français">Français</option>
-<option value="Anglais">Anglais</option>
-<option value="Portugais">Portugais</option>
-<option value="Russe">Russe</option>
-<option value="Espagnol">Espagnol</option>
-<option value="Chinois simplifié">Chinois simplifié</option>
-<option value="Japonais">Japonais</option>
-<option value="Allemand">Allemand</option>
-<option value="Polonais">Polonais</option>
-<option value="Hongrois">Hongrois</option>
-<option value="Néerlandais">Néerlandais</option>
-<option value="Roumain">Roumain</option>
-<option value="Turc">Turc</option>
-<option value="Suédois">Suédois</option>
-<option value="Italien">Italien</option>
-<option value="Finnois">Finnois</option>
-<option value="Hébreu">Hébreu</option>
-<option value="Norvégien">Norvégien</option>
-<option value="Slovaque">Slovaque</option>
-<option value="Croate">Croate</option>
-<option value="Arabe">Arabe</option>
-<option value="Grec">Grec</option>
-<option value="Coréen">Coréen</option>
-<option value="Tchèque">Tchèque</option>
-<option value="Danois">Danois</option>
-<option value="Esperanto">Esperanto</option>
-<option value="Slovène">Slovène</option>
-<option value="Catalan">Catalan</option>
-<option value="Albanais">Albanais</option>
-<option value="Serbe">Serbe</option>
-<option value="Chinois traditionnel">Chinois traditionnel</option>
-<option value="Irlandais">Irlandais</option>
-<option value="Klingon">Klingon</option>
-<option value="Estonien">Estonien</option>
-<option value="Hindi">Hindi</option>
-<option value="Nepalais">Nepalais</option>
-<option value="Lituanien">Lituanien</option>
-<option value="Néware">Néware</option>
-<option value="Thaï">Thaï</option>
-<option value="Ourdou">Ourdou</option>
-<option value="Vietnamien">Vietnamien</option>
-<option value="Bulgare">Bulgare</option>
-<option value="Portuguais brésilien">Portuguais brésilien</option>
-<option value="Latin">Latin</option>
-<option value="Islandais">Islandais</option>
-<option value="Afrikaans">Afrikaans</option>
-<option value="Féringien">Féringien</option>
-<option value="Kurde">Kurde</option>
-<option value="Persan">Persan</option>
-<option value="Macédonien">Macédonien</option>
-<option value="Bosnien">Bosnien</option>
-<option value="Azéri">Azéri</option>
-<option value="Géorgien">Géorgien</option>
-<option value="Letton">Letton</option>
-<option value="Indonésien">Indonésien</option>
-<option value="Ukrainien">Ukrainien</option>
-<option value="Mongol">Mongol</option>
-<option value="Malais">Malais</option>
-<option value="Créole">Créole</option>
+<?php echo CODINGTEAM_PROJETLIBRE_175; ?> :<br /><select name="lang" style="width:200px;">
+<?php
+
+	include('lang/languagelist.fr.utf8.inc.php');
+
+	$orig = $projects_language_list;
+
+
+for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
+
+	$langid = $projects_language_list[$a];
+	
+	if($ct_lang == 'fr') {
+		$val = '<option value="'.$langid.'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';	
+		$rendu_langues[$a] = $val;
+	}
+	else {
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+
+		$val = '<option value="'.$orig[$a].'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';		
+		$rendu_langues[$a] = $val;
+	}						
+}
+
+sort($rendu_langues);
+for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
+	echo $rendu_langues[$a];
+}
+?>
 </select>
 </p>
 <p>
-<input type="submit" value="Valider et ajouter" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_176; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 <?php } else { ?>
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-add.html" method="post" enctype="multipart/form-data" id="form">
-<p>Combien de textes voulez vous ajouter ?<br /><select name="nbtexte" style="width:200px;">
+<p><?php echo CODINGTEAM_PROJETLIBRE_177; ?><br /><select name="nbtexte" style="width:200px;">
 <?php $a = 1; while ($a <= 40 ) { ?>
 <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
 <?php $a++; } ?>
 </select>
 </p>
 <p>
-<input type="submit" value="Etape suivante >" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_178; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 <?php } ?>
@@ -852,7 +773,7 @@ Choisissez la langue :<br /><select name="lang" style="width:200px;">
 }
 else
 {
-echo "<p><i>Ce projet ne vous appartient pas !</i></p>";
+echo "<p><i>" . CODINGTEAM_PROJETLIBRE_179 . "</i></p>";
 }
 
 }
@@ -867,7 +788,7 @@ if (IsProjectAdmin())
 {
 ?>
   <div class="cadre-bordure2">
-<p><b>Administration :</b></p>
+<p><b><?php echo CODINGTEAM_PROJETLIBRE_153; ?> :</b></p>
 <p>
 <?php echo $lang_menu; ?>
 </p>
@@ -877,16 +798,17 @@ if (IsProjectAdmin())
 ?>
 
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
-<p>Contrairement au wiki, vous êtes invités à vous <a href="<?php echo $racine; ?>/inscription.php">inscrire</a> afin de proposer vos traductions, puisque cela est directement répercuté sur le projet !</p>
+<p><?php echo CODINGTEAM_PROJETLIBRE_180; ?></p>
 
-<p>Actuellement, il y a <b><?php echo(mysql_num_rows(mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' "))); ?></b> textes à traduire pour ce projet.<br /><b><?php
+<p><?php echo CODINGTEAM_PROJETLIBRE_181; ?> <b><?php echo(mysql_num_rows(mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' "))); ?></b> <?php echo CODINGTEAM_PROJETLIBRE_182; ?><br /><b><?php
 $numaaa = mysql_num_rows(mysql_query("SELECT * FROM ct2_os_trad_prop WHERE idprojet = '$numero' "));
-if ($numaaa == 1) { echo $numaaa."</b> texte a été proposé "; } else { echo $numaaa."</b> textes ont été proposés "; }
-?>par les membres contributeurs.</p>
+if ($numaaa == 1) { echo $numaaa."</b> " . CODINGTEAM_PROJETLIBRE_183 . " "; } else { echo $numaaa."</b> " . CODINGTEAM_PROJETLIBRE_184 . " "; }
+echo CODINGTEAM_PROJETLIBRE_185;
+?></p>
 
 <p>&nbsp;</p>
 
-<h4>Avancement de la traduction</h4>
+<h4><?php echo CODINGTEAM_PROJETLIBRE_186; ?></h4>
 
 <?php
 	include('lang/languagelist.fr.utf8.inc.php');
@@ -927,7 +849,7 @@ if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
 ?>
 <table>
 <tr>
-<td style="width:20px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="#nogo" onclick="showparoles(<?php echo $i; ?>);" style="background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/list-add.png" alt="Equipe de traduction" style="border:0px;width:16px;height:16px;" /></a></td>
+<td style="width:20px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="#nogo" onclick="showparoles(<?php echo $i; ?>);" style="background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/list-add.png" alt="<?php echo CODINGTEAM_PROJETLIBRE_187; ?>" style="border:0px;width:16px;height:16px;" /></a></td>
 <td style="width:200px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="<?php echo $racine; ?>/<?php echo $code; ?>-trad-lang-<?php echo $i; ?>.html" style="background:<?php echo $couleur; ?>;"><b><?php echo $a[$i]; ?></b></a></td>
 <td style="padding-left:30px;width:230px;background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/a.png" alt="progression 1" /><img src="<?php echo $racine; ?>/images/b.png" alt="progression 1" style="width:<?php
 $total = mysql_num_rows(mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' "));
@@ -948,15 +870,15 @@ echo $percent;
 </tr>
 </table>
 <div class="cachediv" id="paroles<?php echo $i; ?>">
-<b>Avancement de la traduction</b>
+<b><?php echo CODINGTEAM_PROJETLIBRE_188; ?></b>
 <div style="margin-left:10px;padding-left:5px;border-left:1px #8e8e8e dotted;">
 <?php echo $fait.' / '.$total; ?>
 </div>
-<b>Liste des traducteurs :</b>
+<b><?php echo CODINGTEAM_PROJETLIBRE_189; ?></b>
 <div style="margin-left:10px;padding-left:5px;border-left:1px #8e8e8e dotted;">
 <?php
 $selectmetrad2 = mysql_query("SELECT * FROM ct2_os_trad_prop WHERE idprojet = '$numero' AND lang = '$a[$i]' GROUP BY auteur ");
-if (mysql_num_rows($selectmetrad2) == 0) { echo "<i>Aucun traducteur pour cette langue !</i>"; } else {
+if (mysql_num_rows($selectmetrad2) == 0) { echo "<i>" . CODINGTEAM_PROJETLIBRE_190 . "</i>"; } else {
 while ($rowing = mysql_fetch_array($selectmetrad2))
 {
 echo "<a href=\"".$racine."/profil,".$rowing['auteur'].".html\">".$rowing['auteur']."</a><br />";
