@@ -392,7 +392,7 @@ define ('CODINGTEAM_DIVERS_5', "Contributors");
 define ('CODINGTEAM_DIVERS_6', "Thanks to all the one who submit modifications, add their project, edit the wiki, translate software...");
 define ('CODINGTEAM_DIVERS_7', "See CodingTeam members list");
 define ('CODINGTEAM_DIVERS_8', "Fortunes");
-define ('CODINGTEAM_DIVERS_9', "CodingTeam has his own free and public Jabber Server ( you can create an account or a room on it with only few clics from your favourite client ).");
+define ('CODINGTEAM_DIVERS_9', "CodingTeam has his own free and public Jabber Server (you can create an account or a room on it with only few clics from your favourite client).");
 define ('CODINGTEAM_DIVERS_10', "Server : ");
 define ('CODINGTEAM_DIVERS_11', "Room : ");
 define ('CODINGTEAM_DIVERS_12', "Accès aux archives");

@@ -26,7 +26,7 @@ require(dirname(__FILE__).'/include/erreurs.inc.php');
 require(dirname(__FILE__).'/include/divers.inc.php');
 require(dirname(__FILE__).'/include/mail.inc.php');
 require(dirname(__FILE__).'/include/members.inc.php');
-require(dirname(__FILE__).'/include/vignettes.inc.php');
+// require(dirname(__FILE__).'/include/vignettes.inc.php');
 require(dirname(__FILE__).'/include/bbcode.inc.php');
 require(dirname(__FILE__).'/include/visites.inc.php');
 

@@ -95,6 +95,4 @@ $projects_language_list[58] = "Latin";
 
 $projects_language_list[59] = "Breton";
 
-
-
 ?>

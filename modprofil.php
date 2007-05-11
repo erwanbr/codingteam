@@ -46,11 +46,13 @@ if (isset($_GET['action']))
 			require('include/vignettes.inc.php');
 			$rep = "upload/";
 			$pseudoins = $pseudo;
-				$fichier = $_FILES['fichier']['type'];
 
-			if ($fichier == "text/html" || $fichier == "text/php")
-			{ 
-				exit('Error.');
+
+			$type_file = $_FILES['userfile']['type'];
+			
+   		if( !strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'gif') && !strstr($type_file, 'png') )
+   		{
+				exit('Error (Filetype).');
 			}
 	
 			$savefile= $rep."".$pseudoins."".$_FILES['userfile']['name'];
@@ -70,7 +72,7 @@ if (isset($_GET['action']))
 		}
 	
 			mysql_query("UPDATE member SET avatar='$avatarCHO' WHERE id='$idtomodif'") or die (mysql_error());
-			Header("Location: modprofil_".$ct_lang.".php");
+
 
 	}
 	elseif ($_GET['action'] == "mail")

@@ -24,7 +24,7 @@ ErrorDocument 503 /erreur.php
 ###### Site
 
 ##Chargement de la langue
-RewriteRule ^(.*)_([-a-z]{2,5})\.php$ $1.php?ct_lang=$2 [L]
+RewriteRule ^(.*)_([-a-z]{2,5})\.php$ $1.php?ct_lang=$2 [QSA,L]
 
 ##Classement des logiciels
 RewriteRule ^logiciellibre-([0-9]{1,2})\.html$  /affos.php?id=$1  [L]

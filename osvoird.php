@@ -39,16 +39,20 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
    <h2><?php echo utf8_encode(htmlspecialchars($titre)); ?> - <?php echo CODINGTEAM_GAUCHE_25; ?></h2>
 
 <?php
-$lang_menu = '<p>
+$lang_menu = '<p><b>Proposez :</b></p>
+<p>
 <a href="'.$racine.'/'.$code.'-trad-add_'.$ct_lang.'.html"><b>Ajouter des textes</b></a><br />
-<a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>Importer</b></a><br />
+<a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>Importer</b></a>
+</p>
+<p><b>Utilisez :</b></p>
+<p>
+<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>Bloquer</b></a><br />
 <a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>Exporter</b></a><br />
 <a href="'.$racine.'/'.$code.'-trad-mod_'.$ct_lang.'.html"><b>Modèle</b></a>
 </p>
 <p><b>Traduction :</b></p>
 <p>
-<a href="'.$racin.'/'.$code.'-trad-l_'.$ct_lang.'.html"><b>Liste des traducteurs</b></a><br />
-<a href="'.$racine.'/'.$code.'-trad-s_'.$ct_lang.'.html"><b>Statistiques</b></a>
+<a href="'.$racin.'/'.$code.'-trad-l_'.$ct_lang.'.html"><b>Liste des traducteurs</b></a>
 </p>';
 
 
@@ -885,71 +889,26 @@ if ($numaaa == 1) { echo $numaaa."</b> texte a été proposé "; } else { echo $
 <h4>Avancement de la traduction</h4>
 
 <?php
-$a[0] = "Français";
-$a[1] = "Esperanto";
-$a[2] = "Anglais";
-$a[3] = "Espagnol";
-$a[4] = "Allemand";
-$a[5] = "Italien";
-$a[6] = "Irlandais";
-$a[7] = "Portugais";
-$a[8] = "Portuguais brésilien";
-$a[9] = "Créole";
-$a[10] = "Catalan";
+	include('lang/languagelist.fr.utf8.inc.php');
 
-$a[11] = "Russe";
-$a[12] = "Coréen";
-$a[13] = "Chinois simplifié";
-$a[14] = "Chinois traditionnel";
-$a[15] = "Japonais";
-$a[16] = "Thaï";
-$a[17] = "Vietnamien";
-$a[18] = "Hindi";
-$a[19] = "Indonésien";
+	$orig = $projects_language_list;
 
-$a[20] = "Polonais";
-$a[21] = "Hongrois";
-$a[22] = "Roumain";
-$a[23] = "Slovaque";
-$a[24] = "Croate";
-$a[25] = "Tchèque";
-$a[26] = "Slovène";
-$a[27] = "Albanais";
-$a[28] = "Serbe";
-$a[29] = "Estonien";
-$a[30] = "Lituanien";
-$a[31] = "Bulgare";
-$a[32] = "Macédonien";
-$a[33] = "Bosnien";
-$a[34] = "Géorgien";
-$a[35] = "Letton";
-$a[36] = "Ukrainien";
 
-$a[37] = "Néerlandais";
-$a[38] = "Suédois";
-$a[39] = "Finnois";
-$a[40] = "Norvégien";
-$a[41] = "Danois";
-$a[42] = "Islandais";
+for( $i=0; $i < sizeof($projects_language_list); $i++ ) {
 
-$a[43] = "Turc";
-$a[44] = "Arabe";
+	$langid = $projects_language_list[$i];
+	
+	if($ct_lang == 'fr') {
+		$orig[$i] = $a[$i] = $projects_language_list[$i];
+	}
+	else {
+		$orig[$i] = $projects_language_list[$i];	
+	
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
 
-$a[45] = "Néware";
-$a[46] = "Klingon";
-$a[47] = "Nepalais";
-$a[48] = "Ourdou";
-$a[49] = "Mongol";
-$a[50] = "Malais";
-$a[51] = "Afrikaans";
-$a[52] = "Féringien";
-$a[53] = "Kurde";
-$a[54] = "Persan";
-$a[55] = "Azéri";
-
-$a[56] = "Hébreu";
-$a[57] = "Grec";
-$a[58] = "Latin";
+		$a[$i] = $projects_language_list[$i];
+	}						
+}
 
 function percent($fait,$total) {
 	$array=explode('.', $fait / $total * 100); 
@@ -968,7 +927,7 @@ if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
 ?>
 <table>
 <tr>
-<td style="width:20px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="#null" onclick="MonteOuDescend(j=j+1,<?php echo $i; ?>);" style="background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/list-add.png" alt="Equipe de traduction" style="border:0px;width:16px;height:16px;" /></a></td>
+<td style="width:20px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="#nogo" onclick="showparoles(<?php echo $i; ?>);" style="background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/list-add.png" alt="Equipe de traduction" style="border:0px;width:16px;height:16px;" /></a></td>
 <td style="width:200px;border-right:1px #8e8e8e dashed;padding:5px;background:<?php echo $couleur; ?>;"><a href="<?php echo $racine; ?>/<?php echo $code; ?>-trad-lang-<?php echo $i; ?>.html" style="background:<?php echo $couleur; ?>;"><b><?php echo $a[$i]; ?></b></a></td>
 <td style="padding-left:30px;width:230px;background:<?php echo $couleur; ?>;"><img src="<?php echo $racine; ?>/images/a.png" alt="progression 1" /><img src="<?php echo $racine; ?>/images/b.png" alt="progression 1" style="width:<?php
 $total = mysql_num_rows(mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' "));
@@ -988,7 +947,12 @@ echo $percent;
 ?>%</b></td>
 </tr>
 </table>
-<div id="WEB20-news<?php echo $i; ?>-container" style="display:none;"><b>Liste des traducteurs :</b>
+<div class="cachediv" id="paroles<?php echo $i; ?>">
+<b>Avancement de la traduction</b>
+<div style="margin-left:10px;padding-left:5px;border-left:1px #8e8e8e dotted;">
+<?php echo $fait.' / '.$total; ?>
+</div>
+<b>Liste des traducteurs :</b>
 <div style="margin-left:10px;padding-left:5px;border-left:1px #8e8e8e dotted;">
 <?php
 $selectmetrad2 = mysql_query("SELECT * FROM ct2_os_trad_prop WHERE idprojet = '$numero' AND lang = '$a[$i]' GROUP BY auteur ");

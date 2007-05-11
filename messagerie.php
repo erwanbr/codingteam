@@ -207,7 +207,7 @@ echo "<p><i>".$row['date']." @ ".$row['heure']."</i> <a href=\"".$racine."/profi
 
  echo bb_parse($row['message']); 
 
-echo "<div style=\"float:right;margin-right:10px;margin-top:20px;\"><a href=\"messagerie,rep,".$row['id'].".html\" style=\"font-weight:bold;\">".CODINGTEAM_FORUM_23."</a></div>";
+echo "<div style=\"float:right;margin-right:10px;margin-top:20px;\"><a href=\"messagerie,rep,".$row['id']."_".$ct_lang.".html\" style=\"font-weight:bold;\">".CODINGTEAM_FORUM_23."</a></div>";
 			
 }
 		}

@@ -22,32 +22,6 @@
  session_start();
  require(dirname(__FILE__).'/include/config.inc.php');
 
-if(isset($_GET['zid'])) {
- require(dirname(__FILE__).'/include/members.inc.php');
- $id = $_GET['zid'];
- $numero = $_GET['zid'];
- 
- if(!empty($_POST['weblink'])) {
- 	if($_POST['weblink'] != 'http://') {
- 		if($_POST['weblink'] != '') {
- 				
- if (IsProjectAdmin()) {
-
-		$titre = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['titre'])));
-		$fileto = harmonise_magic_quotes_gpc(addslashes($_POST['weblink']));
-		mysql_query("INSERT INTO ct2_os_screen (text,img,projet) VALUES ('$titre','$fileto','$id') ") or die (mysql_error()); 
-		mysql_insert_id();
-
-		Header('Location: '.$_GET['p'].'-screen_'.$_GET['ct_lang'].'.html');
- } else { exit('Error'); }
- 
-    	}
- 	}
- } else {
- 	exit('Error (1).');
- }
-}
-
 $code = $_GET['p'];
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
@@ -70,7 +44,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 		<h4><?php echo CODINGTEAM_GAUCHE_27; ?></h4>
 		<b><?php echo CODINGTEAM_PROJETLIBRE_114; ?></b>
 		
-		<form action="<?php echo $racine; ?>/osvoirb.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
+		<form action="<?php echo $racine; ?>/osverif19_<?php echo $ct_lang; ?>.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>" method="post" enctype="multipart/form-data" id="form">
 			<p style="padding-left:15px;">
 				<input type="hidden" name="date" value="<?php echo date("d/m/Y"); ?>" />
 				<input type="hidden" name="heure" value="<?php echo date("H:i:s"); ?>" />
@@ -99,10 +73,10 @@ while ($row = mysql_fetch_array($newsite))
 <table style="margin-bottom:10px;"><tr><td style="width:170px;border-right:1px #8e8e8e dotted;margin-right:10px;"><a href="<?php echo $row['img']; ?>"><img src="<?php echo $row['img']; ?>" style="width:150px;height:100px;border:0px;" alt="screenshot" /></a></td><td style="vertical-align:top;"><?php echo utf8_encode(htmlspecialchars($row['text'])); ?>
 
 <?php if (IsProjectAdmin()) { ?>
-<p>&nbsp;</p><a href="<?php echo $racine; ?>/osverif16.php?p=<?php echo $code; ?>&amp;num=<?php echo $row['id']; ?>&amp;numero=<?php echo $numero; ?>&amp;ct_lang=<?php echo $ct_lang; ?>"><img src="<?php echo $racine; ?>/images/edit-delete.png" alt="Supprimer / Delete" style="border:0px;" /></a>
+<p>&nbsp;</p><a href="javascript:if(confirm('Voulez vous vraiment supprimer cette copie d\'écran ?')) document.location.href='<?php echo $racine; ?>/osverif16.php?p=<?php echo $code; ?>&amp;num=<?php echo $row['id']; ?>&amp;numero=<?php echo $numero; ?>&amp;ct_lang=<?php echo $ct_lang; ?>'" ><img src="<?php echo $racine; ?>/images/edit-delete.png" alt="Supprimer / Delete" style="border:0px;" /></a>
 <?php } ?></td></tr></table>
 <?php
 }
 ?>
 
-<?php require(dirname(__FILE__).'/append.core.php'); ?>
+<?php require(dirname(__FILE__).'/append.core.php');  ?>

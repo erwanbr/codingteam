@@ -135,38 +135,23 @@ echo "<a href=\"".$racine."/profil,".ObtainLastPost("programmation")."_".$ct_lan
 <?php $z4 = $z3; ?>
 
 <tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#ffffff;padding:5px;"><a href="<?php echo $racine; ?>/forum,projets_<?php echo $ct_lang; ?>.html"><?php echo CODINGTEAM_FORUM_11; ?></a><br />
+<td style="width:350px;border-right:1px #8e8e8e dotted;background:#f0f0f0;padding:5px;"><a href="<?php echo $racine; ?>/forum,projets_<?php echo $ct_lang; ?>.html"><?php echo CODINGTEAM_FORUM_11; ?></a><br />
 <i><?php echo CODINGTEAM_FORUM_12; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
+<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
 $a5 = ObtainNbSubject("projets");
 echo $a5;
 ?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
+<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
 $b5 = ObtainNbPost("projets");
 echo $b5;
 $z5 = $z4 + $a5 + $b5;
 ?></b></td>
-<td style="width:150px;padding-left:15px;background:#ffffff;"><?php
+<td style="width:150px;padding-left:15px;background:#f0f0f0;"><?php
 echo "<a href=\"".$racine."/profil,".ObtainLastPost("projets")."_".$ct_lang.".html\">".ObtainLastPost("projets")."</a>";
 ?></td>
 </tr>
 
-<tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#f0f0f0;padding:5px;"><a href="<?php echo $racine; ?>/forum,team_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo CODINGTEAM_FORUM_13; ?></a><br />
-<i><?php echo CODINGTEAM_FORUM_14; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$a6 = ObtainNbSubject("logiciels");
-echo $a6;
-?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$b6 = ObtainNbPost("logiciels");
-echo $b6;
-$z6 = $z5 + $a6 + $b6;
-?></b></td>
-<td style="width:150px;padding-left:15px;background:#f0f0f0;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("logiciels")."_".$ct_lang.".html\" style=\"background:#f0f0f0;\">".ObtainLastPost("logiciels")."</a>";
-?></td>
-</tr>
+<?php $z6 = $z5; ?>
 
 <tr>
 <td style="width:350px;border-right:1px #8e8e8e dotted;background:#ffffff;padding:5px;"><a href="<?php echo $racine; ?>/forum,ubunture_<?php echo $ct_lang; ?>.html">Ubuntu Réunion</a><br />
