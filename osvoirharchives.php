@@ -43,7 +43,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 <div style="margin:10px;padding:10px;border:1px #8e8e8e dotted;">
 <b><?php echo CODINGTEAM_PROJETLIBRE_134; ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_135; ?><br />
-<?php echo"<a href=\"".$racine."/".$code."-doc-".str_replace(" ","_",$pageenquestion)."_".$ct_lang.".html\">"; ?><?php echo CODINGTEAM_PROJETLIBRE_136; ?></a>
+<?php echo"<a href=\"".$racine."/".$code."-doc-".str_replace(" ","_",utf8_encode(htmlspecialchars($_GET['page'])))."_".$ct_lang.".html\">"; ?><?php echo CODINGTEAM_PROJETLIBRE_136; ?></a>
 </div>
 
 <div class="wiki">
@@ -53,7 +53,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 		$test = mysql_query("SELECT * FROM ct2_os_wiki WHERE projet = '$numero' AND id = '$laversion' ") or die(mysql_error());
 
 		
-		echo "<h3>".$pageenquestion."</h3>";
+		echo "<h3>".utf8_encode(htmlspecialchars($_GET['page']))."</h3>";
 		$row = mysql_fetch_array($test);
 $pageaafficher = $row['texte'];
 echo parsewiki(bb_parse($pageaafficher));
@@ -64,16 +64,7 @@ echo "<p>&nbsp;</p><i>".$row['date']." @ ".$row['heure']." - ".$row['auteur']."<
 </div>
 <div class="wiki-links">
 <span class="propose19"><i><?php
-if (IsLogged())
-{
-$auteur = $pseudo;
-echo $pseudo;
-}
-else
-{
-$auteur = $_SERVER["REMOTE_ADDR"];
-echo $_SERVER["REMOTE_ADDR"];
-}
+echo $row['auteur'];
 ?></i>
 </span></div>
 

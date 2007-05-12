@@ -85,7 +85,6 @@ if(isset($_POST['secure'])) {
 		} 
   }
 
-$auteur = $_SERVER["REMOTE_ADDR"];
 $cadreonecat = "os";
 
 $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODINGTEAM_GAUCHE_18.' : '.str_replace("_"," ",stripslashes(htmlspecialchars($_GET['page'])));;
@@ -95,6 +94,11 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 
 <div class="wiki">
 <?php
+if(IsLogged()) {
+	$auteur = $pseudo;
+} else {
+	$auteur = $_SERVER["REMOTE_ADDR"]; }
+	
 if(isset($_GET['page']))
   {
   		$pageenquestion = str_replace("_"," ",stripslashes(htmlspecialchars($_GET['page'])));

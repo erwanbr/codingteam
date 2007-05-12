@@ -519,4 +519,4 @@ define ('CODINGTEAM_FORUM_51', "Sent");
 define ('CODINGTEAM_FORUM_52', "Write new");
 define ('CODINGTEAM_FORUM_53', "You receive this mail because you have just received a response to one of your messages of the forum : ");
 
-?> 
+?>

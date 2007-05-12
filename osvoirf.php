@@ -52,12 +52,13 @@ if(isset($_GET['zid'])) {
 		}
   }
   elseif($_POST['typedeformulaire'] == "todolist") {
+  		$id = $_GET['id'];
 		$titre = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['titre'])));
 		mysql_query("INSERT INTO ct2_os_todo (projet,etat,description) VALUES ('$id','0','$titre') ") or die (mysql_error()); 
 		mysql_insert_id();
   }
 
-		Header('Location: '.$_GET['p'].'-todo_'.$_GET['ct_lang'].'.html');
+		Header('Location: '.$_GET['p'].'-todo_'.$ct_lang.'.html');
  } else { exit('Error'); }
 }
 
@@ -82,7 +83,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 		<h4><?php echo CODINGTEAM_GAUCHE_27; ?></h4>
 		<b><?php echo CODINGTEAM_PROJETLIBRE_127; ?></b>
 		
-		<form action="<?php echo $racine; ?>/osvoirf.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
+		<form action="<?php echo $racine; ?>/osvoirf.php?zid=<?php echo $numero; ?>&amp;p=<?php echo $code; ?>&amp;ct_lang=<?php echo $ct_lang; ?>&amp;id=<?php echo $numero; ?>" method="post" enctype="multipart/form-data" id="form">
 			<p style="padding-left:15px;">
 				<input type="hidden" name="typedeformulaire" value="todolist" />		
 			
@@ -209,6 +210,8 @@ echo "<p>&nbsp;</p>";
 ?>
 				</p>
 
+<p>&nbsp;</p>
+
 <?php
 $abc=0;
 $select_lalala = mysql_query("SELECT * FROM ct2_os_todo WHERE projet = '$numero' ORDER BY etat ASC") or die (mysql_error());
@@ -220,13 +223,13 @@ echo "<div style='float:left;background-color:#f0f0f0;width:700px;'># ".$abc."&n
 
 if ($rowz['etat'] == 1)
 {
-echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=0\">".CODINGTEAM_PROJETLIBRE_130."</a><br />";
+echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=0&amp;ct_lang=".$ct_lang."\">".CODINGTEAM_PROJETLIBRE_130."</a><br />";
 }
 else
 {
-echo "<p><a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=1\">".CODINGTEAM_PROJETLIBRE_129."</a><br />";
-echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=2\">".CODINGTEAM_PROJETLIBRE_128."</a><br />";
-echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=3\">".CODINGTEAM_PROJETLIBRE_30."</a><br />";
+echo "<p><a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=1&amp;ct_lang=".$ct_lang."\">".CODINGTEAM_PROJETLIBRE_129."</a><br />";
+echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=2&amp;ct_lang=".$ct_lang."\">".CODINGTEAM_PROJETLIBRE_128."</a><br />";
+echo "<a href=\"".$racine."/osverif9.php?id=".$rowz['id']."&amp;url=".$code."&amp;opt=3&amp;ct_lang=".$ct_lang."\">".CODINGTEAM_PROJETLIBRE_30."</a><br />";
 echo CODINGTEAM_PROJETLIBRE_132."<br />";
 ?>
 <form action="<?php echo $racine; ?>/osvoirf.php?action=ok&amp;zid=<?php echo $numero; ?>&amp;id=<?php echo $dodo; ?>&amp;p=<?php echo $code; ?>&ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px;padding-bottom:10px;">
