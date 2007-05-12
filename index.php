@@ -127,7 +127,7 @@ $adr = $rowa['adresse'];
 <td style="width:250px;border-right:1px #8e8e8e solid;">
     <b><?php echo CODINGTEAM_ACCUEIL_TITLE5; ?></b><br />
 <?php
-$actus = mysql_query("SELECT * FROM ct2_os_nb GROUP BY projet ORDER BY nb DESC LIMIT 4") or die (mysql_error());
+$actus = mysql_query("SELECT * FROM ct2_os_nb GROUP BY projet ORDER BY sum(nb) DESC LIMIT 4") or die (mysql_error());
 $i = 0;
 while ($row = mysql_fetch_array($actus))
 {
