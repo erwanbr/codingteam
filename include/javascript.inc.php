@@ -74,41 +74,4 @@ document.getElementById('paroles' + idile ).className = ( document.getElementByI
 }
 <?php //} 
 ?>
-
-<?php if(isset($inscriptionpageencours)) { ?>
-function writediv(texte)
-     {
-     document.getElementById('pseudobox2').innerHTML = texte;
-     }
-
-function verifPseudo2(pseudoins)
-     {
-     if(pseudoins != '')
-               {
-					texte = file('include/ajax-check-psd.inc.php?pseudo='+escape(pseudoins));
-          if(texte == 1)
-               writediv('<span style="color:#cc0000"><b>'+pseudoins+' :</b> ce pseudo est deja pris</span>');
-          else if(texte == 2)
-               writediv('<span style="color:#1A7917"><b>'+pseudoins+' :</b> ce pseudo est libre</span>');
-          else
-               writediv(texte);
-               }
-
-     }
-<?php } ?>
-
-// Fonction AJAX
-function file(fichier)
-     {
-     if(window.XMLHttpRequest) // FIREFOX
-          xhr_object = new XMLHttpRequest();
-     else if(window.ActiveXObject) // IE
-          xhr_object = new ActiveXObject("Microsoft.XMLHTTP");
-     else
-          return(false);
-     xhr_object.open("GET", fichier, false);
-     xhr_object.send(null);
-     if(xhr_object.readyState == 4) return(xhr_object.responseText);
-     else return(false);
-     }
 </script>

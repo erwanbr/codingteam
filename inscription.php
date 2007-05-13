@@ -293,7 +293,7 @@ echo"</select><br />";
 <h4><?php echo CODINGTEAM_INSCRIPTION_33; ?></h4>
 <p>
 <?php echo CODINGTEAM_INSCRIPTION_34; ?><br />
-&nbsp;&nbsp;<input type="text" name="pseudoins" onBlur="verifPseudo2(this.value)" style="background-color:#ECF3FB;border-left : 1px solid #b6b6b6; border-right : 1px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; font-size : 12px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; width: 145px;height: 19px;font-weight: bold;"  maxlength="30" /><br />
+&nbsp;&nbsp;<input type="text" name="pseudoins" style="background-color:#ECF3FB;border-left : 1px solid #b6b6b6; border-right : 1px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; font-size : 12px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; width: 145px;height: 19px;font-weight: bold;"  maxlength="30" /><br />
 <?php echo CODINGTEAM_INSCRIPTION_35; ?><br />
 &nbsp;&nbsp;<input type="password" name="pass1" style="background-color:#ECF3FB;border-left : 1px solid #b6b6b6; border-right : 1px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; font-size : 12px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; width: 145px;height: 19px;font-weight: bold;" /><br />
 <?php echo CODINGTEAM_INSCRIPTION_36; ?><br />
@@ -304,7 +304,6 @@ echo"</select><br />";
 
 <p style="float:center;">
 <input type="submit" value="<?php echo CODINGTEAM_INSCRIPTION_37; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
-<div id="pseudobox2"></div>
 </p>
 </form>
 

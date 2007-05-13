@@ -389,8 +389,8 @@ while(list($cle,$val) = each($tableau))
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
 
 if ($sep1 != "" && $sep2 != "") {
-$array=explode($sep1,$val); 
-$array2=explode($sep2,$array[1]);
+$array=explode(stripslashes($sep1),$val); 
+$array2=explode(stripslashes($sep2),$array[1]);
 $texte = $array2[0];
 }
 elseif ($sep1 == "" && $sep2 == "") {

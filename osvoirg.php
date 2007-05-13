@@ -24,6 +24,21 @@
 
 $code = $_GET['p'];
 
+if( isset($_GET['tag']) )
+{
+   if ( $_GET['tag'] == 0 )
+   {
+      Header('Location: '.$racine.'/'.$code.'-bugs-'.$_POST['tags'].'_'.$ct_lang.'.html?text='.$_POST['titre']);   
+      exit();
+   }
+   elseif ( $_GET['tag'] == 1 )
+   {
+      $tags = $_POST['tags'];
+      mysql_query("UPDATE ct2_os_bug SET tag = '$tags' WHERE id = '$id' LIMIT 1");
+      Header('Location: '.$racine.'/'.$code.'-bugs-affiche-'.$_GET['id'].'_'.$ct_lang.'.html');
+   }
+}
+
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb = mysql_fetch_array($ma);
 $titre = $mb['titre'];
@@ -203,6 +218,50 @@ $idaneplusafficher = $row['id'];
   $message = $row['message'];
  echo(bb_parse($message));
 ?></td></tr>
+<tr><td style="background:#f4f4f4;"></td><td style="padding-left:5px;width:150px;color:#505050;vertical-align:top;background: url(<?php echo $racine; ?>/images/edit-redo.png) top left no-repeat;font-weight:bold;padding-left:20px;" colspan="1">
+<?php if($row['tag'] == '') {
+   echo 'Pas de tag';
+} else {
+   if ( $row['tag'] == 'b' ) {
+       echo 'Non confirmé';
+   }
+   elseif ( $row['tag'] == 'c' ) {
+       echo 'En cours';
+   }
+   elseif ( $row['tag'] == 'd' ) {
+       echo 'Demande de fonctionnalité';
+   }
+   elseif ( $row['tag'] == 'e' ) {
+       echo 'Besoin d\'information';
+   }
+   elseif ( $row['tag'] == 'f' ) {
+       echo 'Besoin de contributeurs';
+   }
+   elseif ( $row['tag'] == 'g' ) {
+       echo 'Besoin de tests';
+   }
+   elseif ( $row['tag'] == 'h' ) {
+       echo 'Résolu';
+   }
+   elseif ( $row['tag'] == 'i' ) {
+       echo 'Rejeté';
+   }
+} 
+if(IsProjectAdmin()) { ?>
+<form action="<?php echo $racine; ?>/osvoirg.php?tag=1&amp;id=<?php echo $row['id']; ?>&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
+<select name="tags" style="width:200px;" >
+<option value="b">Non confirmé</option>
+<option value="c">En cours</option>
+<option value="d">Demande de fonctionnalité</option>
+<option value="e">Besoin d'information</option>
+<option value="f">Besoin de contributeurs</option>
+<option value="g">Besoin de tests</option>
+<option value="h">Résolu</option>
+<option value="i">Rejeté</option>
+</select>&nbsp;&nbsp;
+<input type="submit" name="soumettre" value="Changer le tag"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
+</p></form>
+<?php } ?></td></tr>
 </table>
 
 <?php
@@ -258,7 +317,7 @@ echo "<span style='color:#ff0000;'><b>".CODINGTEAM_PROJETLIBRE_98."<br />".CODIN
     <?php echo CODINGTEAM_PROJETLIBRE_100; ?><br />
 <input type="text" name="titre" style="width:385px;" value="Re : <?php echo $titreplustard; ?>" /><br />
     <?php echo CODINGTEAM_PROJETLIBRE_101; ?><br />
-<textarea name="texte" rows="5" cols="80"></textarea><br /><br />
+<textarea name="texte" rows="10" cols="95"></textarea><br /><br />
 <input type="submit" name="soumettre" value="<?php echo CODINGTEAM_FORUM_31; ?>"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
 </p></form>
 <?php } } ?>
@@ -276,6 +335,23 @@ else
 
 <?php echo '<a href="'.$racine.'/rss/rss3-projets-'.$numero.'.xml"><img src="'.$racine.'/images/rss.png" alt="rss syndication" style="border:0px;" /></a>'; ?>
 
+<div style="margin-right:15px;">
+<form action="<?php echo $racine; ?>/osvoirg.php?tag=0&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
+<input type="text" name="titre" style="width:150px;" />&nbsp;&nbsp;
+<select name="tags" style="width:200px;" >
+<option value="a">Tous</option>
+<option value="b">Non confirmé</option>
+<option value="c">En cours</option>
+<option value="d">Demande de fonctionnalité</option>
+<option value="e">Besoin d'information</option>
+<option value="f">Besoin de contributeurs</option>
+<option value="g">Besoin de tests</option>
+<option value="h">Résolu</option>
+<option value="i">Rejeté</option>
+</select>&nbsp;&nbsp;
+<input type="submit" name="soumettre" value="Filtrer les bugs"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
+</p></form>
+</div>
 
 
 <?php $sta = mysql_num_rows(mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' ")); if ($sta == 1) { ?>
@@ -290,16 +366,34 @@ else
 <td style="padding-left:5px;border-right: 1px #8e8e8e dashed;width:400px;"><b><?php echo CODINGTEAM_PROJETLIBRE_106; ?></b></td>
 <td style="padding-left:5px;width:100px;"><b><?php echo CODINGTEAM_PROJETLIBRE_107; ?></b></td>
 </tr><?php
+
+
+if(isset($_GET['act']) AND $_GET['act'] != 'a') {
+   $ac = $_GET['act'];
+   if ($ac == 'b') { $acz = 'Non confirmé'; }
+   if ($ac == 'c') { $acz = 'En cours'; }
+   if ($ac == 'd') { $acz = 'Demande de fonctionnalité'; }
+   if ($ac == 'e') { $acz = 'Besoin d\'information'; }
+   if ($ac == 'f') { $acz = 'Besoin de contributeurs'; }
+   if ($ac == 'g') { $acz = 'Besoin de tests'; }
+   if ($ac == 'h') { $acz = 'Résolu'; }
+   if ($ac == 'i') { $acz = 'Rejeté'; }
+   
+   $text = harmonise_magic_quotes_gpc(addslashes($_GET['text']));
+   $act  = harmonise_magic_quotes_gpc(addslashes($acz));
+   $req = "AND (titre LIKE '%$text%' OR message LIKE '%$text%') AND tag = \"$act\"";
+}
+
 $nb_membres_page=20;
 @$page=$_GET['page'];
 	if(@$debut==""){$debut=0;}  
 	if(@$page==""){$page=0;}  
 	 $debut=$page*$nb_membres_page;
-$testouille = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' ") or die (mysql_error());
+$testouille = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' $req ") or die (mysql_error());
 $nb_total=mysql_num_rows($testouille);  
 
 $i = 0;
-$result = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' ORDER BY id DESC LIMIT $debut,$nb_membres_page");
+$result = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' $req ORDER BY id DESC LIMIT $debut,$nb_membres_page");
 while ($row = mysql_fetch_array($result))
 {
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
@@ -356,7 +450,7 @@ echo"</table><p>&nbsp;</p>";
 		}
 ?>
 <p>&nbsp;</p>
-<div style="margin:10px;padding:10px;border:1px dashed #c0c0c0;background-color:#ffffff;color:#505050;line-height:1.5em;">
+<div style="margin:10px;padding:20px;border:1px dashed #c0c0c0;background-color:#ffffff;color:#505050;line-height:1.5em;">
 <span style="font-size: 190%; letter-spacing: -1px; font-weight: bold; color: #2980DE; margin: 10px 0px 0px 0px; padding: 0px 0px 0px 0px; background-color: inherit;">Avertir d'un Bug</span>
 <?php if(!IsLogged()) {
 echo"<p><i>".CODINGTEAM_PROJETLIBRE_97."</i></p>";
@@ -365,7 +459,7 @@ echo"<p><i>".CODINGTEAM_PROJETLIBRE_97."</i></p>";
     <?php echo CODINGTEAM_PROJETLIBRE_108; ?><br />
 <input type="text" name="titre" style="width:425px;" /><br />
     <?php echo CODINGTEAM_PROJETLIBRE_109; ?><br />
-<textarea name="texte" rows="5" cols="95"></textarea><br /><br />
+<textarea name="texte" rows="10" cols="95"></textarea><br /><br />
 <input type="submit" name="soumettre" value="<?php echo CODINGTEAM_FORUM_31; ?>"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
 </p></form>
 <?php } } ?>

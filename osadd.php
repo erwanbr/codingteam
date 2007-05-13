@@ -187,14 +187,32 @@ if(!empty($_POST['weblink']) OR $_POST['weblink'] != 'http://') { $image =utf8_d
     <b><?php echo CODINGTEAM_PROJETLIBRE_47; ?></b><br />
 &nbsp;<select name="traduc[]" size="10" style="width:220px;" multiple="multiple">
 <?php
-include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+	include('lang/languagelist.fr.utf8.inc.php');
 
-sort($projects_language_list);
-for( $i=0; $i < sizeof($projects_language_list); $i++ ) {
-	$lang[$i] = $projects_language_list[$i];	
-	echo '<option value="'.$lang[$i].'"';
-	if( $i == 0 ) { echo 'selected="selected"'; }
-	echo '>'.$lang[$i].'</option>';
+	$orig = $projects_language_list;
+
+
+for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
+
+	$langid = $projects_language_list[$a];
+	
+	if($ct_lang == 'fr') {
+		$val = '<option value="'.$langid.'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';	
+		$rendu_langues[$a] = $val;
+	}
+	else {
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+
+		$val = '<option value="'.$orig[$a].'"';
+		$val .= '>'.$projects_language_list[$a].'</option>';		
+		$rendu_langues[$a] = $val;
+	}						
+}
+
+sort($rendu_langues);
+for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
+	echo $rendu_langues[$a];
 }
 ?>
 </select><br /><br />

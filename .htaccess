@@ -4,9 +4,6 @@ RewriteEngine on
 
 ###### Global
 
-##Blog
-RewriteRule ^xbright(.*)$  http://xbright.codingteam.net  [L]
-
 ##Redirection sous domaines
 RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
 RewriteCond %{HTTP_HOST} !^svn\.codingteam\.net?$
@@ -86,6 +83,8 @@ RewriteRule ^(.*)-doc.html$  /osvoirh.php?p=$1  [L]
 RewriteRule ^(.*)-doc-(.*)\.html$  /osvoirh.php?p=$1&page=$2  [L]
 RewriteRule ^(.*)-bugs.html$  /osvoirg.php?p=$1  [L]
 	RewriteRule ^(.*)-bugs_([-a-z]{2,5}).html$  /osvoirg.php?p=$1&ct_lang=$2  [L]
+RewriteRule ^(.*)-bugs-([a-z]{1}).html$  /osvoirg.php?p=$1&act=$2  [QSA,L]
+	RewriteRule ^(.*)-bugs-([a-z]{1})_([-a-z]{2,5}).html$  /osvoirg.php?p=$1&act=$2&ct_lang=$3  [QSA,L]
 RewriteRule ^(.*)-bugs-([0-9]+).html$  /osvoirg.php?p=$1&page=$2  [L]
 	RewriteRule ^(.*)-bugs-([0-9]+)_([-a-z]{2,5}).html$  /osvoirg.php?p=$1&page=$2&ct_lang=$3  [L]
 RewriteRule ^(.*)-bugs-affiche-([0-9]+).html$  /osvoirg.php?p=$1&id=$2&action=ok  [L]
