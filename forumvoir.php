@@ -67,7 +67,8 @@ $mavar="0";
 echo" - <a href=\"".$racine."/forumrep,".$ida.",".$id."_".$ct_lang.".html\">".CODINGTEAM_FORUM_23."</a>";
 }
 if ($leveltosee == "Administrateur" OR utf8_encode($leveltosee) == "Modérateur" OR $leveltosee == "Modérateur") {
-echo" - <a href=\"".$racine."/forumsuppr.php?id=".$id."\" style=\"color:#ff0000;font-weight:bold;\">Fermer le sujet</a>  - <a href=\"".$racine."/forumedit,".$id.",".$ida."_".$ct_lang.".html\" style=\"color:#ff0000;\">Modérer le sujet</a>";
+echo" - <a href=\"".$racine."/forumsuppr.php?id=".$id."\" style=\"color:#ff0000;font-weight:bold;\">Fermer le sujet</a>  - <a href=\"".$racine."/forumedit,".$id.",".$ida."_".$ct_lang.".html\" style=\"color:#ff0000;\">Modérer le sujet</a>&nbsp;";
+echo"- <a href=\"javascript:if(confirm('Voulez vous vraiment supprimer ce message ainsi que toutes ces réponses ? Attention, la discussion sera supprimée définitivement !')) document.location.href='".$racine."/forumdel.php?id=".$id."&amp;type=subject'\" style=\"color:#ff0000;\">Suppr</a>";
 }
 ?></p>
 
@@ -236,7 +237,8 @@ if ($pseudo == $auteurm) { echo"- <a href=\"".$racine."/forumeditrep,".$idm.",".
 echo "&nbsp;-&nbsp;<a href=\"".$racine."/forumcitrep,".$ida.",".$id.",".$idm."_".$ct_lang.".html\">".CODINGTEAM_FORUM_27."</a>&nbsp;";
 }
 if ($leveltosee == "Administrateur" OR utf8_encode($leveltosee) == "Modérateur" OR $leveltosee == "Modérateur") {
-echo"- <a href=\"".$racine."/forumeditrep,".$idm.",".$id.",".$ida."_".$ct_lang.".html\" style=\"color:#ff0000;\">Modérer cette réponse</a>";
+echo"- <a href=\"".$racine."/forumeditrep,".$idm.",".$id.",".$ida."_".$ct_lang.".html\" style=\"color:#ff0000;\">Modérer cette réponse</a>&nbsp;";
+echo"- <a href=\"javascript:if(confirm('Voulez vous vraiment supprimer ce message ? Attention, il sera supprimé définitivement !')) document.location.href='".$racine."/forumdel.php?id=".$idm."&amp;type=rep'\" style=\"color:#ff0000;\">Suppr</a>";
 }
 echo "</p>".bb_parse($messagem);
 if ($signm != "") { echo "<br />_________________<br />".$signm; }
