@@ -27,7 +27,8 @@
     <p><a href="<?php echo $racine; ?>/admin/index.php">Accueil de l'Administration</a></p>
     <p><a href="<?php echo $racine; ?>/logout.php">Fermer la session</a></p>
     <h2>Administration serveur</h2>
-    <p><a href="http://www.codingteam.net:5280/admin">Jabber CodingTeam</a></p>
+    <p><a href="http://www.codingteam.net/munin">Surveillance de lanoiraude</a></p>
     <p><a href="http://jabber.ubuntu-re.org:5280/admin">Jabber Ubuntu Réunion</a></p>
+    <p><a href="http://www.codingteam.net:5280/admin">Jabber CodingTeam</a></p>
     <p><a href="http://www.codingteam.net/phpmyadmin">Serveur MySQL</a></p>
     </td>

@@ -28,7 +28,14 @@ if( isset($_GET['tag']) )
 {
    if ( $_GET['tag'] == 0 )
    {
-      Header('Location: '.$racine.'/'.$code.'-bugs-'.$_POST['tags'].'_'.$ct_lang.'.html?text='.$_POST['titre']);   
+      if ( $_POST['tags'] == a )
+      {
+          Header('Location: '.$racine.'/'.$code.'-bugs_'.$ct_lang.'.html?text='.$_POST['titre']);      
+      }
+      else
+      {
+          Header('Location: '.$racine.'/'.$code.'-bugs-'.$_POST['tags'].'_'.$ct_lang.'.html?text='.$_POST['titre']);
+      }   
       exit();
    }
    elseif ( $_GET['tag'] == 1 )
@@ -223,43 +230,43 @@ $idaneplusafficher = $row['id'];
    echo 'Pas de tag';
 } else {
    if ( $row['tag'] == 'b' ) {
-       echo 'Non confirmé';
+       echo CODINGTEAM_PROJETLIBRE_193;
    }
    elseif ( $row['tag'] == 'c' ) {
-       echo 'En cours';
+       echo CODINGTEAM_PROJETLIBRE_194;
    }
    elseif ( $row['tag'] == 'd' ) {
-       echo 'Demande de fonctionnalité';
+       echo CODINGTEAM_PROJETLIBRE_195;
    }
    elseif ( $row['tag'] == 'e' ) {
-       echo 'Besoin d\'information';
+       echo CODINGTEAM_PROJETLIBRE_196;
    }
    elseif ( $row['tag'] == 'f' ) {
-       echo 'Besoin de contributeurs';
+       echo CODINGTEAM_PROJETLIBRE_197;
    }
    elseif ( $row['tag'] == 'g' ) {
-       echo 'Besoin de tests';
+       echo CODINGTEAM_PROJETLIBRE_198;
    }
    elseif ( $row['tag'] == 'h' ) {
-       echo 'Résolu';
+       echo CODINGTEAM_PROJETLIBRE_199;
    }
    elseif ( $row['tag'] == 'i' ) {
-       echo 'Rejeté';
+       echo CODINGTEAM_PROJETLIBRE_200;
    }
 } 
 if(IsProjectAdmin()) { ?>
 <form action="<?php echo $racine; ?>/osvoirg.php?tag=1&amp;id=<?php echo $row['id']; ?>&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
 <select name="tags" style="width:200px;" >
-<option value="b">Non confirmé</option>
-<option value="c">En cours</option>
-<option value="d">Demande de fonctionnalité</option>
-<option value="e">Besoin d'information</option>
-<option value="f">Besoin de contributeurs</option>
-<option value="g">Besoin de tests</option>
-<option value="h">Résolu</option>
-<option value="i">Rejeté</option>
+<option value="b"><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
+<option value="c"><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
+<option value="d"><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
+<option value="e"><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>
+<option value="f"><?php echo CODINGTEAM_PROJETLIBRE_197; ?></option>
+<option value="g"><?php echo CODINGTEAM_PROJETLIBRE_198; ?></option>
+<option value="h"><?php echo CODINGTEAM_PROJETLIBRE_199; ?></option>
+<option value="i"><?php echo CODINGTEAM_PROJETLIBRE_200; ?></option>
 </select>&nbsp;&nbsp;
-<input type="submit" name="soumettre" value="Changer le tag"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
+<input type="submit" name="soumettre" value="<?php echo CODINGTEAM_PROJETLIBRE_202; ?>"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
 </p></form>
 <?php } ?></td></tr>
 </table>
@@ -339,17 +346,17 @@ else
 <form action="<?php echo $racine; ?>/osvoirg.php?tag=0&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
 <input type="text" name="titre" style="width:150px;" />&nbsp;&nbsp;
 <select name="tags" style="width:200px;" >
-<option value="a">Tous</option>
-<option value="b">Non confirmé</option>
-<option value="c">En cours</option>
-<option value="d">Demande de fonctionnalité</option>
-<option value="e">Besoin d'information</option>
-<option value="f">Besoin de contributeurs</option>
-<option value="g">Besoin de tests</option>
-<option value="h">Résolu</option>
-<option value="i">Rejeté</option>
+<option value="a"><?php echo CODINGTEAM_PROJETLIBRE_192; ?></option>
+<option value="b"><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
+<option value="c"><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
+<option value="d"><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
+<option value="e"><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>
+<option value="f"><?php echo CODINGTEAM_PROJETLIBRE_197; ?></option>
+<option value="g"><?php echo CODINGTEAM_PROJETLIBRE_198; ?></option>
+<option value="h"><?php echo CODINGTEAM_PROJETLIBRE_199; ?></option>
+<option value="i"><?php echo CODINGTEAM_PROJETLIBRE_200; ?></option>
 </select>&nbsp;&nbsp;
-<input type="submit" name="soumettre" value="Filtrer les bugs"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
+<input type="submit" name="soumettre" value="<?php echo CODINGTEAM_PROJETLIBRE_201; ?>"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
 </p></form>
 </div>
 
