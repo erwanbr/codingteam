@@ -174,6 +174,7 @@ CREATE TABLE `ct2_os_bug` (
   `auteur` text NOT NULL,
   `titre` text NOT NULL,
   `message` text NOT NULL,
+  `tag` text NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
