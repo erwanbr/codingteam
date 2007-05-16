@@ -344,17 +344,19 @@ else
 
 <div style="margin-right:15px;">
 <form action="<?php echo $racine; ?>/osvoirg.php?tag=0&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
-<input type="text" name="titre" style="width:150px;" />&nbsp;&nbsp;
+<input type="text" name="titre" style="width:150px;" value="<?php if(isset($_GET['text'])) {
+echo harmonise_magic_quotes_gpc(addslashes($_GET['text']));
+} ?>" />&nbsp;&nbsp;
 <select name="tags" style="width:200px;" >
-<option value="a"><?php echo CODINGTEAM_PROJETLIBRE_192; ?></option>
-<option value="b"><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
-<option value="c"><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
-<option value="d"><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
-<option value="e"><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>
-<option value="f"><?php echo CODINGTEAM_PROJETLIBRE_197; ?></option>
-<option value="g"><?php echo CODINGTEAM_PROJETLIBRE_198; ?></option>
-<option value="h"><?php echo CODINGTEAM_PROJETLIBRE_199; ?></option>
-<option value="i"><?php echo CODINGTEAM_PROJETLIBRE_200; ?></option>
+<option value="a" <?php if(isset($_GET['act']) AND $_GET['act'] == 'a') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_192; ?></option>
+<option value="b" <?php if(isset($_GET['act']) AND $_GET['act'] == 'b') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
+<option value="c" <?php if(isset($_GET['act']) AND $_GET['act'] == 'c') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
+<option value="d" <?php if(isset($_GET['act']) AND $_GET['act'] == 'd') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
+<option value="e" <?php if(isset($_GET['act']) AND $_GET['act'] == 'e') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>
+<option value="f" <?php if(isset($_GET['act']) AND $_GET['act'] == 'f') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_197; ?></option>
+<option value="g" <?php if(isset($_GET['act']) AND $_GET['act'] == 'g') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_198; ?></option>
+<option value="h" <?php if(isset($_GET['act']) AND $_GET['act'] == 'h') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_199; ?></option>
+<option value="i" <?php if(isset($_GET['act']) AND $_GET['act'] == 'i') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_200; ?></option>
 </select>&nbsp;&nbsp;
 <input type="submit" name="soumettre" value="<?php echo CODINGTEAM_PROJETLIBRE_201; ?>"  style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />
 </p></form>
@@ -373,34 +375,48 @@ else
 <td style="padding-left:5px;border-right: 1px #8e8e8e dashed;width:400px;"><b><?php echo CODINGTEAM_PROJETLIBRE_106; ?></b></td>
 <td style="padding-left:5px;width:100px;"><b><?php echo CODINGTEAM_PROJETLIBRE_107; ?></b></td>
 </tr><?php
-
-
-if(isset($_GET['act']) AND $_GET['act'] != 'a') {
-   $ac = $_GET['act'];
-   if ($ac == 'b') { $acz = 'Non confirmé'; }
-   if ($ac == 'c') { $acz = 'En cours'; }
-   if ($ac == 'd') { $acz = 'Demande de fonctionnalité'; }
-   if ($ac == 'e') { $acz = 'Besoin d\'information'; }
-   if ($ac == 'f') { $acz = 'Besoin de contributeurs'; }
-   if ($ac == 'g') { $acz = 'Besoin de tests'; }
-   if ($ac == 'h') { $acz = 'Résolu'; }
-   if ($ac == 'i') { $acz = 'Rejeté'; }
-   
-   $text = harmonise_magic_quotes_gpc(addslashes($_GET['text']));
-   $act  = harmonise_magic_quotes_gpc(addslashes($acz));
-   $req = "AND (titre LIKE '%$text%' OR message LIKE '%$text%') AND tag = \"$act\"";
-}
-
 $nb_membres_page=20;
 @$page=$_GET['page'];
 	if(@$debut==""){$debut=0;}  
 	if(@$page==""){$page=0;}  
 	 $debut=$page*$nb_membres_page;
-$testouille = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' $req ") or die (mysql_error());
+
+if(isset($_GET['text'])) {
+	$text = harmonise_magic_quotes_gpc(addslashes($_GET['text']));
+
+  	if (isset($_GET['act'])) {
+  		if ($_GET['act'] == '' AND !empty($text)) {
+			$morebeer = "AND (titre LIKE '%$text%' OR message LIKE '%$text%')";
+		}
+		elseif ($_GET['act'] == '' AND empty($text)) {
+			$morebeer = "";
+		}
+		elseif ($_GET['act'] != '' AND !empty($text)) {
+			$ac = $_GET['act'];
+		
+		   $morebeer = "AND (titre LIKE '%$text%' OR message LIKE '%$text%') AND tag = '$ac'";
+		}
+		else {
+			$ac = $_GET['act'];
+		
+		   $morebeer = "AND tag = '$ac'";
+		}
+	}
+}
+else 
+{
+   $morebeer = "";
+}
+
+$req1 = "SELECT * FROM ct2_os_bug WHERE projet = '$numero' ".$morebeer;
+$req2 = "SELECT * FROM ct2_os_bug WHERE projet = '$numero' ".$morebeer." ORDER BY id DESC LIMIT $debut,$nb_membres_page";
+
+
+$testouille = mysql_query($req1) or die (mysql_error());
 $nb_total=mysql_num_rows($testouille);  
 
 $i = 0;
-$result = mysql_query("SELECT * FROM ct2_os_bug WHERE projet = '$numero' $req ORDER BY id DESC LIMIT $debut,$nb_membres_page");
+$result = mysql_query($req2);
 while ($row = mysql_fetch_array($result))
 {
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
