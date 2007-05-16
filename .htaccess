@@ -134,9 +134,10 @@ RewriteRule ^paste/([0-9]+)$ /codingbin/public_html/pastebin.php?show=$1  [L]
 RewriteRule ^paste(.*)$ /codingbin/public_html/pastebin.php$1  [L]
 
 
-##RSS
+##RSS, XML
 RewriteRule ^rss/rss([0-9]+)-projets-([0-9]+)\.xml$  /rss/rss$1-projets.php?id=$2  [L]
 RewriteRule ^rss/rss-(.*)\.xml$  /rss/rss-$1.php  [L]
+RewriteRule ^(.*)-index.xml$  /rss/xml.php?p=$1  [L]
 
 ##Divers
 RewriteRule ^faireundon.html$ https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=webmaster@codingteam.net&item_name=Faire+un+don&&no_shipping=1&cn=Votre+nom+(facultatif)&tax=0&currency_code=EUR&lc=FR&bn=PP%2dDonationsBF&charset=UTF%2d8  [L]

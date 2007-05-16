@@ -61,12 +61,7 @@ return $variable;
 
 /* Multilingue */
 if (strpos($_SERVER['REQUEST_URI'], 'admin/') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss2-projets.php') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss3-projets.php') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss4-projets.php') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss-fortunes.php') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss-forum.php') == FALSE &&
-		strpos($_SERVER['PHP_SELF'], 'rss-projets.php') == FALSE )
+		strpos($_SERVER['PHP_SELF'], 'rss') == FALSE  )
 {
 if (isset($_GET['ct_lang']))
 {

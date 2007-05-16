@@ -119,7 +119,9 @@ echo $val;
 </p>
 
 <a href="<?php echo $racine; ?>/<?php echo $code; ?>-index_<?php echo $ct_lang; ?>.html" style="font-weight:bold;font-family: Arial, Helvetica, sans-serif;font-weight: normal;font-size: 16px;color: #6DA6E2;background-color: #FFFFFF;">
-	<?php echo CODINGTEAM_GAUCHE_17; ?></a>
+	<?php echo CODINGTEAM_GAUCHE_17; ?></a> -
+<a href="<?php echo $racine; ?>/<?php echo $code; ?>-index.xml" style="font-weight:bold;font-family: Arial, Helvetica, sans-serif;font-weight: normal;font-size: 16px;color: #6DA6E2;background-color: #FFFFFF;">
+	<?php echo CODINGTEAM_PROJETLIBRE_203; ?></a>
 
 		<h2><?php echo CODINGTEAM_PROJETLIBRE_8; ?></h2>
 
