@@ -385,13 +385,7 @@ if(isset($_GET['text'])) {
 	$text = harmonise_magic_quotes_gpc(addslashes($_GET['text']));
 
   	if (isset($_GET['act'])) {
-  		if ($_GET['act'] == '' AND !empty($text)) {
-			$morebeer = "AND (titre LIKE '%$text%' OR message LIKE '%$text%')";
-		}
-		elseif ($_GET['act'] == '' AND empty($text)) {
-			$morebeer = "";
-		}
-		elseif ($_GET['act'] != '' AND !empty($text)) {
+  		if ($_GET['act'] != '' AND !empty($text)) {
 			$ac = $_GET['act'];
 		
 		   $morebeer = "AND (titre LIKE '%$text%' OR message LIKE '%$text%') AND tag = '$ac'";
@@ -401,12 +395,15 @@ if(isset($_GET['text'])) {
 		
 		   $morebeer = "AND tag = '$ac'";
 		}
+	} elseif (!empty($text)) {
+		$morebeer = "AND (titre LIKE '%$text%' OR message LIKE '%$text%')";
 	}
 }
 else 
 {
    $morebeer = "";
 }
+
 
 $req1 = "SELECT * FROM ct2_os_bug WHERE projet = '$numero' ".$morebeer;
 $req2 = "SELECT * FROM ct2_os_bug WHERE projet = '$numero' ".$morebeer." ORDER BY id DESC LIMIT $debut,$nb_membres_page";

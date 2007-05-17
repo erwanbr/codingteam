@@ -19,11 +19,6 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 # ***** END LICENSE BLOCK *****
-/* $urldemandee=$_SERVER['REQUEST_URI'];
-$urldemandee=ereg_replace('/','-',$urldemandee);
-$fichierCache="cache/cache".$urldemandee;
-if (@filemtime($fichierCache)<time()-(3600*24*360)) {
-   ob_start(); */ 
 
 header("Content-Type: text/xml;charset=utf-8");
 require_once("../include/config.inc.php");
@@ -34,7 +29,7 @@ echo '<codingteam>
 <codingteam-name>CodingTeam</codingteam-name>
 <codingteam-url>'.$racine.'</codingteam-url>
 <codingteam-version>'.file_get_contents('../VERSION').'</codingteam-version>
-<codingteam-xmlversion>1.0</codingteam-xmlversion>
+<codingteam-xmlversion>0.2</codingteam-xmlversion>
 <codingteam-project>
 ';
 
@@ -44,11 +39,14 @@ echo '<codingteam>
     {
 $dd = explode('/',$row['date']);
 $dc = explode(':',$row['heure']);
+$id2 = $row['id'];
 
 echo '
 <project>
 
 <project-basic>
+	<project-id>'.$id2.'</project-id>
+	<project-base-name>'.htmlspecialchars(utf8_encode($row['adresse'])).'</project-base-name>
 	<project-title>'.htmlspecialchars(utf8_encode($row['titre'])).'</project-title>
 	<project-author>'.$row['auteur'].'</project-author>
 	<project-date-rfc>'.date(DATE_RFC822, mktime($dc[0], $dc[1], $dc[2], $dd[1], $dd[0], $dd[2])).'</project-date-rfc>
@@ -58,20 +56,31 @@ echo '
 <project-info>
 	<project-license>'.$row['license'].'</project-license>
 	<project-lang>'.substr($row['langage'], 0, strlen($row['langage'])-2).'</project-lang>
+	<project-download>';
+$actus = mysql_query("SELECT * FROM ct2_os_nb WHERE projet = '$id2' ") or die (mysql_error());
+if (mysql_num_rows($actus) == 0) {
+	echo "0";
+} else {
+	while ($row2 = mysql_fetch_array($actus)) {
+		$val = $val + $row2['nb'];
+	}
+	echo $val;
+}
+echo'</project-download>
 </project-info>
 
 <project-url>
 	<project-home-url>http://'.$row['adresse'].'.codingteam.net</project-home-url>
-	<project-download-url>http://'.$racine.'/'.$row['adresse'].'-down.html</project-download-url>
-	<project-description-url>http://'.$racine.'/'.$row['adresse'].'-index.html</project-description-url>
-	<project-wiki-url>http://'.$racine.'/'.$row['adresse'].'-doc.html</project-wiki-url>
-	<project-news-url>http://'.$racine.'/'.$row['adresse'].'-actus.html</project-news-url>
-	<project-screenshot-url>http://'.$racine.'/'.$row['adresse'].'-screen.html</project-screenshot-url>
-	<project-svn-url>http://'.$racine.'/'.$row['adresse'].'-code.html</project-svn-url>
-	<project-bug-url>http://'.$racine.'/'.$row['adresse'].'-bugs.html</project-bug-url>
-	<project-todo-url>http://'.$racine.'/'.$row['adresse'].'-todo.html</project-todo-url>
-	<project-l10n-url>http://'.$racine.'/'.$row['adresse'].'-trad.html</project-l10n-url>
-	<project-forum-url>http://'.$racine.'/'.$row['adresse'].'-com.html</project-forum-url>
+	<project-download-url>'.$racine.'/'.$row['adresse'].'-down.html</project-download-url>
+	<project-description-url>'.$racine.'/'.$row['adresse'].'-index.html</project-description-url>
+	<project-wiki-url>'.$racine.'/'.$row['adresse'].'-doc.html</project-wiki-url>
+	<project-news-url>'.$racine.'/'.$row['adresse'].'-actus.html</project-news-url>
+	<project-screenshot-url>'.$racine.'/'.$row['adresse'].'-screen.html</project-screenshot-url>
+	<project-svn-url>'.$racine.'/'.$row['adresse'].'-code.html</project-svn-url>
+	<project-bug-url>'.$racine.'/'.$row['adresse'].'-bugs.html</project-bug-url>
+	<project-todo-url>'.$racine.'/'.$row['adresse'].'-todo.html</project-todo-url>
+	<project-l10n-url>'.$racine.'/'.$row['adresse'].'-trad.html</project-l10n-url>
+	<project-forum-url>'.$racine.'/'.$row['adresse'].'-com.html</project-forum-url>
 </project-url>
 
 <project-description>'.htmlspecialchars(bb_parse($row['description'])).'</project-description>
@@ -84,14 +93,4 @@ echo '
 </codingteam-project>
 </codingteam>';
 
-/*   $contenuCache = ob_get_contents();
-   ob_end_flush();
-   $fd = fopen($fichierCache, "w");
-   if ($fd) {
-      fwrite($fd,$contenuCache);
-      fclose($fd);
-     }
-} else {
-  include ($fichierCache);
-} */
 ?>
