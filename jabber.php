@@ -19,98 +19,86 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 # ***** END LICENSE BLOCK *****
- session_start();
- require(dirname(__FILE__).'/include/config.inc.php');
+session_start();
+require(dirname(__FILE__).'/include/config.inc.php');
  
 if(isset($_POST['source']))
 {
+  if(empty($_POST['source']))
+    exit("Error (4).");
 
-	if(empty($_POST['source'])) {
-		exit("Error (4).");
-	}
 
-	if(isset($_POST['captcha3']))
-	{
+  if(isset($_POST['captcha3']))
+  {
+    $cap = $_POST['captcha1'];
+    if ($cap == 0)
+      $result = "4";
+    elseif ($cap == 1)
+      $result = "8";
+    elseif ($cap == 2)
+      $result = "6";
+    elseif ($cap == 3)
+      $result = "7";
 
-		$cap = $_POST['captcha1'];
+    if(!isset($_POST['captcha2']))
+      exit("Error (0).");
+    else
+    {
+      if($_POST['captcha2'] != $result)
+        exit("Error (1).");
+    }
 
-		if ($cap == 0) { 
-			$result = "4";
-		}
-		if ($cap == 1) {
-			$result = "8";
-		}
-		if ($cap == 2) {
-			$result = "6";
-		}
-		if ($cap == 3) {
-			$result = "7";
-		}
+    function Handler_message_normal($message)
+    {
+      global $JABBER;
+      global $jid;
+      global $ct_lang;
+      global $racine;
 
-	if(!isset($_POST['captcha2'])) {
-		exit("Error (0).");
-	}
-	else {
-		
-		if($_POST['captcha2'] != $result) {
-			exit("Error (1).");
-		}
-	}
+      $body = $JABBER->GetInfoFromMessageBody($message);
 
-	function Handler_message_normal($message)
-	{
-		global $JABBER;
-		global $jid;
-		global $ct_lang;
-		global $racine;
+      $date = date('d/m/Y H:i:s');
+      $texte = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['source'])));
 
-		$body = $JABBER->GetInfoFromMessageBody($message);
+      mysql_query("INSERT INTO ct2_jabber_fortunes (date,texte,jid) VALUES ('$date','$texte','$jid') ");
+      $od = mysql_insert_id();
 
-		$date = date('d/m/Y H:i:s');
-		$texte = harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['source'])));
+      if(file_exists("rss/cache/cache-rss-rss-fortunes.xml"))
+        unlink("rss/cache/cache-rss-rss-fortunes.xml");
 
-		mysql_query("INSERT INTO ct2_jabber_fortunes (date,texte,jid) VALUES ('$date','$texte','$jid') ");
-		$od = mysql_insert_id();
+      $JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_27." ".$racine."/affiche-".$od."-jabber_".$ct_lang.".html "));
 
-		if(file_exists("rss/cache/cache-rss-rss-fortunes.xml")) {
-			unlink("rss/cache/cache-rss-rss-fortunes.xml");
-		}
+      Header("Location: ".$racine."/affiche-".$od."-jabber_".$ct_lang.".html");
+      exit();
+    }
 
-		$JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_27." ".$racine."/affiche-".$od."-jabber_".$ct_lang.".html "));
+    include("include/class.jabber.php");
+    $jid = $_POST['captcha3'];
 
-		Header("Location: ".$racine."/affiche-".$od."-jabber_".$ct_lang.".html");
-		exit();
-	}
+    $JABBER = new Jabber();
 
-	include("include/class.jabber.php");
-	$jid = $_POST['captcha3'];
+    $JABBER->server         = $JABsrv;
+    $JABBER->port           = 5222;
+    $JABBER->username       = $JABid;
+    $JABBER->password       = $JABpas;
+    $JABBER->resource       = $JABbot; 
 
-	$JABBER = new Jabber();
+    $JABBER->Connect();
+    $JABBER->SendAuth(); 
+    $JABBER->SendPresence();
 
-	$JABBER->server         = $JABsrv;
-	$JABBER->port           = 5222;
-	$JABBER->username       = $JABid;
-	$JABBER->password       = $JABpas;
-	$JABBER->resource       = $JABbot; 
+    $JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_25));
 
-	$JABBER->Connect();
-	$JABBER->SendAuth(); 
-	$JABBER->SendPresence();
+    $JABBER->CruiseControl(30);
 
-	$JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_25));
+    $JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_26));
+    sleep(1);
+    $JABBER->Disconnect();
+    exit("Error (2).");
 
-	$JABBER->CruiseControl(30);
-
-	$JABBER->SendMessage($jid, NULL, NULL, array("body" => CODINGTEAM_DIVERS_26));
-	sleep(1);
-	$JABBER->Disconnect();
-	exit("Error (2).");
-
-	}
-	else {
-		exit("Error (3).");
-	}  
-
+  }
+  else
+    exit("Error (3).");
 } 
 
 ////////////////////////////// PAGE
@@ -132,71 +120,86 @@ if(isset($_GET['action']))
 <ul id="BLOGnavlist">
 <li id="BLOGactive"><a href="<?php echo $racine; ?>/jabber_<?php echo $ct_lang; ?>.php" ><?php echo CODINGTEAM_GAUCHE_32; ?></a></li>
 <li><a href="<?php echo $racine; ?>/fortunes-jabber_<?php echo $ct_lang; ?>.html" ><?php echo CODINGTEAM_DIVERS_8; ?></a></li>
-<?php if ($_GET['action'] == 'codingteam' OR $_GET['action'] == 'ubuntu-re') { ?>
-<li><a href="<?php echo $racine; ?>/log-codingteam-jabber_<?php echo $ct_lang; ?>.html" <?php if($_GET['action'] == 'codingteam') { echo "id=\"BLOGcurrent\""; } ?>>codingteam.net</a></li>
-<li><a href="<?php echo $racine; ?>/log-ubuntu-re-jabber_<?php echo $ct_lang; ?>.html" <?php if($_GET['action'] == 'ubuntu-re') { echo "id=\"BLOGcurrent\""; } ?>>jabber.ubuntu-re.org</a></li>
-<?php } else { $sa = explode('@', $_GET['action']); ?>
-<li><a href="<?php echo $racine; ?>/log-codingteam-jabber_<?php echo $ct_lang; ?>.html" <?php if($sa[1] == 'codingteam') { echo "id=\"BLOGcurrent\""; } ?>>codingteam.net</a></li>
-<li><a href="<?php echo $racine; ?>/log-ubuntu-re-jabber_<?php echo $ct_lang; ?>.html" <?php if($sa[1] == 'ubuntu-re') { echo "id=\"BLOGcurrent\""; } ?>>jabber.ubuntu-re.org</a></li>
-<?php } ?>
+<?php
+  if ($_GET['action'] == 'codingteam' OR $_GET['action'] == 'ubuntu-re') { ?>
+<li><a href="<?php echo $racine; ?>/log-codingteam-jabber_<?php echo $ct_lang; ?>.html" <?php if($_GET['action'] == 'codingteam') echo "id=\"BLOGcurrent\""; ?>>codingteam.net</a></li>
+<li><a href="<?php echo $racine; ?>/log-ubuntu-re-jabber_<?php echo $ct_lang; ?>.html" <?php if($_GET['action'] == 'ubuntu-re') echo "id=\"BLOGcurrent\""; ?>>jabber.ubuntu-re.org</a></li>
+<?php
+  }
+  else
+  {
+    $sa = explode('@', $_GET['action']); ?>
+<li><a href="<?php echo $racine; ?>/log-codingteam-jabber_<?php echo $ct_lang; ?>.html" <?php if($sa[1] == 'codingteam') echo "id=\"BLOGcurrent\""; ?>>codingteam.net</a></li>
+<li><a href="<?php echo $racine; ?>/log-ubuntu-re-jabber_<?php echo $ct_lang; ?>.html" <?php if($sa[1] == 'ubuntu-re') echo "id=\"BLOGcurrent\""; ?>>jabber.ubuntu-re.org</a></li>
+<?php
+  } ?>
 </ul>
 </div>
 
 <?php
-if ($_GET['action'] == 'codingteam' OR $_GET['action'] == 'ubuntu-re')
-{
-if ($_GET['action'] == 'codingteam') { $leserveur = 'codingteam.net'; }
-if ($_GET['action'] == 'ubuntu-re') { $leserveur = 'jabber.ubuntu-re.org'; }
-echo '<p>&nbsp;</p>
+  if ($_GET['action'] == 'codingteam' OR $_GET['action'] == 'ubuntu-re')
+  {
+    if ($_GET['action'] == 'codingteam')
+      $leserveur = 'codingteam.net';
+    elseif ($_GET['action'] == 'ubuntu-re')
+      $leserveur = 'jabber.ubuntu-re.org';
+    echo '<p>&nbsp;</p>
    <h3>'.$leserveur.'</h3>
 <p style="margin-top:-15px;margin-bottom:10px;color:#980101;"><i>conference.'.$leserveur.'</i></p>';
 
-
-echo '<div id="LISTEnavcontainer">
+    echo '<div id="LISTEnavcontainer">
 	<ul>';
 
-$dossier = opendir ("muclogs");
-while ($fichier = readdir ($dossier)) {
-	if ($fichier != "." && $fichier != ".." && $fichier != "images") {
-		if(strpos($fichier, '@conference.'.$leserveur) != FALSE) {
-			$salon = explode('@conference.'.$leserveur, $fichier);
-			if ($_GET['action'] == 'codingteam') { $leserveur2 = explode('.net', $leserveur); }
-			if ($_GET['action'] == 'ubuntu-re') { $leserveur2 = explode('.org', $leserveur); }
-			echo '<li><a href="'.$racine.'/log-'.$salon[0].'@'.$_GET['action'].'-jabber_'.$ct_lang.'.html">'.$salon[0].'</a></li>';
-		}
+    $dossier = opendir("muclogs");
+    while ($fichier = readdir ($dossier))
+    {
+      if ($fichier != "." && $fichier != ".." && $fichier != "images")
+      {
+        if(strpos($fichier, '@conference.'.$leserveur) != FALSE)
+        {
+          $salon = explode('@conference.'.$leserveur, $fichier);
+          if ($_GET['action'] == 'codingteam')
+            $leserveur2 = explode('.net', $leserveur);
+          elseif ($_GET['action'] == 'ubuntu-re')
+	    $leserveur2 = explode('.org', $leserveur);
+          echo '<li><a href="'.$racine.'/log-'.$salon[0].'@'.$_GET['action'].'-jabber_'.$ct_lang.'.html">'.$salon[0].'</a></li>';
+        }
+      }
     }
-}
 
-echo '	</ul>
+    echo '	</ul>
 </div>';
 
-}
-else
-{
-	$sa = explode('@', $_GET['action']);
-	if ($sa[1] == 'codingteam') { $sb = 'conference.codingteam.net'; }
-	if ($sa[1] == 'ubuntu-re') { $sb = 'conference.jabber.ubuntu-re.org'; }
-	$sal = $sa[0].'@'.$sb;
+  }
+  else
+  {
+    $sa = explode('@', $_GET['action']);
+    if ($sa[1] == 'codingteam')
+      $sb = 'conference.codingteam.net';
+    elseif ($sa[1] == 'ubuntu-re')
+      $sb = 'conference.jabber.ubuntu-re.org';
+    $sal = $sa[0].'@'.$sb;
 
-echo '<p>&nbsp;</p>
+    echo '<p>&nbsp;</p>
    <h3>'.$sal.'</h3>';
 
-
-echo '<div id="LISTEnavcontainer">
+    echo '<div id="LISTEnavcontainer">
 	<ul>';
 
-$dossier = opendir ("muclogs/".$sal);
-while ($fichier = readdir ($dossier)) {
-	if ($fichier != "." && $fichier != "..") {
-		$salon = explode('.html', $fichier);
-		echo '<li><a href="'.$racine.'/muclogs/'.$sal.'/'.$fichier.'">'.$salon[0].'</a></li>';
+    $dossier = opendir ("muclogs/".$sal);
+    while ($fichier = readdir ($dossier))
+    {
+      if ($fichier != "." && $fichier != "..")
+      {
+        $salon = explode('.html', $fichier);
+        echo '<li><a href="'.$racine.'/muclogs/'.$sal.'/'.$fichier.'">'.$salon[0].'</a></li>';
+      }
     }
-}
 
-echo '	</ul>
+    echo '	</ul>
 </div>';
 
-}
+  }
 
 }
 elseif ($_GET['fortunes'] == 'ok')
@@ -228,8 +231,8 @@ elseif ($_GET['fortunes'] == 'ok')
 				<p style="margin-left:15px;"><?php echo CODINGTEAM_DIVERS_21; ?></p>
 						
 <?php
-echo "<form action=\"jabber_".$ct_lang.".php\" method=\"post\"><p style=\"margin-left:25px;\">";
-echo "<textarea name=\"source\" rows=\"5\" cols=\"90\"></textarea><br />";
+  echo "<form action=\"jabber_".$ct_lang.".php\" method=\"post\"><p style=\"margin-left:25px;\">";
+  echo "<textarea name=\"source\" rows=\"5\" cols=\"90\"></textarea><br />";
 ?>
 <?php echo CODINGTEAM_DIVERS_24; ?><br />
 <input type="text" name="captcha3" /></p>
@@ -237,24 +240,24 @@ echo "<textarea name=\"source\" rows=\"5\" cols=\"90\"></textarea><br />";
 <b><?php echo CODINGTEAM_DIVERS_22; ?></b><br />
 <i><?php echo CODINGTEAM_DIVERS_23; ?></i><br /><br />
 <?php 
-$nbsites=3;
-$nomsite[0]="2+2";
-$nomsite[1]="7+1";
-$nomsite[2]="4+2";
-$nomsite[3]="4+3";
+  $nbsites=3;
+  $nomsite[0]="2+2";
+  $nomsite[1]="7+1";
+  $nomsite[2]="4+2";
+  $nomsite[3]="4+3";
 
-srand((double)microtime()*1000000);
-$sitefinal=rand(0,$nbsites);
-$captcha = $nomsite[$sitefinal];
+  srand((double)microtime()*1000000);
+  $sitefinal=rand(0,$nbsites);
+  $captcha = $nomsite[$sitefinal];
 ?>
 <b><?php echo $captcha; ?></b> ?
 <input type="hidden" name="captcha1" value="<?php echo $sitefinal; ?>" />
 <input type="text" name="captcha2" />
 </p>
 <?php
-echo "<p style=\"margin-left:25px;\">";
-echo "<input type=\"submit\" value=\"".CODINGTEAM_PROJETLIBRE_26."\" style=\"border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;\" />";
-echo "</p></form>";
+  echo "<p style=\"margin-left:25px;\">";
+  echo "<input type=\"submit\" value=\"".CODINGTEAM_PROJETLIBRE_26."\" style=\"border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;\" />";
+  echo "</p></form>";
 ?>
 				</div>
 			</div>
@@ -262,70 +265,63 @@ echo "</p></form>";
 	</div> 
 
 <?php
-$nb_total = mysql_num_rows(mysql_query("SELECT * FROM ct2_jabber_fortunes"));
-$nbmbr = 5;
-if(!isset($_GET['page']))
-{
-$debut=0;
-$page=0;
-}
-else
-{
-$page=$_GET['page'];
-$debut=$page*$nbmbr;
-}
-$stock = mysql_query("SELECT * FROM ct2_jabber_fortunes ORDER BY id DESC LIMIT $debut,$nbmbr");
-while ($row = mysql_fetch_array($stock))
-{
-echo '<div class="LISTEnavcontainer">
+  $nb_total = mysql_num_rows(mysql_query("SELECT * FROM ct2_jabber_fortunes"));
+  $nbmbr = 5;
+  if(!isset($_GET['page']))
+  {
+    $debut=0;
+    $page=0;
+  }
+  else
+  {
+    $page=$_GET['page'];
+    $debut=$page*$nbmbr;
+  }
+  $stock = mysql_query("SELECT * FROM ct2_jabber_fortunes ORDER BY id DESC LIMIT $debut,$nbmbr");
+  while ($row = mysql_fetch_array($stock))
+  {
+    echo '<div class="LISTEnavcontainer">
 	<ul>';
-	echo '<li><a href="'.$racine.'/affiche-'.$row['id'].'-jabber_'.$ct_lang.'.html"><b>'.$row['id'].'</b></a></li>';
-echo '	</ul>
+    echo '<li><a href="'.$racine.'/affiche-'.$row['id'].'-jabber_'.$ct_lang.'.html"><b>'.$row['id'].'</b></a></li>';
+    echo '	</ul>
 </div>';
 
-echo '<p style="padding:10px;margin:20px;border:1px #6DABE2 dashed;">'.bb_parse($row['texte']).'</p>';
-}
+    echo '<p style="padding:10px;margin:20px;border:1px #6DABE2 dashed;">'.bb_parse($row['texte']).'</p>';
+  }
 
-echo '<p>&nbsp;</p>';
+  echo '<p>&nbsp;</p>';
 
-if ($page>0) 
-	{
-	$precedent=$page-1;
-	echo "<a href=\"".$racine."/fortunes-$precedent-jabber_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_41."</a>&nbsp;";
-	}
-	$i=0;
-	$j=1;
-if($nb_total>$nbmbr) 
-	{
-	while($i<($nb_total/$nbmbr))
-		{
-		if($i!=$page)
-		{
-		echo"&nbsp;<a href=\"".$racine."/fortunes-$i-jabber_".$ct_lang.".html\">$j</a>&nbsp;";
-		}
-		else
-		{
-		echo"&nbsp;<b>$j</b>&nbsp;";
-		}
-	$i++;$j++;
-	}
-	}
-if($debut+$nbmbr<$nb_total) 
-	{
-	$suivant=$page+1;
-	echo "&nbsp;<a href=\"".$racine."/fortunes-$suivant-jabber_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_42."</a>";
-	}
-
+  if ($page>0) 
+  {
+    $precedent=$page-1;
+    echo "<a href=\"".$racine."/fortunes-$precedent-jabber_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_41."</a>&nbsp;";
+  }
+  $i=0;
+  $j=1;
+  if($nb_total>$nbmbr) 
+  {
+    while($i<($nb_total/$nbmbr))
+    {
+      if($i!=$page)
+        echo"&nbsp;<a href=\"".$racine."/fortunes-$i-jabber_".$ct_lang.".html\">$j</a>&nbsp;";
+      else
+        echo"&nbsp;<b>$j</b>&nbsp;";
+      $i++;
+      $j++;
+    }
+  }
+  if($debut+$nbmbr<$nb_total) 
+  {
+    $suivant=$page+1;
+    echo "&nbsp;<a href=\"".$racine."/fortunes-$suivant-jabber_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_42."</a>";
+  }
 }
 elseif (isset($_GET['show']))
 {
-?>
-
-<?php
-$pd = $_GET['show'];
-$stock = mysql_query("SELECT * FROM ct2_jabber_fortunes WHERE id = '$pd' LIMIT 1 ");
-while ($row = mysql_fetch_array($stock))
-{
+  $pd = $_GET['show'];
+  $stock = mysql_query("SELECT * FROM ct2_jabber_fortunes WHERE id = '$pd' LIMIT 1 ");
+  while ($row = mysql_fetch_array($stock))
+  {
 ?>
 
    <h2><?php echo CODINGTEAM_DIVERS_8; ?> - n°<?php echo $row['id']; ?></h2>
@@ -344,7 +340,7 @@ while ($row = mysql_fetch_array($stock))
 <p style="padding:10px;margin:20px;border:1px #6DABE2 dashed;"><?php echo bb_parse($row['texte']); ?></p>
 
 <?php
-}
+  }
 ?>
 
 <?php
