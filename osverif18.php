@@ -23,65 +23,42 @@ session_start();
 include('include/config.inc.php');
 include('include/members.inc.php');
 
-if( IsLogged() )
+if(IsLogged())
 {
+  $content_dir = 'upload/';
+  $tmp_file = $_FILES['fichier']['tmp_name'];
 
-    $content_dir = 'upload/';
+  if( !is_uploaded_file($tmp_file) )
+    exit("ERROR : Not found.");
 
-    $tmp_file = $_FILES['fichier']['tmp_name'];
+  if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['fichier']['name']))
+    exit('ERROR : Unidentified error occurred');
 
-    if( !is_uploaded_file($tmp_file) )
-    {
-        exit("ERROR : Not found.");
-    }
+  $type_file = $_FILES['fichier']['type'];
 
-    $type_file = $_FILES['fichier']['type'];
+  if (in_array(strtolower($type_file), array('jpg','jpeg','png','gif','bmp','zip','tar','tar.gz','tar.bz2')))
+    exit('ERROR : Filetype not compatible.');
 
-    if( !strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png') && !strstr($type_file, 'tar') && !strstr($type_file, 'gz') && !strstr($type_file, 'bz')  && !strstr($type_file, 'zip') )
-    {
-        exit("ERROR : Filetype not compatible.");
-    }
+/*  if( !strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png') && !strstr($type_file, 'tar') && !strstr($type_file, 'gz') && !strstr($type_file, 'bz')  && !strstr($type_file, 'zip') )
+    exit("ERROR : Filetype not compatible."); */
 
-		 srand ( (double) microtime() * 10000000 );
-		 $input = array ("a","1","b","2","c","3","d","4","e","5","f","6","g","7","h","8","i","9","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z");
-		 $rand_keys = array_rand ($input, 6);
-		 $car1 = $input[$rand_keys[0]];
-		 $car2 = $input[$rand_keys[1]];
-		 $car3 = $input[$rand_keys[2]];
-		 $car4 = $input[$rand_keys[3]];
-		 $car5 = $input[$rand_keys[4]];
-		 $car6 = $input[$rand_keys[5]];
-		 $pass = $car1.$car2.$car3.$car4.$car5.$car6;
+  $hash = substr(md5(md5($_FILES['fichier']['name']).mt_rand()) 0, 6);
+  $end_filename = '-'.$_FILES['fichier']['name'];
 
-		 $name_file = $pass."-".$_FILES['fichier']['name'];
+  while(file_exists($content_dir.$hash.$end_filename))
+    $hash = substr(md5(md5($hash).mt_rand()) 0, 6);
 
-    if( preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $name_file) )
-    {
-        exit("ERROR : Filetype not compatible.");
-    }
-    else 
-    {
+  if( !move_uploaded_file($tmp_file, $content_dir.$hash.$name_file) )
+    exit('ERROR: $content_dir not writable.');
 
-	    if( !move_uploaded_file($tmp_file, $content_dir . $name_file) )
-   	 {
-      	  exit("ERROR: $content_dir not writable.");
-    	 }
-
-
-		$ip = $_SERVER['REMOTE_ADDR'];
-	  	$date = date("d/m/Y");
-	  	$heure = date("H:i:s");
-	  	mysql_query("INSERT INTO BHIST_ct2_upload (fichier,pseudo,ip,heure,date) VALUES ('$name_file','$pseudo','$ip','$heure','$date') ") or die (mysql_error()); 
-
-		Header('Location: /contribution-file_".$ct_lang.".php');
-	 }
-
-
+  $ip = $_SERVER['REMOTE_ADDR'];
+  $date = date('d/m/Y');
+  $heure = date('H:i:s');
+  mysql_query('INSERT INTO BHIST_ct2_upload (fichier,pseudo,ip,heure,date) VALUES ("'.$name_file.'","'.$pseudo.'","'.$ip.'","'.$heure.'","'.$date.'") ') or die (mysql_error()); 
+  Header('Location: /contribution-file_'.$ct_lang.'.php');
 }
 else
-{
-	exit("ERROR : AUTHENTIFICATION.");
-}
+  exit('ERROR : AUTHENTIFICATION.');
 
 /*	
 srand ( (double) microtime() * 10000000 );

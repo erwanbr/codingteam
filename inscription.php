@@ -171,6 +171,7 @@ if ($redo == 'no')
 {
 if($TYPEDETRAITEMENT == "upload")
 	{
+	require_once("include/vignettes.inc.php");
 
 	$fichier = $_FILES['fichier']['type'];
 
