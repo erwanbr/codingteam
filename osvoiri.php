@@ -104,10 +104,17 @@ if (IsProjectAdmin()) { ?>
 <?php } 
 } else {
 
+if (IsProjectAdmin()) {
 echo '<h3>'.CODINGTEAM_PROJETLIBRE_138.'</h3>
 <p>'.CODINGTEAM_PROJETLIBRE_139.'</p>';
 
 echo '<p><i>'.CODINGTEAM_PROJETLIBRE_140.'</i></p>';
+} else {
+echo '<h3>'.CODINGTEAM_PROJETLIBRE_138.'</h3>
+<p>'.CODINGTEAM_PROJETLIBRE_139.'</p>';
+
+}
+
 }
 ?>
 

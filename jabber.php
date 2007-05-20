@@ -365,6 +365,14 @@ else
 <?php echo CODINGTEAM_DIVERS_9; ?>
 </p>
 
+<div style="float:right;margin:10px;width:200px;padding:10px;border:1px #8e8e8e dashed;background:#f0f0f0;">
+<?php echo CODINGTEAM_DIVERS_81; ?><br /><?php
+$contenu = file_get_contents("muclogs/stat.txt"); 
+$contenu_array = explode("\n",$contenu);
+echo '<br />'.CODINGTEAM_DIVERS_82.'<b>'.$contenu_array[0].'</b><br />'.CODINGTEAM_DIVERS_83.'<b>'.$contenu_array[1].'</b>';
+?>
+</div>
+
 <div style="margin:10px;width:400px;padding:10px;border:1px #8e8e8e dashed;background:#f0f0f0;">
 <?php echo CODINGTEAM_DIVERS_10; ?><b>codingteam.net</b>
 </div>

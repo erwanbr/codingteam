@@ -183,7 +183,7 @@ $na = mysql_num_rows(mysql_query("SELECT * FROM ct2_os_bug_closed WHERE idbug = 
 if ($na == 1) {
 echo "<span style='color:#ff0000;'><b>".CODINGTEAM_PROJETLIBRE_89."</b></span>";
 } else {
-if ($nb == 0) {
+if (mysql_num_rows(mysql_query("SELECT * FROM ct2_os_bug_reply WHERE idrep = '$id' ")) == 0) {
 echo "<span style='color:orange;'>".CODINGTEAM_PROJETLIBRE_90."</span>";
 } else {
 echo "<span style='color:green;'>".CODINGTEAM_PROJETLIBRE_91."</span>";
@@ -312,7 +312,7 @@ echo $JOUR."/".$MOIS."/".$ANNEE;
 <tr>
 <td style="padding-left:5px;width:715px;color:#505050;background:#ffffff;vertical-align:top;">
 <?php if(!IsLogged()) {
-echo"<p><i>".CODINGTEAM_PROJETLIBRE_97."</i></p>";
+echo"<p style=\"padding-left:10px;\"><i>".CODINGTEAM_PROJETLIBRE_97."</i></p>";
 } else {
 
 if ($na == 1) {

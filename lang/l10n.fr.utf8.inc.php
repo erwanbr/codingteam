@@ -527,6 +527,9 @@ define ('CODINGTEAM_DIVERS_77', "Si vous avez besoin d'utiliser une image ou un 
 define ('CODINGTEAM_DIVERS_78', "Modification non autorisée");
 define ('CODINGTEAM_DIVERS_79', "Développeurs");
 define ('CODINGTEAM_DIVERS_80', "Traducteurs");
+define ('CODINGTEAM_DIVERS_81', "Statistiques du serveur :");
+define ('CODINGTEAM_DIVERS_82', "Inscrits : ");
+define ('CODINGTEAM_DIVERS_83', "Connectés : ");
 
 define ('CODINGTEAM_FORUM_1', "Catégories");
 define ('CODINGTEAM_FORUM_2', "Sujets");

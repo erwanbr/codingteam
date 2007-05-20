@@ -55,10 +55,6 @@
 <ul>
 <li><a href="<?php echo $racine; ?>/profil,xbright_<?php echo $ct_lang; ?>.html">xbright (Erwan BRIAND)</a></li>
 </ul>
-<ul>
-<li><i><?php echo CODINGTEAM_PROJETLIBRE_191; ?></i></li>
-<li><a href="<?php echo $racine; ?>/profil,emixam_<?php echo $ct_lang; ?>.html">emixam (Maxime MARTINEAU)</a></li>
-</ul>
 <p>&nbsp;</p>
 
 <b><?php echo CODINGTEAM_DIVERS_80; ?></b>
@@ -70,6 +66,12 @@
 <li><a href="<?php echo $racine; ?>/profil,Enixos_<?php echo $ct_lang; ?>.html">Enixos (Benoit BATAILLE)</a><br /><i>en</i></li>
 </ul>
 <p>&nbsp;</p>
+<ul>
+<li><i><?php echo CODINGTEAM_PROJETLIBRE_191; ?></i></li>
+<li><a href="<?php echo $racine; ?>/profil,emixam_<?php echo $ct_lang; ?>.html">emixam (Maxime MARTINEAU)</a></li>
+<li><a href="<?php echo $racine; ?>/profil,sebseb01_<?php echo $ct_lang; ?>.html">sebseb01 (Sebastien PIGUET)</a></li>
+<li>elghinn (Anaël VERRIER)</li>
+</ul>
 <ul>
 <li><i><?php echo CODINGTEAM_DIVERS_6; ?><br /><a href="<?php echo $racine; ?>/members_<?php echo $ct_lang; ?>.php"><?php echo CODINGTEAM_DIVERS_7; ?></a></i></li>
 </ul>
