@@ -104,7 +104,7 @@ if (IsProjectAdmin())
 ?>
 				<p style="margin-left:15px;">
 <?php
-$stock = mysql_query("SELECT * FROM ct2_os_todo_v WHERE projet = '$code' GROUP BY version ORDER BY version DESC");
+$stock = mysql_query("SELECT * FROM ct2_os_todo_v WHERE projet = '$code' GROUP BY version ORDER BY version ASC");
 if (mysql_num_rows($stock) == 0) 
 {
 echo "<h3>".CODINGTEAM_PROJETLIBRE_131."</h3>";
@@ -251,10 +251,10 @@ echo "</p>";
 }
 else								///////// AFFICHAGE DE LA TODO LIST POUR LES VISITEURS
 {
-$stock = mysql_query("SELECT * FROM ct2_os_todo_v WHERE projet = '$code' GROUP BY version ORDER BY version DESC");
+$stock = mysql_query("SELECT * FROM ct2_os_todo_v WHERE projet = '$code' GROUP BY version ORDER BY version ASC");
 if (mysql_num_rows($stock) == 0) 
 {
-echo "<h3>".CODINGTEAM_PROJETLIBRE_131."</h3>";
+
 
 $abc=0;
 $select_lalala = mysql_query("SELECT * FROM ct2_os_todo WHERE projet = '$numero' ORDER BY etat ASC") or die (mysql_error());
@@ -287,8 +287,6 @@ $version[$u] = utf8_encode(htmlspecialchars($rz['version']));
 $u++;
 }
 
-
-echo "<h3>".CODINGTEAM_PROJETLIBRE_131."</h3>";
 
 $abc=0;
 $select_lalala = mysql_query("SELECT * FROM ct2_os_todo WHERE projet = '$numero' ORDER BY etat ASC") or die (mysql_error());
