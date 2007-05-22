@@ -186,7 +186,17 @@ echo "<span style='color:#ff0000;'><b>".CODINGTEAM_PROJETLIBRE_89."</b></span>";
 if (mysql_num_rows(mysql_query("SELECT * FROM ct2_os_bug_reply WHERE idrep = '$id' ")) == 0) {
 echo "<span style='color:orange;'>".CODINGTEAM_PROJETLIBRE_90."</span>";
 } else {
-echo "<span style='color:green;'>".CODINGTEAM_PROJETLIBRE_91."</span>";
+  $donc = 0;
+  $plopplop = mysql_query("SELECT * FROM ct2_os_bug_reply WHERE idrep = '$id' GROUP BY auteur ");
+  while($dcfinalstock = mysql_fetch_array($plopplop)) {
+    if ( CheckProjectAdmin($dcfinalstock['auteur']) ) {
+    		$donc ++; }
+  }
+  if($donc == 0) {
+   echo "<span style='color:orange;'>".CODINGTEAM_PROJETLIBRE_90."</span>";
+  } else {
+	echo "<span style='color:green;'>".CODINGTEAM_PROJETLIBRE_91."</span>";  
+  }
 } }
 ?></td>
 <td style="padding-left:5px;width:150px;font-weight:bold;color:#505050;background:#f4f4f4;"><?php echo CODINGTEAM_PROJETLIBRE_92; ?></td>
@@ -430,7 +440,17 @@ echo "<span style='color:#ff0000;'><b>".CODINGTEAM_PROJETLIBRE_89."</b></span>";
 if ($nb == 0) {
 echo "<span style='color:orange;'>".CODINGTEAM_PROJETLIBRE_90."</span>";
 } else {
-echo "<span style='color:green;'>".CODINGTEAM_PROJETLIBRE_91."</span>";
+  $donc = 0;
+  $plopplop = mysql_query("SELECT * FROM ct2_os_bug_reply WHERE idrep = '$id' GROUP BY auteur ");
+  while($dcfinalstock = mysql_fetch_array($plopplop)) {
+    if ( CheckProjectAdmin($dcfinalstock['auteur']) ) {
+    		$donc ++; }
+  }
+  if($donc == 0) {
+   echo "<span style='color:orange;'>".CODINGTEAM_PROJETLIBRE_90."</span>";
+  } else {
+	echo "<span style='color:green;'>".CODINGTEAM_PROJETLIBRE_91."</span>";  
+  }
 } }
 ?></td>
 <td style="background:<?php echo $couleur; ?>;padding-left:5px;border-right: 1px #8e8e8e dashed;width:100px;"><i><?php echo $nb; ?></i></td>

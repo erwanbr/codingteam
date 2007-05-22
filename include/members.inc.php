@@ -69,6 +69,20 @@ global $pseudo;
   }
 }
 
+ function CheckProjectAdmin ($psd) {
+global $numero;
+ 	$select = mysql_query("SELECT * FROM ct2_os WHERE id = '$numero' AND auteur = '$psd' ");
+ 	if (mysql_num_rows($select) == 1) {
+		Return TRUE;
+ 	} else {
+		$sa = mysql_query("SELECT * FROM ct2_os_team WHERE idprojet = '$numero' AND pseudo = '$psd' ");
+ 		if (mysql_num_rows($sa) == 1) {
+			$aa = mysql_fetch_array($sa);
+				Return TRUE;
+		}
+ 	}
+}
+
 
 /* Vérifie si le pseudo est administrateur */
  function IsAdmin ($psd) {

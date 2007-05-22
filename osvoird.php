@@ -107,7 +107,7 @@ echo "<p><i>" . CODINGTEAM_PROJETLIBRE_152 . "</i></p>";
 else
 {
 ?>
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-mod.html" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-mod_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <?php echo CODINGTEAM_PROJETLIBRE_145; ?> :<br />
 <textarea rows="1" cols="1" style="width:550px;height:400px;" name="description"><?php
@@ -221,7 +221,7 @@ else
 {
 ?>
 
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-e.html" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-e_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 Choisissez la langue :<br /><select name="lang" style="width:200px;">
 <?php
@@ -412,7 +412,7 @@ $i++;
  }
 if ($i == 0) { echo "<p><i>" . CODINGTEAM_PROJETLIBRE_156 . "</i></p>"; } else {
 ?>
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i.html" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <?php /* ?> <input type="hidden" name="lang" value="Français" /> <?php */ ?>
 <?php echo CODINGTEAM_PROJETLIBRE_157; ?> :<br /><select name="lang" style="width:200px;">
@@ -470,7 +470,7 @@ echo "<p><i>" . CODINGTEAM_PROJETLIBRE_159 . "</i></p>";
 else
 {
 ?>
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i.html" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <input type="hidden" name="lang" value="Français" />
 <?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:15px;" />&nbsp;&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_161; ?>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:15px;" /><br /><br />
@@ -556,7 +556,7 @@ while ($row = mysql_fetch_array($texteatraduire))
 {
 $langtextechaine = $row['lang'];
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
-?><form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=lang&texte=<?php echo $row['id']; ?>&id=<?php echo $idtouse; if(isset($_GET['page'])) { echo "&page=".$_GET['page']; } ?>" method="post" enctype="multipart/form-data" id="form" style="padding:5px;border:1px #8e8e8e solid;margin-bottom:15px;"><div style="background:<?php echo $couleur; ?>;margin:5px;padding-left:5px;padding-right:5px;padding-top:10px;padding-bottom:10px;">
+?><form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=lang&texte=<?php echo $row['id']; ?>&id=<?php echo $idtouse; if(isset($_GET['page'])) { echo "&page=".$_GET['page']; } ?>&ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form" style="padding:5px;border:1px #8e8e8e solid;margin-bottom:15px;"><div style="background:<?php echo $couleur; ?>;margin:5px;padding-left:5px;padding-right:5px;padding-top:10px;padding-bottom:10px;">
 <div style="width:35px;border-right:1px #8e8e8e dotted;font-weight:bold;float:left;margin-right:5px;"><?php echo $row['idtexteprojet']; ?></div>
 <span style="color:#ff0000;"><i><?php echo htmlspecialchars($row['texte']); ?></i></span>
 </div>
@@ -712,7 +712,7 @@ echo"<p><i>" . CODINGTEAM_PROJETLIBRE_174 . "</i></p>";
 
 }
 elseif (isset($_POST['nbtexte'])) { ?>
-<form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=add&nbtexte=<?php echo $_POST['nbtexte']; ?>&lang=<?php echo $_POST['lang']; ?>" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=add&nbtexte=<?php echo $_POST['nbtexte']; ?>&lang=<?php echo $_POST['lang']; ?>&ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
 <p><?php $a = 1; while ($a <= $_POST['nbtexte'] ) { ?>
 Texte n°<b><?php echo $a; ?></b> :<br /><input name="texte<?php echo $a; ?>" style="width:500px;"><br /><br />
 <?php $a++; } ?></p>
@@ -755,7 +755,7 @@ for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
 </p>
 </form>
 <?php } else { ?>
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-add.html" method="post" enctype="multipart/form-data" id="form">
+<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-add_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p><?php echo CODINGTEAM_PROJETLIBRE_177; ?><br /><select name="nbtexte" style="width:200px;">
 <?php $a = 1; while ($a <= 40 ) { ?>
 <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
