@@ -464,7 +464,9 @@ echo"</table><p>&nbsp;</p>";
 	if ($page>0) 
 		{
 		$precedent=$page-1;
-		echo "<a href='$racine/$code-bugs-$precedent.html'>".CODINGTEAM_PROJETLIBRE_41."</a> ";
+		echo "<a href='$racine/$code-bugs-$precedent";
+		if (isset($_GET['act'])) { echo "-".$_GET['act']; }
+		echo "_".$ct_lang.".html?text=".$text."'>".CODINGTEAM_PROJETLIBRE_41."</a> ";
 		}
 		$i=0;
 		$j=1;
@@ -474,7 +476,9 @@ echo"</table><p>&nbsp;</p>";
 			{
 			if($i!=$page)
 			{
-			echo" <a href='$racine/$code-bugs-$i.html'>$j</a> ";
+			echo" <a href='$racine/$code-bugs-$i";
+		if (isset($_GET['act'])) { echo "-".$_GET['act']; }
+		echo "_".$ct_lang.".html?text=".$text."'>$j</a> ";
 			}
 			else
 			{
@@ -486,7 +490,9 @@ echo"</table><p>&nbsp;</p>";
 	if($debut+$nb_membres_page<$nb_total) 
 		{
 		$suivant=$page+1;
-		echo " <a href='$racine/$code-bugs-$suivant.html'>".CODINGTEAM_PROJETLIBRE_42."</a>";
+		echo " <a href='$racine/$code-bugs-$suivant";
+		if (isset($_GET['act'])) { echo "-".$_GET['act']; }
+		echo "_".$ct_lang.".html?text=".$text."'>".CODINGTEAM_PROJETLIBRE_42."</a>";
 		}
 ?>
 <p>&nbsp;</p>

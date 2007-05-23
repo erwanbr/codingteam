@@ -334,7 +334,7 @@ define('CODINGTEAM_PROJETLIBRE_192', "Tous");
 define('CODINGTEAM_PROJETLIBRE_193', "Non confirmé");
 define('CODINGTEAM_PROJETLIBRE_194', "En cours");
 define('CODINGTEAM_PROJETLIBRE_195', "Demande de fonctionnalité");
-define('CODINGTEAM_PROJETLIBRE_196', "Besoin d'information");
+define('CODINGTEAM_PROJETLIBRE_196', "Besoin d'informations");
 define('CODINGTEAM_PROJETLIBRE_197', "Besoin de contributeurs");
 define('CODINGTEAM_PROJETLIBRE_198', "Besoin de tests");
 define('CODINGTEAM_PROJETLIBRE_199', "Résolu");
