@@ -20,14 +20,6 @@
 #
 # ***** END LICENSE BLOCK *****
 
-########
-##
-## Contributeurs pour ce fichier :
-##  Erwan Briand <xbright2005@gmail.com>
-##  Maxime MARTINEAU <emixam.agp@gmail.com>
-##
-########
-
 
  session_start();
  require(dirname(__FILE__).'/include/config.inc.php');
@@ -42,6 +34,35 @@ $numero = $mb['id'];
 $url = $mb['adresse'];
 
 $cadreonecat = "os";
+
+/////// Les tableaux, c'est bon, mangez en !
+$datareceived = $_GET['id'];
+	include('lang/languagelist.fr.utf8.inc.php');
+
+	$orig = $projects_language_list;
+
+
+for( $i=0; $i < sizeof($projects_language_list); $i++ ) {
+
+	$langid = $projects_language_list[$i];
+	
+	if($ct_lang == 'fr') {
+		$orig[$i] = $a[$i] = $projects_language_list[$i];
+	}
+	else {
+		$orig[$i] = $projects_language_list[$i];	
+	
+		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+
+		$a[$i] = $projects_language_list[$i];
+	}						
+}
+
+$langtouse = $orig[$datareceived];
+if ($ct_lang != 'fr') {
+	$langtodisplay = $a[$datareceived];
+}
+/////// Les tableaux, c'est bon, mangez en !
 
 $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODINGTEAM_GAUCHE_25;
  require(dirname(__FILE__).'/prepend.core.php'); ?>
@@ -533,7 +554,13 @@ if (IsProjectAdmin())
 <div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
 
 <p>&nbsp;</p>
-<h4><?php echo CODINGTEAM_PROJETLIBRE_168 . ' ' . $langtouse; ?></h4>
+<h4><?php 
+if ($ct_lang == 'fr') {
+	echo CODINGTEAM_PROJETLIBRE_168 . ' ' . $langtouse; 
+} else {
+	echo CODINGTEAM_PROJETLIBRE_168 . ' ' . $langtodisplay; 
+}
+?></h4>
 <p>&nbsp;</p>
 
 <?php
