@@ -62,12 +62,6 @@ echo $contents;  ?></a>
 
 	</div>
 
-<!-- <rdf:RDF xmlns="http://web.resource.org/cc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-	<Work rdf:about="">
-		<license rdf:resource="http://creativecommons.org/licenses/by/2.0/fr/" />
-	<dc:type rdf:resource="http://purl.org/dc/dcmitype/InteractiveResource" />
-	</Work>
-	<License rdf:about="http://creativecommons.org/licenses/by/2.0/fr/"><permits rdf:resource="http://web.resource.org/cc/Reproduction"/><permits rdf:resource="http://web.resource.org/cc/Distribution"/><requires rdf:resource="http://web.resource.org/cc/Notice"/><requires rdf:resource="http://web.resource.org/cc/Attribution"/><permits rdf:resource="http://web.resource.org/cc/DerivativeWorks"/></License></rdf:RDF> -->
 <?php /* ?>
 <script src="<?php if ( $_SERVER['HTTPS'] == "on") { ?>https://ssl.<?php } else { ?>http://www.<?php } ?>google-analytics.com/urchin.js" type="text/javascript">
 </script>
