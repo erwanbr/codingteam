@@ -390,6 +390,9 @@ $lang = $_POST['lang'];
 
 $rep="upload/";
    $savefile= $rep.$code.$numero.$_FILES['file']['name'];
+   if ($_FILES['file']['type'] != 'text/x-gettext-translation') {
+   	exit('Error.');
+   }
    $temp = $_FILES['file']['tmp_name'];
    if (move_uploaded_file($temp, $savefile))
 		{
@@ -398,36 +401,70 @@ $file = $code.$numero."".$_FILES['file']['name'];
 $avatar = "upload/".$file;
 
 ////
+if ($_POST['whattodo'] == '00') {
+	$option = 'msgid "';
+} else {
+	$option = 'msgstr "';
+}
 
 echo "<p>" . CODINGTEAM_PROJETLIBRE_154 . " :</p>";
 $Fnm = $avatar;
 if (file_exists($Fnm))
 {
+function get_text_from_line($num) {
+	global $Fnm;
+	$aval = get_file_line($Fnm,($num+1));
+	return $aval[0].$aval[1].$aval[2].$aval[3].$aval[4].$aval[5].$aval[6].$aval[7];
+}
+
 $tableau = file($Fnm);
-$i=0;
+$i=0; $l=0;
 while(list($cle,$val) = each($tableau))
  {
-if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
 
-if ($sep1 != "" && $sep2 != "") {
-$array=explode(stripslashes($sep1),$val); 
-$array2=explode(stripslashes($sep2),$array[1]);
-$texte = $array2[0];
-}
-elseif ($sep1 == "" && $sep2 == "") {
-$texte = $val;
-}
-elseif ($sep1 != "" && $sep2 == "") {
-$array=explode($sep1,$val);
-$texte = $array[1];
-}
-else {
-echo "<p><i>" . CODINGTEAM_PROJETLIBRE_155 . "</i></p>";
-}
+	if ($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6] == $option)
+	{
 
-if ($texte != "" && $texte != "\n")
+		if($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6].$val[7] == 'msgid ""')
+		{
+			
+			if(get_text_from_line($l) != 'msgstr "')
+			{
+				for($a=$l; $a<=($l+5); $a++)
+				{
+					if(get_text_from_line($a) != 'msgstr "') 
+					{
+						$texte[$i] = get_file_line($Fnm,$a+1);
+						$i++;
+					}
+				}
+			}
+			
+			
+		} else {
+			$texte[$i] = substr($val,7,strlen($val)-9);
+			$i++;
+		}
+
+		
+	}
+
+	elseif ($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6].$val[7] == $option)
+	{
+		$texte[$i] = $val;
+
+		$i++;
+	}
+
+$l++;
+ }
+
+for ($a=0; $a<=$i; $a++)
+ {
+if ($a & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
+if ($texte[$a] != "" && $texte[$a] != "\n")
   {
-echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$i."</b>&nbsp;&nbsp;".htmlspecialchars($texte)."</div>";
+echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$a."</b>&nbsp;&nbsp;".htmlspecialchars($texte[$a])."</div>";
 $i++;
   }
  }
@@ -473,7 +510,7 @@ for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
 <input type="hidden" name="sep1" value='<?php echo stripslashes($sep1); ?>' />
 <input type="hidden" name="sep2" value='<?php echo stripslashes($sep2); ?>' />
 <input type="hidden" name="avatar" value="<?php echo $avatar; ?>" />
-<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_158; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_164; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 <?php
@@ -494,22 +531,18 @@ else
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
 <input type="hidden" name="lang" value="Français" />
-<?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:15px;" />&nbsp;&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_161; ?>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:15px;" /><br /><br />
-<?php echo CODINGTEAM_PROJETLIBRE_162; ?> :<br /><input type="file" name="file" />
+<?php /* ?><?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:15px;" />&nbsp;&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_161; ?>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:15px;" /><br /><br /><?php */ ?>
+		<input type="hidden" name="sepa" value='msgid "' />
+		<input type="hidden" name="sepb" value='msgstr "' />
+<?php echo CODINGTEAM_PROJETLIBRE_162; ?> :<br /><input type="file" name="file" /><br />
+<br />Que voulez vous faire ?<br />
+<input type="radio" name="whattodo" value="0" id="00" checked="checked"><label for="00">Importer des textes à traduire (msgid)</label></input><br />
+<input type="radio" name="whattodo" value="1" id="01"><label for="01">Importer la traduction de ces textes (msgstr)</label></input>
 </p>
 <p>
-<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_163; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_164; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
-<p>&nbsp;</p>
-<p><b><?php echo CODINGTEAM_PROJETLIBRE_148; ?> :</b><br />
-Voici comment utiliser les séparateurs :
-</p>
-<ul>
-<li><?php echo CODINGTEAM_PROJETLIBRE_164; ?></li>
-<li><?php echo CODINGTEAM_PROJETLIBRE_165; ?></li>
-<li><?php echo CODINGTEAM_PROJETLIBRE_166; ?></li>
-</ul>
 <?php
 }
 ?>

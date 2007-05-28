@@ -42,4 +42,20 @@ function lit_xml($fichier,$item,$champs) {
       return $tmp3;
    }
 }
+
+/* Lit la ligne n d'un fichier */
+function get_file_line($fichier, $ligne)
+{
+	$id = fopen($fichier, 'r');
+
+	$i = 0; 
+   while(!feof($id))
+   {
+		$result[$i++]= fgets($id,4096);
+	}
+
+   fclose($id);
+   return $result[$ligne];
+}
+
 ?>
