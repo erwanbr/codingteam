@@ -56,5 +56,6 @@ $projects_codelang_list[27] = "XML";
 $projects_codelang_list[28] = "Lisp";
 $projects_codelang_list[29] = "Tcl";
 $projects_codelang_list[30] = "Tcl/Tk";
+$projects_codelang_list[4] = "XUL";
 
 ?>
