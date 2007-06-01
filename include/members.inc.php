@@ -27,6 +27,12 @@ if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
 	$stock = explode("-", $lecookie);
 	$lecooka = $stock[0];
 	$lecookb = $stock[1];
+	
+	if (!ereg("^([0-9]*)$" , $lecooka))
+		exit('Cookie Error.');
+		
+	if (!ereg("^([0-9a-z]{32})$" , $lecookb))
+		exit('Cookie Error.');
 
 	$req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
 	if (mysql_num_rows($req1MEMBERconnect) == 1)
