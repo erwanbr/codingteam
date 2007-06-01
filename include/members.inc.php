@@ -23,28 +23,38 @@
 /* Connexion automatique */
 if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
 {
-$lecookie = $HTTP_COOKIE_VARS['CTAutoConnectv3'];
-$stock = explode("-", $lecookie);
-$lecooka = $stock[0];
-$lecookb = $stock[1];
+	$lecookie = $HTTP_COOKIE_VARS['CTAutoConnectv3'];
+	$stock = explode("-", $lecookie);
+	$lecooka = $stock[0];
+	$lecookb = $stock[1];
 
-$req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
-$req1MCrow = mysql_fetch_array($req1MEMBERconnect);
-$cookiesort1 = $req1MCrow['passe'];
-$cookiesort2 = $req1MCrow['pseudo'];
+	$req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
+	if (mysql_num_rows($req1MEMBERconnect) == 1)
+	{
 
-/* Définition des variables de la session */
-$pa = $cookiesort1;
-$ps = $cookiesort2;
+		$req1MCrow = mysql_fetch_array($req1MEMBERconnect);
+		$cookiesort1 = $req1MCrow['passe'];
+		$cookiesort2 = $req1MCrow['pseudo'];
 
-$_SESSION['pseudo'] = $ps;
-$_SESSION['passe'] = $pa;
+		/* Définition des variables de la session */
+		$pa = $cookiesort1;
+		$ps = $cookiesort2;
+
+		$_SESSION['pseudo'] = $ps;
+		$_SESSION['passe'] = $pa;
+	}
+	else {
+		exit('Cookie Error.');
+	}
 }
 
-/* Récupération des variables de session */
-@$pseudo=addslashes(htmlentities($_SESSION['pseudo']));
-@$passe=addslashes(htmlentities($_SESSION['passe']));
-
+/* Récupération des variables de session */ 
+if(empty($_SESSION['pseudo'])) {
+	$pseudo=addslashes(htmlentities($_SESSION['pseudo']));
+}
+if(empty($_SESSION['passe'])) {
+	$passe=addslashes(htmlentities($_SESSION['passe']));
+}
 
 /* Vérifie si le pseudo est administrateur du projet */
  function IsProjectAdmin () {
@@ -118,11 +128,17 @@ global $numero;
 
 /* Vérifie si l'utilisateur est connecté */
  function IsLogged () {
-	if(!isset($_SESSION['pseudo']) || !isset($_SESSION['passe']))
+	if(empty($_SESSION['pseudo']) || empty($_SESSION['passe']))
 	{
 		Return FALSE;
 	} else {
-		Return TRUE;
+		$rt = mysql_query("SELECT * FROM member WHERE passe = '".$_SESSION['passe']."' AND pseudo = '".$_SESSION['pseudo']."' LIMIT 1");
+		if (mysql_num_rows($rt) == 1)
+		{
+			Return TRUE;
+		} else {
+			Return FALSE;
+		}
 	} 
  }
 

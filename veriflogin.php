@@ -56,25 +56,25 @@ $_SESSION['passe'] = $passem;
 
 if(isset($_POST['autoconnect']))
 {
-/* Suppression anciens cookies */
-if(isset($HTTP_COOKIE_VARS['CTAutoConnect']))
-{
-setcookie("CTAutoConnect","",0,"/","",0);
-}
-if(isset($HTTP_COOKIE_VARS['CTAutoConnectv2']))
-{
-setcookie("CTAutoConnectv2","",0,"/","",0);
-}
+	/* Suppression anciens cookies */
+	if(isset($HTTP_COOKIE_VARS['CTAutoConnect']))
+	{
+		setcookie("CTAutoConnect","",0,"/","",0);
+	}
+	if(isset($HTTP_COOKIE_VARS['CTAutoConnectv2']))
+	{
+		setcookie("CTAutoConnectv2","",0,"/","",0);
+	}
 
-/* Connexion automatique */
-if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-{
-$req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE pseudo = '$pseudom' LIMIT 1");
-$req1MCrow = mysql_fetch_array($req1MEMBERconnect);
-$valeur = $req1MCrow['id']."-".$req1MCrow['passe'];
-$duree = time()+365*24*60*60;
-setcookie("CTAutoConnectv3",$valeur,$duree,"/");   
-} 
+	/* Connexion automatique */
+	if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
+	{
+		$req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE pseudo = '$pseudom' LIMIT 1");
+		$req1MCrow = mysql_fetch_array($req1MEMBERconnect);
+		$valeur = $req1MCrow['id']."-".$req1MCrow['passe'];
+		$duree = time()+365*24*60*60;
+		setcookie("CTAutoConnectv3",$valeur,$duree,"/");   
+	} 
 }
 
 header("Location: index_".$ct_lang.".php");
