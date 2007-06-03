@@ -55,10 +55,10 @@ if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
 }
 
 /* Récupération des variables de session */ 
-if(empty($_SESSION['pseudo'])) {
+if(!empty($_SESSION['pseudo'])) {
 	$pseudo=addslashes(htmlentities($_SESSION['pseudo']));
 }
-if(empty($_SESSION['passe'])) {
+if(!empty($_SESSION['passe'])) {
 	$passe=addslashes(htmlentities($_SESSION['passe']));
 }
 

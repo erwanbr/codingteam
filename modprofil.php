@@ -111,6 +111,7 @@ $prenom = $row['prenom'];
 $nom = $row['nom'];
 $prenom = $row['prenom'];
 $email = $row['email'];
+$jid = $row['jid']; 
 $url = $row['url'];
 $signature = $row['signature'];
 $description = $row['description'];
@@ -211,6 +212,7 @@ echo"</select><br />";
 <br />&nbsp;<?php echo CODINGTEAM_INSCRIPTION_25; ?><br />&nbsp<input type="text" name="nom" class="input2" value="<?php echo $nom; ?>" style="width:250px;" /><br />
 <br />&nbsp;<?php echo CODINGTEAM_INSCRIPTION_26; ?><br />&nbsp<input type="text" name="prenom" class="input2" value="<?php echo $prenom; ?>" style="width:250px;" /><br />
 <br />&nbsp;<?php echo CODINGTEAM_INSCRIPTION_27; ?><br />&nbsp<input type="text" name="email" class="input2" value="<?php echo $email; ?>" style="width:250px;" /><br />
+<br />&nbsp;<?php echo CODINGTEAM_INSCRIPTION_42; ?><br />&nbsp<input type="text" name="jid" class="input2" value="<?php echo $jid; ?>" style="width:250px;" /><br />  
 <br />&nbsp;<?php echo CODINGTEAM_MEMBER_54; ?><br />&nbsp<input type="text" name="url1" value="<?php echo $url; ?>" style="width:250px;" /><br />
 <br />&nbsp;<?php echo CODINGTEAM_MEMBER_55; ?><br />&nbsp<input type="text" name="ville" value="<?php echo $ville; ?>" style="width:250px;" /><br />
 <br />&nbsp;<?php echo CODINGTEAM_MEMBER_56; ?><br />&nbsp<input type="text" name="pays" value="<?php echo $pays; ?>" style="width:250px;" /><br />

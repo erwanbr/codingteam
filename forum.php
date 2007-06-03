@@ -41,140 +41,94 @@
 <?php
 
 function ObtainLastPost($cattosearch) {
-$select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ORDER BY id DESC LIMIT 1") or die (mysql_error());
-if (mysql_num_rows($select_rep) != "0") {
-while ($row = mysql_fetch_array($select_rep)) { $author = $row['auteur']; } }
-return $author;
+  $select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ORDER BY id DESC LIMIT 1") or die (mysql_error());
+  if (mysql_num_rows($select_rep) != "0") {
+    while ($row = mysql_fetch_array($select_rep)) { $author = $row['auteur']; } }
+  return $author;
 }
 
 function ObtainNbPost($cattosearch) {
-$select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
-$nbrep = mysql_num_rows($select_rep);
+  $select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
+  $nbrep = mysql_num_rows($select_rep);
 
-$total = 0;
+  $total = 0;
 
-$sel = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
-$i=0;
-//$totalpages[0]=$nbrep;
-$totalpages[0]=0;
-while($rara = mysql_fetch_array($sel))
-{
-$i++;
+  $sel = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
+  $i=0;
+  //$totalpages[0]=$nbrep;
+  $totalpages[0]=0;
+  while($rara = mysql_fetch_array($sel))
+  {
+    $i++;
 
-$ide = $rara['id'];
-$sele = mysql_query("SELECT * FROM forum_commentaire WHERE sujet='$ide' ");
-$raz = mysql_num_rows($sele);
-$totalpages[$i] = $raz;
+    $ide = $rara['id'];
+    $sele = mysql_query("SELECT * FROM forum_commentaire WHERE sujet='$ide' ");
+    $raz = mysql_num_rows($sele);
+    $totalpages[$i] = $raz;
 
-if($totalpages[$i] == "") { $totalpages[$i]=0; }
+    if($totalpages[$i] == "") { $totalpages[$i]=0; }
 
-$total = $total + $totalpages[$i];
-}
-$total = $total + $nbrep;
-return $total;
+    $total = $total + $totalpages[$i];
+  }
+  $total = $total + $nbrep;
+  return $total;
 }
 
 function ObtainNbSubject($cattosearch) {
-$select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
-return $nbrep = mysql_num_rows($select_rep);
+  $select_rep = mysql_query("SELECT * FROM forum_sujet WHERE cat='$cattosearch' ") or die (mysql_error());
+  return $nbrep = mysql_num_rows($select_rep);
 }
 
+function AfficheLigneForum($nom, $titre, $desc, $ct_lang) {
+static $bgcolor = "#f0f0f0";
+if ($bgcolor == "#ffffff")
+  $bgcolor = "#f0f0f0";
+else
+  $bgcolor = "#ffffff";
 ?>
-
 <tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#ffffff;padding:5px;"><a href="<?php echo $racine; ?>/forum,news_<?php echo $ct_lang; ?>.html"><?php echo CODINGTEAM_FORUM_5; ?></a><br />
-<i><?php echo CODINGTEAM_FORUM_6; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$a = ObtainNbSubject("news");
-echo $a;
+<td style="width:350px;border-right:1px #8e8e8e dotted;background:<?php echo $bgcolor; ?>;padding:5px;"><a href="<?php echo $racine; ?>/forum,<?php echo $nom; ?>_<?php echo $ct_lang; ?>.html"><?php echo $titre; ?></a><br />
+<i><?php echo $desc; ?></i></td>
+<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background: <?php echo $bgcolor;?>;"><b><?php
+echo $nbSubject = ObtainNbSubject($nom);
+
 ?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$b = ObtainNbPost("news");
-echo $b;
-$z1 = $a + $b;
+<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:<?php echo $bgcolor;?>;"><b><?php
+echo $nbPost = ObtainNbPost($nom);
 ?></b></td>
-<td style="width:150px;padding-left:15px;background:#ffffff;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("news")."_".$ct_lang.".html\">".ObtainLastPost("news")."</a>";
+<td style="width:150px;padding-left:15px;background:<?php echo $bgcolor;?>;"><?php
+$lastPost = ObtainLastPost($nom);
+echo "<a href=\"".$racine."/profil,".$lastPost."_".$ct_lang.".html\">".$lastPost."</a>";
 ?></td>
 </tr>
 
-<tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#f0f0f0;padding:5px;"><a href="<?php echo $racine; ?>/forum,libre_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo CODINGTEAM_FORUM_7; ?></a><br />
-<i><?php echo CODINGTEAM_FORUM_8; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$a2 = ObtainNbSubject("libre");
-echo $a2;
-?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$b2 = ObtainNbPost("libre");
-echo $b2;
-$z2 = $z1 + $a2 + $b2;
-?></b></td>
-<td style="width:150px;padding-left:15px;background:#f0f0f0;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("libre")."_".$ct_lang.".html\" style=\"background:#f0f0f0;\">".ObtainLastPost("libre")."</a>";
-?></td>
-</tr>
-
-<tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#ffffff;padding:5px;"><a href="<?php echo $racine; ?>/forum,programmation_<?php echo $ct_lang; ?>.html"><?php echo CODINGTEAM_FORUM_9; ?></a><br />
-<i><?php echo CODINGTEAM_FORUM_10; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$a3 = ObtainNbSubject("programmation");
-echo $a3;
-?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$b3 = ObtainNbPost("programmation");
-echo $b3;
-$z3 = $z2 + $a3 + $b3;
-?></b></td>
-<td style="width:150px;padding-left:15px;background:#ffffff;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("programmation")."_".$ct_lang.".html\">".ObtainLastPost("programmation")."</a>";
-?></td>
-</tr>
-
-<?php $z4 = $z3; ?>
-
-<tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#f0f0f0;padding:5px;"><a href="<?php echo $racine; ?>/forum,projets_<?php echo $ct_lang; ?>.html"><?php echo CODINGTEAM_FORUM_11; ?></a><br />
-<i><?php echo CODINGTEAM_FORUM_12; ?></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$a5 = ObtainNbSubject("projets");
-echo $a5;
-?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#f0f0f0;"><b><?php
-$b5 = ObtainNbPost("projets");
-echo $b5;
-$z5 = $z4 + $a5 + $b5;
-?></b></td>
-<td style="width:150px;padding-left:15px;background:#f0f0f0;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("projets")."_".$ct_lang.".html\">".ObtainLastPost("projets")."</a>";
-?></td>
-</tr>
-
-<?php $z6 = $z5; ?>
-
-<tr>
-<td style="width:350px;border-right:1px #8e8e8e dotted;background:#ffffff;padding:5px;"><a href="<?php echo $racine; ?>/forum,ubunture_<?php echo $ct_lang; ?>.html">Ubuntu Réunion</a><br />
-<i><a href="http://www.ubuntu-re.org">http://www.ubuntu-re.org</a></i></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$a7 = ObtainNbSubject("ubunture");
-echo $a7;
-?></b></td>
-<td style="width:100px;border-right:1px #8e8e8e dotted;padding-left:15px;background:#ffffff;"><b><?php
-$b7 = ObtainNbPost("ubunture");
-echo $b7;
-$z7 = $z6 + $a7 + $b7;
-?></b></td>
-<td style="width:150px;padding-left:15px;background:#ffffff;"><?php
-echo "<a href=\"".$racine."/profil,".ObtainLastPost("ubunture")."_".$ct_lang.".html\">".ObtainLastPost("ubunture")."</a>";
-?></td>
-</tr>
+<?php
+return array($nbSubject, $nbPost);
+}
+$totalSubjects = 0;
+$totalPosts = 0;
+$ret = AfficheLigneForum("news", CODINGTEAM_FORUM_5, CODINGTEAM_FORUM_6, $ct_lang);
+$totalSubjects += $ret[0];
+$totalPosts += $ret[1];
+$ret = AfficheLigneForum("libre", CODINGTEAM_FORUM_7, CODINGTEAM_FORUM_8, $ct_lang);
+$totalSubjects += $ret[0];
+$totalPosts += $ret[1];
+$ret = AfficheLigneForum("programmation", CODINGTEAM_FORUM_9, CODINGTEAM_FORUM_10, $ct_lang);
+$totalSubjects += $ret[0];
+$totalPosts += $ret[1];
+$ret = AfficheLigneForum("projets", CODINGTEAM_FORUM_11, CODINGTEAM_FORUM_12, $ct_lang);
+$totalSubjects += $ret[0];
+$totalPosts += $ret[1];
+$ret = AfficheLigneForum("ubunture", "Ubuntu Réunion", '<a href="http://www.ubuntu-re.org">http://www.ubuntu-re.org</a>', $ct_lang);
+$totalSubjects += $ret[0];
+$totalPosts += $ret[1];
+?>
 
 </table>
 
 <p style="border-top:1px #8e8e8e dashed;padding-left:5px;margin-right:15px;">
-<?php echo CODINGTEAM_FORUM_15; ?><b><?php echo $a + $a1 + $a2 + $a3 + $a4 + $a5 + $a6 + $a7; ?></b><br />
-<?php echo CODINGTEAM_FORUM_16; ?><b><?php echo $z7; ?></b>
+<?php echo CODINGTEAM_FORUM_15; ?><b><?php echo $totalSubjects; ?></b><br />
+<?php echo CODINGTEAM_FORUM_16; ?><b><?php echo $totalPosts; ?></b>
 </p>
 
 <?php require(dirname(__FILE__).'/append.core.php'); ?>

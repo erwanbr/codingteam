@@ -34,6 +34,7 @@ $idtomodif = $row['id'];
 $nom=addslashes($_POST['nom']);
 $prenom=addslashes($_POST['prenom']);
 $email=addslashes($_POST['email']);
+$jid=addslashes($_POST['jid']);
 $url1=addslashes($_POST['url1']);
 $ville=addslashes($_POST['ville']);
 $pays=addslashes($_POST['pays']);
@@ -41,7 +42,7 @@ $description=harmonise_magic_quotes_gpc(addslashes($_POST['description']));
 $signature=harmonise_magic_quotes_gpc(addslashes($_POST['signature']));
 $what=addslashes($_POST['what']);
 
-mysql_query("UPDATE member SET prenom='$prenom', nom='$nom', heureins='$heure', dateins='$date', email='$email', url='$url1', signature='$signature', description='$description', sexe='$what', ville='$ville', pays='$pays', niveau='$niveautomodif' WHERE id='$idtomodif'") or die (mysql_error()); 
+mysql_query("UPDATE member SET prenom='$prenom', nom='$nom', heureins='$heure', dateins='$date', email='$email', jid='$jid', url='$url1', signature='$signature', description='$description', sexe='$what', ville='$ville', pays='$pays', niveau='$niveautomodif' WHERE id='$idtomodif'") or die (mysql_error()); 
 
 Header("Location: modprofil_".$ct_lang.".php");
 ?>

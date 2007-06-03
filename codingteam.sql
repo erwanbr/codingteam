@@ -440,6 +440,7 @@ CREATE TABLE `member` (
   `heureins` text NOT NULL,
   `dateins` text NOT NULL,
   `email` text NOT NULL,
+  `jid` text NOT NULL, 
   `url` text NOT NULL,
   `avatar` text NOT NULL,
   `signature` text NOT NULL,

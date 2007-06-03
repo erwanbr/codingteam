@@ -387,6 +387,7 @@ define ('CODINGTEAM_INSCRIPTION_38', "Bienvenue sur CodingTeam, ");
 define ('CODINGTEAM_INSCRIPTION_39', "Pour rappel, votre mot de passe est ");
 define ('CODINGTEAM_INSCRIPTION_40', "Votre inscription à CodingTeam.");
 define ('CODINGTEAM_INSCRIPTION_41', "Inscription");
+define ('CODINGTEAM_INSCRIPTION_42', "Votre adresse Jabber :"); 
 
 define ('CODINGTEAM_MEMBER_1', "Rappel du mot de passe");
 define ('CODINGTEAM_MEMBER_2', "Rappel et/ou modification du mot de passe !");
@@ -446,6 +447,7 @@ define ('CODINGTEAM_MEMBER_55', "Votre ville :");
 define ('CODINGTEAM_MEMBER_56', "Votre pays :");
 define ('CODINGTEAM_MEMBER_57', "Votre description (visible sur votre profil) :");
 define ('CODINGTEAM_MEMBER_58', "Votre signature (à la fin de vos messages sur le forum) :");
+define ('CODINGTEAM_MEMBER_59', "Jabber :"); 
 
 define ('CODINGTEAM_DIVERS_1', "Plusieurs personnes gravitent autour du projet CodingTeam et permettent son développement.");
 define ('CODINGTEAM_DIVERS_2', "Maintien du site");

@@ -324,6 +324,7 @@ define ('CODINGTEAM_INSCRIPTION_38', "Welcome on CodingTeam, ");
 define ('CODINGTEAM_INSCRIPTION_39', "For remind, your password is ");
 define ('CODINGTEAM_INSCRIPTION_40', "Your registration at CodingTeam.");
 define ('CODINGTEAM_INSCRIPTION_41', "Sign in");
+define ('CODINGTEAM_INSCRIPTION_42', "Your Jabber adress :")
 
 define ('CODINGTEAM_MEMBER_1', "Password reminder");
 define ('CODINGTEAM_MEMBER_2', "Reminder and/or modification of your password !");

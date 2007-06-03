@@ -51,6 +51,7 @@ $prenom = $row['prenom'];
 $heureins = $row['heureins'];
 $dateins = $row['dateins'];
 $email = $row['email'];
+$jid = $row['jid'];
 $url = $row['url'];
 $avatar = $row['avatar'];
 $description = $row['description'];
@@ -111,6 +112,32 @@ echo "</font></b>";
 }
 ?>
 
+<?php  
+if (!empty($jid)) {  
+ 	 
+$fp=@fopen('http://presence.jabberfr.org/'.md5($jid).'/text-'.$ct_lang.'.txt','r');  
+ 
+$contenu = '';  
+while(!feof($fp)) {  
+$contenu .= fgets($fp,1024);  
+}  
+ 	 
+$fp2=@fopen('http://presence.jabberfr.org/'.md5($jid).'/message.txt','r');  
+$contenu2 = '';  
+while(!feof($fp2)) {  
+$contenu2 .= fgets($fp2,1024);  
+}  
+ 	 
+if ($contenu != '') {  
+	echo '<p><b><?php echo CODINGTEAM_MEMBER_59; ?></b><br />';
+ 	echo '<img src="http://presence.jabberfr.org/'.md5($jid).'/image.png"/>';  
+ 	echo $contenu.'<br /><i>'.$contenu2.'</i>';
+ 	echo '</p>';  
+}  
+ 	 
+}  
+?>    
+
 <p>&nbsp;</p>
 <h2><?php echo CODINGTEAM_MEMBER_30; ?></h2>
 
@@ -143,8 +170,12 @@ echo $TOTAL;
 <?php echo CODINGTEAM_MEMBER_40; ?><b><?php $m3 = mysql_num_rows(mysql_query("SELECT id FROM ct2_os_wiki WHERE auteur = '$pseudom' ")); echo $m3; ?></b><br />
 <?php echo CODINGTEAM_MEMBER_41; ?><b><?php
 $TOTAL = mysql_num_rows(mysql_query("SELECT id FROM ct2_os_bug")) + mysql_num_rows(mysql_query("SELECT id FROM ct2_os_com")) + mysql_num_rows(mysql_query("SELECT id FROM ct2_os_trad_prop")) + mysql_num_rows(mysql_query("SELECT id FROM ct2_os_wiki"));
+if ($TOTAL != 0) {  
 $calcul = ( $m1 + $m2 + $m3 + $m4 ) / $TOTAL * 100;
 echo number_format($calcul,2);
+} else {  
+echo $TOTAL;  
+}  
 ?>%</b>
 </td>
 </tr>

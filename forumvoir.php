@@ -42,6 +42,7 @@ $message = $row['message'];
 
 $msque = mysql_query("SELECT * FROM member WHERE pseudo = '$auteur' ") or die (mysql_error());
 $arrq = mysql_fetch_array($msque);
+$jid = $arrq['jid']; 
 $tvatar = $arrq['avatar'];
 $niveau = $arrq['niveau'];
 
@@ -126,6 +127,7 @@ echo "<b>".$auteur."</b><br /><i>".CODINGTEAM_FORUM_24."</i>";
 }
 else
 {
+  if (!empty($jid)) echo '<img src="http://presence.jabberfr.org/'.md5($jid).'/image.png"/> ';
 ?><a href="<?php echo $racine; ?>/profil,<?php echo $auteur; ?>_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo $auteur; ?></a><br />
 <p style="text-align:center;"><a href="<?php echo(str_replace('../','',$racine."/".$tvatar)); ?>"><img src='<?php echo(str_replace('../','',$forlink.$tvatar)); ?>' style="width:100px;border:0px;" alt="avatar" /></a><br /><b><?php 
 
@@ -192,15 +194,17 @@ $rowsssm = mysql_fetch_array($mysqlrecm);
 $niveau = $rowsssm['niveau'];
 $signm = bb_parse(utf8_decode($rowsssm['signature']));
 $avatarm = $rowsssm['avatar'];
+$jidm = $rowsssm['jid'];
 ?>
 <table><tr>
 <td style="width:130px;background-color:#f0f0f0;vertical-align:top;height:200px;"><?php
-if(mysql_num_rows(mysql_query("SELECT pseudo FROM member WHERE pseudo = '$auteurm' LIMIT 1")) == 0)
+if(mysql_num_rows($mysqlrecm) == 0)
 {
 echo "<b>".$auteurm."</b><br /><i>".CODINGTEAM_FORUM_24."</i>";
 }
 else
 {
+  if (!empty($jidm)) echo '<img src="http://presence.jabberfr.org/'.md5($jidm).'/image.png"/> ';
 ?><a href="<?php echo $racine; ?>/profil,<?php echo $auteurm; ?>_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo $auteurm; ?></a><br />
 <p style="text-align:center;"><a href="<?php echo(str_replace('../','',$racine."/".$avatarm)); ?>"><img src='<?php echo(str_replace('../','',$forlink.$avatarm)); ?>' style="width:100px;border:0px;" alt="avatar" /></a><br /><b><?php
 

@@ -51,11 +51,8 @@ $projects_codelang_list[22] = "TI-Basic";
 $projects_codelang_list[23] = "VisualBasic";
 $projects_codelang_list[24] = "VB.net";
 $projects_codelang_list[25] = "VisualFoxPro";
-$projects_codelang_list[26] = "xHTML";
-$projects_codelang_list[27] = "XML";
-$projects_codelang_list[28] = "Lisp";
-$projects_codelang_list[29] = "Tcl";
-$projects_codelang_list[30] = "Tcl/Tk";
-$projects_codelang_list[4] = "XUL";
+$projects_codelang_list[26] = "Lisp";  
+$projects_codelang_list[27] = "Tcl";  
+$projects_codelang_list[28] = "XUL";  
 
 ?>
