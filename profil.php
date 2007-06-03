@@ -129,8 +129,8 @@ $contenu2 .= fgets($fp2,1024);
 }  
  	 
 if ($contenu != '') {  
-	echo '<p><b><?php echo CODINGTEAM_MEMBER_59; ?></b><br />';
- 	echo '<img src="http://presence.jabberfr.org/'.md5($jid).'/image.png"/>';  
+	echo '<p><a href="xmpp:'.$jid.'" style="font-weight:bold;">'.CODINGTEAM_MEMBER_59.'</a><br />';
+ 	echo '<img src="http://presence.jabberfr.org/'.md5($jid).'/image.png"/ style="float:left;margin-right:10px;">';  
  	echo $contenu.'<br /><i>'.$contenu2.'</i>';
  	echo '</p>';  
 }  

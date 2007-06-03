@@ -71,6 +71,7 @@
 <li><a href="<?php echo $racine; ?>/profil,emixam_<?php echo $ct_lang; ?>.html">emixam (Maxime MARTINEAU)</a></li>
 <li><a href="<?php echo $racine; ?>/profil,sebseb01_<?php echo $ct_lang; ?>.html">sebseb01 (Sebastien PIGUET)</a></li>
 <li>elghinn (Anaël VERRIER)</li>
+<li>omega (Grégoire MENUEL)</li>
 </ul>
 <ul>
 <li><i><?php echo CODINGTEAM_DIVERS_6; ?><br /><a href="<?php echo $racine; ?>/members_<?php echo $ct_lang; ?>.php"><?php echo CODINGTEAM_DIVERS_7; ?></a></i></li>

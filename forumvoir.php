@@ -127,7 +127,7 @@ echo "<b>".$auteur."</b><br /><i>".CODINGTEAM_FORUM_24."</i>";
 }
 else
 {
-  if (!empty($jid)) echo '<img src="http://presence.jabberfr.org/'.md5($jid).'/image.png"/> ';
+  if (!empty($jid)) echo '<a href="xmpp:'.$jid.'"><img src="http://presence.jabberfr.org/'.md5($jid).'/image.png" style="border:0px;" /></a> ';
 ?><a href="<?php echo $racine; ?>/profil,<?php echo $auteur; ?>_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo $auteur; ?></a><br />
 <p style="text-align:center;"><a href="<?php echo(str_replace('../','',$racine."/".$tvatar)); ?>"><img src='<?php echo(str_replace('../','',$forlink.$tvatar)); ?>' style="width:100px;border:0px;" alt="avatar" /></a><br /><b><?php 
 
@@ -204,7 +204,8 @@ echo "<b>".$auteurm."</b><br /><i>".CODINGTEAM_FORUM_24."</i>";
 }
 else
 {
-  if (!empty($jidm)) echo '<img src="http://presence.jabberfr.org/'.md5($jidm).'/image.png"/> ';
+
+  if (!empty($jidm)) echo '<a href="xmpp:'.$jidm.'"><img src="http://presence.jabberfr.org/'.md5($jidm).'/image.png" style="border:0px;" /></a> ';
 ?><a href="<?php echo $racine; ?>/profil,<?php echo $auteurm; ?>_<?php echo $ct_lang; ?>.html" style="background:#f0f0f0;"><?php echo $auteurm; ?></a><br />
 <p style="text-align:center;"><a href="<?php echo(str_replace('../','',$racine."/".$avatarm)); ?>"><img src='<?php echo(str_replace('../','',$forlink.$avatarm)); ?>' style="width:100px;border:0px;" alt="avatar" /></a><br /><b><?php
 
