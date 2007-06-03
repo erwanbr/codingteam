@@ -466,6 +466,9 @@ define ('CODINGTEAM_DIVERS_77', "If you need to use a picture or a visual in you
 define ('CODINGTEAM_DIVERS_78', "Unauthorized modification");
 define ('CODINGTEAM_DIVERS_79', "Developpers");
 define ('CODINGTEAM_DIVERS_80', "Translators");
+define ('CODINGTEAM_DIVERS_81', "Statistiques du serveur :");
+define ('CODINGTEAM_DIVERS_82', "Inscrits : ");
+define ('CODINGTEAM_DIVERS_83', "Connectés : ");
 
 define ('CODINGTEAM_FORUM_1', "Categories");
 define ('CODINGTEAM_FORUM_2', "Threads");

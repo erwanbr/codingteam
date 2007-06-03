@@ -103,7 +103,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 <p>&nbsp;</p>
 
 <?php
-$newsite2 = mysql_query("SELECT * FROM ct2_os_bin WHERE projet = '$numero' GROUP BY version ORDER BY version DESC") or die (mysql_error());
+$newsite2 = mysql_query("SELECT * FROM ct2_os_bin WHERE projet = '$numero' GROUP BY version ORDER BY id DESC") or die (mysql_error());
 while ($row2 = mysql_fetch_array($newsite2))
 {
 $idtosearch=$row2['version'];

@@ -29,11 +29,16 @@ require('include/members.inc.php');
  
 if (IsProjectAdmin()) {
  
- /* $suppr = mysql_query("SELECT img FROM ct2_os_screen WHERE id = '$num' AND projet =  '$numero' ");
+ $suppr = mysql_query("SELECT img FROM ct2_os_screen WHERE id = '$num' AND projet =  '$numero' ");
  $row = mysql_fetch_array($suppr);
- if(file_exists($row['img'])) {
- 	unlink($row['img']);
- } */
+ 
+ $img = explode($racine, $row['img']);
+ $img2 = explode($racineconflit, $row['img']);
+ if (file_exists(dirname(__FILE__).'/'.$img[1]) && !empty($img[1])) {
+ 	unlink(dirname(__FILE__).'/'.$img[1]);
+ } elseif (file_exists(dirname(__FILE__).'/'.$img2[1]) && !empty($img2[1])) {
+ 	unlink(dirname(__FILE__).'/'.$img2[1]);
+ }
  
  mysql_query("DELETE FROM ct2_os_screen WHERE id = '$num' AND projet =  '$numero' ");
  

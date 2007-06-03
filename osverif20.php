@@ -23,76 +23,129 @@ session_start();
 require_once("include/config.inc.php");
 require_once("include/members.inc.php");
 
-if (IsLogged() && IsAdmin ($pseudo)) {
+if (IsLogged() && IsAdmin($pseudo)) {
 
 	$projet = $_GET['id'];
-		
-	$req = mysql_query("SELECT id FROM ct2_os WHERE id = '$projet' LIMIT 1");
-	if (mysql_num_rows($req) == 1)
-	{
-
-		// Suppression du projet 
-		mysql_query("DELETE FROM ct2_os WHERE id = '$projet' LIMIT 1") or die( mysql_error() );
-	
-		// Suppression des actualités
-		mysql_query("DELETE FROM ct2_os_actu WHERE projet = '$projet' ") or die( mysql_error() );
-	
-		// Suppression des téléchargements (nombre)
-		
-		// SUPPRESSION DES FICHIERS UPLOADéS AVEC 
-	
-		// Suppression des bugs (fermés, réponses)
-		$delete = mysql_query("SELECT id FROM ct2_os_bug WHERE projet = '$projet' ") or die( mysql_error() );
-		where($row = mysql_fetch_array($delete)
-		{
-			mysql_query("DELETE FROM ct2_os_bug_closed WHERE idbug = '".$row['id']."' ") or die( mysql_error() );
-			mysql_query("DELETE FROM ct2_os_bug_reply WHERE idrep = '".$row['id']."' ") or die( mysql_error() );
-		}
-		mysql_query("DELETE FROM ct2_os_bug WHERE projet = '$projet' ") or die( mysql_error() );	
-	
-		// Suppression des commentaires (forum de discussion)
-		mysql_query("DELETE FROM ct2_os_com WHERE projet = '$projet' ") or die( mysql_error() );	
-	
-		// Suppression de l'étât d'avancement
-		mysql_query("DELETE FROM ct2_os_etat WHERE idprojet = '$projet' LIMIT 1") or die( mysql_error() );			
-	
-		// Suppression des copies d'écran
-	
-		// SUPPRESSION DES FICHIERS UPLOADéS AVEC 	
-	
-		// Suppression de la page pour le dépôt SVN
-		mysql_query("DELETE FROM ct2_os_svn WHERE idprojet = '$projet' LIMIT 1") or die( mysql_error() );
-	
-		// Suppression des administrateurs du projet
-		mysql_query("DELETE FROM ct2_os_team WHERE idprojet = '$projet' ") or die( mysql_error() );
-	
-		// Suppression des objectifs (planifiés)
-		$delete = mysql_query("SELECT id FROM ct2_os_todo WHERE projet = '$projet' ") or die( mysql_error() );
-		where($row = mysql_fetch_array($delete)
-		{
-			mysql_query("DELETE FROM ct2_os_todo_v WHERE id = '".$row['id']."' ") or die( mysql_error() );
-		}
-		mysql_query("DELETE FROM ct2_os_todo WHERE projet = '$projet' ") or die( mysql_error() );	
-	
-		// Suppression des traductions (propositions, étât)
-	
-		// ON VA FINIR L'APPLICATION DE TRADUCTION AVANT ;-)	
-	
-		// Suppression des pages de wiki (fermées)
-		$delete = mysql_query("SELECT id FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );
-		where($row = mysql_fetch_array($delete)
-		{
-			mysql_query("DELETE FROM ct2_os_todo_v WHERE idpage = '".$row['id']."' AND idprojet = '$projet' ") or die( mysql_error() );
-		}
-		mysql_query("DELETE FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );	
-
-	}
-	else {
+	if (!ereg("^([0-9]*)$" , $projet))
 		exit('Error.');
+		
+	if(isset($_GET['adresse']))
+	{
+		if (!ereg("^[0-9A-Za-z ]+$" , $_GET['adresse']))
+			exit('Error.');
+	
+		// Le travail est terminé	
+		echo 'Projet : <b>'.$_GET['adresse'].'</b><br />';
+		if(file_exists(dirname(__FILE__).'/code/'.$_GET['adresse'].'')) {
+			echo 'SVN : <b>'.dirname(__FILE__).'/code/'.$_GET['adresse'].'</b> <i>suppression manuelle requise</i><br />';
+		}
+		echo 'Supprimé !';
+		// Suppression du projet 
+		mysql_query("DELETE FROM ct2_os WHERE id = '$projet' LIMIT 1") or die( mysql_error() );			
+	
+	}
+	else
+	{
+		
+		$req = mysql_query("SELECT adresse FROM ct2_os WHERE id = '$projet' LIMIT 1");
+		if (mysql_num_rows($req) == 1)
+		{
+			$adr = mysql_fetch_array($req);
+			$adresse = $adr['adresse'];
+	
+			// Suppression des actualités
+			mysql_query("DELETE FROM ct2_os_actu WHERE projet = '$projet' ") or die( mysql_error() );
+		
+			// Suppression des téléchargements (nombre)
+			$suppr = mysql_query("SELECT file FROM ct2_os_bin WHERE projet =  '$projet' ") or die( mysql_error() );	
+ 			while($row = mysql_fetch_array($suppr))
+ 			{
+				$img = explode($racine, $row['file']);
+				$img2 = explode($racineconflit, $row['file']);
+				
+				if (file_exists(dirname(__FILE__).'/'.$img[1]) && !empty($img[1])) {
+					unlink(dirname(__FILE__).'/'.$img[1]);
+				} elseif (file_exists(dirname(__FILE__).'/'.$img2[1]) && !empty($img2[1])) {
+					unlink(dirname(__FILE__).'/'.$img2[1]);
+				}
+	 
+ 				mysql_query("DELETE FROM ct2_os_nb WHERE fichier = '".$row['file']."' AND projet = '$projet' ") or die( mysql_error() );
+			}
+			mysql_query("DELETE FROM ct2_os_bin WHERE projet =  '$projet' ") or die( mysql_error() );	
+		
+			// Suppression des bugs (fermés, réponses)
+			$delete = mysql_query("SELECT id FROM ct2_os_bug WHERE projet = '$projet' ") or die( mysql_error() );
+			while($row = mysql_fetch_array($delete))
+			{
+				mysql_query("DELETE FROM ct2_os_bug_closed WHERE idbug = '".$row['id']."' ") or die( mysql_error() );
+				mysql_query("DELETE FROM ct2_os_bug_reply WHERE idrep = '".$row['id']."' ") or die( mysql_error() );
+			}
+			mysql_query("DELETE FROM ct2_os_bug WHERE projet = '$projet' ") or die( mysql_error() );
+		
+			// Suppression des commentaires (forum de discussion)
+			mysql_query("DELETE FROM ct2_os_com WHERE projet = '$projet' ") or die( mysql_error() );	
+		
+			// Suppression de l'étât d'avancement
+			mysql_query("DELETE FROM ct2_os_etat WHERE idprojet = '$projet' LIMIT 1") or die( mysql_error() );	
+		
+			// Suppression des copies d'écran
+			$suppr = mysql_query("SELECT img FROM ct2_os_screen WHERE projet =  '$projet' ") or die( mysql_error() );	
+ 			while($row = mysql_fetch_array($suppr))
+ 			{
+				$img = explode($racine, $row['img']);
+				$img2 = explode($racineconflit, $row['img']);
+				
+				if (file_exists(dirname(__FILE__).'/'.$img[1]) && !empty($img[1])) {
+					unlink(dirname(__FILE__).'/'.$img[1]);
+				} elseif (file_exists(dirname(__FILE__).'/'.$img2[1]) && !empty($img2[1])) {
+					unlink(dirname(__FILE__).'/'.$img2[1]);
+				}
+	 
+			}
+			mysql_query("DELETE FROM ct2_os_screen WHERE projet =  '$projet' ") or die( mysql_error() );	
+		
+			// Suppression de la page pour le dépôt SVN
+			mysql_query("DELETE FROM ct2_os_svn WHERE idprojet = '$projet' LIMIT 1") or die( mysql_error() );
+		
+			// Suppression des administrateurs du projet
+			mysql_query("DELETE FROM ct2_os_team WHERE idprojet = '$projet' ") or die( mysql_error() );
+		
+			// Suppression des objectifs (planifiés)
+			$delete = mysql_query("SELECT id FROM ct2_os_todo WHERE projet = '$projet' ") or die( mysql_error() );
+			while($row = mysql_fetch_array($delete))
+			{
+				mysql_query("DELETE FROM ct2_os_todo_v WHERE id = '".$row['id']."' ") or die( mysql_error() );
+			}
+			mysql_query("DELETE FROM ct2_os_todo WHERE projet = '$projet' ") or die( mysql_error() );			
+	
+
+			// Suppression des traductions (propositions, étât)
+			
+			// ON VA FINIR L'APPLICATION DE TRADUCTION AVANT ;-)	
+
+	
+			// Suppression des pages de wiki (fermées)
+			$delete = mysql_query("SELECT id FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );
+			while($row = mysql_fetch_array($delete))
+			{
+				mysql_query("DELETE FROM ct2_os_todo_v WHERE idpage = '".$row['id']."' AND idprojet = '$projet' ") or die( mysql_error() );
+			}
+			mysql_query("DELETE FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );		
+
+			// Redirection pour suppression définitive
+			Header('Location: osverif20.php?id='.$projet.'&adresse='.$adresse);
+
+		}
+		else
+		{
+			exit('Error.');
+		}
+
 	}
 
 }
-else {
+else
+{
 	exit('Error.');
 }
 ?>

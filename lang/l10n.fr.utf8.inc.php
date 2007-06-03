@@ -60,7 +60,7 @@ define ('CODINGTEAM_CATLOG_13', "CAO");
 define ('CODINGTEAM_CATLOG_14', "Systèmes d'exploitation");
 define ('CODINGTEAM_CATLOG_15', "Autre");
 
-define ('CODINGTEAM_GAUCHE_1', "CodingTeam dans votre langage");
+define ('CODINGTEAM_GAUCHE_1', "CodingTeam dans votre langue");
 define ('CODINGTEAM_GAUCHE_2', "Bienvenue, anonyme !");
 define ('CODINGTEAM_GAUCHE_3', "Inscription");
 define ('CODINGTEAM_GAUCHE_4', "Rappel du mot de passe");
