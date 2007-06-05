@@ -61,6 +61,7 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 <?php
 if(file_exists(dirname(__FILE__).'/code/'.$url.'')) {
 
+echo '<a href="'.$racine.'/websvn/rss.php?repname='.$code.'"><img src="'.$racine.'/images/rss.png" alt="rss syndication" style="border:0px;" /></a>';
 
 if(mysql_num_rows(mysql_query("SELECT * FROM ct2_os_svn WHERE idprojet = '$numero' ")) == 0)
 {
