@@ -60,16 +60,16 @@ echo"	<a onclick=\"ajsmiley('[php]php code[/php]');\"><img src=\"images/bb_code_
 	<option value='[gauche]text[/gauche]'>".CODINGTEAM_DIVERS_36."</option>
 	</select>
 	<br />
-	<a onclick=\"ajsmiley(' :*D');\"><img src=\"".$racine."/images/smileys/face-devil-grin.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :D');\"><img src=\"".$racine."/images/smileys/face-smile-big.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :o');\"><img src=\"".$racine."/images/smileys/face-surprise.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' ;)');\"><img src=\"".$racine."/images/smileys/face-wink.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' B-)');\"><img src=\"".$racine."/images/smileys/face-glasses.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' 0:-)');\"><img src=\"".$racine."/images/smileys/face-angel.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :-(|)');\"><img src=\"".$racine."/images/smileys/face-monkey.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :-*');\"><img src=\"".$racine."/images/smileys/face-kiss.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :)');\"><img src=\"".$racine."/images/smileys/face-smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :(');\"><img src=\"".$racine."/images/smileys/face-sad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :|');\"><img src=\"".$racine."/images/smileys/face-plain.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' ;(');\"><img src=\"".$racine."/images/smileys/face-crying.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a><br />";
+	<a onclick=\"ajsmiley(' :D');\"><img src=\"".$racine."/images/smileys/big_smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :cool:');\"><img src=\"".$racine."/images/smileys/cool.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :/');\"><img src=\"".$racine."/images/smileys/hmm.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :lol:');\"><img src=\"".$racine."/images/smileys/lol.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :@');\"><img src=\"".$racine."/images/smileys/mad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :|');\"><img src=\"".$racine."/images/smileys/neutral.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' oO');\"><img src=\"".$racine."/images/smileys/roll.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :(');\"><img src=\"".$racine."/images/smileys/sad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :)');\"><img src=\"".$racine."/images/smileys/smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :P');\"><img src=\"".$racine."/images/smileys/tongue.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' ;)');\"><img src=\"".$racine."/images/smileys/wink.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :o');\"><img src=\"".$racine."/images/smileys/yikes.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a><br />";
 ?>

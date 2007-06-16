@@ -21,6 +21,16 @@
 # ***** END LICENSE BLOCK *****
 session_start();
 require_once("include/config.inc.php");
+require_once("include/members.inc.php");
+require_once("include/class.htaccess.php");
+
+$numero = $_POST['n'];
+
+if (IsProjectAdmin())
+{
+	/* if (empty($_POST['svnpass'])) {
+		exit('Error: need password.');
+	} */
 
 $code = $_POST['p'];
 $etat = $_POST['statut'];
@@ -31,12 +41,13 @@ $ladmin = "oui";
 $ladmin = "non";
 }
 
+
 $ma_bis = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb_bis = mysql_fetch_array($ma_bis);
 $numerobis = $mb_bis['id'];
 
 
-$test = mysql_query("SELECT * FROM member WHERE pseudo = '$legars' LIMIT 1");
+$test = mysql_query("SELECT * FROM member WHERE pseudo = '$legars' AND pseudo != '$pseudo' LIMIT 1");
 if (mysql_num_rows($test) == 1) {
 
 mysql_query("INSERT INTO ct2_os_team (idprojet,pseudo,rang,admin) VALUES ('$numerobis','$legars','$etat','$ladmin')") or die (mysql_error()); 
@@ -48,5 +59,9 @@ Header('Location: '.$racine.'/'.$code.'-aff_'.$ct_lang.'.html');
 
 exit('Error: not found!');
 
+}
+
+} else {
+exit('Error.');
 }
 ?>

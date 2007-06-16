@@ -22,6 +22,10 @@
 session_start();
 require_once("include/config.inc.php");
 
+if (empty($_POST['titre']) || empty($_POST['texte'])) {
+	exit('Error.');
+}
+
 $idb=$_GET['title'];
 $ida=$_GET['id'];
 

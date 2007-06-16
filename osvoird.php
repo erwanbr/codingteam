@@ -408,38 +408,40 @@ if ($_POST['whattodo'] == '00') {
 }
 
 echo "<p>" . CODINGTEAM_PROJETLIBRE_154 . " :</p>";
+/*
 $Fnm = $avatar;
 if (file_exists($Fnm))
 {
-function get_text_from_line($num) {
+ function get_text_from_line($num) {
 	global $Fnm;
-	$aval = get_file_line($Fnm,($num+1));
-	return $aval[0].$aval[1].$aval[2].$aval[3].$aval[4].$aval[5].$aval[6].$aval[7];
-}
+	$aval = get_file_line($Fnm,($num));
+	return substr($aval, 0, 8);
+} 
 
 $tableau = file($Fnm);
 $i=0; $l=0;
 while(list($cle,$val) = each($tableau))
  {
 
-	if ($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6] == $option)
+	if (substr($val, 0, 7) == $option)
 	{
 
-		if($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6].$val[7] == 'msgid ""')
+		if(substr($val, 0, 7) == 'msgid ""')
 		{
 			
-			if(get_text_from_line($l) != 'msgstr "')
+			$text = ''; $t = $l+5;
+			for($a=$l; $a<($t); $a++)
 			{
-				for($a=$l; $a<=($l+5); $a++)
+				if(get_text_from_line($a) != 'msgstr ""') 
 				{
-					if(get_text_from_line($a) != 'msgstr "') 
-					{
-						$texte[$i] = get_file_line($Fnm,$a+1);
-						$i++;
-					}
+					$text .= get_file_line($Fnm,$a);
 				}
 			}
-			
+			if (!empty($text))
+			{
+				$texte[$i] = $text;
+				$i++;
+			}
 			
 		} else {
 			$texte[$i] = substr($val,7,strlen($val)-9);
@@ -449,11 +451,16 @@ while(list($cle,$val) = each($tableau))
 		
 	}
 
-	elseif ($val[0].$val[1].$val[2].$val[3].$val[4].$val[5].$val[6].$val[7] == $option)
+	elseif (substr($val, 0, 7) == $option)
 	{
-		$texte[$i] = $val;
-
-		$i++;
+	
+		if(substr($val, 0, 8) == 'msgstr ""')
+		{
+			
+		} else {
+			$texte[$i] = substr($val,8,strlen($val)-10);
+			$i++;
+		}
 	}
 
 $l++;
@@ -468,6 +475,8 @@ echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$a."<
 $i++;
   }
  }
+*/
+
 if ($i == 0) { echo "<p><i>" . CODINGTEAM_PROJETLIBRE_156 . "</i></p>"; } else {
 ?>
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
@@ -515,8 +524,8 @@ for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
 </form>
 <?php
 // echo "<p><a href=\"".$racine."/osvoird.php?p=".$code."&affiche=i&lang=".$lang."&sep1=".stripslashes($sep1)."&sep2=".addslashes($sep2)."&avatar=".$avatar."\"><b>Confirmer l'importation de ces textes</b></a></p>"; 
-}
-}
+//}
+//}
 
 ////
 		}

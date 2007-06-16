@@ -263,11 +263,15 @@ $idaneplusafficher = $row['id'];
    elseif ( $row['tag'] == 'i' ) {
        echo CODINGTEAM_PROJETLIBRE_200;
    }
+   elseif ( $row['tag'] == 'j' ) {
+       echo CODINGTEAM_PROJETLIBRE_204;
+   }
 } 
-if(IsProjectAdmin()) { ?>
+if(IsProjectAdmin()) { ?><br />
 <form action="<?php echo $racine; ?>/osvoirg.php?tag=1&amp;id=<?php echo $row['id']; ?>&amp;p=<?php echo $url; ?>&amp;ct_lang=<?php echo $ct_lang; ?>" method="post" style="margin:0px"><p>
 <select name="tags" style="width:200px;" >
 <option value="b"><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
+<option value="j"><?php echo CODINGTEAM_PROJETLIBRE_204; ?></option>
 <option value="c"><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
 <option value="d"><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
 <option value="e"><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>
@@ -360,6 +364,7 @@ echo harmonise_magic_quotes_gpc(addslashes($_GET['text']));
 <select name="tags" style="width:200px;" >
 <option value="a" <?php if(isset($_GET['act']) AND $_GET['act'] == 'a') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_192; ?></option>
 <option value="b" <?php if(isset($_GET['act']) AND $_GET['act'] == 'b') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_193; ?></option>
+<option value="j" <?php if(isset($_GET['act']) AND $_GET['act'] == 'j') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_204; ?></option>
 <option value="c" <?php if(isset($_GET['act']) AND $_GET['act'] == 'c') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_194; ?></option>
 <option value="d" <?php if(isset($_GET['act']) AND $_GET['act'] == 'd') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_195; ?></option>
 <option value="e" <?php if(isset($_GET['act']) AND $_GET['act'] == 'e') { echo 'selected="selected"'; } ?>><?php echo CODINGTEAM_PROJETLIBRE_196; ?></option>

@@ -24,6 +24,10 @@ require_once("include/config.inc.php");
 require_once("include/members.inc.php");
 require_once("include/mail.inc.php");
 
+if (empty($_POST['titre']) || empty($_POST['texte'])) {
+	exit('Error.');
+}
+
 $ida = $_GET['id'];
 $idb = $_GET['url'];
 
@@ -47,7 +51,7 @@ if(file_exists("rss/cache/cache-rss-rss3-projets-".$ida.".xml")) {
 	unlink("rss/cache/cache-rss-rss3-projets-".$ida.".xml");
 }
 
-mysql_query("INSERT INTO ct2_os_bug (projet,date,auteur,titre,message) VALUES ('$ida','$date','$pseudo','$titre','$texte') ") or die (mysql_error()); 
+mysql_query("INSERT INTO ct2_os_bug (projet,date,auteur,titre,message,tag) VALUES ('$ida','$date','$pseudo','$titre','$texte','b') ") or die (mysql_error()); 
 $id = mysql_insert_id();
 
 Header("Location: ".$racine."/".$idb."-bugs_".$_GET['ct_lang'].".html");

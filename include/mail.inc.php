@@ -80,36 +80,19 @@ p { margin:0px;padding:5px;color:#505050; }
 <center>
 
 <a href="http://www.codingteam.net"><img src="http://www.codingteam.net/images/logo.png" border="0" /></a><br />
-Créez. Participez. Evoluez.
-<br /><br />
-
-<table width="100%">
-
-<tr>
-
-<td style="margin:5px 0 10px 10px;padding:10px;border:1px solid #c0c0c0;width:25%;background-color:#fafbfc; VERTICAL-ALIGN : top;FONT-SIZE: 11px;FONT-FAMILY: verdana, arial, helvetica, sans-serif;">
-<p><b>Ce mail n\'est pas un spam :</b><br />
-Vous disposez d\'un droit d\'accès, de modification, de rectification et de suppression des données qui vous concernent (art. 34 de la loi "Informatique et Libertés"). Pour l\'exercer, utilisez le formulaire de <a href="'.$racine.'/modprofil.php">modification</a> ou de <a href="mailto:info@codingteam.net">suppression</a> de votre compte.</p>
-<p><b>Créez votre comte Jabber</b><br />
-Serveur : <i>codingteam.net</i></p>
-<p><b>Rejoignez nous sur Jabber</b><br />
-Serveur : <i>conference.codingteam.net</i><br />
-Salon : <i>codingteam</i></p>
-</td>
-
-<td style="width:15px;">&nbsp;</td>
-
-<td style="BORDER-RIGHT: #acc6db 1px dashed; BORDER-TOP: #acc6db 1px dashed; FONT-SIZE: 11px; PADDING-BOTTOM: 3px; MARGIN: 6px 10px 4px; BORDER-LEFT: #acc6db 1px dashed; COLOR: #2a2a2a; PADDING-TOP: 2px; BORDER-BOTTOM: #acc6db 1px dashed; FONT-FAMILY: verdana, arial, helvetica, sans-serif; BACKGROUND-COLOR: #fff; TEXT-ALIGN: left; VERTICAL-ALIGN : top;">
-'.$versionhtml.'
-</td>
-
-</tr>
-
-</table>
+'.CODINGTEAM_TOUT_SLOGAN.'
 
 </center>
-<span style="color:#8e8e8e;"><i>Ce mail vous a été envoyé depuis CodingTeam. <a href="http://www.codingteam.net">http://www.codingteam.net</a></i></span><br />
-<span style="color:#8e8e8e;font-size:8px;"><i>généré et envoyé le '.date('d/m/Y').' à '.date('H:i:s').' pour '.$destin.'</i></span>
+
+<br /><br />
+
+
+'.$versionhtml.'
+
+
+<br /><br />
+<span style="color:#8e8e8e;"><i><a href="http://www.codingteam.net">http://www.codingteam.net</a></i></span><br />
+<span style="color:#8e8e8e;font-size:8px;"><i>'.date('d/m/Y').' @ '.date('H:i:s').' for '.$destin.'</i></span>
 
 </body>
 </html>';

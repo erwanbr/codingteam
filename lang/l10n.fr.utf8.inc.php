@@ -342,8 +342,8 @@ define('CODINGTEAM_PROJETLIBRE_200', "Rejeté");
 define('CODINGTEAM_PROJETLIBRE_201', "Filtrer les bugs");
 define('CODINGTEAM_PROJETLIBRE_202', "Changer le tag");
 define('CODINGTEAM_PROJETLIBRE_203', "Fichier XML");
-define('CODINGTEAM_PROJETLIBRE_204', "");
-define('CODINGTEAM_PROJETLIBRE_205', "");
+define('CODINGTEAM_PROJETLIBRE_204', "Confirmé");
+define('CODINGTEAM_PROJETLIBRE_205', "Mot de passe pour l'accès SVN :");
 define('CODINGTEAM_PROJETLIBRE_206', "");
 
 define ('CODINGTEAM_INSCRIPTION_1', "Inscription");

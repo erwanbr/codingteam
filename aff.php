@@ -129,7 +129,7 @@ echo $val;
 <?php echo CODINGTEAM_PROJETLIBRE_9; ?><b><?php
 $trad = explode(', ', $mb['langage']);
 for($i=0; $i<sizeof($trad); $i++) {
-	echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/'.$trad[$i].'">'.$trad[$i].'</a>&nbsp;';
+	echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/'.utf8_encode($trad[$i]).'">'.utf8_encode($trad[$i]).'</a>&nbsp;';
 }
 ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_11; ?><?php 
@@ -220,6 +220,7 @@ if (IsProjectAdmin())
 						</select>
 						</p>
 						<p style="margin-left:30px;">
+							<input type="hidden" name="n" value="<?php echo $numero; ?>" />
 							<button name="submit" type="submit" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"><?php echo CODINGTEAM_PROJETLIBRE_26; ?></button>
 							<button name="reset" type="reset" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"><?php echo CODINGTEAM_PROJETLIBRE_27; ?></button>
 						</p>
@@ -305,8 +306,13 @@ if (IsProjectAdmin())
 					<p style="margin-left:15px;">
 						<?php echo CODINGTEAM_PROJETLIBRE_38; ?><br />
 							<input type="text" name="personne" />
-						<input type="hidden" name="admin" value="yes" checked="checked" />
+						<input type="hidden" name="admin" value="yes" />
+						<input type="hidden" name="n" value="<?php echo $numero; ?>" />
 						</p>
+					<?php /* ?><p style="margin-left:15px;">
+						<?php echo CODINGTEAM_PROJETLIBRE_205; ?><br />
+							<input type="password" name="svnpass" />
+						</p><?php */ ?>
 						<p style="margin-left:30px;">
 							<button name="submit" type="submit" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"><?php echo CODINGTEAM_PROJETLIBRE_26; ?></button>
 							<button name="reset" type="reset" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"><?php echo CODINGTEAM_PROJETLIBRE_27; ?></button>
@@ -517,7 +523,7 @@ for( $i=0; $i < sizeof($projects_codelang_list); $i++ ) {
 	</div>
 	
 <?php if (IsLogged() && IsAdmin ($pseudo)) {
-echo "<a href=\"".$racine."/osverif20.php?id=".$numero."\">Supprimer ce projet</a>";
+echo "<div style=\"float:right;\"><a href=\"".$racine."/osverif20.php?id=".$numero."\">Supprimer ce projet</a></div>";
 } ?>	
 	
 <?php } ?>

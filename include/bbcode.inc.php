@@ -111,26 +111,26 @@ while ($i<strpos($message,"[quote=")) {
 		$message = preg_replace("/\[\/h([1-2]?[0-9])\]/si", "</h\\1>", $message); 
 		$message = preg_replace("/\[color=(.+)\](.+)\[\/color\]/", "<font color=\"\\1\">\\2</font>", $message); 
 
-		//Base smileys (Tango)
-		$message = str_replace(" :*D"," <img src=\"".$racine."/images/smileys/face-devil-grin.png\" alt=\":*D\" />",$message);
-		$message = str_replace(" :D"," <img src=\"".$racine."/images/smileys/face-smile-big.png\" alt=\":D\" />",$message);
-		$message = str_replace(" :-D"," <img src=\"".$racine."/images/smileys/face-smile-big.png\" alt=\":-D\" />",$message);
-		$message = str_replace(" :o"," <img src=\"".$racine."/images/smileys/face-surprise.png\" alt=\":o\" />",$message);
-		$message = str_replace(" :-0"," <img src=\"".$racine."/images/smileys/face-surprise.png\" alt=\":-0\" />",$message);
-		$message = str_replace(" ;)"," <img src=\"".$racine."/images/smileys/face-wink.png\" alt=\";)\" />",$message);
-		$message = str_replace(" ;-)"," <img src=\"".$racine."/images/smileys/face-wink.png\" alt=\";-)\" />",$message);
-		$message = str_replace(" B-)"," <img src=\"".$racine."/images/smileys/face-glasses.png\" alt=\"B-)\" />",$message);
-		$message = str_replace(" 0:-)"," <img src=\"".$racine."/images/smileys/face-angel.png\" alt=\"0:-)\" />",$message);
-		$message = str_replace(" :-(|)"," <img src=\"".$racine."/images/smileys/face-monkey.png\" alt=\":-(|)\" />",$message);
-		$message = str_replace(" :-*"," <img src=\"".$racine."/images/smileys/face-kiss.png\" alt=\":-*\" />",$message);
-		$message = str_replace(" :)"," <img src=\"".$racine."/images/smileys/face-smile.png\" alt=\":)\" />",$message);
-		$message = str_replace(" :-)"," <img src=\"".$racine."/images/smileys/face-smile.png\" alt=\":-)\" />",$message);
-		$message = str_replace(" :|"," <img src=\"".$racine."/images/smileys/face-plain.png\" alt=\":|\" />",$message);
-		$message = str_replace(" :("," <img src=\"".$racine."/images/smileys/face-sad.png\" alt=\":(\" />",$message);
-		$message = str_replace(" :-("," <img src=\"".$racine."/images/smileys/face-sad.png\" alt=\":-(\" />",$message);
-		$message = str_replace(" ;("," <img src=\"".$racine."/images/smileys/face-crying.png\" alt=\";(\" />",$message);
-		$message = str_replace(" :'("," <img src=\"".$racine."/images/smileys/face-crying.png\" alt=\":'(\" />",$message);
-
+		//Smileys
+		$message = str_replace(" :D"," <img src=\"".$racine."/images/smileys/big_smile.png\" alt=\":D\" />",$message);
+		$message = str_replace(" :-D"," <img src=\"".$racine."/images/smileys/big_smile.png\" alt=\":-D\" />",$message);
+		$message = str_replace(" :cool:"," <img src=\"".$racine."/images/smileys/cool.png\" alt=\":cool:\" />",$message);
+		$message = str_replace(" :/"," <img src=\"".$racine."/images/smileys/hmm.png\" alt=\":/\" />",$message);
+		$message = str_replace(" :S"," <img src=\"".$racine."/images/smileys/hmm.png\" alt=\":S\" />",$message);
+		$message = str_replace(" :lol:"," <img src=\"".$racine."/images/smileys/lol.png\" alt=\":lol:\" />",$message);
+		$message = str_replace(" :@"," <img src=\"".$racine."/images/smileys/mad.png\" alt=\":@\" />",$message);
+		$message = str_replace(" :|"," <img src=\"".$racine."/images/smileys/neutral.png\" alt=\":|\" />",$message);
+		$message = str_replace(" oO"," <img src=\"".$racine."/images/smileys/roll.png\" alt=\"oO\" />",$message);
+		$message = str_replace(" :("," <img src=\"".$racine."/images/smileys/sad.png\" alt=\":(\" />",$message);
+		$message = str_replace(" :-("," <img src=\"".$racine."/images/smileys/sad.png\" alt=\":-(\" />",$message);
+		$message = str_replace(" :)"," <img src=\"".$racine."/images/smileys/smile.png\" alt=\":)\" />",$message);
+		$message = str_replace(" :-)"," <img src=\"".$racine."/images/smileys/smile.png\" alt=\":-)\" />",$message);
+		$message = str_replace(" :P"," <img src=\"".$racine."/images/smileys/tongue.png\" alt=\":P\" />",$message);
+		$message = str_replace(" :p"," <img src=\"".$racine."/images/smileys/tongue.png\" alt=\":p\" />",$message);
+		$message = str_replace(" ;)"," <img src=\"".$racine."/images/smileys/wink.png\" alt=\";)\" />",$message);
+		$message = str_replace(" ;-)"," <img src=\"".$racine."/images/smileys/wink.png\" alt=\";-)\" />",$message);
+		$message = str_replace(" :o"," <img src=\"".$racine."/images/smileys/yikes.png\" alt=\":o\" />",$message);
+		$message = str_replace(" :0"," <img src=\"".$racine."/images/smileys/yikes.png\" alt=\":0\" />",$message);
 // Pas cool avec les liens normaux :
 //$message = eregi_replace("(http|mailto|news|ftp|https)://(([-éa-z0-9\/\.\?_=#@:~])*)", "<a href=\"\\1://\\2\">\\1://\\2</a>", $message);
 

@@ -24,6 +24,10 @@ require_once("include/config.inc.php");
 require_once("include/members.inc.php");
 require_once("include/mail.inc.php");
 
+if (empty($_POST['titre']) || empty($_POST['texte'])) {
+	exit('Error.');
+}
+
 $ida = $_GET['id'];
 $idb = $_GET['url'];
 $idc = $_GET['idrep'];
@@ -36,5 +40,5 @@ $date = date("d/m/Y")." - ".date("H:i:s");
 mysql_query("INSERT INTO ct2_os_bug_reply (idrep,date,auteur,titre,message) VALUES ('$idc','$date','$auteur','$titre','$texte') ") or die (mysql_error()); 
 $id = mysql_insert_id();
 
-Header("Location: ".$racine."/".$idb."-bugs_".$ct_lang.".html");
+Header("Location: ".$racine."/".$idb."-bugs-affiche-".$idc."_".$ct_lang.".html");
 ?>

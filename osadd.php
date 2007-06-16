@@ -198,6 +198,7 @@ for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
 	
 	if($ct_lang == 'fr') {
 		$val = '<option value="'.$langid.'"';
+		if( $a == 0 ) { echo 'selected="selected"'; }
 		$val .= '>'.$projects_language_list[$a].'</option>';	
 		$rendu_langues[$a] = $val;
 	}
@@ -205,6 +206,7 @@ for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
 		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
 
 		$val = '<option value="'.$orig[$a].'"';
+		if( $a == 0 ) { echo 'selected="selected"'; }
 		$val .= '>'.$projects_language_list[$a].'</option>';		
 		$rendu_langues[$a] = $val;
 	}						

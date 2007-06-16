@@ -21,6 +21,12 @@
 # ***** END LICENSE BLOCK *****
 session_start();
 require_once("include/config.inc.php");
+require_once("include/members.inc.php");
+
+$numero = $_POST['n'];
+
+if (IsProjectAdmin())
+{
 
 $code = $_POST['p'];
 $etat = $_POST['statut'];
@@ -41,4 +47,8 @@ mysql_query("UPDATE ct2_os_etat SET etat = '$etat' WHERE idprojet = '$numerobis'
 }
 
 Header('Location: '.$racine.'/'.$code.'-aff_'.$ct_lang.'.html');
+
+} else {
+exit('Error.');
+}
 ?>
