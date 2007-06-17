@@ -344,7 +344,7 @@ define('CODINGTEAM_PROJETLIBRE_202', "Changer le tag");
 define('CODINGTEAM_PROJETLIBRE_203', "Fichier XML");
 define('CODINGTEAM_PROJETLIBRE_204', "Confirmé");
 define('CODINGTEAM_PROJETLIBRE_205', "Mot de passe pour l'accès SVN :");
-define('CODINGTEAM_PROJETLIBRE_206', "");
+define('CODINGTEAM_PROJETLIBRE_206', "Ce projet ne permet pas la traduction dans cette langue.");
 
 define ('CODINGTEAM_INSCRIPTION_1', "Inscription");
 define ('CODINGTEAM_INSCRIPTION_2', "Inscription sur le site");
