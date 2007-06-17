@@ -189,7 +189,7 @@ if(isset($_GET['action']))
     $dossier = opendir ("muclogs/".$sal);
     while ($fichier = readdir ($dossier))
     {
-      if ($fichier != "." && $fichier != "..")
+      if ($fichier != "." && $fichier != ".." && $fichier != ".svn")
       {
         $salon = explode('.html', $fichier);
         echo '<li><a href="'.$racine.'/muclogs/'.$sal.'/'.$fichier.'">'.$salon[0].'</a></li>';

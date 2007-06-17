@@ -29,6 +29,12 @@ RewriteRule ^logiciellibre-([0-9]{1,2})\.html$  /affos.php?id=$1  [L]
 RewriteRule ^logiciellibre-([0-9]{1,2})-([0-9]+).html$  /affos.php?id=$1&page=$2  [L]
 	RewriteRule ^logiciellibre-([0-9]{1,2})-([0-9]+)_([-a-z]{2,5}).html$  /affos.php?id=$1&page=$2&ct_lang=$3  [L]
 
+##Criteres de classement
+RewriteRule ^softwaremap-([0-9]{1})\.html$  /affos2.php?id=$1  [QSA,L]
+	RewriteRule ^softwaremap-([0-9]{1})_([-a-z]{2,5})\.html$  /affos2.php?id=$1&ct_lang=$2  [QSA,L]
+RewriteRule ^softwaremap-([0-9]{1})-([0-9]+).html$  /affos2.php?id=$1&page=$2  [QSA,L]
+	RewriteRule ^softwaremap-([0-9]{1})-([0-9]+)_([-a-z]{2,5}).html$  /affos2.php?id=$1&page=$2&ct_lang=$3  [QSA,L]
+
 ##Liste des membres
 RewriteRule ^(.*)-members_([-a-z]{2,5}).html$  /members.php?order=$1&ct_lang=$2  [L]
 	RewriteRule ^(.*)-members-([0-9]+)_([-a-z]{2,5}).html$  /members.php?order=$1&page=$2&ct_lang=$3  [L]

@@ -525,7 +525,7 @@ for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
 <?php
 // echo "<p><a href=\"".$racine."/osvoird.php?p=".$code."&affiche=i&lang=".$lang."&sep1=".stripslashes($sep1)."&sep2=".addslashes($sep2)."&avatar=".$avatar."\"><b>Confirmer l'importation de ces textes</b></a></p>"; 
 //}
-//}
+}
 
 ////
 		}
@@ -884,21 +884,25 @@ echo CODINGTEAM_PROJETLIBRE_185;
 
 	$orig = $projects_language_list;
 
+	$parseresult = mysql_query("SELECT traduction FROM ct2_os WHERE id = '$numero' LIMIT 1");
+	$parserow = mysql_fetch_array($parseresult);
+	$langarray = explode(', ', $parserow['traduction']);
 
 for( $i=0; $i < sizeof($projects_language_list); $i++ ) {
 
 	$langid = $projects_language_list[$i];
 	
-	if($ct_lang == 'fr') {
-		$orig[$i] = $a[$i] = $projects_language_list[$i];
-	}
-	else {
-		$orig[$i] = $projects_language_list[$i];	
-	
-		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
-
-		$a[$i] = $projects_language_list[$i];
-	}						
+		if($ct_lang == 'fr')
+		{
+			$orig[$i] = $a[$i] = $projects_language_list[$i];
+		}
+		else
+		{
+			$orig[$i] = $projects_language_list[$i];	
+			include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
+			$a[$i] = $projects_language_list[$i];
+		}		
+		
 }
 
 function percent($fait,$total) {
@@ -911,9 +915,9 @@ function multiple($one,$two) {
 	return $array[0]; 
 }
 
-$i = 0;
-while ($a[$i] != "")
+for($i=0; $i<sizeof($projects_language_list); $i++)
 {
+if (in_array($orig[$i], $langarray)) {
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
 ?>
 <table>
@@ -955,7 +959,7 @@ echo "<a href=\"".$racine."/profil,".$rowing['auteur'].".html\">".$rowing['auteu
 ?></div>
 </div>
 <?php
-$i++;
+}
 }
 echo "</div>";
 }

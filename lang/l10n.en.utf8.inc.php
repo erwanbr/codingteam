@@ -385,6 +385,7 @@ define ('CODINGTEAM_MEMBER_56', "Your country :");
 define ('CODINGTEAM_MEMBER_57', "Your description (can be seen on your profile) :");
 define ('CODINGTEAM_MEMBER_58', "Your signature (at the end of your forum posts) :");
 define ('CODINGTEAM_MEMBER_59', "Jabber :"); 
+define ('CODINGTEAM_MEMBER_60', "Ajoutez le bot de présence dans vos contacts : ");
 
 define ('CODINGTEAM_DIVERS_1', "Plusieurs personnes gravitent autour du project CodingTeam et permettent son développement.");
 define ('CODINGTEAM_DIVERS_2', "Site maintenance");

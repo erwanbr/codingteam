@@ -129,26 +129,26 @@ echo $val;
 <?php echo CODINGTEAM_PROJETLIBRE_9; ?><b><?php
 $trad = explode(', ', $mb['langage']);
 for($i=0; $i<sizeof($trad); $i++) {
-	echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/'.utf8_encode($trad[$i]).'">'.utf8_encode($trad[$i]).'</a>&nbsp;';
+	echo '<a href="'.$racine.'/softwaremap-1_'.$ct_lang.'.html?text='.utf8_encode($trad[$i]).'">'.utf8_encode($trad[$i]).'</a>&nbsp;';
 }
 ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_11; ?><?php 
 $os = $mb['operating'];
 if ($os == "all" OR $os == "n/a") { echo '<b>'.CODINGTEAM_PROJETLIBRE_50.'</b>'; }
 elseif ($os == "indeplat") { echo '<b>'.CODINGTEAM_PROJETLIBRE_12.'</b>'; }
-elseif ($os == "onlywin") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Microsoft_Windows">MS-DOS - Microsoft Windows</a>'; }
-elseif ($os == "onlymac") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Mac_OS">Mac OS</a>'; }
-elseif ($os == "onlylinux") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/GNU/Linux">GNU/Linux</a>'; }
-elseif ($os == "onlybsd") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Berkeley_software_distribution">BSD</a>'; }
-elseif ($os == "onlyunix") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/UNIX">UNIX</a>'; }
-elseif ($os == "onlymain") { echo '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Mainframes">Mainframes</a>'; }
+elseif ($os == "onlywin") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=MS-DOS - Microsoft Windows">MS-DOS - Microsoft Windows</a>'; }
+elseif ($os == "onlymac") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=Mac OS">Mac OS</a>'; }
+elseif ($os == "onlylinux") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=GNU/Linux">GNU/Linux</a>'; }
+elseif ($os == "onlybsd") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=BSD">BSD</a>'; }
+elseif ($os == "onlyunix") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=UNIX">UNIX</a>'; }
+elseif ($os == "onlymain") { echo '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=Mainframes">Mainframes</a>'; }
 else {
 	$trad = explode(', ', $mb['operating']);
 	for($i=0; $i<sizeof($trad); $i++) {
 		if ($trad[$i] != '') {
-			if($trad[$i] == 'posix') { $affiche = '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/POSIX">POSIX (GNU/Linux, BSD, UNIX)</a>'; }
-			if($trad[$i] == 'bsd') { $affiche = '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Berkeley_software_distribution">BSD (*BSD, Mac OS)</a>'; }
-			if($trad[$i] == 'ms') { $affiche = '<a href="http://'.$ct_lang.'.wikipedia.org/wiki/Microsoft_Windows">MS-DOS - Microsoft Windows</a>'; }
+			if($trad[$i] == 'posix') { $affiche = '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=POSIX (GNU/Linux, BSD, UNIX)">POSIX (GNU/Linux, BSD, UNIX)</a>'; }
+			if($trad[$i] == 'bsd') { $affiche = '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=BSD (*BSD, Mac OS)">BSD (*BSD, Mac OS)</a>'; }
+			if($trad[$i] == 'ms') { $affiche = '<a href="'.$racine.'/softwaremap-2_'.$ct_lang.'.html?text=MS-DOS - Microsoft Windows">MS-DOS - Microsoft Windows</a>'; }
 			echo ''.$affiche.'&nbsp;';
 		}
 	}

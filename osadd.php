@@ -192,23 +192,23 @@ if(!empty($_POST['weblink']) OR $_POST['weblink'] != 'http://') { $image =utf8_d
 	$orig = $projects_language_list;
 
 
-for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
+for( $i=0; $i < sizeof($projects_language_list); $i++ ) {
 
-	$langid = $projects_language_list[$a];
+	$langid = $projects_language_list[$i];
 	
 	if($ct_lang == 'fr') {
 		$val = '<option value="'.$langid.'"';
-		if( $a == 0 ) { echo 'selected="selected"'; }
-		$val .= '>'.$projects_language_list[$a].'</option>';	
-		$rendu_langues[$a] = $val;
+		if( $i == 0 ) { $val .= 'selected="selected"'; }
+		$val .= '>'.$projects_language_list[$i].'</option>';	
+		$rendu_langues[$i] = $val;
 	}
 	else {
 		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
 
-		$val = '<option value="'.$orig[$a].'"';
-		if( $a == 0 ) { echo 'selected="selected"'; }
-		$val .= '>'.$projects_language_list[$a].'</option>';		
-		$rendu_langues[$a] = $val;
+		$val = '<option value="'.$orig[$i].'"';
+		if( $i == 0 ) { $val .= 'selected="selected"'; }
+		$val .= '>'.$projects_language_list[$i].'</option>';		
+		$rendu_langues[$i] = $val;
 	}						
 }
 

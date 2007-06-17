@@ -447,7 +447,8 @@ define ('CODINGTEAM_MEMBER_55', "Votre ville :");
 define ('CODINGTEAM_MEMBER_56', "Votre pays :");
 define ('CODINGTEAM_MEMBER_57', "Votre description (visible sur votre profil) :");
 define ('CODINGTEAM_MEMBER_58', "Votre signature (à la fin de vos messages sur le forum) :");
-define ('CODINGTEAM_MEMBER_59', "Jabber :"); 
+define ('CODINGTEAM_MEMBER_59', "Jabber :");
+define ('CODINGTEAM_MEMBER_60', "Ajoutez le robot de présence dans vos contacts : ");  
 
 define ('CODINGTEAM_DIVERS_1', "Plusieurs personnes gravitent autour du projet CodingTeam et permettent son développement.");
 define ('CODINGTEAM_DIVERS_2', "Maintien du site");

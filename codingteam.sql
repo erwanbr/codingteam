@@ -19,15 +19,14 @@
 -- #
 -- # ***** END LICENSE BLOCK *****
 
-
 -- phpMyAdmin SQL Dump
--- version 2.8.1-Debian-1~dapper1
+-- version 2.9.1.1-Debian-2ubuntu1
 -- http://www.phpmyadmin.net
 -- 
 -- Serveur: localhost
--- Généré le : Lundi 09 Avril 2007 à 23:52
--- Version du serveur: 5.0.22
--- Version de PHP: 5.1.2
+-- Généré le : Dimanche 17 Juin 2007 à 19:46
+-- Version du serveur: 5.0.38
+-- Version de PHP: 5.2.1
 -- 
 -- Base de données: `codingteambd1`
 -- 
@@ -86,7 +85,7 @@ CREATE TABLE `ct2_jabber_fortunes` (
   `texte` text NOT NULL,
   `jid` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=3 ;
 
 -- --------------------------------------------------------
 
@@ -126,7 +125,7 @@ CREATE TABLE `ct2_os` (
   `logo` text NOT NULL,
   `description` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 PACK_KEYS=0 AUTO_INCREMENT=16 ;
 
 -- --------------------------------------------------------
 
@@ -143,7 +142,7 @@ CREATE TABLE `ct2_os_actu` (
   `heure` text NOT NULL,
   `projet` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=3 ;
 
 -- --------------------------------------------------------
 
@@ -159,7 +158,7 @@ CREATE TABLE `ct2_os_bin` (
   `file` text NOT NULL,
   `projet` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=9 ;
 
 -- --------------------------------------------------------
 
@@ -176,7 +175,7 @@ CREATE TABLE `ct2_os_bug` (
   `message` text NOT NULL,
   `tag` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=12 ;
 
 -- --------------------------------------------------------
 
@@ -202,7 +201,7 @@ CREATE TABLE `ct2_os_bug_reply` (
   `titre` text NOT NULL,
   `message` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 PACK_KEYS=0 AUTO_INCREMENT=9 ;
 
 -- --------------------------------------------------------
 
@@ -217,7 +216,7 @@ CREATE TABLE `ct2_os_com` (
   `auteur` text NOT NULL,
   `message` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=11 ;
 
 -- --------------------------------------------------------
 
@@ -254,7 +253,7 @@ CREATE TABLE `ct2_os_screen` (
   `img` text NOT NULL,
   `projet` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=14 ;
 
 -- --------------------------------------------------------
 
@@ -280,7 +279,7 @@ CREATE TABLE `ct2_os_team` (
   `rang` text NOT NULL,
   `admin` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=9 ;
 
 -- --------------------------------------------------------
 
@@ -294,7 +293,7 @@ CREATE TABLE `ct2_os_todo` (
   `etat` int(11) NOT NULL default '0',
   `description` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=10 ;
 
 -- --------------------------------------------------------
 
@@ -322,7 +321,7 @@ CREATE TABLE `ct2_os_trad` (
   `auteur` text NOT NULL,
   `idtexteprojet` int(11) NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
 
 -- --------------------------------------------------------
 
@@ -339,7 +338,7 @@ CREATE TABLE `ct2_os_trad_prop` (
   `lang` text NOT NULL,
   `cause` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
 
 -- --------------------------------------------------------
 
@@ -378,7 +377,7 @@ CREATE TABLE `ct2_os_wiki` (
   `auteur` text NOT NULL,
   `projet` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=13 ;
 
 -- --------------------------------------------------------
 
@@ -405,7 +404,7 @@ CREATE TABLE `forum_commentaire` (
   `date` text NOT NULL,
   `heure` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 PACK_KEYS=0 AUTO_INCREMENT=7 ;
 
 -- --------------------------------------------------------
 
@@ -423,7 +422,7 @@ CREATE TABLE `forum_sujet` (
   `date` text NOT NULL,
   `heure` text NOT NULL,
   KEY `id` (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 PACK_KEYS=0 AUTO_INCREMENT=7 ;
 
 -- --------------------------------------------------------
 
@@ -440,7 +439,7 @@ CREATE TABLE `member` (
   `heureins` text NOT NULL,
   `dateins` text NOT NULL,
   `email` text NOT NULL,
-  `jid` text NOT NULL, 
+  `jid` text NOT NULL,
   `url` text NOT NULL,
   `avatar` text NOT NULL,
   `signature` text NOT NULL,
@@ -450,7 +449,7 @@ CREATE TABLE `member` (
   `pays` text NOT NULL,
   `niveau` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 PACK_KEYS=0 AUTO_INCREMENT=6 ;
 
 -- --------------------------------------------------------
 
@@ -468,7 +467,7 @@ CREATE TABLE `member_mess` (
   `sujet` text NOT NULL,
   `open` text NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=5 ;
 
 -- --------------------------------------------------------
 
@@ -490,4 +489,4 @@ CREATE TABLE `pastebin` (
   `expiry_flag` enum('d','m','f') NOT NULL default 'm',
   PRIMARY KEY  (`pid`),
   KEY `domain` (`domain`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=9 ;
