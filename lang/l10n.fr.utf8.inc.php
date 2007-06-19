@@ -302,7 +302,7 @@ define('CODINGTEAM_PROJETLIBRE_160', "Séparateurs");
 define('CODINGTEAM_PROJETLIBRE_161', "Texte");
 define('CODINGTEAM_PROJETLIBRE_162', "Fichier");
 define('CODINGTEAM_PROJETLIBRE_163', "Traduire ce texte");
-define('CODINGTEAM_PROJETLIBRE_164', "Importer le .po");
+define('CODINGTEAM_PROJETLIBRE_164', "Confirmer l'importation de ces textes");
 define('CODINGTEAM_PROJETLIBRE_165', "");
 define('CODINGTEAM_PROJETLIBRE_166', "");
 define('CODINGTEAM_PROJETLIBRE_167', "Votre traduction est en ligne !");

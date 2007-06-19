@@ -34,7 +34,7 @@ class PO{
 	 * @return array
 	 */
 	function Import($file,$separator="||"){
-		if (!file_exists($file)) die('Impossible d\'ouvrire le fichier en lecture');
+		if (!file_exists($file)) die('Impossible d\'ouvrir le fichier en lecture');
 		else $po_file = file($file);
 		
 		// on initialise !

@@ -199,7 +199,8 @@ if ($stock == "ok")
 }
 else
 {
-echo "  <div id=\"gauche\" style=\"border-right: 1px #8e8e8e dotted;padding:5px;background:#f4f4f4;min-height:650px;\"> ";
+echo "<div id=\"gauche\">";
+echo "		<div style=\"border-right: 1px #8e8e8e dotted;border-bottom: 1px #8e8e8e dotted;padding:5px;background:#f4f4f4;min-height:500px;\"> ";
 
 echo CODINGTEAM_GAUCHE_34;
 ?>
@@ -209,14 +210,36 @@ while($rowi = mysql_fetch_array($stak))
 {
 $ida = $rowi['id'];
 ?>
-»&nbsp;<a href="<?php echo $racine."/forumvoir,".$rowi['cat'].",".$ida."_".$ct_lang.".html"; ?>" style="border-bottom: 1px #6DA6E2 dotted;text-decoration:none;"><?php echo(htmlentities($rowi['titre'])); ?></a><br />
+		»&nbsp;<a href="<?php echo $racine."/forumvoir,".$rowi['cat'].",".$ida."_".$ct_lang.".html"; ?>" style="border-bottom: 1px #6DA6E2 dotted;text-decoration:none;"><?php echo(htmlentities($rowi['titre'])); ?></a><br />
 <?php
 }
 ?><br />&nbsp;</span>
 
 <?php
-echo "<b>»&nbsp;<a href=\"".$racine."/forum_".$ct_lang.".php\">".CODINGTEAM_GAUCHE_28."</a></b>";
-echo "  </div>";
+echo "		<b>»&nbsp;<a href=\"".$racine."/forum_".$ct_lang.".php\">".CODINGTEAM_GAUCHE_28."</a></b>";
+echo "	</div>";
+?>
+	<div style="margin-top:10px;margin-bottom:10px;">
+<script type="text/javascript"><!--
+google_ad_client = "pub-6381944163281579";
+google_ad_width = 180;
+google_ad_height = 150;
+google_ad_format = "180x150_as";
+google_ad_type = "text";
+google_ad_channel = "";
+google_color_border = "FFFFFF";
+google_color_bg = "FFFFFF";
+google_color_link = "6DA6E2";
+google_color_text = "000000";
+google_color_url = "6DA6E2";
+//-->
+</script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+	</div>
+</div>
+<?php
 echo "  <div id=\"page\"><!-- google_ad_section_start --> ";
 }
 ?>
