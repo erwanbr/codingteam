@@ -279,7 +279,7 @@ define ('CODINGTEAM_PROJETLIBRE_137', "Le code wiki de cette page, pour une éve
 define ('CODINGTEAM_PROJETLIBRE_138', "Pas de dépôt SVN");
 define ('CODINGTEAM_PROJETLIBRE_139', "Ce projet n'a pas de dépôt Subversion.");
 define ('CODINGTEAM_PROJETLIBRE_140',"Contactez nous à <b>info</b>@<b>codingteam.net</b> pour mettre en place gratuitement votre SVN.");
-define('CODINGTEAM_PROJETLIBRE_141', "Ajouter des textes");
+define('CODINGTEAM_PROJETLIBRE_141', "");
 define('CODINGTEAM_PROJETLIBRE_142', "Importer");
 define('CODINGTEAM_PROJETLIBRE_143', "Bloquer");
 define('CODINGTEAM_PROJETLIBRE_144', "Exporter");

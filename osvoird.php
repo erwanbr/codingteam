@@ -71,7 +71,6 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
 <?php
 $lang_menu = '<p><b>Proposez :</b></p>
 <p>
-<a href="'.$racine.'/'.$code.'-trad-add_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_141 . '</b></a><br />
 <a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_142 . '</b></a>
 </p>
 <p><b>Utilisez :</b></p>
@@ -624,12 +623,8 @@ if ( mysql_num_rows( $testingnewversion ) != 0 ) {
 	$texttod = htmlspecialchars($row['texte']);
 }
 
-////// IL Y A UN BUG A FIXER, JUSTE LA :D
-
-
 if ($i & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
-?><form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-lang-<?php echo $row['id']; ?>-<?php if (isset($_GET['page'])){ echo '-'.$_GET['page']; } ?>_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form" style="padding:5px;border:1px #8e8e8e solid;margin-bottom:15px;"><div style="background:<?php echo $couleur; ?>;margin:5px;padding-left:5px;padding-right:5px;padding-top:10px;padding-bottom:10px;">
-<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=lang&texte=<?php echo $row['id']; ?>&id=<?php echo $idtouse; if(isset($_GET['page'])) { echo "&page=".$_GET['page']; } ?>&ct_lang=<?php echo $ct_lang; ?>
+?><form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=lang&texte=<?php echo $row['id']; ?>&id=<?php echo $idtouse; if(isset($_GET['page'])) { echo "&page=".$_GET['page']; } ?>&ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form" style="padding:5px;border:1px #8e8e8e solid;margin-bottom:15px;"><div style="background:<?php echo $couleur; ?>;margin:5px;padding-left:5px;padding-right:5px;padding-top:10px;padding-bottom:10px;">
 <div style="width:35px;border-right:1px #8e8e8e dotted;font-weight:bold;float:left;margin-right:5px;"><?php echo $row['idtexteprojet']; ?></div>
 <span style="color:#ff0000;"><i><?php echo $texttod; ?></i></span>
 </div>
@@ -644,7 +639,14 @@ if ($a & 1) { $couleur2="#f0f0f0"; } else { $couleur2="#ffffff"; }
 <table><tr>
 <td style="float:left;width:80px;padding-left:15px;"><a href="<?php echo $racine; ?>/profil,<?php echo $row2['auteur']; ?>_<?php echo $ct_lang; ?>.html"><?php echo $row2['auteur']; ?></a>
 </td><td style="margin-left:5px;border-left:1px #8e8e8e dotted;padding:5px;background:<?php echo $couleur2; ?>;width:450px;">
-<?php echo stripslashes(htmlspecialchars($row2['texte'])); ?><br /><span style="color:#6633FF;"><i><?php echo $row2['cause']; ?></i></span>
+<?php echo stripslashes(htmlspecialchars($row2['texte'])); ?><br /><span style="color:#6633FF;"><i><?php
+if ($row2['cause'] == 'Traduction')
+	echo CODINGTEAM_PROJETLIBRE_169;
+elseif ($row2['cause'] == 'Correction')
+	echo CODINGTEAM_PROJETLIBRE_170;
+elseif ($row2['cause'] == 'Reformulation')
+	echo CODINGTEAM_PROJETLIBRE_171; 
+?></i></span>
 </td>
 </tr></table>
 <?php
@@ -669,17 +671,17 @@ if ($new == 0)
 if($langtouse == $langtextechaine)
 {
 ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_169; ?>" disabled="disabled" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_170; ?>" checked="checked" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_171; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br />
+<input type="radio" name="cause" value="Traduction" id="good0-<?php echo $i; ?>" disabled="disabled" /><label for="good0-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?></label>
+<input type="radio" name="cause" value="Correction" id="good1-<?php echo $i; ?>" checked="checked" /><label for="good1-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?></label>
+<input type="radio" name="cause" value="Reformulation" id="good2-<?php echo $i; ?>" /><label for="good2-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br /></label>
 <?php
 }
 else
 {
 ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_169; ?>" checked="checked" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_170; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?>
-<input type="radio" name="cause" value="<?php echo CODINGTEAM_PROJETLIBRE_171; ?>" />&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br />
+<input type="radio" name="cause" value="Traduction" id="good0-<?php echo $i; ?>" checked="checked" /><label for="good0-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_169; ?></label>
+<input type="radio" name="cause" value="Correction" id="good1-<?php echo $i; ?>" /><label for="good1-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_170; ?></label>
+<input type="radio" name="cause" value="Reformulation" id="good2-<?php echo $i; ?>" /><label for="good2-<?php echo $i; ?>">&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_171; ?><br /></label>
 <?php
 }
 ?>
@@ -732,124 +734,6 @@ if($debut+$nbmbr<$nb_total)
 
 </div>
 <?php
-}
-if ($affiche == "add")
-{
-$ma = mysql_query("SELECT * FROM ct2_os WHERE id = '$numero' ");
-$mb = mysql_fetch_array($ma);
-$auteur = $mb['auteur'];
-
-if (IsProjectAdmin())
-{
-?>
-  <div class="cadre-bordure2">
-<p><b><?php echo CODINGTEAM_PROJETLIBRE_153; ?> :</b></p>
-<p>
-<?php echo $lang_menu; ?>
-</p>
-  </div>
-
-<div style="padding-right:15px;margin-right:175px;border-right:1px #8e8e8e dotted;">
-
-<p>&nbsp;</p>
-<h4><?php echo CODINGTEAM_PROJETLIBRE_141; ?></h4>
-<p>&nbsp;</p>
-
-<?php 
-if (isset($_GET['nbtexte'])) {
-
-$nb = $_GET['nbtexte'];
-$lang = $_POST['lang'];
-
-for ($b=1; $b <= $nb; $b++)
-{
-$texte = harmonise_magic_quotes_gpc(addslashes($_POST["texte".$b]));
-
-$test = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' ORDER BY id DESC");
-if (mysql_num_rows($test) == 0)
-{
-$newid = 0;
-}
-else
-{
-$testrow = mysql_fetch_array($test);
-$idtoadding = $testrow['idtexteprojet'];
-$newid = $idtoadding + 1;
-}
-
-mysql_query("INSERT INTO ct2_os_trad (projet,texte,lang,auteur,idtexteprojet) VALUES ('$numero','$texte','$lang','$pseudo','$newid') ") or die (mysql_error()); 
-mysql_insert_id();
-
-}
-
-echo"<p><i>" . CODINGTEAM_PROJETLIBRE_174 . "</i></p>";
-
-}
-elseif (isset($_POST['nbtexte'])) { ?>
-<form action="<?php echo $racine; ?>/osvoird.php?p=<?php echo $code; ?>&affiche=add&nbtexte=<?php echo $_POST['nbtexte']; ?>&lang=<?php echo $_POST['lang']; ?>&ct_lang=<?php echo $ct_lang; ?>" method="post" enctype="multipart/form-data" id="form">
-<p><?php $a = 1; while ($a <= $_POST['nbtexte'] ) { ?>
-Texte n°<b><?php echo $a; ?></b> :<br /><input name="texte<?php echo $a; ?>" style="width:500px;"><br /><br />
-<?php $a++; } ?></p>
-<p>
-<?php echo CODINGTEAM_PROJETLIBRE_175; ?> :<br /><select name="lang" style="width:200px;">
-<?php
-
-	include('lang/languagelist.fr.utf8.inc.php');
-
-	$orig = $projects_language_list;
-
-
-for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
-
-	$langid = $projects_language_list[$a];
-	
-	if($ct_lang == 'fr') {
-		$val = '<option value="'.$langid.'"';
-		$val .= '>'.$projects_language_list[$a].'</option>';	
-		$rendu_langues[$a] = $val;
-	}
-	else {
-		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
-
-		$val = '<option value="'.$orig[$a].'"';
-		$val .= '>'.$projects_language_list[$a].'</option>';		
-		$rendu_langues[$a] = $val;
-	}						
-}
-
-sort($rendu_langues);
-for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
-	echo $rendu_langues[$a];
-}
-?>
-</select>
-</p>
-<p>
-<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_176; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
-</p>
-</form>
-<?php } else { ?>
-<form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-add_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
-<p><?php echo CODINGTEAM_PROJETLIBRE_177; ?><br /><select name="nbtexte" style="width:200px;">
-<?php $a = 1; while ($a <= 40 ) { ?>
-<option value="<?php echo $a; ?>"><?php echo $a; ?></option>
-<?php $a++; } ?>
-</select>
-</p>
-<p>
-<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_178; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
-</p>
-</form>
-<?php } ?>
-
-</div>
-<?php
-}
-else
-{
-echo "<p><i>" . CODINGTEAM_PROJETLIBRE_179 . "</i></p>";
-}
-
 }
 
 if ($affiche == "index")
