@@ -23,6 +23,13 @@
  require(dirname(__FILE__).'/include/config.inc.php');
 
 $code = $_GET['p'];
+$ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
+
+if (mysql_num_rows($ma) == 0) {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+}
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb = mysql_fetch_array($ma);

@@ -23,6 +23,13 @@
  require(dirname(__FILE__).'/include/config.inc.php');
 
 $code = $_GET['p'];
+$ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
+
+if (mysql_num_rows($ma) == 0) {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+}
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb = mysql_fetch_array($ma);
@@ -73,7 +80,7 @@ while ($row = mysql_fetch_array($newsite))
 <table style="margin-bottom:10px;"><tr><td style="width:170px;border-right:1px #8e8e8e dotted;margin-right:10px;"><a href="<?php echo $row['img']; ?>"><img src="<?php echo $row['img']; ?>" style="width:150px;height:100px;border:0px;" alt="screenshot" /></a></td><td style="vertical-align:top;"><?php echo utf8_encode(htmlspecialchars($row['text'])); ?>
 
 <?php if (IsProjectAdmin()) { ?>
-<p>&nbsp;</p><a href="javascript:if(confirm('Voulez vous vraiment supprimer cette copie d\'écran ?')) document.location.href='<?php echo $racine; ?>/osverif16.php?p=<?php echo $code; ?>&amp;num=<?php echo $row['id']; ?>&amp;numero=<?php echo $numero; ?>&amp;ct_lang=<?php echo $ct_lang; ?>'" ><img src="<?php echo $racine; ?>/images/edit-delete.png" alt="Supprimer / Delete" style="border:0px;" /></a>
+<p>&nbsp;</p><a href="javascript:if(confirm('<?php echo CODINGTEAM_PROJETLIBRE_166; ?>')) document.location.href='<?php echo $racine; ?>/osverif16.php?p=<?php echo $code; ?>&amp;num=<?php echo $row['id']; ?>&amp;numero=<?php echo $numero; ?>&amp;ct_lang=<?php echo $ct_lang; ?>'" ><img src="<?php echo $racine; ?>/images/edit-delete.png" alt="Supprimer / Delete" style="border:0px;" /></a>
 <?php } ?></td></tr></table>
 <?php
 }

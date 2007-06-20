@@ -23,6 +23,13 @@
  require(dirname(__FILE__).'/include/config.inc.php');
 
 $code = $_GET['p'];
+$ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
+
+if (mysql_num_rows($ma) == 0) {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+}
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb = mysql_fetch_array($ma);
@@ -114,22 +121,22 @@ else
 <input type="hidden" name="auteur" value="<?php echo $pseudo; ?>" />
 <?php echo CODINGTEAM_PROJETLIBRE_63; ?>
 <br /><input type="text" name="titre" value="" style="width:500px;" /><br /><br />
+
+<?php echo CODINGTEAM_PROJETLIBRE_64; ?><br />
 <?php
-	echo"	<a onclick=\"ajsmiley(' :*D');\"><img src=\"".$racine."/images/smileys/face-devil-grin.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :D');\"><img src=\"".$racine."/images/smileys/face-smile-big.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :o');\"><img src=\"".$racine."/images/smileys/face-surprise.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' ;)');\"><img src=\"".$racine."/images/smileys/face-wink.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' B-)');\"><img src=\"".$racine."/images/smileys/face-glasses.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' 0:-)');\"><img src=\"".$racine."/images/smileys/face-angel.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :-(|)');\"><img src=\"".$racine."/images/smileys/face-monkey.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :-*');\"><img src=\"".$racine."/images/smileys/face-kiss.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :)');\"><img src=\"".$racine."/images/smileys/face-smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :(');\"><img src=\"".$racine."/images/smileys/face-sad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' :|');\"><img src=\"".$racine."/images/smileys/face-plain.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
-	<a onclick=\"ajsmiley(' ;(');\"><img src=\"".$racine."/images/smileys/face-crying.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>";
+	echo"	<a onclick=\"ajsmiley(' :D');\"><img src=\"".$racine."/images/smileys/big_smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :cool:');\"><img src=\"".$racine."/images/smileys/cool.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :/');\"><img src=\"".$racine."/images/smileys/hmm.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :lol:');\"><img src=\"".$racine."/images/smileys/lol.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :@');\"><img src=\"".$racine."/images/smileys/mad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :|');\"><img src=\"".$racine."/images/smileys/neutral.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' oO');\"><img src=\"".$racine."/images/smileys/roll.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :(');\"><img src=\"".$racine."/images/smileys/sad.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :)');\"><img src=\"".$racine."/images/smileys/smile.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :P');\"><img src=\"".$racine."/images/smileys/tongue.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' ;)');\"><img src=\"".$racine."/images/smileys/wink.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>
+	<a onclick=\"ajsmiley(' :o');\"><img src=\"".$racine."/images/smileys/yikes.png\" style=\"border=0px;cursor:hand;\" alt=\"pixmap\" /></a>";
 ?>
-<br />&nbsp;<br />
-<?php echo CODINGTEAM_PROJETLIBRE_64; ?>
 <br /><textarea rows="5" cols="61" name="texte"></textarea>
 <br /><br />
 <input type="submit" value="<?php echo CODINGTEAM_FORUM_31; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 22px;" />

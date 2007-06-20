@@ -25,6 +25,13 @@
  require(dirname(__FILE__).'/include/config.inc.php');
 
 $code = $_GET['p'];
+$ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
+
+if (mysql_num_rows($ma) == 0) {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+}
 
 $ma = mysql_query("SELECT * FROM ct2_os WHERE adresse = '$code' ");
 $mb = mysql_fetch_array($ma);
@@ -69,19 +76,16 @@ $ct_title =  utf8_encode(htmlspecialchars($titre)). ' - CodingTeam.net : '.CODIN
    <h2><?php echo utf8_encode(htmlspecialchars($titre)); ?> - <?php echo CODINGTEAM_GAUCHE_25; ?></h2>
 
 <?php
-$lang_menu = '<p><b>Proposez :</b></p>
-<p>
+$lang_menu = '<p><b>'.CODINGTEAM_PROJETLIBRE_210.'</b><br />
 <a href="'.$racine.'/'.$code.'-trad-i_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_142 . '</b></a>
 </p>
-<p><b>Utilisez :</b></p>
-<p>
-<a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_143 . '</b></a><br />
+<p><b>'.CODINGTEAM_PROJETLIBRE_211.'</b><br />
 <a href="'.$racine.'/'.$code.'-trad-e_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_144 . '</b></a><br />
 <a href="'.$racine.'/'.$code.'-trad-mod_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_145 . '</b></a>
 </p>
-<p><b>Traduction :</b></p>
-<p>
-<a href="'.$racin.'/'.$code.'-trad-l_'.$ct_lang.'.html"><b>' . CODINGTEAM_PROJETLIBRE_146 . '</b></a>
+<p><b>'.CODINGTEAM_PROJETLIBRE_212.'</b><br />
+<a href="'.$racine.'/osverif21_'.$ct_lang.'.php?p='.$code.'&numero='.$numero.'&action=0"><b>' . CODINGTEAM_PROJETLIBRE_143 . '</b></a><br />
+<a href="javascript:if(confirm(\''.CODINGTEAM_PROJETLIBRE_165.'\')) document.location.href=\''.$racin.'/osverif21_'.$ct_lang.'.php?p='.$code.'&numero='.$numero.'&action=1\'"><b>' . CODINGTEAM_PROJETLIBRE_146 . '</b></a>
 </p>';
 
 
@@ -242,30 +246,36 @@ else
 
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-e_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
-Choisissez la langue :<br /><select name="lang" style="width:200px;">
+<?php echo CODINGTEAM_PROJETLIBRE_178; ?><br /><select name="lang" style="width:200px;">
 <?php
 
 	include('lang/languagelist.fr.utf8.inc.php');
 
 	$orig = $projects_language_list;
 
+	$parseresult = mysql_query("SELECT traduction FROM ct2_os WHERE id = '$numero' LIMIT 1");
+	$parserow = mysql_fetch_array($parseresult);
+	$langarray = explode(', ', $parserow['traduction']);
+	$orig = $projects_language_list;
+
 
 for( $a=0; $a < sizeof($projects_language_list); $a++ ) {
-
-	$langid = $projects_language_list[$a];
+	if (in_array($orig[$a], $langarray))
+	{
+		$langid = $projects_language_list[$a];
+		if($ct_lang == 'fr') {
+			$val = '<option value="'.$langid.'"';
+			$val .= '>'.$projects_language_list[$a].'</option>';	
+			$rendu_langues[$a] = $val;
+		}
+		else {
+			include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
 	
-	if($ct_lang == 'fr') {
-		$val = '<option value="'.$langid.'"';
-		$val .= '>'.$projects_language_list[$a].'</option>';	
-		$rendu_langues[$a] = $val;
+			$val = '<option value="'.$orig[$a].'"';
+			$val .= '>'.$projects_language_list[$a].'</option>';		
+			$rendu_langues[$a] = $val;
+		}						
 	}
-	else {
-		include('lang/languagelist.'.$ct_lang.'.utf8.inc.php');
-
-		$val = '<option value="'.$orig[$a].'"';
-		$val .= '>'.$projects_language_list[$a].'</option>';		
-		$rendu_langues[$a] = $val;
-	}						
 }
 
 sort($rendu_langues);
@@ -274,17 +284,17 @@ for( $a=0; $a < sizeof($rendu_langues); $a++ ) {
 }
 ?>
 </select><br /><br />
-<input type="radio" name="type" value="0" />&nbsp;selon le modèle<br />
-<input type="radio" name="type" value="1" checked="checked" />&nbsp;un texte par ligne<br />
+<input id="001" type="radio" name="type" value="0" />&nbsp;<label for="001"><?php echo CODINGTEAM_PROJETLIBRE_207; ?></label><br />
+<input id="002" type="radio" name="type" value="1" checked="checked" />&nbsp;<label for="002"><?php echo CODINGTEAM_PROJETLIBRE_208; ?></label><br />
 </p>
 <p>
-<input type="submit" value="Créer le fichier de traduction" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
+<input type="submit" value="<?php echo CODINGTEAM_PROJETLIBRE_209; ?>" style="border-left : 4px solid #b6b6b6; border-right : 4px solid #b6b6b6; border-top : 1px solid #b6b6b6; border-bottom : 1px solid #b6b6b6; background-color : #ffffff; font-size : 10px;font-family : Verdana, Arial, Helvetica, sans-serif; color : #000; height : 20px;"/>
 </p>
 </form>
 
 <p>&nbsp;</p>
 
-<p style="margin-left:10px;border-left:1px #8e8e8e dotted;padding-left:5px;"><b>Liste des traducteurs de l'application</b> :</p>
+<p style="margin-left:10px;border-left:1px #8e8e8e dotted;padding-left:5px;"><b><?php echo CODINGTEAM_PROJETLIBRE_177; ?></b></p>
 <?php
 $selectmetrad = mysql_query("SELECT * FROM ct2_os_trad_prop WHERE idprojet = '$numero' GROUP BY lang");
 while ($rowage = mysql_fetch_array($selectmetrad))
@@ -334,6 +344,11 @@ if (IsProjectAdmin())
 <?php
 if(isset($_POST['avatar']))
 {
+$st1 = mysql_query("SELECT lang FROM ct2_os_trad WHERE projet = '$numero' GROUP BY lang ORDER BY id DESC LIMIT 1");
+$st2 = mysql_fetch_array($st1);
+$st3 = $st2['lang'];
+$st4 = mysql_num_rows($st1);
+
 $lang = $_POST['lang'];
 $sep1 = $_POST['sep1'];
 $sep2 = $_POST['sep2'];
@@ -341,43 +356,135 @@ $avatar = $_POST['avatar'];
 
 $Fnm = $avatar;
 $tableau = file($Fnm);
-$i=0;
-while(list($cle,$val) = each($tableau))
- {
-if ($sep1 != "" && $sep2 != "") {
-$array=explode($sep1,addslashes($val)); 
-$array2=explode($sep2,$array[1]);
-$texte = $array2[0];
-}
-elseif ($sep1 == "" && $sep2 == "") {
-$texte = $val;
-}
-elseif ($sep1 != "" && $sep2 == "") {
-$array=explode($sep1,$val);
-$texte = $array[1];
+
+if ($st4 != 0)
+{ // Il y a déjà des textes à traduire
+	if ($st3 == $lang)
+	{ // On doit alors ajouter les nouveaux textes
+		while(list($cle,$val) = each($tableau))
+		{
+			if ($sep1 != "" && $sep2 != "")
+			{
+				$array=explode($sep1,addslashes($val)); 
+				$array2=explode($sep2,$array[1]);
+				$texte = $array2[0];
+			}
+			elseif ($sep1 == "" && $sep2 == "")
+			{
+				$texte = $val;
+			}
+			elseif ($sep1 != "" && $sep2 == "")
+			{
+				$array=explode($sep1,$val);
+				$texte = $array[1];
+			}
+
+			if ($texte != "" && $texte != "\n" && $texte != " ")
+			{
+				$sad = harmonise_magic_quotes_gpc(addslashes($texte));
+
+				$st5 = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' AND texte = '$sad'");
+				if (mysql_num_rows($st5) == 0)
+				{
+					$test = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' ORDER BY id DESC");
+					$testrow = mysql_fetch_array($test);
+					$idtoadding = $testrow['idtexteprojet'];
+					$newid = $idtoadding + 1;
+
+					mysql_query("INSERT INTO ct2_os_trad (projet,texte,lang,auteur,idtexteprojet) VALUES ('$numero','$sad','$lang','$pseudo','$newid') ") or die (mysql_error()); 
+					mysql_insert_id();
+				}
+  			}
+		}
+	} else 
+	{ // Pas mal de situations possibles
+		$nb_txt_import = 0;
+		while(list($cle,$val) = each($tableau))
+		{
+			if ($sep1 != "" && $sep2 != "")
+			{
+				$array=explode($sep1,addslashes($val)); 
+				$array2=explode($sep2,$array[1]);
+				$texte = $array2[0];
+			}
+			elseif ($sep1 == "" && $sep2 == "")
+			{
+				$texte = $val;
+			}
+			elseif ($sep1 != "" && $sep2 == "")
+			{
+				$array=explode($sep1,$val);
+				$texte = $array[1];
+			}
+			if ($texte != "" && $texte != "\n" && $texte != " ")
+			{
+				$texttotrad[$nb_txt_import] = addslashes($texte);
+				$nb_txt_import ++;
+			}
+		}
+		$st5 = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero'") or die (mysql_error());
+		if (mysql_num_rows($st5) == $nb_txt_import) 
+		{ // On doit alors importer tout ça comme des traductions
+			$remp = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' ORDER BY id ASC") or die (mysql_error());
+			$i = 0;			
+			while ( $rempa = mysql_fetch_array($remp) )
+			{ 
+				$importa = $texttotrad[$i];
+				$idtexta = $rempa['id'];
+				$raisona = 'Traduction';
+
+				mysql_query("INSERT INTO ct2_os_trad_prop (idtexte,texte,auteur,idprojet,lang,cause) VALUES ('$idtexta','$importa','$pseudo','$numero','$lang','$raisona') ") or die (mysql_error()); 
+				mysql_insert_id();
+				
+				$i++;
+			}
+		} else
+		{ // On doit alors planter en disant que c'est pas la langue d'import
+			exit (CODINGTEAM_PROJETLIBRE_141);
+		}
+	}
+} else
+{ // On doit alors faire un import normal
+	while(list($cle,$val) = each($tableau))
+	{
+		if ($sep1 != "" && $sep2 != "")
+		{
+			$array=explode($sep1,addslashes($val)); 
+			$array2=explode($sep2,$array[1]);
+			$texte = $array2[0];
+		}
+		elseif ($sep1 == "" && $sep2 == "")
+		{
+			$texte = $val;
+		}
+		elseif ($sep1 != "" && $sep2 == "")
+		{
+			$array=explode($sep1,$val);
+			$texte = $array[1];
+		}	
+		if ($texte != "" && $texte != "\n" && $texte != " ")
+		{
+			$sad = harmonise_magic_quotes_gpc(addslashes($texte));
+
+			$test = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' ORDER BY id DESC");
+			if (mysql_num_rows($test) == 0)
+			{
+				$newid = 0;
+			}
+			else
+			{
+				$testrow = mysql_fetch_array($test);
+				$idtoadding = $testrow['idtexteprojet'];
+				$newid = $idtoadding + 1;
+			}
+			
+			mysql_query("INSERT INTO ct2_os_trad (projet,texte,lang,auteur,idtexteprojet) VALUES ('$numero','$sad','$lang','$pseudo','$newid') ") or die (mysql_error()); 
+			mysql_insert_id();
+		}
+	}
 }
 
-if ($texte != "" && $texte != "\n")
-  {
-$sad = harmonise_magic_quotes_gpc(addslashes($texte));
-
-$test = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' ORDER BY id DESC");
-if (mysql_num_rows($test) == 0)
-{
-$newid = 0;
-}
-else
-{
-$testrow = mysql_fetch_array($test);
-$idtoadding = $testrow['idtexteprojet'];
-$newid = $idtoadding + 1;
-}
-
-mysql_query("INSERT INTO ct2_os_trad (projet,texte,lang,auteur,idtexteprojet) VALUES ('$numero','$sad','$lang','$pseudo','$newid') ") or die (mysql_error()); 
-mysql_insert_id();
-  }
- }
-echo "<p><i>Tous les textes ont été importés !<br /><a href=\"".$racine."/".$code."-trad_" . $ct_lang . ".html\">Aller aux textes.</a></i></p>";
+echo "<p><i>".CODINGTEAM_PROJETLIBRE_155."<br /><a href=\"".$racine."/".$code."-trad_" . $ct_lang . ".html\">Aller aux textes.</a></i></p>";
 unlink($avatar);
 }
 elseif(isset($_POST['sepa']))
@@ -388,7 +495,9 @@ $lang = $_POST['lang'];
 
 $rep="upload/";
    $savefile= $rep.$code.$numero.$_FILES['file']['name'];
-   if ($_FILES['file']['type'] != 'text/x-gettext-translation') {
+	if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['fichier']['name']))
+		exit('ERROR : Unidentified error occurred');
+   if ($_FILES['file']['type'] != 'text/x-gettext-translation' && !strstr($_FILES['file']['type'], 'text')) {
    	exit('Error.');
    }
    $temp = $_FILES['file']['tmp_name'];
@@ -399,12 +508,6 @@ $file = $code.$numero."".$_FILES['file']['name'];
 $avatar = "upload/".$file;
 
 ////
-if ($_POST['whattodo'] == '00') {
-	$option = 'msgid "';
-} else {
-	$option = 'msgstr "';
-}
-
 echo "<p>" . CODINGTEAM_PROJETLIBRE_154 . " :</p>";
 
 $Fnm = $avatar;
@@ -432,24 +535,13 @@ else {
 echo "<p><i>" . CODINGTEAM_PROJETLIBRE_155 . "</i></p>";
 }
 
-if ($texte != "" && $texte != "\n")
+if ($texte != "" && $texte != "\n" && $texte != " 
+")
   {
 echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$i."</b>&nbsp;&nbsp;".htmlspecialchars($texte)."</div>";
 $i++;
   }
  }
-
-/*
-for ($a=0; $a<=$i; $a++)
- {
-if ($a & 1) { $couleur="#f0f0f0"; } else { $couleur="#ffffff"; }
-if ($texte[$a] != "" && $texte[$a] != "\n")
-  {
-echo "<div style=\"width:550px;background:".$couleur.";padding:5px;\"><b>".$a."</b>&nbsp;&nbsp;".htmlspecialchars($texte[$a])."</div>";
-$i++;
-  }
- }
-*/
 
 if ($i == 0) { echo "<p><i>" . CODINGTEAM_PROJETLIBRE_156 . "</i></p>"; } else {
 ?>
@@ -515,7 +607,7 @@ else
 ?>
 <form action="<?php echo $racine; ?>/<?php echo $code; ?>-trad-i_<?php echo $ct_lang; ?>.html" method="post" enctype="multipart/form-data" id="form">
 <p>
-<?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:50px;" />&nbsp;&nbsp;<?php echo CODINGTEAM_PROJETLIBRE_161; ?>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:50px;" /><br /><br />
+<?php echo CODINGTEAM_PROJETLIBRE_160; ?> :<br /><input type="text" name="sepa" value=">" style="width:50px;" />&nbsp;&nbsp;<i><?php echo CODINGTEAM_PROJETLIBRE_161; ?></i>&nbsp;&nbsp;<input type="text" name="sepb" value="<" style="width:50px;" /><br /><br />
 
 <?php echo CODINGTEAM_PROJETLIBRE_162; ?> :<br /><input type="file" name="file" />
 </p>
@@ -604,6 +696,36 @@ $debut=$page*$nbmbr;
 }
 $texteatraduire = mysql_query("SELECT * FROM ct2_os_trad WHERE projet = '$numero' LIMIT $debut,$nbmbr") or die (mysql_error());
 $i = 0;
+
+if ($page>0) 
+	{
+	$precedent=$page-1;
+	echo "<a href=\"".$racine."/".$code."-trad-lang-".$idtouse."-".$precedent."_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_41."</a> ";
+	}
+	$i=0;
+	$j=1;
+if($nb_total>$nbmbr) 
+	{
+	while($i<($nb_total/$nbmbr))
+		{
+		if($i!=$page)
+		{
+		echo" <a href=\"".$racine."/".$code."-trad-lang-".$idtouse."-".$i."_".$ct_lang.".html\">$j</a> ";
+		}
+		else
+		{
+		echo" <b>$j</b> ";
+		}
+	$i++;$j++;
+	}
+	}
+if($debut+$nbmbr<$nb_total) 
+	{
+	$suivant=$page+1;
+	echo " <a href=\"".$racine."/".$code."-trad-lang-".$idtouse."-".$suivant."_".$ct_lang.".html\">".CODINGTEAM_PROJETLIBRE_42."</a>";
+	}
+	
+echo '<p>&nbsp;</p>';
 
 while ($row = mysql_fetch_array($texteatraduire))
 {
@@ -765,6 +887,13 @@ echo CODINGTEAM_PROJETLIBRE_185;
 ?></p>
 
 <p>&nbsp;</p>
+
+<?php $test = mysql_query("SELECT * FROM ct2_os_trad_state WHERE idprojet = '$numero' ");
+$etat = mysql_fetch_array($test);
+$et = $etat['state'];
+if ($et != 0) { ?>
+<img src="<?php echo $racine; ?>/images/cadenas.gif" alt="Locked / Fermé" style="border:0px;float:right;" />
+<?php } ?>
 
 <h4><?php echo CODINGTEAM_PROJETLIBRE_186; ?></h4>
 

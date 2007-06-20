@@ -117,12 +117,12 @@ if (IsLogged() && IsAdmin($pseudo)) {
 				mysql_query("DELETE FROM ct2_os_todo_v WHERE id = '".$row['id']."' ") or die( mysql_error() );
 			}
 			mysql_query("DELETE FROM ct2_os_todo WHERE projet = '$projet' ") or die( mysql_error() );			
-	
 
-			// Suppression des traductions (propositions, étât)
-			
-			// ON VA FINIR L'APPLICATION DE TRADUCTION AVANT ;-)	
-
+			// Suppression des traductions (propositions, étât, modèles)
+			mysql_query("DELETE FROM ct2_os_trad WHERE projet = '$projet' ") or die( mysql_error() );
+			mysql_query("DELETE FROM ct2_os_trad_prop WHERE idprojet = '$projet' ") or die( mysql_error() );
+			mysql_query("DELETE FROM ct2_os_trad_state WHERE idprojet = '$projet' ") or die( mysql_error() );
+			mysql_query("DELETE FROM ct2_os_trad_tem WHERE idprojet = '$projet' ") or die( mysql_error() );
 	
 			// Suppression des pages de wiki (fermées)
 			$delete = mysql_query("SELECT id FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );

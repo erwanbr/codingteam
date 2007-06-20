@@ -47,7 +47,9 @@ if (isset($_GET['action']))
 			$rep = "upload/";
 			$pseudoins = $pseudo;
 
-
+  			if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['fichier']['name']))
+    			exit('ERROR : Unidentified error occurred');
+    		
 			$type_file = $_FILES['userfile']['type'];
 			
    		if( !strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'gif') && !strstr($type_file, 'png') )

@@ -609,7 +609,6 @@ $test = mysql_query("UPDATE ct2_os_trad_state SET state = '$new' WHERE idprojet 
 ?>
 <p><a href="<?php echo $racine; ?>/osadmin.php?id=<?php echo $numero; ?>&b=ok">Bloquer/Débloquer l'application de traduction</a><br /><i>Il est conseillé de le faire avant d'exporter.</i><br />Statut actuel : <span style="color:#ff0000;"><b><?php
 $test = mysql_query("SELECT * FROM ct2_os_trad_state WHERE idprojet = '$numero' ");
-if (mysql_num_rows($test) != 0) {
 $etat = mysql_fetch_array($test);
 $et = $etat['state'];
 if ($et == 0) { echo "Ouvert"; } else { echo "Fermé"; }
