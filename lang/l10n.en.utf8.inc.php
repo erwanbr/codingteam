@@ -95,7 +95,7 @@ define ('CODINGTEAM_GAUCHE_28', "Forum");
 define ('CODINGTEAM_GAUCHE_29', "Site team");
 define ('CODINGTEAM_GAUCHE_30', "Members list");
 define ('CODINGTEAM_GAUCHE_31', "Search on the site");
-define ('CODINGTEAM_GAUCHE_32', "Jabber Server");
+define ('CODINGTEAM_GAUCHE_32', "Jabber server");
 define ('CODINGTEAM_GAUCHE_33', "Teams list");
 define ('CODINGTEAM_GAUCHE_34', "<span style=\"color:#8e8e8e;\">Welcome on <b>CodingTeam</b> !<br /><br />
 <b>CodingTeam</b> is a <a href=\"http://www.venividilibri.org/Developpeurs/Forges#toc7\" style=\"border-bottom: 1px #6DA6E2 dotted;text-decoration:none;\">forge</a> in <i>constant evolution</i>
@@ -166,7 +166,7 @@ define ('CODINGTEAM_PROJETLIBRE_35', "Packager");
 define ('CODINGTEAM_PROJETLIBRE_36', "Contributor");
 define ('CODINGTEAM_PROJETLIBRE_37', "Status:");
 define ('CODINGTEAM_PROJETLIBRE_38', "Nick:");
-define ('CODINGTEAM_PROJETLIBRE_39', "By adding an Administrator, you give him access to all the operations of configuration, edition and maintenance of your project on CodingTeam.");
+define ('CODINGTEAM_PROJETLIBRE_39', "By adding an administrator, you give him access to all the operations of configuration, edition and maintenance of your project on CodingTeam.");
 define ('CODINGTEAM_PROJETLIBRE_40', "Last news");
 define ('CODINGTEAM_PROJETLIBRE_41', "Previous");
 define ('CODINGTEAM_PROJETLIBRE_42', "Next");
@@ -200,7 +200,7 @@ define ('CODINGTEAM_PROJETLIBRE_70', "You can get all the sources as an anonymou
 define ('CODINGTEAM_PROJETLIBRE_71', "Browse sources from your navigator !");
 define ('CODINGTEAM_PROJETLIBRE_72', "In case of error");
 define ('CODINGTEAM_PROJETLIBRE_73', "The deposit does not exist because this project did not ask for it.");
-define ('CODINGTEAM_PROJETLIBRE_74', "If you are an Administrator of this project, contact us : the installation is free.");
+define ('CODINGTEAM_PROJETLIBRE_74', "If you are an administrator of this project, contact us : the installation is free.");
 define ('CODINGTEAM_PROJETLIBRE_75', "SVN Administration");
 define ('CODINGTEAM_PROJETLIBRE_76', "This paragraph is for the owners of the SVN.");
 define ('CODINGTEAM_PROJETLIBRE_77', "Content of the page:");
@@ -247,7 +247,7 @@ define ('CODINGTEAM_PROJETLIBRE_117', "Version:");
 define ('CODINGTEAM_PROJETLIBRE_118', "Brief description:");
 define ('CODINGTEAM_PROJETLIBRE_119', "Link to the file:");
 define ('CODINGTEAM_PROJETLIBRE_120', "Modify your project parameters.");
-define ('CODINGTEAM_PROJETLIBRE_121', "File Upload");
+define ('CODINGTEAM_PROJETLIBRE_121', "File upload");
 define ('CODINGTEAM_PROJETLIBRE_122', "I certify on my Honor that:");
 define ('CODINGTEAM_PROJETLIBRE_123', "I assume that :
 - the  file which will be uploaded is mine or free (as in freedom)
@@ -462,7 +462,7 @@ define ('CODINGTEAM_MEMBER_60', "Add the presence bot into your buddy list: ");
 
 define ('CODINGTEAM_DIVERS_1', "Several people are working on CodingTeam projects and make its developement possible.");
 define ('CODINGTEAM_DIVERS_2', "Site maintenance");
-define ('CODINGTEAM_DIVERS_3', "Jabber Room");
+define ('CODINGTEAM_DIVERS_3', "Jabber room");
 define ('CODINGTEAM_DIVERS_4', "Owner");
 define ('CODINGTEAM_DIVERS_5', "Contributors");
 define ('CODINGTEAM_DIVERS_6', "Thanks to all those who submit modifications, add their project, edit the wiki, translate software...");
@@ -478,7 +478,7 @@ define ('CODINGTEAM_DIVERS_15', "You have access to the jabberfr.org rooms serve
 define ('CODINGTEAM_DIVERS_16', "More informations");
 define ('CODINGTEAM_DIVERS_17', "Ask a question on the forum");
 define ('CODINGTEAM_DIVERS_18', "Logs of Jabber conversations");
-define ('CODINGTEAM_DIVERS_19', "Some fortunes from our Jabber Server :)");
+define ('CODINGTEAM_DIVERS_19', "Some fortunes from our Jabber server :)");
 define ('CODINGTEAM_DIVERS_20', "Add one yourself !");
 define ('CODINGTEAM_DIVERS_21', "Formulaire d'ajout d'une fortune.");
 define ('CODINGTEAM_DIVERS_22', "Captcha:");
