@@ -64,6 +64,7 @@
 <li><a href="<?php echo $racine; ?>/profil,Stemp_<?php echo $ct_lang; ?>.html">Stemp (Stéphane MARGUET)</a><br /><i>en</i></li>
 <li><a href="<?php echo $racine; ?>/profil,jluc_<?php echo $ct_lang; ?>.html">jluc (Jean-luc VILLOUÉ)</a><br /><i>en</i></li>
 <li><a href="<?php echo $racine; ?>/profil,Enixos_<?php echo $ct_lang; ?>.html">Enixos (Benoit BATAILLE)</a><br /><i>en</i></li>
+<li>fluo® (Matthieu BECQUART)</a><br /><i>en</i></li>
 </ul>
 <p>&nbsp;</p>
 <ul>

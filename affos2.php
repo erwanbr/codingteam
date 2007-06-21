@@ -24,6 +24,11 @@
 
 $cadreonecat = "index2";
 $code = $_GET['id'];
+if (!ereg("^[1-2]{1}$", $_GET['id'])) {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+}
 $critere = htmlentities(utf8_decode($_GET['text']));
 
 $ct_title =  $critere.' - CodingTeam.net';

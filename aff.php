@@ -129,7 +129,7 @@ echo $val;
 <?php echo CODINGTEAM_PROJETLIBRE_9; ?><b><?php
 $trad = explode(', ', $mb['langage']);
 for($i=0; $i<sizeof($trad); $i++) {
-	echo '<a href="'.$racine.'/softwaremap-1_'.$ct_lang.'.html?text='.utf8_encode($trad[$i]).'">'.utf8_encode($trad[$i]).'</a>&nbsp;';
+	echo '<a href="'.$racine.'/softwaremap-1_'.$ct_lang.'.html?text='.htmlspecialchars(urlencode($trad[$i])).'">'.utf8_encode($trad[$i]).'</a>&nbsp;';
 }
 ?></b><br />
 <?php echo CODINGTEAM_PROJETLIBRE_11; ?><?php 

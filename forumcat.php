@@ -24,11 +24,16 @@
  
 $id=$_GET['id'];
 if ($id == "news") { $cat = CODINGTEAM_FORUM_5; }
-if ($id == "libre") { $cat = CODINGTEAM_FORUM_7; }
-if ($id == "programmation") { $cat = CODINGTEAM_FORUM_9; }
-if ($id == "projets") { $cat = CODINGTEAM_FORUM_11; }
-if ($id == "team") { $cat = CODINGTEAM_FORUM_13; }
-if ($id == "ubunture") { $cat = "Ubuntu Réunion"; } 
+elseif ($id == "libre") { $cat = CODINGTEAM_FORUM_7; }
+elseif ($id == "programmation") { $cat = CODINGTEAM_FORUM_9; }
+elseif ($id == "projets") { $cat = CODINGTEAM_FORUM_11; }
+elseif ($id == "team") { $cat = CODINGTEAM_FORUM_13; }
+elseif ($id == "ubunture") { $cat = "Ubuntu Réunion"; }
+else {
+	require('include/erreurs.inc.php');
+	GenerateErrorPage ("404","Not Found",$txt);
+	exit();
+} 
  
  $cadreonecat = 'communaute';
  $ct_title = $cat.' - '.CODINGTEAM_GAUCHE_28.' - CodingTeam.net';
