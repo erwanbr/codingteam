@@ -535,7 +535,7 @@ define ('CODINGTEAM_DIVERS_72', "No archived version of this page.");
 define ('CODINGTEAM_DIVERS_73', "This page can be freely modified .");
 define ('CODINGTEAM_DIVERS_74', "That implies than you should only edit it for bring something.");
 define ('CODINGTEAM_DIVERS_75', "Keep in mind that your IP address, the hour and the date of your connection are logged in order to dissuade wiki vandalism.");
-define ('CODINGTEAM_DIVERS_76', "In order to create a page, write the page surname between brackets (as follow [page surname]).");
+define ('CODINGTEAM_DIVERS_76', "In order to create a page, write the page surname between brackets (as follow [wiki=Page surname]).");
 define ('CODINGTEAM_DIVERS_77', "If you need to use a picture or a visual in your page.");
 define ('CODINGTEAM_DIVERS_78', "Unauthorized modification");
 define ('CODINGTEAM_DIVERS_79', "Developpers");

@@ -24,7 +24,7 @@ function links_parse($code){
     return str_replace('','',"<a href='$code[1]'>".$code[2]."</a>");
 }  
 function code_parse($code){ 
-    return str_replace('','',"<div class=\"codecmd\">".nl2br(str_replace('	','&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;',str_replace(' ','&nbsp;',$code[1])))."</div>");
+    return str_replace('','',"<div class=\"codecmd\">".nl2br(str_replace('	','&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;',str_replace(' ','&nbsp;',utf8_encode($code[1]))))."</div>");
 } 
 function php_parse($code){ 
     return '<div class="codephp">'.str_replace('','',highlight_string(str_replace("<br />", "",utf8_encode(html_entity_decode($code[1]))), true)).'</div>'; 
@@ -38,15 +38,14 @@ $txt = ereg_replace("&lt;","<",$txt);
 $txt = ereg_replace("&gt; ",">",$txt);
 $txt = highlight_string(str_replace("<br />", "",$txt),true);
 $txt = ereg_replace("&nbsp;"," ",$txt);
-if ($type != "php") {
+
 	$txt = ereg_replace("php","",$txt);
 	$txt = ereg_replace("&lt;\?","",$txt);
 	$txt = ereg_replace("\?&gt;","",$txt);
-}
 return $txt;
 }
 function cpp_parse($code){ 
-$code[1] = colorCode("<?php".html_entity_decode($code[1])."?>","");
+    $code[1] = colorCode("<?php".utf8_encode(html_entity_decode($code[1]))."?>","");
     return str_replace('','',"<div class=\"codecpp\">".$code[1]."</div>");
 } 
 function image_parse($code){ 
@@ -139,7 +138,7 @@ return $message;
 
 // Pour les wiki
 function parsewiki($message){
-		$message = preg_replace_callback('#\[(.+?)\]#si','wiki_parse',$message);
+		$message = preg_replace_callback('#\[wiki=(.+?)\]#si','wiki_parse',$message);
 		return $message;
 }
 function wiki_parse($messrecup){ 

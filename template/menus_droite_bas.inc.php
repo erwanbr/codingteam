@@ -62,11 +62,11 @@ echo $contents;  ?></a>
 
 	</div>
 
-<?php /* ?>
+<?php  ?>
 <script src="<?php if ( $_SERVER['HTTPS'] == "on") { ?>https://ssl.<?php } else { ?>http://www.<?php } ?>google-analytics.com/urchin.js" type="text/javascript">
 </script>
 <script type="text/javascript">
 _uacct = "UA-287156-1";
 urchinTracker();
 </script>
-<?php */ ?>
+<?php  ?>
