@@ -72,7 +72,7 @@ if ($codeA == 15) { $cat2 = "Autre"; }
 $cattosearch = utf8_decode(addslashes($cat2));
 
 $nb_total = mysql_num_rows(mysql_query("SELECT * FROM ct2_os WHERE ( type = '$cattosearch' )"));
-$nbmbr = 1;
+$nbmbr = 6;
 if(!isset($_GET['page']))
 {
 $debut=0;
