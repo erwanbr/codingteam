@@ -150,10 +150,12 @@ $redo = 'ok';
 $mdp = md5($pass1);
 $rep="upload/";
 
-if($TYPEDETRAITEMENT == "upload")
-	{
+if ($redo == 'no')
+{
+	require_once("include/vignettes.inc.php");
 
 	$fichier = $_FILES['fichier']['type'];
+
 	if ($fichier == "text/html" OR $fichier == "text/php")
 	{ 
 ?>
@@ -162,38 +164,22 @@ if($TYPEDETRAITEMENT == "upload")
 <?php echo CODINGTEAM_INSCRIPTION_13; ?>
 </div>
 <?php
-$redo = 'ok';
 	}
-	
-	}
-
-if ($redo == 'no')
-{
-if($TYPEDETRAITEMENT == "upload")
-	{
-	require_once("include/vignettes.inc.php");
-
-	$fichier = $_FILES['fichier']['type'];
-
 
    $savefile= $rep."".$pseudoins."".$_FILES['userfile']['name'];
    $temp = $_FILES['userfile']['tmp_name'];
    if (move_uploaded_file($temp, $savefile))
-		{
-$file = $pseudoins."".$_FILES['userfile']['name'];
-	
-$avatarCHO = "../member/".vignette("upload/".$file,100,100);
-
-mysql_query("INSERT INTO member (pseudo,passe,prenom,nom,heureins,dateins,email,avatar,sexe,niveau) VALUES ('$pseudoins','$mdp','$prenom','$nom','$heure','$date','$email','$avatarCHO','$what','Membre')") or die (mysql_error()); 
-mysql_insert_id();
-		}
-	}
-elseif ($TYPEDETRAITEMENT == "avatar")
+    {
+    	$file = $pseudoins."".$_FILES['userfile']['name'];
+	    $avatarCHO = "../member/".vignette("upload/".$file,100,100);
+    }
+    else
 	{
-$avatarCHO = $predef; 
+        $avatarCHO = "../member/avatar/pouet.jpg";
+	}
+	
 mysql_query("INSERT INTO member (pseudo,passe,prenom,nom,heureins,dateins,email,avatar,sexe,niveau) VALUES ('$pseudoins','$mdp','$prenom','$nom','$heure','$date','$email','$avatarCHO','$what','Membre')") or die (mysql_error()); 
 mysql_insert_id();
-	}
 
 $plaintext = CODINGTEAM_INSCRIPTION_38.$pseudoins.".
 ".CODINGTEAM_INSCRIPTION_39.$pass1."";
