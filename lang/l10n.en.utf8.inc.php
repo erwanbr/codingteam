@@ -35,7 +35,7 @@ define ('CODINGTEAM_TOUT_META', "presentation, management and collaborative deve
 define ('CODINGTEAM_TOUT_KEYWORDS', "ouvert,open,linux,gnu,distribution,logiciel,logiciels,libre,free,code,codes,source,sources,xhtml,css,php,javascript,ajax,c++,python,perl,programmation");
 define ('CODINGTEAM_TOUT_EMPOWERED', "Powered by ");
 
-define ('CODINGTEAM_ACCUEIL_SLOGAN', "Create. Participate. Evolve. Free Softwares.");
+define ('CODINGTEAM_ACCUEIL_SLOGAN', "Create. Participate. Evolve. Free Software.");
 define ('CODINGTEAM_ACCUEIL_TITLE1', "Projects news");
 define ('CODINGTEAM_ACCUEIL_TITLE2', "Show your support:");
 define ('CODINGTEAM_ACCUEIL_TITLE3', "To the shop");
