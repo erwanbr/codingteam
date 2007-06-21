@@ -38,7 +38,7 @@ define ('CODINGTEAM_ACCUEIL_TITLE3', "Accéder à la boutique");
 define ('CODINGTEAM_ACCUEIL_TITLE4', "Catégories de logiciel");
 define ('CODINGTEAM_ACCUEIL_TITLE5', "Les plus téléchargés");
 
-define ('CODINGTEAM_ACCUEIL_TEXT1', "Vous participez à un projet de logiciel libre");
+define ('CODINGTEAM_ACCUEIL_TEXT1', "Vous participez à un projet de logiciel libre ?");
 define ('CODINGTEAM_ACCUEIL_TEXT2', "Ajouter votre projet");
 define ('CODINGTEAM_ACCUEIL_TEXT3', "En ajoutant votre projet de logiciel libre sur CodingTeam, vous disposez de tous les outils d'une forge : suivi des bugs, outil de traduction, espace SVN... Gratuitement !");
 define ('CODINGTEAM_ACCUEIL_TEXT4', "Livré en 48 heures.");
@@ -125,7 +125,7 @@ define ('CODINGTEAM_BAS_8', "Faire un don");
 define ('CODINGTEAM_BAS_9', "Remonter");
 
 define ('CODINGTEAM_PROJETLIBRE_1', "Projets de logiciel libre");
-define ('CODINGTEAM_PROJETLIBRE_2', "Page de présentation de projets libres, open source.");
+define ('CODINGTEAM_PROJETLIBRE_2', "Page de présentation de projets libres.");
 define ('CODINGTEAM_PROJETLIBRE_3', "Initiateur du projet : ");
 define ('CODINGTEAM_PROJETLIBRE_4', "Date de soumission : ");
 define ('CODINGTEAM_PROJETLIBRE_5', "Type de projet : ");
