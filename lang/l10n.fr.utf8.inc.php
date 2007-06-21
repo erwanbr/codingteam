@@ -318,7 +318,7 @@ define ('CODINGTEAM_PROJETLIBRE_176', "Valider et ajouter");
 define ('CODINGTEAM_PROJETLIBRE_177', "Liste des traducteurs de l'application :");
 define ('CODINGTEAM_PROJETLIBRE_178', "Choisissez la langue :");
 define ('CODINGTEAM_PROJETLIBRE_179', "Ce projet ne vous appartient pas !");
-define ('CODINGTEAM_PROJETLIBRE_180', "Contrairement au wiki, vous êtes invités à vous <a href=\"<?php echo $racine; ?>/inscription.php\">inscrire</a> afin de proposer vos traductions, puisque cela est directement répercuté sur le projet !");
+define ('CODINGTEAM_PROJETLIBRE_180', "Contrairement au wiki, vous êtes invités à vous <a href=\"".$racine."/inscription.php\">inscrire</a> afin de proposer vos traductions, puisque cela est directement répercuté sur le projet !");
 define ('CODINGTEAM_PROJETLIBRE_181', "Actuellement, il y a");
 define ('CODINGTEAM_PROJETLIBRE_182', "textes à traduire pour ce projet.");
 define ('CODINGTEAM_PROJETLIBRE_183', "texte a été proposé");
