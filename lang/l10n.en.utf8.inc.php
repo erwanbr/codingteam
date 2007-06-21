@@ -322,7 +322,7 @@ define ('CODINGTEAM_PROJETLIBRE_176', "Validate and add");
 define ('CODINGTEAM_PROJETLIBRE_177', "Translator list for the applet :");
 define ('CODINGTEAM_PROJETLIBRE_178', "Choose your language:");
 define ('CODINGTEAM_PROJETLIBRE_179', "You don't own this project !");
-define ('CODINGTEAM_PROJETLIBRE_180', "Unlike the wiki, you are invited to <a href=\"<?php echo $racine; ?>/inscription.php\">sign in</a> in order to propose your translations, since it's directly reflected on the project !");
+define ('CODINGTEAM_PROJETLIBRE_180', "Unlike the wiki, you are invited to <a href=\"".$racine."/inscription.php\">sign in</a> in order to propose your translations, since it's directly reflected on the project !");
 define ('CODINGTEAM_PROJETLIBRE_181', "Actually, there is");
 define ('CODINGTEAM_PROJETLIBRE_182', "texts to be translated for this project.");
 define ('CODINGTEAM_PROJETLIBRE_183', "text has been proposed");
