@@ -48,7 +48,7 @@ if( isset($_GET['tag']) )
    elseif ( $_GET['tag'] == 1 )
    {
       $tags = $_POST['tags'];
-      mysql_query("UPDATE ct2_os_bug SET tag = '$tags' WHERE id = '$id' LIMIT 1");
+      mysql_query("UPDATE ct2_os_bug SET tag = '$tags' WHERE id = '".$_GET['id']."' LIMIT 1");
       Header('Location: '.$racine.'/'.$code.'-bugs-affiche-'.$_GET['id'].'_'.$ct_lang.'.html');
    }
 }
