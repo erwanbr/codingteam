@@ -522,11 +522,11 @@ for( $i=0; $i < sizeof($projects_codelang_list); $i++ ) {
 		
 	</div>
 	
+<?php } ?>
+
 <?php if (IsLogged() && IsAdmin ($pseudo)) {
 echo "<div style=\"float:right;\"><a href=\"".$racine."/osverif20.php?id=".$numero."\">Supprimer ce projet</a></div>";
 } ?>	
-	
-<?php } ?>
 
 <?php
 } else {
