@@ -128,7 +128,7 @@ if (IsLogged() && IsAdmin($pseudo)) {
 			$delete = mysql_query("SELECT id FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );
 			while($row = mysql_fetch_array($delete))
 			{
-				mysql_query("DELETE FROM ct2_os_todo_v WHERE idpage = '".$row['id']."' AND idprojet = '$projet' ") or die( mysql_error() );
+				mysql_query("DELETE FROM ct2_os_wiki_lock WHERE idpage = '".$row['id']."' AND idprojet = '$projet' ") or die( mysql_error() );
 			}
 			mysql_query("DELETE FROM ct2_os_wiki WHERE projet = '$projet' ") or die( mysql_error() );		
 
