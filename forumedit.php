@@ -33,12 +33,10 @@ if(!empty($_POST['texte']) && !empty($_POST['titre']))
 	
 	$secutest = mysql_query("SELECT auteur FROM forum_sujet WHERE id = '$id' ");
 	$testsecu = mysql_fetch_array($secutest);
-	if ($testsecu['auteur'] != $pseudo && IsAdminOrModo($pseudo) == FALSE) {
-		exit ('Error !');
-	} else {
+	if ($testsecu['auteur'] == $pseudo || IsAdminOrModo($pseudo)) {
 	mysql_query("UPDATE forum_sujet SET titre = '$titre', message = '$message' WHERE id = '$id' ");
 	Header("Location: ".$racine."/forumvoir,".$cat.",".$id."_".$ct_lang.".html");
-	}
+	} else { exit('Error'); }
 
 }
 
@@ -68,10 +66,8 @@ $titre = $row['titre'];
 $auteur = $row['auteur'];
 $message = $row['message'];
 
-if ($pseudo != $auteur && IsAdminOrModo($pseudo) == FALSE)
+if ($pseudo == $auteur || IsAdminOrModo($pseudo))
 {
-exit('Error !');
-}
 ?>
 <form id="form" action="<?php echo $racine; ?>/forumedit,<?php echo $ida; ?>,<?php echo $id; ?>_<?php echo $ct_lang; ?>.html" method="post">
 <p>
@@ -89,6 +85,7 @@ exit('Error !');
 </p>
 </form>
 <?php
+}
 }
 else
 {

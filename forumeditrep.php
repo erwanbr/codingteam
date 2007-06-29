@@ -29,23 +29,31 @@ if(!empty($_POST['texte']))
 	$id = $_GET['id'];
 	$post = $_GET['rep'];
 
-	$secutest = mysql_query("SELECT auteur FROM forum_commentaire WHERE id = '$id' ");
+	$secutest = mysql_query("SELECT auteur FROM forum_commentaire WHERE id = '$post' ");
 	$testsecu = mysql_fetch_array($secutest);
-	if ($testsecu['auteur'] != $pseudo && IsAdminOrModo($pseudo) == FALSE) {
-		exit ('Error !');
-	}
+	if ($testsecu['auteur'] == $pseudo || IsAdminOrModo($pseudo))
+	{
 
-	$message=harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['texte'])));
+    	$message=harmonise_magic_quotes_gpc(addslashes(utf8_decode($_POST['texte'])));
+    	mysql_query("UPDATE forum_commentaire SET message = '$message' WHERE id = '$post' ");
 
-	mysql_query("UPDATE forum_commentaire SET message = '$message' WHERE id = '$post' ");
+        $nb_total=mysql_num_rows(mysql_query("SELECT * FROM forum_commentaire WHERE sujet='$id' "));  
+        $i = 0;
+        if($nb_total>10)
+        {
+            while($i<($nb_total/10))
+                $i++;
+        } else
+        {
+            $i == 0;
+        }
+        if ($i != 0)
+            $a = $i - 1;
+        else
+            $a = 0;
 
-$nb_total=mysql_num_rows(mysql_query("SELECT * FROM forum_commentaire WHERE sujet='$id' "));  
-$i = 0;
-if($nb_total>10) { while($i<($nb_total/10)) {
-$i++;
-} } else { $i == 0; }
-if ($i != 0) { $a = $i - 1; } else { $a = 0; }
-Header("Location: ".$racine."/forumvoir,".$cat.",".$id.",".$a."_".$ct_lang.".html");
+        Header("Location: ".$racine."/forumvoir,".$cat.",".$id.",".$a."_".$ct_lang.".html");
+    } else { exit('Error'); }
 }
 
 $post=$_GET['rep'];
@@ -73,10 +81,8 @@ $row = mysql_fetch_array($testouille);
 $auteur = $row['auteur'];
 $message = $row['message'];
 
-if ($pseudo != $auteur && IsAdminOrModo($pseudo) == FALSE)
+if ($pseudo == $auteur || IsAdminOrModo($pseudo))
 {
-exit('Error !');
-}
 ?>
 <form id="form" action="<?php echo $racine; ?>/forumeditrep,<?php echo $post; ?>,<?php echo $id; ?>,<?php echo $ida; ?>_<?php echo $ct_lang; ?>.html" method="post">
 <p>
@@ -90,6 +96,7 @@ exit('Error !');
 </p>
 </form>
 <?php
+}
 }
 else
 {
