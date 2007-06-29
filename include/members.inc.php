@@ -124,9 +124,9 @@ global $numero;
  	} else {
  	 	$row = mysql_fetch_array($select);
  		$niveau = $row['niveau'];
- 		if ($niveau == "Administrateur" OR $niveau == utf8_encode("Modérateur")) {
+ 		if ($niveau == "Administrateur" || $niveau == utf8_encode("Modérateur") || $niveau == "Modérateur" || $niveau == utf8_decode("Modérateur")) {
  			Return TRUE;
- 		} else {
+ 		} elseif ($niveau == "Membre" || $niveau == "Membre Désactivé" || $niveau == utf8_encode("Membre Désactivé") || $niveau == utf8_decode("Membre Désactivé")) {
  			Return FALSE;
  		}
  	}
