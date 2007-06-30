@@ -1,6 +1,0 @@
-User-agent:  * 
-Disallow: /images
-Disallow: /upload
-Disallow: /packages
-Disallow: /code
-Disallow: /phpmyadmin
