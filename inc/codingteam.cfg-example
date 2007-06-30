@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<codingteam>
+    <jabber>
+        <server></server>
+        <username></username>
+        <password></password>
+        <nickname></nickname>
+        <resource></resource>
+    </jabber>
+    <mysql>
+        <hostname></hostname>
+        <database></database>
+        <username></username>
+        <password></password>
+    </mysql>
+    <ldap>
+        <server></server>
+    </ldap>
+    <server>
+        <local></local>
+        <domain></domain>
+    </server>
+</codingteam>

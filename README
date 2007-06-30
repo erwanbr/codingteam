@@ -1,0 +1,23 @@
+AVERTISSEMENT : CE LOGICIEL N'EST PAS UTILISABLE !
+
+Si vous voulez utiliser CodingTeam, ne mettez pas en production le trunk
+mais le tag 0.42 (actualisé uniquement pour les corrections de bug) qui
+se trouve ici : http://svn.codingteam.net/code/source/tags/0.42
+
+--------------------------------------
+
+Le trunk de CodingTeam est un recodage complet du site en objet, à partir de zéro.
+Plus d'informations sur le salon codingteam@conference.codingteam.net (XMPP/Jabber).
+
+Actuellement, le code est en GPLv3. Dès la sortie de l'AGPL, CodingTeam devrait
+utiliser cette licence.
+
+--------------------------------------
+
+TODO: Un vrai README.
+
+--------------------------------------
+
+INSTALLATION :
+
+Renommez « inc/codingteam.cfg-example » en « inc/codingteam.cfg ».
