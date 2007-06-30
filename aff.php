@@ -384,6 +384,7 @@ echo"</a></i>";
 <option value="Open Software License" <?php if($projectlice == 'Open Software License') { echo 'selected="selected"'; }?>>Open Software License</option>
 <option value="Public domain" <?php if($projectlice == 'Public domain') { echo 'selected="selected"'; }?>>Public domain</option>
 <optgroup label="GNU">
+<option value="General Public License 3.0" <?php if($projectlice == 'General Public License 3.0') { echo 'selected="selected"'; }?>>General Public License 3.0</option>
 <option value="General Public License 2.0" <?php if($projectlice == 'General Public License 2.0') { echo 'selected="selected"'; }?>>General Public License 2.0</option>
 <option value="General Public License" <?php if($projectlice == 'General Public License') { echo 'selected="selected"'; }?>>General Public License</option>
 <option value="Lesser General Public License" <?php if($projectlice == 'Lesser General Public License') { echo 'selected="selected"'; }?>>Lesser General Public License</option>

@@ -153,7 +153,8 @@ if(!empty($_POST['weblink']) OR $_POST['weblink'] != 'http://') { $image =utf8_d
 <option value="Open Software License">Open Software License</option>
 <option value="Public domain">Public domain</option>
 <optgroup label="GNU">
-<option value="General Public License 2.0" selected="selected">General Public License 2.0</option>
+<option value="General Public License 3.0" selected="selected">General Public License 3.0</option>
+<option value="General Public License 2.0">General Public License 2.0</option>
 <option value="General Public License">General Public License</option>
 <option value="Lesser General Public License">Lesser General Public License</option>
 </optgroup>
