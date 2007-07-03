@@ -1,0 +1,19 @@
+Options +FollowSymlinks
+RewriteEngine on
+
+RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
+RewriteCond %{HTTP_HOST} !^svn\.codingteam\.net?$
+RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
+RewriteRule ^(.*) http://www.codingteam.net/%1/aff.html [R=301,L]
+
+ErrorDocument 400 /erreur.php
+ErrorDocument 401 /erreur.php
+ErrorDocument 403 /erreur.php
+ErrorDocument 404 /erreur.php
+ErrorDocument 500 /erreur.php
+ErrorDocument 503 /erreur.php
+
+# RewriteRule ^([-a-z]{2,5})/projects/(.*)/([a-z]{3})\.html$ index.php [QSA,L]
+# RewriteRule ^([-a-z]{2,5})/users/(.*)/([a-z]{3})\.html$ index.php [QSA,L]
+
+RewriteRule ^([-a-z]{2,5})/index\.html$ index.php [QSA,L]

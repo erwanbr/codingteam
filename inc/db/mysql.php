@@ -32,7 +32,7 @@ class mysql
         try
         {
             $pdoconf = array( PDO::ATTR_PERSISTENT => true );
-            $dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+            $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
         }
         catch (PDOException $e)
         {
@@ -40,12 +40,27 @@ class mysql
         }
     }
 
-    function select()
+    function select($table, $where, $what='*')
     {
         // Trying to select data
         try
         {
-
+            $sql1 = "SELECT ".mysql_real_escape_string($what)." FROM ".mysql_real_escape_string($table)." WHERE ";
+            $sql2 = array();
+            $paramArray = array();
+            if(is_array($where))
+            {
+                foreach($where as $key => $value)
+                {
+                    $sql2[] = $key."=?";
+                    $paramArray[] = $value;
+                }
+            }
+    
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' WHERE '.join(' AND ',$sql2) : ''));
+    
+            if($rs->execute($paramArray))
+                return $rs->fetchAll();
         }
         catch (PDOException $e)
         {

@@ -72,12 +72,33 @@ class CodingTeam
         require(dirname(__FILE__).'/../db/mysql.php');
         $ct_mysql = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
 
-        // Class: User        
+        // Class: User
         require(dirname(__FILE__).'/user.php');
-        $ct_user = new User($_SERVER['REMOTE_ADDR'], $this->auth_method);
+        $ct_user = new User();
+        $ct_user->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
+        // Get request, data and show the page !
+        $pagetag = explode('/', $_SERVER['REQUEST_URI']);
+        foreach ($pagetag as $tag_ => $value)
+            $tag[$i++] = $value;
+        
+        if ($tag[1] == 'fr')
+            $lang = 'fr_FR.UTF8';
+        elseif ($tag[1] == 'en')
+            $lang = 'en_EN.UTF8';
+        else
+            exit('<h1>This language doesn\'t exist ... yet !</h1><p>If you speak this language
+                correctly, you can get involved in the CodingTeam project by translating the website
+                into your language.</p>
+                <p>For more information: contact us at <b>info</b>@<b>codingteam.net</b> or join us 
+                on Jabber
+                (MUC: codingteam@conference.codingteam.net) !</p>');
 
-        echo 'CodingTeam est en objet ! \o/';
+        setlocale(LC_ALL, $lang);
+        bindtextdomain('messages', 'l10n');
+        textdomain('messages');        
+        
+        echo $tag[2];     
     }
 
 }

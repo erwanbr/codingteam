@@ -23,14 +23,33 @@ class User
 {
     private $ip;
     private $method;
+    private $date;
+    private $heure;
     
-    function __construct($ip, $method)
+    public $pseudo;
+    public $passe;
+    
+    function init($ip, $method, $date, $heure)
     {
         // Construct session
         session_start();
+        $_SESSION['ip'] = $ip;
+        $_SESSION['date'] = $date;
+        $_SESSION['heure'] = $heure;
+
+        // Create session values
+        if (!empty($_SESSION['pseudo']))
+            $pseudo = addslashes(htmlentities($_SESSION['pseudo']));
+
+        if (!empty($_SESSION['passe']))
+            $passe = addslashes(htmlentities($_SESSION['passe']));
+
+        // Auto log in registered user if the cookie exist
+        if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
+            $this->autologin();
     }
 
-    function __destruct()
+    function logout()
     {
         // Destroy current session and cookie if exist
         session_unset();
@@ -39,9 +58,91 @@ class User
             setcookie("CTAutoConnectv3","",0,"/","",0);
     }
     
-    function login()
+    function autologin()
     {
-    
+        $cookie = explode("-", $HTTP_COOKIE_VARS['CTAutoConnectv3']);
+        $cookiea = $cookie[0];
+        $cookieb = $cookie[1];
+
+        if (!ereg("^([0-9]*)$" , $cookiea))
+            exit('Cookie Error.<br />#1 - ID');
+        
+        if (!ereg("^([0-9a-z]{32})$" , $cookieb))
+            exit('Cookie Error.<br />#2 - CODE');
+        
+        $req = $ct_mysql->select('member', 'id = \'$cookiea\' AND passe = \'cookieb\' LIMIT 1', 'passe, pseudo');
+        //mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
+        if (mysql_num_rows($req) == 1)
+        {
+            $reqrow = mysql_fetch_array($req);
+
+            $_SESSION['pseudo'] = $reqrow['pseudo'];
+            $_SESSION['passe'] = $reqrow['passe'];
+        }
+        else
+        {
+            exit('Cookie Error.<br />#3 - MEMBER');
+        }
     }
+    
+    function login($nick, $pass)
+    {
+$passem = md5($passerecup);
+
+$testouille = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' AND passe='$passem' ") or die (mysql_error());
+$nb_total=mysql_num_rows($testouille);  
+
+if ($nb_total == "0")
+{
+exit("<font color='#ff0000' face='verdana' size='1'><b>erreur d'authentification : identifiants incorrects !</b></font>");
+}
+if ($nb_total == "1")
+{
+$select_c = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' ") or die (mysql_error());
+while ($row = mysql_fetch_array($select_c))
+    {
+$niveau = $row['niveau'];
+    }
+if ($niveau == "Membre D�sactiv�")
+  {
+echo"<b><center><font face=verdana size=3>ACCES NON AUTORISE</font></center><p><font face=verdana size=2 color=orange>Votre compte a �t� d�sactiv�</font><p>&nbsp;</p><font face=verdana size=1 color=black>";
+echo"Votre compte a �t� d�sactiv� par un administrateur...<br>Vous pouvez vous renseigner sur les raisons en lui envoyant un mail : <a href='mailto:webmaster@codingteam.net'>envoyer un mail</a>";
+echo"</b></font>";
+exit();
+  }
+else
+  {
+
+$_SESSION['pseudo'] = $pseudom;
+$_SESSION['passe'] = $passem;
+
+if(isset($_POST['autoconnect']))
+{
+    /* Suppression anciens cookies */
+    if(isset($HTTP_COOKIE_VARS['CTAutoConnect']))
+    {
+        setcookie("CTAutoConnect","",0,"/","",0);
+    }
+    if(isset($HTTP_COOKIE_VARS['CTAutoConnectv2']))
+    {
+        setcookie("CTAutoConnectv2","",0,"/","",0);
+    }
+
+    /* Connexion automatique */
+    if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
+    {
+        $req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE pseudo = '$pseudom' LIMIT 1");
+        $req1MCrow = mysql_fetch_array($req1MEMBERconnect);
+        $valeur = $req1MCrow['id']."-".$req1MCrow['passe'];
+        $duree = time()+365*24*60*60;
+        setcookie("CTAutoConnectv3",$valeur,$duree,"/");   
+    } 
+}
+
+header("Location: index_".$ct_lang.".php");
+  }
+}
+    }
+    
 }
 ?>
