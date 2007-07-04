@@ -86,9 +86,24 @@ class CodingTeam
             $lang = 'fr_FR.UTF8';
         elseif ($tag[1] == 'en')
             $lang = 'en_EN.UTF8';
+        elseif (empty($tag[1]))
+        {
+            Header ('Status: 301 Moved Permanently', false, 301);
+            $lg = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
+            switch($lg)
+            {
+                case 'fr':
+                    Header ('Location: /fr/index.html');
+                break;
+
+                case 'en':
+                    Header ('Location: /en/index.html');
+                break;
+            }
+        }
         else
             exit('<h1>This language doesn\'t exist ... yet !</h1><p>If you speak this language
-                correctly, you can get involved in the CodingTeam project by translating the website
+                correctly, you can get involved in the CodingTeam project by translating the software
                 into your language.</p>
                 <p>For more information: contact us at <b>info</b>@<b>codingteam.net</b> or join us 
                 on Jabber
@@ -98,7 +113,7 @@ class CodingTeam
         bindtextdomain('messages', 'l10n');
         textdomain('messages');        
         
-        echo $tag[2];     
+        echo 'I have to display: '.$tag[2].' in '.$lang.'!';     
     }
 
 }

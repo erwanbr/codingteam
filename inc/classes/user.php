@@ -85,7 +85,7 @@ class User
         }
     }
     
-    function login($nick, $pass)
+    function login($nick, $pass) // ## TODO : fix this function
     {
 $passem = md5($passerecup);
 

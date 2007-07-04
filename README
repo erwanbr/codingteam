@@ -21,3 +21,28 @@ TODO: Un vrai README.
 INSTALLATION :
 
 Renommez « inc/codingteam.cfg-example » en « inc/codingteam.cfg ».
+
+--------------------------------------
+
+        /!\ IMPORTANT /!\
+
+=> NOTE POUR LES DEVELOPPEURS.
+
+Pour contribuer au projet CodingTeam, voici les règles à respecter :
+Ces règles permettent au code d'être lisible.
+
+
+- indentation en espace (pas de tabulations)
+- indentation de 4 espaces par niveaux
+- noms de variables, fonctions en anglais et en minuscules
+- laisser un espace avant `(`
+- laisser un espace avant et après `=`
+- laisser un espace après `,` et `;`
+
+Points sur lesquels il faut se décider
+
+- utiliser gettext() ou _() pour insérer une chaine à traduire
+- implémentation ou non du cache des pages
+- ...
+
+:-)
