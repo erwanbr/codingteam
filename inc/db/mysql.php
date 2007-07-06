@@ -45,22 +45,24 @@ class mysql
         // Trying to select data
         try
         {
-            $sql1 = "SELECT ".mysql_real_escape_string($what)." FROM ".mysql_real_escape_string($table)." WHERE ";
+            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` WHERE ';
             $sql2 = array();
             $paramArray = array();
             if(is_array($where))
             {
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = $key."=?";
+                    $sql2[] = '`'.$key.'`=?';
                     $paramArray[] = $value;
                 }
             }
     
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' WHERE '.join(' AND ',$sql2) : ''));
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
     
             if($rs->execute($paramArray))
                 return $rs->fetchAll();
+            $err = $rs->errorInfo();
+            echo '<strong>An error occured : '.$err[2].'</strong>';
         }
         catch (PDOException $e)
         {
@@ -68,11 +70,28 @@ class mysql
         }
     }   
 
-    function insert()
+    function insert($table, $data)
     {
+        if (!is_array($data)) new exception('$data must be an array');
         // Trying to insert data
         try
         {
+            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
+            for ($i=0; $i < count($data); $i++) {
+                $query .= '?';
+                if ($i != count($data)-1)
+                    $query .= ', ';
+            }
+            $query .=')';
+            $rs = $this->dbclass->prepare($query);
+    
+            if($rs->execute(array_values($data)))
+                return true;
+            else {
+                $err = $rs->errorInfo();
+                echo '<strong>An error occured : '.$err[2].'</strong>';
+                return false;
+            }
 
         }
         catch (PDOException $e)
@@ -94,17 +113,34 @@ class mysql
         }
     }
 
-    function delete()
+    function delete($table, $where)
     {
         // Trying to delete data
         try
         {
-
+            $sql1 = 'DELETE FROM `'.$table.'` WHERE ';
+            $sql2 = array();
+            $paramArray = array();
+            if(is_array($where))
+            {
+                foreach($where as $key => $value)
+                {
+                    $sql2[] = '`'.$key.'`=?';
+                    $paramArray[] = $value;
+                }
+            }
+    
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
+    
+            if($rs->execute($paramArray))
+                return $rs->fetchAll();
+            $err = $rs->errorInfo();
+            echo '<strong>An error occured : '.$err[2].'</strong>';
         }
         catch (PDOException $e)
         {
             die ('The request could not be finalized.<br />'.$e->getMessage());
         }
-    }
+    }   
 }
 ?>
