@@ -100,11 +100,39 @@ class mysql
         }
     }
 
-    function update()
+    function update($table, $data, $where)
     {
         // Trying to update data
         try
         {
+            $sql1 = 'UPDATE `'.$table.'` SET ';
+            $sql2 = array();
+            $paramArray = array();
+            if(is_array($data))
+            {
+                foreach($data as $key => $value)
+                {
+                    $sql2[] = '`'.$key.'`=?';
+                    $paramArray[] = $value;
+                }
+            }
+            $sql1 .= join('=?, ', $sql2).' WHERE ';
+            $sql2 = array();
+            if(is_array($where))
+            {
+                foreach($where as $key => $value)
+                {
+                    $sql2[] = '`'.$key.'`=?';
+                    $paramArray[] = $value;
+                }
+            }
+    
+            $sql1 .= ' '.join(' AND ',$sql2);
+            print $sql1;
+            $rs = $this->dbclass->prepare($sql1);
+    
+            if($rs->execute($paramArray))
+                return $rs->fetchAll();
 
         }
         catch (PDOException $e)
