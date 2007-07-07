@@ -19,6 +19,8 @@
 #
 # ***** END LICENSE BLOCK *****
 
+require(dirname(__FILE__).'/../globalFunctions.php');
+
 class CodingTeam
 {
     protected $jabber_server;
@@ -70,12 +72,13 @@ class CodingTeam
 
         // Class: mysql
         require(dirname(__FILE__).'/../db/mysql.php');
-        $ct_mysql = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
+        global $ct_db;
+        $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
 
-        // Class: User
-        require(dirname(__FILE__).'/user.php');
-        $ct_user = new User();
-        $ct_user->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
+        // Class: Session
+        require(dirname(__FILE__).'/session.php');
+        $ct_session = new Session();
+        $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
         // Get request, data and show the page !
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);

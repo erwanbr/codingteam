@@ -19,130 +19,256 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class User
-{
-    private $ip;
-    private $method;
-    private $date;
-    private $heure;
-    
-    public $pseudo;
-    public $passe;
-    
-    function init($ip, $method, $date, $heure)
-    {
-        // Construct session
-        session_start();
-        $_SESSION['ip'] = $ip;
-        $_SESSION['date'] = $date;
-        $_SESSION['heure'] = $heure;
+class User {
+    protected $nick, $id, $jid, $avatar, $email, $email_conf, $name, $surname, $url,
+        $date_ins, $signature, $description, $sex, $city, $country, $level, $loaded;
+    private $pass;
 
-        // Create session values
-        if (!empty($_SESSION['pseudo']))
-            $pseudo = addslashes(htmlentities($_SESSION['pseudo']));
-
-        if (!empty($_SESSION['passe']))
-            $passe = addslashes(htmlentities($_SESSION['passe']));
-
-        // Auto log in registered user if the cookie exist
-        if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-            $this->autologin();
+    static function newUserById($id) {
+        $u = new User;
+        $u->id = $id;
+        return $u;
     }
 
-    function logout()
-    {
-        // Destroy current session and cookie if exist
-        session_unset();
-        session_destroy();
-        if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-            setcookie("CTAutoConnectv3","",0,"/","",0);
+    static function newUserByNick($nick) {
+        $u = new User;
+        $u->nick = $nick;
+        return $u;
     }
-    
-    function autologin()
-    {
-        $cookie = explode("-", $HTTP_COOKIE_VARS['CTAutoConnectv3']);
-        $cookiea = $cookie[0];
-        $cookieb = $cookie[1];
 
-        if (!ereg("^([0-9]*)$" , $cookiea))
-            exit('Cookie Error.<br />#1 - ID');
-        
-        if (!ereg("^([0-9a-z]{32})$" , $cookieb))
-            exit('Cookie Error.<br />#2 - CODE');
-        
-        $req = $ct_mysql->select('member', 'id = \'$cookiea\' AND passe = \'cookieb\' LIMIT 1', 'passe, pseudo');
-        //mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
-        if (mysql_num_rows($req) == 1)
-        {
-            $reqrow = mysql_fetch_array($req);
+    function removeUser() {
+        $db = getDB();
+        if (isset($this->id))
+            $db->delete('member', array('id' => $this->id));
+        elseif (isset($this->nick))
+            $db->delete('member', array('nick' => $this->nick));
 
-            $_SESSION['pseudo'] = $reqrow['pseudo'];
-            $_SESSION['passe'] = $reqrow['passe'];
+    }
+
+    function load() {
+        if (isset($this->loaded)) return true;
+        $db = getDB();
+        if (isset($this->id)) {
+          $req = $db->select('member', array('id' => $this->id), '*');
+          if (count($req) == 0) {
+              return false;
+          }
         }
-        else
-        {
-            exit('Cookie Error.<br />#3 - MEMBER');
+        elseif(isset($this->nick)) {
+          $req = $db->select('member', array('nick' => $this->nick), '*');
+          if (count($req) == 0) {
+              return false;
+          }
         }
+        else {
+            return false;
+        }
+        $user = $req[0];
+        $this->id = $user['id'];
+        $this->nick = $user['nick'];
+        $this->pass = $user['pass'];
+        $this->surname = $user['surname'];
+        $this->name = $user['name'];
+        $this->date_ins = $user['date_ins'];
+        $this->email = $user['email'];
+        $this->jid = $user['jid'];
+        $this->url = $user['url'];
+        $this->avatar = $user['avatar'];
+        $this->signature = $user['signature'];
+        $this->description = $user['description'];
+        $this->sex = $user['sex'];
+        $this->city = $user['city'];
+        $this->country = $user['country'];
+        $this->level = $user['level'];
+
+        $this->loaded = true;
     }
-    
-    function login($nick, $pass) // ## TODO : fix this function
-    {
-$passem = md5($passerecup);
 
-$testouille = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' AND passe='$passem' ") or die (mysql_error());
-$nb_total=mysql_num_rows($testouille);  
+    function checkHashedPass($pass) {
+        $this->load();
+        print '<br/>';
+        print '<br/>';
+        print 'entred ';
+        print $pass;
+        print '<br/>';
+        print 'real ';
+        print $this->pass;
+        print '<br/>';
+        print '<br/>';
+        return ($pass == $this->pass);
+    }
 
-if ($nb_total == "0")
-{
-exit("<font color='#ff0000' face='verdana' size='1'><b>erreur d'authentification : identifiants incorrects !</b></font>");
+    function checkPass($pass) {
+        return $this->checkHashedPass(md5($pass));
+    }
+
+    static function createUser($nick, $pass, $surname='', $name='', $email='', $jid='', $url='', $avatar='', $signature='', $description='', $sex='', $city='', $country='', $level = 'member') {
+        $db = getDB();
+        return $db->insert('member', array('nick' => $nick,
+                                           'pass' => md5($pass),
+                                           'date_ins' => date('Y-m-d H:i:s'),
+                                           'surname' => $surname,
+                                           'name' => $name,
+                                           'email' => $email,
+                                           'jid' => $jid,
+                                           'url' => $url,
+                                           'avatar' => $avatar,
+                                           'signature' => $signature,
+                                           'description' => $description,
+                                           'sex' => $sex,
+                                           'city' => $city,
+                                           'country' => $country,
+                                           'level' => $level));
+    }
+
+
+    function _updateField($field, $value) {
+        $db = getDB();
+        if (isset($this->id))
+            return $db->update('member', array($field => $value), array('id' => $this->id));
+        elseif (isset($this->nick))
+            return $db->update('member', array($field => $value), array('nick' => $this->nick));
+        
+    }
+
+    function getEmail() {
+        $this->load();
+        return $this->email;
+    }
+
+    function setEmail($email) {
+        $this->_updateField('email', $email);
+        $this->email = $email;
+    }
+
+    function getJid() {
+        $this->load();
+        return $this->jid;
+    }
+
+    function setJid($jid) {
+        $this->_updateField('jid', $jid);
+        $this->jid = $jid;
+    }
+
+    function getNick() {
+        $this->load();
+        return $this->nick;
+    }
+
+    function getId() {
+        $this->load();
+        return $this->id;
+    }
+
+    function getSurname() {
+        $this->load();
+        return $this->surname;
+    }
+
+    function setSurname($surname) {
+        $this->_updateField('surname', $surname);
+        $this->surname = $surname;
+    }
+
+    function getName() {
+        $this->load();
+        return $this->name;
+    }
+
+    function setName($name) {
+        $this->_updateField('name', $name);
+        $this->name = $name;
+    }
+
+    function getDateIns() {
+        $this->load();
+        return $this->date_ins;
+    }
+
+    function getUrl() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setUrl($url) {
+        $this->_updateField('url', $url);
+        $this->url = $url;
+    }
+
+    function getAvatar() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setAvatar($avatar) {
+        $this->_updateField('avatar', $avatar);
+        $this->avatar = $avatar;
+    }
+
+    function getSignature() {
+        $this->load();
+        return $this->signature;
+    }
+
+    function setSignature($signature) {
+        $this->_updateField('signature', $signature);
+        $this->signature = $signature;
+    }
+
+    function getDescription() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setDescription($description) {
+        $this->_updateField('description', $description);
+        $this->description = $description;
+    }
+
+    function getSex() {
+        $this->load();
+        return $this->sex;
+    }
+
+    function setSex($sex) {
+        $this->_updateField('sex', $sex);
+        $this->sex = $sex;
+    }
+
+    function getCity() {
+        $this->load();
+        return $this->city;
+    }
+
+    function setCity($city) {
+        $this->_updateField('city', $city);
+        $this->city = $city;
+    }
+
+    function getCountry() {
+        $this->load();
+        return $this->country;
+    }
+
+    function setCountry($country) {
+        $this->_updateField('country', $country);
+        $this->country = $country;
+    }
+
+
+    function setLevel($level) {
+        $this->_updateField('level', $level);
+        $this->level = $level;
+    }
+
+    function isLevel($level) {
+        $this->load();
+        return $this->level == $level;
+    }
+
 }
-if ($nb_total == "1")
-{
-$select_c = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' ") or die (mysql_error());
-while ($row = mysql_fetch_array($select_c))
-    {
-$niveau = $row['niveau'];
-    }
-if ($niveau == "Membre D�sactiv�")
-  {
-echo"<b><center><font face=verdana size=3>ACCES NON AUTORISE</font></center><p><font face=verdana size=2 color=orange>Votre compte a �t� d�sactiv�</font><p>&nbsp;</p><font face=verdana size=1 color=black>";
-echo"Votre compte a �t� d�sactiv� par un administrateur...<br>Vous pouvez vous renseigner sur les raisons en lui envoyant un mail : <a href='mailto:webmaster@codingteam.net'>envoyer un mail</a>";
-echo"</b></font>";
-exit();
-  }
-else
-  {
 
-$_SESSION['pseudo'] = $pseudom;
-$_SESSION['passe'] = $passem;
 
-if(isset($_POST['autoconnect']))
-{
-    /* Suppression anciens cookies */
-    if(isset($HTTP_COOKIE_VARS['CTAutoConnect']))
-    {
-        setcookie("CTAutoConnect","",0,"/","",0);
-    }
-    if(isset($HTTP_COOKIE_VARS['CTAutoConnectv2']))
-    {
-        setcookie("CTAutoConnectv2","",0,"/","",0);
-    }
 
-    /* Connexion automatique */
-    if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-    {
-        $req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE pseudo = '$pseudom' LIMIT 1");
-        $req1MCrow = mysql_fetch_array($req1MEMBERconnect);
-        $valeur = $req1MCrow['id']."-".$req1MCrow['passe'];
-        $duree = time()+365*24*60*60;
-        setcookie("CTAutoConnectv3",$valeur,$duree,"/");   
-    } 
-}
-
-header("Location: index_".$ct_lang.".php");
-  }
-}
-    }
-    
-}
 ?>

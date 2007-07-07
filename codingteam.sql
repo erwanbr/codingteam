@@ -443,11 +443,12 @@ CREATE TABLE `member` (
   `avatar` tinytext NOT NULL,
   `signature` text NOT NULL,
   `description` text NOT NULL,
-  `sex` enum('man', 'woman') NOT NULL,
+  `sex` enum('', 'man', 'woman') NOT NULL,
   `city` varchar(50) NOT NULL,
-  `country` varcahr(50) NOT NULL,
-  `niveau` enum('admin', 'moderator', 'member', 'outcast') NOT NULL,
-  PRIMARY KEY  (`id`)
+  `country` varchar(50) NOT NULL,
+  `level` enum('admin', 'moderator', 'member', 'outcast') NOT NULL,
+  PRIMARY KEY  (`id`),
+  UNIQUE (`nick`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 PACK_KEYS=0;
 
 -- --------------------------------------------------------
