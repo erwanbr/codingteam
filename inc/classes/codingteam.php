@@ -102,6 +102,10 @@ class CodingTeam
                 case 'en':
                     Header ('Location: /en/index.html');
                 break;
+                
+                default:
+                    Header ('Location: /en/index.html');
+                break;
             }
         }
         else
@@ -116,7 +120,9 @@ class CodingTeam
         bindtextdomain('messages', 'l10n');
         textdomain('messages');        
         
-        echo 'I have to display: '.$tag[2].' in '.$lang.'!';     
+        //echo 'I have to display: '.$tag[2].' in '.$lang.'!';
+        require(dirname(__FILE__).'/template.php');
+        $ct_tpl = new Template(dirname(__FILE__).'/../templates/default/index.tpl');
     }
 
 }

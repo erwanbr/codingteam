@@ -1,0 +1,11 @@
+<html>
+<head>
+   <title>{title}</title>
+</head>
+<body>
+{contenu}
+<p>
+{test}
+</p>
+</body>
+</html>
