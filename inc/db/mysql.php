@@ -40,7 +40,7 @@ class mysql
         }
     }
 
-    function select($table, $where, $what='*')
+    function select($table, $where, $what='*', $optional='')
     {
         // Trying to select data
         try
@@ -52,13 +52,12 @@ class mysql
             {
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`=?';
+                    $sql2[] = '`'.$key.'`= \''.$value.'\'';
                     $paramArray[] = $value;
                 }
             }
     
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
-    
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
             if($rs->execute($paramArray))
                 return $rs->fetchAll();
             $err = $rs->errorInfo();

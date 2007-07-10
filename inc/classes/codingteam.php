@@ -128,6 +128,11 @@ class CodingTeam
             case 'index.html':
                 $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI']);
             break;
+            
+            
+            default:
+                // TODO: générer une page 404 (code présent dans la 0.42)
+            break;
         }
     }
 

@@ -21,21 +21,16 @@
 
 class Session
 {
-    private $ip;
-    private $method;
-    private $date;
-    private $heure;
+    private $ip, $method, $date, $hour;
+    public $pseudo, $passe;
     
-    public $pseudo;
-    public $passe;
-    
-    function init($ip, $method, $date, $heure)
+    function init($ip, $method, $date, $hour)
     {
         // Construct session
         session_start();
         $_SESSION['ip'] = $ip;
         $_SESSION['date'] = $date;
-        $_SESSION['heure'] = $heure;
+        $_SESSION['hour'] = $hour;
 
         // Create session values
         if (!empty($_SESSION['pseudo']))
@@ -45,7 +40,7 @@ class Session
             $passe = addslashes(htmlentities($_SESSION['passe']));
 
         // Auto log in registered user if the cookie exist
-        if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
+        if(isset($_COOKIE['CTAutoConnectv3']))
             $this->autologin();
     }
 
@@ -54,25 +49,28 @@ class Session
         // Destroy current session and cookie if exist
         session_unset();
         session_destroy();
-        if(isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-            setcookie("CTAutoConnectv3","",0,"/","",0);
+        if(isset($_COOKIE['CTAutoConnectv3']))
+            setcookie('CTAutoConnectv3','',0,'/','',0);
     }
     
     function autologin()
     {
-        $cookie = explode("-", $HTTP_COOKIE_VARS['CTAutoConnectv3']);
+        // Get cookie data and parse them
+        $cookie = explode('-', $_COOKIE['CTAutoConnectv3']);
         $cookiea = $cookie[0];
         $cookieb = $cookie[1];
 
-        if (!ereg("^([0-9]*)$" , $cookiea))
-            exit('Cookie Error.<br />#1 - ID');
+        // Check if cookie data are good
+        if (!ereg('^([0-9]*)$', $cookiea))
+            $this->unsetcookie('CTAutoConnectv3');        
         
-        if (!ereg("^([0-9a-z]{32})$" , $cookieb))
-            exit('Cookie Error.<br />#2 - CODE');
+        if (!ereg('^([0-9a-z]{32})$', $cookieb))
+            $this->unsetcookie('CTAutoConnectv3');
         
-        $req = $ct_mysql->select('member', 'id = \'$cookiea\' AND passe = \'cookieb\' LIMIT 1', 'passe, pseudo');
-        //mysql_query("SELECT * FROM member WHERE id = '$lecooka' AND passe = '$lecookb' LIMIT 1");
-        if (mysql_num_rows($req) == 1)
+        // Check if the user exist
+        global $ct_db;
+        $req = $ct_db->select('member', array('id' => $cookiea, 'passe' => $cookieb), 'passe, pseudo', 'LIMIT 1');
+        if (count($req) == 1)
         {
             $reqrow = mysql_fetch_array($req);
 
@@ -80,9 +78,14 @@ class Session
             $_SESSION['passe'] = $reqrow['passe'];
         }
         else
-        {
-            exit('Cookie Error.<br />#3 - MEMBER');
-        }
+            $this->unsetcookie('CTAutoConnectv3');
+    }
+    
+    function unsetcookie($cookie)
+    {
+        // Delete wrong cookie and exit
+        setcookie($cookie,'',0,'/','',0);
+        exit('Cookie Error.');
     }
     
     function login($nick, $pass) // ## TODO : fix this function
@@ -118,15 +121,6 @@ $_SESSION['passe'] = $passem;
 
 if(isset($_POST['autoconnect']))
 {
-    /* Suppression anciens cookies */
-    if(isset($HTTP_COOKIE_VARS['CTAutoConnect']))
-    {
-        setcookie("CTAutoConnect","",0,"/","",0);
-    }
-    if(isset($HTTP_COOKIE_VARS['CTAutoConnectv2']))
-    {
-        setcookie("CTAutoConnectv2","",0,"/","",0);
-    }
 
     /* Connexion automatique */
     if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
