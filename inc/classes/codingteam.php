@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 Erwan Briand <xbright2005@gmail.com> (JID: xbright@codingteam.net)
+#    Copyright (C) 2007 CodingTeam Team (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -116,13 +116,19 @@ class CodingTeam
                 on Jabber
                 (MUC: codingteam@conference.codingteam.net) !</p>');
 
+        // Start Gettext support
         setlocale(LC_ALL, $lang);
         bindtextdomain('messages', 'l10n');
         textdomain('messages');        
-        
-        //echo 'I have to display: '.$tag[2].' in '.$lang.'!';
-        require(dirname(__FILE__).'/template.php');
-        $ct_tpl = new Template(dirname(__FILE__).'/../templates/default/index.tpl');
+
+        // Start the view        
+        require(dirname(__FILE__).'/view.php');
+        switch($tag[2])
+        {
+            case 'index.html':
+                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI']);
+            break;
+        }
     }
 
 }
