@@ -24,19 +24,38 @@ class View {
 
     function __construct ($page, $file)
     {
-        // Test if the page is cached
+        // Globals
+        global $ct_session;
+
+        // Cache
         require(dirname(__FILE__).'/cache.php');
-        $cache = new Cache();
-        if ($cache->isCached($page))
-            echo $file.' is cached ('.$page.')<br />';
-        else
-            echo $file.' is not cached ('.$page.')<br />';
+        $ct_cache = new Cache();
 
-
+        // Template
         require(dirname(__FILE__).'/template.php');
-        $ct_tpl = new Template($page);
+        $ct_tpl = new Template();
 
+        // Import static view (menus...)
+        $ct_tpl->staticview();
 
+        // Start the view
+        if ($ct_session->isLogged())
+        {
+            echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: NO CACHE  -----<br /><br />';
+            $ct_tpl->parse($page);
+        }
+        else
+            if ($ct_cache->isCached($page))
+            {
+                echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: CACHE  -----<br /><br />';
+                $ct_cache->getCached($page);
+            }
+            else
+            {
+                echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: SET CACHE  -----<br /><br />';
+                $ct_cache->setCached($page);
+                $ct_tpl->parse($page);
+            }
     }
 
 }

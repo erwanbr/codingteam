@@ -22,7 +22,12 @@
 class Template {
     private $tpl;
 
-    function __construct ($tpl)
+    function staticview ()
+    {
+        echo '<b>CODINGTEAM.NET</b> - Créez. Participez. Evoluez. Logiciel libre.';
+    }
+
+    function parse ($tpl)
     {
         // Import the .tpl file
         $this->tpl_file =  file_get_contents($tpl);
@@ -40,7 +45,7 @@ class Template {
         // Edit the template
         foreach ($temp as $key => $value)
         {
-            $search[] = "{".$key."}";
+            $search[] = '{'.$key.'}';
             $replace[] = $value;
         }
         $this->tpl_show = str_replace($search, $replace, $this->tpl_file);

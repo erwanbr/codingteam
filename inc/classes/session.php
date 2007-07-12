@@ -24,6 +24,11 @@ class Session
     private $ip, $method, $date, $hour;
     public $pseudo, $passe;
     
+    function __construct()
+    {
+        global $ct_db;
+    }
+    
     function init($ip, $method, $date, $hour)
     {
         // Construct session
@@ -68,12 +73,10 @@ class Session
             $this->unsetcookie('CTAutoConnectv3');
         
         // Check if the user exist
-        global $ct_db;
         $req = $ct_db->select('member', array('id' => $cookiea, 'passe' => $cookieb), 'passe, pseudo', 'LIMIT 1');
         if (count($req) == 1)
         {
-            $reqrow = mysql_fetch_array($req);
-
+            // ## TODO : FIX ME
             $_SESSION['pseudo'] = $reqrow['pseudo'];
             $_SESSION['passe'] = $reqrow['passe'];
         }
@@ -88,55 +91,45 @@ class Session
         exit('Cookie Error.');
     }
     
-    function login($nick, $pass) // ## TODO : fix this function
+    function login($nick, $pass, $autoconnect=0)
     {
-$passem = md5($passerecup);
+        $hash = md5($pass);
 
-$testouille = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' AND passe='$passem' ") or die (mysql_error());
-$nb_total=mysql_num_rows($testouille);  
+        $req = $ct_db->select('member', array('pseudo' => $nick, 'passe' => $hash), 'passe, pseudo, niveau, id', 'LIMIT 1');
+        $nb = count($req);
+        
+        if ($nb == 0)
+            exit('Erreur d\'authentification ! Vos identifiants sont incorrects'); // ## TODO : gestion d'erreur
+        elseif ($nb == 1)
+            if ($req['niveau'] == '')
+                exit('Erreur d\'authentification ! Votre compte est banni.'); // ## TODO : gestion d'erreur
+            else
+            {
+                $_SESSION['pseudo'] = $nick;
+                $_SESSION['passe'] = $hash;
+            }
 
-if ($nb_total == "0")
-{
-exit("<font color='#ff0000' face='verdana' size='1'><b>erreur d'authentification : identifiants incorrects !</b></font>");
-}
-if ($nb_total == "1")
-{
-$select_c = mysql_query("SELECT * FROM member WHERE pseudo='$pseudom' ") or die (mysql_error());
-while ($row = mysql_fetch_array($select_c))
-    {
-$niveau = $row['niveau'];
-    }
-if ($niveau == "Membre D�sactiv�")
-  {
-echo"<b><center><font face=verdana size=3>ACCES NON AUTORISE</font></center><p><font face=verdana size=2 color=orange>Votre compte a �t� d�sactiv�</font><p>&nbsp;</p><font face=verdana size=1 color=black>";
-echo"Votre compte a �t� d�sactiv� par un administrateur...<br>Vous pouvez vous renseigner sur les raisons en lui envoyant un mail : <a href='mailto:webmaster@codingteam.net'>envoyer un mail</a>";
-echo"</b></font>";
-exit();
-  }
-else
-  {
-
-$_SESSION['pseudo'] = $pseudom;
-$_SESSION['passe'] = $passem;
-
-if(isset($_POST['autoconnect']))
-{
-
-    /* Connexion automatique */
-    if(!isset($HTTP_COOKIE_VARS['CTAutoConnectv3']))
-    {
-        $req1MEMBERconnect = mysql_query("SELECT * FROM member WHERE pseudo = '$pseudom' LIMIT 1");
-        $req1MCrow = mysql_fetch_array($req1MEMBERconnect);
-        $valeur = $req1MCrow['id']."-".$req1MCrow['passe'];
-        $duree = time()+365*24*60*60;
-        setcookie("CTAutoConnectv3",$valeur,$duree,"/");   
-    } 
-}
-
-header("Location: index_".$ct_lang.".php");
-  }
-}
+        if ($autoconnect == 1)
+            if (isset($_COOKIE['CTAutoConnectv3']))
+            {
+                $data = $req['id'].'-'.$hash;
+                setcookie('CTAutoConnectv3', $data, time()+365*24*60*60, '/');   
+            }
     }
     
+    function isLogged()
+    {
+        //Check if the user is logged
+        if(empty($_SESSION['pseudo']) || empty($_SESSION['passe']))
+            return FALSE;
+        else
+        {
+            $req = $ct_db->select('member', array('pseudo' => $_SESSION['pseudo'], 'passe' => $_SESSION['passe']), 'passe, pseudo', 'LIMIT 1');
+            if (count($req) == 1)
+                return TRUE;
+            else
+                return FALSE;
+        } 
+    }
 }
 ?>

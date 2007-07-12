@@ -77,6 +77,7 @@ class CodingTeam
 
         // Class: Session
         require(dirname(__FILE__).'/session.php');
+        global $ct_session;
         $ct_session = new Session();
         $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
