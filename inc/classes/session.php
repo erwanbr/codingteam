@@ -23,14 +23,10 @@ class Session
 {
     private $ip, $method, $date, $hour;
     public $pseudo, $passe;
-    
-    function __construct()
+
+    function init($ct_db,$ip, $method, $date, $hour)
     {
-        global $ct_db;
-    }
-    
-    function init($ip, $method, $date, $hour)
-    {
+        
         // Construct session
         session_start();
         $_SESSION['ip'] = $ip;
@@ -46,7 +42,7 @@ class Session
 
         // Auto log in registered user if the cookie exist
         if(isset($_COOKIE['CTAutoConnectv3']))
-            $this->autologin();
+            $this->autologin($ct_db);
     }
 
     function logout()
@@ -58,8 +54,9 @@ class Session
             setcookie('CTAutoConnectv3','',0,'/','',0);
     }
     
-    function autologin()
+    function autologin($ct_db)
     {
+        
         // Get cookie data and parse them
         $cookie = explode('-', $_COOKIE['CTAutoConnectv3']);
         $cookiea = $cookie[0];
@@ -91,8 +88,9 @@ class Session
         exit('Cookie Error.');
     }
     
-    function login($nick, $pass, $autoconnect=0)
+    function login($ct_db,$nick, $pass, $autoconnect=0)
     {
+        
         $hash = md5($pass);
 
         $req = $ct_db->select('member', array('pseudo' => $nick, 'passe' => $hash), 'passe, pseudo, niveau, id', 'LIMIT 1');
@@ -117,7 +115,7 @@ class Session
             }
     }
     
-    function isLogged()
+    function isLogged($ct_db)
     {
         //Check if the user is logged
         if(empty($_SESSION['pseudo']) || empty($_SESSION['passe']))

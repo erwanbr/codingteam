@@ -22,10 +22,8 @@
 class View {
     private $page, $file;
 
-    function __construct ($page, $file)
+    function __construct ($page, $file, $ct_session,$ct_db)
     {
-        // Globals
-        global $ct_session;
 
         // Cache
         require(dirname(__FILE__).'/cache.php');
@@ -39,7 +37,7 @@ class View {
         $ct_tpl->staticview();
 
         // Start the view
-        if ($ct_session->isLogged())
+        if ($ct_session->isLogged($ct_db))
         {
             echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: NO CACHE  -----<br /><br />';
             $ct_tpl->parse($page);

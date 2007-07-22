@@ -19,9 +19,5 @@
 #
 # ***** END LICENSE BLOCK *****
 
-function getDB() {
-    global $ct_db;
-    return $ct_db;
-}
 
 ?>

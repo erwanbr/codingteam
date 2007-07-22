@@ -72,14 +72,12 @@ class CodingTeam
 
         // Class: mysql
         require(dirname(__FILE__).'/../db/mysql.php');
-        global $ct_db;
         $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
 
         // Class: Session
         require(dirname(__FILE__).'/session.php');
-        global $ct_session;
         $ct_session = new Session();
-        $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
+        $ct_session->init($ct_db,$_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
         // Get request, data and show the page !
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
@@ -127,7 +125,7 @@ class CodingTeam
         switch($tag[2])
         {
             case 'index.html':
-                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI']);
+                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI'],$ct_session,$ct_db);
             break;
             
             
