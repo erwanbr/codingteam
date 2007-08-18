@@ -24,7 +24,7 @@ class Session
     private $ip, $method, $date, $hour;
     public $pseudo, $passe;
 
-    function init($ct_db,$ip, $method, $date, $hour)
+    function init($ip, $method, $date, $hour, $ct_db)
     {
         
         // Construct session
@@ -88,7 +88,7 @@ class Session
         exit('Cookie Error.');
     }
     
-    function login($ct_db,$nick, $pass, $autoconnect=0)
+    function login($ct_db, $nick, $pass, $autoconnect=0)
     {
         
         $hash = md5($pass);

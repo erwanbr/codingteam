@@ -77,7 +77,7 @@ class CodingTeam
         // Class: Session
         require(dirname(__FILE__).'/session.php');
         $ct_session = new Session();
-        $ct_session->init($ct_db,$_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
+        $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'), $ct_db);
 
         // Get request, data and show the page !
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
@@ -125,7 +125,7 @@ class CodingTeam
         switch($tag[2])
         {
             case 'index.html':
-                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI'],$ct_session,$ct_db);
+                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db);
             break;
             
             

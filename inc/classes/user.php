@@ -121,36 +121,142 @@ class User {
             return $this->db->update('member', array($field => $value), array('nick' => $this->nick));
     }
 
-    function getParam($Name) {        
-        // if parameter is wrong 
-        if (!$this->load()) return false; //error
-        
-        return $this->$$Name;
+    function getEmail() {
+        $this->load();
+        return $this->email;
     }
 
-    function setParam($Name,$Value) {
-        //Read only parameter
-        $ReadOnly = array('nick','id','date_ins');
-        
-        // if parameter is wrong 
-        if (!isset($this->$name) || (in_array($Name,$ReadOnly))) return false; //error
-        
-        //Update
-        $this->_updateField($Name, $Value);
-        $this->$Name = $Value;
+    function setEmail($email) {
+        $this->_updateField('email', $email);
+        $this->email = $email;
     }
-}
 
-function newUserById($id) {
-    $u = new User;
-    $u->id = $id;
-    return $u;
-}
+    function getJid() {
+        $this->load();
+        return $this->jid;
+    }
 
-function newUserByNick($nick) {
-    $u = new User;
-    $u->nick = $nick;
-    return $u;
+    function setJid($jid) {
+        $this->_updateField('jid', $jid);
+        $this->jid = $jid;
+    }
+
+    function getNick() {
+        $this->load();
+        return $this->nick;
+    }
+
+    function getId() {
+        $this->load();
+        return $this->id;
+    }
+
+    function getSurname() {
+        $this->load();
+        return $this->surname;
+    }
+
+    function setSurname($surname) {
+        $this->_updateField('surname', $surname);
+        $this->surname = $surname;
+    }
+
+    function getName() {
+        $this->load();
+        return $this->name;
+    }
+
+    function setName($name) {
+        $this->_updateField('name', $name);
+        $this->name = $name;
+    }
+
+    function getDateIns() {
+        $this->load();
+        return $this->date_ins;
+    }
+
+    function getUrl() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setUrl($url) {
+        $this->_updateField('url', $url);
+        $this->url = $url;
+    }
+
+    function getAvatar() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setAvatar($avatar) {
+        $this->_updateField('avatar', $avatar);
+        $this->avatar = $avatar;
+    }
+
+    function getSignature() {
+        $this->load();
+        return $this->signature;
+    }
+
+    function setSignature($signature) {
+        $this->_updateField('signature', $signature);
+        $this->signature = $signature;
+    }
+
+    function getDescription() {
+        $this->load();
+        return $this->url;
+    }
+
+    function setDescription($description) {
+        $this->_updateField('description', $description);
+        $this->description = $description;
+    }
+
+    function getSex() {
+        $this->load();
+        return $this->sex;
+    }
+
+    function setSex($sex) {
+        $this->_updateField('sex', $sex);
+        $this->sex = $sex;
+    }
+
+    function getCity() {
+        $this->load();
+        return $this->city;
+    }
+
+    function setCity($city) {
+        $this->_updateField('city', $city);
+        $this->city = $city;
+    }
+
+    function getCountry() {
+        $this->load();
+        return $this->country;
+    }
+
+    function setCountry($country) {
+        $this->_updateField('country', $country);
+        $this->country = $country;
+    }
+
+
+    function setLevel($level) {
+        $this->_updateField('level', $level);
+        $this->level = $level;
+    }
+
+    function isLevel($level) {
+        $this->load();
+        return $this->level == $level;
+    }
+
 }
 
 ?>

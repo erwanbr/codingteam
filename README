@@ -9,6 +9,8 @@ se trouve ici : http://svn.codingteam.net/code/source/tags/0.42
 Le trunk de CodingTeam est un recodage complet du site en objet, à partir de zéro.
 Plus d'informations sur le salon codingteam@conference.codingteam.net (XMPP/Jabber).
 
+        => codingteam-dev@conference.codingteam.net
+
 Actuellement, le code est en GPLv3. Dès la sortie de l'AGPL, CodingTeam devrait
 utiliser cette licence.
 
@@ -35,14 +37,6 @@ Ces règles permettent au code d'être lisible.
 - indentation en espace (pas de tabulations)
 - indentation de 4 espaces par niveaux
 - noms de variables, fonctions en anglais et en minuscules
-- laisser un espace avant `(`
-- laisser un espace avant et après `=`
-- laisser un espace après `,` et `;`
-
-Points sur lesquels il faut se décider
-
-- utiliser gettext() ou _() pour insérer une chaine à traduire
-- implémentation ou non du cache des pages
-- ...
+- ' c'est mieux que "
 
 :-)

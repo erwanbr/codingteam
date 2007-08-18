@@ -22,7 +22,7 @@
 class View {
     private $page, $file;
 
-    function __construct ($page, $file, $ct_session,$ct_db)
+    function __construct ($page, $file, $ct_session, $ct_db)
     {
 
         // Cache
