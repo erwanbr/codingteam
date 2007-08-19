@@ -36,21 +36,22 @@ class CodingTeam
     protected $server_local;
     protected $server_domain;
     protected $auth_method;
+    public $basedir;
 
-    function __construct()
+    function __construct($basedir)
     {
         // Check if the configuration file exist
-        if (!file_exists(dirname(__FILE__).'/../codingteam.cfg'))
+        if (!file_exists($basedir.'/inc/codingteam.cfg'))
             die ('There are no configuration file. CodingTeam cannot start.');
     
         // Check if the configuration file is well formed
         $xml = new DomDocument();
-        $xml->load(dirname(__FILE__).'/../codingteam.cfg');
-        if (!$xml->schemaValidate(dirname(__FILE__).'/../codingteam-conf.xsd'))
+        $xml->load($basedir.'/inc/codingteam.cfg');
+        if (!$xml->schemaValidate($basedir.'/inc/codingteam-conf.xsd'))
             die ('The configuration file is not well formed. CodingTeam cannot start.');
 
         // Import configuration
-        $xml = simplexml_load_file(dirname(__FILE__).'/../codingteam.cfg');        
+        $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');        
         $this->jabber_server = $xml->jabber->server;
         $this->jabber_username = $xml->jabber->username;
         $this->jabber_password = $xml->jabber->password;
@@ -71,11 +72,11 @@ class CodingTeam
             $this->auth_method = 'mysql';
 
         // Class: mysql
-        require(dirname(__FILE__).'/../db/mysql.php');
+        require($basedir.'/inc/db/mysql.php');
         $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
 
         // Class: Session
-        require(dirname(__FILE__).'/session.php');
+        require($basedir.'/inc/classes/session.php');
         $ct_session = new Session();
         $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'), $ct_db);
 
@@ -117,15 +118,15 @@ class CodingTeam
 
         // Start Gettext support
         setlocale(LC_ALL, $lang);
-        bindtextdomain('messages', 'l10n');
-        textdomain('messages');        
+        bindtextdomain('codingteam', 'l10n');
+        textdomain('codingteam');
 
         // Start the view        
-        require(dirname(__FILE__).'/view.php');
+        require($basedir.'/inc/classes/view.php');
         switch($tag[2])
         {
             case 'index.html':
-                $ct_view = new View(dirname(__FILE__).'/../templates/default/index.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db);
+                $ct_view = new View($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
             break;
             
             

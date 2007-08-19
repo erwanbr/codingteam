@@ -1,1 +1,5 @@
+<Files *.css>
+Allow from all
+</Files>
+
 Deny from all

@@ -20,28 +20,58 @@
 # ***** END LICENSE BLOCK *****
 
 class Template {
-    private $tpl;
+    private $tpl, $page, $ct_session, $ct_db, $basedir;
 
-    function staticview ()
-    {
-        echo '<b>CODINGTEAM.NET</b> - Créez. Participez. Evoluez. Logiciel libre.';
-    }
-
-    function parse ($tpl)
+    function parse ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
         // Import the .tpl file
         $this->tpl_file =  file_get_contents($tpl);
+        $temp['tpl:css'] = '/inc/templates/default.css';
+        $temp['tpl:images'] = '/public/images/';
     
-        // Set values
-        $temp['title'] = 'CodingTeam Template Testing';
-        $temp['contenu'] = 'srogneugneu';
+        // Set global values
+        $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
+        $temp['button_search'] = _('Search');
+        $temp['link_freesoftwareprojects'] = _('Free software projects');
+        $temp['link_forum'] = _('Forum');
+        $temp['link_jabberserver'] = _('Jabber Server');
+        $temp['link_notepad'] = _('Notepad');
+        $temp['link_addproject'] = _('Add your project');
+        $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
+        $temp['poweredby'] = str_replace('%s', file_get_contents(dirname(__FILE__).'/../../VERSION'), $poweredby);
+        $temp['link_about'] = _('About CodingTeam');
+        $temp['link_donation'] = _('Make a donation');
         
-        // Do work
+        // Set global views
         ob_start();
-        for ($i = 0; $i <= 5; $i ++)
-            echo 'coucou toi<br />';
-        $temp['test'] = ob_get_clean();        
+        require($basedir.'/inc/view/head_member.php');
+        $head_member = new head_member();
+        $head_member->getPageContent($ct_session, $ct_db);
+        $temp['view:head_member'] = ob_get_clean(); 
         
+        /*
+        Recuperer vue adéquate - DEBUT
+        */        
+        
+        // Set page data
+        // là, il s'agit de récupérer via un genre de getPageData inclue dans le inc/templates/view/* adapté
+        $temp['title'] = _('Index [ah]');
+        $temp['htmlmeta'] = '';
+
+        // Set page menu
+        ob_start();
+        echo _('idem');
+        $temp['view:pagemenu'] = ob_get_clean(); 
+
+        // Set page content
+        ob_start();
+        echo _('rototo (il faudrait donc inclure la vue (un genre de fonction getPageContent) contenue dans inc/templates/view)');
+        $temp['view:pagecontent'] = ob_get_clean(); 
+
+        /*
+        Recuperer vue adéquate - FIN
+        */        
+
         // Edit the template
         foreach ($temp as $key => $value)
         {

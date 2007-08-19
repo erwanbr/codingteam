@@ -22,37 +22,31 @@
 class View {
     private $page, $file;
 
-    function __construct ($page, $file, $ct_session, $ct_db)
+    function __construct ($page, $file, $ct_session, $ct_db, $basedir)
     {
 
         // Cache
-        require(dirname(__FILE__).'/cache.php');
+        require($basedir.'/inc/classes/cache.php');
         $ct_cache = new Cache();
 
         // Template
-        require(dirname(__FILE__).'/template.php');
+        require($basedir.'/inc/classes/template.php');
         $ct_tpl = new Template();
-
-        // Import static view (menus...)
-        $ct_tpl->staticview();
-
+        
         // Start the view
         if ($ct_session->isLogged($ct_db))
         {
-            echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: NO CACHE  -----<br /><br />';
-            $ct_tpl->parse($page);
+            $ct_tpl->parse($page, $file, $ct_session, $ct_db, $basedir);
         }
         else
             if ($ct_cache->isCached($page))
             {
-                echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: CACHE  -----<br /><br />';
                 $ct_cache->getCached($page);
             }
             else
             {
-                echo 'DEBUG -----  '.$page.'  -----  '.$file.'  -----  0: SET CACHE  -----<br /><br />';
                 $ct_cache->setCached($page);
-                $ct_tpl->parse($page);
+                $ct_tpl->parse($page, $file, $ct_session, $ct_db, $basedir);
             }
     }
 

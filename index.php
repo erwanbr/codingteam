@@ -19,8 +19,9 @@
 #
 # ***** END LICENSE BLOCK *****
 
-require(dirname(__FILE__).'/inc/classes/codingteam.php');
+$basedir = dirname(__FILE__);
+require($basedir.'/inc/classes/codingteam.php');
 
-$ct = new CodingTeam();
+$ct = new CodingTeam($basedir);
 
 ?>
