@@ -118,7 +118,7 @@ class CodingTeam
 
         // Start Gettext support
         setlocale(LC_ALL, $lang);
-        bindtextdomain('codingteam', 'l10n');
+        bindtextdomain('codingteam', 'i18n');
         textdomain('codingteam');
 
         // Start the view        
