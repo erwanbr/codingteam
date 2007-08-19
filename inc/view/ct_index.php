@@ -20,35 +20,31 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $page, $file;
+    public $title, $meta;
 
-    function __construct ($page, $file, $ct_session, $ct_db, $basedir)
+    function getPageData()
     {
-
-        // Cache
-        require($basedir.'/inc/classes/cache.php');
-        $ct_cache = new Cache();
-
-        // Template
-        require($basedir.'/inc/classes/template.php');
-        $ct_tpl = new Template();
+        $this->title = _('Index');
         
-        // Start the view
-        if ($ct_session->isLogged($ct_db))
-        {
-            $ct_tpl->parse($page, $file, $ct_session, $ct_db, $basedir);
-        }
-        else
-            if ($ct_cache->isCached($page))
-            {
-                $ct_cache->getCached($page);
-            }
-            else
-            {
-                $ct_cache->setCached($page);
-                $ct_tpl->parse($page, $file, $ct_session, $ct_db, $basedir);
-            }
+        ob_start();
+        echo '';
+        $this->meta = ob_get_clean(); 
     }
 
+    function getPageMenu()
+    {
+
+
+    }
+
+    function getPageContent()
+    {
+?>
+
+<strong>This is la page d'accueil de codingteam</strong><br />
+coucou aux gens qui s'y trouvent !
+
+<?php
+    }
 }
 ?>

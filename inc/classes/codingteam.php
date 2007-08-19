@@ -121,6 +121,10 @@ class CodingTeam
         bindtextdomain('codingteam', 'i18n');
         textdomain('codingteam');
 
+        require($basedir.'/inc/classes/template.php');
+        $ct_view = new Template($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
+
+/* 
         // Start the view        
         require($basedir.'/inc/classes/view.php');
         switch($tag[2])
@@ -134,6 +138,7 @@ class CodingTeam
                 // TODO: générer une page 404 (code présent dans la 0.42)
             break;
         }
+*/
     }
 
 }

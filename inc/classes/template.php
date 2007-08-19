@@ -22,7 +22,7 @@
 class Template {
     private $tpl, $page, $ct_session, $ct_db, $basedir;
 
-    function parse ($tpl, $page, $ct_session, $ct_db, $basedir)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
         // Import the .tpl file
         $this->tpl_file =  file_get_contents($tpl);
@@ -38,7 +38,7 @@ class Template {
         $temp['link_notepad'] = _('Notepad');
         $temp['link_addproject'] = _('Add your project');
         $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
-        $temp['poweredby'] = str_replace('%s', file_get_contents(dirname(__FILE__).'/../../VERSION'), $poweredby);
+        $temp['poweredby'] = str_replace('%s', file_get_contents($basedir.'/VERSION'), $poweredby);
         $temp['link_about'] = _('About CodingTeam');
         $temp['link_donation'] = _('Make a donation');
         
@@ -49,28 +49,48 @@ class Template {
         $head_member->getPageContent($ct_session, $ct_db);
         $temp['view:head_member'] = ob_get_clean(); 
         
-        /*
-        Recuperer vue adéquate - DEBUT
-        */        
+        $pagetag = explode('/', $page);
+        foreach ($pagetag as $tag_ => $value)
+            $tag[$i++] = $value;
+     
+        switch($tag[2])
+        {
+            case 'index.html':
+                $view_to_load = 'ct_index.php';
+            break;
+            
+            // TODO: add case 'projects', 'forum', 'jabberserver', 'notepad'
+   
+            default:
+                // TODO: générer une page 404 (code présent dans la 0.42)
+            break;
+        }
+        
+        
+        require($basedir.'/inc/view/'.$view_to_load);
+        $view_loaded = new View();
+
+        //if (!$ct_session->isLogged($ct_db))
+        //{
+        //    if (file_exists($basedir.'/public/cache/'.md5($page.'-cache').'.ct'))
+        //    {
         
         // Set page data
-        // là, il s'agit de récupérer via un genre de getPageData inclue dans le inc/templates/view/* adapté
-        $temp['title'] = _('Index [ah]');
-        $temp['htmlmeta'] = '';
+        $view_loaded->getPageData();
+        $temp['title'] = $view_loaded->title;
+        $temp['htmlmeta'] = $view_loaded->meta;
 
         // Set page menu
         ob_start();
-        echo _('idem');
+        $view_loaded->getPageMenu();
         $temp['view:pagemenu'] = ob_get_clean(); 
 
         // Set page content
         ob_start();
-        echo _('rototo (il faudrait donc inclure la vue (un genre de fonction getPageContent) contenue dans inc/templates/view)');
+        $view_loaded->getPageContent();
         $temp['view:pagecontent'] = ob_get_clean(); 
 
-        /*
-        Recuperer vue adéquate - FIN
-        */        
+     
 
         // Edit the template
         foreach ($temp as $key => $value)
