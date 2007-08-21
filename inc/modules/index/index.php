@@ -19,22 +19,30 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class View {
-    public $title, $meta;
+class Module {
+    private $mod_config;
+    public $title, $meta, $menu;
+    
+    function __construct()
+    {
+        require('config.php');
+        $this->mod_config = new Config();
+    }
+    
+    function treatForms()
+    {
+        exit(_('Not implemented.'));
+    }
 
     function getPageData()
     {
-        $this->title = _('Index');
-        
-        ob_start();
-        echo '';
-        $this->meta = ob_get_clean(); 
+        $this->title = $this->mod_config->title;
+        $this->meta = $this->mod_config->meta;
     }
 
     function getPageMenu()
     {
-
-
+        $this->menu = '';
     }
 
     function getPageContent()
@@ -43,6 +51,12 @@ class View {
 
 <strong>This is la page d'accueil de codingteam</strong><br />
 coucou aux gens qui s'y trouvent !
+
+<p>&nbsp;</p>
+
+<p>test</p>
+
+<p>coucou</p>
 
 <?php
     }

@@ -21,14 +21,24 @@
 
 class head_member {
 
+    function __construct()
+    {
+        return TRUE;
+    }
+
+    function treatForms()
+    {
+        exit(_('Not implemented.'));
+    }
+
     function getPageData()
     {
-        exit();
+        exit(_('Not implemented.'));
     }
 
     function getPageMenu()
     {
-        exit();
+        exit(_('Not implemented.'));
     }
 
     function getPageContent($ct_session, $ct_db)
@@ -56,10 +66,10 @@ class head_member {
         {
 ?>
 
-toto
+logged in
 
 <?php
         }
     }
 }
-?>
+?> 

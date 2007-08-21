@@ -24,8 +24,33 @@ class Template {
 
     function __construct ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
+        if (!$ct_session->isLogged($ct_db))
+        {
+            $cachename = ereg_replace('/', '-', $page);
+            $cachenamefile = $basedir.'/public/cache/'.md5($cachename).'.ctcache';
+            if (@filemtime($cachenamefile)<time()-(3600*24*360))
+            {
+                ob_start();
+                
+                $this->parse($tpl, $page, $ct_session, $ct_bd, $basedir);
+    
+                $cachecontent = ob_get_contents();
+                ob_end_flush();
+                $filec = fopen($cachenamefile, 'w');
+                fwrite($filec, $cachecontent);
+                fclose($filec);
+            }
+            else
+                include ($cachenamefile);
+        }
+        else
+            $this->parse($tpl, $page, $ct_session, $ct_bd, $basedir);     
+    }
+    
+    function parse ($tpl, $page, $ct_session, $ct_db, $basedir)
+    {
         // Import the .tpl file
-        $this->tpl_file =  file_get_contents($tpl);
+        $this->tpl_file = file_get_contents($tpl);
         $temp['tpl:css'] = '/inc/templates/default.css';
         $temp['tpl:images'] = '/public/images/';
     
@@ -44,37 +69,20 @@ class Template {
         
         // Set global views
         ob_start();
-        require($basedir.'/inc/view/head_member.php');
+        require($basedir.'/inc/modules/head_member/head_member.php');
         $head_member = new head_member();
         $head_member->getPageContent($ct_session, $ct_db);
-        $temp['view:head_member'] = ob_get_clean(); 
+        $temp['view:head_member'] = ob_get_clean();
         
         $pagetag = explode('/', $page);
         foreach ($pagetag as $tag_ => $value)
-            $tag[$i++] = $value;
-     
-        switch($tag[2])
-        {
-            case 'index.html':
-                $view_to_load = 'ct_index.php';
-            break;
+            $req[$i++] = $value;
             
-            // TODO: add case 'projects', 'forum', 'jabberserver', 'notepad'
-   
-            default:
-                // TODO: générer une page 404 (code présent dans la 0.42)
-            break;
-        }
-        
-        
-        require($basedir.'/inc/view/'.$view_to_load);
-        $view_loaded = new View();
+        $temp['tpl:lang'] = $req[1];
 
-        //if (!$ct_session->isLogged($ct_db))
-        //{
-        //    if (file_exists($basedir.'/public/cache/'.md5($page.'-cache').'.ct'))
-        //    {
-        
+        require($basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
+        $view_loaded = new Module();
+
         // Set page data
         $view_loaded->getPageData();
         $temp['title'] = $view_loaded->title;
@@ -88,9 +96,7 @@ class Template {
         // Set page content
         ob_start();
         $view_loaded->getPageContent();
-        $temp['view:pagecontent'] = ob_get_clean(); 
-
-     
+        $temp['view:pagecontent'] = ob_get_clean();
 
         // Edit the template
         foreach ($temp as $key => $value)

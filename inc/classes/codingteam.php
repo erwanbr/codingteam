@@ -81,6 +81,9 @@ class CodingTeam
         $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'), $ct_db);
 
         // Get request, data and show the page !
+        if (!ereg('^[a-z0-9/]+$', $_SERVER['REQUEST_URI']))
+            die(_('Fatal error: argument not receivable.'));
+        
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
         foreach ($pagetag as $tag_ => $value)
             $tag[$i++] = $value;
@@ -89,22 +92,26 @@ class CodingTeam
             $lang = 'fr_FR.UTF8';
         elseif ($tag[1] == 'en')
             $lang = 'en_EN.UTF8';
-        elseif (empty($tag[1]))
+        elseif (empty($tag[1]) OR $tag[1] != 'fr' OR $tag[1] != 'en')
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             $lg = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
+            if ($_SERVER['REQUEST_URI'] == '/')
+                $request = '/index';
+            else
+                $request = $_SERVER['REQUEST_URI'];
             switch($lg)
             {
                 case 'fr':
-                    Header ('Location: /fr/index.html');
+                    Header ('Location: /fr'.$request);
                 break;
 
                 case 'en':
-                    Header ('Location: /en/index.html');
+                    Header ('Location: /en'.$request);
                 break;
                 
                 default:
-                    Header ('Location: /en/index.html');
+                    Header ('Location: /en'.$request);
                 break;
             }
         }
@@ -121,24 +128,13 @@ class CodingTeam
         bindtextdomain('codingteam', 'i18n');
         textdomain('codingteam');
 
-        require($basedir.'/inc/classes/template.php');
-        $ct_view = new Template($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
-
-/* 
-        // Start the view        
-        require($basedir.'/inc/classes/view.php');
-        switch($tag[2])
+        if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND $tag[2] != '')
         {
-            case 'index.html':
-                $ct_view = new View($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
-            break;
-            
-            
-            default:
-                // TODO: générer une page 404 (code présent dans la 0.42)
-            break;
+            require($basedir.'/inc/classes/template.php');
+            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
         }
-*/
+        else
+            die(_('Fatal error: requested module doesn\'t exist.'));
     }
 
 }
