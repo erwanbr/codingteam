@@ -19,6 +19,8 @@
 #
 # ***** END LICENSE BLOCK *****
 
+mb_internal_encoding('UTF-8');
+
 $basedir = dirname(__FILE__);
 require($basedir.'/inc/classes/codingteam.php');
 

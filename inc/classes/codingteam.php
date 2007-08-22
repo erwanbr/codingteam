@@ -77,8 +77,8 @@ class CodingTeam
 
         // Class: Session
         require($basedir.'/inc/classes/session.php');
-        $ct_session = new Session();
-        $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'), $ct_db);
+        $ct_session = new Session($ct_db);
+        $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
         // Get request, data and show the page !
         if (!ereg('^[a-z0-9/]+$', $_SERVER['REQUEST_URI']))
@@ -95,7 +95,7 @@ class CodingTeam
         else
         {
             Header ('Status: 301 Moved Permanently', false, 301);
-            $lg = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
+            $lg = mb_substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
             if ($_SERVER['REQUEST_URI'] == '/')
                 $request = '/index';
             else
@@ -121,6 +121,10 @@ class CodingTeam
         bindtextdomain('codingteam', 'i18n');
         textdomain('codingteam');
 
+        // Attempting to log in
+        $ct_session->autologin();
+
+        // Load module
         if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND !empty($tag[2]))
         {
             require($basedir.'/inc/classes/template.php');

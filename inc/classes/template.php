@@ -24,15 +24,21 @@ class Template {
 
     function __construct ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
-        if ($ct_session->isLogged($ct_db)) // WARNING: add a '!' before test for the true return
+        $this->tpl = $tpl;
+        $this->page = $page;
+        $this->ct_session = $ct_session;
+        $this->ct_db = $ct_db;
+        $this->basedir = $basedir;     
+    
+        if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
         {
             $cachename = ereg_replace('/', '-', $page);
-            $cachenamefile = $basedir.'/public/cache/'.md5($cachename).'.ctcache';
+            $cachenamefile = $this->basedir.'/public/cache/'.md5($cachename).'.ctcache';
             if (@filemtime($cachenamefile) < time() - ( 3600 * 24 * 360 ))
             {
                 ob_start();
                 
-                $this->parse($tpl, $page, $ct_session, $ct_bd, $basedir);
+                $this->parse();
     
                 $cachecontent = ob_get_contents();
                 ob_end_flush();
@@ -44,29 +50,31 @@ class Template {
                 include ($cachenamefile);
         }
         else
-            $this->parse($tpl, $page, $ct_session, $ct_bd, $basedir);     
+        {
+            $this->parse();
+        }     
     }
     
-    function parse ($tpl, $page, $ct_session, $ct_db, $basedir)
+    function parse ()
     {
         // Load user authentification module and requested module
-        require($basedir.'/inc/modules/head_member/head_member.php');
-        $head_member = new head_member();
-        $head_member->treatForms($ct_db);    
+        require($this->basedir.'/inc/modules/head_member/head_member.php');
+        $head_member = new head_member($this->ct_session, $this->ct_db);
+        $head_member->treatForms();    
     
-        $pagetag = explode('/', $page);
+        $pagetag = explode('/', $this->page);
         foreach ($pagetag as $tag_ => $value)
             $req[$i++] = $value;
             
         $temp['tpl:lang'] = $req[1];
-        $temp['tpl:requesturi'] = substr($page, 4);
+        $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
-        require($basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
-        $view_loaded = new Module();
-        $view_loaded->treatForms($ct_db);       
+        require($this->basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
+        $view_loaded = new Module($this->ct_session, $this->ct_db);
+        $view_loaded->treatForms();       
     
         // Import the .tpl file
-        $this->tpl_file = file_get_contents($tpl);
+        $this->tpl_file = file_get_contents($this->tpl);
         $temp['tpl:cssdir'] = '/inc/templates/';
         $temp['tpl:images'] = '/public/images/';
     
@@ -75,17 +83,43 @@ class Template {
         $temp['button_search'] = _('Search');
         $temp['link_freesoftwareprojects'] = _('Free software projects');
         $temp['link_forum'] = _('Forum');
-        $temp['link_jabberserver'] = _('Jabber Server');
+        $temp['link_jabberserver'] = _('Jabber server');
         $temp['link_notepad'] = _('Notepad');
         $temp['link_addproject'] = _('Add your project');
         $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
-        $temp['poweredby'] = str_replace('%s', file_get_contents($basedir.'/VERSION'), $poweredby);
+        $temp['poweredby'] = str_replace('%s', file_get_contents($this->basedir.'/VERSION'), $poweredby);
         $temp['link_about'] = _('About CodingTeam');
         $temp['link_donation'] = _('Make a donation');
         
+        // Highlight current module in the head menu
+        if ($req[2] == 'index')
+            $temp['tpl:index'] = 'id="current"';
+        else
+            $temp['tpl:index'] = '';
+
+        if ($req[2] == 'projects')
+            $temp['tpl:projects'] = 'id="current"';
+        else
+            $temp['tpl:projects'] = '';
+            
+        if ($req[2] == 'forum')
+            $temp['tpl:forum'] = 'id="current"';
+        else
+            $temp['tpl:forum'] = '';
+            
+        if ($req[2] == 'jabber')
+            $temp['tpl:jabber'] = 'id="current"';
+        else
+            $temp['tpl:jabber'] = '';
+        
+        if ($req[2] == 'paste')
+            $temp['tpl:paste'] = 'id="current"';
+        else
+            $temp['tpl:paste'] = '';        
+        
         // Set global views
         ob_start();
-        $head_member->getPageContent($ct_session, $ct_db);
+        $head_member->getPageContent();
         $temp['view:head_member'] = ob_get_clean();
 
         // Set page data

@@ -20,21 +20,31 @@
 # ***** END LICENSE BLOCK *****
 
 class head_member {
+    private $ct_session, $ct_db;
 
-    function __construct()
+    function __construct($ct_session, $ct_db)
     {
-        return TRUE;
+        $this->ct_session = $ct_session;
+        $this->ct_db = $ct_db;
     }
 
-    function treatForms($ct_db)
+    function treatForms()
     {
         if(isset($_POST['nickname']) AND isset($_POST['password']))
         {
-            echo '<p>
-            Voilà un membre à authentifier : <br />
-            <b>'.$_POST['nickname'].'</b><br />
-            <b>'.$_POST['password'].'</b><br />
-            </p>';
+            if (!$this->ct_session->isLogged())
+            {
+                if(!empty($_POST['auto']))
+                    $auto = 0;
+                else
+                    $auto = 1;
+                
+                $nick = $this->ct_db->cleanentry($_POST['nickname'], 0);
+                $pass = $this->ct_db->cleanentry($_POST['password'], 0);
+
+                $this->ct_session->login($nick, $pass, $auto);
+                
+            }
         }
         else
             return TRUE;
@@ -50,10 +60,10 @@ class head_member {
         exit(_('Not implemented.'));
     }
 
-    function getPageContent($ct_session, $ct_db)
+    function getPageContent()
     {
 
-        if ($ct_session->isLogged($ct_db) == FALSE)
+        if ($this->ct_session->isLogged($this->ct_db) == FALSE)
         {
 ?>
 
@@ -62,7 +72,7 @@ class head_member {
         <?php echo _('You are not logged in.'); ?><br />
         <a href=""><?php echo _('Sign in'); ?></a> - <a href=""><?php echo _('Password remember'); ?></a><br />
         <input type="text" size="15" maxlength="255" name="nickname" value="" />
-        <label><input type="checkbox" name="q" checked="checked" />
+        <label><input type="checkbox" name="auto" checked="checked" />
             <?php echo _('Automatic'); ?></label><br />
         <input type="password" size="15" maxlength="255" name="password" value="" />
         <input class="submit" type="submit" value="<?php echo _('Connection'); ?>" />

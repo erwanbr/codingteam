@@ -5,6 +5,7 @@
 {htmlmeta}
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
+<link href="{tpl:images}ct_cube.ico" rel="shortcut icon" />
 </head>
 <body>
 
@@ -34,11 +35,11 @@
 
         <div id="navcontainer">
 	        <ul id="navlist">
-		        <li><a href="/{tpl:lang}/index" id="current">CodingTeam</a></li>
-		        <li><a href="/{tpl:lang}/projects">{link_freesoftwareprojects}</a></li>
-		        <li><a href="/{tpl:lang}/forum">{link_forum}</a></li>
-		        <li><a href="/{tpl:lang}/jabber">{link_jabberserver}</a></li>
-		        <li><a href="/{tpl:lang}/paste">{link_notepad}</a></li>
+		        <li><a href="/{tpl:lang}/index" {tpl:index}>CodingTeam</a></li>
+		        <li><a href="/{tpl:lang}/projects" {tpl:projects}>{link_freesoftwareprojects}</a></li>
+		        <li><a href="/{tpl:lang}/forum" {tpl:forum}>{link_forum}</a></li>
+		        <li><a href="/{tpl:lang}/jabber" {tpl:jabber}>{link_jabberserver}</a></li>
+		        <li><a href="/{tpl:lang}/paste" {tpl:paste}>{link_notepad}</a></li>
 		    </ul>
         </div>
 

@@ -115,21 +115,20 @@ a:hover {
   letter-spacing: -1px;
   text-decoration: none;
   color: #8e8e8e;
-  font-size: 1.2em;
+  font-size: 1.3em;
   padding: 0 2px;
-  border-bottom: .5em solid #eee;
 }
 		
 #navlist li a:hover,#navlist  a#current
 {
   color: #333;
   border-top: none;
-  font-size: 1.2em;
+  font-size: 1.3em;
 }
 		
 #navlist  a#current {
   color: #ff9933;
-  font-size: 1.2em;
+  font-size: 1.3em;
 }
 
 #lastlink {

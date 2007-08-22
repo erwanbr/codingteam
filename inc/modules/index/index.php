@@ -47,18 +47,29 @@ class Module {
 
     function getPageContent()
     {
+
+        if (empty($this->mod_config->tag[0]))
+        {
 ?>
+            <strong>This is la page d'accueil de codingteam</strong><br />
+            coucou aux gens qui s'y trouvent !
 
-<strong>This is la page d'accueil de codingteam</strong><br />
-coucou aux gens qui s'y trouvent !
+            <p>&nbsp;</p>
 
-<p>&nbsp;</p>
+            <p>test</p>
 
-<p>test</p>
+            <p>coucou</p>
+<?php        
+        }
+        elseif ($this->mod_config->tag[0] == 'about')
+        {
+            echo 'about ct';        
+        }
+        elseif ($this->mod_config->tag[0] == 'donation')
+        {
+            echo 'make a donation';
+        }
 
-<p>coucou</p>
-
-<?php
     }
 }
 ?>

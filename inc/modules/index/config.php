@@ -21,7 +21,7 @@
 
 class Config {
     private $name;
-    public $title, $meta;
+    public $title, $meta, $tag;
 
     function __construct()
     {
@@ -44,11 +44,12 @@ class Config {
         {
             if ($i >= 3)
             {
-                $tag[$a] = $value;
+                $this->tag[$a] = $value;
                 $a ++;
             }            
             $i ++;
         }
+        
     }
 
 }

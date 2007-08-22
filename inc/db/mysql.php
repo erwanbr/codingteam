@@ -52,7 +52,7 @@ class mysql
             {
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`= \''.$value.'\'';
+                    $sql2[] = '`'.$key.'`= '.$this->dbclass->quote($value);
                     $paramArray[] = $value;
                 }
             }
@@ -75,7 +75,7 @@ class mysql
         // Trying to insert data
         try
         {
-            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
+            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',$this->dbclass->quote(array_keys($data))).'`) VALUES (';
             for ($i=0; $i < count($data); $i++) {
                 $query .= '?';
                 if ($i != count($data)-1)
@@ -112,7 +112,7 @@ class mysql
                 foreach($data as $key => $value)
                 {
                     $sql2[] = '`'.$key.'`=?';
-                    $paramArray[] = $value;
+                    $paramArray[] = $this->dbclass->quote($value);
                 }
             }
             $sql1 .= join('=?, ', $sql2).' WHERE ';
@@ -153,7 +153,7 @@ class mysql
                 foreach($where as $key => $value)
                 {
                     $sql2[] = '`'.$key.'`=?';
-                    $paramArray[] = $value;
+                    $paramArray[] = $this->dbclass->quote($value);
                 }
             }
     
@@ -168,6 +168,19 @@ class mysql
         {
             die ('The request could not be finalized.<br />'.$e->getMessage());
         }
-    }   
+    } 
+    
+    function cleanentry($postval, $line)
+    {
+        if ($line == 0)
+            $postval = preg_replace('[\x00-\x1f]', '', $postval);
+        else
+        {
+            $postval = preg_replace('[\x00-\x09\x0b\x0c\x0e\x1f]', '', $postval);
+            $postval = preg_replace('\x0d\x0a', '\x0a', $postval);
+            $postval = preg_replace('\x0d', '\x0a', $postval);
+        }
+        return $postval;
+    } 
 }
 ?>

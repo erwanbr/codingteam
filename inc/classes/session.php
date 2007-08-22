@@ -24,7 +24,12 @@ class Session
     private $ip, $method, $date, $hour;
     public $pseudo, $passe;
 
-    function init($ip, $method, $date, $hour, $ct_db)
+    function __construct($ct_db)
+    {
+        $this->ct_db = $ct_db;
+    }
+
+    function init($ip, $method, $date, $hour)
     {
         
         // Construct session
@@ -34,15 +39,15 @@ class Session
         $_SESSION['hour'] = $hour;
 
         // Create session values
-        if (!empty($_SESSION['pseudo']))
-            $pseudo = addslashes(htmlentities($_SESSION['pseudo']));
+        if (!empty($_SESSION['nickname']))
+            $pseudo = addslashes(htmlentities($_SESSION['nickname']));
 
-        if (!empty($_SESSION['passe']))
-            $passe = addslashes(htmlentities($_SESSION['passe']));
+        if (!empty($_SESSION['password']))
+            $passe = addslashes(htmlentities($_SESSION['password']));
 
         // Auto log in registered user if the cookie exist
         if(isset($_COOKIE['CTAutoConnectv3']))
-            $this->autologin($ct_db);
+            $this->autologin();
     }
 
     function logout()
@@ -54,31 +59,34 @@ class Session
             setcookie('CTAutoConnectv3','',0,'/','',0);
     }
     
-    function autologin($ct_db)
+    function autologin()
     {
+        if (isset($_COOKIE['CTAutoConnectv3']))
+        {        
         
-        // Get cookie data and parse them
-        $cookie = explode('-', $_COOKIE['CTAutoConnectv3']);
-        $cookiea = $cookie[0];
-        $cookieb = $cookie[1];
+            // Get cookie data and parse them
+            $cookie = explode('-', $_COOKIE['CTAutoConnectv3']);
+            $cookiea = $cookie[0];
+            $cookieb = $cookie[1];
 
-        // Check if cookie data are good
-        if (!ereg('^([0-9]*)$', $cookiea))
-            $this->unsetcookie('CTAutoConnectv3');        
-        
-        if (!ereg('^([0-9a-z]{32})$', $cookieb))
-            $this->unsetcookie('CTAutoConnectv3');
-        
-        // Check if the user exist
-        $req = $ct_db->select('member', array('id' => $cookiea, 'passe' => $cookieb), 'passe, pseudo', 'LIMIT 1');
-        if (count($req) == 1)
-        {
-            // ## TODO : FIX ME
-            $_SESSION['pseudo'] = $reqrow['pseudo'];
-            $_SESSION['passe'] = $reqrow['passe'];
+            // Check if cookie data are good
+            if (!ereg('^([0-9]*)$', $cookiea))
+                $this->unsetcookie('CTAutoConnectv3');        
+            
+            if (!ereg('^([0-9a-z]{32})$', $cookieb))
+                $this->unsetcookie('CTAutoConnectv3');
+            
+            // Check if the user exist
+            $req = $this->ct_db->select('member', array('id' => $cookiea, 'passe' => $cookieb), 'passe, pseudo', 'LIMIT 1');
+            if (count($req) == 1)
+            {
+                // ## TODO : FIX ME
+                $_SESSION['nickname'] = $reqrow['pseudo'];
+                $_SESSION['password'] = $reqrow['passe'];
+            }
+            else
+                $this->unsetcookie('CTAutoConnectv3');
         }
-        else
-            $this->unsetcookie('CTAutoConnectv3');
     }
     
     function unsetcookie($cookie)
@@ -88,12 +96,12 @@ class Session
         exit('Cookie Error.');
     }
     
-    function login($ct_db, $nick, $pass, $autoconnect=0)
+    function login($nick, $pass, $autoconnect=0)
     {
         
         $hash = md5($pass);
 
-        $req = $ct_db->select('member', array('pseudo' => $nick, 'passe' => $hash), 'passe, pseudo, niveau, id', 'LIMIT 1');
+        $req = $this->ct_db->select('member', array('pseudo' => $nick, 'passe' => $hash), 'passe, pseudo, niveau, id', 'LIMIT 1');
         $nb = count($req);
         
         if ($nb == 0)
@@ -103,26 +111,26 @@ class Session
                 exit('Erreur d\'authentification ! Votre compte est banni.'); // ## TODO : gestion d'erreur
             else
             {
-                $_SESSION['pseudo'] = $nick;
-                $_SESSION['passe'] = $hash;
+                $_SESSION['nickname'] = $nick;
+                $_SESSION['password'] = $hash;
             }
 
-        if ($autoconnect == 1)
+        if ($autoconnect == 0)
             if (isset($_COOKIE['CTAutoConnectv3']))
             {
                 $data = $req['id'].'-'.$hash;
-                setcookie('CTAutoConnectv3', $data, time()+365*24*60*60, '/');   
+                setcookie('CTAutoConnectv3', $data, time() + 365 * 24 * 60 * 60, '/');   
             }
     }
     
-    function isLogged($ct_db)
+    function isLogged()
     {
         //Check if the user is logged
-        if(empty($_SESSION['pseudo']) || empty($_SESSION['passe']))
+        if(empty($_SESSION['nickname']) || empty($_SESSION['password']))
             return FALSE;
         else
         {
-            $req = $ct_db->select('member', array('pseudo' => $_SESSION['pseudo'], 'passe' => $_SESSION['passe']), 'passe, pseudo', 'LIMIT 1');
+            $req = $this->ct_db->select('member', array('pseudo' => $_SESSION['nickname'], 'passe' => $_SESSION['password']), 'passe, pseudo', 'LIMIT 1');
             if (count($req) == 1)
                 return TRUE;
             else
