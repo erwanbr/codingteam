@@ -24,11 +24,11 @@ class Template {
 
     function __construct ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
-        if (!$ct_session->isLogged($ct_db))
+        if ($ct_session->isLogged($ct_db)) // WARNING: add a '!' before test for the true return
         {
             $cachename = ereg_replace('/', '-', $page);
             $cachenamefile = $basedir.'/public/cache/'.md5($cachename).'.ctcache';
-            if (@filemtime($cachenamefile)<time()-(3600*24*360))
+            if (@filemtime($cachenamefile) < time() - ( 3600 * 24 * 360 ))
             {
                 ob_start();
                 
@@ -49,9 +49,25 @@ class Template {
     
     function parse ($tpl, $page, $ct_session, $ct_db, $basedir)
     {
+        // Load user authentification module and requested module
+        require($basedir.'/inc/modules/head_member/head_member.php');
+        $head_member = new head_member();
+        $head_member->treatForms($ct_db);    
+    
+        $pagetag = explode('/', $page);
+        foreach ($pagetag as $tag_ => $value)
+            $req[$i++] = $value;
+            
+        $temp['tpl:lang'] = $req[1];
+        $temp['tpl:requesturi'] = substr($page, 4);
+
+        require($basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
+        $view_loaded = new Module();
+        $view_loaded->treatForms($ct_db);       
+    
         // Import the .tpl file
         $this->tpl_file = file_get_contents($tpl);
-        $temp['tpl:css'] = '/inc/templates/default.css';
+        $temp['tpl:cssdir'] = '/inc/templates/';
         $temp['tpl:images'] = '/public/images/';
     
         // Set global values
@@ -69,19 +85,8 @@ class Template {
         
         // Set global views
         ob_start();
-        require($basedir.'/inc/modules/head_member/head_member.php');
-        $head_member = new head_member();
         $head_member->getPageContent($ct_session, $ct_db);
         $temp['view:head_member'] = ob_get_clean();
-        
-        $pagetag = explode('/', $page);
-        foreach ($pagetag as $tag_ => $value)
-            $req[$i++] = $value;
-            
-        $temp['tpl:lang'] = $req[1];
-
-        require($basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
-        $view_loaded = new Module();
 
         // Set page data
         $view_loaded->getPageData();

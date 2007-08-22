@@ -26,9 +26,18 @@ class head_member {
         return TRUE;
     }
 
-    function treatForms()
+    function treatForms($ct_db)
     {
-        exit(_('Not implemented.'));
+        if(isset($_POST['nickname']) AND isset($_POST['password']))
+        {
+            echo '<p>
+            Voilà un membre à authentifier : <br />
+            <b>'.$_POST['nickname'].'</b><br />
+            <b>'.$_POST['password'].'</b><br />
+            </p>';
+        }
+        else
+            return TRUE;
     }
 
     function getPageData()
@@ -48,14 +57,14 @@ class head_member {
         {
 ?>
 
-<form action="" method="get">
+<form action="" method="post">
     <p>
         <?php echo _('You are not logged in.'); ?><br />
         <a href=""><?php echo _('Sign in'); ?></a> - <a href=""><?php echo _('Password remember'); ?></a><br />
-        <input type="text" size="15" maxlength="255" name="q" value="" />
+        <input type="text" size="15" maxlength="255" name="nickname" value="" />
         <label><input type="checkbox" name="q" checked="checked" />
             <?php echo _('Automatic'); ?></label><br />
-        <input type="password" size="15" maxlength="255" name="q" value="" />
+        <input type="password" size="15" maxlength="255" name="password" value="" />
         <input class="submit" type="submit" value="<?php echo _('Connection'); ?>" />
     </p>
 </form>

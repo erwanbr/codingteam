@@ -4,14 +4,14 @@
 <title>{title} - CodingTeam</title>
 {htmlmeta}
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<link href="{tpl:css}" rel="stylesheet" type="text/css" />
+<link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 
 <div id="container">
 
     <div id="header">
-        <a href="http://www.codingteam.net"><img src="{tpl:images}ct_logo_both.png" alt="CodingTeam.net" class="headerimg" /></a>
+        <a href="/{tpl:lang}/index"><img src="{tpl:images}ct_logo_both.png" alt="CodingTeam" class="headerimg" /></a>
         <h1>{slogan}</h1>
 
         <div id="member">
@@ -19,8 +19,8 @@
         </div>
         
         <div id="lang">
-            <a href=""><img src="{tpl:images}flag_en.png" alt="English" /></a>
-            <a href=""><img src="{tpl:images}flag_fr.png" alt="Français" /></a>
+            <a href="/en/{tpl:requesturi}"><img src="{tpl:images}flag_en.png" alt="English" /></a>
+            <a href="/fr/{tpl:requesturi}"><img src="{tpl:images}flag_fr.png" alt="Français" /></a>
         </div>
 
         <div id="search">
@@ -34,18 +34,18 @@
 
         <div id="navcontainer">
 	        <ul id="navlist">
-		        <li><a href="" id="current">CodingTeam</a></li>
-		        <li><a href="">{link_freesoftwareprojects}</a></li>
-		        <li><a href="">{link_forum}</a></li>
-		        <li><a href="">{link_jabberserver}</a></li>
-		        <li><a href="">{link_notepad}</a></li>
+		        <li><a href="/{tpl:lang}/index" id="current">CodingTeam</a></li>
+		        <li><a href="/{tpl:lang}/projects">{link_freesoftwareprojects}</a></li>
+		        <li><a href="/{tpl:lang}/forum">{link_forum}</a></li>
+		        <li><a href="/{tpl:lang}/jabber">{link_jabberserver}</a></li>
+		        <li><a href="/{tpl:lang}/paste">{link_notepad}</a></li>
 		    </ul>
         </div>
 
 
         <div id="lastlink">
             <ul>
-                <li><a href="">{link_addproject}</a></li>                
+                <li><a href="/{tpl:lang}/projects/add">{link_addproject}</a></li>                
             </ul>
         </div>
     </div>
@@ -60,12 +60,12 @@
 
     <div id="footer">
         <div id="powered">
-            <a href="">{poweredby}</a><br />
-            <a href=""><strong>http://www.codingteam.net</strong></a>
+            <a href="http://source.codingteam.net">{poweredby}</a><br />
+            <a href="http://www.codingteam.net"><strong>http://www.codingteam.net</strong></a>
         </div>
         <p>
             Copyright © 2006-2007 CodingTeam<br />
-            <a href="">{link_about}</a> - <a href="">{link_donation}</a><br />
+            <a href="/{tpl:lang}/index/about">{link_about}</a> - <a href="/{tpl:lang}/index/donation">{link_donation}</a><br />
             <a href="http://validator.w3.org/check?uri=referer">
                         <img src="{tpl:images}valid_xhtml.png" alt="Valid XHTML 1.0 Strict" /></a>
             <a href="http://jigsaw.w3.org/css-validator/check/referer">

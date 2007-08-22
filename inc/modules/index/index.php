@@ -31,7 +31,7 @@ class Module {
     
     function treatForms()
     {
-        exit(_('Not implemented.'));
+        return TRUE;
     }
 
     function getPageData()

@@ -92,7 +92,7 @@ class CodingTeam
             $lang = 'fr_FR.UTF8';
         elseif ($tag[1] == 'en')
             $lang = 'en_EN.UTF8';
-        elseif (empty($tag[1]) OR $tag[1] != 'fr' OR $tag[1] != 'en')
+        else
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             $lg = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
@@ -115,20 +115,13 @@ class CodingTeam
                 break;
             }
         }
-        else
-            exit('<h1>This language doesn\'t exist ... yet !</h1><p>If you speak this language
-                correctly, you can get involved in the CodingTeam project by translating the software
-                into your language.</p>
-                <p>For more information: contact us at <b>info</b>@<b>codingteam.net</b> or join us 
-                on Jabber
-                (MUC: codingteam@conference.codingteam.net) !</p>');
 
         // Start Gettext support
         setlocale(LC_ALL, $lang);
         bindtextdomain('codingteam', 'i18n');
         textdomain('codingteam');
 
-        if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND $tag[2] != '')
+        if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND !empty($tag[2]))
         {
             require($basedir.'/inc/classes/template.php');
             $ct_view = new Template($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);

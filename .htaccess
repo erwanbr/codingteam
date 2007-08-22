@@ -2,6 +2,8 @@ Options +FollowSymlinks
 RewriteEngine on
 Options -Indexes
 
+RewriteBase /
+
 RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
 RewriteCond %{HTTP_HOST} !^svn\.codingteam\.net?$
 RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
