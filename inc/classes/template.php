@@ -63,6 +63,7 @@ class Template {
         $head_member->treatForms();    
     
         $pagetag = explode('/', $this->page);
+        $i = 0;
         foreach ($pagetag as $tag_ => $value)
             $req[$i++] = $value;
             

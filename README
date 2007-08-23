@@ -40,3 +40,9 @@ Ces règles permettent au code d'être lisible.
 - ' c'est mieux que "
 
 :-)
+
+--------------------------------------
+
+Dépendances : 
+apache 2
+php 5

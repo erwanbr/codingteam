@@ -26,30 +26,55 @@ class Config {
     function __construct()
     {
         // Module name
-        $this->name = 'index';        
-            
-        // Set the displayed name of the module
-        $this->title = _('Index');
-    
-        // Set the displayed meta of the module
-        ob_start();
-        echo '';
-        $this->meta = ob_get_clean();
+        $this->name = 'index';
         
         // Get all args
+        $this->tag = array();
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
         $i = 0;
-        $a = 0;
         foreach ($pagetag as $tag_ => $value)
         {
             if ($i >= 3)
-            {
-                $this->tag[$a] = $value;
-                $a ++;
-            }            
+                array_push($this->tag, $value);   
+
             $i ++;
         }
         
+        // Set content
+        $this->content = $this->setdynamicvalues('main');
+        
+        // Set menu
+        $this->menu = $this->setdynamicvalues('menu');
+        
+        // Set data
+        $this->data = $this->setdynamicvalues('data');
+    }
+
+    function setdynamicvalues($type)
+    {
+        // List files
+        $mainviews = array();
+        if ($handle = opendir(dirname(__FILE__).'/'.$type))
+        {
+            while (false !== ($file = readdir($handle)))
+            {
+                $file_ = dirname(__FILE__).'/'.$type.'/'.$file;
+                if (is_file($file_))
+                    array_push($mainviews, $file_);
+            }
+            closedir($handle);
+        }
+        
+        if (empty($this->tag[0]))
+            $file = dirname(__FILE__).'/'.$type.'/default.php';
+        else
+            $file = dirname(__FILE__).'/'.$type.'/'.$this->tag[0].'.php'; 
+
+        // Set the returned file
+        if (in_array($file, $mainviews))
+            return $file;
+        else
+            return FALSE;
     }
 
 }

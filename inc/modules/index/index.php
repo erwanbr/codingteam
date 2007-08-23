@@ -36,40 +36,29 @@ class Module {
 
     function getPageData()
     {
-        $this->title = $this->mod_config->title;
-        $this->meta = $this->mod_config->meta;
+        if ($this->mod_config->data != FALSE)
+        {
+            require($this->mod_config->data);
+            $data = new Data($this->mod_config->tag);
+            $this->title = $data->title;
+            $this->meta = $data->meta;
+        }
+        else
+            exit(_('Error: requested data could not be found.'));
     }
 
     function getPageMenu()
     {
-        $this->menu = '';
+        if ($this->mod_config->menu != FALSE)
+            require($this->mod_config->menu);
     }
 
     function getPageContent()
     {
-
-        if (empty($this->mod_config->tag[0]))
-        {
-?>
-            <strong>This is la page d'accueil de codingteam</strong><br />
-            coucou aux gens qui s'y trouvent !
-
-            <p>&nbsp;</p>
-
-            <p>test</p>
-
-            <p>coucou</p>
-<?php        
-        }
-        elseif ($this->mod_config->tag[0] == 'about')
-        {
-            echo 'about ct';        
-        }
-        elseif ($this->mod_config->tag[0] == 'donation')
-        {
-            echo 'make a donation';
-        }
-
+        if ($this->mod_config->content != FALSE)
+            require($this->mod_config->content);
+        else
+            echo(_('Error: requested main view could not be found.'));
     }
 }
 ?>

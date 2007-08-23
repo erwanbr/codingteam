@@ -19,6 +19,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
+error_reporting(E_ALL);
 mb_internal_encoding('UTF-8');
 
 $basedir = dirname(__FILE__);

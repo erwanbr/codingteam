@@ -85,6 +85,7 @@ class CodingTeam
             die(_('Fatal error: argument not receivable.'));
         
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
+        $i = 0;
         foreach ($pagetag as $tag_ => $value)
             $tag[$i++] = $value;
         
