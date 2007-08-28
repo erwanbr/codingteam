@@ -22,6 +22,7 @@
 class Config {
     private $name;
     public $title, $meta, $tag;
+    public $data, $content, $menu;
 
     function __construct()
     {

@@ -81,7 +81,7 @@ class CodingTeam
         $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
         // Get request, data and show the page !
-        if (!ereg('^[a-z0-9/]+$', $_SERVER['REQUEST_URI']))
+        if (!eregi('^[a-z0-9\./]+$', $_SERVER['REQUEST_URI']))
             die(_('Fatal error: argument not receivable.'));
         
         $pagetag = explode('/', $_SERVER['REQUEST_URI']);
