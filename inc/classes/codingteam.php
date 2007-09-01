@@ -23,20 +23,10 @@ require(dirname(__FILE__).'/../globalFunctions.php');
 
 class CodingTeam
 {
-    protected $jabber_server;
-    protected $jabber_username;
-    protected $jabber_password;
-    protected $jabber_nickname;
-    protected $jabber_resource;
-    protected $mysql_hostname;
-    protected $mysql_database;
-    protected $mysql_username;
-    protected $mysql_password;
-    protected $ldap_server;
-    protected $server_local;
-    protected $server_domain;
-    protected $auth_method;
-    public $basedir;
+    protected $jabber_server, $jabber_username, $jabber_password, $jabber_nickname, $jabber_resource,
+    $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $ldap_server, $server_local,
+    $server_domain, $auth_method;
+    public $basedir, $ct_get_uri;
 
     function __construct($basedir)
     {
@@ -81,10 +71,9 @@ class CodingTeam
         $ct_session->init($_SERVER['REMOTE_ADDR'], $this->auth_method, date('d/m/Y'), date('H:i:s'));
 
         // Get request, data and show the page !
-        if (!eregi('^[a-z0-9\./]+$', $_SERVER['REQUEST_URI']))
-            die(_('Fatal error: argument not receivable.'));
+        $this->ct_get_uri = $ct_db->cleanentry($_SERVER['REQUEST_URI'], TRUE);
         
-        $pagetag = explode('/', $_SERVER['REQUEST_URI']);
+        $pagetag = explode('/', $this->ct_get_uri);
         $i = 0;
         foreach ($pagetag as $tag_ => $value)
             $tag[$i++] = $value;
@@ -97,10 +86,10 @@ class CodingTeam
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             $lg = mb_substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
-            if ($_SERVER['REQUEST_URI'] == '/')
+            if ($this->ct_get_uri == '/')
                 $request = '/index';
             else
-                $request = $_SERVER['REQUEST_URI'];
+                $request = $this->ct_get_uri;
             switch($lg)
             {
                 case 'fr':
@@ -129,7 +118,7 @@ class CodingTeam
         if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND !empty($tag[2]))
         {
             require($basedir.'/inc/classes/template.php');
-            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $_SERVER['REQUEST_URI'], $ct_session, $ct_db, $basedir);
+            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir);
         }
         else
             die(_('Fatal error: requested module doesn\'t exist.'));

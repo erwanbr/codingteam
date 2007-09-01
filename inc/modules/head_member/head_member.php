@@ -20,12 +20,13 @@
 # ***** END LICENSE BLOCK *****
 
 class head_member {
-    private $ct_session, $ct_db;
+    private $ct_session, $ct_db, $page;
 
-    function __construct($ct_session, $ct_db)
+    function __construct($ct_session, $ct_db, $page)
     {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
+        $this->page = $page;
     }
 
     function treatForms()
@@ -39,8 +40,8 @@ class head_member {
                 else
                     $auto = 1;
                 
-                $nick = $this->ct_db->cleanentry($_POST['nickname'], 0);
-                $pass = $this->ct_db->cleanentry($_POST['password'], 0);
+                $nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                $pass = $this->ct_db->cleanentry($_POST['password'], TRUE);
 
                 $this->ct_session->login($nick, $pass, $auto);
                 
@@ -67,7 +68,7 @@ class head_member {
         {
 ?>
 
-<form action="" method="post">
+<form action="<?php echo $this->page; ?>" method="post">
     <p>
         <?php echo _('You are not logged in.'); ?><br />
         <a href=""><?php echo _('Sign in'); ?></a> - <a href=""><?php echo _('Password remember'); ?></a><br />

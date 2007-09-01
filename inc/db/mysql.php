@@ -172,7 +172,7 @@ class mysql
     
     function cleanentry($postval, $line)
     {
-        if ($line == 0)
+        if ($line == TRUE)
             $postval = preg_replace('[\x00-\x1f]', '', $postval);
         else
         {

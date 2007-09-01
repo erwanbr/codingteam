@@ -59,7 +59,7 @@ class Template {
     {
         // Load user authentification module and requested module
         require($this->basedir.'/inc/modules/head_member/head_member.php');
-        $head_member = new head_member($this->ct_session, $this->ct_db);
+        $head_member = new head_member($this->ct_session, $this->ct_db, $this->page);
         $head_member->treatForms();    
     
         $pagetag = explode('/', $this->page);
@@ -70,10 +70,18 @@ class Template {
         $temp['tpl:lang'] = $req[1];
         $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
-        require($this->basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php');
-        $view_loaded = new Module($this->ct_session, $this->ct_db);
-        $view_loaded->treatForms();       
-    
+        $mod = $this->basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php';
+        if (file_exists($mod))
+        {
+            require($mod);
+            $view_loaded = new Module($this->ct_session, $this->ct_db, $this->page);
+            $view_loaded->treatForms();       
+        }
+        else
+        {
+            exit(_('No module found.'));
+        }
+        
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
         $temp['tpl:cssdir'] = '/inc/templates/';

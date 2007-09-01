@@ -36,53 +36,57 @@ class Module {
 
     function getPageData()
     {
-        
+        return TRUE;
     }
     
     function getPageMenu()
     {
-      
+        return TRUE;
     }
     
     function getPageContent()
     {
-        //extract variables
+        // Extract variables
         $tag = @$this->mod_config->tag[0];
         $ar_rep = $this->mod_config->getRepositories();
         
-        if (@array_key_exists($tag,$ar_rep)) { // default revision
+        if (@array_key_exists($tag, $ar_rep))
+        {
+            // Default revision
             $rev = 0;
             $base = 1;
-            include ('explore.php');
+            require('main/explore.php');
         }
-        elseif($tag == "view")
+        elseif($tag == 'view')
         {
-            if (@array_key_exists($this->mod_config->tag[1],$ar_rep))
+            if (@array_key_exists($this->mod_config->tag[1], $ar_rep))
             {
                 $tag = $this->mod_config->tag[1];
                 $rev = 0;
                 $base = 2;
-                include('view.php');
+                require('main/view.php');
             }
-            elseif(@array_key_exists($this->mod_config->tag[2],$ar_rep))
+            elseif(@array_key_exists($this->mod_config->tag[2], $ar_rep))
             {
                 $tag = $this->mod_config->tag[2];
                 $rev = $this->mod_config->tag[1];
                 $base = 3;
-                include('view.php');
+                require('main/view.php');
             }
             
         }
-        elseif (@array_key_exists($this->mod_config->tag[1],$ar_rep)){ // spécifique revision
+        elseif (@array_key_exists($this->mod_config->tag[1], $ar_rep))
+        {
+            // Specific revision
             $rev = $tag;
             $tag = $this->mod_config->tag[1];
             $base = 2;
-            include ('explore.php');
+            require('main/explore.php');
         }
         else {
-            require ('list.php'); // no project spécified
+            // Show that if no project spécified
+            require('main/default.php');
         }
-        
     }
 }
 ?>

@@ -20,18 +20,18 @@
 # ***** END LICENSE BLOCK *****
 
 class Config {
-    private $name;
+    private $name, $page;
     public $title, $meta, $tag;
     public $data, $content, $menu;
 
-    function __construct()
+    function __construct($page)
     {
         // Module name
         $this->name = 'index';
         
         // Get all args
         $this->tag = array();
-        $pagetag = explode('/', $_SERVER['REQUEST_URI']);
+        $pagetag = explode('/', $page);
         $i = 0;
         foreach ($pagetag as $tag_ => $value)
         {

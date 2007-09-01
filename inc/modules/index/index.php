@@ -20,15 +20,15 @@
 # ***** END LICENSE BLOCK *****
 
 class Module {
-    private $mod_config;
+    private $mod_config, $ct_session, $ct_db, $page;
     public $title, $meta, $menu;
-    
-    function __construct()
+
+    function __construct($ct_session, $ct_db, $page)
     {
         require('config.php');
-        $this->mod_config = new Config();
+        $this->mod_config = new Config($page);
     }
-    
+
     function treatForms()
     {
         return TRUE;
@@ -36,7 +36,7 @@ class Module {
 
     function getPageData()
     {
-        if ($this->mod_config->data != FALSE)
+        if ($this->mod_config->data)
         {
             require($this->mod_config->data);
             $data = new Data($this->mod_config->tag);
@@ -49,13 +49,13 @@ class Module {
 
     function getPageMenu()
     {
-        if ($this->mod_config->menu != FALSE)
+        if ($this->mod_config->menu)
             require($this->mod_config->menu);
     }
 
     function getPageContent()
     {
-        if ($this->mod_config->content != FALSE)
+        if ($this->mod_config->content)
             require($this->mod_config->content);
         else
             echo(_('Error: requested main view could not be found.'));
