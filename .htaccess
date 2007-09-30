@@ -7,8 +7,12 @@ RewriteBase /
 RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
 RewriteCond %{HTTP_HOST} !^svn\.codingteam\.net?$
 RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
-RewriteRule ^(.*) http://www.codingteam.net/%1/aff.html [R=301,L]
+RewriteRule ^(.*) http://www.codingteam.net/projects/%1/aff.html [R=301,L]
 
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/default\.css?$
 RewriteRule ^(.*)$ index.php [QSA,L]
+
+php_flag magic_quotes_gpc Off
+php_flag magic_quotes_runtime Off
+php_flag magic_quotes_sybase Off

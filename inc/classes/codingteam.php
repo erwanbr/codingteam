@@ -26,7 +26,7 @@ class CodingTeam
     protected $jabber_server, $jabber_username, $jabber_password, $jabber_nickname, $jabber_resource,
     $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $ldap_server, $server_local,
     $server_domain, $auth_method;
-    public $basedir, $ct_get_uri;
+    public $basedir, $ct_get_uri, $baseurl;
 
     function __construct($basedir)
     {
@@ -52,8 +52,8 @@ class CodingTeam
         $this->mysql_username = $xml->mysql->username;
         $this->mysql_password = $xml->mysql->password;
         $this->ldap_server = $xml->ldap->server;
-        $this->server_local = $xml->mysql->local;
-        $this->server_domain = $xml->mysql->domain;
+        $this->server_local = $xml->server->local;
+        $this->server_domain = $xml->server->domain;
 
         // Automatically select authentification method
         if (empty($this->mysql_hostname))
@@ -114,11 +114,18 @@ class CodingTeam
         // Attempting to log in
         $ct_session->autologin();
 
+        global $baseurl;
+        if (strrpos($this->server_local, $_SERVER['SERVER_NAME']))
+            $baseurl = $this->server_local;
+        else
+            $baseurl = $this->server_domain;
+
         // Load module
         if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND !empty($tag[2]))
         {
             require($basedir.'/inc/classes/template.php');
-            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir);
+            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
+                                                                                                                    $baseurl);
         }
         else
             die(_('Fatal error: requested module doesn\'t exist.'));

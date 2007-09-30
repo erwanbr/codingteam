@@ -31,8 +31,11 @@ class head_member {
 
     function treatForms()
     {
-        if(isset($_POST['nickname']) AND isset($_POST['password']))
+        if (isset($_POST['nickname']) AND isset($_POST['password']))
         {
+            if (!is_scalar($_POST['nickname']) AND !is_scalar($_POST['password']))
+                exit('Error.');
+        
             if (!$this->ct_session->isLogged())
             {
                 if(!empty($_POST['auto']))
@@ -66,30 +69,21 @@ class head_member {
 
         if ($this->ct_session->isLogged($this->ct_db) == FALSE)
         {
-?>
-
-<form action="<?php echo $this->page; ?>" method="post">
-    <p>
-        <?php echo _('You are not logged in.'); ?><br />
-        <a href=""><?php echo _('Sign in'); ?></a> - <a href=""><?php echo _('Password remember'); ?></a><br />
-        <input type="text" size="15" maxlength="255" name="nickname" value="" />
-        <label><input type="checkbox" name="auto" checked="checked" />
-            <?php echo _('Automatic'); ?></label><br />
-        <input type="password" size="15" maxlength="255" name="password" value="" />
-        <input class="submit" type="submit" value="<?php echo _('Connection'); ?>" />
-    </p>
-</form>
-
-<?php
+            echo '<form action="'.$this->page.'" method="post">';
+            echo '<p>';
+            echo ''._('You are not logged in.').'<br />';
+            echo '<a href="">'._('Sign in').'</a> - <a href="">'._('Password remember').'</a><br />';
+            echo '<input type="text" size="15" maxlength="255" name="nickname" value="" />';
+            echo '&nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />';
+            echo '<input type="password" size="15" maxlength="255" name="password" value="" />';
+            echo '&nbsp;&nbsp;<input class="submit" type="submit" value="'._('Connection').'" />';
+            echo '</p>';
+            echo '</form>';
         }
         else
         {
-?>
-
-logged in
-
-<?php
+            echo 'logged in';
         }
     }
 }
-?> 
+?>

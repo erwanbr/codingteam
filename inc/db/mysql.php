@@ -45,11 +45,12 @@ class mysql
         // Trying to select data
         try
         {
-            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` WHERE ';
+            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` ';
             $sql2 = array();
             $paramArray = array();
             if(is_array($where))
             {
+                $sql1 .= 'WHERE ';
                 foreach($where as $key => $value)
                 {
                     $sql2[] = '`'.$key.'`= '.$this->dbclass->quote($value);
@@ -71,11 +72,11 @@ class mysql
 
     function insert($table, $data)
     {
-        if (!is_array($data)) new exception('$data must be an array');
+        if (!is_array($data)) new exception('$data must be an array.');
         // Trying to insert data
         try
         {
-            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',$this->dbclass->quote(array_keys($data))).'`) VALUES (';
+            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
             for ($i=0; $i < count($data); $i++) {
                 $query .= '?';
                 if ($i != count($data)-1)
@@ -85,11 +86,11 @@ class mysql
             $rs = $this->dbclass->prepare($query);
     
             if($rs->execute(array_values($data)))
-                return true;
+                return $this->dbclass->lastInsertId();
             else {
                 $err = $rs->errorInfo();
                 echo '<strong>An error occured : '.$err[2].'</strong>';
-                return false;
+                return FALSE;
             }
 
         }
@@ -152,15 +153,15 @@ class mysql
             {
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`=?';
-                    $paramArray[] = $this->dbclass->quote($value);
+                    $sql2[] = '`'.$key.'`= '.$this->dbclass->quote($value);
+                    $paramArray[] = $value;
                 }
             }
-    
+
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
-    
             if($rs->execute($paramArray))
-                return $rs->fetchAll();
+                return TRUE;
+            
             $err = $rs->errorInfo();
             echo '<strong>An error occured : '.$err[2].'</strong>';
         }
@@ -168,11 +169,12 @@ class mysql
         {
             die ('The request could not be finalized.<br />'.$e->getMessage());
         }
-    } 
-    
+    }
+
     function cleanentry($postval, $line)
     {
-        if ($line == TRUE)
+        
+        if ($line)
             $postval = preg_replace('[\x00-\x1f]', '', $postval);
         else
         {
@@ -181,6 +183,6 @@ class mysql
             $postval = preg_replace('\x0d', '\x0a', $postval);
         }
         return $postval;
-    } 
+    }
 }
 ?>

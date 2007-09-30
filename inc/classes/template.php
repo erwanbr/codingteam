@@ -20,15 +20,16 @@
 # ***** END LICENSE BLOCK *****
 
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir;
+    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl)
     {
         $this->tpl = $tpl;
         $this->page = $page;
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
-        $this->basedir = $basedir;     
+        $this->basedir = $basedir;
+        $this->baseurl = $baseurl;
     
         if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
         {
@@ -84,8 +85,9 @@ class Template {
         
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
-        $temp['tpl:cssdir'] = '/inc/templates/';
-        $temp['tpl:images'] = '/public/images/';
+        $temp['tpl:baseurl'] = $this->baseurl;
+        $temp['tpl:cssdir'] = 'inc/templates/';
+        $temp['tpl:images'] = 'public/images/';
     
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
@@ -94,7 +96,6 @@ class Template {
         $temp['link_forum'] = _('Forum');
         $temp['link_jabberserver'] = _('Jabber server');
         $temp['link_notepad'] = _('Notepad');
-        $temp['link_addproject'] = _('Add your project');
         $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
         $temp['poweredby'] = str_replace('%s', file_get_contents($this->basedir.'/VERSION'), $poweredby);
         $temp['link_about'] = _('About CodingTeam');

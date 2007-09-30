@@ -37,6 +37,8 @@ class Session
         $_SESSION['ip'] = $ip;
         $_SESSION['date'] = $date;
         $_SESSION['hour'] = $hour;
+        if (empty($_SESSION['alea']))
+            $_SESSION['alea'] = rand(42, 1337);
 
         // Create session values
         if (!empty($_SESSION['nickname']))

@@ -19,5 +19,13 @@
 #
 # ***** END LICENSE BLOCK *****
 
-
+function generateCaptcha()
+{
+    $n1 = rand(0, 10);
+    $n2 = rand(0, 10);
+    $n = $n1 + $n2;
+    $n3 = sha1($n + $_SESSION['alea']);
+    
+    return array($n1, $n2, $n3);
+}
 ?>

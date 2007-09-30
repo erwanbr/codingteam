@@ -19,6 +19,66 @@
 -- #
 -- # ***** END LICENSE BLOCK *****
 
+--
+-- notepad
+--
+
+CREATE TABLE `notepad` (
+  `id` int(11) NOT NULL auto_increment,
+  `pid` int(11) NOT NULL,
+  `title` tinytext character set utf8 collate utf8_bin NOT NULL,
+  `nickname` tinytext character set utf8 collate utf8_bin NOT NULL,
+  `language` tinytext character set utf8 collate utf8_bin NOT NULL,
+  `source` text character set utf8 collate utf8_bin NOT NULL,
+  `code` text character set utf8 collate utf8_bin NOT NULL,
+  `time` enum('d','m','f') character set utf8 collate utf8_bin NOT NULL,
+  `date` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- --------------------------------------------------------
+-- Idea
+-- --------------------------------------------------------
+
+--
+-- project
+--
+
+CREATE TABLE `project` (
+  `id` int(11) NOT NULL auto_increment,
+  `creator_id` int(11) NOT NULL,
+  `date` datetime NOT NULL,
+  `title` varchar(50) NOT NULL,
+  `address` varchar(50) NOT NULL,
+  `type` int(11) NOT NULL,
+  `operating` varchar(30) NOT NULL,
+  `logo` tinytext NOT NULL,
+  `description` text NOT NULL,
+  `state` enum('planning', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned') NOT NULL
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 PACK_KEYS=0;
+
+-- --------------------------------------------------------
+
+
+
+
+
+-- --------------------------------------------------------
+-- Old
+-- --------------------------------------------------------
 
 -- 
 -- Structure de la table `BHIST_ct2_upload`
