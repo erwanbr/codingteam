@@ -46,7 +46,7 @@ class Module {
         global $paste_form_code;
         global $paste_form_error;
 
-        if (count($_POST) == 8 OR count($_POST) == 6)
+        if (count($_POST))
         {
             // Start error handler
             $paste_form_error = 0;        
@@ -70,25 +70,32 @@ class Module {
             $paste_form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
             $paste_form_nickname = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
             $paste_form_language = $this->ct_db->cleanentry($_POST['language'], TRUE);
-            $captcha = $this->ct_db->cleanentry($_POST['captcha'], TRUE);
-            $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
             $paste_form_code = $_POST['code'];
 
             // Set username
             if ($this->ct_session->isLogged())
                 $nick = $_SESSION['nickname'];
             else
+            {
                 $nick = $paste_form_nickname;
 
-            // Test
-            if (empty($paste_form_title) OR empty($paste_form_code) OR empty($paste_form_language))
-                $paste_form_error = _('You need to choose a title, a language and you have to enter the text to paste.');
+                // Captcha
+                $captcha = $this->ct_db->cleanentry($_POST['captcha'], TRUE);
+                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
-            // Check captcha
-            if (!ereg("^([0-9a-z]{40})$" , $captcha_))
-                exit('Spam');
-            if (sha1($captcha + $_SESSION['alea']) != $captcha_)
-                $paste_form_error = _('Please verify the captcha.');
+                // Test
+                if (empty($paste_form_title) OR empty($paste_form_nickname)
+                        OR empty($paste_form_code) OR empty($paste_form_language))
+                    $paste_form_error = _('You need to choose a title, a nickname,
+                                            a language and you have to enter the text to paste.');
+
+                // Check captcha
+                if (!ereg("^([0-9a-z]{40})$" , $captcha_))
+                    exit('Spam');
+                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
+                    $paste_form_error = _('Please verify the captcha.');
+            }
+
 
             if (!$paste_form_error)
             {

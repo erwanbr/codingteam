@@ -51,15 +51,18 @@ echo '" />'."\n";
 
 echo '<div class="contentright">'."\n";
 if (!$this->ct_session->isLogged())
+{
     if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
         show_time_available_request($paste_form_time, 0);
     else
         show_time_available_request($paste_form_time, 1);
-echo '<b>'._('Captcha security:').'</b><br />'."\n";
-echo _('In order to check you are not a robot, please answer to that simple question:').'<br />'."\n";
-echo '<div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input type="text" style="width:40px;" maxlength="255" name="captcha" value="" />
-            <input type="hidden" name="captcha_" value="'.$captcha[2].'" /></div><br /><br />'."\n";
+
+    echo '<b>'._('Captcha security:').'</b><br />'."\n";
+    echo _('In order to check you are not a robot, please answer to that simple question:').'<br />'."\n";
+    echo '<div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <input type="text" style="width:40px;" maxlength="255" name="captcha" value="" />
+                <input type="hidden" name="captcha_" value="'.$captcha[2].'" /></div><br /><br />'."\n";
+}
 echo '</div><p>'."\n";
 
 echo '<b>'._('Snippet title:').'</b><br />'."\n";
@@ -106,9 +109,9 @@ echo '</select><br /><br />'."\n";
 echo '<b>'._('Code:').'</b><br />'."\n";
 echo '<textarea name="code" cols="100" rows="20" style="width:700px;">';
 if (!empty($paste_form_code))
-    echo $paste_form_code;
+    echo htmlspecialchars($paste_form_code);
 elseif (!empty($pid_form_source))
-    echo $pid_form_source;
+    echo htmlspecialchars($pid_form_source);
 echo '</textarea><br /><br />'."\n";
 
 echo '<input class="submit" style="width:100px;" type="submit" value="'._('Paste!').'" />'."\n";
