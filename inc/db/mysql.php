@@ -179,8 +179,8 @@ class mysql
         else
         {
             $postval = preg_replace('[\x00-\x09\x0b\x0c\x0e\x1f]', '', $postval);
-            $postval = preg_replace('\x0d\x0a', '\x0a', $postval);
-            $postval = preg_replace('\x0d', '\x0a', $postval);
+            $postval = preg_replace('(\x0d\x0a)', "\x0a", $postval);
+            $postval = preg_replace('(\x0d)', "\x0a", $postval);
         }
         return $postval;
     }

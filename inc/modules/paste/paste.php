@@ -70,7 +70,7 @@ class Module {
             $paste_form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
             $paste_form_nickname = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
             $paste_form_language = $this->ct_db->cleanentry($_POST['language'], TRUE);
-            $paste_form_code = $_POST['code'];
+            $paste_form_code = $this->ct_db->cleanentry($_POST['code'], FALSE);
 
             // Set username
             if ($this->ct_session->isLogged())

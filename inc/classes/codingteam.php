@@ -61,6 +61,13 @@ class CodingTeam
         else
             $this->auth_method = 'mysql';
 
+        // Automatically select the base url
+        global $baseurl;
+        if (strrpos($this->server_local, $_SERVER['SERVER_NAME']))
+            $baseurl = $this->server_local;
+        else
+            $baseurl = $this->server_domain;
+
         // Class: mysql
         require($basedir.'/inc/db/mysql.php');
         $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
@@ -93,15 +100,15 @@ class CodingTeam
             switch($lg)
             {
                 case 'fr':
-                    Header ('Location: /fr'.$request);
+                    Header ('Location: '.$baseurl.'fr'.$request);
                 break;
 
                 case 'en':
-                    Header ('Location: /en'.$request);
+                    Header ('Location: '.$baseurl.'en'.$request);
                 break;
                 
                 default:
-                    Header ('Location: /en'.$request);
+                    Header ('Location: '.$baseurl.'en'.$request);
                 break;
             }
         }
@@ -113,12 +120,6 @@ class CodingTeam
 
         // Attempting to log in
         $ct_session->autologin();
-
-        global $baseurl;
-        if (strrpos($this->server_local, $_SERVER['SERVER_NAME']))
-            $baseurl = $this->server_local;
-        else
-            $baseurl = $this->server_domain;
 
         // Load module
         if(is_dir($basedir.'/inc/modules/'.$tag[2]) AND !empty($tag[2]))

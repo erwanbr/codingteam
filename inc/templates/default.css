@@ -191,24 +191,21 @@ input, textarea, select {
   background: #f4f4f4;
 }
 
-#menu .sousmenu .element1 {
+#menu .sousmenu .element {
   margin-top: 5px;
   padding-left: 25px;
-  background-image: url('../../public/images/icons/edit-paste.png');
   background-repeat: no-repeat;
   background-position: left top;
   display: block;
   height: 20px;
 }
 
+#menu .sousmenu .element1 {
+  background-image: url('../../public/images/icons/edit-paste.png');
+}
+
 #menu .sousmenu .element2 {
-  margin-top: 5px;
-  padding-left: 25px;
   background-image: url('../../public/images/icons/list-add.png');
-  background-repeat: no-repeat;
-  background-position: left top;
-  display: block;
-  height: 20px;
 }
 
 #menu .sousmenu .hr {

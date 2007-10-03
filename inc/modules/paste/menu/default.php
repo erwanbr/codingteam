@@ -28,7 +28,7 @@ $i = 0;
 while ($i < count($req4))
 {
     echo '<a href="'.$this->lang.'/paste/show/'.$req4[$i]['id'].'">
-            <span class="element1">'.map_str(htmlspecialchars($req4[$i]['title']), 24).'</span></a>';
+            <span class="element element1">'.map_str(htmlspecialchars($req4[$i]['title']), 24).'</span></a>';
     
     $i++;
 }
@@ -37,7 +37,7 @@ if ($i == 0)
 
 echo '<div class="hr">&nbsp;</div>';
 echo '<a href="'.$this->lang.'/paste/new">
-        <span class="element2">'._('Paste!').'</span></a>';
+        <span class="element element2">'._('Paste!').'</span></a>';
 
 echo '</div>';
 echo '</div>';

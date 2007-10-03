@@ -23,6 +23,25 @@ if (!array_key_exists(1, $this->tag))
     exit('Error.');
 
 $id = $this->tag[1];
+$first_paste_id = $id;
+
+function show_entry($col_width, $col_hl, $col_id, $col_title, $col_lang)
+{
+    echo '<table style="margin-left:'.$col_width.'px;"><tr><td><img src="';
+    if ($col_hl)
+        echo 'public/images/icons/folder.png';
+    else
+        echo 'public/images/icons/edit-paste.png';
+    echo '" alt="'.$col_id.'" /></td>
+            <td';
+    if ($col_hl)
+        echo ' style="background: #f0f0f0;width: 100%;"';
+    echo '>&nbsp;<strong>'.$col_title.'</strong>&nbsp;&nbsp;';
+    if (!$col_hl)
+        echo '<a href="'.$col_lang.'/paste/show/'.$col_id.'">'._('Show').'</a> - ';
+    echo '<a href="'.$col_lang.'/paste/new/'.$col_id.'">'._('Edit').'</a> -
+          <a href="paste/download/'.$col_id.'">'._('Download').'</a></td></tr></table>';
+}
 
 $req = $this->ct_db->select('notepad', array('id' => $id), '*', 'LIMIT 1');
 if (count($req))
@@ -39,40 +58,35 @@ if (count($req))
     $req2 = $this->ct_db->select('notepad', array('id' => $req[0]['pid']), 'title, id', 'LIMIT 1');
     if (count($req2))
     {
-        echo '<table><tr><td><img src="public/images/icons/user-home.png" alt="Base post" /></td>
+        $first_paste_id = $req2[0]['id'];
+        echo '<table><tr><td><img src="public/images/icons/user-home.png" alt="'.$first_paste_id.'" /></td>
                 <td>&nbsp;<strong>'.htmlspecialchars($req2[0]['title']).'</strong>&nbsp;&nbsp;
-                    <a href="'.$this->lang.'/paste/show/'.$req2[0]['id'].'">'._('Show').'</a> -
-                        <a href="paste/download/'.$req2[0]['id'].'">'._('Download').'</a> -
-                            <a href="'.$this->lang.'/paste/new/'.$req2[0]['id'].'">'._('Edit').'</a></td></tr></table>';
+                    <a href="'.$this->lang.'/paste/show/'.$first_paste_id.'">'._('Show').'</a> -
+                    <a href="'.$this->lang.'/paste/new/'.$req2[0]['id'].'">'._('Edit').'</a> - 
+                        <a href="'.$this->lang.'/paste/download/'.$req2[0]['id'].'">'._('Download').'</a></td></tr></table>';
     }
 
-    echo '<table';
-    if (count($req2))
-        echo ' style="margin-left:20px;"';
-    echo '><tr><td><img src="public/images/icons/folder.png" alt="Post" /></td>
-            <td style="background: #f0f0f0;width: 100%;">&nbsp;
-                <strong>'.htmlspecialchars($req[0]['title']).'</strong>&nbsp;&nbsp;
-                    <a href="paste/download/'.$req[0]['id'].'">'._('Download').'</a> -
-                        <a href="'.$this->lang.'/paste/new/'.$req[0]['id'].'">'._('Edit').'</a></td></tr></table>';
-
-    $req3 = $this->ct_db->select('notepad', array('pid' => $id), 'title, id');
-    if (count($req2))
-        $width = 20;
-    else
-        $width = 0;
+    $req7 = $this->ct_db->select('notepad', array('pid' => $req[0]['pid']), 'title, id', 'OR pid = '.$req[0]['id']);
     $i = 0;
-    while ($i < count($req3))
+    $width = 0;
+    while ($i < count($req7))
     {
         $width = $width + 20;
-        echo '<table style="margin-left:';
-        echo $width;
-        echo 'px;"><tr><td><img src="public/images/icons/edit-paste.png" alt="Edit" /></td>
-                <td>&nbsp;<strong>'.htmlspecialchars($req3[$i]['title']).'</strong>&nbsp;&nbsp;
-                    <a href="'.$this->lang.'/paste/show/'.$req3[$i]['id'].'">'._('Show').'</a> -
-                        <a href="paste/download/'.$req3[$i]['id'].'">'._('Download').'</a> -
-                            <a href="'.$this->lang.'/paste/new/'.$req3[$i]['id'].'">'._('Edit').'</a></td></tr></table>';
+          
+        if ($id == $req7[$i]['id'])
+            show_entry($width, TRUE, $req7[$i]['id'], htmlspecialchars($req7[$i]['title']), $this->lang);
+        else
+            show_entry($width, FALSE, $req7[$i]['id'], htmlspecialchars($req7[$i]['title']), $this->lang);
+        
+        $end_paste_id = $req7[$i]['id'];
         $i++;
     }
+
+        $final_width = $width + 20;
+        echo '<table style="margin-left:'.$final_width.'px;">
+                <tr><td><img src="public/images/icons/document-new.png" alt="Thread" /></td><td>
+                    &nbsp;<a href="'.$this->lang.'/paste/new/'.$end_paste_id.'/'.$first_paste_id.'">'._('Edit on this thread').'</a>
+                        </td></tr></table>';
     
     echo '<div class="code">'.$req[0]['code'].'</div>';
     

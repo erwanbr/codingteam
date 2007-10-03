@@ -1,48 +1,33 @@
-AVERTISSEMENT : CE LOGICIEL N'EST PAS UTILISABLE !
+CodingTeam
+A forge in PHP with a lot of collaborative work tools (great integration of Jabber,
+Subversion...).
 
-Si vous voulez utiliser CodingTeam, ne mettez pas en production le trunk
-mais le tag 0.42 (actualisé uniquement pour les corrections de bug) qui
-se trouve ici : http://svn.codingteam.net/code/source/tags/0.42
+Project site:
+ * http://source.codingteam.net
 
---------------------------------------
+SVN Browse:
+ * http://svn.codingteam.net/code/source
+ * http://www.codingteam.net/websvn/listing.php?repname=source
 
-Le trunk de CodingTeam est un recodage complet du site en objet, à partir de zéro.
-Plus d'informations sur le salon codingteam@conference.codingteam.net (XMPP/Jabber).
+Depends:
+ * apache                           http://www.apache.org
+ * php                              http://www.php.net
+ * subversion                       http://subversion.tigris.org
 
-        => codingteam-dev@conference.codingteam.net
+Using some icons set:
+ * Giøn
 
-Actuellement, le code est en GPLv3. Dès la sortie de l'AGPL, CodingTeam devrait
-utiliser cette licence.
+ ************
+   INSTALLATION
+ ************
+ 
+ - For install, please see INSTALL file.
 
---------------------------------------
+ ************
+   WARNING
+ ************
 
-TODO: Un vrai README.
+This program isn't usable!
+Please see CodingTeam 0.42 at http://svn.codingteam.net/code/source/tags/0.42
 
---------------------------------------
-
-INSTALLATION :
-
-Renommez « inc/codingteam.cfg-example » en « inc/codingteam.cfg ».
-
---------------------------------------
-
-        /!\ IMPORTANT /!\
-
-=> NOTE POUR LES DEVELOPPEURS.
-
-Pour contribuer au projet CodingTeam, voici les règles à respecter :
-Ces règles permettent au code d'être lisible.
-
-
-- indentation en espace (pas de tabulations)
-- indentation de 4 espaces par niveaux
-- noms de variables, fonctions en anglais et en minuscules
-- ' c'est mieux que "
-
-:-)
-
---------------------------------------
-
-Dépendances : 
-apache 2
-php 5
+For questions: codingteam-dev@conference.codingteam.net

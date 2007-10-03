@@ -33,6 +33,7 @@ if (is_string($paste_form_error))
     echo '<div class="errorbox">'.$paste_form_error.'</div>';
 
 if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
+{
     $req = $this->ct_db->select('notepad', array('id' => $this->tag[1]), 'title, language, source', 'LIMIT 1');
     if (count($req))
     {
@@ -42,11 +43,14 @@ if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
     }
     elseif (isset($this->tag[1]))
         exit(_('Error: paste not found.'));
+}
 
 echo '<form action="'.$this->page.'" method="post">'."\n";
 echo '<input type="hidden" name="pid" value="';
-if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
-        echo $this->tag[1];
+if (!empty($this->tag[2]) AND ereg("^([0-9]+)$" , $this->tag[2]))
+    echo $this->tag[2];
+elseif (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
+    echo $this->tag[1];
 echo '" />'."\n";
 
 echo '<div class="contentright">'."\n";
