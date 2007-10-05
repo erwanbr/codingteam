@@ -44,8 +44,9 @@ class Config {
     
     function getRepositories()
     {
+        global $basedir;
         $svnlist = array();
-        $dir = '/var/www/';
+        $dir = $basedir.'/public/svn/';
         $svndir = opendir($dir);
         while ($depot = readdir($svndir))
             if ($depot != '.' && $depot != '..' && $depot != '.htaccess' && $depot != '.svn')
