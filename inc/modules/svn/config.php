@@ -22,6 +22,7 @@
 class Config {
     private $name;
     public $title, $meta, $tag;
+    public $theme="std";
 
     function __construct()
     {
@@ -43,15 +44,18 @@ class Config {
     
     function getRepositories()
     {
-        global $basedir;
         $svnlist = array();
-        $dir = $basedir.'/public/svn/';
+        $dir = '/var/www/';
         $svndir = opendir($dir);
         while ($depot = readdir($svndir))
             if ($depot != '.' && $depot != '..' && $depot != '.htaccess' && $depot != '.svn')
                 $svnlist[$depot] = $dir;
 
         return $svnlist;
+    }
+    function getThemeFiles($file){
+        global $basedir;
+          return $basedir.'/inc/modules/svn/view/'.$this->theme.'/'.$file.'.php';      
     }
 
 }

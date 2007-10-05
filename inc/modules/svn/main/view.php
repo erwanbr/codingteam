@@ -18,14 +18,15 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 # ***** END LICENSE BLOCK *****
-
 global $basedir;
 
+require($basedir.'/inc/libs/geshi.php');
+require_once('inc/svnsurf.php');
+
+//init
 $subdir = '';
 $i = $base;
 $path = '';
-
-require($basedir.'/inc/libs/geshi.php');
 
 // Get the local dir
 while (isset($this->mod_config->tag[$i]))
@@ -35,46 +36,10 @@ while (isset($this->mod_config->tag[$i]))
     $i++;
 }
 
-// Show the page
-echo '<h1 style="text-align: center;">';
-$i = $base - 1;
-while (isset($this->mod_config->tag[$i]))
-{
-    $path .= '/'.$this->mod_config->tag[$i];
-    
-    if (isset($this->mod_config->tag[$i+1]))
-    {
-        echo '<a href="';
-        if ($_SERVER['SERVER_PORT'] == 80)
-            echo 'http://';
-        else
-            echo 'https://';
-            
-    echo $_SERVER['HTTP_HOST'].'/svn';
-
-    if ($rev != 0)
-        echo '/'.$rev;
-        
-    echo $path.'">'.$this->mod_config->tag[$i];
-    echo '/</a>';
-    }
-    else 
-    	echo $this->mod_config->tag[$i];
-    $i++;
-}
-
-if ($rev != 0)
-    echo '(Rev .$rev)';
-echo '</h1>';
-
-// Get the file list
-require_once('svnsurf.php');
-$file = svnsurf::viewfile($ar_rep[$tag].$this->mod_config->tag[1].'/'.$subdir, $rev);
-
+$file = svnsurf::viewfile($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$rev);
 $lang = GeSHI::get_language_name_from_extension(mb_substr(mb_strrchr($subdir, '.'), 1));
-
 $geshi = new GeSHi($file, $lang);
 
-echo $geshi->parse_code();
+require($this->mod_config->getThemeFiles('view'));
 
 ?>

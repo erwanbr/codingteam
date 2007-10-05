@@ -57,6 +57,14 @@ class Module {
             $base = 1;
             require('main/explore.php');
         }
+        elseif ($tag == 'diff')
+        {
+            //$rev = $tag;
+            $tag = $this->mod_config->tag[1];
+            $base = 2;
+            
+            require('main/diff.php');
+        }
         elseif($tag == 'view')
         {
             if (@array_key_exists($this->mod_config->tag[1], $ar_rep))

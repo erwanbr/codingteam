@@ -19,6 +19,5 @@
 #
 # ***** END LICENSE BLOCK *****
 
-foreach($this->mod_config->getRepositories() as $cle=>$valeur)
-    echo '<a href="'.$_SERVER['REQUEST_URI'].'/'.$cle.'">'.$cle.'</a>';
+require($this->mod_config->getThemeFiles('default'));
 ?>

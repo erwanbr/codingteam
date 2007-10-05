@@ -30,61 +30,20 @@ while (isset($this->mod_config->tag[$i]))
     $i++;
 }
 
-$dir = $ar_rep[$tag].$this->mod_config->tag[0].'/'.$subdir;
+function get_url($type,$name){
+    if ($type == 'dir')
+        return $_SERVER['REQUEST_URI'].'/'.$name; 
+    else 
+        return str_replace('svn/', 'svn/view/', $_SERVER['REQUEST_URI'].'/'.$name);
+}
+
+
+$dir = $ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir;
 
 // Get the file list
-require('svnsurf.php');
+require('inc/svnsurf.php');
 $list = svnsurf::listfiles($dir, $rev);
 
-// Show the page
-echo '<h1 style="text-align: center;">';
-$i = $base - 1;
+require($this->mod_config->getThemeFiles('explore'));
 
-while (isset($this->mod_config->tag[$i]))
-{
-    $path .= '/'.$this->mod_config->tag[$i];
-    
-    if (isset($this->mod_config->tag[$i+1]))
-    {
-        echo '<a href="';
-        if ($_SERVER['SERVER_PORT'] == 80)
-            echo "http://";
-        else
-            echo "https://";
-            
-        echo $_SERVER['HTTP_HOST'].'/svn';
-    
-        if ($rev != 0)
-            echo '/'.$rev;
-            
-        echo $path.'">'.$this->mod_config->tag[$i];
-        echo '/</a>';
-    }
-    else 
-    	echo $this->mod_config->tag[$i].'/';
-    $i++;
-}
-
-if ($rev != 0)
-    echo '(Rev .$rev)';
-echo '</h1>';
-
-if (!isset($list['files']))
-    echo _('This directory is empty');
-else
-{
-    // List all files
-    foreach ($list['files'] as $file)
-    {
-        echo '<div class="'.$file['type'].'">';
-        if ($file['type'] == 'dir')
-            echo '<a href="'.$_SERVER['REQUEST_URI'].'/'.$file['name'].'">'.$file['name'].'/</a>'; 
-        else 
-            echo '<a href="'.str_replace('svn/', 'svn/view/', $_SERVER['REQUEST_URI']).'/'.$file['name'].'">'.$file['name'].'</a>';
-
-        // Show the last modification
-        echo '(Rev. '.$file['revision'].')';
-        echo '</div>';
-    }
-}
 ?>
