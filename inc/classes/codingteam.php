@@ -28,6 +28,8 @@ class CodingTeam
     $server_domain, $auth_method;
     public $basedir, $ct_get_uri, $baseurl;
 
+
+
     function __construct($basedir)
     {
         // Check if the configuration file exist

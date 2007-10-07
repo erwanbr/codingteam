@@ -14,8 +14,15 @@ Depends:
  * php                              http://www.php.net
  * subversion                       http://subversion.tigris.org
 
-Using some icons set:
- * Giøn
+Using icons from these themes:
+ * Human Gnome  (Oct 28 2006)       http://www.gnome-look.org/content/show.php?content=47925
+ License: GNU General Public License, version 3
+ Description: Tangoish theme with bright orange colours
+
+Using these libraries:
+ * GeSHi 1.0.7.20                   http://qbnz.com/highlighter/
+ License: GNU General Public License, version 2 or higher
+ Description: With some useful patches in order to respect XHTML 1.0 Strict
 
  ************
    INSTALLATION

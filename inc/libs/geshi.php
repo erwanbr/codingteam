@@ -65,9 +65,9 @@ define('GESHI_FANCY_LINE_NUMBERS', 2);
 /** Use nothing to surround the source */
 define('GESHI_HEADER_NONE', 0);
 /** Use a "div" to surround the source */
-define('GESHI_HEADER_DIV', 1);
+define('GESHI_HEADER_DIV', 0);
 /** Use a "pre" to surround the source */
-define('GESHI_HEADER_PRE', 2);
+define('GESHI_HEADER_PRE', 0);
 
 // Capatalisation constants
 /** Lowercase keywords found */
@@ -344,7 +344,8 @@ class GeSHi {
      *  The style for the actual code
      * @var string
      */
-    var $code_style = 'font-family: \'Courier New\', Courier, monospace; font-weight: normal;';
+    //var $code_style = 'font-family: \'Courier New\', Courier, monospace; font-weight: normal;';
+    var $code_style = 'font-family: monospace; font-weight: normal;';
 
     /**
      * The overall class for this code block
@@ -362,7 +363,8 @@ class GeSHi {
      * Line number styles
      * @var string
      */
-    var $line_style1 = 'font-family: \'Courier New\', Courier, monospace; color: black; font-weight: normal; font-style: normal;';
+    //var $line_style1 = 'font-family: \'Courier New\', Courier, monospace; color: black; font-weight: normal; font-style: normal;';
+    var $line_style1 = 'font-family: monospace; color: black; font-weight: normal; font-style: normal;';
 
     /**
      * Line number styles for fancy lines
@@ -2435,7 +2437,7 @@ class GeSHi {
                     $attr_string .= $key . '="' . implode(' ', $attr) . '" ';
                 }
                 $attr_string = substr($attr_string, 0, -1);
-                $parsed_code .= "<li$attr_string>$start$line$end</li>$ls";
+                $parsed_code .= "<li$attr_string>$start<pre>$line</pre>$end</li>$ls";
                 $attrs = array();
             }
         }

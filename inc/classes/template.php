@@ -88,6 +88,7 @@ class Template {
         $temp['tpl:baseurl'] = $this->baseurl;
         $temp['tpl:cssdir'] = 'inc/templates/';
         $temp['tpl:images'] = 'public/images/';
+        $temp['tpl:logosimages'] = 'public/images/logos/';
     
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');

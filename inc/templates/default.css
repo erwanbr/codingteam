@@ -201,11 +201,11 @@ input, textarea, select {
 }
 
 #menu .sousmenu .element1 {
-  background-image: url('../../public/images/icons/edit-paste.png');
+  background-image: url('../../public/images/icons/actions/edit-paste.png');
 }
 
 #menu .sousmenu .element2 {
-  background-image: url('../../public/images/icons/list-add.png');
+  background-image: url('../../public/images/icons/actions/list-add.png');
 }
 
 #menu .sousmenu .hr {
@@ -251,7 +251,7 @@ input, textarea, select {
   margin-top: 10px;
   border-top: 1px #8e8e8e solid;
   height: 45px;
-  background: url('../../public/images/ct_cube.png') right bottom;
+  background: url('../../public/images/logos/ct_cube.png') right bottom;
   background-repeat: no-repeat;
 }
 

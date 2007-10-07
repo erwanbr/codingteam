@@ -25,22 +25,24 @@ if (!array_key_exists(1, $this->tag))
 $id = $this->tag[1];
 $first_paste_id = $id;
 
-function show_entry($col_width, $col_hl, $col_id, $col_title, $col_lang)
+function show_list($is_parent, $data, $lang, $current)
 {
-    echo '<table style="margin-left:'.$col_width.'px;"><tr><td><img src="';
-    if ($col_hl)
-        echo 'public/images/icons/folder.png';
+    echo '<table style="margin-left:'.$data['width'].'px;"><tr><td><img src="';
+    if ($is_parent == TRUE)
+        echo 'public/images/icons/places/user-home.png';
+    elseif ($data['id'] == $current)
+        echo 'public/images/icons/places/folder.png';
     else
-        echo 'public/images/icons/edit-paste.png';
-    echo '" alt="'.$col_id.'" /></td>
+        echo 'public/images/icons/actions/edit-paste.png';
+    echo '" alt="'.$data['id'].'" /></td>
             <td';
-    if ($col_hl)
+    if ($data['id'] == $current)
         echo ' style="background: #f0f0f0;width: 100%;"';
-    echo '>&nbsp;<strong>'.$col_title.'</strong>&nbsp;&nbsp;';
-    if (!$col_hl)
-        echo '<a href="'.$col_lang.'/paste/show/'.$col_id.'">'._('Show').'</a> - ';
-    echo '<a href="'.$col_lang.'/paste/new/'.$col_id.'">'._('Edit').'</a> -
-          <a href="paste/download/'.$col_id.'">'._('Download').'</a></td></tr></table>';
+    echo '>&nbsp;<strong>'.$data['title'].'</strong>&nbsp;&nbsp;';
+    if ($data['id'] != $current)
+        echo '<a href="'.$lang.'/paste/show/'.$data['id'].'">'._('Show').'</a> - ';
+    echo '<a href="'.$lang.'/paste/new/'.$data['id'].'">'._('Edit').'</a> -
+          <a href="paste/download/'.$data['id'].'">'._('Download').'</a></td></tr></table>';
 }
 
 $req = $this->ct_db->select('notepad', array('id' => $id), '*', 'LIMIT 1');
@@ -49,45 +51,58 @@ if (count($req))
 
     echo '<h1>'.htmlspecialchars($req[0]['title']).'</h1>';
     printf(_('Added by %1$s on %2$s.'), 
-        '<a href="/'.$this->lang.'/users/'.htmlspecialchars($req[0]['nickname']).'">
+        '<a href="'.$this->lang.'/users/'.htmlspecialchars($req[0]['nickname']).'">
             '.htmlspecialchars($req[0]['nickname']).'</a>', 
                 '<i>'.$req[0]['date'].'</i>');
 
     echo '<br /><br />';
 
-    $req2 = $this->ct_db->select('notepad', array('id' => $req[0]['pid']), 'title, id', 'LIMIT 1');
-    if (count($req2))
-    {
-        $first_paste_id = $req2[0]['id'];
-        echo '<table><tr><td><img src="public/images/icons/user-home.png" alt="'.$first_paste_id.'" /></td>
-                <td>&nbsp;<strong>'.htmlspecialchars($req2[0]['title']).'</strong>&nbsp;&nbsp;
-                    <a href="'.$this->lang.'/paste/show/'.$first_paste_id.'">'._('Show').'</a> -
-                    <a href="'.$this->lang.'/paste/new/'.$req2[0]['id'].'">'._('Edit').'</a> - 
-                        <a href="'.$this->lang.'/paste/download/'.$req2[0]['id'].'">'._('Download').'</a></td></tr></table>';
-    }
-
-    $req7 = $this->ct_db->select('notepad', array('pid' => $req[0]['pid']), 'title, id', 'OR pid = '.$req[0]['id']);
-    $i = 0;
     $width = 0;
-    while ($i < count($req7))
+
+    $req2 = $this->ct_db->select('notepad', array('id' => $req[0]['pid']), 'title, id', 'LIMIT 1');
+    if (count($req2) OR $req[0]['pid'] == 0)
     {
         $width = $width + 20;
-          
-        if ($id == $req7[$i]['id'])
-            show_entry($width, TRUE, $req7[$i]['id'], htmlspecialchars($req7[$i]['title']), $this->lang);
+        if (empty($req2[0]['id']))
+            $parent = array('id' => $req[0]['id'],
+                            'title' => $req[0]['title'],
+                            'width' => $width);
         else
-            show_entry($width, FALSE, $req7[$i]['id'], htmlspecialchars($req7[$i]['title']), $this->lang);
-        
-        $end_paste_id = $req7[$i]['id'];
-        $i++;
+            $parent = array('id' => $req2[0]['id'],
+                            'title' => $req2[0]['title'],
+                            'width' => $width);
+        show_list(TRUE, $parent, $this->lang, $id);
+        $first_paste_id = $req2[0]['id'];
+    }
+    
+    $req3 = $this->ct_db->select('notepad', array('pid' => $id), 'title, id, pid', 'OR id = '.$id.' OR pid = '.$req[0]['pid']);
+    if (count($req3))
+    {
+        $i = 0;
+        while($i < count($req3))
+        {
+            if ($req3[$i]['pid'] != 0)
+            {
+                $width = $width + 20;
+                $data = array('id' => $req3[$i]['id'],
+                              'title' => $req3[$i]['title'],
+                              'width' => $width);
+                show_list(FALSE, $data, $this->lang, $id);
+                $end_paste_id = $req3[$i]['id'];
+            }
+            $i++;
+        }
     }
 
-        $final_width = $width + 20;
-        echo '<table style="margin-left:'.$final_width.'px;">
-                <tr><td><img src="public/images/icons/document-new.png" alt="Thread" /></td><td>
-                    &nbsp;<a href="'.$this->lang.'/paste/new/'.$end_paste_id.'/'.$first_paste_id.'">'._('Edit on this thread').'</a>
-                        </td></tr></table>';
-    
+    $final_width = $width + 20;
+    echo '<table style="margin-left:'.$final_width.'px;">
+            <tr><td><img src="public/images/icons/actions/document-new.png" alt="Thread" /></td><td>';
+    if (empty($end_paste_id))
+        echo '&nbsp;<a href="'.$this->lang.'/paste/new/'.$req[0]['id'].'">';
+    else
+        echo '&nbsp;<a href="'.$this->lang.'/paste/new/'.$end_paste_id.'/'.$first_paste_id.'">';
+    echo ''._('Edit on this thread').'</a></td></tr></table>';
+
     echo '<div class="code">'.$req[0]['code'].'</div>';
     
 }
