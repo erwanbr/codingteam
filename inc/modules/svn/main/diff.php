@@ -18,27 +18,23 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 # ***** END LICENSE BLOCK *****
+// Get the file list
+require('inc/svnsurf.php');
 
-function cmdlaunch($cmd)
+//init
+$subdir = '';
+$i = $base;
+$path = '';
+
+// Get the local dir
+while (isset($this->mod_config->tag[$i]))
 {
-    $output = array();
-    $err = false;
-
-    $descriptorspec = array(
-        0 => array('pipe', 'r'),
-        1 => array('pipe', 'w'),
-        2 => array('pipe', 'w')
-    );
-
-    $resource = proc_open($cmd, $descriptorspec, $pipes);
-    $error = '';
-		
-    if (stream_get_contents($pipes[2]) != '')
-        return false;
-           
-    if (!is_resource($resource))
-        return false;
-    else
-        return stream_get_contents($pipes[1]);
+    if ($i != $base) $subdir .= '/';
+    $subdir .= $this->mod_config->tag[$i];
+    $i++;
 }
+
+$diff = svnsurf::difffile($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$old,$new);
+
+require($this->mod_config->getThemeFiles('diff'));
 ?>

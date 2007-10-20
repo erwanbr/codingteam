@@ -34,7 +34,7 @@ function get_url($type,$name){
     if ($type == 'dir')
         return $_SERVER['REQUEST_URI'].'/'.$name; 
     else 
-        return str_replace('svn/', 'svn/view/', $_SERVER['REQUEST_URI'].'/'.$name);
+        return substr_replace($_SERVER['REQUEST_URI'].'/'.$name, 'svn/view/', stripos($_SERVER['REQUEST_URI'].'/'.$name,'svn/'),4);
 }
 
 

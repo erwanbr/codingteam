@@ -32,13 +32,19 @@ function cmdlaunch($cmd)
 
     $resource = proc_open($cmd, $descriptorspec, $pipes);
     $error = '';
-		
-    if (stream_get_contents($pipes[2]) != '')
+        
+    if (stream_get_contents($pipes[2]) != ''){
+        proc_close($resource);
         return false;
-           
-    if (!is_resource($resource))
+    }
+    if (!is_resource($resource)){
+        proc_close($resource);
         return false;
-    else
-        return stream_get_contents($pipes[1]);
+    }
+    else{
+        $temp = stream_get_contents($pipes[1]);
+        proc_close($resource);
+        return $temp;
+       }
 }
 ?>

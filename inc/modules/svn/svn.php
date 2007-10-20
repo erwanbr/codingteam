@@ -59,10 +59,24 @@ class Module {
         }
         elseif ($tag == 'diff')
         {
-            //$rev = $tag;
-            $tag = $this->mod_config->tag[1];
-            $base = 2;
-            
+            if (@array_key_exists($this->mod_config->tag[1], $ar_rep)){ //Without specified rev
+                $tag = $this->mod_config->tag[1];
+                $old = 'PREV'; //Old Rev.
+                $new = 'HEAD'; //New Rev.
+                $base = 2;
+            }
+            elseif (@array_key_exists($this->mod_config->tag[2], $ar_rep)){ //With oldest rev specified
+                $tag = $this->mod_config->tag[2]; //TAG
+                $old = $this->mod_config->tag[1]; //Old Rev.
+                $new = 'HEAD'; //New Rev.
+                $base = 3;
+            }
+            elseif (@array_key_exists($this->mod_config->tag[3], $ar_rep)){ //With specified rev
+                $tag = $this->mod_config->tag[3]; //TAG
+                $old = $this->mod_config->tag[1]; //Old Rev.
+                $new = $this->mod_config->tag[2]; //New Rev.
+                $base = 4;
+            }
             require('main/diff.php');
         }
         elseif($tag == 'view')

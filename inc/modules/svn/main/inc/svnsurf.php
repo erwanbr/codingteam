@@ -75,6 +75,46 @@ class svnsurf {
         }
         return $return;
     }
+    function difffile($file,$old='PREV',$new='HEAD'){
+        $return = array();
+        $i = 0; 
+        $part = 0;
+        $j = 0;
 
+        $cmd = cmdlaunch("svn di -r $old:$new ".$file);
+        $file = explode("\n",$cmd);
+
+        foreach($file as $line){
+            switch (substr($line,0,3)){
+                case 'Ind':
+                    $j ++;
+                    $return[$j]['File'] = substr($line,stripos($line,': ')+2,strlen($line));
+                    break;
+                case '===': // on ignore cette ligne
+                    break;
+                case '---':
+                    $return[$j]['old'] = substr($line,strrpos($line,' '),strrpos($line,')')-strrpos($line,' ')); //on extrait la rev de départ
+                    break;
+                case '+++':
+                    $return[$j]['new'] = substr($line,strrpos($line,' '),strrpos($line,')')-strrpos($line,' ')); //on extrait la révision final
+                    break;
+                case '@@ ':
+                    $part ++;
+                    list($return[$j]['Part'][$part]['Start-'], //1ère variable le numéro de ligne de l'acienne révision
+                        $return[$j]['Part'][$part]['Nb-'], //2ème variable le nombre de ligne dans l'ancienne révision
+                        $return[$j]['Part'][$part]['Start+'], //3ème variable le numéro de la ligne de la nouvelle révision
+                        $return[$j]['Part'][$part]['Nb+'], // 4ème le nombre de ligne dans la nouvelle révision
+                        ) = sscanf($line, "@@ -%d,%d +%d,%d @@"); // extrait les 4 variables de la ligne
+                        // Si il y a un problème et que Start+ n'est pas un nombre .. il prend la valeur de 1
+                        if (!is_int($return[$j]['Part'][$part]['Start+']))  $return[$j]['Part'][$part]['Start+']=1;
+                    break;
+                default:
+                    $return[$j]['Part'][$part]['code'][] = $line."<br/>";
+                    break;
+            }
+            $i++;
+        }
+        return $return;
+    }
 }
 ?>

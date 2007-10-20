@@ -69,7 +69,14 @@ if ($rev != 0)
     echo '(Rev '.$rev.')';
 echo '</h1>';
 
-$geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS,10);
+echo '<div><a href="/svn/diff'.$path.'">'._('Show diff with the last revision').'</a></div>';
+
+
+echo '<div class="code">';
+
+$geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
+$geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+$geshi->set_tab_width(4);
 
 if ($file==false){
     echo '<h1>'._('Error with this file').'</h1>';
@@ -77,5 +84,6 @@ if ($file==false){
 else
     echo $geshi->parse_code();
 
+echo '</div>';
 
 ?>
