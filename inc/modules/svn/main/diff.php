@@ -27,8 +27,7 @@ $i = $base;
 $path = '';
 
 // Get the local dir
-while (isset($this->mod_config->tag[$i]))
-{
+while (isset($this->mod_config->tag[$i])){
     if ($i != $base) $subdir .= '/';
     $subdir .= $this->mod_config->tag[$i];
     $i++;
@@ -36,5 +35,4 @@ while (isset($this->mod_config->tag[$i]))
 
 $diff = svnsurf::difffile($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$old,$new);
 
-require($this->mod_config->getThemeFiles('diff'));
 ?>

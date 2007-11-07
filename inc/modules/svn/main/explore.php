@@ -24,16 +24,16 @@ $i = $base;
 $path = '';
 
 // Get the local dir
-while (isset($this->mod_config->tag[$i]))
-{
+while (isset($this->mod_config->tag[$i])){
     $subdir .= $this->mod_config->tag[$i].'/';
     $i++;
 }
 
-function get_url($type,$name){
+function get_url($type,$name)
+{
     if ($type == 'dir')
-        return $_SERVER['REQUEST_URI'].'/'.$name; 
-    else 
+        return $_SERVER['REQUEST_URI'].'/'.$name;
+    else
         return substr_replace($_SERVER['REQUEST_URI'].'/'.$name, 'svn/view/', stripos($_SERVER['REQUEST_URI'].'/'.$name,'svn/'),4);
 }
 
@@ -43,7 +43,7 @@ $dir = $ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir;
 // Get the file list
 require('inc/svnsurf.php');
 $list = svnsurf::listfiles($dir, $rev);
-
-require($this->mod_config->getThemeFiles('explore'));
+$info = svnsurf::info($dir);
+$log = svnsurf::log($dir,$rev);
 
 ?>

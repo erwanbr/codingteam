@@ -22,43 +22,44 @@
 require('function.php');
 
 class svnsurf {
-    
-    function viewfile($path, $rev=0){
+
+    function viewfile($path, $rev=0)
+    {
         $return = "";
-        
+
         if ($rev != 0)
             $cmd = "svn cat -r $rev ".$path;
         else
             $cmd ="svn cat ".$path;
-        
+
         return cmdlaunch($cmd);
     }
-    
-    function listfiles($rep, $rev=0){
+
+    function listfiles($rep, $rev=0)
+    {
         $return = array();
-        
+
         if ($rev != 0)
             $cmd = "svn ls -r $rev --xml ".$rep;
         else
-            $cmd = "svn ls --xml ".$rep; 
-        
+            $cmd = "svn ls --xml ".$rep;
+
         $xml= cmdlaunch($cmd);
-        
+
         if ($xml === false)
             return false;
 
         $xml_rep = new SimpleXMLElement($xml);
-        
+
         $test = array();
         foreach($xml_rep->list->attributes() as $a => $b)
             eval("\$return['$a']=\"$b\";");
-        
+
         $i=0;
-        foreach($xml_rep->list->entry as $entry)
-        {
+        foreach($xml_rep->list->entry as $entry){
             $params = "";
             $i++;
-            
+
             // Exctact all atributes
             foreach($entry->attributes() as $a => $b)
                 eval("\$$a=\"$b\";");
@@ -71,13 +72,14 @@ class svnsurf {
             $return['files'][$i]['size'] = (int)$entry->size;
             $return['files'][$i]['revision'] = $revision;
             $return['files'][$i]['author'] = (string)$entry->commit->author;
-            $return['files'][$i]['date'] = (string)$entry->commit->date;
+            $return['files'][$i]['date'] = preg_replace("/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/", "$3-$2-$1 $4:$5:$6",(string)$entry->commit->date);
         }
         return $return;
     }
-    function difffile($file,$old='PREV',$new='HEAD'){
+    function difffile($file,$old='PREV',$new='HEAD')
+    {
         $return = array();
-        $i = 0; 
+        $i = 0;
         $part = 0;
         $j = 0;
 
@@ -114,6 +116,76 @@ class svnsurf {
             }
             $i++;
         }
+        return $return;
+    }
+    function info($file,$rev=0)
+    {
+        $return = array();
+
+        if ($rev != 0)
+            $cmd= cmdlaunch("svn info --xml -r $rev ".$file);
+        else
+            $cmd= cmdlaunch("svn info --xml ".$file);
+ 
+        if ($cmd === false)
+            return false;
+
+        $xml_rep = new SimpleXMLElement($cmd);
+
+        if (!@isset($xml_rep->entry))
+            return false;
+
+        foreach($xml_rep->entry->attributes() as $a => $b)
+            eval("\$return['$a']=\"$b\";");
+
+        $return['URL'] = (string)$xml_rep->entry->url;
+        $return['Root'] = (string)$xml_rep->entry->repository->root;
+        $return['UUID'] = (string)$xml_rep->entry->repository->uuid;
+        $return['Author'] =  (string)$xml_rep->entry->commit->author;
+        foreach($xml_rep->entry->commit->attributes() as $a => $b)
+            eval("\$temp['$a']=\"$b\";");
+        $return['LastModRev'] = $temp['revision'];
+        $return['LastModDate'] = (string)$xml_rep->entry->commit->author;
+
+        return $return;
+    }
+    function is_binary($path,$rev)
+    {
+        if ($rev != 0)
+            $cmd = "svn pg svn:mime-type -r $rev ".$path;
+        else
+            $cmd = "svn pg svn:mime-type ".$path;
+
+        $cmd = cmdlaunch($cmd);
+
+        if ($cmd == "application/octet-stream\n") return true;
+        else return false;
+    }
+    function log($rep,$rev='HEAD')
+    {
+        $return = array();
+
+        if ($rev != 0)
+            $cmd = "svn log -r $rev --xml ".$rep;
+        else
+            $cmd = "svn log -r HEAD --xml ".$rep;
+
+        $xml = cmdlaunch($cmd);
+
+        if ($xml === false)
+            return false;
+
+        $xml_rep = new SimpleXMLElement($xml);
+        if (!@isset($xml_rep->logentry))
+            return false;
+
+        foreach($xml_rep->logentry->attributes() as $a => $b)
+            eval("\$return['$a']=\"$b\";");
+
+        $return['author'] = (string)$xml_rep->logentry->author;
+        $return['Date'] = preg_replace("/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/", "$3-$2-$1 $4:$5:$6",(string)$xml_rep->logentry->date);
+        $return['msg'] = (string)$xml_rep->logentry->msg;
+
         return $return;
     }
 }

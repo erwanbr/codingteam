@@ -19,5 +19,4 @@
 #
 # ***** END LICENSE BLOCK *****
 
-require($this->mod_config->getThemeFiles('default'));
 ?>

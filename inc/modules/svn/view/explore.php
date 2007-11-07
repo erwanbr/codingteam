@@ -18,93 +18,77 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
+require_once (dirname(__FILE__).'/view-function.php');
 /////////////////////////////////////////
 // Input for change revision
-echo ''._('Show revision:').' <input type="text" name="rev" value="'.$rev.'" onchange="window.location.href=\'';
-if ($_SERVER['SERVER_PORT'] == 80) 
-    echo 'http://';
-else
-    echo 'https://';
-echo $_SERVER['HTTP_HOST'].'/svn/\' + this.value + \'';
-
-$i = $base - 1;
-while (isset($this->mod_config->tag[$i]))
-{
-    echo '/'.$this->mod_config->tag[$i];
-    $i++;
-}
-echo '\'" />'.'';
+form_rev(array('rev'=>$rev));
 //////////////////////////////////////////
 
-
+echo '<br />';
 
 // Show the page
-echo '<h1 style="text-align: center;">';
-$i = $base - 1;
+$path = show_title($this->mod_config,$base,$rev);
 
-while (isset($this->mod_config->tag[$i]))
-{
-    $path .= '/'.$this->mod_config->tag[$i];
+//print_r($ar_rep);
 
-    if (isset($this->mod_config->tag[$i+1]))
-    {
-        echo '<a href="';
-        if ($_SERVER['SERVER_PORT'] == 80)
-            echo "http://";
-        else
-            echo "https://";
-            
-        echo $_SERVER['HTTP_HOST'].'/svn';
-    
-        if ($rev != 0)
-            echo '/'.$rev;
-            
-        echo $path.'">'.$this->mod_config->tag[$i];
-        echo '/</a>';
-    }
-    else 
-        echo $this->mod_config->tag[$i].'/';
-    $i++;
+///Showbloc
+if ($info['path'] == $ar_rep[$tag].$tag){
+echo '<table style="border-style : solid; border-width : thin">';
+    echo '<tr><th colspan="2">'._('Information on the revision').'</th></tr>';
+    echo '<tr style="background-color : #EBf0f0">';
+        echo '<td style="padding-right: 10px;">'._('Revision:').'</td>';
+        echo '<td>'.$log['revision'].'</td>';
+    echo '</tr>';
+    echo '<tr>';
+        echo '<td>'._('Author:').'</td>';
+        echo '<td>'.$log['author'].'</td>';
+    echo '</tr>';
+    echo '<tr style="background-color : #EBf0f0">';
+        echo '<td valign="top">'._('Log:').'</td>';
+        echo '<td>'.nl2br($log['msg']).'</td>';
+    echo '</tr>';
+echo '</table> <br/>';
 }
 
-
-
-if ($rev != 0)
-    echo '(Rev '.$rev.')';
-echo '</h1>';
-
-
-echo '<div><a href="/svn/diff'.$path.'">'._('Show diff with the last revision').'</a></div>';
+/// Lien revision
+show_rev_link($rev, $info, $path, $this->mod_config->lang);
 
 if (!isset($list['files']))
-    echo _('This directory is empty');
+    echo _('This directory is empty or not exist at this revision');
 else
 {
     $i = 0;
     echo '<table style="width:100%">';
     echo '<tr><th style="width:10px">&nbsp;</th><th>'._('File Name').'</th><th>'._('Size').'</th><th>'._('Rev').'</th><th>'._('Date').'</th><th>'._('Author').'</th></tr>';
+    //sort Dir and file
+    usort($list['files'],"order"); //va trier le tableau $list['files'] selon le retour de la function 'order'
+    
     // List all files
     foreach ($list['files'] as $file)
     {
         $i++;
-        
+
         if ($i%2==0)echo '<tr style=\'background-color : #EBf0f0\'>';
         else echo '<tr>';
-        //Icon        
+        //Icon
         echo '<td><img src="public/images/icons/places/'.$file['type'].'.png" alt="'.$file['type'].'"/></td>';
         //File name
         echo '<td><a href="'.get_url($file['type'],$file['name']).'">'.$file['name'].'</a></td>';
         //Size
-        echo '<td>'.$file['size'].'</td>';
+        if ($file['type'] != 'dir')
+            echo '<td>'.round((int)$file['size']/1000,2)._('Kb').'</td>';
+        else 
+            echo '<td>&nbsp;</td>';
         //Rev
         echo '<td>'.$file['revision'].'</td>';
         //Date ...     2007-09-30T22:50:00.957925Z
-        echo '<td style="text-align : center">'.preg_replace("/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/", "$3-$2-$1 $4:$5:$6", $file['date']).'</td>';
+        echo '<td style="text-align : center">'.$file['date'].'</td>';
         //Author
         echo '<td>'.$file['author'].'</td>';
 
         echo '</tr>';
     }
     echo '</table>';
+    
 }
 ?>

@@ -29,17 +29,19 @@ $i = $base;
 $path = '';
 
 // Get the local dir
-while (isset($this->mod_config->tag[$i]))
-{
+while (isset($this->mod_config->tag[$i])){
     if ($i != $base) $subdir .= '/';
     $subdir .= $this->mod_config->tag[$i];
     $i++;
 }
 
 $file = svnsurf::viewfile($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$rev);
+$info = svnsurf::info($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir);
+if ($rev != 0 && $rev != 'HEAD' && $rev >= $info['LastModRev']) // si ce n'est pas la derniere revision
+    $info_rev = svnsurf::info($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$rev);
+$bin = svnsurf::is_binary($ar_rep[$tag].$this->mod_config->tag[$base-1].'/'.$subdir,$rev);
 $lang = GeSHI::get_language_name_from_extension(mb_substr(mb_strrchr($subdir, '.'), 1));
 $geshi = new GeSHi($file, $lang);
 
-require($this->mod_config->getThemeFiles('view'));
 
 ?>

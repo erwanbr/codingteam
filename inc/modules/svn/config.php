@@ -20,9 +20,7 @@
 # ***** END LICENSE BLOCK *****
 
 class Config {
-    private $name;
-    public $title, $meta, $tag;
-    public $theme="std";
+    public $name, $title, $meta, $tag, $lang;
 
     function __construct()
     {
@@ -36,10 +34,11 @@ class Config {
         foreach ($pagetag as $tag_ => $value)
         {
             if ($i >= 3)
-                array_push($this->tag, $value);   
-
+                array_push($this->tag, $value);
             $i ++;
         }
+        
+        $this->lang = $pagetag[1];
     }
     
     function getRepositories()
@@ -56,7 +55,7 @@ class Config {
     }
     function getThemeFiles($file){
         global $basedir;
-          return $basedir.'/inc/modules/svn/view/'.$this->theme.'/'.$file.'.php';      
+          return $basedir.'/inc/modules/svn/view/'.$file.'.php';      
     }
 
 }

@@ -18,63 +18,33 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 # ***** END LICENSE BLOCK *****
-//print_r ($diff);
-echo '<form action="#">';
-////////////////////////////////////////
-// Input for change old revision
-echo '<div>'._('Old revision:').' <input type="text" name="old" value="'.$old.'" onchange="window.location.href=\'';
-if ($_SERVER['SERVER_PORT'] == 80) 
-    echo 'http://';
-else
-    echo 'https://';
-echo $_SERVER['HTTP_HOST'].'/svn/diff/\'+ form.old.value +\'/\'+ form.new.value +\'';
-
-$i = $base - 1;
-while (isset($this->mod_config->tag[$i]))
-{
-    echo '/'.$this->mod_config->tag[$i];
-    $i++;
-}
-echo '\'" />'.'';
+require_once (dirname(__FILE__).'/view-function.php');
 /////////////////////////////////////////
-
-/////////////////////////////////////////
-// Input for change old revision
-echo ''._('New revision:').' <input type="text" name="new" value="'.$new.'" onchange="window.location.href=\'';
-if ($_SERVER['SERVER_PORT'] == 80) 
-    echo 'http://';
-else
-    echo 'https://';
-echo $_SERVER['HTTP_HOST'].'/svn/diff/\' + form.old.value + \'/\' + form.new.value +\'';
-
-$i = $base - 1;
-while (isset($this->mod_config->tag[$i]))
-{
-    echo '/'.$this->mod_config->tag[$i];
-    $i++;
-}
-echo '\'" />'.'</div>';
+// Input for change revision
+form_rev(array('old'=>$old,'new'=>$new));
 //////////////////////////////////////////
-echo '</form>';
 
 
-foreach ($diff as $file){
-    $url = $this->page.'/svn';
+foreach ($diff as $file){ /// pour chaque fichier
+    $url = '/'.$this->mod_config->lang.'/svn'; //lien de base
 
-    echo '<h1 style="text-align:center">';
+    echo '<h3 style="text-align:center">';
     $tree = explode('/',substr($file['File'],strlen($ar_rep[$tag]), strlen($file['File'])));
     $i=1;
     foreach ($tree as $level){
         $url.= '/'.$level;
         if (isset($tree[$i])) echo '<a href="'.$url.'">'.$level.'/</a>';
-        else echo '<a href="'.str_replace('svn/', 'svn/view/', $url).'">'.$level.'</a>';
+        else{
+            $view = substr_replace($url.'/'.$name, 'svn/view/', stripos($url.'/'.$name,'svn/'),4);
+            echo '<a href="'.substr($view,0,strlen($view)-1).'">'.$level.'</a>';
+        }
         $i++;
     }
-    echo '</h1>';
+    echo '</h3>';
 
     echo '<br />'._('Rev :').$file['old']._(' to ').$file['new'];
 
-    foreach ($file['Part'] as $part){
+    foreach ($file['Part'] as $part){ //pour chaque extrait de fichier
         echo '<table style="width:100%">';
         echo '<tr><th style="background:#999999 none repeat scroll 0%;width:10px">'._('Old').'</th>
             <th style="background:#999999 none repeat scroll 0%;width:10px">'._('New').'</th>
@@ -84,24 +54,27 @@ foreach ($diff as $file){
         foreach($part['code'] as $line){
             switch (substr($line,0,1)){
                 case '-' :
+                    $line = htmlspecialchars($line);
                     echo '<tr>';
                     echo '<td>'.$LNum_old.
                         '</td><td>&nbsp;</td><td style="background:#FFBBBB none repeat scroll 0%;"><pre>'.
-                        htmlspecialchars(substr($line,1,strlen($line))).'</pre></td>';
+                        substr($line,1,strlen($line)-12).'</pre></td>';
                     $LNum_old++;
                     echo '</tr>';
                     break;
                 case '+':
+                    $line = htmlspecialchars($line);
                     echo '<tr>';
-                    echo '<td>&nbsp;</td><td>'.$LNum_new.'</td><td style="background:#BBFFBB none repeat scroll 0%;"><pre>'.htmlspecialchars(substr($line,1,strlen($line))).'</pre></td>';
+                    echo '<td>&nbsp;</td><td>'.$LNum_new.'</td><td style="background:#BBFFBB none repeat scroll 0%;"><pre>'.substr($line,1,strlen($line)-12).'</pre></td>';
                     $LNum_new++;
                     echo '</tr>';
                     break;
                 case '\\':
                     break; //ingore SVN comms
                 default:
+                    $line = htmlspecialchars($line);
                     echo '<tr>';
-                    echo '<td>'.$LNum_old.'</td><td>'.$LNum_new.'</td><td><pre>'.htmlspecialchars($line).'</pre></td>';
+                    echo '<td>'.$LNum_old.'</td><td>'.$LNum_new.'</td><td><pre>'.substr($line,0,strlen($line)-11).'</pre></td>';
                     $LNum_old++;
                     $LNum_new++;
                     echo '</tr>';
