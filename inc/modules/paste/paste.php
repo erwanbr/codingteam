@@ -86,12 +86,11 @@ class Module {
                 // Test
                 if (empty($paste_form_title) OR empty($paste_form_nickname)
                         OR empty($paste_form_code) OR empty($paste_form_language))
-                    $paste_form_error = _('You need to choose a title, a nickname,
-                                            a language and you have to enter the text to paste.');
+                    $paste_form_error = _('You need to choose a title, a nickname, a language and you have to enter the text to paste.');
 
                 // Check captcha
                 if (!ereg("^([0-9a-z]{40})$" , $captcha_))
-                    exit('Spam');
+                    exit('Error.');
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                     $paste_form_error = _('Please verify the captcha.');
             }

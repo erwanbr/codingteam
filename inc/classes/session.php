@@ -21,34 +21,23 @@
 
 class Session
 {
-    private $ip, $method, $date, $hour;
-    public $pseudo, $passe;
+    private $ip, $method;
 
     function __construct($ct_db)
     {
         $this->ct_db = $ct_db;
     }
 
-    function init($ip, $method, $date, $hour)
+    function init($ip)
     {
-        
         // Construct session
         session_start();
         $_SESSION['ip'] = $ip;
-        $_SESSION['date'] = $date;
-        $_SESSION['hour'] = $hour;
         if (empty($_SESSION['alea']))
             $_SESSION['alea'] = rand(42, 1337);
 
-        // Create session values
-        if (!empty($_SESSION['nickname']))
-            $pseudo = addslashes(htmlentities($_SESSION['nickname']));
-
-        if (!empty($_SESSION['password']))
-            $passe = addslashes(htmlentities($_SESSION['password']));
-
         // Auto log in registered user if the cookie exist
-        if(isset($_COOKIE['CTAutoConnectv3']))
+        if(isset($_COOKIE['ctcookieautoc']))
             $this->autologin();
     }
 
@@ -57,37 +46,46 @@ class Session
         // Destroy current session and cookie if exist
         session_unset();
         session_destroy();
-        if(isset($_COOKIE['CTAutoConnectv3']))
-            setcookie('CTAutoConnectv3','',0,'/','',0);
+        if(isset($_COOKIE['ctcookieautoc']))
+            $this->unsetcookie('ctcookieautoc');
+        global $baseurl;
+        Header('Location: '.$baseurl.'/index');
     }
     
     function autologin()
     {
-        if (isset($_COOKIE['CTAutoConnectv3']))
-        {        
-        
+        if (isset($_COOKIE['ctcookieautoc']))
+        {
             // Get cookie data and parse them
-            $cookie = explode('-', $_COOKIE['CTAutoConnectv3']);
+            $cookie = explode('-', $_COOKIE['ctcookieautoc'], 2);
             $cookiea = $cookie[0];
             $cookieb = $cookie[1];
 
             // Check if cookie data are good
             if (!ereg('^([0-9]*)$', $cookiea))
-                $this->unsetcookie('CTAutoConnectv3');        
+            {
+                $this->unsetcookie('ctcookieautoc');
+                exit('Error.');            
+            }
             
-            if (!ereg('^([0-9a-z]{32})$', $cookieb))
-                $this->unsetcookie('CTAutoConnectv3');
+            if (strlen($cookieb) != 42)
+            {
+                $this->unsetcookie('ctcookieautoc');
+                exit('Error.');            
+            }
             
             // Check if the user exist
-            $req = $this->ct_db->select('member', array('id' => $cookiea, 'passe' => $cookieb), 'passe, pseudo', 'LIMIT 1');
+            $req = $this->ct_db->select('user', array('id' => $cookiea, 'keyid' => $cookieb), 'keyid, nickname', 'LIMIT 1');
             if (count($req) == 1)
             {
-                // ## TODO : FIX ME
-                $_SESSION['nickname'] = $reqrow['pseudo'];
-                $_SESSION['password'] = $reqrow['passe'];
+                $_SESSION['nickname'] = $req[0]['nickname'];
+                $_SESSION['keyid'] = $req[0]['keyid'];
             }
             else
-                $this->unsetcookie('CTAutoConnectv3');
+            {
+                $this->unsetcookie('ctcookieautoc');
+                exit('Error.');
+            }
         }
     }
     
@@ -95,44 +93,51 @@ class Session
     {
         // Delete wrong cookie and exit
         setcookie($cookie,'',0,'/','',0);
-        exit('Cookie Error.');
     }
     
     function login($nick, $pass, $autoconnect=0)
     {
-        
-        $hash = md5($pass);
+        $hash = sha1($pass);
 
-        $req = $this->ct_db->select('member', array('pseudo' => $nick, 'passe' => $hash), 'passe, pseudo, niveau, id', 'LIMIT 1');
+        $req = $this->ct_db->select('user', array('nickname' => $nick, 'password' => $hash), 'keyid, nickname, level, id', 'LIMIT 1');
         $nb = count($req);
         
         if ($nb == 0)
-            exit('Erreur d\'authentification ! Vos identifiants sont incorrects'); // ## TODO : gestion d'erreur
+            exit(_('Authentification error! [pas joli comme message :-/]'));
         elseif ($nb == 1)
-            if ($req['niveau'] == '')
-                exit('Erreur d\'authentification ! Votre compte est banni.'); // ## TODO : gestion d'erreur
+            if ($req[0]['level'] == 'banned')
+                exit(_('Banned member cannot log in.'));
             else
             {
                 $_SESSION['nickname'] = $nick;
-                $_SESSION['password'] = $hash;
+                $_SESSION['keyid'] = $req[0]['keyid'];
             }
 
-        if ($autoconnect == 0)
-            if (isset($_COOKIE['CTAutoConnectv3']))
+        if (!$autoconnect)
+            if (!isset($_COOKIE['ctcookieautoc']))
             {
-                $data = $req['id'].'-'.$hash;
-                setcookie('CTAutoConnectv3', $data, time() + 365 * 24 * 60 * 60, '/');   
+                $data = $req[0]['id'].'-'.$req[0]['keyid'];
+                setcookie('ctcookieautoc', $data, time() + 365 * 24 * 60 * 60, '/');   
             }
+    }
+    
+    function getUserLevel($nick)
+    {
+        if (!empty($nick))
+        {
+            $req = $this->ct_db->select('user', array('nickname' => $nick), 'level');
+            return $req[0]['level'];
+        }
     }
     
     function isLogged()
     {
         //Check if the user is logged
-        if(empty($_SESSION['nickname']) || empty($_SESSION['password']))
+        if(empty($_SESSION['nickname']) || empty($_SESSION['keyid']))
             return FALSE;
         else
         {
-            $req = $this->ct_db->select('member', array('pseudo' => $_SESSION['nickname'], 'passe' => $_SESSION['password']), 'passe, pseudo', 'LIMIT 1');
+            $req = $this->ct_db->select('user', array('nickname' => $_SESSION['nickname'], 'keyid' => $_SESSION['keyid']), 'keyid, nickname', 'LIMIT 1');
             if (count($req) == 1)
                 return TRUE;
             else

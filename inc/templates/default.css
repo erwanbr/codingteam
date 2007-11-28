@@ -8,8 +8,6 @@
 }
 
 html, body {
-  margin: 0;
-  padding: 0;
   background: #f0f0f0;
   color: #000000;
 }
@@ -50,7 +48,7 @@ input, textarea, select {
   margin-bottom: 5px;
   margin-left: auto;
   margin-right: auto;
-  width: 1000px;
+  width: 990px;
   background-color: #ffffff;
   border-left: 1px #8e8e8e solid;  
   border-right: 1px #8e8e8e solid;
@@ -178,6 +176,14 @@ input, textarea, select {
   text-transform: capitalize;
 }
 
+#content h3 {
+  padding-left: 10px;
+  margin-bottom: 5px;
+  font-weight: normal;
+  font-size: 14px;
+  color: #ff9933;
+}
+
 #menu {
   width: 250px;
   float: left;
@@ -228,6 +234,17 @@ input, textarea, select {
   padding-bottom: 5px;
   border-left: 1px #8e8e8e dotted;
   background-color: #f0f0f0;
+}
+
+.evidence {
+  margin-top: 5px;
+  margin-bottom: 15px;
+  margin-left: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-bottom: 5px;
+  border-left: 1px #8e8e8e dotted;
+  border-bottom: 1px #8e8e8e dotted;
 }
 
 .errorbox {

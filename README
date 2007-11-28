@@ -1,6 +1,5 @@
 CodingTeam
-A forge in PHP with a lot of collaborative work tools (great integration of Jabber,
-Subversion...).
+A free (as in freedom) forge in PHP with a lot of collaborative work tools.
 
 Project site:
  * http://source.codingteam.net
@@ -10,8 +9,9 @@ SVN Browse:
  * http://www.codingteam.net/websvn/listing.php?repname=source
 
 Depends:
- * apache                           http://www.apache.org
- * php                              http://www.php.net
+ * apache                           http://www.apache.org (>= 2)
+ * php                              http://www.php.net (>= 5)
+ * php-gettext                      http://savannah.nongnu.org/projects/php-gettext
  * subversion                       http://subversion.tigris.org
 
 Using icons from these themes:
@@ -22,13 +22,39 @@ Using icons from these themes:
 Using these libraries:
  * GeSHi 1.0.7.20                   http://qbnz.com/highlighter/
  License: GNU General Public License, version 2 or higher
- Description: With some useful patches in order to respect XHTML 1.0 Strict
+ Description: With our useful patches in order to respect XHTML 1.0 Strict
 
  ************
    INSTALLATION
  ************
  
- - For install, please see INSTALL file.
+ - Import SQL shema in your database with codingteam.sql
+ - Launch ./install.php in your browser.
+
+ ************
+   TRANSLATION
+ ************
+
+Translaters can use scripts included in the base directory.
+In order to translate CodingTeam, you may follow these steps:
+
+ 1. Create the pot model.
+You can do that simply by lauching:
+    ./create_pot
+
+ 2. Create (or update) the po template for your lang.
+You can do that simply by launching:
+    ./create_po
+
+Now translate the po file in i18n/your_language/LC_MESSAGES
+
+ 3. Create (or update) the mo localisation file.
+You can do that simply by lauching:
+    ./create_mo
+    
+ 4. Add your flag.
+You have to add a 'flag_your_language.png' in:
+    public/images/i18n
 
  ************
    WARNING

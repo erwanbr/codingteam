@@ -20,13 +20,17 @@
 # ***** END LICENSE BLOCK *****
 
 class head_member {
-    private $ct_session, $ct_db, $page;
+    private $ct_session, $ct_db, $page, $url;
 
-    function __construct($ct_session, $ct_db, $page)
+    function __construct($ct_session, $ct_db, $page, $url)
     {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->page = $page;
+        $this->url = $url;
+        
+        $pagetag = explode('/', $this->page);
+        $this->lang = $pagetag[1];
     }
 
     function treatForms()
@@ -56,12 +60,12 @@ class head_member {
 
     function getPageData()
     {
-        exit(_('Not implemented.'));
+        exit('Not implemented.');
     }
 
     function getPageMenu()
     {
-        exit(_('Not implemented.'));
+        exit('Not implemented.');
     }
 
     function getPageContent()
@@ -69,20 +73,22 @@ class head_member {
 
         if ($this->ct_session->isLogged($this->ct_db) == FALSE)
         {
-            echo '<form action="'.$this->page.'" method="post">';
-            echo '<p>';
-            echo ''._('You are not logged in.').'<br />';
-            echo '<a href="">'._('Sign in').'</a> - <a href="">'._('Password remember').'</a><br />';
-            echo '<input type="text" size="15" maxlength="255" name="nickname" value="" />';
-            echo '&nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />';
-            echo '<input type="password" size="15" maxlength="255" name="password" value="" />';
-            echo '&nbsp;&nbsp;<input class="submit" type="submit" value="'._('Connection').'" />';
-            echo '</p>';
-            echo '</form>';
+            echo '<form action="'.$this->page.'" method="post">
+            <p>
+            '._('You are not logged in.').'<br />
+            <a href="'.$this->lang.'/user/register">'._('Register').'</a> -
+            <a href="'.$this->lang.'/user/password">'._('Password remember').'</a><br />
+            <input type="text" size="15" maxlength="255" name="nickname" value="" />
+            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />
+            <input type="password" size="15" maxlength="255" name="password" value="" />
+            &nbsp;&nbsp;<input class="submit" type="submit" value="'._('Log in').'" />
+            </p>
+            </form>';
         }
         else
         {
-            echo 'logged in';
+            echo 'logged in as '.$_SESSION['nickname'].' \o/<br />
+            <a href="'.$this->lang.'/user/logout">'._('Log out').'</a>';
         }
     }
 }

@@ -4,13 +4,9 @@ Options -Indexes
 
 RewriteBase /
 
-RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
-RewriteCond %{HTTP_HOST} !^svn\.codingteam\.net?$
-RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
-RewriteRule ^(.*) http://www.codingteam.net/projects/%1/aff.html [R=301,L]
-
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/default\.css?$
+RewriteCond %{REQUEST_URI} !^/install.php?$
 RewriteRule ^(.*)$ index.php [QSA,L]
 
 php_flag magic_quotes_gpc Off

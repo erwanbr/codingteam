@@ -42,7 +42,7 @@ function show_list($is_parent, $data, $lang, $current)
     if ($data['id'] != $current)
         echo '<a href="'.$lang.'/paste/show/'.$data['id'].'">'._('Show').'</a> - ';
     echo '<a href="'.$lang.'/paste/new/'.$data['id'].'">'._('Edit').'</a> -
-          <a href="paste/download/'.$data['id'].'">'._('Download').'</a></td></tr></table>';
+          <a href="'.$lang.'/paste/download/'.$data['id'].'">'._('Download').'</a></td></tr></table>';
 }
 
 $req = $this->ct_db->select('notepad', array('id' => $id), '*', 'LIMIT 1');
@@ -51,7 +51,7 @@ if (count($req))
 
     echo '<h1>'.htmlspecialchars($req[0]['title']).'</h1>';
     printf(_('Added by %1$s on %2$s.'), 
-        '<a href="'.$this->lang.'/users/'.htmlspecialchars($req[0]['nickname']).'">
+        '<a href="'.$this->lang.'/user/show/'.htmlspecialchars($req[0]['nickname']).'">
             '.htmlspecialchars($req[0]['nickname']).'</a>', 
                 '<i>'.$req[0]['date'].'</i>');
 

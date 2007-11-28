@@ -20,9 +20,9 @@
 # ***** END LICENSE BLOCK *****
 
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl;
+    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist)
     {
         $this->tpl = $tpl;
         $this->page = $page;
@@ -30,8 +30,9 @@ class Template {
         $this->ct_db = $ct_db;
         $this->basedir = $basedir;
         $this->baseurl = $baseurl;
+        $this->langlist = $langlist;
     
-        if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
+        /* if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
         {
             $cachename = ereg_replace('/', '-', $page);
             $cachenamefile = $this->basedir.'/public/cache/'.md5($cachename).'.ctcache';
@@ -53,16 +54,28 @@ class Template {
         else
         {
             $this->parse();
-        }     
+        }*/
+        $this->parse();
     }
     
     function parse ()
     {
-        // Load user authentification module and requested module
-        require($this->basedir.'/inc/modules/head_member/head_member.php');
-        $head_member = new head_member($this->ct_session, $this->ct_db, $this->page);
-        $head_member->treatForms();    
-    
+        // Load all head modules
+        $headmodules = array();
+        $head = array();
+        $dir = $this->basedir.'/inc/modules/';
+        $headmodulesdir = opendir($dir);
+        while ($mod = readdir($headmodulesdir))
+            if (substr($mod, 0, 5) == 'head_')
+                array_push($headmodules, $mod);
+
+        for($i=0; $i<count($headmodules); $i++)
+        {
+            require($this->basedir.'/inc/modules/'.$headmodules[$i].'/'.$headmodules[$i].'.php');
+            $head[$i] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
+            $head[$i]->treatForms();
+        }
+
         $pagetag = explode('/', $this->page);
         $i = 0;
         foreach ($pagetag as $tag_ => $value)
@@ -92,16 +105,21 @@ class Template {
     
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
-        $temp['button_search'] = _('Search');
         $temp['link_freesoftwareprojects'] = _('Free software projects');
         $temp['link_forum'] = _('Forum');
         $temp['link_jabberserver'] = _('Jabber server');
         $temp['link_notepad'] = _('Notepad');
         $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
         $temp['poweredby'] = str_replace('%s', file_get_contents($this->basedir.'/VERSION'), $poweredby);
-        $temp['link_about'] = _('About CodingTeam');
-        $temp['link_donation'] = _('Make a donation');
+        $temp['link_about'] = _('About');
+        $temp['link_admin'] = _('Administration');
         
+        // Set flag for translation
+        ob_start(); 
+        foreach ($this->langlist as $tag => $value)
+            echo '<a href="'.$value.'/'.mb_substr($this->page, 4).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
+        $temp['tpl:langlinks'] = ob_get_clean();
+
         // Highlight current module in the head menu
         if ($req[2] == 'index')
             $temp['tpl:index'] = 'id="current"';
@@ -129,10 +147,20 @@ class Template {
             $temp['tpl:paste'] = '';        
         
         // Set global views
-        ob_start();
-        $head_member->getPageContent();
-        $temp['view:head_member'] = ob_get_clean();
-
+        if (array_key_exists(0, $head))
+        {
+            ob_start();
+            $head[0]->getPageContent();
+            $temp['view:head_member'] = ob_get_clean();
+        }
+        
+        if (array_key_exists(1, $head))
+        {
+            ob_start();
+            $head[1]->getPageContent();
+            $temp['view:head_search'] = ob_get_clean();
+        }
+        
         // Set page data
         $view_loaded->getPageData();
         $temp['title'] = $view_loaded->title;

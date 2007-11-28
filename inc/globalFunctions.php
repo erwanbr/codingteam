@@ -28,4 +28,19 @@ function generateCaptcha()
     
     return array($n1, $n2, $n3);
 }
+
+function generateUniqueID()
+{
+    $hash_str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+    $hash_nb = 42;
+    $hash = '';
+    for($i=1; $i<=$hash_nb; $i++)
+    {
+        $nb = strlen($hash_str);
+        $nb = mt_rand(0,($nb-1));
+        $hash .= $hash_str[$nb];
+    }
+
+    return $hash;
+}
 ?>

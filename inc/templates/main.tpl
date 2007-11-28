@@ -21,23 +21,17 @@
         </div>
         
         <div id="lang">
-            <a href="en/{tpl:requesturi}"><img src="{tpl:images}flag_en.png" alt="English" /></a>
-            <a href="fr/{tpl:requesturi}"><img src="{tpl:images}flag_fr.png" alt="Français" /></a>
+            {tpl:langlinks}
         </div>
 
         <div id="search">
-            <form action="" method="get">
-                <p>
-                    <input type="text" size="15" maxlength="255" name="q" value="" />
-                    <input class="submit" type="submit" value="{button_search}" />
-                </p>
-            </form> 
+            {view:head_search}
         </div>
 
         <div id="navcontainer">
 	        <ul id="navlist">
 		        <li><a href="{tpl:lang}/index" {tpl:index}>CodingTeam</a></li>
-		        <li><a href="{tpl:lang}/projects" {tpl:projects}>{link_freesoftwareprojects}</a></li>
+		        <li><a href="{tpl:lang}/project" {tpl:projects}>{link_freesoftwareprojects}</a></li>
 		        <li><a href="{tpl:lang}/forum" {tpl:forum}>{link_forum}</a></li>
 		        <li><a href="{tpl:lang}/jabber" {tpl:jabber}>{link_jabberserver}</a></li>
 		        <li><a href="{tpl:lang}/paste" {tpl:paste}>{link_notepad}</a></li>
@@ -59,7 +53,7 @@
         </div>
         <p>
             Copyright © 2006-2007 CodingTeam<br />
-            <a href="{tpl:lang}/index/about">{link_about}</a> - <a href="{tpl:lang}/index/donation">{link_donation}</a><br />
+            <a href="{tpl:lang}/index/about">{link_about}</a> - <a href="{tpl:lang}/admin">{link_admin}</a><br />
             <a href="http://validator.w3.org/check?uri=referer">
                         <img src="{tpl:images}valid_xhtml.png" alt="Valid XHTML 1.0 Strict" /></a>
             <a href="http://jigsaw.w3.org/css-validator/check/referer">

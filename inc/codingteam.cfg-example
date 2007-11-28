@@ -6,6 +6,8 @@
         <password></password>
         <nickname></nickname>
         <resource></resource>
+        <omnipresencejid></omnipresencejid>
+        <omnipresenceurl></omnipresenceurl>
     </jabber>
     <mysql>
         <hostname></hostname>
@@ -13,9 +15,6 @@
         <username></username>
         <password></password>
     </mysql>
-    <ldap>
-        <server></server>
-    </ldap>
     <server>
         <local></local>
         <domain></domain>
