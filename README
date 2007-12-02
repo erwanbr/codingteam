@@ -1,6 +1,10 @@
 CodingTeam
 A free (as in freedom) forge in PHP with a lot of collaborative work tools.
 
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, version 3 only.
+
 Project site:
  * http://source.codingteam.net
 
@@ -57,10 +61,15 @@ You have to add a 'flag_your_language.png' in:
     public/images/i18n
 
  ************
+   JABBER MUCs
+ ************
+
+For development questions: codingteam-dev@conference.codingteam.net
+For support or other questions: codingteam@conference.codingteam.net
+
+ ************
    WARNING
  ************
 
 This program isn't usable!
 Please see CodingTeam 0.42 at http://svn.codingteam.net/code/source/tags/0.42
-
-For questions: codingteam-dev@conference.codingteam.net
