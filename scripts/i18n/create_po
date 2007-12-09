@@ -19,7 +19,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo 'This script create the mo.'
+echo 'This script create the po localisation for translaters (if the po already exist, it is updated).'
 
 echo -n 'Language [en_EN.UTF8]:'
 read -e LANG
@@ -28,11 +28,12 @@ if [ ! $LANG ] ; then
   LANG='en_EN.UTF8'
 fi
 
-if [ -d "i18n/$LANG" ] ; then
-  if [ -f "i18n/$LANG/LC_MESSAGES/codingteam.mo" ] ; then
-    rm i18n/$LANG/LC_MESSAGES/codingteam.mo
+if [ -d "../../i18n/$LANG" ] ; then
+  if [ -f "../../i18n/$LANG/LC_MESSAGES/codingteam.po" ] ; then
+    msgmerge -U ../../i18n/$LANG/LC_MESSAGES/codingteam.po codingteam.pot
+  else
+    msginit -i codingteam.pot -o ../../i18n/$LANG/LC_MESSAGES/codingteam.po
   fi
-  msgfmt -o i18n/$LANG/LC_MESSAGES/codingteam.mo i18n/$LANG/LC_MESSAGES/codingteam.po
 fi
 
 echo '[DONE]'

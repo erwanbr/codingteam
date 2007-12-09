@@ -35,7 +35,8 @@ if (is_string($register_form_error))
     echo '<div class="errorbox">'.$register_form_error.'</div>';
 
 
-echo '<form action="'.$this->page.'" method="post" enctype="multipart/form-data">';
+echo '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="register_" value="TRUE" />';
 
 if ($register_form_step == 0)
     echo '<p><b>'._('Captcha security:').'</b><br />'.

@@ -24,13 +24,18 @@ class Template {
     function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist)
     {
         $this->tpl = $tpl;
-        $this->page = $page;
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->basedir = $basedir;
         $this->baseurl = $baseurl;
         $this->langlist = $langlist;
-    
+
+        // Remove empty data
+        $page = explode('/', $page);
+        foreach ($page as $key => $value)
+            if (!empty($value))
+                $this->page[$key] = $value;
+
         /* if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
         {
             $cachename = ereg_replace('/', '-', $page);
@@ -74,16 +79,11 @@ class Template {
             $head[$i] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
             $head[$i]->treatForms();
         }
-
-        $pagetag = explode('/', $this->page);
-        $i = 0;
-        foreach ($pagetag as $tag_ => $value)
-            $req[$i++] = $value;
             
         $temp['tpl:lang'] = $req[1];
         $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
-        $mod = $this->basedir.'/inc/modules/'.$req[2].'/'.$req[2].'.php';
+        $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/'.$this->page[2].'.php';
         if (file_exists($mod))
         {
             require($mod);
@@ -108,8 +108,8 @@ class Template {
         $temp['link_forum'] = _('Forum');
         $temp['link_jabberserver'] = _('Jabber server');
         $temp['link_notepad'] = _('Notepad');
-        $poweredby = _('Powered by CodingTeam <strong>%s</strong>');
-        $temp['poweredby'] = str_replace('%s', file_get_contents($this->basedir.'/VERSION'), $poweredby);
+        $poweredby = _('Powered by CodingTeam %s');
+        $temp['poweredby'] = str_replace('%s', '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>', $poweredby);
         $temp['link_about'] = _('About');
         $temp['link_admin'] = _('Administration');
         

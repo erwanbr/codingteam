@@ -19,7 +19,7 @@
 # ***** END LICENSE BLOCK *****
 
 echo '<div id="menu">';
-echo '<div class="sousmenu">';
+echo '<div class="submenu">';
 echo _('Last entries:').'<br />';
 
 $req4 = $this->ct_db->select('notepad', FALSE, 'title, id', 'ORDER BY id DESC LIMIT 5');

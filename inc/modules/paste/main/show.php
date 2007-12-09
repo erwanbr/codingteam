@@ -18,10 +18,10 @@
 #
 # ***** END LICENSE BLOCK *****
 
-if (!array_key_exists(1, $this->tag))
+if (!array_key_exists(4, $this->page))
     exit('Error.');
 
-$id = $this->tag[1];
+$id = $this->page[4];
 $first_paste_id = $id;
 
 function show_list($is_parent, $data, $lang, $current)

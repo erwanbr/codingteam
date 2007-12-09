@@ -43,4 +43,41 @@ function generateUniqueID()
 
     return $hash;
 }
+
+function setdynamicvalues($type, $module, $page)
+{
+    // List files
+    $mainviews = array();
+    if ($handle = opendir(dirname(__FILE__).'/modules/'.$module.'/'.$type))
+    {
+        while (false !== ($file = readdir($handle)))
+        {
+            $file_ = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/'.$file;
+            if (is_file($file_))
+                array_push($mainviews, $file_);
+        }
+        closedir($handle);
+    }
+
+    if (empty($page))
+        $file = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/default.php';
+    else
+        $file = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/'.$page.'.php'; 
+
+    // Set the returned file
+    if (in_array($file, $mainviews))
+        return $file;
+    else
+        return FALSE;
+}
+
+function getURLbyTags($tag)
+{
+    global $baseurl;
+    $ret = $baseurl;
+    foreach ($tag as $key => $value)
+        $ret .= $value.'/';
+
+    return $ret;
+}
 ?>

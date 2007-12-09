@@ -18,20 +18,5 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Data {
-    public $title, $meta;
-    private $tag;
-    
-    function __construct($tag)
-    {
-        // Set the displayed name of the module
-        $this->title = _('Make a donation');
-    
-        // Set the displayed meta of the module
-        ob_start();
-        echo '';
-        $this->meta = ob_get_clean(); 
-    }
-
-}
+echo 'coucou doc';
 ?>

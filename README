@@ -29,6 +29,11 @@ Using these libraries:
  Description: With our useful patches in order to respect XHTML 1.0 Strict
 
  ************
+   APACHE CONFIGURATION
+ ************
+
+
+ ************
    INSTALLATION
  ************
  
@@ -39,7 +44,7 @@ Using these libraries:
    TRANSLATION
  ************
 
-Translaters can use scripts included in the base directory.
+Translaters can use scripts included in the scripts/i18n directory.
 In order to translate CodingTeam, you may follow these steps:
 
  1. Create the pot model.

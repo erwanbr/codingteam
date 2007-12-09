@@ -1,5 +1,4 @@
-#!/bin/bash
-
+<?php
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
@@ -19,14 +18,24 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo 'This script create the pot model for translaters.'
+class Data {
+    public $title, $meta, $authorized;
+    private $tag, $session;
+    
+    function __construct($tag, $session)
+    {
+        if ($session->isLogged() && $session->getUserLevel($_SESSION['nickname']) == 'administrator')
+            $this->authorized = $session->getUserLevel($_SESSION['nickname']);
+        else
+            exit('<h1>401 Unauthorized.</h1>');
 
-if [ -f "codingteam.pot" ] ; then
-  rm codingteam.pot
-fi
-
-find $(pwd) -name '*.php' > file_list.txt
-xgettext -o codingteam.pot -f file_list.txt
-rm file_list.txt
-
-echo '[DONE]'
+        // Set the displayed name of the module
+        $this->title = _('Documents');
+    
+        // Set the displayed meta of the module
+        ob_start();
+        echo '';
+        $this->meta = ob_get_clean(); 
+    }
+}
+?>

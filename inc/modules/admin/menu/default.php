@@ -18,10 +18,15 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo '<div id="menu">';
-echo '<div class="sousmenu">';
+echo '<div id="menu">
+      <div class="submenu">
 
+      <span class="element element3"><strong>'._('Documents').'</strong></span>
+      <ul>
+          <li><a href="'.$this->lang.'/admin/doc/write">Add a document</a></li>
+          <li><a href="'.$this->lang.'/admin/doc/manage">Manage documents</a></li>
+      </ul>
 
-echo '</div>';
-echo '</div>';
+      </div>
+      </div>';
 ?>

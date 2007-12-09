@@ -189,7 +189,7 @@ input, textarea, select {
   float: left;
 }
 
-#menu .sousmenu {
+#menu .submenu {
   margin-top: 10px;
   padding: 5px 15px 5px 15px;
   width: 200px;
@@ -197,7 +197,7 @@ input, textarea, select {
   background: #f4f4f4;
 }
 
-#menu .sousmenu .element {
+#menu .submenu .element {
   margin-top: 5px;
   padding-left: 25px;
   background-repeat: no-repeat;
@@ -206,18 +206,31 @@ input, textarea, select {
   height: 20px;
 }
 
-#menu .sousmenu .element1 {
+#menu .submenu .element1 {
   background-image: url('../../public/images/icons/actions/edit-paste.png');
 }
 
-#menu .sousmenu .element2 {
+#menu .submenu .element2 {
   background-image: url('../../public/images/icons/actions/list-add.png');
 }
 
-#menu .sousmenu .hr {
+#menu .submenu .element3 {
+  background-image: url('../../public/images/icons/apps/accessories-text-editor.png');
+}
+
+#menu .submenu .hr {
   margin-top: 10px;
   margin-top: 10px;
   border-top: 1px #8e8e8e solid;
+}
+
+#menu .submenu ul { 
+  list-style-type: none;
+  padding-left: 5px;
+}
+
+#menu .submenu ul li:before {
+  content: '» ';
 }
 
 .contentright {

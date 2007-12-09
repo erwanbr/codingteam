@@ -137,7 +137,7 @@ class CodingTeam
         $ct_session->autologin();
 
         // Load module
-        if(is_dir($basedir.'/inc/modules/'.$pagetag[0]))
+        if(is_dir($basedir.'/inc/modules/'.$pagetag[2]))
         {
             require($basedir.'/inc/classes/template.php');
             $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,

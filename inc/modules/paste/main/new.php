@@ -44,7 +44,8 @@ if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
         exit(_('Error: paste not found.'));
 }
 
-echo '<form action="'.$this->page.'" method="post">'."\n";
+echo '<form action="'.getURLbyTags($this->page).'" method="post">
+      <input type="hidden" name="new_" value="TRUE" />'."\n";
 echo '<input type="hidden" name="pid" value="';
 if (!empty($this->tag[2]) AND ereg("^([0-9]+)$" , $this->tag[2]))
     echo $this->tag[2];

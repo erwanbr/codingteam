@@ -31,7 +31,7 @@
         <div id="navcontainer">
 	        <ul id="navlist">
 		        <li><a href="{tpl:lang}/index" {tpl:index}>CodingTeam</a></li>
-		        <li><a href="{tpl:lang}/project" {tpl:projects}>{link_freesoftwareprojects}</a></li>
+		        <li><a href="{tpl:lang}/projects" {tpl:projects}>{link_freesoftwareprojects}</a></li>
 		        <li><a href="{tpl:lang}/forum" {tpl:forum}>{link_forum}</a></li>
 		        <li><a href="{tpl:lang}/jabber" {tpl:jabber}>{link_jabberserver}</a></li>
 		        <li><a href="{tpl:lang}/paste" {tpl:paste}>{link_notepad}</a></li>
@@ -48,7 +48,7 @@
 
     <div id="footer">
         <div id="powered">
-            <a href="http://source.codingteam.net">{poweredby}</a><br />
+            <a href="http://www.codingteam.net/projects/source">{poweredby}</a><br />
             <a href="http://www.codingteam.net"><strong>http://www.codingteam.net</strong></a>
         </div>
         <p>
