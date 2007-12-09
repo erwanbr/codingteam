@@ -20,13 +20,14 @@
 
 class Config {
     private $name, $page;
-    public $data, $content, $menu;
+    public $lang, $data, $content, $menu;
 
     function __construct($page)
     {
         // Module name
         $this->name = 'users';
         $this->page = $page[3];
+        $this->lang = $page[1];
         
         // Set content
         $this->content = setdynamicvalues('main', $this->name, $this->page);

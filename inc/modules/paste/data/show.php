@@ -25,7 +25,7 @@ class Data {
     function __construct($tag)
     {
         // Set the displayed name of the module
-        $this->title = sprintf(_('Paste #%s'), $tag[1]);
+        $this->title = sprintf(_('Paste #%s'), $tag[4]);
     
         // Set the displayed meta of the module
         ob_start();

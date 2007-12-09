@@ -26,7 +26,6 @@ class Module {
     {
         require('config.php');
         $this->mod_config = new Config($page);
-        $this->tag = $this->mod_config->tag;
         $this->lang = $this->mod_config->lang;
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
@@ -44,7 +43,7 @@ class Module {
         if ($this->mod_config->data)
         {
             require($this->mod_config->data);
-            $data = new Data($this->mod_config->tag, $this->ct_session);
+            $data = new Data($this->page, $this->ct_session);
             $this->title = $data->title;
             $this->meta = $data->meta;
         }

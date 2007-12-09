@@ -80,7 +80,7 @@ class Template {
             $head[$i]->treatForms();
         }
             
-        $temp['tpl:lang'] = $req[1];
+        $temp['tpl:lang'] = $this->page[1];
         $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
         $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/'.$this->page[2].'.php';
@@ -108,15 +108,14 @@ class Template {
         $temp['link_forum'] = _('Forum');
         $temp['link_jabberserver'] = _('Jabber server');
         $temp['link_notepad'] = _('Notepad');
-        $poweredby = _('Powered by CodingTeam %s');
-        $temp['poweredby'] = str_replace('%s', '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>', $poweredby);
+        $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
         $temp['link_about'] = _('About');
         $temp['link_admin'] = _('Administration');
         
         // Set flag for translation
         ob_start(); 
         foreach ($this->langlist as $tag => $value)
-            echo '<a href="'.$value.'/'.mb_substr($this->page, 4).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
+            echo '<a href="'.$value.'/'.mb_substr(getURLbyTags($this->page), 3).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
         $temp['tpl:langlinks'] = ob_get_clean();
 
         // Highlight current module in the head menu

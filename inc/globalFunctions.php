@@ -37,7 +37,7 @@ function generateUniqueID()
     for($i=1; $i<=$hash_nb; $i++)
     {
         $nb = strlen($hash_str);
-        $nb = mt_rand(0,($nb-1));
+        $nb = mt_rand(0, ($nb-1));
         $hash .= $hash_str[$nb];
     }
 
@@ -73,11 +73,10 @@ function setdynamicvalues($type, $module, $page)
 
 function getURLbyTags($tag)
 {
-    global $baseurl;
-    $ret = $baseurl;
+    $ret = '';
     foreach ($tag as $key => $value)
         $ret .= $value.'/';
 
-    return $ret;
+    return mb_substr($ret, 0, -1);
 }
 ?>

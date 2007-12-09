@@ -40,7 +40,7 @@
 
     </div>
 
-        {view:pagemenu}
+    {view:pagemenu}
 
     <div id="content">
         {view:pagecontent}
