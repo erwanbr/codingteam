@@ -19,10 +19,10 @@
 # ***** END LICENSE BLOCK *****
 
 class Module {
-    private $mod_config, $ct_session, $ct_db, $page;
+    private $mod_config, $ct_session, $ct_db, $page, $error;
     public $title, $meta, $menu;
 
-    function __construct($ct_session, $ct_db, $page)
+    function __construct($ct_session, $ct_db, $page, $error)
     {
         require('config.php');
         $this->mod_config = new Config($page);
@@ -30,6 +30,7 @@ class Module {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->page = $page;
+        $this->error = $error;
     }
 
     function treatForms()
@@ -42,7 +43,7 @@ class Module {
         if ($this->mod_config->data)
         {
             require($this->mod_config->data);
-            $data = new Data($this->page, $this->ct_session);
+            $data = new Data($this->page, $this->ct_session, $this->error);
             $this->title = $data->title;
             $this->meta = $data->meta;
             $this->authorized = $data->authorized;

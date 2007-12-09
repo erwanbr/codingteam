@@ -41,6 +41,10 @@ input, textarea, select {
   color: #000;
 }
 
+td {
+  padding: 2px;
+}
+
 
 /* GLOBAL */
 #container {
@@ -275,6 +279,39 @@ input, textarea, select {
   margin-left: 40px;
 }
 
+.error-1, .error-2, .error-3 {
+  padding-left: 10px;
+  padding: 5px;
+  margin-top: 5px;
+  margin-left: 15px;
+  overflow: auto;
+  background-color: #565248;
+  border-left: 4px solid #000000;
+  color: #ffffff;
+}
+
+.error-0 {
+  padding-left: 10px;
+  padding: 5px;
+  margin-top: 5px;
+  margin-left: 15px;
+  overflow: auto;
+  background-color: #f0f0f0;
+  border-left: 4px solid #000000;
+  color: #000000;
+}
+
+.ul {
+  list-style-type: none;
+}
+
+.li {
+  list-style-image: url('../../public/images/li.png');
+  margin-left: 20px;
+  margin-top: 10px;
+  padding: 5px;
+  border-bottom: 1px #f0f0f0 dashed;
+}
 
 /* FOOTER */
 #footer {

@@ -64,12 +64,8 @@ class CodingTeam
         else
             die ('The server address doesn\'t match. CodingTeam cannot start.');
 
-        // Class: mysql
-        require($basedir.'/inc/db/mysql.php');
-        $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password);
-
         // Request GET data
-        $this->ct_get_uri = $ct_db->cleanentry($_SERVER['REQUEST_URI'], TRUE);
+        $this->ct_get_uri = $_SERVER['REQUEST_URI'];
         $pagetag = explode('/', $this->ct_get_uri);
         
         // Remove empty data
@@ -123,14 +119,37 @@ class CodingTeam
             exit();
         }
 
+        // Error class
+        require ($basedir.'/inc/classes/error.php');
+        global $error;
+        $error = new ErrorHandler($lang, $baseurl, $basedir);
+
+        // Handler function
+        function ecatch ($errno, $errstr, $errfile, $errline, $errcontext)
+        {
+            global $error;
+        
+            if ($errno != 8 && $errno != 1024)
+                $error->displayError(array($errno, $errstr, $errfile, $errline, $errcontext), 3);
+
+            return $errno;
+        }
+
+        // Start errors catcher
+        set_error_handler('ecatch', E_ALL);
+
         // Start Gettext support
         setlocale(LC_ALL, $lang);
         bindtextdomain('codingteam', $basedir.'/i18n');
         textdomain('codingteam');
 
+        // Class: mysql
+        require($basedir.'/inc/db/mysql.php');
+        $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password, $error);
+
         // Class: Session
         require($basedir.'/inc/classes/session.php');
-        $ct_session = new Session($ct_db);
+        $ct_session = new Session($ct_db, $error);
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
         // Attempting to log in
@@ -141,11 +160,10 @@ class CodingTeam
         {
             require($basedir.'/inc/classes/template.php');
             $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                    $baseurl, $langar2);
+                                    $baseurl, $langar2, $error);
         }
         else
             die(_('Fatal error: requested module doesn\'t exist.'));
     }
-
 }
 ?>

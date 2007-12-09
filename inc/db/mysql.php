@@ -20,13 +20,12 @@
 
 class mysql
 {
-    private $hostname;
-    private $database;
-    private $username;
-    private $password;
+    private $hostname, $database, $username, $password, $error;
 
-    function __construct($hostname, $database, $username, $password)
+    function __construct($hostname, $database, $username, $password, $error)
     {
+        $this->error = $error;
+        
         // Trying to connect to the database
         try
         {
@@ -35,7 +34,7 @@ class mysql
         }
         catch (PDOException $e)
         {
-            die ('The link to the database could not be etablished.<br />'.$e->getMessage());
+            $this->error->displayError(_('The link to the database could not be etablished.').'<br />'.$e->getMessage(), 2);
         }
     }
 
@@ -56,16 +55,16 @@ class mysql
                     $paramArray[] = $value;
                 }
             }
-    
+
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
             if($rs->execute($paramArray))
                 return $rs->fetchAll();
             $err = $rs->errorInfo();
-            echo '<strong>An error occured : '.$err[2].'</strong>';
+            $this->error->displayError(_('An error occured.').'<br />'.$err[2], 1);
         }
         catch (PDOException $e)
         {
-            die ('The request could not be finalized.<br />'.$e->getMessage());
+            $this->error->displayError(_('The request could not be finalized.').'<br />'.$e->getMessage(), 1);
         }
     }   
 
@@ -88,14 +87,14 @@ class mysql
                 return $this->dbclass->lastInsertId();
             else {
                 $err = $rs->errorInfo();
-                echo '<strong>An error occured : '.$err[2].'</strong>';
+                $this->error->displayError(_('An error occured.').'<br />'.$err[2], 1);
                 return FALSE;
             }
 
         }
         catch (PDOException $e)
         {
-            die ('The request could not be finalized.<br />'.$e->getMessage());
+            $this->error->displayError(_('The request could not be finalized.').'<br />'.$e->getMessage(), 1);
         }
     }
 
@@ -136,7 +135,7 @@ class mysql
         }
         catch (PDOException $e)
         {
-            die ('The request could not be finalized.<br />'.$e->getMessage());
+            $this->error->displayError(_('The request could not be finalized.').'<br />'.$e->getMessage(), 1);
         }
     }
 
@@ -162,11 +161,11 @@ class mysql
                 return TRUE;
             
             $err = $rs->errorInfo();
-            echo '<strong>An error occured : '.$err[2].'</strong>';
+            $this->error->displayError(_('An error occured.').'<br />'.$err[2], 1);
         }
         catch (PDOException $e)
         {
-            die ('The request could not be finalized.<br />'.$e->getMessage());
+            $this->error->displayError(_('The request could not be finalized.').'<br />'.$e->getMessage(), 1);
         }
     }
 

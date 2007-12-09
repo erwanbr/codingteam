@@ -19,9 +19,9 @@
 # ***** END LICENSE BLOCK *****
 
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist;
+    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $error;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $error)
     {
         $this->tpl = $tpl;
         $this->ct_session = $ct_session;
@@ -29,6 +29,7 @@ class Template {
         $this->basedir = $basedir;
         $this->baseurl = $baseurl;
         $this->langlist = $langlist;
+        $this->error = $error;
 
         // Remove empty data
         $page = explode('/', $page);
@@ -87,12 +88,12 @@ class Template {
         if (file_exists($mod))
         {
             require($mod);
-            $view_loaded = new Module($this->ct_session, $this->ct_db, $this->page);
+            $view_loaded = new Module($this->ct_session, $this->ct_db, $this->page, $this->error);
             $view_loaded->treatForms();       
         }
         else
         {
-            exit(_('No module found.'));
+            exit('No module found.');
         }
         
         // Import the .tpl file

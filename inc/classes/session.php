@@ -22,9 +22,10 @@ class Session
 {
     private $ip, $method;
 
-    function __construct($ct_db)
+    function __construct($ct_db, $error)
     {
         $this->ct_db = $ct_db;
+        $this->error = $error;
     }
 
     function init($ip)
@@ -102,10 +103,10 @@ class Session
         $nb = count($req);
         
         if ($nb == 0)
-            exit(_('Authentification error! [pas joli comme message :-/]'));
+            $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your nickname and password.'), '<br />'), 0);
         elseif ($nb == 1)
             if ($req[0]['level'] == 'banned')
-                exit(_('Banned member cannot log in.'));
+                $this->error->displayError(_('Banned member cannot log in.'), 0);
             else
             {
                 $_SESSION['nickname'] = $nick;

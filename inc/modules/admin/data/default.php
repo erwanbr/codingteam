@@ -20,14 +20,14 @@
 
 class Data {
     public $title, $meta, $authorized;
-    private $tag, $session;
+    private $tag, $session, $error;
     
-    function __construct($tag, $session)
+    function __construct($tag, $session, $error)
     {
         if ($session->isLogged() && in_array($session->getUserLevel($_SESSION['nickname']), array('administrator', 'moderator')))
             $this->authorized = $session->getUserLevel($_SESSION['nickname']);
         else
-            exit('<h1>401 Unauthorized.</h1>');
+            $error->displayError('401 Unauthorized.', 0);
 
         // Set the displayed name of the module
         $this->title = _('Admin');
