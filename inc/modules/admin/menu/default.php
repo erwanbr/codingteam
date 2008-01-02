@@ -22,13 +22,21 @@ echo '<div id="menu">';
 
 if ($handle = opendir(dirname(__FILE__).'/../../'))
 {
+    $i = 0;
     while (false !== ($file = readdir($handle)))
     {
         $file_ = dirname(__FILE__).'/../../'.$file.'/_admin/menu.php';
         if (is_file($file_))
-            require($file_);
+            $modules[$i] = $file_;
+
+        $i ++;
     }
     closedir($handle);
+
+    sort($modules);
+
+    for ($i=0; $i<count($modules); $i++)
+        require($modules[$i]);
 }
 
 echo '</div>';
