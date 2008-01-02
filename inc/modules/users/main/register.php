@@ -52,7 +52,7 @@ if ($register_form_step == 0)
         echo '<p><br /><br /><b>'.$page['title'].'</b></p>
               <div class="evidence">
                 '.$page['text'].'
-              <br /><br /><span style="font-style: italic;">'._('Last modification:').' '.i18nDate($page['date']).'</span>
+              <br /><br /><span style="font-style: italic;">'._('Last modification:').' '.i18nDate($page['date'], $this->lang).'</span>
               </div>
               <p><input type="checkbox" name="tou" value="yes" checked="checked" disabled="disabled" />
                 '._('I have read and I accept this Term of use.').'</p>';

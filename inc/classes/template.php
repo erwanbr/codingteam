@@ -77,8 +77,8 @@ class Template {
         for($i=0; $i<count($headmodules); $i++)
         {
             require($this->basedir.'/inc/modules/'.$headmodules[$i].'/'.$headmodules[$i].'.php');
-            $head[$i] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
-            $head[$i]->treatForms();
+            $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
+            $head[$headmodules[$i]]->treatForms();
         }
             
         $temp['tpl:lang'] = $this->page[1];
@@ -144,19 +144,19 @@ class Template {
             $temp['tpl:paste'] = 'id="current"';
         else
             $temp['tpl:paste'] = '';        
-        
+
         // Set global views
-        if (array_key_exists(0, $head))
+        if (array_key_exists('head_member', $head))
         {
             ob_start();
-            $head[0]->getPageContent();
+            $head['head_member']->getPageContent();
             $temp['view:head_member'] = ob_get_clean();
         }
         
-        if (array_key_exists(1, $head))
+        if (array_key_exists('head_search', $head))
         {
             ob_start();
-            $head[1]->getPageContent();
+            $head['head_search']->getPageContent();
             $temp['view:head_search'] = ob_get_clean();
         }
         
