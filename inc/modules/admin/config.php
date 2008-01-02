@@ -28,15 +28,18 @@ class Config {
         $this->name = 'admin';
         $this->page = $page[3];
         $this->lang = $page[1];
+
+        $file = dirname(__FILE__).'/../'.$this->page.'/_admin/'.$page[4].'.php';
+
+        if (empty($this->page))
+            $this->content = dirname(__FILE__).'/main/default.php';
+        elseif (!empty($page[4]) and is_file($file))
+            $this->content = $file;
+        else
+            exit('Error.');
         
-        // Set content
-        $this->content = setdynamicvalues('main', $this->name, $this->page);
-        
-        // Set menu
-        $this->menu = setdynamicvalues('menu', $this->name, $this->page);
-        
-        // Set data
-        $this->data = setdynamicvalues('data', $this->name, $this->page);
+        $this->data = dirname(__FILE__).'/data/default.php';
+        $this->menu = dirname(__FILE__).'/menu/default.php';
     }
 
 }

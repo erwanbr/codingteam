@@ -55,11 +55,23 @@ if (count($_POST))
     $paste_form_code = $this->ct_db->cleanentry($_POST['code'], FALSE);
 
     // Set username
+    $registered_id = 0;
+    $unregistered_nick = '';
     if ($this->ct_session->isLogged())
-        $nick = $_SESSION['nickname'];
+    {
+        $registered_id = $_SESSION['id'];
+
+        // Test
+        if (empty($paste_form_title) OR empty($paste_form_code) OR empty($paste_form_language))
+            $paste_form_error = _('You need to choose a title, a language and you have to enter the text to paste.');
+    }
     else
     {
-        $nick = $paste_form_nickname;
+        // No special chars in the nickname
+        if (!ereg("^[0-9A-Za-z]+$", $paste_form_nickname))
+            $paste_form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+
+        $unregistered_nick = $paste_form_nickname;
 
         // Captcha
         $captcha = $this->ct_db->cleanentry($_POST['captcha'], TRUE);
@@ -75,7 +87,6 @@ if (count($_POST))
         if (sha1($captcha + $_SESSION['alea']) != $captcha_)
             $paste_form_error = _('Please verify the captcha.');
     }
-
 
     if (!$paste_form_error)
     {
@@ -106,12 +117,14 @@ if (count($_POST))
         // Insert in the database
         $insert = $this->ct_db->insert('notepad', array('pid' => $pid,
                                                         'title' => $paste_form_title,
-                                                        'nickname' => $nick,
+                                                        'registered_id' => $registered_id,
+                                                        'unregistered_nick' => $unregistered_nick,
+                                                        'author_ip' => $_SESSION['ip'],
                                                         'language' => $paste_form_language,
                                                         'source' => $paste_form_code,
                                                         'code' => $code_colorized,
                                                         'time' => $paste_form_time,
-                                                        'date' => date('Y-m-d H:i:s'),
+                                                        'date' => date('Y-m-d H:i:s')
                                                         ));
 
         global $baseurl;

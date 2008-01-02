@@ -29,34 +29,34 @@ global $paste_form_code;
 global $paste_form_error;
 
 if (is_string($paste_form_error))
-    echo '<div class="errorbox">'.$paste_form_error.'</div>';
+    echo '<div class="box error">'.$paste_form_error.'</div>';
 
-if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
+if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
 {
-    $req = $this->ct_db->select('notepad', array('id' => $this->tag[1]), 'title, language, source', 'LIMIT 1');
+    $req = $this->ct_db->select('notepad', array('id' => $this->page[4]), 'title, language, source', 'LIMIT 1');
     if (count($req))
     {
         $pid_form_title = 'Re: '.htmlspecialchars($req[0]['title']);
         $pid_form_language = $req[0]['language'];
         $pid_form_source = $req[0]['source'];
     }
-    elseif (isset($this->tag[1]))
+    elseif (isset($this->page[4]))
         exit(_('Error: paste not found.'));
 }
 
 echo '<form action="'.getURLbyTags($this->page).'" method="post">
       <input type="hidden" name="new_" value="TRUE" />'."\n";
 echo '<input type="hidden" name="pid" value="';
-if (!empty($this->tag[2]) AND ereg("^([0-9]+)$" , $this->tag[2]))
-    echo $this->tag[2];
-elseif (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
-    echo $this->tag[1];
+if (!empty($this->page[5]) AND ereg("^([0-9]+)$" , $this->page[5]))
+    echo $this->page[5];
+elseif (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+    echo $this->page[4];
 echo '" />'."\n";
 
 echo '<div class="contentright">'."\n";
 if (!$this->ct_session->isLogged())
 {
-    if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
+    if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
         show_time_available_request($paste_form_time, 0);
     else
         show_time_available_request($paste_form_time, 1);
@@ -80,7 +80,7 @@ echo '" /><br /><br />'."\n";
 if ($this->ct_session->isLogged())
 {
     echo '<input type="hidden" name="nickname" value="" />';
-    if (!empty($this->tag[1]) AND ereg("^([0-9]+)$" , $this->tag[1]))
+    if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
         show_time_available_request($paste_form_time, 0);
     else
         show_time_available_request($paste_form_time, 1);

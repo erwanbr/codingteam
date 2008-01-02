@@ -21,15 +21,17 @@
 -- notepad
 --
 
-CREATE TABLE `notepad` (
+CREATE TABLE IF NOT EXISTS `notepad` (
   `id` int(11) NOT NULL auto_increment,
   `pid` int(11) NOT NULL,
-  `title` tinytext character set utf8 collate utf8_bin NOT NULL,
-  `nickname` tinytext character set utf8 collate utf8_bin NOT NULL,
-  `language` tinytext character set utf8 collate utf8_bin NOT NULL,
-  `source` text character set utf8 collate utf8_bin NOT NULL,
-  `code` text character set utf8 collate utf8_bin NOT NULL,
-  `time` enum('d','m','f') character set utf8 collate utf8_bin NOT NULL,
+  `title` tinytext collate utf8_bin NOT NULL,
+  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
+  `registered_id` int(11) NOT NULL,
+  `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  `language` tinytext collate utf8_bin NOT NULL,
+  `source` text collate utf8_bin NOT NULL,
+  `code` text collate utf8_bin NOT NULL,
+  `time` enum('d','m','f') collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
@@ -56,3 +58,16 @@ CREATE TABLE `user` (
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`)
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- texts
+--
+
+CREATE TABLE IF NOT EXISTS `texts` (
+  `page` varchar(42) NOT NULL,
+  `title` tinytext NOT NULL,
+  `text` text NOT NULL,
+  `date` datetime NOT NULL,
+  `author` tinytext NOT NULL,
+  UNIQUE KEY `page` (`page`)
+) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin ;

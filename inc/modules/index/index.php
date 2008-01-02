@@ -26,6 +26,10 @@ class Module {
     {
         require('config.php');
         $this->mod_config = new Config($page);
+        $this->lang = $this->mod_config->lang;
+        $this->ct_session = $ct_session;
+        $this->ct_db = $ct_db;
+        $this->page = $page;
     }
 
     function treatForms()

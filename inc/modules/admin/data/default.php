@@ -20,17 +20,22 @@
 
 class Data {
     public $title, $meta, $authorized;
-    private $tag, $session, $error;
+    private $tag, $session, $error, $db;
     
-    function __construct($tag, $session, $error)
+    function __construct($tag, $session, $error, $db)
     {
-        if ($session->isLogged() && in_array($session->getUserLevel($_SESSION['nickname']), array('administrator', 'moderator')))
-            $this->authorized = $session->getUserLevel($_SESSION['nickname']);
+        $this->ct_db = $db;
+    
+        $user = getUser($_SESSION['id'], $this->ct_db);
+        $level = $user->getLevel();
+
+        if ($session->isLogged() && $level == 'administrator')
+            $this->authorized = $level;
         else
             $error->displayError('401 Unauthorized.', 0);
 
         // Set the displayed name of the module
-        $this->title = _('Admin');
+        $this->title = _('Administration');
     
         // Set the displayed meta of the module
         ob_start();

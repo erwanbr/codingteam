@@ -57,7 +57,7 @@ class head_search {
 
     function getPageContent()
     {
-        echo '<form action="'.$this->page.'" method="post">
+        echo '<form action="'.getURLbyTags($this->page).'" method="post">
         <p>
         <input type="text" size="15" maxlength="255" name="headsearch" value="" />
         <input class="submit" type="submit" value="'._('Search').'" />

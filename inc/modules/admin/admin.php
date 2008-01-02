@@ -35,7 +35,8 @@ class Module {
 
     function treatForms()
     {
-        return TRUE;
+        if (!empty($_POST['adminmodule']))
+            require(dirname(__FILE__).'/../'.$_POST['adminmodule'].'/_admin/forms.php');
     }
 
     function getPageData()
@@ -43,7 +44,7 @@ class Module {
         if ($this->mod_config->data)
         {
             require($this->mod_config->data);
-            $data = new Data($this->page, $this->ct_session, $this->error);
+            $data = new Data($this->page, $this->ct_session, $this->error, $this->ct_db);
             $this->title = $data->title;
             $this->meta = $data->meta;
             $this->authorized = $data->authorized;

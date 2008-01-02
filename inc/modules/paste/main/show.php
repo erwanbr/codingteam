@@ -24,9 +24,13 @@ if (!array_key_exists(4, $this->page))
 $id = $this->page[4];
 $first_paste_id = $id;
 
-function show_list($is_parent, $data, $lang, $current)
+function show_list($is_parent, $data, $lang, $current, $outoffamily=FALSE)
 {
-    echo '<table style="margin-left:'.$data['width'].'px;"><tr><td><img src="';
+    if ($outoffamily)
+        echo '<table style="margin-left:'.$data['width'].'px;border-left: 1px #8e8e8e dotted;"><tr><td><img src="';
+    else
+        echo '<table style="margin-left:'.$data['width'].'px;"><tr><td><img src="';
+
     if ($is_parent == TRUE)
         echo 'public/images/icons/places/user-home.png';
     elseif ($data['id'] == $current)
@@ -49,10 +53,16 @@ if (count($req))
 {
 
     echo '<h1>'.htmlspecialchars($req[0]['title']).'</h1>';
-    printf(_('Added by %1$s on %2$s.'), 
-        '<a href="'.$this->lang.'/user/show/'.htmlspecialchars($req[0]['nickname']).'">
-            '.htmlspecialchars($req[0]['nickname']).'</a>', 
-                '<i>'.$req[0]['date'].'</i>');
+    
+    if (!empty($req[0]['unregistered_nick']))
+        $nickname = '<b>'.$req[0]['unregistered_nick'].'</b>';
+    else
+    {
+        $user = getUser($req[0]['registered_id'], $this->ct_db);
+        $nick = $user->getNickname();
+        $nickname = '<a href="'.$this->lang.'/users/show/'.$nick.'">'.$nick.'</a>';
+    }
+    printf(_('Added by %1$s on %2$s.'), $nickname, '<i>'.i18nDate($req[0]['date'], $this->lang).'</i>');
 
     echo '<br /><br />';
 
@@ -86,7 +96,12 @@ if (count($req))
                 $data = array('id' => $req3[$i]['id'],
                               'title' => $req3[$i]['title'],
                               'width' => $width);
-                show_list(FALSE, $data, $this->lang, $id);
+
+                if ($req3[$i]['pid'] == $req[0]['pid'])
+                    show_list(FALSE, $data, $this->lang, $id, FALSE);
+                else
+                    show_list(FALSE, $data, $this->lang, $id, TRUE);
+
                 $end_paste_id = $req3[$i]['id'];
             }
             $i++;

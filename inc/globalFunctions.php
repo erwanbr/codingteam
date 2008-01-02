@@ -79,4 +79,53 @@ function getURLbyTags($tag)
 
     return mb_substr($ret, 0, -1);
 }
+
+function getUser($id, $db)
+{
+    global $basedir;
+    require_once($basedir.'/inc/classes/user.php');    
+    $user = new User($db);
+
+    $user->load_by_id($id);
+    return $user;
+}
+
+function getStaticPage($basedir, $db, $page)
+{
+    require($basedir.'/inc/classes/texts.php');
+    $texts = new Texts($db);
+    $txtval = $texts->get($page);
+
+    if ($txtval)
+    {
+        require($basedir.'/inc/classes/textview.php');    
+        $textview = new TextView();
+
+        $txt = $textview->verifyText($txtval['text']);
+        if ($txt == $txtval['text'])
+            return array( 'title' => htmlspecialchars($txtval['title']),
+                          'text' => $textview->colorizeCode($txtval['text']),
+                          'date' => $txtval['date'],
+                          'author' => $txtval['author']
+                        );
+        else
+            return FALSE;
+    }
+}
+
+function i18nDate($date, $lang)
+{
+    if ($lang == 'fr')
+    {
+        $d = array();
+        $d['day'] = mb_substr($date, 8, 2);
+        $d['month'] = mb_substr($date, 5, 2);
+        $d['year'] = mb_substr($date, 0, 4);
+        $c = explode(' ', $date); 
+
+        return $d['day'].'/'.$d['month'].'/'.$d['year'].' '.$c[1];
+    }
+    else
+        return $date;
+}
 ?>

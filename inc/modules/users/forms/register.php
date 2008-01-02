@@ -122,16 +122,15 @@ elseif (count($_POST) == 11)
             if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png'))
                 $register_form_error = _('Filetype not acceptable.');
 
-            $hash = substr(md5(md5($_FILES['userfile']['name']).mt_rand()), 0, 6);
-            $end_filename = '-'.$_FILES['userfile']['name'];
+            $filename = $register_form_nickname;
 
-            while(file_exists($content_dir.$hash.$end_filename))
-                $hash = substr(md5(md5($hash).mt_rand()), 0, 6);
+            if (file_exists($content_dir.$filename))
+                unlink($content_dir.$filename);
 
-            if(!move_uploaded_file($tmp_file, $content_dir.$hash.$end_filename))
+            if(!move_uploaded_file($tmp_file, $content_dir.$filename))
                 $register_form_error = _('Error when trying to upload file.');
                     
-            $register_form_avatar = $content_dir.$hash.$end_filename;
+            $register_form_avatar = $filename;
             break;
     }
 
@@ -142,6 +141,11 @@ elseif (count($_POST) == 11)
 
     if (!$register_form_error)
     {
+        if (count($this->ct_db->select('user', FALSE)) == 0)
+            $level = 'administrator';
+        else
+            $level = 'member';    
+    
         // Add this account to the database
         $insert = $this->ct_db->insert('user', array('nickname' => $register_form_nickname,
                                                      'password' => sha1($register_form_password1),
@@ -150,9 +154,10 @@ elseif (count($_POST) == 11)
                                                      'date' => date('Y-m-d H:i:s'),
                                                      'email' => $register_form_mail,
                                                      'jid' => $register_form_jabberid,
+                                                     'url' => $register_form_website,
                                                      'avatar' => $register_form_avatar,
                                                      'signature' => $register_form_signature,
-                                                     'level' => 'member',
+                                                     'level' => $level,
                                                      'keyid' => $hash
                                                      ));
                 

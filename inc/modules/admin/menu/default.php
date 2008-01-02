@@ -18,15 +18,18 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo '<div id="menu">
-      <div class="submenu">
+echo '<div id="menu">';
 
-      <span class="element element3"><strong>'._('Documents').'</strong></span>
-      <ul>
-          <li><a href="'.$this->lang.'/admin/doc/write">Add a document</a></li>
-          <li><a href="'.$this->lang.'/admin/doc/manage">Manage documents</a></li>
-      </ul>
+if ($handle = opendir(dirname(__FILE__).'/../../'))
+{
+    while (false !== ($file = readdir($handle)))
+    {
+        $file_ = dirname(__FILE__).'/../../'.$file.'/_admin/menu.php';
+        if (is_file($file_))
+            require($file_);
+    }
+    closedir($handle);
+}
 
-      </div>
-      </div>';
+echo '</div>';
 ?>

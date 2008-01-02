@@ -29,9 +29,6 @@ class Data {
         if ($this->ct_session->isLogged())
         {
             $this->ct_session->logout();
-            global $baseurl;
-            Header('Location: '.$baseurl);
-            exit();
         }
     }
 

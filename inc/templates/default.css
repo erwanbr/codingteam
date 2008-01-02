@@ -106,12 +106,10 @@ td {
 		
 #navlist li
 {
-  padding: 0;
-  margin: 0;
   text-indent: 0;
   display: inline;
 }
-		
+
 #navlist li a
 {
   letter-spacing: -1px;
@@ -210,6 +208,11 @@ td {
   height: 20px;
 }
 
+#menu .submenu .element:hover {
+  color: #2F4F4F;
+  opacity:.6;
+}
+
 #menu .submenu .element1 {
   background-image: url('../../public/images/icons/actions/edit-paste.png');
 }
@@ -219,7 +222,11 @@ td {
 }
 
 #menu .submenu .element3 {
-  background-image: url('../../public/images/icons/apps/accessories-text-editor.png');
+  background-image: url('../../public/images/icons/stock/generic/stock_people.png');
+}
+
+#menu .submenu .element4 {
+  background-image: url('../../public/images/icons/stock/net/stock_internet.png');
 }
 
 #menu .submenu .hr {
@@ -264,14 +271,22 @@ td {
   border-bottom: 1px #8e8e8e dotted;
 }
 
-.errorbox {
+.box {
   width: 660px;
   margin-bottom: 10px;
   margin-left: 10px;
   margin-right: 10px;
   padding: 10px;
-  border: 1px #ff0000 dotted;
-  background-color: #f0f0f0;
+}
+
+.error {
+  border: 1px #FF7F24 solid;
+  background-color: #FFE7BA;
+}
+
+.info {
+  border: 1px #9ACD32 solid;
+  background-color: #FAFAD2;
 }
 
 .code {
@@ -311,6 +326,26 @@ td {
   margin-top: 10px;
   padding: 5px;
   border-bottom: 1px #f0f0f0 dashed;
+}
+
+.javascriptbutton {
+  padding: 5px 0px 5px 3px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.quote {
+  padding: 5px;
+  margin-top: 5px;
+  margin-left: 15px;
+  border: 5px solid #dedede;
+  border-top: 1px solid #dedede;
+  border-right: 1px solid #dedede;
+  border-bottom: 1px solid #dedede;
+  font-size: 12px;
+  font-style: italic;
+  background: #f0f0f0;
 }
 
 /* FOOTER */

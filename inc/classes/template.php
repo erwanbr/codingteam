@@ -120,27 +120,27 @@ class Template {
         $temp['tpl:langlinks'] = ob_get_clean();
 
         // Highlight current module in the head menu
-        if ($req[2] == 'index')
+        if ($this->page[2] == 'index')
             $temp['tpl:index'] = 'id="current"';
         else
             $temp['tpl:index'] = '';
 
-        if ($req[2] == 'projects')
+        if ($this->page[2] == 'projects')
             $temp['tpl:projects'] = 'id="current"';
         else
             $temp['tpl:projects'] = '';
             
-        if ($req[2] == 'forum')
+        if ($this->page[2] == 'forum')
             $temp['tpl:forum'] = 'id="current"';
         else
             $temp['tpl:forum'] = '';
             
-        if ($req[2] == 'jabber')
+        if ($this->page[2] == 'jabber')
             $temp['tpl:jabber'] = 'id="current"';
         else
             $temp['tpl:jabber'] = '';
         
-        if ($req[2] == 'paste')
+        if ($this->page[2] == 'paste')
             $temp['tpl:paste'] = 'id="current"';
         else
             $temp['tpl:paste'] = '';        

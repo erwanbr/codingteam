@@ -18,6 +18,5 @@
 #
 # ***** END LICENSE BLOCK *****
 
-
-    echo $this->authorized;
+    echo _('Welcome on the CodingTeam administration panel.');
 ?>

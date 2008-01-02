@@ -67,9 +67,7 @@ class head_member {
 
     function getPageContent()
     {
-
-        if ($this->ct_session->isLogged($this->ct_db) == FALSE)
-        {
+        if (!$this->ct_session->isLogged($this->ct_db))
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
             <p>
             '._('You are not logged in.').'<br />
@@ -81,10 +79,12 @@ class head_member {
             &nbsp;&nbsp;<input class="submit" type="submit" value="'._('Log in').'" />
             </p>
             </form>';
-        }
         else
         {
-            echo 'logged in as '.$_SESSION['nickname'].' \o/<br />
+            $user = getUser($_SESSION['id'], $this->ct_db);
+            $nickname = $user->getNickname();
+
+            echo 'logged in as '.$nickname.' \o/<br />
             <a href="'.$this->lang.'/users/logout">'._('Log out').'</a>';
         }
     }

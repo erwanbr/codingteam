@@ -103,31 +103,31 @@ class mysql
         // Trying to update data
         try
         {
-            $sql1 = 'UPDATE `'.$table.'` SET ';
-            $sql2 = array();
-            $paramArray = array();
-            if(is_array($data))
+            $sql_query = "UPDATE `".$table."` SET ";
+            $i = 0;
+            $new_values = array();
+            foreach ($data as $k => $v)
             {
-                foreach($data as $key => $value)
-                {
-                    $sql2[] = '`'.$key.'`=?';
-                    $paramArray[] = $this->dbclass->quote($value);
-                }
+                $new_values[] = " `".$k."` = ".$this->dbclass->quote($v)." ";
+                $i++;
             }
-            $sql1 .= join('=?, ', $sql2).' WHERE ';
-            $sql2 = array();
+            $new_values = implode(',', $new_values);
+            $sql_query = $sql_query.$new_values;
+
+            $sql = array();
+            $paramArray = array();
             if(is_array($where))
             {
+                $sql_query .= 'WHERE ';
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`=?';
+                    $sql[] = '`'.$key.'`= '.$this->dbclass->quote($value);
                     $paramArray[] = $value;
                 }
             }
-    
-            $sql1 .= ' '.join(' AND ',$sql2);
-            print $sql1;
-            $rs = $this->dbclass->prepare($sql1);
+
+            $sql_query = $sql_query.(count($paramArray) ? ' '.join(' AND ',$sql) : '');
+            $rs = $this->dbclass->prepare($sql_query);
     
             if($rs->execute($paramArray))
                 return $rs->fetchAll();
