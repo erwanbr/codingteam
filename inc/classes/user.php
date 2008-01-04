@@ -33,7 +33,7 @@ class User {
             return TRUE;
         else
         {
-            $req = $this->db->select('user', array('id' => $id), '*');            
+            $req = $this->db->select('user', array('id' => $id), '*', 'LIMIT 1');            
             if (count($req) == 1)
             {
                 $user = $req[0];

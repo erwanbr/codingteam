@@ -90,6 +90,23 @@ function getUser($id, $db)
     return $user;
 }
 
+function getClass($class, $db)
+{
+    global $basedir;
+    $file = $basedir.'/inc/classes/'.$class.'.php';
+
+    if (!file_exists($file))
+        exit('Error.');
+    else
+    {        
+        require_once($file);
+        $classname = ucfirst($class);
+        $object = new $classname($db);
+        
+        return $object;
+    }
+}
+
 function getStaticPage($basedir, $db, $page)
 {
     require($basedir.'/inc/classes/texts.php');
@@ -127,5 +144,13 @@ function i18nDate($date, $lang)
     }
     else
         return $date;
+}
+
+function map_str($str, $char)
+{
+    if (strlen($str) > $char)
+        return mb_substr($str, 0, $char).'...';
+    else
+        return mb_substr($str, 0, $char);
 }
 ?>

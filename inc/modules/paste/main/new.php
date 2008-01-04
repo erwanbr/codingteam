@@ -33,12 +33,13 @@ if (is_string($paste_form_error))
 
 if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
 {
-    $req = $this->ct_db->select('notepad', array('id' => $this->page[4]), 'title, language, source', 'LIMIT 1');
-    if (count($req))
+    $paste = getClass('paste', $this->ct_db);
+    $object = $paste->load_by_id($this->page[4]);
+    if ($object)
     {
-        $pid_form_title = 'Re: '.htmlspecialchars($req[0]['title']);
-        $pid_form_language = $req[0]['language'];
-        $pid_form_source = $req[0]['source'];
+        $pid_form_title = 'Re: '.htmlspecialchars($paste->getTitle());
+        $pid_form_language = $paste->getLanguage();
+        $pid_form_source = $paste->getSource();
     }
     elseif (isset($this->page[4]))
         exit(_('Error: paste not found.'));
@@ -53,7 +54,7 @@ elseif (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
     echo $this->page[4];
 echo '" />'."\n";
 
-echo '<div class="contentright">'."\n";
+echo '<div style="float: right;margin-right: 50px;width: 210px;">'."\n";
 if (!$this->ct_session->isLogged())
 {
     if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))

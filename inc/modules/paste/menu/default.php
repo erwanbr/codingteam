@@ -22,17 +22,21 @@ echo '<div id="menu">';
 echo '<div class="submenu">';
 echo _('Last entries:').'<br />';
 
-$req4 = $this->ct_db->select('notepad', FALSE, 'title, id', 'ORDER BY id DESC LIMIT 5');
-$i = 0;
-while ($i < count($req4))
-{
-    echo '<a href="'.$this->lang.'/paste/show/'.$req4[$i]['id'].'">
-            <span class="element element1">'.map_str(htmlspecialchars($req4[$i]['title']), 24).'</span></a>';
-    
-    $i++;
-}
-if ($i == 0)
+$paste = getClass('paste', $this->ct_db);
+$list = $paste->getLastPaste(5);
+
+if (!$list)
     echo '<i>'._('Not yet.').'</i>';
+else
+{
+    $i = 0;
+    while ($i < count($list))
+    {
+        echo '<a href="'.$this->lang.'/paste/show/'.$list[$i]['id'].'">
+                <span class="element element1">'.map_str(htmlspecialchars($list[$i]['title']), 24).'</span></a>';
+        $i ++;
+    }
+}
 
 echo '<div class="hr">&nbsp;</div>';
 echo '<a href="'.$this->lang.'/paste/new">
@@ -40,12 +44,4 @@ echo '<a href="'.$this->lang.'/paste/new">
 
 echo '</div>';
 echo '</div>';
-
-function map_str($str, $char)
-{
-    if (strlen($str) > $char)
-        return mb_substr($str, 0, $char).'...';
-    else
-        return mb_substr($str, 0, $char);
-}
 ?>

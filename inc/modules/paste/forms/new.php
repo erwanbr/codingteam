@@ -115,20 +115,19 @@ if (count($_POST))
             $pid = 0;
 
         // Insert in the database
-        $insert = $this->ct_db->insert('notepad', array('pid' => $pid,
-                                                        'title' => $paste_form_title,
-                                                        'registered_id' => $registered_id,
-                                                        'unregistered_nick' => $unregistered_nick,
-                                                        'author_ip' => $_SESSION['ip'],
-                                                        'language' => $paste_form_language,
-                                                        'source' => $paste_form_code,
-                                                        'code' => $code_colorized,
-                                                        'time' => $paste_form_time,
-                                                        'date' => date('Y-m-d H:i:s')
-                                                        ));
+        $paste = getClass('paste', $this->ct_db);
+        $id = $paste->addPaste(array('pid' => $pid,
+                                     'title' => $paste_form_title,
+                                     'registered_id' => $registered_id,
+                                     'unregistered_nick' => $unregistered_nick,
+                                     'language' => $paste_form_language,
+                                     'source' => $paste_form_code,
+                                     'code' => $code_colorized,
+                                     'time' => $paste_form_time,
+                                    ));
 
         global $baseurl;
-        Header('Location: '.$baseurl.$this->lang.'/paste/show/'.$insert);
+        Header('Location: '.$baseurl.$this->lang.'/paste/show/'.$id);
     }
 }
 ?>

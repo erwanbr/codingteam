@@ -24,25 +24,26 @@ class Data {
     function __construct($tag, $db)
     {
 
-        if (!array_key_exists(1, $tag))
+        if (!array_key_exists(4, $tag) || !is_numeric($tag[4]))
             exit('Error.');
 
-        $id = $tag[1];
-
-        $req = $db->select('notepad', array('id' => $id), '*', 'LIMIT 1');
-        if (count($req))
+        $paste = getClass('paste', $db);
+        $paste->load_by_id($tag[4]);
+        
+        $id = $paste->getId();
+        $source = $paste->getSource();        
+        
+        if (!$paste)
+            exit(_('Error: paste not found.'));
+        else
         {
             Header('Content-type: text/plain');
             Header('Content-Type: application/force-download');
-			Header('Content-Disposition: attachment; filename="'.$req[0]['id'].'.txt"');
+			Header('Content-Disposition: attachment; filename="'.$id.'.txt"');
     
-            echo $req[0]['source'];
+            echo $source;
             exit();
         }
-        else
-            exit(_('Error: paste not found.'));
-   
     }
-
 }
 ?>

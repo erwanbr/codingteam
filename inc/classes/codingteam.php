@@ -84,6 +84,10 @@ class CodingTeam
                 array_push($langar2, mb_substr($cdl, 0, 2));
             }
 
+        // Sort langs alphabetically
+        sort($langar1);
+        sort($langar2);
+
         // Define the language
         if (in_array($pagetag[1], $langar2))
         {
