@@ -39,8 +39,7 @@ if (count($_POST) == 2)
     if ($user)
     {
         $key = $user->getKeyid();
-        $text = sprintf(_('This is your personnal key for the step 2 of password recovering (please check this string length is 42 characters):'.
-        "\n".'%s'), $key);
+        $text = sprintf(_('This is your personnal key (42 characters) for the step 2 of password recovering:'."\n".'%s'), $key);
         $mail = sendmail(_('Recovering password: your key'), $text, $user->getEmail());
         if (!$mail)
             $password_form_error = _('Mail cannot be sended!');

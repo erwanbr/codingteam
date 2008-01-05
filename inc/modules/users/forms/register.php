@@ -71,15 +71,6 @@ elseif (count($_POST) == 11)
     $register_form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
     $register_form_signature = $this->ct_db->cleanentry($_POST['signature'], FALSE);
 
-    // Check if there are already an user
-    $req = $this->ct_db->select('users', array('nickname' => $register_form_nickname), 'nickname');
-    if (count($req))
-        $register_form_error = _('This nickname is owned by someone else.');
-
-    $req = $this->ct_db->select('users', array('email' => $register_form_mail), 'email');
-    if (count($req))
-        $register_form_error = _('This email is owned by someone else.');
-
     // No special chars in the nickname
     if (!ereg("^[0-9A-Za-z]+$", $register_form_nickname))
         $register_form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
@@ -92,6 +83,15 @@ elseif (count($_POST) == 11)
     if (empty($register_form_nickname) OR empty($register_form_password1) OR empty($register_form_password2)
         OR empty($register_form_mail) OR empty($register_form_name) OR empty($register_form_surname))
             $register_form_error = _('Nickname, passwords, mail, name and surname fields are required to proceed the account creation.');
+
+    // Check if there are already an user
+    $user = getUser($register_form_nickname, $this->ct_db, 'nickname');
+    if ($user)
+        $register_form_error = _('This nickname is owned by someone else.');
+
+    $user = getUser($register_form_mail, $this->ct_db, 'email');
+    if ($user)
+        $register_form_error = _('This email is owned by someone else.');
 
     // Avatars
     if (!in_array($_POST['avatar'], array('jabber', 'upload', 'no')))
@@ -140,35 +140,27 @@ elseif (count($_POST) == 11)
 
      // Generate an unique ID for the new user
      $hash = generateUniqueID();
-     while(count($this->ct_db->select('users', array('keyid' => $hash), 'keyid')))
+     while(getUser($hash, $this->ct_db, 'keyid'))
          $hash = generateUniqueID();
 
     if (!$register_form_error)
     {
-        if (count($this->ct_db->select('users', FALSE)) == 0)
+        $user = getClass('user', $this->ct_db);
+        $numb = $user->getUsersNumber();
+        if ($numb == 0)
             $level = 'administrator';
         else
             $level = 'member';    
-    
-        // Add this account to the database
-        $insert = $this->ct_db->insert('users', array('nickname' => $register_form_nickname,
-                                                     'password' => sha1($register_form_password1),
-                                                     'surname' => $register_form_surname,
-                                                     'name' => $register_form_name,
-                                                     'date' => date('Y-m-d H:i:s'),
-                                                     'email' => $register_form_mail,
-                                                     'jid' => $register_form_jabberid,
-                                                     'url' => $register_form_website,
-                                                     'avatar' => $register_form_avatar,
-                                                     'signature' => $register_form_signature,
-                                                     'level' => $level,
-                                                     'keyid' => $hash
-                                                     ));
-                
-        // Log in and redirect
-        $this->ct_session->login($register_form_nickname, $register_form_password1, 0);
-        global $baseurl;
-        Header('Location: '.$baseurl.$this->lang.'/index');
+
+        if ($user->addUser($register_form_nickname, $register_form_password1, $register_form_surname, $register_form_name,
+        $register_form_mail, $register_form_jabberid, $register_form_website, $register_form_avatar,
+        $register_form_signature, $level, $hash))
+        {
+            // Log in and redirect
+            $this->ct_session->login($register_form_nickname, $register_form_password1, 0);
+            global $baseurl;
+            Header('Location: '.$baseurl.$this->lang.'/index');
+        }
     }
 
 }

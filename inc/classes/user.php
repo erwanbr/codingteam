@@ -27,6 +27,29 @@ class User {
         $this->db = $db;
     }
 
+    function getUsersNumber()
+    {
+        return count($this->db->select('users', FALSE));
+    }
+
+    function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar, $signature,
+    $level, $hash)
+    {
+        return $this->db->insert('users', array('nickname' => $nickname,
+                                                'password' => sha1($password),
+                                                'surname' => $surname,
+                                                'name' => $name,
+                                                'date' => date('Y-m-d H:i:s'),
+                                                'email' => $mail,
+                                                'jid' => $jabberid,
+                                                'url' => $website,
+                                                'avatar' => $avatar,
+                                                'signature' => $signature,
+                                                'level' => $level,
+                                                'keyid' => $hash
+                                               ));
+    }
+
     function load($id, $where)
     {
         if (isset($this->loaded))
@@ -84,10 +107,52 @@ class User {
             return $this->nickname;
     }
 
+    function getSurname()
+    {
+        if ($this->loaded)
+            return $this->surname;
+    }
+
+    function getName()
+    {
+        if ($this->loaded)
+            return $this->name;
+    }
+
+    function getDate()
+    {
+        if ($this->loaded)
+            return $this->date;
+    }
+
     function getEmail()
     {
         if ($this->loaded)
             return $this->email;
+    }
+
+    function getJid()
+    {
+        if ($this->loaded)
+            return $this->jid;
+    }
+
+    function getUrl()
+    {
+        if ($this->loaded)
+            return $this->url;
+    }
+
+    function getAvatar()
+    {
+        if ($this->loaded)
+            return $this->avatar;
+    }
+
+    function getSignature()
+    {
+        if ($this->loaded)
+            return $this->signature;
     }
 
     function getLevel()
