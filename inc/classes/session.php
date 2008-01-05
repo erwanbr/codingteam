@@ -78,15 +78,23 @@ class Session
             }
             
             // Check if the user exist
-            $req = $this->ct_db->select('user', array('id' => $cookiea, 'keyid' => $cookieb), 'keyid, id, level', 'LIMIT 1');
-            if (count($req) == 1)
+            $user = getUser($cookieb, $this->ct_db, 'keyid');
+            if ($user)
             {
-                if ($req[0]['level'] == 'banned')
-                    $this->error->displayError(_('Banned member cannot log in.'), 0);
+                if ($user->getId() == $cookiea)
+                {
+                    if ($user->getLevel() == 'banned')
+                        $this->error->displayError(_('Banned member cannot log in.'), 0);
+                    else
+                    {
+                        $_SESSION['id'] = $user->getId();
+                        $_SESSION['keyid'] = $user->getKeyid();
+                    }
+                }
                 else
                 {
-                    $_SESSION['id'] = $req[0]['id'];
-                    $_SESSION['keyid'] = $req[0]['keyid'];
+                    $this->unsetcookie('ctcookieautoc');
+                    exit('Error.');
                 }
             }
             else
@@ -107,26 +115,31 @@ class Session
     {
         $hash = sha1($pass);
 
-        $req = $this->ct_db->select('user', array('nickname' => $nick, 'password' => $hash), 'keyid, nickname, level, id', 'LIMIT 1');
-        $nb = count($req);
-        
-        if ($nb == 0)
-            $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your nickname and password (case-sensitive).'), '<br />'), 0);
-        elseif ($nb == 1)
-            if ($req[0]['level'] == 'banned')
-                $this->error->displayError(_('Banned member cannot log in.'), 0);
-            else
+        $user = getUser($nick, $this->ct_db, 'nickname');
+        if ($user)
+        {
+            if ($user->getPassword() == $hash)
             {
-                $_SESSION['id'] = $req[0]['id'];
-                $_SESSION['keyid'] = $req[0]['keyid'];
-            }
+                if ($user->getLevel() == 'banned')
+                    $this->error->displayError(_('Banned member cannot log in.'), 0);
+                else
+                {
+                    $_SESSION['id'] = $user->getId();
+                    $_SESSION['keyid'] = $user->getKeyid();
 
-        if (!$autoconnect)
-            if (!isset($_COOKIE['ctcookieautoc']))
-            {
-                $data = $req[0]['id'].'-'.$req[0]['keyid'];
-                setcookie('ctcookieautoc', $data, time() + 365 * 24 * 60 * 60, '/');   
+                    if (!$autoconnect)
+                        if (!isset($_COOKIE['ctcookieautoc']))
+                        {
+                            $data = $user->getId().'-'.$user->getKeyid();
+                            setcookie('ctcookieautoc', $data, time() + 365 * 24 * 60 * 60, '/');   
+                        }
+                }
             }
+            else
+                $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your password (case-sensitive).'), '<br />'), 0);
+        }
+        else
+            $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your nickname (case-sensitive).'), '<br />'), 0);
     }
     
     function isLogged()
@@ -136,9 +149,12 @@ class Session
             return FALSE;
         else
         {
-            $req = $this->ct_db->select('user', array('id' => $_SESSION['id'], 'keyid' => $_SESSION['keyid']), 'keyid, id', 'LIMIT 1');
-            if (count($req) == 1)
-                return TRUE;
+            $user = getUser($_SESSION['keyid'], $this->ct_db, 'keyid');
+            if ($user)
+                if ($user->getId() == $_SESSION['id'])
+                    return TRUE;
+                else
+                    return FALSE;
             else
                 return FALSE;
         }

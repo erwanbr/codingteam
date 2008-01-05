@@ -22,7 +22,7 @@ echo '<div id="menu">';
 echo '<div class="submenu">';
 echo _('Last entries:').'<br />';
 
-$paste = getClass('paste', $this->ct_db);
+$paste = getClass('paste', $this->ct_db, FALSE);
 $list = $paste->getLastPaste(5);
 
 if (!$list)

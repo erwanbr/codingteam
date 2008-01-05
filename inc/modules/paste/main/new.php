@@ -33,7 +33,7 @@ if (is_string($paste_form_error))
 
 if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
 {
-    $paste = getClass('paste', $this->ct_db);
+    $paste = getClass('paste', $this->ct_db, FALSE);
     $object = $paste->load_by_id($this->page[4]);
     if ($object)
     {

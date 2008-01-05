@@ -32,7 +32,7 @@ global $register_form_surname;
 global $register_form_signature;
 
 if (is_string($register_form_error))
-    echo '<div class="errorbox">'.$register_form_error.'</div>';
+    echo '<div class="box error">'.$register_form_error.'</div>';
 
 
 echo '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">

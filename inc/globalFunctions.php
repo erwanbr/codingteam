@@ -80,20 +80,30 @@ function getURLbyTags($tag)
     return mb_substr($ret, 0, -1);
 }
 
-function getUser($id, $db)
+function getUser($id, $db, $loadby=FALSE)
 {
     global $basedir;
     require_once($basedir.'/inc/classes/user.php');    
     $user = new User($db);
 
-    $user->load_by_id($id);
-    return $user;
+    if (!$loadby)
+        $ldu = $user->load($id, 'id');
+    else
+        $ldu = $user->load($id, $loadby);
+    
+    if ($ldu)
+        return $user;
+    else
+        return FALSE;
 }
 
-function getClass($class, $db)
+function getClass($class, $db, $base=TRUE)
 {
     global $basedir;
-    $file = $basedir.'/inc/classes/'.$class.'.php';
+    if ($base)
+        $file = $basedir.'/inc/classes/'.$class.'.php';
+    else
+        $file = $basedir.'/inc/modules/'.$class.'/'.$class.'.class.php';
 
     if (!file_exists($file))
         exit('Error.');
@@ -152,5 +162,21 @@ function map_str($str, $char)
         return mb_substr($str, 0, $char).'...';
     else
         return mb_substr($str, 0, $char);
+}
+
+function sendmail($subject, $text, $to)
+{
+    global $mailfrom;
+    $text_ = wordwrap($text, 70);
+    $headers = 'From: '.$mailfrom."\r\n".
+    'Reply-To: '.$mailfrom."\r\n".
+    'X-Mailer: PHP/'.phpversion()."\r\n".
+    'MIME-Version: 1.0'."\r\n".
+    'Content-type: text/plain; charset=utf-8'."\r\n";
+
+    if (mail($to, $subject, $text_, $headers))
+        return TRUE;
+    else
+        return FALSE;
 }
 ?>

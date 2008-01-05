@@ -27,7 +27,7 @@ class Data {
         if (!array_key_exists(4, $tag) || !is_numeric($tag[4]))
             exit('Error.');
 
-        $paste = getClass('paste', $db);
+        $paste = getClass('paste', $db, FALSE);
         $paste->load_by_id($tag[4]);
         
         $id = $paste->getId();

@@ -23,7 +23,7 @@ if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
 
 $id = $this->page[4];
 
-$paste = getClass('paste', $this->ct_db);
+$paste = getClass('paste', $this->ct_db, FALSE);
 $object = $paste->load_by_id($id);
 
 if ($object)

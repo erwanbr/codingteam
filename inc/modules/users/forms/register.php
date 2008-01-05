@@ -72,9 +72,13 @@ elseif (count($_POST) == 11)
     $register_form_signature = $this->ct_db->cleanentry($_POST['signature'], FALSE);
 
     // Check if there are already an user
-    $req = $this->ct_db->select('user', array('nickname' => $register_form_nickname), 'nickname');
+    $req = $this->ct_db->select('users', array('nickname' => $register_form_nickname), 'nickname');
     if (count($req))
         $register_form_error = _('This nickname is owned by someone else.');
+
+    $req = $this->ct_db->select('users', array('email' => $register_form_mail), 'email');
+    if (count($req))
+        $register_form_error = _('This email is owned by someone else.');
 
     // No special chars in the nickname
     if (!ereg("^[0-9A-Za-z]+$", $register_form_nickname))
@@ -136,18 +140,18 @@ elseif (count($_POST) == 11)
 
      // Generate an unique ID for the new user
      $hash = generateUniqueID();
-     while(count($this->ct_db->select('user', array('keyid' => $hash), 'keyid')))
+     while(count($this->ct_db->select('users', array('keyid' => $hash), 'keyid')))
          $hash = generateUniqueID();
 
     if (!$register_form_error)
     {
-        if (count($this->ct_db->select('user', FALSE)) == 0)
+        if (count($this->ct_db->select('users', FALSE)) == 0)
             $level = 'administrator';
         else
             $level = 'member';    
     
         // Add this account to the database
-        $insert = $this->ct_db->insert('user', array('nickname' => $register_form_nickname,
+        $insert = $this->ct_db->insert('users', array('nickname' => $register_form_nickname,
                                                      'password' => sha1($register_form_password1),
                                                      'surname' => $register_form_surname,
                                                      'name' => $register_form_name,

@@ -101,6 +101,7 @@ if (count($_POST))
     <server>
         <local>".$_POST['sl']."</local>
         <domain>".$_POST['sd']."</domain>
+        <mailfrom>".$_POST['mf']."</mailfrom>
     </server>
 </codingteam>";
 
@@ -167,6 +168,7 @@ else
         <p><b>» Server configuration</b></p>
         <p><input type="text" name="sl" value="http://127.0.0.1/" />Local: </p>
         <p><input type="text" name="sd" />Domain: </p>
+        <p><input type="text" name="mf" value="mail@domain.net" />`From` header in mail: </p>
         <p>&nbsp;</p>
         <p><input type="submit" value="Proceed to installation »»" /><i>All fields are required.</i></p>
         </form>';

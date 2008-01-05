@@ -28,6 +28,36 @@ class Paste {
         $this->db = $db;
     }
 
+    function getAllPaste()
+    {
+        $req = $this->db->select('notepad', FALSE, 'id, time, date');
+        $i = 0;
+        while ($i < count($req))
+        {
+            $paste_list[$i] = array('id' => $req[$i]['id'],
+                                    'time' => $req[$i]['time'],
+                                    'date' => $req[$i]['date']
+                                   );
+            $i++;
+        }
+        if ($i == 0)
+            return FALSE;
+        else
+            return $paste_list;
+    }
+
+    function removePaste($id)
+    {
+        $this->db->delete('notepad', array('id' => $id));
+        $req = $this->db->select('notepad', array('pid' => $id), 'id');
+        $i = 0;
+        while ($i < count($req))
+        {
+            $this->db->delete('notepad', array('id' => $req[$i]['id']));
+            $i++;
+        }
+    }
+
     function getLastPaste($paste_number)
     {
         $req = $this->db->select('notepad', FALSE, 'title, id', 'ORDER BY id DESC LIMIT '.$paste_number);

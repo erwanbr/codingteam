@@ -37,26 +37,27 @@ CREATE TABLE IF NOT EXISTS `notepad` (
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 -- 
--- user
+-- users
 -- 
 
-CREATE TABLE `user` (
+CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL auto_increment,
-  `nickname` varchar(30) NOT NULL,
-  `password` varchar(40) NOT NULL,
-  `surname` tinytext NOT NULL,
-  `name` tinytext NOT NULL,
+  `nickname` varchar(30) collate utf8_bin NOT NULL,
+  `password` varchar(40) collate utf8_bin NOT NULL,
+  `surname` tinytext collate utf8_bin NOT NULL,
+  `name` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
-  `email` tinytext NOT NULL,
-  `jid` tinytext NOT NULL,
-  `url` tinytext NOT NULL,
-  `avatar` tinytext NOT NULL,
-  `signature` text NOT NULL,
-  `level` enum('administrator', 'moderator', 'member', 'banned') NOT NULL,
-  `keyid` varchar(42) NOT NULL,
+  `email` tinytext collate utf8_bin NOT NULL,
+  `jid` tinytext collate utf8_bin NOT NULL,
+  `url` tinytext collate utf8_bin NOT NULL,
+  `avatar` tinytext collate utf8_bin NOT NULL,
+  `signature` text collate utf8_bin NOT NULL,
+  `level` enum('administrator','moderator','member','banned') collate utf8_bin NOT NULL,
+  `keyid` varchar(42) collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
-  UNIQUE KEY `uninc1` (`keyid`)
+  UNIQUE KEY `uninc1` (`keyid`),
+  UNIQUE KEY `uninc2` (`email`(333))
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --

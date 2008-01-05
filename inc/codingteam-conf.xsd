@@ -31,6 +31,7 @@
                         <xs:sequence>
                             <xs:element name='local' type='xs:string'/>
                             <xs:element name='domain' type='xs:string'/>
+                            <xs:element name='mailfrom' type='xs:string'/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

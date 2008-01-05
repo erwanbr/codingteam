@@ -36,6 +36,8 @@ class Module {
     {
         if (!empty($_POST['register_']))
             require('forms/register.php');
+        elseif (!empty($_POST['password_']))
+            require('forms/password.php');
     }
 
     function getPageData()

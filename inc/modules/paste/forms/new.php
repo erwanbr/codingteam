@@ -115,7 +115,7 @@ if (count($_POST))
             $pid = 0;
 
         // Insert in the database
-        $paste = getClass('paste', $this->ct_db);
+        $paste = getClass('paste', $this->ct_db, FALSE);
         $id = $paste->addPaste(array('pid' => $pid,
                                      'title' => $paste_form_title,
                                      'registered_id' => $registered_id,

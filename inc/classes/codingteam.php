@@ -25,7 +25,7 @@ class CodingTeam
     protected $jabber_server, $jabber_username, $jabber_password, $jabber_nickname, $jabber_resource,
     $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $server_local, $server_domain,
     $omnipresence_url, $omnipresence_jid;
-    public $basedir, $ct_get_uri, $baseurl;
+    public $basedir, $ct_get_uri, $baseurl, $mailfrom;
 
     function __construct($basedir)
     {
@@ -54,6 +54,11 @@ class CodingTeam
         $this->mysql_password = $xml->mysql->password;
         $this->server_local = $xml->server->local;
         $this->server_domain = $xml->server->domain;
+        $this->server_mailfrom = $xml->server->mailfrom;
+
+        // `From` headers for mail
+        global $mailfrom;
+        $mailfrom = $this->server_mailfrom;
 
         // Automatically select the base url
         global $baseurl;

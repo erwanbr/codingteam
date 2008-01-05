@@ -27,13 +27,13 @@ class User {
         $this->db = $db;
     }
 
-    function load_by_id($id)
+    function load($id, $where)
     {
         if (isset($this->loaded))
             return TRUE;
         else
         {
-            $req = $this->db->select('user', array('id' => $id), '*', 'LIMIT 1');            
+            $req = $this->db->select('users', array($where => $id), '*', 'LIMIT 1');            
             if (count($req) == 1)
             {
                 $user = $req[0];
@@ -63,13 +63,19 @@ class User {
     function removeUser()
     {
         if (isset($this->id))
-            $this->db->delete('user', array('id' => $this->id));
+            $this->db->delete('users', array('id' => $this->id));
     }
 
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->db->update('user', array($field => $value), array('id' => $this->id));
+            $this->db->update('users', array($field => $value), array('id' => $this->id));
+    }
+
+    function getId()
+    {
+        if ($this->loaded)
+            return $this->id;
     }
 
     function getNickname()
@@ -78,11 +84,28 @@ class User {
             return $this->nickname;
     }
 
+    function getEmail()
+    {
+        if ($this->loaded)
+            return $this->email;
+    }
+
     function getLevel()
     {
         if ($this->loaded)
             return $this->level;
     }
 
+    function getPassword()
+    {
+        if ($this->loaded)
+            return $this->password;
+    }
+
+    function getKeyid()
+    {
+        if ($this->loaded)
+            return $this->keyid;
+    }
 }
 ?>

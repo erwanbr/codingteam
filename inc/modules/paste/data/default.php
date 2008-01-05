@@ -24,27 +24,31 @@ class Data {
     
     function __construct($tag, $db)
     {
-
         // Delete post
-        $req5 = $db->select('notepad', FALSE, 'date, time, id');
-        $i = 0;
-        while ($i < count($req5))
-        {
-            $date_a = explode('-', mb_substr($req5[$i]['date'], 0, 10));
-            $date_b = explode(':', mb_substr($req5[$i]['date'], 11, 19));
-        
-            $date_src = mktime();
-            $date_post = mktime($date_b[0], $date_b[1], $date_b[2], $date_a[1], $date_a[2], $date_a[0]);
-            
-            $result = $date_src - $date_post;
-            $days = (int)$result / (60 * 60 * 24);
-            
-            if ($req5[$i]['time'] == 'd' AND $days > 1)
-                $this->delete_post($req5[$i]['id'], $db);
-            elseif ($req5[$i]['time'] == 'm' AND $days > 30)
-                $this->delete_post($req5[$i]['id'], $db);
+        $paste = getClass('paste', $db, FALSE);
+        $list = $paste->getAllPaste();
 
-            $i++;
+        if ($list)
+        {
+            $i = 0;
+            while ($i < count($list))
+            {
+                $date_a = explode('-', mb_substr($list[$i]['date'], 0, 10));
+                $date_b = explode(':', mb_substr($list[$i]['date'], 11, 19));
+        
+                $date_src = mktime();
+                $date_post = mktime($date_b[0], $date_b[1], $date_b[2], $date_a[1], $date_a[2], $date_a[0]);
+            
+                $result = $date_src - $date_post;
+                $days = (int)$result / (60 * 60 * 24);
+            
+                if ($list[$i]['time'] == 'd' AND $days > 1)
+                    $paste->removePaste($list[$i]['id']);
+                elseif ($list[$i]['time'] == 'm' AND $days > 30)
+                    $paste->removePaste($list[$i]['id']);
+
+                $i ++;
+            }
         }
 
         // Set the displayed name of the module
@@ -54,18 +58,6 @@ class Data {
         ob_start();
         echo '';
         $this->meta = ob_get_clean(); 
-    }
-
-    function delete_post($id, $db_)
-    {
-        $db_->delete('notepad', array('id' => $id));
-        $req6 = $db_->select('notepad', array('pid' => $id), 'id');
-        $i = 0;
-        while ($i < count($req6))
-        {
-            $db_->delete('notepad', array('id' => $req6[$i]['id']));
-            $i++;
-        }
     }
 }
 ?>
