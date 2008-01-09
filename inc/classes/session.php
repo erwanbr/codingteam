@@ -36,6 +36,8 @@ class Session
         $_SESSION['ip'] = $ip;
         if (empty($_SESSION['alea']))
             $_SESSION['alea'] = rand(42, 1337);
+        if (empty($_SESSION['captcha']))
+            $_SESSION['captcha'] = generateUniqueID(FALSE);
 
         // Auto log in registered user if the cookie exist
         if(isset($_COOKIE['ctcookieautoc']))

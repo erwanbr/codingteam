@@ -82,7 +82,10 @@ class mysql
             }
             $query .=')';
             $rs = $this->dbclass->prepare($query);
-    
+
+            foreach (array_values($data) as $key => $value)
+                $key = $this->dbclass->quote($value);
+
             if($rs->execute(array_values($data)))
                 return $this->dbclass->lastInsertId();
             else {

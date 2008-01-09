@@ -98,7 +98,15 @@ class CodingTeam
         {
             $key = array_search($pagetag[1], $langar2);
             $lang = $langar1[$key];
+            
+            if (empty($pagetag[2]))
+            {
+                Header ('Status: 301 Moved Permanently', false, 301);
+                Header ('Location: '.$baseurl.$pagetag[1].'/index');
+            }
         }
+        elseif ($pagetag[1] == 'api' OR $pagetag[1] == 'rss')
+            $lang = 'en';
         else
         {
             // Organize data
@@ -161,18 +169,10 @@ class CodingTeam
         $ct_session = new Session($ct_db, $error);
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
-        // Attempting to log in
-        $ct_session->autologin();
-
         // Load module
-        if(is_dir($basedir.'/inc/modules/'.$pagetag[2]))
-        {
-            require($basedir.'/inc/classes/template.php');
-            $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                    $baseurl, $langar2, $error);
-        }
-        else
-            die(_('Fatal error: requested module doesn\'t exist.'));
+        require($basedir.'/inc/classes/template.php');
+        $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
+                                $baseurl, $langar2, $error);
     }
 }
 ?>

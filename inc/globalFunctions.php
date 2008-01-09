@@ -29,9 +29,13 @@ function generateCaptcha()
     return array($n1, $n2, $n3);
 }
 
-function generateUniqueID()
+function generateUniqueID($ascii=TRUE)
 {
-    $hash_str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+    if ($ascii)
+        $hash_str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+    else
+        $hash_str = 'abcdefghijkmnopqrstuvwxyz023456789';
+
     $hash_nb = 42;
     $hash = '';
     for($i=1; $i<=$hash_nb; $i++)
@@ -42,33 +46,6 @@ function generateUniqueID()
     }
 
     return $hash;
-}
-
-function setdynamicvalues($type, $module, $page)
-{
-    // List files
-    $mainviews = array();
-    if ($handle = opendir(dirname(__FILE__).'/modules/'.$module.'/'.$type))
-    {
-        while (false !== ($file = readdir($handle)))
-        {
-            $file_ = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/'.$file;
-            if (is_file($file_))
-                array_push($mainviews, $file_);
-        }
-        closedir($handle);
-    }
-
-    if (empty($page))
-        $file = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/default.php';
-    else
-        $file = dirname(__FILE__).'/modules/'.$module.'/'.$type.'/'.$page.'.php'; 
-
-    // Set the returned file
-    if (in_array($file, $mainviews))
-        return $file;
-    else
-        return FALSE;
 }
 
 function getURLbyTags($tag)
@@ -103,12 +80,17 @@ function getClass($class, $db, $base=TRUE)
     if ($base)
         $file = $basedir.'/inc/classes/'.$class.'.php';
     else
-        $file = $basedir.'/inc/modules/'.$class.'/'.$class.'.class.php';
+    {
+        $grep = explode('.', $class);
+        $module = $grep[0];
+        $class = $grep[1];
+        $file = $basedir.'/inc/modules/'.$module.'/'.$class.'.php';
+    }
 
     if (!file_exists($file))
         exit('Error.');
     else
-    {        
+    {
         require_once($file);
         $classname = ucfirst($class);
         $object = new $classname($db);

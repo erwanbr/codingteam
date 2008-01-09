@@ -18,62 +18,150 @@
 #
 # ***** END LICENSE BLOCK *****
 
-global $basedir;
-global $tou_form_previsualise;
-global $tou_form_finalize;
-global $tou_form_error;
-global $tou_form_title;
-global $tou_form_text;
+class View {
+    private $session, $db, $page, $error;
+    public $is_cachable, $metatags, $maincontent;
+    
+    function __construct($session, $db, $page, $error)
+    {
+        // Variables
+        $this->ct_session = $session;
+        $this->ct_db = $db;
+        $this->page = $page;
+        $this->error = $error;
+        $this->lang = $this->page[1];
+        
+        $this->maincontent = '';
+        
+        // Cache activation
+        $this->is_cachable = FALSE;
 
-require_once($basedir.'/inc/classes/textview.php');    
-$textview = new TextView();
+        // Meta tags
+        $this->metatags = array('title'       => _('Terms of use - Users - Administration'),
+                                'rss'         => '',
+                                'description' => '',
+                                'keywords'    => ''
+                               );
 
-require_once($basedir.'/inc/classes/texts.php');    
-$texts = new Texts($this->ct_db);
+        // Only admins
+        if ($session->isLogged())
+        {
+            $user = getUser($_SESSION['id'], $db);
+            $level = $user->getLevel();
 
-$txtval = $texts->get('tou');
+            if ($level == 'administrator')
+                $this->authorized = $level;
+            else
+                $error->displayError('401 Unauthorized.', 0);
+        }
+        else
+            $error->displayError('401 Unauthorized.', 0);
+    }
 
-if (is_string($tou_form_previsualise))
-    $txt = $textview->verifyText($tou_form_previsualise);
-    if ($txt == $tou_form_previsualise and !empty($txt))
-        echo '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->colorizeCode($txt).'</div>';
+    function treatForms()
+    {
+        if (count($_POST))
+        {
+            global $basedir;
 
-if (is_string($tou_form_finalize))
-    echo '<div class="box info">'.$tou_form_finalize.'</div>';
+            // Others variables
+            $user = getUser($_SESSION['id'], $this->ct_db);
+            $this->form_nickname = $user->getNickname();
+            $this->form_date = date('Y-m-d H:i:s');
+    
+            // Start error handler
+            $this->form_error = 0;
+            $this->form_finalize = 0;
 
-if (is_string($tou_form_error))
-    echo '<div class="box error">'.$tou_form_error.'</div>';
+            // Clean POST values
+            foreach ($_POST as $key => $value)
+                if (!is_scalar($value))
+                    exit('Error.');
+
+            //Retrieve $_POST datas
+            $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
+            $this->form_text = $this->ct_db->cleanentry($_POST['text'], TRUE);
+
+            if (empty($this->form_title) OR empty($this->form_text))
+                $this->form_error = _('You need to write a title and a text for this document.');
+
+            require($basedir.'/inc/classes/textview.php');    
+            $textview = new TextView();
+            $txt = $textview->verifyText($this->form_text);
+            if ($txt != $this->form_text)
+                $this->form_error = _('You tried to use (X)HTML tags that are not allowed.');
+
+            if (!$this->form_error)
+            {
+                if (isset($_POST['previsualise']))
+                    $this->form_previsualise = $this->form_text;
+                else
+                {
+                    require($basedir.'/inc/classes/texts.php');    
+                    $texts = new Texts($this->ct_db);
+                    $texts->update('tou', $this->form_title, $this->form_text, $this->form_nickname, $this->form_date);
+    
+                    $this->form_finalize = sprintf(_('<b>%s</b> has been updated.'), $this->form_title);
+                }
+            }
+        }
+    }
+
+    function showPage()
+    {
+        global $basedir;
+
+        require_once($basedir.'/inc/classes/textview.php');    
+        $textview = new TextView();
+
+        require_once($basedir.'/inc/classes/texts.php');    
+        $texts = new Texts($this->ct_db);
+
+        $txtval = $texts->get('tou');
+
+        if (is_string($this->form_previsualise))
+            $txt = $textview->verifyText($this->form_previsualise);
+            if ($txt == $this->form_previsualise and !empty($txt))
+                $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->colorizeCode($txt).'</div>';
+
+        if (is_string($this->form_finalize))
+            $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';
+
+        if (is_string($this->form_error))
+            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
 
-echo '<form action="'.getURLbyTags($this->page).'" method="post" id="form">
-      <input type="hidden" name="adminmodule" value="users" />
-      <input type="hidden" name="formid" value="tou" />
-      
-      <strong>'._('Document title:').'</strong><br />
-      <input type="text" style="width:200px;" maxlength="255" name="title" value="';
-if (!empty($tou_form_title))
-    echo htmlspecialchars($tou_form_title);
-elseif (!empty($txtval['title']))
-    echo $txtval['title'];
-else
-    echo _('Terms of Use');
-echo '" /><br /><br />'."\n";
+        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">
+              <input type="hidden" name="adminmodule" value="users" />
+              <input type="hidden" name="formid" value="tou" />
+              
+              <strong>'._('Document title:').'</strong><br />
+              <input type="text" style="width:200px;" maxlength="255" name="title" value="';
+        if (!empty($this->form_title))
+            $this->maincontent .= htmlspecialchars($this->form_title);
+        elseif (!empty($txtval['title']))
+            $this->maincontent .= $txtval['title'];
+        else
+            $this->maincontent .= _('Terms of Use');
 
-echo '<strong>'._('Content:').'</strong><br />';
-if (!empty($tou_form_text))
-    $value = htmlspecialchars($tou_form_text);
-elseif (!empty($txtval['text']))
-    $value = htmlspecialchars($txtval['text']);
-else
-    $value = '';
+        $this->maincontent .= '" /><br /><br />
+        <strong>'._('Content:').'</strong><br />';
 
-echo $textview->loadView($value);
+        if (!empty($this->form_text))
+            $value = htmlspecialchars($this->form_text);
+        elseif (!empty($txtval['text']))
+            $value = htmlspecialchars($txtval['text']);
+        else
+            $value = '';
+        
+        $this->maincontent .= $textview->loadView($value).
+        '<br /><br />
+        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'._('Previsualise').'" />
+              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'._('Set up').'" />
+              </p>
+              </form>';
 
-echo '<br /><br />'."\n";
-
-echo '<input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'._('Previsualise').'" />
-      <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'._('Set up').'" />
-      </p>
-      </form>';
-
+        return $this->maincontent;
+    }
+}
 ?>

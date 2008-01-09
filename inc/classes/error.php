@@ -90,6 +90,8 @@ class ErrorHandler {
             ob_start();
                 print_r($error[4]);
             $datas = ob_get_clean();
+            
+            global $mailfrom;
 
             $temp['text'] = '<table style="width: 100%;">
                              <tr><td>'._('Bug status:').'</td>
@@ -107,7 +109,7 @@ class ErrorHandler {
                           <p>'._('What to do if you can reproduce this bug.').'</p>
                           <ul class="ul">
                               <li class="li"><strong>'._('Contact your server admin').'</strong><br />
-                              '.sprintf(_('With luck, you can contact him at this address: %s.'), $_SERVER['SERVER_ADMIN']).'</li>
+                              '.sprintf(_('You can contact him at this address: %s.'), $mailfrom).'</li>
                               <li class="li"><strong>'._('Report this bug to upstream').'</strong><br />
                               '.sprintf(_('You can send all datas on this page to the CodingTeam bug tracker at this page: %s.'), '<a href="http://www.codingteam.net/projects/codingteam/bugs">http://www.codingteam.net/projects/codingteam/bugs</a>').'<br />
                               '._('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>

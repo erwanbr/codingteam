@@ -1,0 +1,79 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class View {
+    private $session, $db, $page, $error;
+    public $is_cachable, $metatags, $maincontent;
+    
+    function __construct($session, $db, $page, $error)
+    {
+        // Variables
+        $this->ct_session = $session;
+        $this->ct_db = $db;
+        $this->page = $page;
+        $this->error = $error;
+        $this->lang = $this->page[1];
+        
+        $this->maincontent = '';
+        
+        // Cache activation
+        $this->is_cachable = FALSE;
+
+        // Meta tags
+        $this->metatags = array('title'       => 'Download',
+                                'rss'         => '',
+                                'description' => '',
+                                'keywords'    => ''
+                               );
+
+        // Download
+        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
+        if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
+            exit('Error.');
+
+        $this->paste->load_by_id($this->page[4]);
+        
+        $id = $this->paste->getId();
+        $source = $this->paste->getSource();        
+        
+        if (!$this->paste)
+            exit(_('Error: paste not found.'));
+        else
+        {
+            Header('Content-type: text/plain');
+            Header('Content-Type: application/force-download');
+			Header('Content-Disposition: attachment; filename="'.$id.'.txt"');
+    
+            echo $source;
+            exit();
+        }
+    }
+
+    function treatForms()
+    {
+        return TRUE;
+    }
+
+    function showPage()
+    {
+        return $this->maincontent;
+    }
+}
+?>

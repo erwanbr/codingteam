@@ -16,16 +16,12 @@
         <a href="{tpl:lang}/index"><img src="{tpl:logosimages}ct_logo_both.png" alt="CodingTeam" class="headerimg" /></a>
         <h1>{slogan}</h1>
 
-        <div id="member">
-            {view:head_member}
-        </div>
-        
         <div id="lang">
             {tpl:langlinks}
         </div>
 
-        <div id="search">
-            {view:head_search}
+        <div id="member">
+            {view:head_member}
         </div>
 
         <div id="navcontainer">
@@ -38,6 +34,15 @@
 		    </ul>
         </div>
 
+        <div id="toolbar">
+            <div id="text">
+                {view:toolbarmenu}
+            </div>
+
+            <div id="search">
+                {view:head_search}
+            </div>
+        </div>
     </div>
 
     {view:pagemenu}

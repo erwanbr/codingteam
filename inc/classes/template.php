@@ -37,33 +37,35 @@ class Template {
             if (!empty($value))
                 $this->page[$key] = $value;
 
-        /* if ($this->ct_session->isLogged($this->ct_db)) // WARNING: add a '!' before test for the true return
+        switch ($this->page[1])
         {
-            $cachename = ereg_replace('/', '-', $page);
-            $cachenamefile = $this->basedir.'/public/cache/'.md5($cachename).'.ctcache';
-            if (@filemtime($cachenamefile) < time() - ( 3600 * 24 * 360 ))
-            {
-                ob_start();
-                
-                $this->parse();
-    
-                $cachecontent = ob_get_contents();
-                ob_end_flush();
-                $filec = fopen($cachenamefile, 'w');
-                fwrite($filec, $cachecontent);
-                fclose($filec);
-            }
-            else
-                include ($cachenamefile);
+        case 'api':
+            $this->parseAPI();
+            break;
+        
+        case 'rss':
+            $this->parseRSS();
+            break;
+
+        default:
+            $this->parseXHTML();
+            break;
         }
-        else
-        {
-            $this->parse();
-        }*/
-        $this->parse();
+    }
+
+    function parseAPI ()
+    {
+        require(dirname(__FILE__).'/api.php');
+        new API($this->page, $this->ct_db);
     }
     
-    function parse ()
+    function parseRSS ()
+    {
+        require(dirname(__FILE__).'/rss.php');
+        new RSS($this->page, $this->ct_db);
+    }
+    
+    function parseXHTML ()
     {
         // Load all head modules
         $headmodules = array();
@@ -84,16 +86,33 @@ class Template {
         $temp['tpl:lang'] = $this->page[1];
         $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
-        $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/'.$this->page[2].'.php';
+        if (empty($this->page[3]))
+            $view = 'default';
+        else
+            $view = $this->page[3];
+
+        if ($this->page[2] == 'project')
+            $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[4].'.php';
+        elseif ($this->page[2] == 'admin')
+            if (empty($this->page[3]))
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$view.'.php';
+            else
+                $mod = $this->basedir.'/inc/modules/'.$this->page[3].'/_admin/'.$this->page[4].'.php';
+        else
+            $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$view.'.php';
         if (file_exists($mod))
         {
             require($mod);
-            $view_loaded = new Module($this->ct_session, $this->ct_db, $this->page, $this->error);
-            $view_loaded->treatForms();       
+            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page, $this->error);
+
+            $view_loaded->treatForms();
+            
+            require($this->basedir.'/inc/modules/'.$this->page[2].'/menu.php');
+            $menu = new Menu($this->ct_db, $this->page[1]);
         }
         else
         {
-            exit('No module found.');
+            $this->error->displayError('404 Document not found.', 0);
         }
         
         // Import the .tpl file
@@ -114,36 +133,23 @@ class Template {
         $temp['link_admin'] = _('Administration');
         
         // Set flag for translation
-        ob_start(); 
+        ob_start();
         foreach ($this->langlist as $tag => $value)
-            echo '<a href="'.$value.'/'.mb_substr(getURLbyTags($this->page), 3).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
+            if ($this->page[1] == $value)
+                echo '<img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" class="current" /> ';
+            else
+                echo '<a href="'.$value.'/'.mb_substr(getURLbyTags($this->page), 3).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
         $temp['tpl:langlinks'] = ob_get_clean();
 
         // Highlight current module in the head menu
-        if ($this->page[2] == 'index')
-            $temp['tpl:index'] = 'id="current"';
-        else
-            $temp['tpl:index'] = '';
-
-        if ($this->page[2] == 'projects')
-            $temp['tpl:projects'] = 'id="current"';
-        else
-            $temp['tpl:projects'] = '';
-            
-        if ($this->page[2] == 'forum')
-            $temp['tpl:forum'] = 'id="current"';
-        else
-            $temp['tpl:forum'] = '';
-            
-        if ($this->page[2] == 'jabber')
-            $temp['tpl:jabber'] = 'id="current"';
-        else
-            $temp['tpl:jabber'] = '';
-        
-        if ($this->page[2] == 'paste')
-            $temp['tpl:paste'] = 'id="current"';
-        else
-            $temp['tpl:paste'] = '';        
+        $modules = array('index', 'projects', 'forum', 'jabber', 'paste');
+        foreach ($modules as $mod)
+            if (in_array($this->page[2], $modules) && $this->page[2] == $mod)
+                $temp['tpl:'.$mod] = 'id="current"';
+            elseif (in_array($this->page[2], $modules) && $this->page[2] != $mod)
+                $temp['tpl:'.$mod] = '';
+            else
+                $temp['tpl:index'] = 'id="current"';
 
         // Set global views
         if (array_key_exists('head_member', $head))
@@ -161,19 +167,53 @@ class Template {
         }
         
         // Set page data
-        $view_loaded->getPageData();
-        $temp['title'] = $view_loaded->title;
-        $temp['htmlmeta'] = $view_loaded->meta;
+        $meta = '';
+        foreach ($view_loaded->metatags as $key => $value)
+        {
+            switch ($key)
+            {
+            case 'title':
+                $temp['title'] = $value;
+                break;
 
-        // Set page menu
-        ob_start();
-        $view_loaded->getPageMenu();
-        $temp['view:pagemenu'] = ob_get_clean(); 
+            case 'rss':
+                if (!empty($value))
+                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="'.$this->page[1].'/rss/'.$value.'" />'."\n";
+                break;
+
+            default:
+                if (!empty($value))
+                    $meta .= '<meta name="'.$key.'" content="'.$value.'" />'."\n";
+                break;
+            }
+        }
+        $temp['htmlmeta'] = $meta;
+
+        // Set page toolbar menu
+        $temp['view:toolbarmenu'] = $menu->ToolbarMenu(); 
+        
+        // Set page left menu
+        $temp['view:pagemenu'] = $menu->PageMenu(); 
 
         // Set page content
-        ob_start();
-        $view_loaded->getPageContent();
-        $temp['view:pagecontent'] = ob_get_clean();
+        if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
+        {
+            $cachename = ereg_replace('/', '-', $this->page);
+            $cachenamefile = $this->basedir.'/public/cache/'.sha1(getURLbyTags($this->page));
+            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 360 )) ||
+                 !file_exists($cachenamefile))
+            {
+                $content = $view_loaded->showPage();
+                $filec = fopen($cachenamefile, 'w');
+                fwrite($filec, $content);
+                fclose($filec);
+                $temp['view:pagecontent'] = $content;
+            }
+            else
+                $temp['view:pagecontent'] = file_get_contents($cachenamefile);
+        }
+        else
+            $temp['view:pagecontent'] = $view_loaded->showPage();
 
         // Edit the template
         foreach ($temp as $key => $value)
@@ -186,6 +226,5 @@ class Template {
         // Show the result
         echo $this->tpl_show;
     }
-
 }
 ?>

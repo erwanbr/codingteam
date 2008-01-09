@@ -18,51 +18,222 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Module {
-    private $mod_config, $ct_session, $ct_db, $page;
-    public $title, $meta, $menu;
+class Paste {
+    private $db;
+    protected $id, $pid, $title, $unregistered_nick, $registered_id, $author_ip, $language,
+    $source, $code, $time, $date;
 
-    function __construct($ct_session, $ct_db, $page)
+    function __construct($db)
     {
-        require('config.php');
-        $this->mod_config = new Config($page);
-        $this->lang = $this->mod_config->lang;
-        $this->ct_session = $ct_session;
-        $this->ct_db = $ct_db;
-        $this->page = $page;
+        $this->db = $db;
     }
 
-    function treatForms()
+    function getAllPaste()
     {
-        if (!empty($_POST['new_']))
-            require('forms/new.php');
-    }
-
-    function getPageData()
-    {
-        if ($this->mod_config->data)
+        $req = $this->db->select('notepad', FALSE, 'id, time, date');
+        $i = 0;
+        while ($i < count($req))
         {
-            require($this->mod_config->data);
-            $data = new Data($this->page, $this->ct_db);
-            $this->title = $data->title;
-            $this->meta = $data->meta;
+            $paste_list[$i] = array('id' => $req[$i]['id'],
+                                    'time' => $req[$i]['time'],
+                                    'date' => $req[$i]['date']
+                                   );
+            $i++;
         }
+        if ($i == 0)
+            return FALSE;
         else
-            exit(_('Error: requested data could not be found.'));
+            return $paste_list;
     }
 
-    function getPageMenu()
+    function removePaste($id)
     {
-        if ($this->mod_config->menu)
-            require($this->mod_config->menu);
+        $this->db->delete('notepad', array('id' => $id));
+        $req = $this->db->select('notepad', array('pid' => $id), 'id');
+        $i = 0;
+        while ($i < count($req))
+        {
+            $this->db->delete('notepad', array('id' => $req[$i]['id']));
+            $i++;
+        }
     }
 
-    function getPageContent()
+    function getLastPaste($paste_number)
     {
-        if ($this->mod_config->content)
-            require($this->mod_config->content);
+        $req = $this->db->select('notepad', FALSE, 'title, id', 'ORDER BY id DESC LIMIT '.$paste_number);
+        $i = 0;
+        while ($i < count($req))
+        {
+            $paste_list[$i] = array('id' => $req[$i]['id'],
+                                    'title' => $req[$i]['title']
+                                   );
+            $i++;
+        }
+        if ($i == 0)
+            return FALSE;
         else
-            echo(_('Error: requested main view could not be found.'));
+            return $paste_list;
+    }
+
+    function addPaste($paste_array)
+    {
+        return $this->db->insert('notepad', array('pid' => $paste_array['pid'],
+                                                  'title' => $paste_array['title'],
+                                                  'registered_id' => $paste_array['registered_id'],
+                                                  'unregistered_nick' => $paste_array['unregistered_nick'],
+                                                  'author_ip' => $_SESSION['ip'],
+                                                  'language' => $paste_array['language'],
+                                                  'source' => $paste_array['source'],
+                                                  'code' => $paste_array['code'],
+                                                  'time' => $paste_array['time'],
+                                                  'date' => date('Y-m-d H:i:s')
+                                                 ));
+    }
+
+    function load_by_id($paste_id)
+    {
+        if ($this->loaded)
+            return TRUE;
+        else
+        {
+            $req = $this->db->select('notepad', array('id' => $paste_id), '*', 'LIMIT 1');
+
+            if (count($req) == 1)
+            {
+                $this->id = $req[0]['id']; 
+                $this->pid = $req[0]['pid'];
+                $this->title = $req[0]['title'];
+                $this->unregistered_nick = $req[0]['unregistered_nick'];
+                $this->registered_id = $req[0]['registered_id'];
+                $this->author_ip = $req[0]['author_ip'];
+                $this->language = $req[0]['language'];
+                $this->source = $req[0]['source'];
+                $this->code = $req[0]['code'];
+                $this->time = $req[0]['time'];
+                $this->date = $req[0]['date'];
+                
+                $this->loaded = TRUE;
+                return TRUE;
+            }
+            else
+                return FALSE;
+        }
+    }
+
+    function getId()
+    {
+        if ($this->loaded)
+            return $this->id;
+    }
+
+    function getPid()
+    {
+        if ($this->loaded)
+            return $this->pid;
+    }
+
+    function getTitle()
+    {
+        if ($this->loaded)
+            return $this->title;
+    }
+    
+    function getUnregistered_nick()
+    {
+        if ($this->loaded)
+            return $this->unregistered_nick;
+    }
+
+    function getRegistered_id()
+    {
+        if ($this->loaded)
+            return $this->registered_id;
+    }
+
+    function getAuthor_ip()
+    {
+        if ($this->loaded)
+            return $this->author_ip;
+    }
+
+    function getLanguage()
+    {
+        if ($this->loaded)
+            return $this->language;
+    }
+    
+    function getSource()
+    {
+        if ($this->loaded)
+            return $this->source;
+    }
+    
+    function getCode()
+    {
+        if ($this->loaded)
+            return $this->code;
+    }
+    
+    function getTime()
+    {
+        if ($this->loaded)
+            return $this->time;
+    }
+
+    function getDate()
+    {
+        if ($this->loaded)
+            return $this->date;
+    }
+
+    function getParent()
+    {
+        if($this->loaded)
+        {
+            if ($this->pid != 0)
+            {
+                $req = $this->db->select('notepad', array('id' => $this->pid), 'id, title', 'LIMIT 1');
+                if (count($req))
+                    return array('id' => $req[0]['id'],
+                                 'title' => $req[0]['title']
+                                );
+                else
+                    return FALSE;
+            }
+            else
+                return array('id' => $this->id,
+                             'title' => $this->title
+                            );
+        }
+    }
+
+    function getChildsByPid()
+    {
+        if($this->loaded)
+        {
+            if ($this->pid != 0)
+                $req = $this->db->select('notepad', array('pid' => $this->pid), 'id, pid, title', 'OR `pid` = '.$this->id);
+            else
+                $req = $this->db->select('notepad', array('pid' => $this->id), 'id, pid, title');
+
+            if (count($req))
+            {
+                $i = 0;
+
+                while($i < count($req))
+                {
+                    $array[$i] = array('id' => $req[$i]['id'],
+                                       'pid' => $req[$i]['pid'],
+                                       'title' => $req[$i]['title']
+                                      );
+                    $i ++;
+                }
+                    
+                return $array;
+            }
+            else
+                return FALSE;
+        }
     }
 }
 ?>

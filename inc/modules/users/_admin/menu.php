@@ -18,12 +18,32 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo '<div class="submenu">
+class UsersMenu {
+    private $db, $lang;
+    public $adminmenu;
+    
+    function __construct($db, $lang)
+    {
+        // Acces to database
+        $this->db = $db;
+        $this->lang = $lang;
+        
+        // Outputs
+        $this->adminmenu = '';
+    }
 
-      <span class="element element3"><strong>'._('Users').'</strong></span>
-      <ul>
-          <li><a href="'.$this->lang.'/admin/users/tou">Terms of Use</a></li>
-      </ul>
+    function showMenu()
+    {
+        $this->adminmenu .= '<div class="submenu">
 
-      </div>';
+          <span class="element element3"><strong>'._('Users').'</strong></span>
+          <ul>
+              <li><a href="'.$this->lang.'/admin/users/tou">Terms of Use</a></li>
+          </ul>
+
+        </div>';
+        
+        return $this->adminmenu;
+    }
+}
 ?>

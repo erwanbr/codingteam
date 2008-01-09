@@ -45,16 +45,6 @@ class head_search {
             return TRUE;
     }
 
-    function getPageData()
-    {
-        exit('Not implemented.');
-    }
-
-    function getPageMenu()
-    {
-        exit('Not implemented.');
-    }
-
     function getPageContent()
     {
         echo '<form action="'.getURLbyTags($this->page).'" method="post">

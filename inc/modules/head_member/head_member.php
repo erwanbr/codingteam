@@ -55,16 +55,6 @@ class head_member {
             return TRUE;
     }
 
-    function getPageData()
-    {
-        exit('Not implemented.');
-    }
-
-    function getPageMenu()
-    {
-        exit('Not implemented.');
-    }
-
     function getPageContent()
     {
         if (!$this->ct_session->isLogged($this->ct_db))

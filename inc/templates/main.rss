@@ -1,0 +1,10 @@
+<rss version="2.0">
+  <channel>
+    <title>{rss:title}</title>
+    <link>{rss:link}</link>
+    <description>{rss:description}</description>
+    <language>en</language>
+
+{rss:content}
+  </channel>
+</rss>
