@@ -51,7 +51,8 @@ class View {
         $this->paste->load_by_id($this->page[4]);
         
         $id = $this->paste->getId();
-        $source = $this->paste->getSource();        
+        $source = $this->paste->getSource();
+        $ext = $this->paste->getLanguage();        
         
         if (!$this->paste)
             exit(_('Error: paste not found.'));
@@ -59,7 +60,7 @@ class View {
         {
             Header('Content-type: text/plain');
             Header('Content-Type: application/force-download');
-			Header('Content-Disposition: attachment; filename="'.$id.'.txt"');
+			Header('Content-Disposition: attachment; filename="'.$id.'.'.$ext.'"');
     
             echo $source;
             exit();

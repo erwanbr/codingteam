@@ -242,6 +242,14 @@ td {
   background-image: url('../../public/images/icons/stock/net/stock_internet.png');
 }
 
+#menu .submenu .element5 {
+  background-image: url('../../public/images/icons/status/weather-overcast.png');
+}
+
+#menu .submenu .element6 {
+  background-image: url('../../public/images/icons/actions/edit-find.png');
+}
+
 #menu .submenu .hr {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -308,6 +316,52 @@ td {
 
 .code {
   margin-top: 20px;
+  padding: 5px 0px 5px 1.5em;
+  border-left: 4px solid #ffcc00;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  overflow: auto;
+}
+
+#content .code li {
+  list-style-image: none;
+  margin-bottom: 0px;
+}
+
+#content blockquote {
+  margin: 5px 0px 5px 20px;
+  padding: 5px 0px 5px 10px;
+  border-left: 4px solid #99cc00;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  background: #F8F8FF;
+  background-image: url('../../public/images/blockquote.png');
+  background-position: right top;
+  background-repeat: no-repeat;
+}
+
+#content code {
+  display: block;
+  overflow: auto;
+  margin-top: 20px;
+  padding: 5px 0px 5px 10px;
+  border-left: 4px solid #ffcc00;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+}
+
+#content acronym {
+  border-bottom: 1px dotted #ccc;
+  cursor: help;
+}
+
+#content acronym:hover {
+  border-bottom: 1px dotted #8e8e8e;
+  color: #527bad;
+}
+
+.error- {
+  margin-top: 20px;
   margin-left: 20px;
 }
 
@@ -333,16 +387,17 @@ td {
   color: #000000;
 }
 
-.ul {
-  list-style-type: none;
+#content ol li {
+  list-style-image: none;
 }
 
 #content li {
   margin-left: 20px;
+  list-style-image: url('../../public/images/li.png');
+  margin-bottom: 5px;
 }
 
-.li {
-  list-style-image: url('../../public/images/li.png');
+#content .error- li {
   margin-top: 10px;
   padding: 5px;
   border-bottom: 1px #f0f0f0 dashed;
@@ -355,16 +410,8 @@ td {
   cursor: pointer;
 }
 
-.quote {
-  padding: 5px;
-  margin-top: 5px;
-  margin-left: 15px;
-  border: 5px solid #dedede;
-  border-top: 1px solid #dedede;
-  border-right: 1px solid #dedede;
-  border-bottom: 1px solid #dedede;
-  font-style: italic;
-  background: #f0f0f0;
+.javascriptbutton:hover {
+  -moz-opacity: .5;
 }
 
 .captcha {

@@ -132,7 +132,7 @@ class mysql
             $sql_query = $sql_query.(count($paramArray) ? ' '.join(' AND ',$sql) : '');
             $rs = $this->dbclass->prepare($sql_query);
     
-            if($rs->execute($paramArray))
+            if($rs->execute())
                 return $rs->fetchAll();
 
         }

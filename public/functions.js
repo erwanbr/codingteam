@@ -1,19 +1,13 @@
 function insert_in_textarea(txt)
 {
-    if (txt == 'bold')
-        richtxt = '<span style="font-weight: bold;"></span>';
-    else if (txt == 'italic')
-        richtxt = '<span style="font-style: italic;"></span>';
-    else if (txt == 'underline')
-        richtxt = '<span style="font-decoration: none;"></span>';
-    else if (txt == 'ul')
+    if (txt == 'ul')
         richtxt = '<ul><li></li></ul>';
+    else if (txt == 'acro')
+        richtxt = '<acronym title=""></acronym>';
     else if (txt == 'link')
         richtxt = '<a href=""></a>';
     else if (txt == 'img')
         richtxt = '<img src="" alt="" />';
-    else if (txt == 'quote')
-        richtxt = '<p class="quote"></p>';
     else if (txt == 'sad')
         richtxt = " :'("
     else
@@ -24,12 +18,12 @@ function insert_in_textarea(txt)
     document.getElementById('form').text.value = richmessage + '\n';
 }
 
-    document.write('<a onclick="insert_in_textarea(\'bold\');" title="Bold"> \
+    document.write('<a onclick="insert_in_textarea(\'<strong></strong>\');" title="Bold"> \
                     <img src="public/images/icons/actions/format-text-bold.png" class="javascriptbutton" alt="Bold" /></a>');
-    document.write('<a onclick="insert_in_textarea(\'italic\');" title="Italic"> \
+    document.write('<a onclick="insert_in_textarea(\'<em></em>\');" title="Italic"> \
                     <img src="public/images/icons/actions/format-text-italic.png" class="javascriptbutton" alt="Italic" /></a>');
-    document.write('<a onclick="insert_in_textarea(\'underline\');" title="Underline"> \
-                    <img src="public/images/icons/actions/format-text-underline.png" class="javascriptbutton" alt="Underline" /></a>&nbsp;&nbsp;');
+    document.write('<a onclick="insert_in_textarea(\'acro\');" title="Acronym"> \
+                    <img src="public/images/icons/actions/format-indent-more.png" class="javascriptbutton" alt="Acronym" /></a>');
 
     document.write('<a onclick="insert_in_textarea(\'<p></p>\');" title="Paragraph"> \
                    <img src="public/images/icons/stock/text/stock_styles-paragraph-styles.png" class="javascriptbutton" alt="Paragraph" /></a>');
@@ -37,7 +31,7 @@ function insert_in_textarea(txt)
                     <img src="public/images/icons/stock/text/stock_text_color_foreground.png" class="javascriptbutton" alt="Title" /></a>');
     document.write('<a onclick="insert_in_textarea(\'ul\');" title="List"> \
                     <img src="public/images/icons/stock/text/stock_list_bullet.png" class="javascriptbutton" alt="List" /></a>');
-    document.write('<a onclick="insert_in_textarea(\'quote\');" title="Quote"> \
+    document.write('<a onclick="insert_in_textarea(\'<blockquote></blockquote>\');" title="Quote"> \
                     <img src="public/images/icons/stock/image/stock_draw-callouts.png" class="javascriptbutton" alt="Quote" /></a>&nbsp;&nbsp;');
 
     document.write('<a onclick="insert_in_textarea(\'img\');" title="Image"> \

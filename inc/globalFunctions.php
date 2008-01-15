@@ -110,16 +110,14 @@ function getStaticPage($basedir, $db, $page)
         require($basedir.'/inc/classes/textview.php');    
         $textview = new TextView();
 
-        $txt = $textview->verifyText($txtval['text']);
-        if ($txt == $txtval['text'])
-            return array( 'title' => htmlspecialchars($txtval['title']),
-                          'text' => $textview->colorizeCode($txtval['text']),
-                          'date' => $txtval['date'],
-                          'author' => $txtval['author']
-                        );
-        else
-            return FALSE;
+        return array( 'title' => htmlspecialchars($txtval['title']),
+                      'text' => $textview->prepare($txtval['text']),
+                      'date' => $txtval['date'],
+                      'author' => $txtval['author']
+                    );
     }
+    else
+        return FALSE;
 }
 
 function i18nDate($date, $lang)

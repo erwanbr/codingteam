@@ -46,6 +46,8 @@ class View {
         // Logging out
         if ($this->ct_session->isLogged())
             $this->ct_session->logout();
+        else
+            exit('Error.');
     }
 
     function treatForms()

@@ -113,24 +113,10 @@ class View {
             {
                 // Colorize the code
                 global $basedir;
-                require($basedir.'/inc/data/language.array.php');
-                if(array_key_exists($this->form_language, $language))
-                {
-                    require($basedir.'/inc/libs/geshi.php');
-                    if (file_exists($basedir.'/inc/libs/geshi/'.$this->form_language.'.php'))
-                    {
-                        $geshi = new GeSHi($this->form_code, $this->form_language);
-                        $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                        $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
-                        $geshi->set_tab_width(4);
-                        $code_colorized = $geshi->parse_code();
-                    }
-                    else
-                        exit('Error.');
-                }
-                else
+                require($basedir.'/inc/data/language.php');
+                if(!array_key_exists($this->form_language, $language))
                     exit('Error.');
-                            
+
                 if (!empty($_POST['pid']))
                     $pid = $_POST['pid'];
                 else
@@ -259,7 +245,7 @@ class View {
         $this->maincontent .= '<b>'._('Language:').'</b><br />
         <select name="language" style="width:205px;">';
     
-        require($basedir.'/inc/data/language.array.php');
+        require($basedir.'/inc/data/language.php');
         foreach ($language as $key => $value)
             if ($key == 'text' AND empty($this->form_language) AND empty($pid_form_language))
                 $this->maincontent .= '<option value="'.$key.'" selected="selected">'.$value.'</option>';

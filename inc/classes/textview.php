@@ -18,7 +18,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class TextView {
+class Textview {
     private $value, $id;
 
     function loadView ($value)
@@ -27,77 +27,91 @@ class TextView {
         $this->id = 'text';
 
         global $basedir;
-        require($basedir.'/inc/data/language.array.php');
+        require($basedir.'/inc/data/language.php');
 
         $view = "<script type='text/javascript' src='public/functions.js'></script>
                  <script type='text/javascript'>
                     document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
 
         foreach ($language as $key_ => $value_)
-            $view .= "<option value=\"[code=".$key_."][/code]\">".$value_."</option>";
+            $view .= "<option value=\"<code=".$key_."></code>\">".$value_."</option>";
         $view .= "</select>');
                   </script>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>";
 
         $view .= "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(
-        _('Authorized (X)HTML tags: <i>%s</i>. For quotting use <i>%s</i>.'), 
-        'p, ul, li, strong, span, h3, a, img', 'p class="quote"');
+        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, p, strong, em, pre, span</em>');
         
         return $view;
     }
 
-    function verifyText($txt)
+    function prepare($txt)
     {
-        $strip = strip_tags($txt, '<p><ul><li><strong><span><h3><a><img>');
-        
-        if ($strip == $txt)
-            return $strip;
-        else
-            return FALSE;
-    }
-
-    function colorizeCode($txt)
-    {
+        // Colorize code
         function code_parse($code)
         {
-            $lang = $code[1];
-            $txt = $code[2];
-        
-            // Colorize the code
             global $basedir;
-            require($basedir.'/inc/data/language.array.php');
-            if(array_key_exists($lang, $language))
+            require($basedir.'/inc/data/language.php');
+            require_once($basedir.'/inc/libs/geshi.php');
+        
+            if (!empty($code[2]))
             {
-                require($basedir.'/inc/libs/geshi.php');
-                if (file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
+                $lang = $code[1];
+                $txt = $code[2];
+        
+                // Colorize the code
+                if(array_key_exists($lang, $language) && file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
                 {
                     $geshi = new GeSHi($txt, $lang);
-                    $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                    $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
                     $geshi->set_tab_width(4);
-                    return '<strong>Code '.$language[$lang].'</strong><div style="margin-left: 20px;">'.$geshi->parse_code().'</div>';
+                    return '<code>'.$geshi->parse_code().'</code>';
                 }
                 else
-                    return '<strong>Code '.$lang.'</strong><br />'.$txt;
+                    return '<code>'.$txt.'</code>';
             }
             else
-                return '<strong>Code '.$lang.'</strong><br />'.$txt;
+            {
+                $geshi = new GeSHi($code[1], 'text');
+                $geshi->set_tab_width(4);
+                return '<code>'.$geshi->parse_code().'</code>';            
+            }
         }
+        $txt = preg_replace_callback('#\<code>(.+?)\</code\>#si','code_parse', $txt);
+        $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
-        $txt = preg_replace_callback('#\[code=(.+?)\](.+?)\[/code\]#si','code_parse', $txt);
-        $txt = str_replace(' :()', '<img src="/public/images/icons/stock/emoticons/stock_smiley-22.png" alt=":()" />', $txt);
-        $txt = str_replace(' :)', '<img src="/public/images/icons/stock/emoticons/stock_smiley-1.png" alt=":)" />', $txt);
-        $txt = str_replace(' ;)', '<img src="/public/images/icons/stock/emoticons/stock_smiley-3.png" alt=";)" />', $txt);
-        $txt = str_replace(' :(', '<img src="/public/images/icons/stock/emoticons/stock_smiley-4.png" alt=":(" />', $txt);
-        $txt = str_replace(' :o', '<img src="/public/images/icons/stock/emoticons/stock_smiley-5.png" alt=":o" />', $txt);
-        $txt = str_replace(' :D', '<img src="/public/images/icons/stock/emoticons/stock_smiley-6.png" alt=":D" />', $txt);
-        $txt = str_replace(' :|', '<img src="/public/images/icons/stock/emoticons/stock_smiley-8.png" alt=":|" />', $txt);
-        $txt = str_replace(' :/', '<img src="/public/images/icons/stock/emoticons/stock_smiley-9.png" alt=":/" />', $txt);
-        $txt = str_replace(' :P', '<img src="/public/images/icons/stock/emoticons/stock_smiley-10.png" alt=":P" />', $txt);
-        $txt = str_replace(" :'(", '<img src="/public/images/icons/stock/emoticons/stock_smiley-11.png" alt=":\'(" />', $txt);
-        $txt = str_replace(' :S', '<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
-        $txt = str_replace(' 8)', '<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
-        return nl2br($txt);
+        // Removing unallowed makups, if found.
+        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'p', 'strong', 'em', 'pre', 'span');
+
+        $txt = str_replace('<?', '&lt;?', $txt);
+        $txt = str_replace('?>', '?&gt;', $txt);
+        preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);
+        array_shift($all_tags);
+        $slashes = $all_tags[0];
+        $all_tags = $all_tags[1];
+        foreach ($all_tags as $i => $tag)
+            if (!in_array($tag, $allowed_tags))
+                $txt = preg_replace('!<(\s*' . $slashes[$i] . '\s*' .$tag . '[^>]*)>!', '&lt;' . '$1' . '&gt;', $txt);
+
+        // Smileys
+        $txt = str_replace(' :()', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-22.png" alt=":()" />', $txt);
+        $txt = str_replace(' :)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-1.png" alt=":)" />', $txt);
+        $txt = str_replace(' ;)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-3.png" alt=";)" />', $txt);
+        $txt = str_replace(' :(', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-4.png" alt=":(" />', $txt);
+        $txt = str_replace(' :o', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-5.png" alt=":o" />', $txt);
+        $txt = str_replace(' :D', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-6.png" alt=":D" />', $txt);
+        $txt = str_replace(' :|', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-8.png" alt=":|" />', $txt);
+        $txt = str_replace(' :/', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-9.png" alt=":/" />', $txt);
+        $txt = str_replace(' :P', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-10.png" alt=":P" />', $txt);
+        $txt = str_replace(" :'(", '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-11.png" alt=":\'(" />', $txt);
+        $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
+        $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
+
+        $txt = nl2br($txt);
+        $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />');
+        $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>');
+        $txt = str_replace($arr0, $arr1, $txt);
+        
+        return $txt;
     }
 }
 ?>

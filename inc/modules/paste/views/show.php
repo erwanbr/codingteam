@@ -36,6 +36,10 @@ class View {
         // Cache activation
         $this->is_cachable = FALSE;
 
+        // Security
+        if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
+            exit('Error.');
+
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('Paste %s'), $page[4]),
                                 'rss'         => '',
@@ -54,9 +58,6 @@ class View {
 
     function showPage()
     {
-        if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
-            exit('Error.');
-
         $id = $this->page[4];
 
         $object = $this->paste->load_by_id($id);
@@ -122,7 +123,10 @@ class View {
                 }
             }
             
-            $this->maincontent .= '<div class="code">'.$this->paste->getCode().'</div>';
+            global $basedir;
+            require($basedir.'/inc/data/language.php');
+            $this->maincontent .= '<div class="code"><strong>'.$language[$this->paste->getLanguage()].'</strong>
+                                   <br />'.$this->paste->getCode().'</div>';
         }
         else
             $this->maincontent .= _('Error: paste not found.');

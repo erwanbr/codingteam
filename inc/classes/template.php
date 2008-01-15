@@ -86,20 +86,22 @@ class Template {
         $temp['tpl:lang'] = $this->page[1];
         $temp['tpl:requesturi'] = mb_substr($this->page, 4);
 
-        if (empty($this->page[3]))
-            $view = 'default';
-        else
-            $view = $this->page[3];
-
         if ($this->page[2] == 'project')
-            $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[4].'.php';
+            if (empty($this->page[4]))
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
+            else
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[4].'.php';
         elseif ($this->page[2] == 'admin')
             if (empty($this->page[3]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$view.'.php';
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
             else
                 $mod = $this->basedir.'/inc/modules/'.$this->page[3].'/_admin/'.$this->page[4].'.php';
         else
-            $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$view.'.php';
+            if (empty($this->page[3]))
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
+            else
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[3].'.php';
+
         if (file_exists($mod))
         {
             require($mod);
@@ -111,9 +113,7 @@ class Template {
             $menu = new Menu($this->ct_db, $this->page[1]);
         }
         else
-        {
             $this->error->displayError('404 Document not found.', 0);
-        }
         
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
@@ -124,9 +124,9 @@ class Template {
     
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
-        $temp['link_freesoftwareprojects'] = _('Free software projects');
+        $temp['link_freesoftwareprojects'] = _('Projects');
         $temp['link_forum'] = _('Forum');
-        $temp['link_jabberserver'] = _('Jabber server');
+        $temp['link_jabberserver'] = _('Jabber');
         $temp['link_notepad'] = _('Notepad');
         $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
         $temp['link_about'] = _('About');
@@ -144,12 +144,18 @@ class Template {
         // Highlight current module in the head menu
         $modules = array('index', 'projects', 'forum', 'jabber', 'paste');
         foreach ($modules as $mod)
+        {
+            $temp['tpl:'.$mod] = '';
+        
             if (in_array($this->page[2], $modules) && $this->page[2] == $mod)
                 $temp['tpl:'.$mod] = 'id="current"';
             elseif (in_array($this->page[2], $modules) && $this->page[2] != $mod)
                 $temp['tpl:'.$mod] = '';
+            elseif ($this->page[2] == 'project')
+                $temp['tpl:projects'] = 'id="current"';
             else
                 $temp['tpl:index'] = 'id="current"';
+        }
 
         // Set global views
         if (array_key_exists('head_member', $head))

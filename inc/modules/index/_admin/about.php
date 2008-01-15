@@ -85,12 +85,6 @@ class View {
             if (empty($this->form_title) OR empty($this->form_text))
                 $this->form_error = _('You need to write a title and a text for this document.');
 
-            require($basedir.'/inc/classes/textview.php');    
-            $textview = new TextView();
-            $txt = $textview->verifyText($this->form_text);
-            if ($txt != $this->form_text)
-                $this->form_error = _('You tried to use (X)HTML tags that are not allowed.');
-
             if (!$this->form_error)
             {
                 if (isset($_POST['previsualise']))
@@ -120,9 +114,8 @@ class View {
         $txtval = $texts->get('about');
 
         if (is_string($this->form_previsualise))
-            $txt = $textview->verifyText($this->form_previsualise);
-            if ($txt == $this->form_previsualise and !empty($txt))
-                $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->colorizeCode($txt).'</div>';
+            $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.
+                                   $textview->prepare($this->form_previsualise).'</div>';
 
         if (is_string($this->form_finalize))
             $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';

@@ -30,11 +30,46 @@ CREATE TABLE IF NOT EXISTS `notepad` (
   `author_ip` varchar(15) collate utf8_bin NOT NULL,
   `language` tinytext collate utf8_bin NOT NULL,
   `source` text collate utf8_bin NOT NULL,
-  `code` text collate utf8_bin NOT NULL,
   `time` enum('d','m','f') collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects
+--
+
+CREATE TABLE IF NOT EXISTS `projects` (
+  `id` int(11) NOT NULL auto_increment,
+  `name` tinytext collate utf8_bin NOT NULL,
+  `dbname` varchar(30) collate utf8_bin NOT NULL,
+  `website` tinytext collate utf8_bin NOT NULL,
+  `logo` tinytext collate utf8_bin NOT NULL,
+  `tags` varchar(50) collate utf8_bin NOT NULL,
+  `platforms` tinytext collate utf8_bin NOT NULL,
+  `languages` tinytext collate utf8_bin NOT NULL,
+  `translations` tinytext collate utf8_bin NOT NULL,
+  `category` tinytext collate utf8_bin NOT NULL,
+  `license` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `date` datetime NOT NULL,
+  `userid` int(11) NOT NULL,
+  PRIMARY KEY  (`id`),
+  UNIQUE KEY `dbname` (`dbname`)
+) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- texts
+--
+
+CREATE TABLE IF NOT EXISTS `texts` (
+  `page` varchar(42) NOT NULL,
+  `title` tinytext NOT NULL,
+  `text` text NOT NULL,
+  `date` datetime NOT NULL,
+  `author` tinytext NOT NULL,
+  UNIQUE KEY `page` (`page`)
+) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin ;
 
 -- 
 -- users
@@ -59,16 +94,3 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `uninc1` (`keyid`),
   UNIQUE KEY `uninc2` (`email`(333))
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
-
---
--- texts
---
-
-CREATE TABLE IF NOT EXISTS `texts` (
-  `page` varchar(42) NOT NULL,
-  `title` tinytext NOT NULL,
-  `text` text NOT NULL,
-  `date` datetime NOT NULL,
-  `author` tinytext NOT NULL,
-  UNIQUE KEY `page` (`page`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin ;

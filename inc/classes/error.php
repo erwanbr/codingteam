@@ -107,13 +107,13 @@ class ErrorHandler {
                           </table>
                           <p>&nbsp;</p>
                           <p>'._('What to do if you can reproduce this bug.').'</p>
-                          <ul class="ul">
+                          <div class="error-"><ul>
                               <li class="li"><strong>'._('Contact your server admin').'</strong><br />
                               '.sprintf(_('You can contact him at this address: %s.'), $mailfrom).'</li>
                               <li class="li"><strong>'._('Report this bug to upstream').'</strong><br />
-                              '.sprintf(_('You can send all datas on this page to the CodingTeam bug tracker at this page: %s.'), '<a href="http://www.codingteam.net/projects/codingteam/bugs">http://www.codingteam.net/projects/codingteam/bugs</a>').'<br />
+                              '.sprintf(_('You can send all datas on this page to the CodingTeam bug tracker at this page: %s.'), '<a href="http://www.codingteam.net/project/codingteam/bugs">http://www.codingteam.net/project/codingteam/bugs</a>').'<br />
                               '._('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
-                          </ul>';
+                          </ul></div>';
         }
 
         // Parse the template

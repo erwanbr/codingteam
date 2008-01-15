@@ -84,7 +84,6 @@ class Paste {
                                                   'author_ip' => $_SESSION['ip'],
                                                   'language' => $paste_array['language'],
                                                   'source' => $paste_array['source'],
-                                                  'code' => $paste_array['code'],
                                                   'time' => $paste_array['time'],
                                                   'date' => date('Y-m-d H:i:s')
                                                  ));
@@ -108,7 +107,6 @@ class Paste {
                 $this->author_ip = $req[0]['author_ip'];
                 $this->language = $req[0]['language'];
                 $this->source = $req[0]['source'];
-                $this->code = $req[0]['code'];
                 $this->time = $req[0]['time'];
                 $this->date = $req[0]['date'];
                 
@@ -171,7 +169,29 @@ class Paste {
     function getCode()
     {
         if ($this->loaded)
-            return $this->code;
+        {
+            // Colorize the code
+            global $basedir;
+            require($basedir.'/inc/data/language.php');
+            if(array_key_exists($this->language, $language))
+            {
+                require($basedir.'/inc/libs/geshi.php');
+                if (file_exists($basedir.'/inc/libs/geshi/'.$this->language.'.php'))
+                {
+                    $geshi = new GeSHi($this->source, $this->language);
+                    $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
+                    $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+                    $geshi->set_tab_width(4);
+                    $code = $geshi->parse_code();
+                }
+                else
+                    exit('Error.');
+            }
+            else
+                exit('Error.');
+
+            return $code;
+        }
     }
     
     function getTime()
