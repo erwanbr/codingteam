@@ -79,23 +79,6 @@ td {
   background-color: transparent;
 }
 
-#header #lang {
-  position: absolute;
-  float: right;
-  top: 0px;
-  right: 21.0em;
-  margin-left: 0.5em;
-}
-
-#header #lang img {
-  width: 22px;
-  height: 11px;
-}
-
-#header #lang .current {
-  -moz-opacity: 0.3;
-}
-
 #header #member {
   position: absolute;
   float: right;

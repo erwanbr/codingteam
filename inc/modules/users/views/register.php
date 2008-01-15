@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -78,7 +79,7 @@ class View {
                 $this->form_step = 1;
 
         }
-        elseif (count($_POST) == 10)
+        elseif (count($_POST) == 11)
         {
             $this->form_step = 1;        
             
@@ -91,7 +92,12 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_signature = $this->ct_db->cleanentry($_POST['signature'], FALSE);
-        
+            $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], FALSE);
+
+            // Check if lang prefs is correct
+            if (!in_array($this->form_lang, $this->langlist))
+                exit('Error.');
+
             // No special chars in the nickname
             if (!ereg("^[0-9A-Za-z]+$", $this->form_nickname))
                 $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
@@ -175,7 +181,7 @@ class View {
 
                 if ($user->addUser($this->form_nickname, $this->form_password1, $this->form_surname, $this->form_name,
                 $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar,
-                $this->form_signature, $level, $hash))
+                $this->form_signature, $level, $hash, $this->form_lang))
                 {
                     // Send mail
                     $text = sprintf(_('Welcome on CodingTeam, %s!'."\n".'Remember your password is `%s`.'),
@@ -185,7 +191,7 @@ class View {
                     // Log in and redirect
                     $this->ct_session->login($this->form_nickname, $this->form_password1, 0);
                     global $baseurl;
-                    Header('Location: '.$baseurl.$this->lang.'/index');
+                    Header('Location: '.$baseurl.'index');
                 }
             }
         }
@@ -204,7 +210,7 @@ class View {
 
         if ($this->form_step == 0)
         {
-            $this->maincontent .= '<p><b>'._('Captcha security:').'</b><br />'.
+            $this->maincontent .= '<p><strong>'._('Captcha security:').'</strong><br />'.
                 _('In order to check you are not a robot, please answer to that simple question:').'<br /></p>
                 <div class="justify" style="width: 180px;"><p>'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;
                 &nbsp;&nbsp;&nbsp;&nbsp;<input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
@@ -213,7 +219,7 @@ class View {
             $page = getStaticPage($basedir, $this->ct_db, 'tou');
     
             if ($page)
-                $this->maincontent .= '<p><br /><br /><b>'.$page['title'].'</b></p>
+                $this->maincontent .= '<p><br /><br /><strong>'.$page['title'].'</strong></p>
                       <div class="evidence">
                         '.$page['text'].'
                       <br /><br /><span style="font-style: italic;">'._('Last modification:').' '.i18nDate($page['date'], $this->lang).'</span>
@@ -224,54 +230,63 @@ class View {
         elseif ($this->form_step == 1)
         {
             $this->maincontent .= '<div style="margin-left: 700px;position: absolute;height: 160px;"><h3>'._('Avatar').'</h3><p>
-                <label><input type="radio" name="avatar" value="jabber" checked="checked" /><b>&nbsp;'.('Avatar of your Jabber account').'</b></label>
+                <label><input type="radio" name="avatar" value="jabber" checked="checked" /><strong>&nbsp;'.('Avatar of your Jabber account').'</strong></label>
                 <br /><br />
-                <label><input type="radio" name="avatar" value="upload" /><b>&nbsp;'.('This avatar:').'</b><br />
+                <label><input type="radio" name="avatar" value="upload" /><strong>&nbsp;'.('This avatar:').'</strong><br />
                 <input name="userfile" type="file" /></label>
                 <br /><br />
-                <label><input type="radio" name="avatar" value="no" /><b>&nbsp;'.('No avatar').'</b></label>
+                <label><input type="radio" name="avatar" value="no" /><strong>&nbsp;'.('No avatar').'</strong></label>
                 </p></div>
-                <div style="margin-left: 350px;position: fixed;width: 250px;"><h3>'._('Contact information').'</h3><p>
-                <b>'._('Mail:').'</b><br />
+                <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'._('Contact information').'</h3><p>
+                <strong>'._('Mail:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="mail" value="';
             if (!empty($this->form_mail))
                 $this->maincontent .= htmlspecialchars($this->form_mail);
             $this->maincontent .= '" />
-                <br /><br /><b>'._('Jabber ID:').'</b><br />
+                <br /><br /><strong>'._('Jabber ID:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="jabberid" value="';
             if (!empty($this->form_jabberid))
                 $this->maincontent .= htmlspecialchars($this->form_jabberid);
             $this->maincontent .= '" />
-                <br /><br /><b>'._('Website:').'</b><br />
+                <br /><br /><strong>'._('Website:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="website" value="';
             if (!empty($this->form_website))
                 $this->maincontent .= htmlspecialchars($this->form_website);
             $this->maincontent .= '" />
             </p></div><h3>'._('Account information').'</h3>
-            <div style="position: relative;width: 250px;"><p><b>'._('Nickname:').'</b><br />
+            <div style="position: relative;width: 250px;"><p><strong>'._('Nickname:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="nickname" value="';
             if (!empty($this->form_nickname))
                 $this->maincontent .= htmlspecialchars($this->form_nickname);
             $this->maincontent .= '" />
-                <br /><br /><b>'._('Password:').'</b><br />
+                <br /><br /><strong>'._('Password:').'</strong><br />
                 <input type="password" style="width:250px;" maxlength="30" name="password1" value="" />
-                <br /><br /><b>'._('Retype your password:').'</b><br />
+                <br /><br /><strong>'._('Retype your password:').'</strong><br />
                 <input type="password" style="width:250px;" maxlength="30" name="password2" value="" />
             <br /><br /></p></div>
-            <div style="margin-left: 700px;position: fixed;"><h3>'._('Personnal information').'</h3><p>
-                <b>'._('Name:').'</b><br />
+            <div style="margin-left: 700px;position: absolute;"><h3>'._('Personnal information').'</h3><p>
+                <strong>'._('Name:').'</strong><br />
                     <input type="text" style="width:250px;" maxlength="30" name="name" value="';
             if (!empty($this->form_name))
                 $this->maincontent .= htmlspecialchars($this->form_name);
             $this->maincontent .= '" />
-                <br /><br /><b>'._('Surname:').'</b><br />
+                <br /><br /><strong>'._('Surname:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="surname" value="';
             if (!empty($this->form_surname))
                 $this->maincontent .= htmlspecialchars($this->form_surname);
             $this->maincontent .= '" />
+                <br /><br /><strong>'._('Prefered language:').'</strong><br />
+                <select style="width:250px;" name="lang">';
+            require($basedir.'/inc/data/i18n.php');
+            foreach ($this->langlist as $key => $value)
+                if ($value == $this->form_lang)
+                    $this->maincontent .= '<option value="'.$value.'" selected="selected">'.$i18n[$value].'</option>';
+                else
+                    $this->maincontent .= '<option value="'.$value.'">'.$i18n[$value].'</option>';
+            $this->maincontent .= '</select>
                 </p></div>
                 <div style="position: relative; width: 600px;"><h3>'._('Signature').'</h3><p>
-                    <b>'._('This signature will be added after all your messages.').'</b><br />
+                    <strong>'._('This signature will be added after all your messages.').'</strong><br />
                 <textarea name="signature" rows="5" cols="70" style="width: 600px;height: 90px;">';
             if (!empty($this->form_signature))
                 $this->maincontent .= htmlspecialchars($this->form_signature);

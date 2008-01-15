@@ -19,28 +19,37 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
         // Cache activation
         $this->is_cachable = FALSE;
 
-        if (!ereg("^[0-9a-z]+$", $this->page[3]))
+        if (empty($this->page[2]))
+        {
+            global $baseurl;
+            Header ('Status: 301 Moved Permanently', false, 301);
+            Header ('Location: '.$baseurl.$this->lang.'/projects');
+            exit(); 
+        }
+
+        if (!ereg("^[0-9a-z]+$", $this->page[2]))
             exit('Error.');
 
         $this->project = getClass('projects.projects', $this->ct_db, FALSE);
-        $projects = $this->project->load($this->page[3], 'dbname');
+        $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
 

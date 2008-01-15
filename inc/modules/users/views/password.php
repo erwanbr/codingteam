@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -93,7 +94,7 @@ class View {
                     
                     $this->ct_session->login($user->getNickname(), $password0, 0);
                     global $baseurl;
-                    Header('Location: '.$baseurl.$this->lang.'/index');
+                    Header('Location: '.$baseurl.'index');
                 }
                 else
                     $this->form_error = _('No user found with this key.');

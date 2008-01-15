@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -46,6 +47,17 @@ class View {
         // Exit if not logged
         if (!$this->ct_session->isLogged())
             $this->error->displayError(_('You cannot add a project before your registration.'), 0);
+
+        // Load global datas
+        global $basedir;
+        require($basedir.'/inc/data/language.php');
+        require($basedir.'/inc/data/i18n.php');
+        require($basedir.'/inc/data/categories.php');
+        require($basedir.'/inc/data/licenses.php');
+        $this->datas_language = $language;
+        $this->datas_i18n = $i18n;
+        $this->datas_category = $categories;
+        $this->datas_license = $licenses;
     }
 
     function treatForms()
@@ -61,12 +73,6 @@ class View {
                 if ($key != 'translations' && $key != 'language' && $key != 'platform-desc' && !is_scalar($value))
                     exit('Error.');
 
-            global $basedir;
-            require($basedir.'/inc/data/language.php');
-            require($basedir.'/inc/data/i18n.php');
-            require($basedir.'/inc/data/categories.php');
-            require($basedir.'/inc/data/licenses.php');
-            
             $projects = getClass('projects.projects', $this->ct_db, FALSE);
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
@@ -89,13 +95,13 @@ class View {
                 $this->form_error = _('You should write the text of your project.');
 
             $this->form_license = $this->ct_db->cleanentry($_POST['license'], TRUE);
-            if (!array_key_exists($this->form_license, $licenses) && !empty($this->form_license))
+            if (!array_key_exists($this->form_license, $this->datas_license) && !empty($this->form_license))
                 exit('Error.');
             elseif (empty($this->form_license))
                 $this->form_error = _('You should choose a license for your project.');
 
             $this->form_category = $this->ct_db->cleanentry($_POST['category'], TRUE);
-            if (!array_key_exists($this->form_category, $categories) && !empty($this->form_license))
+            if (!array_key_exists($this->form_category, $this->datas_category) && !empty($this->form_license))
                 exit('Error.');
             elseif (empty($this->form_license))
                 $this->form_error = _('You should choose a license for your project.');
@@ -105,7 +111,7 @@ class View {
             {
                 $translations = '';
                 foreach ($this->form_i18n as $key => $value)
-                    if (!array_key_exists($value, $i18n))
+                    if (!array_key_exists($value, $this->datas_i18n))
                         exit('Error.');
                     else
                         $translations .= $value.' '; 
@@ -118,7 +124,7 @@ class View {
             {
                 $languages = '';
                 foreach ($this->form_code as $key => $value)
-                    if (!array_key_exists($value, $language))
+                    if (!array_key_exists($value, $this->datas_language))
                         exit('Error.');
                     else
                         $languages .= $value.' '; 
@@ -197,7 +203,7 @@ class View {
             if (!$this->form_error)
             {
                 $projects->addProject(array('name' => $this->form_name,
-                                            'dbname' => $this->form_dbname,
+                                            'dbname' => strtolower($this->form_dbname),
                                             'website' => $this->form_website,
                                             'logo' => $this->form_logo_,
                                             'tags' => $this->form_tags,
@@ -218,8 +224,6 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-        
         if (is_string($this->form_error))
             $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
@@ -230,23 +234,35 @@ class View {
         <h3>Basic informations</h3>
         <p style="margin: 15px;">
         <strong>'._('Name:').'</strong><br />
-            <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" /><br />
-        <strong>'.sprintf(_('URL name (%s):'), '<i>a-z0-9</i>').'</strong><br />
-            <input type="text" name="dbname" style="width: 350px;margin-bottom: 15px;" maxlength="30" /><br />
+            <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="';
+        if (!empty($this->form_name))
+            $this->maincontent .= htmlspecialchars($this->form_name);
+        $this->maincontent .= '" /><br />
+        <strong>'.sprintf(_('URL name (%s):'), '<em>a-z0-9</em>').'</strong><br />
+            <input type="text" name="dbname" style="width: 350px;margin-bottom: 15px;" maxlength="30" value="';
+        if (!empty($this->form_dbname))
+            $this->maincontent .= htmlspecialchars($this->form_dbname);
+        $this->maincontent .= '" /><br />
         <strong>'._('Website:').'</strong><br />
-            <input type="text" name="website" style="width: 350px;margin-bottom: 15px;" /><br />
+            <input type="text" name="website" style="width: 350px;margin-bottom: 15px;" value="';
+        if (!empty($this->form_website))
+            $this->maincontent .= htmlspecialchars($this->form_website);
+        $this->maincontent .= '" /><br />
         <strong>'._('Logo:').'</strong><br />
         </p>
             <div style="margin-left: 40px;border-left: 1px #8e8e8e dotted;padding-left: 10px;"><label>
-                <input type="radio" name="logo" value="url" checked="checked" /><i>'._('By URL:').'</i></label><br />
+                <input type="radio" name="logo" value="url" checked="checked" /><em>'._('By URL:').'</em></label><br />
                 <input type="text" name="logo-url" style="width: 315px;margin-bottom: 15px;" /><br />
-            <label><input type="radio" name="logo" value="upload" /><i>'._('By upload:').'</i></label><br />
+            <label><input type="radio" name="logo" value="upload" /><em>'._('By upload:').'</em></label><br />
                 <input type="file" name="logo-upload" style="width: 350px;" /></div>
 
         <h3 style="margin-top: 20px;">Technical informations</h3>
         <p style="margin: 15px;">
         <strong>'._('Tags (separated by a space):').'</strong><br />
-            <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" maxlength="50" /><br />
+            <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" maxlength="50" value="';
+        if (!empty($this->form_tags))
+            $this->maincontent .= htmlspecialchars($this->form_tags);
+        $this->maincontent .= '" /><br />
         <strong>'._('Platform(s):').'</strong><br />
                 <label><input type="radio" name="platform" value="all" checked="checked" />&nbsp;'._('Platform independant').'</label><br />
                 <label><input type="radio" name="platform" value="_" />&nbsp;'._('or:').'</label>
@@ -259,17 +275,15 @@ class View {
         <p style="margin: 15px;">
         <strong>'._('Language(s):').'</strong><br />
             <select name="language[]" style="width: 350px;height: 100px;margin-bottom: 15px;" multiple="multiple">';
-            
-        require($basedir.'/inc/data/language.php');
-        foreach ($language as $key => $value)
+
+        foreach ($this->datas_language as $key => $value)
             $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
         
         $this->maincontent .= '</select><br />
         <strong>'._('Translations:').'</strong><br />
             <select name="translations[]" style="width: 350px;height: 100px;" multiple="multiple">';
 
-        require($basedir.'/inc/data/i18n.php');
-        foreach ($i18n as $key => $value)
+        foreach ($this->datas_i18n as $key => $value)
             $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
         
         $this->maincontent .= '</select><br />
@@ -279,9 +293,8 @@ class View {
         <p style="margin: 15px;">
         <strong>'._('Category:').'</strong><br />
             <select name="category" style="width: 350px;margin-bottom: 15px;">';
-            
-        require($basedir.'/inc/data/categories.php');
-        foreach ($categories as $key => $value)
+
+        foreach ($this->datas_category as $key => $value)
         {
             $arr = explode('-', $key);
             if (!empty($arr[1]))
@@ -293,9 +306,8 @@ class View {
         $this->maincontent .= '</select><br />
         <strong>'._('License:').'</strong><br />
             <select name="license" style="width: 350px;">';
-            
-        require($basedir.'/inc/data/licenses.php');
-        foreach ($licenses as $key => $value)
+
+        foreach ($this->datas_license as $key => $value)
         {
             $arr = explode('-', $key);
             if (!empty($arr[1]))
@@ -309,11 +321,14 @@ class View {
 
         $textview = getClass('textview', $this->ct_db);
         $this->maincontent .= '<h3 style="margin-top: 20px;">Describe your project</h3>
-        <p style="margin: 15px;">'.
-        $textview->loadView('').
-        '</p>';
+        <p style="margin: 15px;">';
 
-        $this->maincontent .= '<p><input type="submit" class="submit" value="'._('Add your project').'" /></p></form>';
+        if (!empty($this->form_text))
+            $this->maincontent .= $textview->loadView(htmlspecialchars($this->form_text));
+        else
+            $this->maincontent .= $textview->loadView('');
+ 
+        $this->maincontent .= '</p><p><input type="submit" class="submit" value="'._('Add your project').'" /></p></form>';
 
         return $this->maincontent;
     }

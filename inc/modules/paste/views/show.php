@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -37,11 +38,11 @@ class View {
         $this->is_cachable = FALSE;
 
         // Security
-        if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
+        if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Paste %s'), $page[4]),
+        $this->metatags = array('title'       => sprintf(_('Paste %s'), $page[3]),
                                 'rss'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -58,7 +59,7 @@ class View {
 
     function showPage()
     {
-        $id = $this->page[4];
+        $id = $this->page[3];
 
         $object = $this->paste->load_by_id($id);
 
@@ -66,10 +67,10 @@ class View {
         {
             $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;
                               border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
-                    <a href="'.$this->lang.'/paste/download/'.$id.'">
+                    <a href="paste/download/'.$id.'">
                       <div style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
                         '._('Download').'</div></a>
-                    <a href="'.$this->lang.'/paste/new/'.$id;
+                    <a href="paste/new/'.$id;
             if ($this->paste->getPid() != 0)
                 $this->maincontent .= '/'.$this->paste->getPid();
             $this->maincontent .= '">
@@ -85,18 +86,18 @@ class View {
             {
                 $user = getUser($this->paste->getRegistered_id(), $this->ct_db);
                 $nick = $user->getNickname();
-                $nickname = '<a href="'.$this->lang.'/users/show/'.$nick.'">'.$nick.'</a>';
+                $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
             }
-            $this->maincontent .= sprintf(_('Added by %1$s on %2$s.'), $nickname, '<i>'.i18nDate($this->paste->getDate(), $this->lang).'</i>').
+            $this->maincontent .= sprintf(_('Added by %1$s on %2$s.'), $nickname, '<em>'.i18nDate($this->paste->getDate(), $this->lang).'</em>').
                  '<br /><br />';
         
             $req = $this->paste->getParent();
             if ($req)
             {
                 $this->maincontent .= '<div style="background-image: url(\'public/images/icons/places/user-home.png\');" class="button">
-                      <strong>'.map_str(htmlspecialchars($req['title']), 60).'</strong> - <a href="'.$this->lang.'/paste/show/'.$req['id'].'">'._('Show').'</a> -
-                      <a href="'.$this->lang.'/paste/new/'.$req['id'].'">'._('Edit').'</a> -
-                      <a href="'.$this->lang.'/paste/download/'.$req['id'].'">'._('Download').'</a></div>';
+                      <strong>'.map_str(htmlspecialchars($req['title']), 60).'</strong> - <a href="paste/show/'.$req['id'].'">'._('Show').'</a> -
+                      <a href="paste/new/'.$req['id'].'">'._('Edit').'</a> -
+                      <a href="paste/download/'.$req['id'].'">'._('Download').'</a></div>';
             }
     
             $req = $this->paste->getChildsByPid();
@@ -115,9 +116,9 @@ class View {
                     $this->maincontent .= '\');
                       margin-left: 20px;border-left: 1px #8e8e8e dashed;background-position: 5px top;" class="button">
                       <strong>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
-                      <a href="'.$this->lang.'/paste/show/'.$req[$i]['id'].'">'._('Show').'</a> -
-                      <a href="'.$this->lang.'/paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'._('Edit').'</a> -
-                      <a href="'.$this->lang.'/paste/download/'.$req[$i]['id'].'">'._('Download').'</a></div>';
+                      <a href="paste/show/'.$req[$i]['id'].'">'._('Show').'</a> -
+                      <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'._('Edit').'</a> -
+                      <a href="paste/download/'.$req[$i]['id'].'">'._('Download').'</a></div>';
         
                     $i ++;
                 }

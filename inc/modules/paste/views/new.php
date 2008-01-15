@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -134,7 +135,7 @@ class View {
                                                   ));
 
                 global $baseurl;
-                Header('Location: '.$baseurl.$this->lang.'/paste/show/'.$id);
+                Header('Location: '.$baseurl.'paste/show/'.$id);
             }
         }
     }
@@ -147,22 +148,22 @@ class View {
         if (is_string($this->form_error))
             $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
-        if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+        if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
         {
-            $object = $this->paste->load_by_id($this->page[4]);
+            $object = $this->paste->load_by_id($this->page[3]);
             if ($object)
             {
                 $pid_form_title = 'Re: '.htmlspecialchars($this->paste->getTitle());
                 $pid_form_language = $this->paste->getLanguage();
                 $pid_form_source = $this->paste->getSource();
             }
-            elseif (isset($this->page[4]))
+            elseif (isset($this->page[3]))
                 exit(_('Error: paste not found.'));
         }
 
         function show_time_available_request ($pstform, $tag)
         {
-            $return = '<b>'._('Time available:').'</b><br />'."\n";
+            $return = '<strong>'._('Time available:').'</strong><br />'."\n";
         
             if ($tag)
             {
@@ -186,7 +187,7 @@ class View {
             }
             else
             {
-                $return .= '<i>'._('Not available when editing.').'</i><br /><br />';
+                $return .= '<em>'._('Not available when editing.').'</em><br /><br />';
                 $return .= '<input type="hidden" name="time" value="2" />';
             }
             
@@ -195,28 +196,28 @@ class View {
     
         $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
         <input type="hidden" name="pid" value="';
-        if (!empty($this->page[5]) AND ereg("^([0-9]+)$" , $this->page[5]))
-            $this->maincontent .= $this->page[5];
-        elseif (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+        if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
             $this->maincontent .= $this->page[4];
+        elseif (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
+            $this->maincontent .= $this->page[3];
         $this->maincontent .= '" />
         <div style="float: right;margin-right: 50px;width: 210px;">'."\n";
         
         if (!$this->ct_session->isLogged())
         {
-            if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+            if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
                 $this->maincontent .= show_time_available_request($this->form_time, 0);
             else
                 $this->maincontent .= show_time_available_request($this->form_time, 1);
             
-            $this->maincontent .= '<b>'._('Captcha security:').'</b><br />
+            $this->maincontent .= '<strong>'._('Captcha security:').'</strong><br />
             '._('In order to check you are not a robot, please answer to that simple question:').'<br />
             <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
                 <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br /><br />'."\n";
         }
         $this->maincontent .= '</div><p>
-        <b>'._('Snippet title:').'</b><br />
+        <strong>'._('Snippet title:').'</strong><br />
         <input type="text" style="width:200px;" maxlength="255" name="title" value="';
         
         if (!empty($this->form_title))
@@ -228,21 +229,21 @@ class View {
         if ($this->ct_session->isLogged())
         {
             $this->maincontent .= '<input type="hidden" name="nickname" value="" />';
-            if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+            if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
                 $this->maincontent .= show_time_available_request($this->form_time, 0);
             else
                 $this->maincontent .= show_time_available_request($this->form_time, 1);
         }
         else
         {
-            $this->maincontent .= '<b>'._('Nickname:').'</b><br />
+            $this->maincontent .= '<strong>'._('Nickname:').'</strong><br />
             <input type="text" style="width:200px;" maxlength="255" name="nickname" value="';
             if (!empty($this->form_nickname))
                 echo htmlspecialchars($this->form_nickname);
             $this->maincontent .= '" /><br /><br />'."\n";
         }
     
-        $this->maincontent .= '<b>'._('Language:').'</b><br />
+        $this->maincontent .= '<strong>'._('Language:').'</strong><br />
         <select name="language" style="width:205px;">';
     
         require($basedir.'/inc/data/language.php');
@@ -257,7 +258,7 @@ class View {
                 $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
 
         $this->maincontent .= '</select><br /><br />
-        <b>'._('Code:').'</b><br />
+        <strong>'._('Code:').'</strong><br />
         <textarea name="code" cols="100" rows="20" style="width:700px;">';
         
         if (!empty($this->form_code))

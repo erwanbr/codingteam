@@ -38,7 +38,7 @@ class IndexMenu {
 
           <span class="element element4"><strong>'._('Index').'</strong></span>
           <ul>
-              <li><a href="'.$this->lang.'/admin/index/about">About</a></li>
+              <li><a href="admin/index/about">About</a></li>
           </ul>
 
         </div>';

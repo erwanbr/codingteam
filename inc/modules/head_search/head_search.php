@@ -27,9 +27,6 @@ class head_search {
         $this->ct_db = $ct_db;
         $this->page = $page;
         $this->url = $url;
-        
-        $pagetag = explode('/', $this->page);
-        $this->lang = $pagetag[1];
     }
 
     function treatForms()
@@ -39,7 +36,7 @@ class head_search {
             if (!is_scalar($_POST['headsearch']))
                 exit('Error.');
 
-            Header('Location: '.$this->url.$this->lang.'/search/'.$this->ct_db->cleanentry($_POST['headsearch'], TRUE));
+            Header('Location: '.$this->url.'search/'.$this->ct_db->cleanentry($_POST['headsearch'], TRUE));
         }
         else
             return TRUE;

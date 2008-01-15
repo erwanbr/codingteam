@@ -19,7 +19,7 @@
 # ***** END LICENSE BLOCK *****
 
 class User {
-    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $signature, $level;
+    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $signature, $level, $lang;
     private $password, $keyid, $db;
     
     function __construct($db)
@@ -33,7 +33,7 @@ class User {
     }
 
     function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar, $signature,
-    $level, $hash)
+    $level, $hash, $lang)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
                                                 'password' => sha1($password),
@@ -46,7 +46,8 @@ class User {
                                                 'avatar' => $avatar,
                                                 'signature' => $signature,
                                                 'level' => $level,
-                                                'keyid' => $hash
+                                                'keyid' => $hash,
+                                                'lang' => $lang
                                                ));
     }
 
@@ -71,6 +72,7 @@ class User {
                 $this->avatar = $user['avatar'];
                 $this->signature = $user['signature'];
                 $this->level = $user['level'];
+                $this->lang = $user['lang'];
 
                 $this->password = $user['password'];
                 $this->keyid = $user['keyid'];
@@ -159,6 +161,12 @@ class User {
     {
         if ($this->loaded)
             return $this->level;
+    }
+
+    function getLang()
+    {
+        if ($this->loaded)
+            return $this->lang;
     }
 
     function getPassword()

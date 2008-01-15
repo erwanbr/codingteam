@@ -86,11 +86,12 @@ class Session
                 if ($user->getId() == $cookiea)
                 {
                     if ($user->getLevel() == 'banned')
-                        $this->error->displayError(_('Banned member cannot log in.'), 0);
+                        $this->error->displayError('Banned member cannot log in.', 0);
                     else
                     {
                         $_SESSION['id'] = $user->getId();
                         $_SESSION['keyid'] = $user->getKeyid();
+                        $_SESSION['lang'] = $user->getLang();
                     }
                 }
                 else
@@ -123,11 +124,12 @@ class Session
             if ($user->getPassword() == $hash)
             {
                 if ($user->getLevel() == 'banned')
-                    $this->error->displayError(_('Banned member cannot log in.'), 0);
+                    $this->error->displayError('Banned member cannot log in.', 0);
                 else
                 {
                     $_SESSION['id'] = $user->getId();
                     $_SESSION['keyid'] = $user->getKeyid();
+                    $_SESSION['lang'] = $user->getLang();
 
                     if (!$autoconnect)
                         if (!isset($_COOKIE['ctcookieautoc']))
@@ -138,16 +140,16 @@ class Session
                 }
             }
             else
-                $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your password (case-sensitive).'), '<br />'), 0);
+                $this->error->displayError('Authentification error!<br />Please verify your password (case-sensitive).', 0);
         }
         else
-            $this->error->displayError(sprintf(_('Authentification error!%sPlease verify your nickname (case-sensitive).'), '<br />'), 0);
+            $this->error->displayError('Authentification error!<br />Please verify your nickname (case-sensitive).', 0);
     }
     
     function isLogged()
     {
         //Check if the user is logged
-        if(empty($_SESSION['id']) || empty($_SESSION['keyid']))
+        if(empty($_SESSION['id']) || empty($_SESSION['keyid']) || empty($_SESSION['lang']))
             return FALSE;
         else
         {

@@ -19,9 +19,9 @@
 # ***** END LICENSE BLOCK *****
 
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $error;
+    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $error)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error)
     {
         $this->tpl = $tpl;
         $this->ct_session = $ct_session;
@@ -29,6 +29,7 @@ class Template {
         $this->basedir = $basedir;
         $this->baseurl = $baseurl;
         $this->langlist = $langlist;
+        $this->lang = $lang;
         $this->error = $error;
 
         // Remove empty data
@@ -37,6 +38,7 @@ class Template {
             if (!empty($value))
                 $this->page[$key] = $value;
 
+        // Prepare
         switch ($this->page[1])
         {
         case 'api':
@@ -83,34 +85,34 @@ class Template {
             $head[$headmodules[$i]]->treatForms();
         }
             
-        $temp['tpl:lang'] = $this->page[1];
-        $temp['tpl:requesturi'] = mb_substr($this->page, 4);
+        $temp['tpl:lang'] = $this->lang;
 
-        if ($this->page[2] == 'project')
-            if (empty($this->page[4]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
-            else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[4].'.php';
-        elseif ($this->page[2] == 'admin')
+        if ($this->page[1] == 'project')
             if (empty($this->page[3]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
+                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
             else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[3].'/_admin/'.$this->page[4].'.php';
+                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+        elseif ($this->page[1] == 'admin')
+            if (empty($this->page[2]))
+                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+            else
+                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/_admin/'.$this->page[3].'.php';
         else
-            if (empty($this->page[3]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/default.php';
+            if (empty($this->page[2]))
+                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
             else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/views/'.$this->page[3].'.php';
+                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
 
         if (file_exists($mod))
         {
             require($mod);
-            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page, $this->error);
+            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
+                                    $this->error, $this->langlist, $this->lang);
 
             $view_loaded->treatForms();
             
-            require($this->basedir.'/inc/modules/'.$this->page[2].'/menu.php');
-            $menu = new Menu($this->ct_db, $this->page[1]);
+            require($this->basedir.'/inc/modules/'.$this->page[1].'/menu.php');
+            $menu = new Menu($this->ct_db, $this->lang);
         }
         else
             $this->error->displayError('404 Document not found.', 0);
@@ -131,15 +133,6 @@ class Template {
         $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
         $temp['link_about'] = _('About');
         $temp['link_admin'] = _('Administration');
-        
-        // Set flag for translation
-        ob_start();
-        foreach ($this->langlist as $tag => $value)
-            if ($this->page[1] == $value)
-                echo '<img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" class="current" /> ';
-            else
-                echo '<a href="'.$value.'/'.mb_substr(getURLbyTags($this->page), 3).'"><img src="public/images/i18n/flag_'.$value.'.png" alt="'.$value.'" /></a> ';
-        $temp['tpl:langlinks'] = ob_get_clean();
 
         // Highlight current module in the head menu
         $modules = array('index', 'projects', 'forum', 'jabber', 'paste');
@@ -147,13 +140,11 @@ class Template {
         {
             $temp['tpl:'.$mod] = '';
         
-            if (in_array($this->page[2], $modules) && $this->page[2] == $mod)
+            if ($this->page[1] == $mod)
                 $temp['tpl:'.$mod] = 'id="current"';
-            elseif (in_array($this->page[2], $modules) && $this->page[2] != $mod)
-                $temp['tpl:'.$mod] = '';
-            elseif ($this->page[2] == 'project')
+            elseif ($this->page[1] == 'project')
                 $temp['tpl:projects'] = 'id="current"';
-            else
+            elseif (!in_array($this->page[1], $modules) && $this->page[1] != 'project')
                 $temp['tpl:index'] = 'id="current"';
         }
 
@@ -184,7 +175,7 @@ class Template {
 
             case 'rss':
                 if (!empty($value))
-                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="'.$this->page[1].'/rss/'.$value.'" />'."\n";
+                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="rss/'.$value.'" />'."\n";
                 break;
 
             default:

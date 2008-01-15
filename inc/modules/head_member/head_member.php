@@ -27,7 +27,6 @@ class head_member {
         $this->ct_db = $ct_db;
         $this->page = $page;
         $this->url = $url;
-        $this->lang = $this->page[1];
     }
 
     function treatForms()
@@ -61,8 +60,8 @@ class head_member {
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
             <p>
             '._('You are not logged in.').'<br />
-            <a href="'.$this->lang.'/users/register">'._('Register').'</a> -
-            <a href="'.$this->lang.'/users/password">'._('Password remember').'</a><br />
+            <a href="users/register">'._('Register').'</a> -
+            <a href="users/password">'._('Password remember').'</a><br />
             <input type="text" size="15" maxlength="255" name="nickname" value="" />
             &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />
             <input type="password" size="15" maxlength="255" name="password" value="" />
@@ -75,7 +74,7 @@ class head_member {
             $nickname = $user->getNickname();
 
             echo 'logged in as '.$nickname.' \o/<br />
-            <a href="'.$this->lang.'/users/logout">'._('Log out').'</a>';
+            <a href="users/logout">'._('Log out').'</a>';
         }
     }
 }

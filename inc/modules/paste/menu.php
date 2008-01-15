@@ -49,20 +49,20 @@ class Menu {
         $list = $paste->getLastPaste(5);
 
         if (!$list)
-            $this->pagemenu .= '<i>'._('Not yet.').'</i>';
+            $this->pagemenu .= '<em>'._('Not yet.').'</em>';
         else
         {
             $i = 0;
             while ($i < count($list))
             {
-                $this->pagemenu .= '<a href="'.$this->lang.'/paste/show/'.$list[$i]['id'].'">
+                $this->pagemenu .= '<a href="paste/show/'.$list[$i]['id'].'">
                         <span class="element element1">'.map_str(htmlspecialchars($list[$i]['title']), 24).'</span></a>';
                 $i ++;
             }
         }
 
         $this->pagemenu .= '<div class="hr"></div>
-          <a href="'.$this->lang.'/paste/new">
+          <a href="paste/new">
           <span class="element element2">'._('Paste!').'</span></a>
 
           </div>

@@ -19,17 +19,18 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    private $session, $db, $page, $error;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $is_cachable, $metatags, $maincontent;
     
-    function __construct($session, $db, $page, $error)
+    function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
         $this->ct_session = $session;
         $this->ct_db = $db;
         $this->page = $page;
         $this->error = $error;
-        $this->lang = $this->page[1];
+        $this->langlist = $langlist;
+        $this->lang = $lang;
         
         $this->maincontent = '';
         
@@ -37,7 +38,7 @@ class View {
         $this->is_cachable = TRUE;
 
         // Security
-        $this->nickname = $this->ct_db->cleanentry($this->page[4], TRUE);
+        $this->nickname = $this->ct_db->cleanentry($this->page[3], TRUE);
         if (!ereg("^[0-9A-Za-z]+$", $this->nickname))
             exit('Error.');
 
