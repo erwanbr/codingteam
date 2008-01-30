@@ -46,10 +46,10 @@ class View {
 
         // Download
         $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
-        if (!array_key_exists(4, $this->page) || !is_numeric($this->page[4]))
+        if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
             exit('Error.');
 
-        $this->paste->load_by_id($this->page[4]);
+        $this->paste->load_by_id($this->page[3]);
         
         $id = $this->paste->getId();
         $source = $this->paste->getSource();

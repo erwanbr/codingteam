@@ -29,12 +29,12 @@
                 <xs:element name='server'>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name='local' type='xs:string'/>
-                            <xs:element name='domain' type='xs:string'/>
                             <xs:element name='mailfrom' type='xs:string'/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+
+                <xs:element name='projectneedvalidate' type='xs:boolean'/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

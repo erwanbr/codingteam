@@ -6,8 +6,8 @@
         <password></password>
         <nickname></nickname>
         <resource></resource>
-        <omnipresencejid></omnipresencejid>
-        <omnipresenceurl></omnipresenceurl>
+        <omnipresencejid>presence.jabberfr.org</omnipresencejid>
+        <omnipresenceurl>http://presence.jabberfr.org/</omnipresenceurl>
     </jabber>
     <mysql>
         <hostname></hostname>
@@ -16,8 +16,8 @@
         <password></password>
     </mysql>
     <server>
-        <local></local>
-        <domain></domain>
         <mailfrom></mailfrom>
     </server>
+
+    <projectneedvalidate>true</projectneedvalidate>
 </codingteam>

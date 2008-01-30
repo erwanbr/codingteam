@@ -1,0 +1,85 @@
+This file is a step-by-step how to for install and set up CodingTeam on your
+own server.
+
+ *****************************
+   1. Apache configuration
+ *****************************
+
+You have to set up a VirtualHost for CodingTeam like this:
+
+  <VirtualHost yourdomain>
+    DocumentRoot "/path/to/codingteam"
+    include /path/to/codingteam/public/svn/_apache/*
+  </VirtualHost>
+
+This means that the configuration for subversion repositories will be loaded
+automatically at each reboot of the HTTPD server (see the section 4).
+
+ *****************************
+   2. Folders owns/rights
+ *****************************
+
+Now, you have to set these rights on these directories (and you should
+create it if they don't exists already):
+
+  public/cache        - chmod 0777
+  public/upload       - chmod 0777
+  public/svn          - chown www-data:root
+  public/svn/_apache  - chown www-data:root
+  public/svn/_authz   - chown www-data:root
+
+This allows CodingTeam to create subversion repositories in the public/svn path,
+to upload files and to write cache version of the pages.
+Apache configurations are stored in public/_apache and authentification files
+in public/_authz.
+
+ *****************************
+   3. CodingTeam configuration
+ *****************************
+
+CodingTeam use a XML-based configuration. There is an example in
+inc/codingteam.cfg-example. Start by rename it:
+
+  $ mv codingteam.cfg-example codingteam.cfg
+
+Now, you can start to write your config (your XML-base file have to be conform
+to the XSD XMLSchema).
+
+Here a little explanations of the possibles values:
+
+  jabber->server:             The Jabber server
+  jabber->username:           The username of the Jabber bot account
+  jabber->password:           The password of the Jabber bot account
+  jabber->nickname:           The nickname of the Jabber bot
+  jabber->resource:           The resource of the Jabber bot account
+  jabber->omnipresencejid:    presence.jabberfr.org
+  jabber->omnipresenceurl:    http://presence.jabberfr.org/
+  mysql->hostname:            The hostname of your mysql base
+  mysql->database:            The mysql database 
+  mysql->username:            The mysql user
+  mysql->password:            The password for the mysql user
+  server->mailfrom:           The email adress of admin
+  projectneedvalidate:        true or false
+
+By default, omnipresencejid and omnipresenceurl are already sets because it's the
+only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve the
+avatar of a member via his Jabber account. You could install your own Omnipresence
+and use it instead of the JabberFR ones.
+See: http://www.codingteam.net/project/omnipresence
+
+Now, you are ready to import the SQL shema in your database with codingteam.sql!
+
+ *****************************
+   4. CodingTeam maintenance
+ *****************************
+
+At this step, CodingTeam is ready to work on your server.
+
+You need to restart the HTTPD server each time you add a subversion repository.
+That's why scripts/miscellaneous/ contains the server-maintenance Bash script.
+
+CodingTeam propose to restart HTTPD server all days at midnight and do some little
+others operations.
+You can add a similar rule to your crontab (as root):
+
+  0 0 * * * /path/to/codingteam/scripts/miscellaneous/server-maintenance

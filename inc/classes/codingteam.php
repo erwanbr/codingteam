@@ -23,9 +23,8 @@ require(dirname(__FILE__).'/../globalFunctions.php');
 class CodingTeam
 {
     protected $jabber_server, $jabber_username, $jabber_password, $jabber_nickname, $jabber_resource,
-    $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $server_local, $server_domain,
-    $omnipresence_url, $omnipresence_jid;
-    public $basedir, $ct_get_uri, $baseurl, $mailfrom;
+    $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $omnipresence_url, $omnipresence_jid;
+    public $basedir, $ct_get_uri, $baseurl, $mailfrom, $projectneedvalidate;
 
     function __construct($basedir)
     {
@@ -52,22 +51,29 @@ class CodingTeam
         $this->mysql_database = $xml->mysql->database;
         $this->mysql_username = $xml->mysql->username;
         $this->mysql_password = $xml->mysql->password;
-        $this->server_local = $xml->server->local;
-        $this->server_domain = $xml->server->domain;
         $this->server_mailfrom = $xml->server->mailfrom;
+        $this->projectneedvalidate = $xml->projectneedvalidate;
 
         // `From` headers for mail
         global $mailfrom;
         $mailfrom = $this->server_mailfrom;
 
+        // Project need administrator approvation
+        global $projectneedvalidate;
+        if ($this->projectneedvalidate == 'true')
+            $projectneedvalidate = TRUE;
+        else
+            $projectneedvalidate = FALSE;
+
         // Automatically select the base url
         global $baseurl;
-        if (strrpos($this->server_local, $_SERVER['SERVER_NAME']))
-            $baseurl = $this->server_local;
-        elseif (strrpos($this->server_domain, $_SERVER['SERVER_NAME']))
-            $baseurl = $this->server_domain;
+
+        if ($_SERVER['HTTPS'] == 'on')
+            $url_prefix = 'https';
         else
-            die ('The server address doesn\'t match. CodingTeam cannot start.');
+            $url_prefix = 'http';
+
+        $baseurl = $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/';
 
         // Request GET data
         $this->ct_get_uri = $_SERVER['REQUEST_URI'];

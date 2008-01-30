@@ -74,7 +74,7 @@ function getUser($id, $db, $loadby=FALSE)
         return FALSE;
 }
 
-function getClass($class, $db, $base=TRUE)
+function getClass($class, $arg, $base=TRUE)
 {
     global $basedir;
     if ($base)
@@ -93,7 +93,7 @@ function getClass($class, $db, $base=TRUE)
     {
         require_once($file);
         $classname = ucfirst($class);
-        $object = new $classname($db);
+        $object = new $classname($arg);
         
         return $object;
     }

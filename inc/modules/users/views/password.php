@@ -43,6 +43,10 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
+
+        // Exit if logged
+        if ($this->ct_session->isLogged())
+            $this->error->displayError(_('You cannot recover your password when you are logged.'), 0);
     }
 
     function treatForms()

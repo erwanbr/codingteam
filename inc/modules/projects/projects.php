@@ -21,7 +21,7 @@
 class Projects {
     private $db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms, $languages, $translations,
-    $category, $license, $text, $date, $userid;
+    $category, $license, $text, $date, $userid, $status, $validity;
 
     function __construct($db)
     {
@@ -42,8 +42,45 @@ class Projects {
                                                    'license' => $project_array['license'],
                                                    'text' => $project_array['text'],
                                                    'date' => date('Y-m-d H:i:s'),
-                                                   'userid' => $project_array['userid']
+                                                   'userid' => $project_array['userid'],
+                                                   'status' => $project_array['status'],
+                                                   'is_valid' => $project_array['is_valid'],
+                                                   'mail_paypal' => $project_array['mail_paypal'],
+                                                   'cur_paypal' => $project_array['cur_paypal']
                                                   ));
+    }
+
+    function listProjects($where, $limit)
+    {
+        $req = $this->db->select('projects', $where, '*', 'ORDER BY id DESC LIMIT '.$limit);
+        $i = 0;
+        while ($i < count($req))
+        {
+            $projects_list[$i] = array('id' => $req[$i]['id'],
+                                       'name' => $req[$i]['name'],
+                                       'dbname' => $req[$i]['dbname'],
+                                       'website' => $req[$i]['website'],
+                                       'logo' => $req[$i]['logo'],
+                                       'tags' => $req[$i]['tags'],
+                                       'platforms' => $req[$i]['platforms'],
+                                       'languages' => $req[$i]['languages'],
+                                       'translations' => $req[$i]['translations'],
+                                       'category' => $req[$i]['category'],
+                                       'license' => $req[$i]['license'],
+                                       'text' => $req[$i]['text'],
+                                       'date' => $req[$i]['date'],
+                                       'userid' => $req[$i]['userid'],
+                                       'status' => $req[$i]['status'],
+                                       'is_valid' => $req[$i]['is_valid'],
+                                       'mail_paypal' => $req[$i]['mail_paypal'],
+                                       'cur_paypal' => $req[$i]['cur_paypal']
+                                      );
+            $i++;
+        }
+        if ($i == 0)
+            return FALSE;
+        else
+            return $projects_list;
     }
 
     function load($project_id, $loadby='id')
@@ -70,6 +107,10 @@ class Projects {
                 $this->text = $req[0]['text'];
                 $this->date = $req[0]['date'];
                 $this->userid = $req[0]['userid'];
+                $this->status = $req[0]['status'];
+                $this->validity = $req[0]['is_valid'];
+                $this->paypal = $req[0]['mail_paypal'];
+                $this->currency = $req[0]['cur_paypal'];
                 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -77,6 +118,18 @@ class Projects {
             else
                 return FALSE;
         }
+    }
+
+    function deleteProject()
+    {
+        if (isset($this->id))
+            $this->db->delete('projects', array('id' => $this->id));
+    }
+
+    function updateField($field, $value)
+    {
+        if (isset($this->id))
+            $this->db->update('projects', array($field => $value), array('id' => $this->id));
     }
 
     function getId()
@@ -161,6 +214,30 @@ class Projects {
     {
         if ($this->loaded)
             return $this->userid;
+    }
+
+    function getStatus()
+    {
+        if ($this->loaded)
+            return $this->status;
+    }
+
+    function getValidity()
+    {
+        if ($this->loaded)
+            return $this->validity;
+    }
+
+    function getPaypal()
+    {
+        if ($this->loaded)
+            return $this->paypal;
+    }
+
+    function getCurrency()
+    {
+        if ($this->loaded)
+            return $this->currency;
     }
 }
 ?>

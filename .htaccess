@@ -6,7 +6,6 @@ RewriteBase /
 
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/default\.css?$
-RewriteCond %{REQUEST_URI} !^/install.php?$
 RewriteRule ^(.*)$ index.php [QSA,L]
 
 php_flag magic_quotes_gpc Off

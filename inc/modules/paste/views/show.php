@@ -81,7 +81,7 @@ class View {
             
             $nck = $this->paste->getUnregistered_nick();
             if (!empty($nck))
-                $nickname = '<b>'.$this->paste->getUnregistered_nick().'</b>';
+                $nickname = '<strong>'.$this->paste->getUnregistered_nick().'</strong>';
             else
             {
                 $user = getUser($this->paste->getRegistered_id(), $this->ct_db);

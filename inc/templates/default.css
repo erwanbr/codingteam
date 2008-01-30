@@ -37,14 +37,26 @@ input, textarea, select {
   margin-top: 5px;
 }
 
+textarea, pre, pre span {
+  font-family: "DejaVu Sans Mono", monospace;
+}
+
 .submit {
   color: #000;
+  background: #f0f0f0;
 }
 
 td {
   padding: 2px;
+  overflow: hidden;
 }
 
+th {
+  background: #E6E6FA;
+  font-weight: bold;
+  padding: 3px;
+  text-align: left;
+}
 
 /* GLOBAL */
 #container {
@@ -174,6 +186,16 @@ td {
   overflow: hidden;
 }
 
+#content h2 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-size: 1.4em;
+  color: #8B795E;
+  background: #F0F8FF;
+  padding: 5px 5px 5px 10px;
+  border-bottom: 1px #708090 dotted;
+}
+
 #content h3 {
   padding-left: 10px;
   margin-bottom: 5px;
@@ -201,7 +223,8 @@ td {
   background-repeat: no-repeat;
   background-position: left top;
   height: 20px;
-  display: block; 
+  display: block;
+  overflow: hidden; 
 }
 
 #menu .submenu .element:hover {
@@ -231,6 +254,58 @@ td {
 
 #menu .submenu .element6 {
   background-image: url('../../public/images/icons/actions/edit-find.png');
+}
+
+#menu .submenu .element7 {
+  background-image: url('../../public/images/icons/mimetypes/package-x-generic.png');
+}
+
+#menu .submenu .element8 {
+  background-image: url('../../public/images/icons/places/user-desktop.png');
+}
+
+#menu .submenu .element9 {
+  background-image: url('../../public/images/icons/apps/web-browser.png');
+}
+
+#menu .submenu .element10 {
+  background-image: url('../../public/images/icons/actions/go-bottom.png');
+}
+
+#menu .submenu .element11 {
+  background-image: url('../../public/images/icons/apps/accessories-dictionary.png');
+}
+
+#menu .submenu .element12 {
+  background-image: url('../../public/images/icons/emblems/emblem-important.png');
+}
+
+#menu .submenu .element13 {
+  background-image: url('../../public/images/icons/mimetypes/image-x-generic.png');
+}
+
+#menu .submenu .element14 {
+  background-image: url('../../public/images/icons/places/folder-remote.png');
+}
+
+#menu .submenu .element15 {
+  background-image: url('../../public/images/icons/categories/preferences-system.png');
+}
+
+#menu .submenu .element16 {
+  background-image: url('../../public/images/icons/stock/document/stock_todo.png');
+}
+
+#menu .submenu .element17 {
+  background-image: url('../../public/images/icons/apps/preferences-desktop-locale.png');
+}
+
+#menu .submenu .element18 {
+  background-image: url('../../public/images/icons/actions/mail-reply-all.png');
+}
+
+#menu .submenu .element19 {
+  background-image: url('../../public/images/icons/apps/im-jabber.png');
 }
 
 #menu .submenu .hr {
@@ -304,6 +379,7 @@ td {
   border-top: 1px solid #ccc;
   border-bottom: 1px solid #ccc;
   overflow: auto;
+  display: block;
 }
 
 #content .code li {
@@ -321,16 +397,6 @@ td {
   background-image: url('../../public/images/blockquote.png');
   background-position: right top;
   background-repeat: no-repeat;
-}
-
-#content code {
-  display: block;
-  overflow: auto;
-  margin-top: 20px;
-  padding: 5px 0px 5px 10px;
-  border-left: 4px solid #ffcc00;
-  border-top: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
 }
 
 #content acronym {

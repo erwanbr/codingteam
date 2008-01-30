@@ -45,8 +45,8 @@ class View {
                                );
 
         // Delete
-        $paste = getClass('paste.paste', $db, FALSE);
-        $list = $paste->getAllPaste();
+        $this->paste = getClass('paste.paste', $db, FALSE);
+        $list = $this->paste->getAllPaste();
 
         if ($list)
         {
@@ -63,17 +63,13 @@ class View {
                 $days = (int)$result / (60 * 60 * 24);
             
                 if ($list[$i]['time'] == 'd' AND $days > 1)
-                    $paste->removePaste($list[$i]['id']);
+                    $this->paste->removePaste($list[$i]['id']);
                 elseif ($list[$i]['time'] == 'm' AND $days > 30)
-                    $paste->removePaste($list[$i]['id']);
+                    $this->paste->removePaste($list[$i]['id']);
 
                 $i ++;
             }
         }
-        
-        global $baseurl;
-        Header('Location: '.$baseurl.'paste/new');
-        exit();
     }
 
     function treatForms()
@@ -83,6 +79,41 @@ class View {
 
     function showPage()
     {
+        $list = $this->paste->getLastPaste(20);
+
+        if (!$list)
+            $this->maincontent .= '<em>'._('Not yet.').'</em>';
+        else
+        {
+            $this->maincontent .= '<strong>'._('Last 20 pastes:').'</strong><br /><br /><table>';
+            $i = 0;
+            while ($i < count($list))
+            {
+                if ($i & 1)
+                    $color = '#f0f0f0';
+                else
+                    $color = '#ffffff';
+                
+                $this->maincontent .= '<tr><td style="width: 420px;background: '.$color.';"><a href="paste/show/'.$list[$i]['id'].'"><strong>
+                        '.map_str(htmlspecialchars($list[$i]['title']), 45).'</strong></a></td>';
+                        
+                if (!empty($list[$i]['unregistered_nick']))
+                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';">'.$list[$i]['unregistered_nick'].'</td>';
+                else
+                {
+                    $user = getUser($list[$i]['registered_id'], $this->ct_db);
+                    $nick = $user->getNickname();
+                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
+                }
+
+                global $basedir;
+                require($basedir.'/inc/data/language.php');
+                $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
+                $i ++;
+            }
+            $this->maincontent .= '</table>';
+        }
+
         return $this->maincontent;
     }
 }

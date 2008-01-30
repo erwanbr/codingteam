@@ -39,7 +39,7 @@ class View {
 
         // Security
         $this->nickname = $this->ct_db->cleanentry($this->page[3], TRUE);
-        if (!ereg("^[0-9A-Za-z]+$", $this->nickname))
+        if (!ereg("^[0-9A-Za-z_-]+$", $this->nickname))
             exit('Error.');
 
         // Meta tags

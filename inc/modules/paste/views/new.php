@@ -90,7 +90,7 @@ class View {
             else
             {
                 // No special chars in the nickname
-                if (!ereg("^[0-9A-Za-z]+$", $this->form_nickname))
+                if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
                     $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
     
                 $unregistered_nick = $this->form_nickname;

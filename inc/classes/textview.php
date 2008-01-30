@@ -40,7 +40,7 @@ class Textview {
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>";
 
         $view .= "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(
-        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, p, strong, em, pre, span</em>');
+        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, p, strong, em, pre, span, div</em>');
         
         return $view;
     }
@@ -48,39 +48,47 @@ class Textview {
     function prepare($txt)
     {
         // Colorize code
-        function code_parse($code)
+        if (!function_exists('code_parse'))
         {
-            global $basedir;
-            require($basedir.'/inc/data/language.php');
-            require_once($basedir.'/inc/libs/geshi.php');
-        
-            if (!empty($code[2]))
+            function code_parse($code)
             {
-                $lang = $code[1];
-                $txt = $code[2];
+                global $basedir;
+                require($basedir.'/inc/data/language.php');
+                require_once($basedir.'/inc/libs/geshi.php');
         
-                // Colorize the code
-                if(array_key_exists($lang, $language) && file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
+                if (!empty($code[2]))
                 {
-                    $geshi = new GeSHi($txt, $lang);
-                    $geshi->set_tab_width(4);
-                    return '<code>'.$geshi->parse_code().'</code>';
+                    $lang = $code[1];
+                    $txt = $code[2];
+        
+                    // Colorize the code
+                    if(array_key_exists($lang, $language) && file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
+                    {
+                        $geshi = new GeSHi($txt, $lang);
+                        $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
+                        $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+                        $geshi->set_tab_width(4);
+                        return '<div class="code">'.$geshi->parse_code().'</div>';
+                    }
+                    else
+                        return '<div class="code">'.$txt.'</div>';
                 }
                 else
-                    return '<code>'.$txt.'</code>';
-            }
-            else
-            {
-                $geshi = new GeSHi($code[1], 'text');
-                $geshi->set_tab_width(4);
-                return '<code>'.$geshi->parse_code().'</code>';            
+                {
+                    $geshi = new GeSHi($code[1], 'text');
+                    $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
+                    $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+                    $geshi->set_tab_width(4);
+                    return '<div class="code">'.$geshi->parse_code().'</div>';            
+                }
             }
         }
+        
         $txt = preg_replace_callback('#\<code>(.+?)\</code\>#si','code_parse', $txt);
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
         // Removing unallowed makups, if found.
-        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'p', 'strong', 'em', 'pre', 'span');
+        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'p', 'strong', 'em', 'pre', 'span', 'div');
 
         $txt = str_replace('<?', '&lt;?', $txt);
         $txt = str_replace('?>', '?&gt;', $txt);

@@ -38,7 +38,7 @@ class UsersMenu {
 
           <span class="element element3"><strong>'._('Users').'</strong></span>
           <ul>
-              <li><a href="admin/users/tou">Terms of Use</a></li>
+              <li><a href="admin/users/tou">'._('Terms of Use').'</a></li>
           </ul>
 
         </div>';

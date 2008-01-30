@@ -53,7 +53,7 @@
             <a href="http://www.codingteam.net"><strong>http://www.codingteam.net</strong></a>
         </div>
         <p>
-            Copyright © 2006-2007 CodingTeam<br />
+            Copyright © 2007-2008 CodingTeam<br />
             <a href="index/about">{link_about}</a> - <a href="admin">{link_admin}</a><br />
             <a href="http://validator.w3.org/check?uri=referer">
                         <img src="{tpl:images}valid_xhtml.png" alt="Valid XHTML 1.0 Strict" /></a>

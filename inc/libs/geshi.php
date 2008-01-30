@@ -345,7 +345,7 @@ class GeSHi {
      * @var string
      */
     //var $code_style = 'font-family: \'Courier New\', Courier, monospace; font-weight: normal;';
-    var $code_style = 'font-family: monospace; font-weight: normal;';
+    var $code_style = 'font-weight: normal;';
 
     /**
      * The overall class for this code block
@@ -364,7 +364,7 @@ class GeSHi {
      * @var string
      */
     //var $line_style1 = 'font-family: \'Courier New\', Courier, monospace; color: black; font-weight: normal; font-style: normal;';
-    var $line_style1 = 'font-family: monospace; color: black; font-weight: normal; font-style: normal;';
+    var $line_style1 = 'font-weight: normal; font-style: normal;';
 
     /**
      * Line number styles for fancy lines
