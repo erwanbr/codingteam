@@ -37,6 +37,12 @@ input, textarea, select {
   margin-top: 5px;
 }
 
+.required-input {
+  background: #FFEFD5 url('../../public/images/icons/emblems/emblem-important.png') no-repeat top left;
+  padding-left: 20px;
+  color: #000;
+}
+
 textarea, pre, pre span {
   font-family: "DejaVu Sans Mono", monospace;
 }
@@ -49,13 +55,36 @@ textarea, pre, pre span {
 td {
   padding: 2px;
   overflow: hidden;
+  vertical-align: top;
 }
 
-th {
+.current-td {
+  background: #E0EEE0;
+}
+
+.center {
+  text-align: center;
+}
+
+thead tr th {
   background: #E6E6FA;
   font-weight: bold;
-  padding: 3px;
+  padding: 5px;
   text-align: left;
+}
+
+.current-th {
+  background: #DCDCDC;
+}
+
+th img {
+  float: left;
+}
+
+tfoot tr td {
+  border-bottom: 1px #8e8e8e solid;
+  padding: 5px;
+  background: #F8F8FF;
 }
 
 /* GLOBAL */
@@ -169,48 +198,15 @@ th {
 }
 
 
-/* CONTENT */
-#content {
-  margin-top: 10px;
-  min-height: 500px;
-  overflow: auto;
-}
-
-#content h1 {
-  white-space: nowrap;
-  font-family: sans-serif;
-  font-size: 1.8em; /* 1.8em - 22px */
-  font-weight: bold;
-  color: #363636;
-  text-transform: capitalize;
-  overflow: hidden;
-}
-
-#content h2 {
-  margin-top: 15px;
-  margin-bottom: 10px;
-  font-size: 1.4em;
-  color: #8B795E;
-  background: #F0F8FF;
-  padding: 5px 5px 5px 10px;
-  border-bottom: 1px #708090 dotted;
-}
-
-#content h3 {
-  padding-left: 10px;
-  margin-bottom: 5px;
-  font-weight: normal;
-  font-size: 1.2em; /* 1.2em - 14px */
-  color: #ff9933;
-}
-
+/* MENU */
 #menu {
-  width: 250px;
   float: left;
+  width: 250px;
 }
 
 #menu .submenu {
   margin-top: 10px;
+  margin-left: 5px;
   padding: 5px 15px 5px 15px;
   width: 200px;
   border: 1px #527bad solid;
@@ -323,6 +319,53 @@ th {
   content: '» ';
 }
 
+
+/* CONTENT */
+#content {
+  margin-top: 10px;
+  min-height: 500px;
+  overflow: auto;
+}
+
+#content h1 {
+  white-space: nowrap;
+  font-family: sans-serif;
+  font-size: 1.8em; /* 1.8em - 22px */
+  font-weight: bold;
+  color: #363636;
+  overflow: hidden;
+}
+
+#content h1:first-letter {
+  text-transform: capitalize;
+}
+
+#content h2 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-size: 1.4em;
+  color: #8B795E;
+  background: #F0F8FF;
+  padding: 5px 5px 5px 10px;
+  border-bottom: 1px #708090 dotted;
+}
+
+#content h3 {
+  padding-left: 10px;
+  margin-bottom: 5px;
+  font-weight: normal;
+  font-size: 1.2em; /* 1.2em - 14px */
+  color: #ff9933;
+}
+
+#content h4 {
+  padding-left: 10px;
+  margin-bottom: 5px;
+  font-weight: normal;
+  font-size: 1.2em; /* 1.2em - 14px */
+  color: #8e8e8e;
+}
+
 .button {
   margin-top: 5px;
   padding-left: 25px;
@@ -350,6 +393,14 @@ th {
   padding-left: 5px;
   padding-right: 5px;
   padding-bottom: 5px;
+  border-left: 1px #8e8e8e dotted;
+  border-bottom: 1px #8e8e8e dotted;
+}
+
+.adminbox {
+  background: #FAF0E6;
+  margin: 10px;
+  padding: 5px 5px 10px 10px;
   border-left: 1px #8e8e8e dotted;
   border-bottom: 1px #8e8e8e dotted;
 }
@@ -473,7 +524,7 @@ th {
 #footer {
   margin-top: 10px;
   border-top: 1px #8e8e8e solid;
-  height: 45px;
+  height: 4.0em;
   background: url('../../public/images/logos/ct_cube.png') right bottom;
   background-repeat: no-repeat;
 }

@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -116,7 +116,7 @@ class View {
 
         $this->maincontent .= '<h3>'._('Step 1: Verify your email').'</h3>
             <p>'._('Write the email adress of your account. You will soon receive a key for the step 2.').'</p>
-            <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
+            <form action="'.getURLbyTags($this->page).'" method="post">
             <strong>'._('Email: ').'</strong><br />&nbsp;<input type="text" name="mail" />
             <p><input class="submit" type="submit" value="'._('Go!').'" /></p></form>
 
@@ -124,7 +124,7 @@ class View {
 
             <h3>'._('Step 2: Create a new password').'</h3>
             <p>'._('Write the key you just receive by mail and set your new password.').'</p>
-            <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
+            <form action="'.getURLbyTags($this->page).'" method="post">
             <strong>'._('Key: ').'</strong><br />&nbsp;<input type="text" name="key" style="margin-bottom: 5px;" /><br />
             <strong>'._('New password: ').'</strong><br />&nbsp;<input type="password" name="password0" style="margin-bottom: 5px;" /><br />
             <strong>'._('Password confirm: ').'</strong><br />&nbsp;<input type="password" name="password1" />

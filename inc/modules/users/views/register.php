@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -239,39 +239,39 @@ class View {
                 </p></div>
                 <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'._('Contact information').'</h3><p>
                 <strong>'._('Mail:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="mail" value="';
+                <input type="text" style="width:232px;" name="mail" class="required-input" value="';
             if (!empty($this->form_mail))
                 $this->maincontent .= htmlspecialchars($this->form_mail);
             $this->maincontent .= '" />
                 <br /><br /><strong>'._('Jabber ID:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="jabberid" value="';
+                <input type="text" style="width:250px;" name="jabberid" value="';
             if (!empty($this->form_jabberid))
                 $this->maincontent .= htmlspecialchars($this->form_jabberid);
             $this->maincontent .= '" />
                 <br /><br /><strong>'._('Website:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="website" value="';
+                <input type="text" style="width:250px;" name="website" value="';
             if (!empty($this->form_website))
                 $this->maincontent .= htmlspecialchars($this->form_website);
             $this->maincontent .= '" />
-            </p></div><h3>'._('Account information').'</h3>
-            <div style="position: relative;width: 250px;"><p><strong>'._('Nickname:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="nickname" value="';
+            </p></div>
+            <div style="position: relative;width: 250px;"><h3>'._('Account information').'</h3><p><strong>'._('Nickname:').'</strong><br />
+                <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="';
             if (!empty($this->form_nickname))
                 $this->maincontent .= htmlspecialchars($this->form_nickname);
             $this->maincontent .= '" />
                 <br /><br /><strong>'._('Password:').'</strong><br />
-                <input type="password" style="width:250px;" maxlength="30" name="password1" value="" />
+                <input type="password" style="width:250px;" maxlength="40" name="password1" class="required-input" value="" />
                 <br /><br /><strong>'._('Retype your password:').'</strong><br />
-                <input type="password" style="width:250px;" maxlength="30" name="password2" value="" />
+                <input type="password" style="width:250px;" maxlength="40" name="password2" class="required-input" value="" />
             <br /><br /></p></div>
             <div style="margin-left: 700px;position: absolute;"><h3>'._('Personnal information').'</h3><p>
                 <strong>'._('Name:').'</strong><br />
-                    <input type="text" style="width:250px;" maxlength="30" name="name" value="';
+                    <input type="text" style="width:225px;" name="name" class="required-input" value="';
             if (!empty($this->form_name))
                 $this->maincontent .= htmlspecialchars($this->form_name);
             $this->maincontent .= '" />
                 <br /><br /><strong>'._('Surname:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="surname" value="';
+                <input type="text" style="width:225px;" name="surname" class="required-input" value="';
             if (!empty($this->form_surname))
                 $this->maincontent .= htmlspecialchars($this->form_surname);
             $this->maincontent .= '" />

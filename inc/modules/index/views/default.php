@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as

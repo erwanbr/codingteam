@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -21,11 +21,51 @@
 class Projects {
     private $db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms, $languages, $translations,
-    $category, $license, $text, $date, $userid, $status, $validity;
+    $category, $license, $text, $date, $userid, $status, $validity, $paypal, $currency;
 
     function __construct($db)
     {
         $this->db = $db;
+    }
+
+    function getProjectsByWhere($where, $orderby, $page, $limit)
+    {
+        $req0 = $this->db->select('projects', $where, 'id');
+        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') ASC '.$limit);
+
+        return array(count($req0), $req1);
+    }
+
+    function getProjectsByTag($tag, $orderby, $page, $limit)
+    {
+        $req0 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), 'id');
+        $req1 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), '*', 'ORDER BY '.$orderby.' ASC '.$limit);
+
+        return array(count($req0), $req1);
+    }
+
+    function getTagsArray()
+    {
+        $req = $this->db->select('projects', array('is_valid' => TRUE), 'tags');
+
+        $tags = array();
+        foreach ($req as $key => $value)
+        {
+            $list = explode(' ', $req[$key]['tags']);
+
+            foreach ($list as $key => $value)
+                array_push($tags, $value);
+        }
+
+        sort($tags);
+        
+        foreach ($tags as $key => $value)
+        {
+            $number = $this->db->like('projects', array('tags' => $value, 'is_valid' => TRUE), 'tags');
+            $tags_final[$value] = count($number);
+        }
+
+        return $tags_final;
     }
 
     function addProject($project_array)
@@ -41,6 +81,7 @@ class Projects {
                                                    'category' => $project_array['category'],
                                                    'license' => $project_array['license'],
                                                    'text' => $project_array['text'],
+                                                   'oneline' => $project_array['oneline'],
                                                    'date' => date('Y-m-d H:i:s'),
                                                    'userid' => $project_array['userid'],
                                                    'status' => $project_array['status'],
@@ -50,9 +91,13 @@ class Projects {
                                                   ));
     }
 
-    function listProjects($where, $limit)
+    function listProjects($where, $limit=FALSE)
     {
-        $req = $this->db->select('projects', $where, '*', 'ORDER BY id DESC LIMIT '.$limit);
+        if ($limit)
+            $limit_ = ' LIMIT '.$limit;
+        else
+            $limit_ = '';
+        $req = $this->db->select('projects', $where, '*', 'ORDER BY id DESC'.$limit_);
         $i = 0;
         while ($i < count($req))
         {
@@ -68,12 +113,14 @@ class Projects {
                                        'category' => $req[$i]['category'],
                                        'license' => $req[$i]['license'],
                                        'text' => $req[$i]['text'],
+                                       'oneline' => $req[$i]['oneline'],
                                        'date' => $req[$i]['date'],
                                        'userid' => $req[$i]['userid'],
                                        'status' => $req[$i]['status'],
                                        'is_valid' => $req[$i]['is_valid'],
                                        'mail_paypal' => $req[$i]['mail_paypal'],
-                                       'cur_paypal' => $req[$i]['cur_paypal']
+                                       'cur_paypal' => $req[$i]['cur_paypal'],
+                                       'downloads' => $req[$i]['downloads']
                                       );
             $i++;
         }
@@ -81,6 +128,15 @@ class Projects {
             return FALSE;
         else
             return $projects_list;
+    }
+
+    function ProjectExist($keyword, $field)
+    {
+        $req = $this->db->select('projects', array($field => $keyword), '*');
+        if (count($req))
+            return TRUE;
+        else
+            return FALSE;
     }
 
     function load($project_id, $loadby='id')
@@ -105,13 +161,15 @@ class Projects {
                 $this->category = $req[0]['category'];
                 $this->license = $req[0]['license'];
                 $this->text = $req[0]['text'];
+                $this->oneline = $req[0]['oneline'];
                 $this->date = $req[0]['date'];
                 $this->userid = $req[0]['userid'];
                 $this->status = $req[0]['status'];
                 $this->validity = $req[0]['is_valid'];
                 $this->paypal = $req[0]['mail_paypal'];
                 $this->currency = $req[0]['cur_paypal'];
-                
+                $this->downloads = $req[0]['downloads'];
+
                 $this->loaded = TRUE;
                 return TRUE;
             }
@@ -138,10 +196,22 @@ class Projects {
             return $this->id;
     }
 
+    function setId($id)
+    {
+        $this->updateField('id', $id);
+        $this->id = $id;
+    }
+
     function getName()
     {
         if ($this->loaded)
             return $this->name;
+    }
+
+    function setName($name)
+    {
+        $this->updateField('name', $name);
+        $this->name = $name;
     }
 
     function getDbname()
@@ -150,10 +220,22 @@ class Projects {
             return $this->dbname;
     }
 
+    function setDbname($dbname)
+    {
+        $this->updateField('dbname', $dbname);
+        $this->dbname = $dbname;
+    }
+
     function getWebsite()
     {
         if ($this->loaded)
             return $this->website;
+    }
+
+    function setWebsite($website)
+    {
+        $this->updateField('website', $website);
+        $this->website = $website;
     }
 
     function getLogo()
@@ -162,10 +244,22 @@ class Projects {
             return $this->logo;
     }
 
+    function setLogo($logo)
+    {
+        $this->updateField('logo', $logo);
+        $this->logo = $logo;
+    }
+
     function getTags()
     {
         if ($this->loaded)
             return $this->tags;
+    }
+
+    function setTags($tags)
+    {
+        $this->updateField('tags', $tags);
+        $this->tags = $tags;
     }
     
     function getPlatforms()
@@ -173,23 +267,47 @@ class Projects {
         if ($this->loaded)
             return $this->platforms;
     }
-    
+
+    function setPlatforms($platforms)
+    {
+        $this->updateField('platforms', $platforms);
+        $this->platforms = $platforms;
+    }
+
     function getLanguages()
     {
         if ($this->loaded)
             return $this->languages;
     }
-    
+
+    function setLanguages($languages)
+    {
+        $this->updateField('languages', $languages);
+        $this->languages = $languages;
+    }
+
     function getTranslations()
     {
         if ($this->loaded)
             return $this->translations;
     }                    
 
+    function setTranslations($translations)
+    {
+        $this->updateField('translations', $translations);
+        $this->translations = $translations;
+    }
+
     function getCategory()
     {
         if ($this->loaded)
             return $this->category;
+    }
+
+    function setCategory($category)
+    {
+        $this->updateField('category', $category);
+        $this->category = $category;
     }
 
     function getLicense()
@@ -198,10 +316,34 @@ class Projects {
             return $this->license;
     }
 
+    function setLicense($license)
+    {
+        $this->updateField('license', $license);
+        $this->license = $license;
+    }
+
     function getText()
     {
         if ($this->loaded)
             return $this->text;
+    }
+
+    function setText($text)
+    {
+        $this->updateField('text', $text);
+        $this->text = $text;
+    }
+
+    function getOneline()
+    {
+        if ($this->loaded)
+            return $this->oneline;
+    }
+
+    function setOneline($oneline)
+    {
+        $this->updateField('oneline', $oneline);
+        $this->oneline = $oneline;
     }
 
     function getDate()
@@ -210,10 +352,22 @@ class Projects {
             return $this->date;
     }
 
+    function setDate($date)
+    {
+        $this->updateField('date', $date);
+        $this->date = $date;
+    }
+
     function getUserid()
     {
         if ($this->loaded)
             return $this->userid;
+    }
+
+    function setUserid($userid)
+    {
+        $this->updateField('userid', $userid);
+        $this->userid = $userid;
     }
 
     function getStatus()
@@ -222,10 +376,22 @@ class Projects {
             return $this->status;
     }
 
+    function setStatus($status)
+    {
+        $this->updateField('status', $status);
+        $this->status = $status;
+    }
+
     function getValidity()
     {
         if ($this->loaded)
             return $this->validity;
+    }
+
+    function setValidity($validity)
+    {
+        $this->updateField('is_valid', $validity);
+        $this->validity = $validity;
     }
 
     function getPaypal()
@@ -234,10 +400,34 @@ class Projects {
             return $this->paypal;
     }
 
+    function setPaypal($paypal)
+    {
+        $this->updateField('mail_paypal', $paypal);
+        $this->paypal = $paypal;
+    }
+
     function getCurrency()
     {
         if ($this->loaded)
             return $this->currency;
+    }
+
+    function setCurrency($currency)
+    {
+        $this->updateField('cur_paypal', $currency);
+        $this->currency = $currency;
+    }
+
+    function getDownloads()
+    {
+        if ($this->loaded)
+            return $this->downloads;
+    }
+
+    function setDownloads($downloads)
+    {
+        $this->updateField('downloads', $downloads);
+        $this->downloads = $downloads;
     }
 }
 ?>

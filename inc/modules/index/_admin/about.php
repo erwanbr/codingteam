@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -45,18 +45,7 @@ class View {
                                );
 
         // Only admins
-        if ($session->isLogged())
-        {
-            $user = getUser($_SESSION['id'], $db);
-            $level = $user->getLevel();
-
-            if ($level == 'administrator')
-                $this->authorized = $level;
-            else
-                $error->displayError('401 Unauthorized.', 0);
-        }
-        else
-            $error->displayError('401 Unauthorized.', 0);
+        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
     }
 
     function treatForms()

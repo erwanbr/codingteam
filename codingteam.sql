@@ -1,7 +1,7 @@
 -- # ***** BEGIN LICENSE BLOCK *****
 -- #
 -- #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
--- #    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+-- #    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 -- #
 -- #    This program is free software: you can redistribute it and/or modify
 -- #    it under the terms of the GNU Affero General Public License as
@@ -33,12 +33,11 @@ CREATE TABLE IF NOT EXISTS `notepad` (
   `time` enum('d','m','f') collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
 -- projects
 --
-
 
 CREATE TABLE IF NOT EXISTS `projects` (
   `id` int(11) NOT NULL auto_increment,
@@ -53,15 +52,28 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `category` tinytext collate utf8_bin NOT NULL,
   `license` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
+  `oneline` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   `userid` int(11) NOT NULL,
   `status` enum('planned','development','testing','alpha','beta','stable','abandonned') collate utf8_bin NOT NULL,
   `is_valid` tinyint(1) NOT NULL,
   `mail_paypal` tinytext collate utf8_bin NOT NULL,
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
+  `downloads` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_admin
+--
+
+CREATE TABLE IF NOT EXISTS `projects_admins` (
+  `projectid` int(11) NOT NULL,
+  `userid` int(11) NOT NULL,
+  `role` enum('projectleader','graphicdesigner','developer','translater','packager','contributer') collate utf8_bin NOT NULL,
+  UNIQUE KEY `admin` (`projectid`,`userid`,`role`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
 -- texts
@@ -74,7 +86,7 @@ CREATE TABLE IF NOT EXISTS `texts` (
   `date` datetime NOT NULL,
   `author` tinytext collate utf8_bin NOT NULL,
   UNIQUE KEY `page` (`page`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 -- 
 -- users
@@ -99,4 +111,12 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`),
   UNIQUE KEY `uninc2` (`email`(255))
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- -----------------------------------------------
+--
+
+ALTER TABLE `projects_admins`
+  ADD CONSTRAINT `constr_projects_projectid` FOREIGN KEY(projectid) REFERENCES projects(id) ON DELETE CASCADE,
+  ADD CONSTRAINT `constr_users_userid` FOREIGN KEY(userid) REFERENCES users(id) ON DELETE CASCADE; 

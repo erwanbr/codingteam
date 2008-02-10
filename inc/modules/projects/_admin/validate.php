@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -45,19 +45,7 @@ class View {
                                );
 
         // Only admins
-        if ($session->isLogged())
-        {
-            $user = getUser($_SESSION['id'], $db);
-            $level = $user->getLevel();
-
-            if ($level == 'administrator')
-                $this->authorized = $level;
-            else
-                $error->displayError('401 Unauthorized.', 0);
-        }
-        else
-            $error->displayError('401 Unauthorized.', 0);
-
+        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
 
         $this->projects = getClass('projects.projects', $this->ct_db, FALSE);
 
@@ -71,11 +59,7 @@ class View {
             $dbname = $this->projects->getDbname();
             $user = getUser($userid, $this->ct_db);
 
-            if ($this->page[4] == 'delete')
-            {
-                $this->projects->deleteProject();
-            }
-            elseif ($this->page[4] == 'approval')
+            if ($this->page[4] == 'approval')
             {
                 $this->projects->updateField('is_valid', TRUE);
 
@@ -96,7 +80,7 @@ class View {
 
     function showPage()
     {
-        $list = $this->projects->listProjects(array('is_valid' => FALSE), '5');
+        $list = $this->projects->listProjects(array('is_valid' => FALSE));
 
         if (!$list)
             $this->maincontent .= '<em>'._('No projects found.').'</em>';
@@ -125,13 +109,14 @@ class View {
                 $this->maincontent .= '<tr>
                 <td style="background: #f0f0f0;">'.$name.' ('.$dbname.')</td>
                 <td style="background: #f0f0f0;"><a href="'.$website.'">'._('Go to the website').'</a></td>
-                <td style="background: #f0f0f0;">'.$nick.'</td>
+                <td style="background: #f0f0f0;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
                 <td style="background: #f0f0f0;">'.$list[$i]['date'].'</td>
                 </tr>
                 <tr>
                 <td style="border-bottom:4px #8e8e8e solid;" colspan="4">'.$text.'
                 <div style="text-align: right">
-                    <a href="admin/projects/validate/delete/'.$list[$i]['id'].'">'._('Delete').'</a> -
+                    <a href="projects/delete/'.$list[$i]['dbname'].'">'._('Delete').'</a> -
+                    <a href="projects/add/'.$list[$i]['dbname'].'">'._('Edit').'</a> -
                     <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'._('Validate').'</strong></a>
                 </div></td>
                 </tr>';

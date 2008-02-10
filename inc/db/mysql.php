@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -66,7 +66,37 @@ class mysql
         {
             $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
         }
-    }   
+    }
+
+    function like($table, $where, $what='*', $optional='')
+    {
+        // Trying to select data
+        try
+        {
+            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` ';
+            $sql2 = array();
+            $paramArray = array();
+            if(is_array($where))
+            {
+                $sql1 .= 'WHERE ';
+                foreach($where as $key => $value)
+                {
+                    $sql2[] = '`'.$key.'` LIKE "%'.$value.'%"';
+                    $paramArray[] = $value;
+                }
+            }
+
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
+            if($rs->execute($paramArray))
+                return $rs->fetchAll();
+            $err = $rs->errorInfo();
+            $this->error->displayError('An error occured.<br />'.$err[2], 1);
+        }
+        catch (PDOException $e)
+        {
+            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+        }
+    }
 
     function insert($table, $data)
     {

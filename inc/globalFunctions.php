@@ -2,12 +2,11 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam Team (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
-#    it under the terms of the GNU General Public License as published by
-#    the Free Software Foundation, either version 3 of the License, or
-#    (at your option) any later version.
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
 #
 #    This program is distributed in the hope that it will be useful,
 #    but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -74,8 +73,13 @@ function getUser($id, $db, $loadby=FALSE)
         return FALSE;
 }
 
-function getClass($class, $arg, $base=TRUE)
+function getClass($class, $arg)
 {
+    if (mb_strstr($class, '.'))
+        $base = FALSE;
+    else
+        $base = TRUE;
+
     global $basedir;
     if ($base)
         $file = $basedir.'/inc/classes/'.$class.'.php';
@@ -158,5 +162,62 @@ function sendmail($subject, $text, $to)
         return TRUE;
     else
         return FALSE;
+}
+
+function verify_user_level($user_id, $wished_level, $session, $error, $db)
+{
+    if ($session->isLogged())
+    {
+        $user = getUser($user_id, $db);
+        $level = $user->getLevel();
+
+        if ($level == $wished_level)
+            return TRUE;
+        else
+            $error->displayError('401 Unauthorized.', 0);
+    }
+    else
+        $error->displayError('401 Unauthorized.', 0);
+}
+
+function is_level($user_id, $wished_level, $db)
+{
+    if ($user_id)
+    {
+        $user = getUser($user_id, $db);
+        $level = $user->getLevel();
+
+        if ($level == $wished_level)
+            return TRUE;
+        else
+            return FALSE;
+    }
+    else
+        return FALSE;
+}
+
+function is_affiliation($user_id, $project_id, $db)
+{
+    $project = getClass('projects.projects', $db);
+    $iffound = $project->load($project_id);
+
+    $result = FALSE;
+    if ($iffound)
+    {
+        // Initiator
+        if ($user_id == $project->getUserid())
+            $result = TRUE;
+        else
+        {
+            // Administrator
+            $admins = getClass('project.admin', $db);
+            $admins_list = $admins->getAdmins($project_id, 'project');
+
+            for ($i=0; $i<=sizeof($admins_list); $i++)
+                if ($admins_list[$i]['userid'] == $user_id)
+                    $result = TRUE;
+        }
+    }
+    return $result;
 }
 ?>

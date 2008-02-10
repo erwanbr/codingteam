@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -41,15 +41,22 @@ class View {
         if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
             exit('Error.');
 
+        // Paste class
+        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
+        $id = $this->page[3];
+        $this->object = $this->paste->load_by_id($id);
+
+        if ($this->object)
+            $title = sprintf(_('%s - Paste'), map_str(htmlspecialchars($this->paste->getTitle()), 50));
+        else
+            $title = _('Not found');
+
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Paste %s'), $page[3]),
+        $this->metatags = array('title'       => $title,
                                 'rss'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
-
-        // Paste class
-        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
     }
 
     function treatForms()
@@ -59,23 +66,21 @@ class View {
 
     function showPage()
     {
-        $id = $this->page[3];
-
-        $object = $this->paste->load_by_id($id);
-
-        if ($object)
+        if ($this->object)
         {
+            $id = $this->paste->getId();
+
             $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;
                               border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
                     <a href="paste/download/'.$id.'">
-                      <div style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
-                        '._('Download').'</div></a>
+                      <span style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
+                        '._('Download').'</span></a>
                     <a href="paste/new/'.$id;
             if ($this->paste->getPid() != 0)
                 $this->maincontent .= '/'.$this->paste->getPid();
             $this->maincontent .= '">
-                      <div style="background-image: url(\'public/images/icons/actions/document-new.png\');" class="button">
-                        '._('Edit').'</div></a></div>
+                      <span style="background-image: url(\'public/images/icons/actions/document-new.png\');" class="button">
+                        '._('Edit').'</span></a></div>
     
             <h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>';
             

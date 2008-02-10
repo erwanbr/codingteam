@@ -11,3 +11,4 @@ RewriteRule ^(.*)$ index.php [QSA,L]
 php_flag magic_quotes_gpc Off
 php_flag magic_quotes_runtime Off
 php_flag magic_quotes_sybase Off
+php_value docref_root http://www.php.net/

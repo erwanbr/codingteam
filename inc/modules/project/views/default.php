@@ -2,7 +2,7 @@
 # ***** BEGIN LICENSE BLOCK *****
 #
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -49,14 +49,20 @@ class View {
             exit('Error.');
 
         // Load project informations
-        $this->project = getClass('projects.projects', $this->ct_db, FALSE);
+        $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
 
+        $this->isvalid = $this->project->getValidity();
+        if (!$this->isvalid)
+            $this->error->displayError('This project have to be validated.', 0);
+
+        $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->logo = htmlspecialchars($this->project->getLogo());
+        $this->tags = htmlspecialchars($this->project->getTags());
         $this->text = $this->project->getText();
         $this->userid = $this->project->getUserid();
         $this->date = $this->project->getDate();
@@ -68,9 +74,13 @@ class View {
         $this->status = $this->project->getStatus();
         $this->paypal = htmlspecialchars($this->project->getPaypal());
         $this->currency = $this->project->getCurrency();
+        $this->downloads = $this->project->getDownloads();
 
         $user = getUser($this->userid, $this->ct_db);
-        $this->username = $user->getNickname();
+        $this->username = htmlspecialchars($user->getNickname());
+        $this->userid = $user->getId();
+
+        $this->project_admins = getClass('project.admin', $this->ct_db);
 
         // Load global datas
         global $basedir;
@@ -93,25 +103,66 @@ class View {
 
     function treatForms()
     {
-        return TRUE;
+        // Start error handler
+        $this->form_error = 0;
+
+        if (isset($_POST['nickname']) && isset($_POST['role']))
+        {
+            // Clean POST values
+            foreach ($_POST as $key => $value)
+                if (!is_scalar($value))
+                    exit('Error.');
+
+            $projectid = $this->id;
+            $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+            $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
+            
+            if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
+                exit('Error.');
+
+            $newadmin = getUser($usernick, $this->ct_db, 'nickname');
+            if (!$newadmin)
+                $this->form_error = _('This member was not found!');
+            else
+            {
+                $userid = $newadmin->getId();
+                if ($userid == $this->userid)
+                    $this->form_error = _('You cannot add the project initiator as administrator!');
+            }
+
+            if (!$this->form_error)
+            {
+                $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
+                
+                $svnadmin = getClass('project.svnadmin', $this->dbname);
+                if ($svnadmin)
+                {
+                    $svnadmin->deleteUser($newadmin->getNickname());
+                    $svnadmin->addUser($newadmin->getNickname(), $newadmin->getPassword());
+                }
+            }
+        }
     }
 
     function showPage()
     {
-
-        $file = '/public/upload/users/'.$this->userid.'/'.$this->dbname;
-        if (file_exists($file))
-            $logourl .= $file;
+        global $basedir;
+        $file = 'public/upload/users/'.$this->userid.'/'.$this->dbname;
+        
+        if ($this->logo == '!none!')
+            $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+        elseif (file_exists($basedir.'/'.$file))
+            $logourl = $file;
         else
-            $logourl .= $this->logo;
+            $logourl = $this->logo;
 
         $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
         <a href="api/project/'.$this->dbname.'">
-        <div style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'._('OpenForge API').'</div></a>';
+        <span style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'._('OpenForge API').'</span></a>';
 
         if (!empty($this->paypal))
             $this->maincontent .= '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business='.urlencode($this->paypal).'&amp;item_name='.$this->name.'%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code='.$this->currency.'&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
-            <div style="background-image: url(\'public/images/icons/mimetypes/application-certificate.png\');" class="button">'._('Make a donation').'</div></a>';
+            <span style="background-image: url(\'public/images/icons/mimetypes/application-certificate.png\');" class="button">'._('Make a donation').'</span></a>';
 
         $this->maincontent .= '</div>
         <h1>'.$this->name.'</h1>
@@ -120,9 +171,9 @@ class View {
         <ul>
         <li>'._('Project initiator: ').'<a href="users/show/'.$this->username.'"><strong>'.$this->username.'</strong></a></li>
         <li>'._('Added: ').'<strong>'.i18nDate($this->date, $this->lang).'</strong></li>
-        <li>'._('Category: ').'<a href="projects/category/'.$this->category.'"><strong>'.$this->datas_category[$this->category].'</strong></a></li>
-        <li>'._('License: ').'<a href="projects/license/'.$this->license.'"><strong>'.$this->datas_license[$this->license].'</strong></a></li>
-        <li>'._('Overall downloads number: ').'<strong>...soon...</strong></li>
+        <li>'._('Category: ').'<a href="projects/browse/category/'.$this->category.'"><strong>'.$this->datas_category[$this->category].'</strong></a></li>
+        <li>'._('License: ').'<a href="projects/browse/license/'.$this->license.'"><strong>'.$this->datas_license[$this->license].'</strong></a></li>
+        <li>'._('Overall downloads number: ').'<strong>'.$this->downloads.'</strong></li>
         </ul>
         <h2>'._('Technical specifications').'</h2>
         <ul>
@@ -130,22 +181,23 @@ class View {
         $language_list = explode(' ', $this->languages);
         for($i=0; $i<sizeof($language_list); $i++)
             if (!empty($language_list[$i]))
-            $this->maincontent .= '<a href="projects/language/'.$language_list[$i].'"><strong>'.$this->datas_language[$language_list[$i]].'</strong></a> ';
+            $this->maincontent .= '<a href="projects/browse/language/'.$language_list[$i].'"><strong>'.$this->datas_language[$language_list[$i]].'</strong></a> ';
         $this->maincontent .= '</li>
         
         <li>'._('Available translation(s): ');
         $i18n_list = explode(' ', $this->translations);
         for($i=0; $i<sizeof($i18n_list); $i++)
             if (!empty($i18n_list[$i]))
-            $this->maincontent .= '<a href="projects/translation/'.$i18n_list[$i].'"><strong>'.$this->datas_i18n[$i18n_list[$i]].'</strong></a> ';
+            $this->maincontent .= '<a href="projects/browse/translation/'.$i18n_list[$i].'"><strong>'.$this->datas_i18n[$i18n_list[$i]].'</strong></a> ';
         $this->maincontent .= '</li>
         
         <li>'._('Targeted system(s): ');
-        if ($this->targetsystem === 0)
-            $this->maincontent .= '<a href="projects/system/all"><strong>'._('Platform independant').'</strong></a>';
+        $system_list = explode(' ', $this->targetsystem);
+        
+        if (empty($system_list[0]))
+            $this->maincontent .= '<a href="projects/browse/system/all"><strong>'._('Platform independant').'</strong></a>';
         else
         {
-            $system_list = explode(' ', $this->targetsystem);
             for($i=0; $i<sizeof($system_list); $i++)
                 if (!empty($system_list[$i]))
                 {
@@ -166,14 +218,18 @@ class View {
                     case 'others':
                         $platform = _('Others');
                         break;
-
-                    default:
-                        exit('Error.');
                     }
 
-                    $this->maincontent .= '<a href="projects/system/'.$system_list[$i].'"><strong>'.$platform.'</strong></a> ';
+                    $this->maincontent .= '<a href="projects/browse/system/'.$system_list[$i].'"><strong>'.$platform.'</strong></a> ';
                 }
         }
+        $this->maincontent .= '</li>
+
+        <li>'._('Tag(s): ');
+        $tags_list = explode(' ', $this->tags);
+        for($i=0; $i<sizeof($tags_list); $i++)
+            if (!empty($tags_list[$i]))
+            $this->maincontent .= '<a href="projects/tags/'.$tags_list[$i].'"><strong>'.$tags_list[$i].'</strong></a> ';
         $this->maincontent .= '</li>
 
         <li>'._('Status: ');
@@ -185,11 +241,71 @@ class View {
                                   'stable' => _('Stable'),
                                   'abandonned' => _('Abandonned')
                                  );
-        $this->maincontent .= '<a href="projects/status/'.$this->status.'"><strong>'.$available_status[$this->status].'</strong></a></li>
-        </ul>
+        $this->maincontent .= '<a href="projects/browse/status/'.$this->status.'"><strong>'.$available_status[$this->status].'</strong></a></li>';
+
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            {
+                $this->maincontent .= '<li><strong>'._('Project administration:').'</strong>
+                <a href="projects/add/'.$this->dbname.'">'._('Edit').'</a> -
+                <a href="projects/delete/'.$this->dbname.'">'._('Delete').'</a></li>';
+            }
         
-        <h2>'._('Project administrators').'</h2>
-        <em>...soon...</em>';
+        $this->maincontent .= '</ul><h2>'._('Project administrators').'</h2>
+        <table style="padding-left: 10px;">
+        <tr><td style="width: 400px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>
+            <td style="width: 250px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'._('Project leader').'</td>
+            <td style="width: 50px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">&nbsp;</td>
+        </tr>';
+
+        $working = array('projectleader' => _('Project leader'),
+                         'graphicdesigner' => _('Graphic designer'),
+                         'developer' => _('Developer'),
+                         'translater' => _('Translater'),
+                         'packager' => _('Packager'),
+                         'contributer' => _('Contributer'));
+
+        $admins = $this->project_admins->getAdmins($this->id, 'project');
+
+        for ($i=1; $i<=sizeof($admins); $i++)
+        {
+            $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
+            $nick = htmlspecialchars($onenewadmin->getNickname());
+            $this->maincontent .= '<tr><td style="width: 400px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
+            <td style="width: 250px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'.$working[$admins[$i - 1]['role']].'</td>
+            <td style="width: 50px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">';
+
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))            
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'">
+                    <img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>';
+                else
+                    $this->maincontent .= '&nbsp;';            
+            
+            $this->maincontent .= '</td>
+            </tr>';
+
+        }
+        $this->maincontent .= '</table>';
+
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            {
+                $this->maincontent .= '<div class="adminbox"><h3>'._('Add an administrator').'</h3>';
+        
+                if (is_string($this->form_error))
+                    $this->maincontent .= '<em>'.$this->form_error.'</em>';
+
+                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                <p style="position: absolute;"><strong>'._('Nickname: ').'</strong><br />&nbsp;<input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" /></p>
+                <p style="position: relative;margin-left: 250px;"><strong>'._('Role: ').'</strong><br />&nbsp;<select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" />';
+
+                foreach ($working as $key => $value)
+                    $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
+
+                $this->maincontent .= '</select>
+                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'._('Add this admin').'" /></p></form></div>';
+            }
 
         $textview = getClass('textview', $this->ct_db);
         $this->maincontent .= '<h2>'._('Description of the project').'</h2>'.$textview->prepare($this->text);
