@@ -1,23 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <codingteam>
-    <jabber>
-        <server></server>
-        <username></username>
-        <password></password>
-        <nickname></nickname>
-        <resource></resource>
-        <omnipresencejid>presence.jabberfr.org</omnipresencejid>
-        <omnipresenceurl>http://presence.jabberfr.org/</omnipresenceurl>
-    </jabber>
     <mysql>
-        <hostname></hostname>
-        <database></database>
-        <username></username>
-        <password></password>
+        <hostname>Hostname for your MySQL server (suggests: `localhost`)</hostname>
+        <database>Name of the database</database>
+        <username>Username for MySQL connection</username>
+        <password>Password for MySQL connection</password>
     </mysql>
-    <server>
-        <mailfrom></mailfrom>
-    </server>
-
-    <projectneedvalidate>true</projectneedvalidate>
 </codingteam>

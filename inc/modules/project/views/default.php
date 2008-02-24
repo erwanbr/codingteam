@@ -71,7 +71,6 @@ class View {
         $this->translations = $this->project->getTranslations();
         $this->languages = $this->project->getLanguages();
         $this->targetsystem = $this->project->getPlatforms();
-        $this->status = $this->project->getStatus();
         $this->paypal = htmlspecialchars($this->project->getPaypal());
         $this->currency = $this->project->getCurrency();
         $this->downloads = $this->project->getDownloads();
@@ -80,7 +79,8 @@ class View {
         $this->username = htmlspecialchars($user->getNickname());
         $this->userid = $user->getId();
 
-        $this->project_admins = getClass('project.admin', $this->ct_db);
+        $this->project_admins = getClass('project.admins', $this->ct_db);
+        $this->project_versions = getClass('project.versions', $this->ct_db);
 
         // Load global datas
         global $basedir;
@@ -101,18 +101,22 @@ class View {
                                );
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
         // Start error handler
         $this->form_error = 0;
 
+        // Clean POST values
+        foreach ($_POST as $key => $value)
+            if (!is_scalar($value))
+                exit('Error.');
+
         if (isset($_POST['nickname']) && isset($_POST['role']))
         {
-            // Clean POST values
-            foreach ($_POST as $key => $value)
-                if (!is_scalar($value))
-                    exit('Error.');
-
             $projectid = $this->id;
             $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
             $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
@@ -142,12 +146,30 @@ class View {
                 }
             }
         }
+        elseif (isset($_POST['version']) && isset($_POST['status']))
+        {
+            $projectid = $this->id;
+            $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
+            $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
+            
+            if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
+                exit('Error.');
+
+            if (!ereg("^[0-9A-Za-z._-]+$", $version))
+                $this->form_error = _('No special chars in version number!');
+
+            if (!$this->form_error)
+            {
+                $this->project_versions->addVersion($projectid, $version, $status);
+                $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
+            }
+        }
     }
 
     function showPage()
     {
         global $basedir;
-        $file = 'public/upload/users/'.$this->userid.'/'.$this->dbname;
+        $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
         
         if ($this->logo == '!none!')
             $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
@@ -230,18 +252,7 @@ class View {
         for($i=0; $i<sizeof($tags_list); $i++)
             if (!empty($tags_list[$i]))
             $this->maincontent .= '<a href="projects/tags/'.$tags_list[$i].'"><strong>'.$tags_list[$i].'</strong></a> ';
-        $this->maincontent .= '</li>
-
-        <li>'._('Status: ');
-        $available_status = array('planned' => _('Planned'),
-                                  'development' => _('Development'),
-                                  'testing' => _('Testing'),
-                                  'alpha' => _('Alpha'),
-                                  'beta' => _('Beta'),
-                                  'stable' => _('Stable'),
-                                  'abandonned' => _('Abandonned')
-                                 );
-        $this->maincontent .= '<a href="projects/browse/status/'.$this->status.'"><strong>'.$available_status[$this->status].'</strong></a></li>';
+        $this->maincontent .= '</li>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -251,7 +262,83 @@ class View {
                 <a href="projects/delete/'.$this->dbname.'">'._('Delete').'</a></li>';
             }
         
-        $this->maincontent .= '</ul><h2>'._('Project administrators').'</h2>
+        $available_status = array('planned' => _('Planned'),
+                                  'development' => _('Development'),
+                                  'testing' => _('Testing'),
+                                  'alpha' => _('Alpha'),
+                                  'beta' => _('Beta'),
+                                  'stable' => _('Stable'),
+                                  'abandonned' => _('Abandonned')
+                                 );
+
+        $colors = array('planned' => 'AFEEEE',
+                        'development' => 'E0FFFF',
+                        'testing' => 'FAEBD7',
+                        'alpha' => 'EEE9BF',
+                        'beta' => 'FFFACD',
+                        'stable' => 'C1FFC1',
+                        'abandonned' => 'EEE8AA'
+                       );
+        
+        $this->maincontent .= '</ul><h2>'._('Versions').'</h2>
+        <div class="center">';
+
+        $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
+        $lastdev = $this->project_versions->getLastVersion($this->id, 'development');
+        if ($laststable)
+            $this->maincontent .= sprintf(_('Lastest stable version: %s'),
+            '<a href="project/'.$this->dbname.'/versions/'.$laststable[0]['version'].'"><strong>'.$laststable[0]['version'].'</strong></a>');
+
+        if ($laststable && $lastdev)
+            $this->maincontent .= ' - ';
+        elseif (!$laststable && !$lastdev)
+            $this->maincontent .= _('No versions found!');
+
+        if ($lastdev)
+            $this->maincontent .= sprintf(_('Lastest development version: %s'),
+            '<a href="project/'.$this->dbname.'/versions/'.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>');
+
+        $this->maincontent .= '</div>';
+        
+        if ($this->project_versions->getLastVersion($this->id))
+        {
+            $this->maincontent .= '<table style="padding-left: 10px;padding-top: 5px;">';
+
+            $versions = $this->project_versions->getVersions($this->id);
+
+            for ($i=1; $i<=sizeof($versions); $i++)
+            {
+                $bg = $colors[$versions[$i - 1]['status']];
+            
+                $this->maincontent .= '<tr>
+                <td style="width: 10px;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
+                <td style="width: 490px;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/versions/'.$versions[$i - 1]['version'].'"><strong>'.$versions[$i - 1]['version'].'</strong></a></td>
+                <td style="width: 210px;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.$available_status[$versions[$i - 1]['status']].'</td>
+                </tr>';
+            }
+            $this->maincontent .= '</table>';
+        }
+
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            {
+                $this->maincontent .= '<div class="adminbox"><h3>'._('Add a version').'</h3>';
+        
+                if (is_string($this->form_error))
+                    $this->maincontent .= '<em>'.$this->form_error.'</em>';
+
+                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                <p style="position: absolute;"><strong>'._('Version: ').'</strong><br />&nbsp;<input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" /></p>
+                <p style="position: relative;margin-left: 250px;"><strong>'._('Status: ').'</strong><br />&nbsp;<select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">';
+
+                foreach ($available_status as $key => $value)
+                    $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
+
+                $this->maincontent .= '</select>
+                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'._('Add this version').'" /></p></form></div>';
+            }
+
+        $this->maincontent .= '<h2>'._('Project administrators').'</h2>
         <table style="padding-left: 10px;">
         <tr><td style="width: 400px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>
             <td style="width: 250px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'._('Project leader').'</td>
@@ -277,12 +364,10 @@ class View {
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))            
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'">
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/delete/admin/'.$nick.'">
                     <img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>';
-                else
-                    $this->maincontent .= '&nbsp;';            
-            
-            $this->maincontent .= '</td>
+
+            $this->maincontent .= '&nbsp;</td>
             </tr>';
 
         }
@@ -298,7 +383,7 @@ class View {
 
                 $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
                 <p style="position: absolute;"><strong>'._('Nickname: ').'</strong><br />&nbsp;<input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" /></p>
-                <p style="position: relative;margin-left: 250px;"><strong>'._('Role: ').'</strong><br />&nbsp;<select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" />';
+                <p style="position: relative;margin-left: 250px;"><strong>'._('Role: ').'</strong><br />&nbsp;<select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">';
 
                 foreach ($working as $key => $value)
                     $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';

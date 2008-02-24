@@ -27,6 +27,8 @@ class head_member {
         $this->ct_db = $ct_db;
         $this->page = $page;
         $this->url = $url;
+        
+        $this->config = getClass('config', $this->ct_db);
     }
 
     function treatForms()
@@ -47,11 +49,8 @@ class head_member {
                 $pass = $this->ct_db->cleanentry($_POST['password'], TRUE);
 
                 $this->ct_session->login($nick, $pass, $auto);
-                
             }
         }
-        else
-            return TRUE;
     }
 
     function getPageContent()
@@ -71,10 +70,30 @@ class head_member {
         else
         {
             $user = getUser($_SESSION['id'], $this->ct_db);
-            $nickname = $user->getNickname();
+            $nickname = htmlspecialchars($user->getNickname());
+            $avatar = htmlspecialchars($user->getAvatar());
+            $jid = md5(htmlspecialchars($user->getJid()));
 
-            echo 'logged in as '.$nickname.' \o/<br />
-            <a href="users/logout">'._('Log out').'</a>';
+            global $basedir;
+            global $baseurl;
+            $omnipresence_url = $this->config->get('jabber', 'omnipresence-url');
+            
+            $file = 'public/upload/avatars/'.$nickname;
+            $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
+        
+            if ($avatar == '!jabber!')
+                $logourl = $omnipresence_url.'avatar.php?hash='.$jid.'&amp;default='.$baseurl.$baseavatar;
+            elseif ($avatar == '!no!')
+                $logourl = $baseavatar;
+            elseif (file_exists($basedir.'/'.$file))
+                $logourl = $file;
+
+            echo '<img src="'.$logourl.'" alt="avatar" />
+            <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a><br />
+            <ul>
+                <li><a href="users/edit/'.$nickname.'">'._('Edit profile').'</a></li>
+                <li><a href="users/logout">'._('Log out').'</a></li>
+            </ul>';
         }
     }
 }

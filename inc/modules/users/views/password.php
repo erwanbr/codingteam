@@ -49,6 +49,10 @@ class View {
             $this->error->displayError(_('You cannot recover your password when you are logged.'), 0);
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
         $this->form_error = 0;

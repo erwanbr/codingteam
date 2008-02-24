@@ -18,6 +18,18 @@
 -- # ***** END LICENSE BLOCK *****
 
 --
+-- config
+--
+
+CREATE TABLE IF NOT EXISTS `config` (
+  `group` varchar(42) collate utf8_bin NOT NULL,
+  `field` varchar(42) collate utf8_bin NOT NULL,
+  `value` tinytext collate utf8_bin NOT NULL,
+  `text` tinytext collate utf8_bin NOT NULL,
+  UNIQUE KEY `key` (`group`,`field`,`value`(255),`text`(255))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+--
 -- notepad
 --
 
@@ -55,17 +67,17 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `oneline` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   `userid` int(11) NOT NULL,
-  `status` enum('planned','development','testing','alpha','beta','stable','abandonned') collate utf8_bin NOT NULL,
   `is_valid` tinyint(1) NOT NULL,
   `mail_paypal` tinytext collate utf8_bin NOT NULL,
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',
+  `versions` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
--- projects_admin
+-- projects_admins
 --
 
 CREATE TABLE IF NOT EXISTS `projects_admins` (
@@ -74,6 +86,34 @@ CREATE TABLE IF NOT EXISTS `projects_admins` (
   `role` enum('projectleader','graphicdesigner','developer','translater','packager','contributer') collate utf8_bin NOT NULL,
   UNIQUE KEY `admin` (`projectid`,`userid`,`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+--
+-- projects_downloads
+--
+
+CREATE TABLE IF NOT EXISTS `projects_downloads` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `name` tinytext collate utf8_bin NOT NULL,
+  `text` tinytext collate utf8_bin NOT NULL,
+  `version` varchar(15) collate utf8_bin NOT NULL,
+  `file` tinytext collate utf8_bin NOT NULL,
+  `downloads` int(11) NOT NULL default '0',
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_versions
+--
+
+CREATE TABLE IF NOT EXISTS `projects_versions` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `version` varchar(15) COLLATE utf8_bin NOT NULL,
+  `status` enum( 'planned','development','testing','alpha','beta','stable','abandonned') COLLATE utf8_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `version` (`projectid`,`version`,`status`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;
 
 --
 -- texts
@@ -119,4 +159,10 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 ALTER TABLE `projects_admins`
   ADD CONSTRAINT `constr_projects_projectid` FOREIGN KEY(projectid) REFERENCES projects(id) ON DELETE CASCADE,
-  ADD CONSTRAINT `constr_users_userid` FOREIGN KEY(userid) REFERENCES users(id) ON DELETE CASCADE; 
+  ADD CONSTRAINT `constr_users_userid` FOREIGN KEY(userid) REFERENCES users(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_versions`
+  ADD CONSTRAINT `constr_projects_projectid1` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_downloads`
+  ADD CONSTRAINT `constr_projects_projectid2` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

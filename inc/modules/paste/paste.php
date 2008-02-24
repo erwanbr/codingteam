@@ -60,7 +60,7 @@ class Paste {
 
     function getLastPaste($paste_number)
     {
-        $req = $this->db->select('notepad', FALSE, 'title, id, registered_id, unregistered_nick, language', 'ORDER BY id DESC LIMIT '.$paste_number);
+        $req = $this->db->select('notepad', FALSE, 'title, id, registered_id, unregistered_nick, language, date, source', 'ORDER BY id DESC LIMIT '.$paste_number);
         $i = 0;
         while ($i < count($req))
         {
@@ -68,7 +68,9 @@ class Paste {
                                     'title' => $req[$i]['title'],
                                     'registered_id' => $req[$i]['registered_id'],
                                     'unregistered_nick' => $req[$i]['unregistered_nick'],
-                                    'language' => $req[$i]['language']
+                                    'language' => $req[$i]['language'],
+                                    'date' => $req[$i]['date'],
+                                    'source' => $req[$i]['source']
                                    );
             $i++;
         }

@@ -5,6 +5,7 @@
   margin: 0;
   font-family: "DejaVu sans", Verdana, sans-serif;
   font-size: 0.99em; /* 0.99em - 11px */
+  background: transparent;
 }
 
 body {
@@ -31,6 +32,7 @@ a:hover {
 }
 
 input, textarea, select {
+  background: #fff;
   color: #005D99;
   border: 1px solid #CDCDCD;
   padding: 1px 2px;
@@ -55,7 +57,6 @@ textarea, pre, pre span {
 td {
   padding: 2px;
   overflow: hidden;
-  vertical-align: top;
 }
 
 .current-td {
@@ -85,6 +86,13 @@ tfoot tr td {
   border-bottom: 1px #8e8e8e solid;
   padding: 5px;
   background: #F8F8FF;
+}
+
+hr {
+  background-color: #8e8e8e;
+  height: 1px;
+  width: 90%;
+  margin: 10px auto 10px auto;
 }
 
 /* GLOBAL */
@@ -130,6 +138,18 @@ tfoot tr td {
   padding-top: 5px;
   background: #FFFAFA;
   width: 20.0em;
+}
+
+#header #member li {
+  margin-left: 20px;
+  list-style-image: url('../../public/images/li.png');
+  margin-top: 5px;
+}
+
+#header #member img {
+  float: right;
+  width: 80px;
+  height: 80px;
 }
 
 #header #navcontainer {
@@ -366,6 +386,20 @@ tfoot tr td {
   color: #8e8e8e;
 }
 
+#content .feed {
+  display: block;
+  text-align: right;
+  color: #2F4F4F;
+  padding-bottom: 5px;
+  height: 1.5em;
+  margin-right: 5px;
+}
+
+#content .feed img {
+  margin-left: 5px;
+  float: right;
+}
+
 .button {
   margin-top: 5px;
   padding-left: 25px;
@@ -534,7 +568,7 @@ tfoot tr td {
 }
 
 #powered {
-  margin-top: 15px;
+  margin-top: 1.3em;
   float: right;
   margin-right: 55px;
 }

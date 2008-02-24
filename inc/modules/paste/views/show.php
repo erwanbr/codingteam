@@ -59,9 +59,12 @@ class View {
                                );
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
@@ -83,7 +86,13 @@ class View {
                         '._('Edit').'</span></a></div>
     
             <h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>';
-            
+
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_level($_SESSION['id'], 'moderator', $this->ct_db))
+                {
+                    $this->maincontent .= '<a href="paste/delete/'.$id.'"><img src="public/images/icons/actions/edit-delete.png" alt="delete" style="margin-right: 10px;" /></a>';
+                }
+
             $nck = $this->paste->getUnregistered_nick();
             if (!empty($nck))
                 $nickname = '<strong>'.$this->paste->getUnregistered_nick().'</strong>';
@@ -128,7 +137,7 @@ class View {
                     $i ++;
                 }
             }
-            
+
             global $basedir;
             require($basedir.'/inc/data/language.php');
             $this->maincontent .= '<div class="code"><strong>'.$language[$this->paste->getLanguage()].'</strong>

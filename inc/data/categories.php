@@ -52,7 +52,7 @@ $categories['multimedia'] = _('Multimedia');
 $categories['multimedia-audio'] = _('Audio');
 $categories['multimedia-video'] = _('Video');
 
-$categories['network'] = _('Internet and networks');
+$categories['network'] = _('Internet and network');
 $categories['network-browser'] = _('Browser');
 $categories['network-im'] = _('Instant messaging');
 $categories['network-mailing'] = _('Mailing and addressbook');

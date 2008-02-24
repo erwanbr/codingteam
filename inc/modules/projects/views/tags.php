@@ -54,14 +54,19 @@ class View {
                                );
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
     {
         $projects = getClass('projects.projects', $this->ct_db);
+        
+        $this->maincontent .= '<h3>'._('Tags cloud').'</h3>';
 
         if (!isset($this->listby))
         {
@@ -87,13 +92,16 @@ class View {
         }
         else
         {
-            if (!empty($this->page[4]) && in_array($this->page[4], array('name', 'status', 'downloads')))
-                $orderby = $this->page[4];
+            if (!empty($this->page[4]) && in_array($this->page[4], array('name:asc', 'name:desc',
+                                                                         'date:asc',
+                                                                         'versions:asc', 'versions:desc', 
+                                                                         'downloads:asc', 'downloads:desc')))
+                $order = $this->page[4];
             elseif (!empty($this->page[4]) && ereg("^[0-9]+$", $this->page[4]))
                 $page = ($this->page[4] - 1);
 
-            if (!isset($orderby))
-                $orderby = 'date';
+            if (!isset($order))
+                $order = 'date:desc';
 
             if (!isset($page) && !empty($this->page[5]) && ereg("^[0-9]+$", $this->page[5]))
                 $page = ($this->page[5] - 1);
@@ -109,7 +117,9 @@ class View {
             else
                 $start = $page * $max;
 
-            $projects_list = $projects->getProjectsByTag($this->listby, $orderby, $page, 'LIMIT '.$start.','.$max);
+            list($orderby, $rule) = explode(':', $order);
+
+            $projects_list = $projects->getProjectsByTag($this->listby, $orderby, $page, 'LIMIT '.$start.','.$max, $rule);
             
             $this->maincontent .= '<h4>'.sprintf(_('Browsing <strong>%s</strong> projects found with tag <strong>%s</strong>.'), $projects_list[0], $this->listby).'</h4>
             
@@ -118,20 +128,32 @@ class View {
             <th style="width:250px;"';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= ' colspan="2"><a href="projects/tags/'.$this->listby.'/name"><img src="public/images/sort.gif" alt="sort" /></a>'._('Project name').'</th>
-            <th style="width:150px;"';
-            if ($orderby == 'status')            
-                $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= '><a href="projects/tags/'.$this->listby.'/status"><img src="public/images/sort.gif" alt="sort" /></a>'._('Status').'</th>
+            $this->maincontent .= ' colspan="2">
+            <a href="projects/tags/'.$this->listby.'/name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+            <a href="projects/tags/'.$this->listby.'/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+            '._('Project name').'</th>
             <th style="width:150px;"';
             if ($orderby == 'date')            
                 $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= '><a href="projects/tags/'.$this->listby.'"><img src="public/images/sort.gif" alt="sort" /></a>'._('Registered').'</th>
+            $this->maincontent .= '>
+            <a href="projects/tags/'.$this->listby.'/date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+            <a href="projects/tags/'.$this->listby.'/"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+            '._('Registered').'</th>
+            <th style="width:150px;"';
+            if ($orderby == 'status')            
+                $this->maincontent .= ' class="current-th"';
+            $this->maincontent .= '>
+            <a href="projects/tags/'.$this->listby.'/versions:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+            <a href="projects/tags/'.$this->listby.'/versions:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+            '._('Versions').'</th>
             <th style="width:150px;"';
             if ($orderby == 'downloads')            
                 $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= '><a href="projects/tags/'.$this->listby.'/downloads"><img src="public/images/sort.gif" alt="sort" /></a>'._('Downloads').'</th>
-            </tr></thead>
+            $this->maincontent .= '>
+            <a href="projects/tags/'.$this->listby.'/downloads:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+            <a href="projects/tags/'.$this->listby.'/downloads:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+            '._('Downloads').'</th>
+            </tr></thead>          
             <tfoot>
             <tr>
             <td colspan="4">';
@@ -146,7 +168,7 @@ class View {
                     {
                         $this->maincontent .= '&nbsp;<a href="projects/tags/'.$this->listby;
                         if ($orderby != 'date')
-                            $this->maincontent .= '/'.$orderby;
+                            $this->maincontent .= '/'.$order;
                         if ($i != 0)
                             $this->maincontent .= '/'.($i + 1);
                         $this->maincontent .= '">'.($i + 1).'</a>';
@@ -176,105 +198,111 @@ class View {
             </tfoot>
             <tbody>';
 
-            foreach ($projects_list[1] as $key => $value)
+            if ($projects_list[0] == 0)
             {
-
-                $name = htmlspecialchars($value['name']);
-                $dbname = htmlspecialchars($value['dbname']);
-                $logo = htmlspecialchars($value['logo']);
-                $text = htmlspecialchars($value['oneline']);
-                $website = htmlspecialchars($value['website']);
-                $downloads = $value['downloads'];
-                $category = $value['category'];
-                $status = $value['status'];
-                $date = mb_substr($value['date'], 0, 10);
-                $userid = $value['userid'];
-
-                $available_status = array('planned' => _('Planned'),
-                                          'development' => _('Development'),
-                                          'testing' => _('Testing'),
-                                          'alpha' => _('Alpha'),
-                                          'beta' => _('Beta'),
-                                          'stable' => _('Stable'),
-                                          'abandonned' => _('Abandonned')
-                                         );
-
-                global $basedir;
-                require($basedir.'/inc/data/categories.php');
-                $file = 'public/upload/users/'.$userid.'/'.$dbname;
-        
-                if ($logo == '!none!')
-                    $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                elseif (file_exists($basedir.'/'.$file))
-                    $logourl = $file;
-                else
-                    $logourl = $logo;
-
-                $this->maincontent .= '<tr>
-                <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
-
-                <td';
-                if ($orderby == 'name')            
-                    $this->maincontent .= ' class="current-td"';
-                else
-                    $this->maincontent .= ' style="background: #f0f0f0;"';
-                $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
-                <td';
-                if ($orderby == 'status')            
-                    $this->maincontent .= ' class="current-td"';
-                else
-                    $this->maincontent .= ' style="background: #f0f0f0;"';
-                $this->maincontent .= '><a href="projects/browse/status/'.$status.'">'.$available_status[$status].'</a></td>
-                <td';
-                if ($orderby == 'date')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .=' style="background: #f0f0f0;" class="center"';
-                $this->maincontent .= '>'.i18nDate($date, $this->lang).'</td>
-                <td';
-                if ($orderby == 'downloads')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .=' style="background: #f0f0f0;" class="center"';
-                $this->maincontent .= '><strong>'.$downloads.'</strong></td>
-                </tr>
-                <tr>
-                <td colspan="3">
-                '.$text.'&nbsp;
-                </td>
-                <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
-
-                $this->maincontent .= '</tr>
-                <tr>
-                <td style="padding-bottom: 15px;" colspan="4">
-                <ul><li>'._('Filed in: ');
-
-                $catarray = explode('-', $category);
-
-                for ($i=0; $i<count($catarray); $i++)
-                {
-                    if ($i == 0)
-                        $cat = $catarray[$i];
-                    else
-                        $cat = $catarray[0].'-'.$catarray[$i];
-
-                    $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-
-                    if ($category == $catarray[0].'-'.$catarray[$i + 1])
-                        $this->maincontent .= ' » ';
-                }
-                
-                $this->maincontent .= '</li></ul></td>';
-
-                if (!empty($website))
-                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
-                else
-                    $this->maincontent .= '<td>&nbsp;</td>';
-
-                $this->maincontent .= '</tr>';
-                
+                $this->maincontent .= '<tr><td colspan="5"><em>No project found</em></td></tr>';
             }
+            else
+            {
+                foreach ($projects_list[1] as $key => $value)
+                {
 
+                    $name = htmlspecialchars($value['name']);
+                    $dbname = htmlspecialchars($value['dbname']);
+                    $logo = htmlspecialchars($value['logo']);
+                    $text = htmlspecialchars($value['oneline']);
+                    $website = htmlspecialchars($value['website']);
+                    $downloads = $value['downloads'];
+                    $category = $value['category'];
+                    $versions = $value['versions'];
+                    $date = mb_substr($value['date'], 0, 10);
+                    $userid = $value['userid'];
+
+                    $available_status = array('planned' => _('Planned'),
+                                              'development' => _('Development'),
+                                              'testing' => _('Testing'),
+                                              'alpha' => _('Alpha'),
+                                              'beta' => _('Beta'),
+                                              'stable' => _('Stable'),
+                                              'abandonned' => _('Abandonned')
+                                             );
+    
+                    global $basedir;
+                    require($basedir.'/inc/data/categories.php');
+                    $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+            
+                    if ($logo == '!none!')
+                        $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                    elseif (file_exists($basedir.'/'.$file))
+                        $logourl = $file;
+                    else
+                        $logourl = $logo;
+
+                    $this->maincontent .= '<tr>
+                    <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+
+                    <td';
+                    if ($orderby == 'name')            
+                        $this->maincontent .= ' class="current-td"';
+                    else
+                        $this->maincontent .= ' style="background: #f0f0f0;"';
+                    $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.map_str($name, 20).'</strong></a></td>
+                    <td';
+                    if ($orderby == 'date')            
+                        $this->maincontent .= ' class="current-td center"';
+                    else
+                        $this->maincontent .=' style="background: #f0f0f0;" class="center"';
+                    $this->maincontent .= '>'.i18nDate($date, $this->lang).'</td>
+                    <td';
+                    if ($orderby == 'versions')            
+                        $this->maincontent .= ' class="current-td center"';
+                    else
+                        $this->maincontent .= ' style="background: #f0f0f0;" class="center"';
+                    $this->maincontent .= '><strong>'.$versions.'</strong></td>
+                    <td';
+                    if ($orderby == 'downloads')            
+                        $this->maincontent .= ' class="current-td center"';
+                    else
+                        $this->maincontent .=' style="background: #f0f0f0;" class="center"';
+                    $this->maincontent .= '><strong>'.$downloads.'</strong></td>
+                    </tr>
+                    <tr>
+                    <td colspan="3">
+                    '.$text.'&nbsp;
+                    </td>
+                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+
+                    $this->maincontent .= '</tr>
+                    <tr>
+                    <td colspan="4">
+                    <ul><li>'._('Filed in: ');
+    
+                    $catarray = explode('-', $category);
+
+                    for ($i=0; $i<count($catarray); $i++)
+                    {
+                        if ($i == 0)
+                            $cat = $catarray[$i];
+                        else
+                            $cat = $catarray[0].'-'.$catarray[$i];
+
+                        $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
+
+                        if ($category == $catarray[0].'-'.$catarray[$i + 1])
+                            $this->maincontent .= ' » ';
+                    }
+                
+                    $this->maincontent .= '</li></ul></td>';
+
+                    if (!empty($website))
+                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                    else
+                        $this->maincontent .= '<td>&nbsp;</td>';
+
+                    $this->maincontent .= '</tr>
+                    <tr><td style="height: 15px;">&nbsp;</td></tr>';
+                }
+            }
             $this->maincontent .= '</tbody>
             </table>';
 

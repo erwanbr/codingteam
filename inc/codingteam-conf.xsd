@@ -3,19 +3,6 @@
     <xs:element name='codingteam'>
         <xs:complexType>
             <xs:sequence>
-                <xs:element name='jabber'>
-                    <xs:complexType>
-                        <xs:sequence>
-                            <xs:element name='server' type='xs:string'/>
-                            <xs:element name='username' type='xs:string'/>
-                            <xs:element name='password' type='xs:string'/>
-                            <xs:element name='nickname' type='xs:string'/>
-                            <xs:element name='resource' type='xs:string'/>
-                            <xs:element name='omnipresencejid' type='xs:string'/>
-                            <xs:element name='omnipresenceurl' type='xs:string'/>
-                        </xs:sequence>
-                    </xs:complexType>
-                </xs:element>
                 <xs:element name='mysql'>
                     <xs:complexType>
                         <xs:sequence>
@@ -26,15 +13,6 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
-                <xs:element name='server'>
-                    <xs:complexType>
-                        <xs:sequence>
-                            <xs:element name='mailfrom' type='xs:string'/>
-                        </xs:sequence>
-                    </xs:complexType>
-                </xs:element>
-
-                <xs:element name='projectneedvalidate' type='xs:boolean'/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

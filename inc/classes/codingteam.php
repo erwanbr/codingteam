@@ -22,9 +22,8 @@ require(dirname(__FILE__).'/../globalFunctions.php');
 
 class CodingTeam
 {
-    protected $jabber_server, $jabber_username, $jabber_password, $jabber_nickname, $jabber_resource,
-    $mysql_hostname, $mysql_database, $mysql_username, $mysql_password, $omnipresence_url, $omnipresence_jid;
-    public $basedir, $ct_get_uri, $baseurl, $mailfrom, $projectneedvalidate;
+    protected $mysql_hostname, $mysql_database, $mysql_username, $mysql_password;
+    public $basedir, $ct_get_uri, $baseurl;
 
     function __construct($basedir)
     {
@@ -39,31 +38,11 @@ class CodingTeam
             die ('The configuration file is not well formed. CodingTeam cannot start.');
 
         // Import configuration
-        $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');        
-        $this->jabber_server = $xml->jabber->server;
-        $this->jabber_username = $xml->jabber->username;
-        $this->jabber_password = $xml->jabber->password;
-        $this->jabber_nickname = $xml->jabber->nickname;
-        $this->jabber_resource = $xml->jabber->resource;
-        $this->omnipresence_jid = $xml->jabber->omnipresencejid;
-        $this->omnipresence_url = $xml->jabber->omnipresenceurl;
+        $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
         $this->mysql_hostname = $xml->mysql->hostname;
         $this->mysql_database = $xml->mysql->database;
         $this->mysql_username = $xml->mysql->username;
         $this->mysql_password = $xml->mysql->password;
-        $this->server_mailfrom = $xml->server->mailfrom;
-        $this->projectneedvalidate = $xml->projectneedvalidate;
-
-        // `From` headers for mail
-        global $mailfrom;
-        $mailfrom = $this->server_mailfrom;
-
-        // Project need administrator approvation
-        global $projectneedvalidate;
-        if ($this->projectneedvalidate == 'true')
-            $projectneedvalidate = TRUE;
-        else
-            $projectneedvalidate = FALSE;
 
         // Automatically select the base url
         global $baseurl;

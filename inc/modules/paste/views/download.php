@@ -59,8 +59,8 @@ class View {
             exit(_('Error: paste not found.'));
         else
         {
-            Header('Content-type: text/plain');
             Header('Content-Type: application/force-download');
+            Header('Content-type: text/plain');
 			Header('Content-Disposition: attachment; filename="'.$id.'.'.$ext.'"');
     
             echo $source;
@@ -68,14 +68,16 @@ class View {
         }
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
     {
-        return $this->maincontent;
     }
 }
 ?>

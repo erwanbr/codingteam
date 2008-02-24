@@ -51,14 +51,16 @@ class View {
             exit('Error.');
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
     {
-        return $this->maincontent;
     }
 }
 ?>

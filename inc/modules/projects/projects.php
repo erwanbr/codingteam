@@ -28,18 +28,31 @@ class Projects {
         $this->db = $db;
     }
 
-    function getProjectsByWhere($where, $orderby, $page, $limit)
+    function getProjectsByWhere($where, $orderby, $page, $limit, $rule, $listby)
     {
-        $req0 = $this->db->select('projects', $where, 'id');
-        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') ASC '.$limit);
-
+        if (in_array($listby, array('language', 'translation', 'system')))
+        {
+            $req0 = $this->db->like('projects', $where, 'id');
+            $req1 = $this->db->like('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        }
+        elseif ($listby == 'all')
+        {
+            $req0 = $this->db->select('projects', FALSE, 'id');
+            $req1 = $this->db->select('projects', FALSE, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        }
+        else
+        {
+            $req0 = $this->db->select('projects', $where, 'id');
+            $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        }
+        
         return array(count($req0), $req1);
     }
 
-    function getProjectsByTag($tag, $orderby, $page, $limit)
+    function getProjectsByTag($tag, $orderby, $page, $limit, $rule)
     {
         $req0 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), 'id');
-        $req1 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), '*', 'ORDER BY '.$orderby.' ASC '.$limit);
+        $req1 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
     }
@@ -84,20 +97,24 @@ class Projects {
                                                    'oneline' => $project_array['oneline'],
                                                    'date' => date('Y-m-d H:i:s'),
                                                    'userid' => $project_array['userid'],
-                                                   'status' => $project_array['status'],
                                                    'is_valid' => $project_array['is_valid'],
                                                    'mail_paypal' => $project_array['mail_paypal'],
                                                    'cur_paypal' => $project_array['cur_paypal']
                                                   ));
     }
 
-    function listProjects($where, $limit=FALSE)
+    function countProjects()
+    {
+        return count($this->db->select('projects', FALSE, 'id'));
+    }
+
+    function listProjects($where, $rule, $limit=FALSE)
     {
         if ($limit)
             $limit_ = ' LIMIT '.$limit;
         else
             $limit_ = '';
-        $req = $this->db->select('projects', $where, '*', 'ORDER BY id DESC'.$limit_);
+        $req = $this->db->select('projects', $where, '*', 'ORDER BY '.$rule.$limit_);
         $i = 0;
         while ($i < count($req))
         {
@@ -120,7 +137,8 @@ class Projects {
                                        'is_valid' => $req[$i]['is_valid'],
                                        'mail_paypal' => $req[$i]['mail_paypal'],
                                        'cur_paypal' => $req[$i]['cur_paypal'],
-                                       'downloads' => $req[$i]['downloads']
+                                       'downloads' => $req[$i]['downloads'],
+                                       'versions' => $req[$i]['versions']
                                       );
             $i++;
         }
@@ -164,11 +182,11 @@ class Projects {
                 $this->oneline = $req[0]['oneline'];
                 $this->date = $req[0]['date'];
                 $this->userid = $req[0]['userid'];
-                $this->status = $req[0]['status'];
                 $this->validity = $req[0]['is_valid'];
                 $this->paypal = $req[0]['mail_paypal'];
                 $this->currency = $req[0]['cur_paypal'];
                 $this->downloads = $req[0]['downloads'];
+                $this->versions = $req[0]['versions'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -370,18 +388,6 @@ class Projects {
         $this->userid = $userid;
     }
 
-    function getStatus()
-    {
-        if ($this->loaded)
-            return $this->status;
-    }
-
-    function setStatus($status)
-    {
-        $this->updateField('status', $status);
-        $this->status = $status;
-    }
-
     function getValidity()
     {
         if ($this->loaded)
@@ -428,6 +434,18 @@ class Projects {
     {
         $this->updateField('downloads', $downloads);
         $this->downloads = $downloads;
+    }
+
+    function getVersions()
+    {
+        if ($this->loaded)
+            return $this->versions;
+    }
+
+    function setVersions($versions)
+    {
+        $this->updateField('versions', $versions);
+        $this->versions = $versions;
     }
 }
 ?>

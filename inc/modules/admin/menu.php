@@ -35,13 +35,19 @@ class Menu {
 
     function ToolbarMenu()
     {
+        $this->toolbarmenu .= _('Welcome on CodingTeam administration.');
 
         return $this->toolbarmenu;
     }
 
     function PageMenu()
     {
-        $this->pagemenu .= '<div id="menu">';
+        $this->pagemenu .= '<div id="menu">
+        <div class="submenu">
+        <ul>
+        <li><a href="admin/admin/keys">'._('Key editor').'</a></li>
+        </ul>
+        </div>';
 
         if ($handle = opendir(dirname(__FILE__).'/../'))
         {

@@ -67,7 +67,6 @@ class View {
             $this->project_tags = htmlspecialchars($this->project->getTags());
             $this->project_text = htmlspecialchars($this->project->getText());
             $this->project_paypalcur = $this->project->getCurrency();
-            $this->project_status = $this->project->getStatus();
             $this->project_license = $this->project->getLicense();
             $this->project_category = $this->project->getCategory();
             $this->project_language = explode(' ', $this->project->getLanguages());
@@ -103,6 +102,12 @@ class View {
         $this->datas_i18n = $i18n;
         $this->datas_category = $categories;
         $this->datas_license = $licenses;
+        
+        $this->config = getClass('config', $this->ct_db);
+    }
+
+    function showRSS()
+    {
     }
 
     function treatForms()
@@ -148,11 +153,6 @@ class View {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
             if (empty($this->form_text))
                 $this->form_error = _('You should write the text of your project.');
-
-            $available_status = array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned');
-            $this->form_status = $this->ct_db->cleanentry($_POST['status'], TRUE);
-            if (!in_array($this->form_status, $available_status) && !empty($this->form_status))
-                exit('Error.');
 
             $this->form_license = $this->ct_db->cleanentry($_POST['license'], TRUE);
             if (!array_key_exists($this->form_license, $this->datas_license) && !empty($this->form_license))
@@ -203,7 +203,7 @@ class View {
             
             case 'upload':
                 global $basedir;
-                $content_dir = $basedir.'/public/upload/users/'.$_SESSION['id'].'/';
+                $content_dir = $basedir.'/public/upload/projects/'.strtolower($this->form_dbname).'/';
                 $tmp_file = $_FILES['logo-upload']['tmp_name'];
 
                 if(!is_uploaded_file($tmp_file))
@@ -217,7 +217,7 @@ class View {
                 if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png'))
                     $this->form_error = _('Filetype not acceptable.');
 
-                $filename = strtolower($this->form_dbname);
+                $filename = strtolower($_FILES['logo-upload']['name']);
 
                 if (!is_dir($content_dir))
                     mkdir($content_dir, 0755);
@@ -275,7 +275,7 @@ class View {
             {
                 if ($this->action == 'add')
                 {
-                    global $projectneedvalidate;
+                    $projectneedvalidate = $this->config->get('projects', 'needvalidate');
                 
                     if ($projectneedvalidate)
                     {
@@ -307,7 +307,6 @@ class View {
                                                 'oneline' => $this->form_oneline,
                                                 'date' => date('Y-m-d H:i:s'),
                                                 'userid' => $_SESSION['id'],
-                                                'status' => $this->form_status,
                                                 'is_valid' => $project_validity,
                                                 'mail_paypal' => $this->form_paypal,
                                                 'cur_paypal' => $this->form_currency
@@ -330,7 +329,6 @@ class View {
                     $this->project->setLicense($this->form_license);
                     $this->project->setText($this->form_text);
                     $this->project->setOneline($this->form_oneline);
-                    $this->project->setStatus($this->form_status);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
                 }
@@ -347,7 +345,7 @@ class View {
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
         else
         {
-
+            global $baseurl;
             $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
             <h3>Basic informations</h3>
             <p style="margin: 15px;">
@@ -359,12 +357,12 @@ class View {
                 $this->maincontent .= $this->project_name;
             $this->maincontent .= '" /><br />
             <strong>'.sprintf(_('URL name (%s):'), '<em>0-9a-z_-</em>').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <input type="text" name="dbname" style="width: 350px;margin-bottom: 15px;"maxlength="30" value="';
+                '.$baseurl.'project/&nbsp;&nbsp;<input type="text" name="dbname" maxlength="30" value="';
             if (!empty($this->form_dbname))
                 $this->maincontent .= htmlspecialchars($this->form_dbname);
             elseif (isset($this->project_name))
                 $this->maincontent .= $this->project_dbname;
-            $this->maincontent .= '" /><br />
+            $this->maincontent .= '" /><br /><br />
             <strong>'._('One line description:').'<span style="color: red;">&nbsp;*</span></strong><br />
                 <input type="text" name="oneline" style="width: 350px;margin-bottom: 15px;" value="';
             if (!empty($this->form_oneline))
@@ -531,7 +529,7 @@ class View {
 
             $this->maincontent .= '</select><br />
             <strong>'._('License:').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <select name="license" style="width: 350px;margin-bottom: 15px;">';
+                <select name="license" style="width: 350px;margin-bottom: 10px;">';
 
             foreach ($this->datas_license as $key => $value)
             {
@@ -546,37 +544,11 @@ class View {
                 $this->maincontent .= '>'.$value.'</option>';
             }
 
-            $this->maincontent .= '</select><br />
-            <strong>'._('Status:').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <select name="status" style="width: 350px;">';
-
-            $available_status = array('planned' => _('Planned'),
-                                      'development' => _('Development'),
-                                      'testing' => _('Testing'),
-                                      'alpha' => _('Alpha'),
-                                      'beta' => _('Beta'),
-                                      'stable' => _('Stable'),
-                                      'abandonned' => _('Abandonned')
-                                     );
-
-            foreach ($available_status as $key => $value)
-            {
-                if (!empty($this->form_status))
-                    $selected = $this->form_status;
-                elseif (!empty($this->project_status))
-                    $selected = $this->project_status;
-
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (!empty($selected) && $selected == $key)
-                    $this->maincontent .= 'selected="selected"';
-                $this->maincontent .= '>'.$value.'</option>';
-            }
-
-            $this->maincontent .= '</select><br />
+            $this->maincontent .= '</select>
             </p>';
 
             $textview = getClass('textview', $this->ct_db);
-            $this->maincontent .= '<h3 style="margin-top: 20px;">'._('Describe your project').'<span style="color: red;">&nbsp;*</span></h3>
+            $this->maincontent .= '<h3>'._('Describe your project').'<span style="color: red;">&nbsp;*</span></h3>
             <p style="margin: 15px;">';
 
             if (!empty($this->form_text))

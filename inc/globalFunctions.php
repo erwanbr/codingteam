@@ -148,9 +148,11 @@ function map_str($str, $char)
         return mb_substr($str, 0, $char);
 }
 
-function sendmail($subject, $text, $to)
+function sendmail($subject, $text, $to, $db)
 {
-    global $mailfrom;
+    $config = getClass('config', $db);
+    $mailfrom = $config->get('global', 'mailfrom');
+
     $text_ = wordwrap($text, 70);
     $headers = 'From: '.$mailfrom."\r\n".
     'Reply-To: '.$mailfrom."\r\n".
@@ -210,7 +212,7 @@ function is_affiliation($user_id, $project_id, $db)
         else
         {
             // Administrator
-            $admins = getClass('project.admin', $db);
+            $admins = getClass('project.admins', $db);
             $admins_list = $admins->getAdmins($project_id, 'project');
 
             for ($i=0; $i<=sizeof($admins_list); $i++)

@@ -39,20 +39,107 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Index'),
-                                'rss'         => '',
+                                'rss'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
     {
-    
+        global $basedir;
+        require($basedir.'/inc/data/categories.php');
+
+        $page = getStaticPage($basedir, $this->ct_db, 'default');
+        $projects = getClass('projects.projects', $this->ct_db);
+        $users = getClass('user', $this->ct_db);
+
+        if ($page)
+            $this->maincontent .= '<h3>'.$page['title'].'</h3>'.$page['text'];
+
+        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.sprintf(_('Registered projects: %s - Registered users: %s'), '<strong>'.$projects->countProjects().'</strong>', '<strong>'.$users->getUsersNumber().'</strong>').'</div>
+        <hr />
+        <h4>'._('Projects news').'</h4>
+        <p>&nbsp;<br />&nbsp;<br /></p>
+        
+        <div style="margin-top: 15px;"><h4>'._('Projects categories').'</h4>
+        <ul>';
+
+        asort ($categories);
+        foreach ($categories as $key => $value)
+        {
+            $catarray = explode('-', $key);
+            
+            if (empty($catarray[1]))
+                $this->maincontent .= '<li style="float: left;width: 225px;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
+        }
+
+        $this->maincontent .= '</ul>
+        </div>
+        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 470px;"><h4>'._('Mosts downloaded projects').'</h4>
+        <table>
+        <thead><tr>
+        <th style="width: 340px;">'._('Project name').'</th>
+        <th style="width: 110px;">'._('Downloads').'</th>
+        </tr></thead>
+        <tfoot>
+        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse/downloads:desc">'._('More »').'</a></td></tr>        
+        </tfoot>
+        <tbody>';
+
+        $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'downloads DESC', 5);
+
+        for ($i=0; $i<=count($projects_list); $i++)
+            if (!empty($projects_list[$i]['dbname']))
+            {
+                $project = htmlspecialchars($projects_list[$i]['dbname']);
+                $projectname = htmlspecialchars($projects_list[$i]['name']);
+                $this->maincontent .= '<tr>
+                <td><a href="project/'.$project.'/download">'.$projectname.'</a></td>
+                <td class="center"><strong>'.$projects_list[$i]['downloads'].'</strong></td>
+                </tr>';
+            }
+
+        $this->maincontent .= '</tbody>
+        </table>
+        </div>
+        
+        <div style="padding: 15px 5px 5px 5px;clear: left;width: 470px;"><h4>'._('Lastests projects').'</h4>
+        <table>
+        <thead><tr>
+        <th style="width: 340px;">'._('Project name').'</th>
+        <th style="width: 110px;">'._('Registered').'</th>
+        </tr></thead>
+        <tfoot>
+        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse">'._('More »').'</a></td></tr>        
+        </tfoot>
+        <tbody>';
+
+        $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
+
+        for ($i=0; $i<=count($projects_list); $i++)
+            if (!empty($projects_list[$i]['dbname']))
+            {
+                $project = htmlspecialchars($projects_list[$i]['dbname']);
+                $projectname = htmlspecialchars($projects_list[$i]['name']);
+                $this->maincontent .= '<tr>
+                <td><a href="project/'.$project.'">'.$projectname.'</a></td>
+                <td class="center"><strong>'.i18nDate(mb_substr($projects_list[$i]['date'], 0, 10), $this->lang).'</strong></td>
+                </tr>';
+            }
+
+        $this->maincontent .= '</tbody>
+        </table>
+        </div>';
+
         return $this->maincontent;
     }
 }

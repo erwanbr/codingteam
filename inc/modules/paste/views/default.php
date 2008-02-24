@@ -39,7 +39,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Notepad'),
-                                'rss'         => '',
+                                'rss'         => 'paste',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -72,9 +72,70 @@ class View {
         }
     }
 
+    function showRSS()
+    {
+        global $baseurl;
+        $rss_array['title'] = _('Notepad');
+        $rss_array['link'] = $baseurl.'paste';
+        $rss_array['description'] = _('Lastest pastes in the notepad.');
+        $rss_array['content'] = '';
+
+        $list = $this->paste->getLastPaste(5);
+
+        if ($list)
+        {
+            for ($i=0; $i<count($list); $i++)
+            {
+                list($date, $hours) = split(' ', $list[$i]['date']);
+                list($year, $month, $day) = split('-',$date);
+                list($hour, $min, $sec) = split(':',$hours);
+                $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year));
+
+                // Colorize the code
+                global $basedir;
+                require($basedir.'/inc/data/language.php');
+                if(array_key_exists($list[$i]['language'], $language))
+                {
+                    require_once($basedir.'/inc/libs/geshi.php');
+                    if (file_exists($basedir.'/inc/libs/geshi/'.$list[$i]['language'].'.php'))
+                    {
+                        $geshi = new GeSHi($list[$i]['source'], $list[$i]['language']);
+                        $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
+                        $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+                        $geshi->set_tab_width(4);
+                        $code = $geshi->parse_code();
+                    }
+                    else
+                        exit('Error.');
+                }
+                else
+                    exit('Error.');
+
+                if (!empty($list[$i]['unregistered_nick']))
+                    $nick = htmlspecialchars($list[$i]['unregistered_nick']);
+                else
+                {
+                    $user = getUser($list[$i]['registered_id'], $this->ct_db);
+                    $nick = htmlspecialchars($user->getNickname());
+                }
+
+                $rss_array['content'] .= '
+                <item>
+                  <title>'.htmlspecialchars($list[$i]['title']).'</title>
+                  <pubDate>'.$rfcdate.'</pubDate>
+                  <guid>'.$baseurl.'paste/show/'.$list[$i]['id'].'</guid>
+                  <link>'.$baseurl.'paste/show/'.$list[$i]['id'].'</link>
+                  <description>'.htmlspecialchars($code).'</description>
+                  <dc:creator>'.$nick.'</dc:creator>
+                </item>';
+            }
+        }
+
+        return $rss_array;
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
@@ -85,7 +146,17 @@ class View {
             $this->maincontent .= '<em>'._('Not yet.').'</em>';
         else
         {
-            $this->maincontent .= '<strong>'._('Last 20 pastes:').'</strong><br /><br /><table>';
+            $this->maincontent .= '<h4>'._('Last 20 pastes').'</h4>
+            <a href="rss/paste" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
+            <table>
+            <thead>
+            <tr>
+              <th>'._('Snippet title').'</th>
+              <th>'._('Author').'</th>
+              <th>'._('Language').'</th>
+            </tr>
+            </thead>
+            <tbody>';
             $i = 0;
             while ($i < count($list))
             {
@@ -98,11 +169,11 @@ class View {
                         '.map_str(htmlspecialchars($list[$i]['title']), 45).'</strong></a></td>';
                         
                 if (!empty($list[$i]['unregistered_nick']))
-                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';">'.$list[$i]['unregistered_nick'].'</td>';
+                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
                 else
                 {
                     $user = getUser($list[$i]['registered_id'], $this->ct_db);
-                    $nick = $user->getNickname();
+                    $nick = htmlspecialchars($user->getNickname());
                     $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
                 }
 
@@ -111,7 +182,8 @@ class View {
                 $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
                 $i ++;
             }
-            $this->maincontent .= '</table>';
+            $this->maincontent .= '</tbody>
+            </table>';
         }
 
         return $this->maincontent;

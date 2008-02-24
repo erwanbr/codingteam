@@ -48,6 +48,10 @@ class View {
         $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
         if (count($_POST) >= 4)

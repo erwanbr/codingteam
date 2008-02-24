@@ -63,8 +63,77 @@ class Template {
     
     function parseRSS ()
     {
-        require(dirname(__FILE__).'/rss.php');
-        new RSS($this->page, $this->ct_db);
+        Header("Content-Type: application/rss+xml; charset=UTF-8");
+        $this->tpl = $this->basedir.'/inc/templates/main.rss';       
+
+        // Converting page tags
+        $j = 1;
+        for ($i=1; $i<=count($this->page); $i++)
+            if ($this->page[$i] != 'rss')
+            {
+                $newpage[$j] = $this->page[$i];
+                $j ++;
+            }
+        $this->page = $newpage;
+
+        // Cache RSS feed for 7 days MAX
+        $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1(getURLbyTags($this->page));
+        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
+        {
+            // Load
+            if ($this->page[1] == 'project')
+                if (empty($this->page[3]))
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                else
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+            elseif ($this->page[1] == 'admin')
+                $this->error->displayError('404 Document not found.', 0);
+            else
+                if (empty($this->page[2]))
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                else
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
+
+            if (file_exists($mod))
+            {
+                require($mod);
+                $view_rss = new View($this->ct_session, $this->ct_db, $this->page,
+                                     $this->error, $this->langlist, $this->lang);
+
+                $rss = $view_rss->showRSS();
+            
+                if (!is_array($rss))
+                    $this->error->displayError('404 Document not found.', 0);
+            }
+            else
+                $this->error->displayError('404 Document not found.', 0);
+
+            // Insert vars in tpl
+            $this->tpl_file = file_get_contents($this->tpl);
+
+            $temp['rss:title'] = $rss['title'];
+            $temp['rss:link'] = $rss['link'];
+            $temp['rss:description'] = $rss['description'];
+            $temp['rss:lang'] = $this->lang;
+
+            $temp['rss:content'] = $rss['content'];
+
+            foreach ($temp as $key => $value)
+            {
+                $search[] = '{'.$key.'}';
+                $replace[] = $value;
+            }
+            $tpl_show = str_replace($search, $replace, $this->tpl_file);
+
+            $filec = fopen($cachenamefile, 'w');
+            fwrite($filec, $tpl_show);
+            fclose($filec);
+        }
+        else
+            $tpl_show = file_get_contents($cachenamefile);
+        
+        // Show the result
+        echo $tpl_show;
     }
     
     function parseXHTML ()
@@ -195,10 +264,8 @@ class Template {
         // Set page content
         if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
         {
-            $cachename = ereg_replace('/', '-', $this->page);
-            $cachenamefile = $this->basedir.'/public/cache/'.sha1(getURLbyTags($this->page));
-            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 360 )) ||
-                 !file_exists($cachenamefile))
+            $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1(getURLbyTags($this->page));
+            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
             {
                 $content = $view_loaded->showPage();
                 $filec = fopen($cachenamefile, 'w');

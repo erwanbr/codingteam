@@ -43,7 +43,7 @@ class Menu {
     {
         $this->pagemenu .= '<div id="menu">
           <div class="submenu">
-              <a href="projects"><span class="element element6">'._('Browse').'</span></a>
+              <a href="projects/browse"><span class="element element6">'._('Browse').'</span></a>
               <a href="projects/tags"><span class="element element5">'._('Tags cloud').'</span></a>
               <div class="hr"></div>
               <a href="projects/add"><span class="element element2">'._('Add a project').'</span></a>

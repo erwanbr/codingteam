@@ -92,14 +92,16 @@ class View {
                                );
     }
 
+    function showRSS()
+    {
+    }
+
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()
     {
-        return $this->maincontent;
     }
 }
 ?>

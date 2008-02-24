@@ -50,7 +50,6 @@ class View {
 
     function treatForms()
     {
-        return TRUE;
     }
 
     function showPage()

@@ -49,7 +49,7 @@
 
     <div id="footer">
         <div id="powered">
-            <a href="http://www.codingteam.net/project/source">{poweredby}</a><br />
+            <a href="http://www.codingteam.net/project/codingteam">{poweredby}</a><br />
             <a href="http://www.codingteam.net"><strong>http://www.codingteam.net</strong></a>
         </div>
         <p>

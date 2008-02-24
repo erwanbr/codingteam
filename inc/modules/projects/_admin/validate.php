@@ -80,7 +80,7 @@ class View {
 
     function showPage()
     {
-        $list = $this->projects->listProjects(array('is_valid' => FALSE));
+        $list = $this->projects->listProjects(array('is_valid' => FALSE), 'id DESC');
 
         if (!$list)
             $this->maincontent .= '<em>'._('No projects found.').'</em>';

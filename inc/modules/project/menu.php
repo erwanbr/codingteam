@@ -74,7 +74,7 @@ class Menu {
                 <a href="project/'.$dbname.'/news"><span class="element element12">'._('News').'</span></a>
                 <a href="project/'.$dbname.'/screenshots"><span class="element element13">'._('Screenshots').'</span></a>
                 <div class="hr"></div>
-                <a href="project/'.$dbname.'/svn"><span class="element element14">'._('Subversion').'</span></a>
+                <a href="project/'.$dbname.'/svn"><span class="element element14">'._('Browse the code').'</span></a>
                 <a href="project/'.$dbname.'/bugs"><span class="element element15">'._('Bug tracking').'</span></a>
                 <a href="project/'.$dbname.'/todo"><span class="element element16">'._('Todo list').'</span></a>
                 <a href="project/'.$dbname.'/i18n"><span class="element element17">'._('Translation').'</span></a>

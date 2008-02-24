@@ -38,8 +38,6 @@ class head_search {
 
             Header('Location: '.$this->url.'search/'.$this->ct_db->cleanentry($_POST['headsearch'], TRUE));
         }
-        else
-            return TRUE;
     }
 
     function getPageContent()

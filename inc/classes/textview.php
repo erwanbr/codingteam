@@ -40,7 +40,7 @@ class Textview {
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>";
 
         $view .= "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(
-        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, p, strong, em, pre, span, div</em>');
+        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, strong, em, pre, span, div</em>');
         
         return $view;
     }
@@ -88,7 +88,7 @@ class Textview {
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
         // Removing unallowed makups, if found.
-        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'p', 'strong', 'em', 'pre', 'span', 'div');
+        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'h4', 'p', 'strong', 'em', 'pre', 'span', 'div');
 
         $txt = str_replace('<?', '&lt;?', $txt);
         $txt = str_replace('?>', '?&gt;', $txt);

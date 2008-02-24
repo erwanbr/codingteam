@@ -19,17 +19,20 @@ automatically at each reboot of the HTTPD server (see the section 4).
    2. Folders owns/rights
  *****************************
 
-Now, you have to set these rights on these directories (and you should
-create it if they don't exists already):
+Now, you have to create some directories and set these rights on:
 
-  public/cache        - chmod 0777
-  public/upload       - chmod 0777
-  public/svn          - chown www-data:root
-  public/svn/_apache  - chown www-data:root
-  public/svn/_authz   - chown www-data:root
+  public/cache                  - chmod 0777 -R
+    → public/cache/rss
+    → public/cache/xhtml
+  public/upload                 - chmod 0777 -R
+    → public/upload/avatars
+    → public/upload/projects
+  public/svn                    - chown www-data:root -R
+    → public/svn/_apache
+    → public/svn/_authz
 
 This allows CodingTeam to create subversion repositories in the public/svn path,
-to upload files and to write cache version of the pages.
+to upload files and to write cache version of the pages and the RSS files.
 Apache configurations are stored in public/_apache and authentification files
 in public/_authz.
 
@@ -47,27 +50,33 @@ to the XSD XMLSchema).
 
 Here a little explanations of the possibles values:
 
-  jabber->server:             The Jabber server
-  jabber->username:           The username of the Jabber bot account
-  jabber->password:           The password of the Jabber bot account
-  jabber->nickname:           The nickname of the Jabber bot
-  jabber->resource:           The resource of the Jabber bot account
-  jabber->omnipresencejid:    presence.jabberfr.org
-  jabber->omnipresenceurl:    http://presence.jabberfr.org/
   mysql->hostname:            The hostname of your mysql base
   mysql->database:            The mysql database 
   mysql->username:            The mysql user
   mysql->password:            The password for the mysql user
-  server->mailfrom:           The email adress of admin
-  projectneedvalidate:        true or false
 
-By default, omnipresencejid and omnipresenceurl are already sets because it's the
+Now, you are ready to import the SQL shema in your database with codingteam.sql!
+
+When the shema is imported, you should follow this end step to add a minimal config
+for CodingTeam:
+
+  INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
+  ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
+
+  ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
+  ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
+  ('jabber', 'server', 'domain', 'The domain of the jabber server.'), 
+  ('jabber', 'username', 'username', 'The username of the bot.'),
+  ('jabber', 'password', 'password', 'The password of the bot.'),
+  ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
+
+  ('projects', 'needvalidate', 'true', 'true or false if you want to validate all new projects.');
+
+By default, omnipresence-jid and omnipresence-url are already sets because it's the
 only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve the
 avatar of a member via his Jabber account. You could install your own Omnipresence
 and use it instead of the JabberFR ones.
 See: http://www.codingteam.net/project/omnipresence
-
-Now, you are ready to import the SQL shema in your database with codingteam.sql!
 
  *****************************
    4. CodingTeam maintenance

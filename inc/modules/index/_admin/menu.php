@@ -38,6 +38,7 @@ class IndexMenu {
 
           <span class="element element4"><strong>'._('Index').'</strong></span>
           <ul>
+              <li><a href="admin/index/default">'._('Default').'</a></li>
               <li><a href="admin/index/about">'._('About').'</a></li>
           </ul>
 

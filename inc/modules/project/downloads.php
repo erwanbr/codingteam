@@ -1,0 +1,76 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class Downloads {
+    private $ct_db;
+
+    function __construct($db)
+    {
+        $this->ct_db = $db;
+    }
+
+    function addDownload($projectid, $array)
+    {
+        return $this->ct_db->insert('projects_downloads', array('projectid' => $projectid,
+                                                                'name' => $array['filename'],
+                                                                'text' => $array['description'],
+                                                                'version' => $array['version'],
+                                                                'file' => $array['file']
+                                                               ));
+    }
+
+    function removeDownload($projectid, $downloadid)
+    {
+        return $this->ct_db->delete('projects_downloads', array('projectid' => $projectid, 'id' => $downloadid));
+    }
+
+    function getDownloadsByVersion($projectid, $version)
+    {
+        return $this->ct_db->select('projects_downloads', array('projectid' => $projectid, 'version' => $version), '*');
+    }
+
+    function downloadFile($projectid, $file)
+    {
+        $req = $this->ct_db->select('projects_downloads', array('projectid' => $projectid, 'file' => $file), 'downloads');
+
+        if (count($req) == 1)
+        {
+            $new = $req[0]['downloads'] + 1;
+            $this->ct_db->update('projects_downloads', array('downloads' => $new), array('projectid' => $projectid, 'file' => $file));
+            
+            return TRUE;
+        }
+        else
+            return FALSE;
+    }
+
+    function countFiles($projectid, $version=FALSE)
+    {
+        if ($version)
+            $where = array('projectid' => $projectid, 'version' => $version);
+        else
+            $where = array('projectid' => $projectid);
+
+        $req = $this->ct_db->select('projects_downloads', $where);
+
+        return count($req);
+    }
+}
+?>

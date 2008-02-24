@@ -18,7 +18,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Admin {
+class Admins {
     private $ct_db;
 
     function __construct($db)

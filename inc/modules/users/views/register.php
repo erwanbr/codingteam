@@ -47,6 +47,12 @@ class View {
         // Exit if logged
         if ($this->ct_session->isLogged())
             $this->error->displayError(_('You cannot register a new account as a registered user.'), 0);
+
+        $this->config = getClass('config', $this->ct_db);
+    }
+
+    function showRSS()
+    {
     }
 
     function treatForms()
@@ -130,11 +136,11 @@ class View {
                     if (empty($this->form_jabberid))
                         $this->form_error = _('You should set up a Jabber ID for your avatar.');
                     else
-                        $this->form_avatar = 'jabber';
+                        $this->form_avatar = '!jabber!';
                     break;
         
                 case 'no':
-                    $this->form_avatar = 'no';
+                    $this->form_avatar = '!no!';
                     break;
         
                 default:
@@ -186,7 +192,7 @@ class View {
                     // Send mail
                     $text = sprintf(_('Welcome on CodingTeam, %s!'."\n".'Remember your password is `%s`.'),
                                     $this->form_nickname, $this->form_password1);
-                    $mail = sendmail(_('CodingTeam registration'), $text, $this->form_mail);
+                    $mail = sendmail(_('CodingTeam registration'), $text, $this->form_mail, $this->ct_db);
         
                     // Log in and redirect
                     $this->ct_session->login($this->form_nickname, $this->form_password1, 0);
@@ -229,8 +235,11 @@ class View {
         }
         elseif ($this->form_step == 1)
         {
+            $omnipresence_jid = $this->config->get('jabber', 'omnipresence-jid');
             $this->maincontent .= '<div style="margin-left: 700px;position: absolute;height: 160px;"><h3>'._('Avatar').'</h3><p>
-                <label><input type="radio" name="avatar" value="jabber" checked="checked" /><strong>&nbsp;'.('Avatar of your Jabber account').'</strong></label>
+                <label><input type="radio" name="avatar" value="jabber" checked="checked" /><strong>&nbsp;'.('Avatar of your Jabber account').'</strong><br />'.
+                sprintf(_('Register to %s.'), '<a href="xmpp:'.$omnipresence_jid.'">'.$omnipresence_jid.'</a>')
+                .'</label>
                 <br /><br />
                 <label><input type="radio" name="avatar" value="upload" /><strong>&nbsp;'.('This avatar:').'</strong><br />
                 <input name="userfile" type="file" /></label>
