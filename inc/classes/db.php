@@ -18,11 +18,11 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class mysql
+class Database
 {
-    private $hostname, $database, $username, $password, $error;
+    private $type, $path, $hostname, $database, $username, $password, $error;
 
-    function __construct($hostname, $database, $username, $password, $error)
+    function __construct($type, $path, $hostname, $database, $username, $password, $error)
     {
         $this->error = $error;
         
@@ -30,7 +30,24 @@ class mysql
         try
         {
             $pdoconf = array( PDO::ATTR_PERSISTENT => true );
-            $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+
+            switch ($type)
+            {
+                case 'mysql':
+                    $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                break;
+
+                case 'pgsql':
+                    $this->dbclass = new PDO('pgsql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                break;
+
+                case 'sqlite':
+                    $this->dbclass = new PDO('sqlite:'.$path, $username, $password, $pdoconf);
+                break;
+
+                default:
+                    exit('Error: database type not supported, aborting.');
+            }
         }
         catch (PDOException $e)
         {
@@ -57,6 +74,7 @@ class mysql
             }
 
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
+
             if($rs->execute($paramArray))
                 return $rs->fetchAll();
             $err = $rs->errorInfo();
@@ -139,9 +157,9 @@ class mysql
             $sql_query = "UPDATE `".$table."` SET ";
             $i = 0;
             $new_values = array();
-            foreach ($data as $k => $v)
+            foreach ($data as $key => $value)
             {
-                $new_values[] = " `".$k."` = ".$this->dbclass->quote($v)." ";
+                $new_values[] = " `".$key."` = :".$key." ";
                 $i++;
             }
             $new_values = implode(',', $new_values);
@@ -159,12 +177,16 @@ class mysql
                 }
             }
 
-            $sql_query = $sql_query.(count($paramArray) ? ' '.join(' AND ',$sql) : '');
+            $sql_query = $sql_query.(count($paramArray) ? ' '.join(' AND ', $sql) : '');
             $rs = $this->dbclass->prepare($sql_query);
-    
+
+            foreach ($data as $key => $value)
+            {
+                $rs->bindParam(':'.$key, $value);
+            }
+
             if($rs->execute())
                 return $rs->fetchAll();
-
         }
         catch (PDOException $e)
         {

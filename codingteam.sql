@@ -103,6 +103,35 @@ CREATE TABLE IF NOT EXISTS `projects_downloads` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- projects_news
+--
+
+CREATE TABLE IF NOT EXISTS `projects_news` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `link` TINYTEXT NOT NULL,
+  `title` TINYTEXT NOT NULL,
+  `text` TEXT NOT NULL,
+  `authorid` int(11) NOT NULL,
+  `datetime` DATETIME NOT NULL,
+  `nbseen` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_screenshots
+--
+
+CREATE TABLE IF NOT EXISTS `projects_screenshots` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `name` tinytext collate utf8_bin NOT NULL,
+  `version` varchar(15) collate utf8_bin NOT NULL,
+  `image` tinytext collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects_versions
 --
 
@@ -166,3 +195,9 @@ ALTER TABLE `projects_versions`
 
 ALTER TABLE `projects_downloads`
   ADD CONSTRAINT `constr_projects_projectid2` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_screenshots`
+  ADD CONSTRAINT `constr_projects_projectid3` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_news`
+  ADD CONSTRAINT `constr_projects_projectid4` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

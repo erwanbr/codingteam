@@ -67,7 +67,7 @@ class View {
                     $this->error->displayError(_('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects filed under <strong>%s</strong>.'), '<strong>%s</strong>', $categories[$this->keyword]);
+                    $this->header = sprintf(_('Browsing %s projects filed in <strong>%s</strong>.'), '<strong>%s</strong>', $categories[$this->keyword]);
                     $title = sprintf(_('Browsing projects filed under %s.'), $categories[$this->keyword]);
                 }
                 break;
@@ -196,32 +196,32 @@ class View {
 
             $this->maincontent .= '<h4>'.sprintf($this->header, $projects_list[0]).'</h4>
             
-            <table>
+            <table style="width: 100%;">
             <thead><tr>
-            <th style="width:250px;"';
+            <th style="width: 40%;"';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= ' colspan="2">
             <a href="projects/browse'.$link.'name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Project name').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'date')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Registered').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'status')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'versions:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'versions:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Versions').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'downloads')            
-                $this->maincontent .= ' class="current-th"';
+                $this->maincontent .= ' class="current-th"'; 
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'downloads:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'downloads:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>

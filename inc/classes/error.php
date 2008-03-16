@@ -33,8 +33,11 @@ class ErrorHandler {
             $this->debug = FALSE;
     }
 
-    function displayError ($error, $status)
+    function displayError ($error, $status, $http='')
     {
+        if (!empty($http))
+            Header('HTTP/1.0 '.$http);
+
         if ($status == 0)
             $erstat = _('Banal');
         elseif ($status == 1)
@@ -42,7 +45,7 @@ class ErrorHandler {
         elseif ($status == 2)
             $erstat = _('Critical');
         elseif ($status == 3)
-            $erstat = _('Critical code error');
+            $erstat = _('Code error');
         else
             exit('Error.');
 
@@ -90,8 +93,6 @@ class ErrorHandler {
             ob_start();
                 print_r($error[4]);
             $datas = ob_get_clean();
-            
-            global $mailfrom;
 
             $temp['text'] = '<table style="width: 100%;">
                              <tr><td>'._('Bug status:').'</td>
@@ -109,7 +110,7 @@ class ErrorHandler {
                           <p>'._('What to do if you can reproduce this bug.').'</p>
                           <div class="error-"><ul>
                               <li class="li"><strong>'._('Contact your server admin').'</strong><br />
-                              '.sprintf(_('You can contact him at this address: %s.'), $mailfrom).'</li>
+                              '._('It is the first thing to do when you see a bug on your forge.').'</li>
                               <li class="li"><strong>'._('Report this bug to upstream').'</strong><br />
                               '.sprintf(_('You can send all datas on this page to the CodingTeam bug tracker at this page: %s.'), '<a href="http://www.codingteam.net/project/codingteam/bugs">http://www.codingteam.net/project/codingteam/bugs</a>').'<br />
                               '._('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>

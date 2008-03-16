@@ -1,9 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <codingteam>
-    <mysql>
-        <hostname>Hostname for your MySQL server (suggests: `localhost`)</hostname>
-        <database>Name of the database</database>
-        <username>Username for MySQL connection</username>
-        <password>Password for MySQL connection</password>
-    </mysql>
+    <db>
+        <type></type>
+        <path></path>
+        <hostname></hostname>
+        <database></database>
+        <username></username>
+        <password></password>
+    </db>
 </codingteam>

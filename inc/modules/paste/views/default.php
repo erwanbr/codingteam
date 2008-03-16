@@ -148,7 +148,7 @@ class View {
         {
             $this->maincontent .= '<h4>'._('Last 20 pastes').'</h4>
             <a href="rss/paste" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
-            <table>
+            <table style="width: 100%;">
             <thead>
             <tr>
               <th>'._('Snippet title').'</th>
@@ -165,21 +165,21 @@ class View {
                 else
                     $color = '#ffffff';
                 
-                $this->maincontent .= '<tr><td style="width: 420px;background: '.$color.';"><a href="paste/show/'.$list[$i]['id'].'"><strong>
+                $this->maincontent .= '<tr><td style="width: 50%;background: '.$color.';"><a href="paste/show/'.$list[$i]['id'].'"><strong>
                         '.map_str(htmlspecialchars($list[$i]['title']), 45).'</strong></a></td>';
                         
                 if (!empty($list[$i]['unregistered_nick']))
-                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
+                    $this->maincontent .= '<td style="width: 25%;background: '.$color.';">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
                 else
                 {
                     $user = getUser($list[$i]['registered_id'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
-                    $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
+                    $this->maincontent .= '<td style="width: 25%;background: '.$color.';"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
                 }
 
                 global $basedir;
                 require($basedir.'/inc/data/language.php');
-                $this->maincontent .= '<td style="width: 150px;background: '.$color.';"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
+                $this->maincontent .= '<td style="width: 25%;background: '.$color.';"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
                 $i ++;
             }
             $this->maincontent .= '</tbody>

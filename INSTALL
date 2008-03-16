@@ -50,10 +50,16 @@ to the XSD XMLSchema).
 
 Here a little explanations of the possibles values:
 
-  mysql->hostname:            The hostname of your mysql base
-  mysql->database:            The mysql database 
-  mysql->username:            The mysql user
-  mysql->password:            The password for the mysql user
+  db->type:                The software that run the database
+                           There are 3 database software supported:
+                               * for MySQL 3.x/4.x/5.x: `mysql`
+                               * for PostgreSQL:        `pgsql`
+                               * for SQLite 2/3:        `sqlite`
+  db->path:                The path to the database file (only for SQLite)
+  db->hostname:            The hostname of your mysql base
+  db->database:            The mysql database 
+  db->username:            The mysql user
+  db->password:            The password for the mysql user
 
 Now, you are ready to import the SQL shema in your database with codingteam.sql!
 

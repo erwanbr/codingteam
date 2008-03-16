@@ -34,7 +34,7 @@ class Textview {
                     document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
 
         foreach ($language as $key_ => $value_)
-            $view .= "<option value=\"<code=".$key_."></code>\">".$value_."</option>";
+            $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>";
@@ -98,7 +98,7 @@ class Textview {
         $all_tags = $all_tags[1];
         foreach ($all_tags as $i => $tag)
             if (!in_array($tag, $allowed_tags))
-                $txt = preg_replace('!<(\s*' . $slashes[$i] . '\s*' .$tag . '[^>]*)>!', '&lt;' . '$1' . '&gt;', $txt);
+                $txt = preg_replace('!<(\s*'.$slashes[$i].'\s*'.$tag.'[^>]*)>!', '&lt;'.'$1'.'&gt;', $txt);
 
         // Smileys
         $txt = str_replace(' :()', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-22.png" alt=":()" />', $txt);

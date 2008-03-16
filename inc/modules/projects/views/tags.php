@@ -123,30 +123,30 @@ class View {
             
             $this->maincontent .= '<h4>'.sprintf(_('Browsing <strong>%s</strong> projects found with tag <strong>%s</strong>.'), $projects_list[0], $this->listby).'</h4>
             
-            <table>
+            <table style="width: 100%;">
             <thead><tr>
-            <th style="width:250px;"';
+            <th style="width: 40%;"';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= ' colspan="2">
             <a href="projects/tags/'.$this->listby.'/name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Project name').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'date')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/tags/'.$this->listby.'/date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Registered').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'status')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/tags/'.$this->listby.'/versions:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/versions:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Versions').'</th>
-            <th style="width:150px;"';
+            <th style="width: 20%;"';
             if ($orderby == 'downloads')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
@@ -239,13 +239,13 @@ class View {
                         $logourl = $logo;
 
                     $this->maincontent .= '<tr>
-                    <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                    <td rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
                     <td';
                     if ($orderby == 'name')            
-                        $this->maincontent .= ' class="current-td"';
+                        $this->maincontent .= ' class="current-td" style="width: 33%;"';
                     else
-                        $this->maincontent .= ' style="background: #f0f0f0;"';
+                        $this->maincontent .= ' style="background: #f0f0f0;width: 33%;"';
                     $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.map_str($name, 20).'</strong></a></td>
                     <td';
                     if ($orderby == 'date')            

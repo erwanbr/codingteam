@@ -14,7 +14,7 @@ SVN Browse:
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
- * php                              http://www.php.net (>= 5)
+ * php                              http://www.php.net (>= 5, compiled with: pdo)
  * php-gettext                      http://savannah.nongnu.org/projects/php-gettext
  * subversion                       http://subversion.tigris.org
 
@@ -26,7 +26,7 @@ Using icons from these themes:
 Using these libraries:
  * GeSHi 1.0.7.20                   http://qbnz.com/highlighter/
  License: GNU General Public License, version 2 or higher
- Description: With our useful patches in order to respect XHTML 1.0 Strict
+ Description: With our useful patches in order to full respect XHTML 1.0 Strict
 
  ************
    TRANSLATION
@@ -35,23 +35,19 @@ Using these libraries:
 Translaters can use scripts included in the scripts/i18n directory.
 In order to translate CodingTeam, you may follow these steps:
 
- 1. Create the pot model.
+ 1. Create the .pot model.
 You can do that simply by lauching:
     ./create_pot
 
- 2. Create (or update) the po template for your lang.
+ 2. Create (or update) the .po template for your lang.
 You can do that simply by launching:
     ./create_po
 
 Now translate the po file in i18n/your_language/LC_MESSAGES
 
- 3. Create (or update) the mo localisation file.
+ 3. Create (or update) the .mo localisation file.
 You can do that simply by lauching:
     ./create_mo
-    
- 4. Add your flag.
-You have to add a 'flag_your_language.png' in:
-    public/images/i18n
 
  ************
    JABBER MUCs

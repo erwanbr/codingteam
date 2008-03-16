@@ -99,7 +99,7 @@ class View {
             else
             {
                 $user = getUser($this->paste->getRegistered_id(), $this->ct_db);
-                $nick = $user->getNickname();
+                $nick = htmlspecialchars($user->getNickname());
                 $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
             }
             $this->maincontent .= sprintf(_('Added by %1$s on %2$s.'), $nickname, '<em>'.i18nDate($this->paste->getDate(), $this->lang).'</em>').

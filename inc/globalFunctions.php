@@ -112,7 +112,7 @@ function getStaticPage($basedir, $db, $page)
     if ($txtval)
     {
         require($basedir.'/inc/classes/textview.php');    
-        $textview = new TextView();
+        $textview = new Textview();
 
         return array( 'title' => htmlspecialchars($txtval['title']),
                       'text' => $textview->prepare($txtval['text']),

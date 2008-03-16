@@ -104,7 +104,7 @@ class View {
             
             if (empty($catarray[1]))
             {
-                $this->maincontent .= '<li style="float: left;width: 225px;">
+                $this->maincontent .= '<li style="float: left;width: 30%;">
                 <a href="projects/browse/category/'.$key.'"><strong>'.$value.'</strong></a>';
 
                 /* $bigcat = $key.'-';
@@ -126,12 +126,12 @@ class View {
 
         <h4 style="clear: left;padding-top: 15px;">'._('Lastest projects registered').'</h4>
         <a href="rss/projects" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
-        <table>
+        <table style="width: 100%;">
         <thead><tr>
-        <th style="width:400px;" colspan="2">'._('Project name').'</th>
-        <th style="width:100px;">'._('Registered').'</th>
-        <th style="width:100px;">'._('Versions').'</th>
-        <th style="width:100px;">'._('Downloads').'</th>
+        <th style="width: 60%;" colspan="2">'._('Project name').'</th>
+        <th style="width: 15%;" class="center">'._('Registered').'</th>
+        <th style="width: 10%;" class="center">'._('Versions').'</th>
+        <th style="width: 15%;" class="center">'._('Downloads').'</th>
         </tr></thead>
         <tbody>';
 
@@ -169,7 +169,7 @@ class View {
                     $logourl = $logo;
 
                 $this->maincontent .= '<tr>
-                    <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                <td class="center" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
                 <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
                 <td style="background: #f0f0f0;" class="center">'.i18nDate($date, $this->lang).'</td>

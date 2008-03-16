@@ -22,7 +22,7 @@ require(dirname(__FILE__).'/../globalFunctions.php');
 
 class CodingTeam
 {
-    protected $mysql_hostname, $mysql_database, $mysql_username, $mysql_password;
+    protected $db_type, $db_path, $db_hostname, $db_database, $db_username, $db_password;
     public $basedir, $ct_get_uri, $baseurl;
 
     function __construct($basedir)
@@ -39,10 +39,12 @@ class CodingTeam
 
         // Import configuration
         $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
-        $this->mysql_hostname = $xml->mysql->hostname;
-        $this->mysql_database = $xml->mysql->database;
-        $this->mysql_username = $xml->mysql->username;
-        $this->mysql_password = $xml->mysql->password;
+        $this->db_type = $xml->db->type;
+        $this->db_path = $xml->db->path;
+        $this->db_hostname = $xml->db->hostname;
+        $this->db_database = $xml->db->database;
+        $this->db_username = $xml->db->username;
+        $this->db_password = $xml->db->password;
 
         // Automatically select the base url
         global $baseurl;
@@ -70,7 +72,7 @@ class CodingTeam
             Header ('Location: '.$baseurl.'index');
         }
 
-        // List all available language        
+        // List all available language
         $langlist_lang = array();
         $langlist_code = array();
         $langdir = opendir($basedir.'/i18n/');
@@ -115,9 +117,10 @@ class CodingTeam
         // Start errors catcher
         set_error_handler('ecatch', E_ALL);
 
-        // Class: mysql
-        require($basedir.'/inc/db/mysql.php');
-        $ct_db = new mysql($this->mysql_hostname, $this->mysql_database, $this->mysql_username, $this->mysql_password, $error);
+        // Class: Database layer
+        require($basedir.'/inc/classes/db.php');
+        $ct_db = new Database($this->db_type, $this->db_path, $this->db_hostname, $this->db_database, 
+                              $this->db_username, $this->db_password, $error);
 
         // Class: Session
         require($basedir.'/inc/classes/session.php');

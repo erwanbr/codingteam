@@ -118,93 +118,279 @@ class View {
 
     function treatForms()
     {
-        // Start error handler
-        $this->form_error = 0;
-        $this->form_info = 0;
-
-        if (count($_POST) >= 4)
-        {
-            // Clean POST values
-            foreach ($_POST as $key => $value)
-                if (!is_scalar($value))
-                    exit('Error.');
-
-            $this->form_filename = $this->ct_db->cleanentry($_POST['filename'], TRUE);
-            $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
-            $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
-
-            if (empty($this->form_filename))
-                $this->form_error = _('You should write a download name!');
-
-            if (!$this->project_versions->versionExist($this->id, $this->form_version))
-                exit('Error.');
-
-            $this->form_file = $this->ct_db->cleanentry($_POST['file'], TRUE);
-            switch ($this->form_file)
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
-            case 'url':
-                $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
-                if (empty($this->form_file_))
-                    $this->form_error = _('You should choose the URL of the file.');
-                break;
-            
-            case 'upload':
-                global $basedir;
-                $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
-                $tmp_file = $_FILES['file_upload']['tmp_name'];
+                // Start error handler
+                $this->form_error = 0;
+                $this->form_info = 0;
 
-                if(!is_uploaded_file($tmp_file))
-                    $this->form_error = _('File not found.');
+                // Clean POST values
+                foreach ($_POST as $key => $value)
+                    if (!is_scalar($value))
+                        exit('Error.');
 
-                if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
-                    exit('Error: Unidentified error occurred.');
-
-                $filename = strtolower($_FILES['file_upload']['name']);
-
-                if (!is_dir($content_dir))
-                    mkdir($content_dir, 0755);
-
-                if (file_exists($content_dir.$filename))
-                    $this->form_error = _('This file already exist! You should delete it before.');
-                
-                if (!$this->form_error)
+                if (count($_POST) >= 4 && isset($_POST['edit']))
                 {
-                    if(!move_uploaded_file($tmp_file, $content_dir.$filename))
-                        $this->form_error = _('Error when trying to upload file.');
+                    $this->form_filename = $this->ct_db->cleanentry($_POST['filename'], TRUE);
+                    $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
+                    $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
+
+                    if (empty($this->form_filename))
+                        $this->form_error = _('You should write a download name!');
+
+                    if (!$this->project_versions->versionExist($this->id, $this->form_version))
+                        exit('Error.');
+
+                    $this->form_file = $this->ct_db->cleanentry($_POST['file'], TRUE);
+                    switch ($this->form_file)
+                    {
+                    case 'nochange':
+                        $this->form_file_ = FALSE;
+                        break;
+
+                    case 'url':
+                        $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
+                        if (empty($this->form_file_))
+                            $this->form_error = _('You should choose the URL of the file.');
+                        break;
+            
+                    case 'upload':
+                        global $basedir;
+                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
+                        $tmp_file = $_FILES['file_upload']['tmp_name'];
+
+                        if(!is_uploaded_file($tmp_file))
+                            $this->form_error = _('File not found.');
+
+                        if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
+                            exit('Error: Unidentified error occurred.');
+
+                        $filename = strtolower($_FILES['file_upload']['name']);
+
+                        if (!is_dir($content_dir))
+                            mkdir($content_dir, 0755);
+
+                        if (file_exists($content_dir.$filename))
+                            $this->form_error = _('This file already exist!');
+                
+                        if (!$this->form_error)
+                        {
+                            if(!move_uploaded_file($tmp_file, $content_dir.$filename))
+                                $this->form_error = _('Error when trying to upload file.');
                             
-                    $this->form_file_ = $filename;
+                            $this->form_file_ = $filename;
+                        }
+                        break;
+
+                    default:
+                        exit('Error.');
+                    }
+
+                    if (!$this->form_error)
+                    {
+                        $load = $this->project_downloads->load($this->page[5]);
+                        if (!$load)
+                            exit('Error.');
+
+                        if ($this->form_file_)
+                        {
+                            global $basedir;
+                            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+        
+                            if (file_exists($file) && is_file($file))
+                                unlink($file);
+
+                            $this->project_downloads->setFile($this->form_file_);
+                        }
+
+                        $this->project_downloads->setName($this->form_filename);
+                        $this->project_downloads->setText($this->form_description);
+                        $this->project_downloads->setVersion($this->form_version);
+
+                        $this->form_info = _('Your download have been edited!');
+                    }
                 }
-                break;
+                elseif (count($_POST) >= 4 && !isset($_POST['edit']))
+                {
+                    $this->form_filename = $this->ct_db->cleanentry($_POST['filename'], TRUE);
+                    $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
+                    $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
 
-            default:
+                    if (empty($this->form_filename))
+                        $this->form_error = _('You should write a download name!');
+
+                    if (!$this->project_versions->versionExist($this->id, $this->form_version))
+                        exit('Error.');
+
+                    $this->form_file = $this->ct_db->cleanentry($_POST['file'], TRUE);
+                    switch ($this->form_file)
+                    {
+                    case 'url':
+                        $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
+                        if (empty($this->form_file_))
+                            $this->form_error = _('You should choose the URL of the file.');
+                        break;
+            
+                    case 'upload':
+                        global $basedir;
+                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
+                        $tmp_file = $_FILES['file_upload']['tmp_name'];
+
+                        if(!is_uploaded_file($tmp_file))
+                            $this->form_error = _('File not found.');
+
+                        if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
+                            exit('Error: Unidentified error occurred.');
+
+                        $filename = strtolower($_FILES['file_upload']['name']);
+
+                        if (!is_dir($content_dir))
+                            mkdir($content_dir, 0755);
+
+                        if (file_exists($content_dir.$filename))
+                            $this->form_error = _('This file already exist!');
+                
+                        if (!$this->form_error)
+                        {
+                            if(!move_uploaded_file($tmp_file, $content_dir.$filename))
+                                $this->form_error = _('Error when trying to upload file.');
+                            
+                            $this->form_file_ = $filename;
+                        }
+                        break;
+
+                    default:
+                        exit('Error.');
+                    }
+
+                    if (!$this->form_error)
+                    {
+                        $this->project_downloads->addDownload($this->id, array('filename' => $this->form_filename,
+                                                                               'description' => $this->form_description,
+                                                                               'version' => $this->form_version,
+                                                                               'file' => $this->form_file_
+                                                                              ));
+                        $this->form_info = _('Your download have been added!');
+                    }
+                }
+            }
+            else
                 exit('Error.');
-            }
-
-            if (!$this->form_error)
-            {
-                $this->project_downloads->addDownload($this->id, array('filename' => $this->form_filename,
-                                                                       'description' => $this->form_description,
-                                                                       'version' => $this->form_version,
-                                                                       'file' => $this->form_file_
-                                                                      ));
-                $this->form_info = _('Your download have been added!');
-            }
-        }
+        else
+            exit('Error.');
     }
 
     function showPage()
     {
-        if (!empty($this->page[4]) && $this->project_versions->versionExist($this->id, $this->page[4]))
+        $versions = $this->project_versions->getVersions($this->id);
+        $available_status = array('planned' => _('Planned'),
+                                  'development' => _('Development'),
+                                  'testing' => _('Testing'),
+                                  'alpha' => _('Alpha'),
+                                  'beta' => _('Beta'),
+                                  'stable' => _('Stable'),
+                                  'abandonned' => _('Abandonned')
+                                 );
+
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
+        {
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    $this->maincontent .= '<h1>'._('Download administration').'</h1>';
+                        
+                    $down = $this->project_downloads->load($this->page[5]);
+                    if (!$down)
+                        $this->error->displayError('Download not found.', 0);
+
+                    $this->projectid = $this->project_downloads->getProjectid();
+                    if ($this->projectid != $this->id)
+                        $this->error->displayError('You cannot edit or delete a download that are not yours.', 0);
+
+                    if (!empty($this->page[6]) && $this->page[6] == 'delete')
+                    {
+                        global $basedir;
+                        $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+        
+                        if (file_exists($file) && is_file($file))
+                            unlink($file);
+
+                        $new = $this->project->getDownloads() - $this->project_downloads->getDownloads();
+                        $this->project->setDownloads($new);
+
+                        $this->project_downloads->deleteDownload();
+
+                        global $baseurl;
+                        Header('Location: '.$baseurl.'project/'.$this->dbname.'/download');
+                        exit();
+                    }
+
+                    $name = htmlspecialchars($this->project_downloads->getName());
+                    $text = htmlspecialchars($this->project_downloads->getText());
+                    $version = htmlspecialchars($this->project_downloads->getVersion());
+                    $file = htmlspecialchars($this->project_downloads->getFile());
+
+                    if (is_string($this->form_error))
+                        $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+
+                    if (is_string($this->form_info))
+                        $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
+                    else
+                    {
+                        $this->maincontent .= '<div class="adminbox"><h3>'.sprintf(_('Edit %s'), $name).'</h3>
+                        <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
+                        <p style="position: absolute;">
+                        <input type="hidden" name="edit" value="TRUE" />
+                        <strong>'._('Download name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" value="'.$name.'" /><br />
+                        <strong>'._('Small description of the download: ').'</strong><br />&nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" value="'.$text.'" /><br />
+                        <strong>'._('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
+
+                        $i = 0;
+                        while($i < count($versions))
+                        {
+                            $this->maincontent .= '<option value="'.$versions[$i]['version'].'"';
+
+                            if ($versions[$i]['version'] == $version)
+                                $this->maincontent .= ' selected="selected"';
+
+                            $this->maincontent .= '>'.$versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')</option>';
+                            $i ++;
+                        }
+                
+                        $this->maincontent .= '</select></p>
+                        <p style="position: relative;margin-left: 250px;">
+                        <strong>'._('File').'<span style="color: red;">&nbsp;*</span></strong>
+                        <span style="border-left: 1px #8e8e8e dotted;display: block;padding: 5px;margin-left: 10px;">
+                        <label><input type="radio" name="file" value="nochange" checked="checked" /><strong>&nbsp;'.("Don't change").'</strong></label><br />
+                        <label><input type="radio" name="file" value="upload" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
+                        <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
+                        <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />
+                        <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
+                        </span><br />
+                        <input style="width: 200px;" class="submit" type="submit" value="'._('Edit this file').'" /></p></form></div>
+                            
+                        <div class="adminbox"><h3>'.sprintf(_('Delete %s'), $name).'</h3>
+                        '.sprintf(_('You can delete this download but you will loose downloads number and uploaded files! If you are sure of what you are doing, %s to delete this download.'), '<a href="project/'.$this->dbname.'/download/edit/'.$this->page[5].'/delete">'._('click here').'</a>').'
+                        </div>';
+                    }
+                }
+                else
+                    $this->error->displayError('You cannot edit or delete a download that are not yours.', 0);
+            else
+                $this->error->displayError(_('You cannot edit or delete a download before your registration.'), 0);
+        }
+        elseif (!empty($this->page[4]) && $this->project_versions->versionExist($this->id, $this->page[4]))
         {
             $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $this->page[4]);
                     
             $this->maincontent .= '<h1>'._('Download').'</h1>
             <a href="project/'.$this->dbname.'/download">'._('← Return to the downloads page.').'</a>
             <h2>'.$this->page[4].'</h2>
-            <table>
+            <table style="width: 100%;">
             <thead><tr>
-            <th style="width:510px;">'._('Name').'</th>
-            <th style="width:205px;">'._('Downloads').'</th>
+            <th style="width: 80%;">'._('Name').'</th>
+            <th style="width: 20%;">'._('Downloads').'</th>
             </tr></thead>
             <tbody>';
 
@@ -228,7 +414,13 @@ class View {
                         $color = '#f0f0f0';
     
                     $this->maincontent .= '<tr>
-                    <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a><br />
+                    <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+
+                     if ($this->ct_session->isLogged())
+                         if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                             $this->maincontent .= '&nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/'.$this->dbname.'/download/edit/'.$downloads[$j]['id'].'">'._('Edit').'</a>';
+
+                    $this->maincontent .= '<br />
                     <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
                     <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
                     </tr>';
@@ -240,16 +432,6 @@ class View {
         }
         else
         {
-            $versions = $this->project_versions->getVersions($this->id);
-            $available_status = array('planned' => _('Planned'),
-                                      'development' => _('Development'),
-                                      'testing' => _('Testing'),
-                                      'alpha' => _('Alpha'),
-                                      'beta' => _('Beta'),
-                                      'stable' => _('Stable'),
-                                      'abandonned' => _('Abandonned')
-                                     );
-
             $this->maincontent .= '<h1>'._('Download').'</h1>';
         
             if (count($versions) >= 1)
@@ -260,11 +442,11 @@ class View {
                     $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $laststable[0]['version']);
                     if(count($downloads) >= 1)
                     {
-                        $this->maincontent .= '<h2>'.sprintf(_('Last stable : %s'), $laststable[0]['version']).'</h2>
-                        <table style="margin-bottom: 20px;">
+                        $this->maincontent .= '<h2>'.sprintf(_('Last stable : %s'), htmlspecialchars($laststable[0]['version'])).'</h2>
+                        <table style="margin-bottom: 20px;width: 100%;">
                         <thead><tr>
-                        <th style="width:510px;">'._('Name').'</th>
-                        <th style="width:205px;">'._('Downloads').'</th>
+                        <th style="width: 80%;">'._('Name').'</th>
+                        <th style="width: 20%;">'._('Downloads').'</th>
                         </tr></thead>
                         <tbody>';
 
@@ -284,7 +466,13 @@ class View {
                                 $color = '#f0f0f0';
     
                             $this->maincontent .= '<tr>
-                            <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a><br />
+                            <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+
+                            if ($this->ct_session->isLogged())
+                                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                                    $this->maincontent .= '&nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/'.$this->dbname.'/download/edit/'.$downloads[$j]['id'].'">'._('Edit').'</a>';
+
+                            $this->maincontent .= '<br />
                             <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
                             <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
                             </tr>';
@@ -297,8 +485,8 @@ class View {
 
                 if ($this->project_downloads->countFiles($this->id) >= 1)
                 {
-                    $this->maincontent .= '<h2>'._('All downloadable versions:').'</h2>
-                    <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;">';
+                    $this->maincontent .= '<h2>'._('All downloadable versions').'</h2>
+                    <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
     
                     $colors = array('planned' => 'AFEEEE',
                                     'development' => 'E0FFFF',
@@ -320,9 +508,9 @@ class View {
                             $version = htmlspecialchars($versions[$i]['version']);
             
                             $this->maincontent .= '<tr>
-                            <td style="width: 10px;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
-                            <td style="width: 490px;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
-                            <td style="width: 210px;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.sprintf(
+                            <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
+                            <td style="width: 78%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
+                            <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.sprintf(
                             _('%s file(s) released'), '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>').'</td>
                             </tr>';
                         }
@@ -336,18 +524,17 @@ class View {
                 $this->maincontent .= '<em>'._('This project has no version. You could not download it!').'</em>';
         }
 
-        if (count($versions) >= 1)
-        {
-            if (is_string($this->form_error))
-                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
-
-            if (is_string($this->form_info))
-                $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
-            else
+        if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
+                if (count($versions) >= 1)
+                {
+                    if (is_string($this->form_error))
+                        $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
-                if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_string($this->form_info))
+                        $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
+                    else
                     {
                         $this->maincontent .= '<div class="adminbox"><h3>'._('Add a file to download').'</h3>';
 
@@ -374,8 +561,8 @@ class View {
                         </span><br />
                         <input style="width: 200px;" class="submit" type="submit" value="'._('Add this file').'" /></p></form></div>';
                     }
+                }
             }
-        }
 
         return $this->maincontent;
     }

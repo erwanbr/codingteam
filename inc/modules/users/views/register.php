@@ -98,7 +98,7 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_signature = $this->ct_db->cleanentry($_POST['signature'], FALSE);
-            $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], FALSE);
+            $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))

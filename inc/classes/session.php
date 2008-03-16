@@ -110,7 +110,7 @@ class Session
     
     function unsetcookie($cookie)
     {
-        // Delete wrong cookie and exit
+        // Delete wrong cookie
         setcookie($cookie, '', 0, '/', '', 0);
     }
     
@@ -155,7 +155,7 @@ class Session
         {
             $user = getUser($_SESSION['keyid'], $this->ct_db, 'keyid');
             if ($user)
-                if ($user->getId() == $_SESSION['id'])
+                if ($user->getId() == $_SESSION['id'] && $user->getLang() == $_SESSION['lang'])
                     return TRUE;
                 else
                     return FALSE;

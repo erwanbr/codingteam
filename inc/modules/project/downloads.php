@@ -36,11 +36,6 @@ class Downloads {
                                                                ));
     }
 
-    function removeDownload($projectid, $downloadid)
-    {
-        return $this->ct_db->delete('projects_downloads', array('projectid' => $projectid, 'id' => $downloadid));
-    }
-
     function getDownloadsByVersion($projectid, $version)
     {
         return $this->ct_db->select('projects_downloads', array('projectid' => $projectid, 'version' => $version), '*');
@@ -71,6 +66,128 @@ class Downloads {
         $req = $this->ct_db->select('projects_downloads', $where);
 
         return count($req);
+    }
+
+    function load($download_id, $loadby='id')
+    {
+        if ($this->loaded)
+            return TRUE;
+        else
+        {
+            $req = $this->ct_db->select('projects_downloads', array($loadby => $download_id), '*', 'LIMIT 1');
+
+            if (count($req) == 1)
+            {
+                $this->id = $req[0]['id'];
+                $this->projectid = $req[0]['projectid'];
+                $this->name = $req[0]['name'];
+                $this->text = $req[0]['text'];
+                $this->version = $req[0]['version'];
+                $this->file = $req[0]['file'];
+                $this->downloads = $req[0]['downloads'];
+
+                $this->loaded = TRUE;
+                return TRUE;
+            }
+            else
+                return FALSE;
+        }
+    }
+
+    function deleteDownload()
+    {
+        if (isset($this->id))
+            $this->ct_db->delete('projects_downloads', array('id' => $this->id));
+    }
+
+    function updateField($field, $value)
+    {
+        if (isset($this->id))
+            $this->ct_db->update('projects_downloads', array($field => $value), array('id' => $this->id));
+    }
+
+    function getId()
+    {
+        if ($this->loaded)
+            return $this->id;
+    }
+
+    function setId($id)
+    {
+        $this->updateField('id', $id);
+        $this->id = $id;
+    }
+
+    function getProjectid()
+    {
+        if ($this->loaded)
+            return $this->projectid;
+    }
+
+    function setProjectid($projectid)
+    {
+        $this->updateField('projectid', $projectid);
+        $this->projectid = $projectid;
+    }
+
+    function getName()
+    {
+        if ($this->loaded)
+            return $this->name;
+    }
+
+    function setName($name)
+    {
+        $this->updateField('name', $name);
+        $this->name = $name;
+    }
+
+    function getText()
+    {
+        if ($this->loaded)
+            return $this->text;
+    }
+
+    function setText($text)
+    {
+        $this->updateField('text', $text);
+        $this->text = $text;
+    }
+
+    function getVersion()
+    {
+        if ($this->loaded)
+            return $this->version;
+    }
+
+    function setVersion($version)
+    {
+        $this->updateField('version', $version);
+        $this->version = $version;
+    }
+
+    function getFile()
+    {
+        if ($this->loaded)
+            return $this->file;
+    }
+
+    function setFile($file)
+    {
+        $this->updateField('file', $file);
+        $this->file = $file;
+    }
+
+    function getDownloads()
+    {
+        if ($this->loaded)
+            return $this->downloads;
+    }
+
+    function setDownloads($downloads)
+    {
+        $this->updateField('downloads', $downloads);
+        $this->downloads = $downloads;
     }
 }
 ?>

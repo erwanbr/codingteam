@@ -68,9 +68,28 @@ class View {
         $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.sprintf(_('Registered projects: %s - Registered users: %s'), '<strong>'.$projects->countProjects().'</strong>', '<strong>'.$users->getUsersNumber().'</strong>').'</div>
         <hr />
         <h4>'._('Projects news').'</h4>
-        <p>&nbsp;<br />&nbsp;<br /></p>
-        
-        <div style="margin-top: 15px;"><h4>'._('Projects categories').'</h4>
+        <ul>';
+
+        $news = getClass('project.news', $this->ct_db);
+        $list = $news->getGlobalLastNews();
+
+        for ($i=0; $i<count($list); $i++)
+        {
+            $project = getClass('projects.projects', $this->ct_db);
+            $project->load($list[$i]['projectid']);
+            $project_dbname = htmlspecialchars($project->getDbname());
+            $project_name = htmlspecialchars($project->getName());
+
+            $user = getUser($list[$i]['authorid'], $this->ct_db);
+            $user_name = htmlspecialchars($user->getNickname());
+
+            $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 70).'</strong></a><br />
+            <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
+            '.sprintf(_('Written by %s on %s'), '<a href="users/show/'.$user_name.'">'.$user_name.'</a>', i18nDate($list[$i]['datetime'], $this->lang)).' - <strong>'.$project_name.'</strong></span></li>';
+        }
+
+        $this->maincontent .= '</ul>
+        <div style="margin-top: 15px;clear: left;"><h4>'._('Projects categories').'</h4>
         <ul>';
 
         asort ($categories);
@@ -79,16 +98,16 @@ class View {
             $catarray = explode('-', $key);
             
             if (empty($catarray[1]))
-                $this->maincontent .= '<li style="float: left;width: 225px;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
+                $this->maincontent .= '<li style="float: left;width: 31%;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
         }
 
         $this->maincontent .= '</ul>
         </div>
-        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 470px;"><h4>'._('Mosts downloaded projects').'</h4>
-        <table>
+        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Mosts downloaded projects').'</h4>
+        <table style="width: 100%;">
         <thead><tr>
-        <th style="width: 340px;">'._('Project name').'</th>
-        <th style="width: 110px;">'._('Downloads').'</th>
+        <th>'._('Project name').'</th>
+        <th style="width: 20%;">'._('Downloads').'</th>
         </tr></thead>
         <tfoot>
         <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse/downloads:desc">'._('More »').'</a></td></tr>        
@@ -112,11 +131,11 @@ class View {
         </table>
         </div>
         
-        <div style="padding: 15px 5px 5px 5px;clear: left;width: 470px;"><h4>'._('Lastests projects').'</h4>
-        <table>
+        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Lastests projects').'</h4>
+        <table style="width: 100%;">
         <thead><tr>
-        <th style="width: 340px;">'._('Project name').'</th>
-        <th style="width: 110px;">'._('Registered').'</th>
+        <th>'._('Project name').'</th>
+        <th style="width: 20%;">'._('Registered').'</th>
         </tr></thead>
         <tfoot>
         <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse">'._('More »').'</a></td></tr>        

@@ -87,7 +87,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError('404 Document not found.', 0);
+                $this->error->displayError('404 Document not found.', 0, '404 Not Found');
             else
                 if (empty($this->page[2]))
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
@@ -103,10 +103,10 @@ class Template {
                 $rss = $view_rss->showRSS();
             
                 if (!is_array($rss))
-                    $this->error->displayError('404 Document not found.', 0);
+                    $this->error->displayError('404 Document not found.', 0, '404 Not Found');
             }
             else
-                $this->error->displayError('404 Document not found.', 0);
+                $this->error->displayError('404 Document not found.', 0, '404 Not Found');
 
             // Insert vars in tpl
             $this->tpl_file = file_get_contents($this->tpl);
@@ -166,13 +166,15 @@ class Template {
                 $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
             else
                 $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/_admin/'.$this->page[3].'.php';
+        elseif (empty($this->page[1]))
+            $mod = $this->basedir.'/inc/modules/index/views/default.php';
         else
             if (empty($this->page[2]))
                 $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
             else
                 $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
 
-        if (file_exists($mod))
+        if (is_file($mod))
         {
             require($mod);
             $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
@@ -184,7 +186,7 @@ class Template {
             $menu = new Menu($this->ct_db, $this->lang);
         }
         else
-            $this->error->displayError('404 Document not found.', 0);
+            $this->error->displayError('404 Document not found.', 0, '404 Not Found');
         
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);

@@ -156,7 +156,7 @@ class View {
                 exit('Error.');
 
             if (!ereg("^[0-9A-Za-z._-]+$", $version))
-                $this->form_error = _('No special chars in version number!');
+                $this->form_error = _('No special characters in version number!');
 
             if (!$this->form_error)
             {
@@ -302,7 +302,7 @@ class View {
         
         if ($this->project_versions->getLastVersion($this->id))
         {
-            $this->maincontent .= '<table style="padding-left: 10px;padding-top: 5px;">';
+            $this->maincontent .= '<table style="padding-left: 10px;padding-top: 5px;width: 100%;">';
 
             $versions = $this->project_versions->getVersions($this->id);
 
@@ -311,9 +311,9 @@ class View {
                 $bg = $colors[$versions[$i - 1]['status']];
             
                 $this->maincontent .= '<tr>
-                <td style="width: 10px;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
-                <td style="width: 490px;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/versions/'.$versions[$i - 1]['version'].'"><strong>'.$versions[$i - 1]['version'].'</strong></a></td>
-                <td style="width: 210px;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.$available_status[$versions[$i - 1]['status']].'</td>
+                <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
+                <td style="width: 78%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/versions/'.$versions[$i - 1]['version'].'"><strong>'.$versions[$i - 1]['version'].'</strong></a></td>
+                <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.$available_status[$versions[$i - 1]['status']].'</td>
                 </tr>';
             }
             $this->maincontent .= '</table>';
@@ -339,10 +339,10 @@ class View {
             }
 
         $this->maincontent .= '<h2>'._('Project administrators').'</h2>
-        <table style="padding-left: 10px;">
-        <tr><td style="width: 400px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>
-            <td style="width: 250px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'._('Project leader').'</td>
-            <td style="width: 50px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">&nbsp;</td>
+        <table style="padding-left: 10px;width: 100%;">
+        <tr><td style="width: 65%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>
+            <td style="width: 25%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'._('Project leader').'</td>
+            <td style="width: 10%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">&nbsp;</td>
         </tr>';
 
         $working = array('projectleader' => _('Project leader'),

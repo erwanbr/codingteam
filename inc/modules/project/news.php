@@ -1,0 +1,182 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class News {
+    private $ct_db;
+
+    function __construct($db)
+    {
+        $this->ct_db = $db;
+    }
+
+    function getGlobalLastNews()
+    {
+        return $this->ct_db->select('projects_news', FALSE, 'id, projectid, link, title, authorid, datetime', 'ORDER BY id DESC LIMIT 5');
+    }
+
+    function addNews($projectid, $array)
+    {
+        return $this->ct_db->insert('projects_news', array('projectid' => $projectid,
+                                                           'link' => $array['link'],
+                                                           'title' => $array['title'],
+                                                           'text' => $array['text'],
+                                                           'authorid' => $array['authorid'],
+                                                           'datetime' => $array['datetime']
+                                                          ));
+    }
+
+    function getNews($projectid, $limit)
+    {
+        $req0 = $this->ct_db->select('projects_news', array('projectid' => $projectid), 'id');
+        $req1 = $this->ct_db->select('projects_news', array('projectid' => $projectid), '*', 'ORDER BY id DESC '.$limit);
+        
+        return array(count($req0), $req1);
+    }
+
+    function load($array)
+    {
+        if ($this->loaded)
+            return TRUE;
+        else
+        {
+            $req = $this->ct_db->select('projects_news', array('id' => $array[0], 'link' => $array[1]), '*', 'LIMIT 1');
+
+            if (count($req) == 1)
+            {
+                $this->id = $req[0]['id'];
+                $this->projectid = $req[0]['projectid'];
+                $this->link = $req[0]['link'];
+                $this->title = $req[0]['title'];
+                $this->text = $req[0]['text'];
+                $this->authorid = $req[0]['authorid'];
+                $this->datetime = $req[0]['datetime'];
+                $this->nbseen = $req[0]['nbseen'];
+
+                $this->loaded = TRUE;
+                return TRUE;
+            }
+            else
+                return FALSE;
+        }
+    }
+
+    function updateField($field, $value)
+    {
+        if (isset($this->id))
+            $this->ct_db->update('projects_news', array($field => $value), array('id' => $this->id));
+    }
+
+    function getId()
+    {
+        if ($this->loaded)
+            return $this->id;
+    }
+
+    function setId($id)
+    {
+        $this->updateField('id', $id);
+        $this->id = $id;
+    }
+
+    function getProjectd()
+    {
+        if ($this->loaded)
+            return $this->projectid;
+    }
+
+    function setProjectd($projectid)
+    {
+        $this->updateField('projectid', $projectid);
+        $this->projectid = $projectid;
+    }
+
+    function getLink()
+    {
+        if ($this->loaded)
+            return $this->link;
+    }
+
+    function setLink($link)
+    {
+        $this->updateField('link', $link);
+        $this->link = $link;
+    }
+
+    function getTitle()
+    {
+        if ($this->loaded)
+            return $this->title;
+    }
+
+    function setTitle($title)
+    {
+        $this->updateField('title', $title);
+        $this->title = $title;
+    }
+
+    function getText()
+    {
+        if ($this->loaded)
+            return $this->text;
+    }
+
+    function setText($text)
+    {
+        $this->updateField('text', $text);
+        $this->text = $text;
+    }
+
+    function getAuthorid()
+    {
+        if ($this->loaded)
+            return $this->authorid;
+    }
+
+    function setAuthorid($authorid)
+    {
+        $this->updateField('authorid', $authorid);
+        $this->authorid = $authorid;
+    }
+
+    function getDatetime()
+    {
+        if ($this->loaded)
+            return $this->datetime;
+    }
+
+    function setDatetime($datetime)
+    {
+        $this->updateField('datetime', $datetime);
+        $this->datetime = $datetime;
+    }
+
+    function getNbseen()
+    {
+        if ($this->loaded)
+            return $this->nbseen;
+    }
+
+    function setNbseen($nbseen)
+    {
+        $this->updateField('nbseen', $nbseen);
+        $this->nbseen = $nbseen;
+    }
+}
+?>
