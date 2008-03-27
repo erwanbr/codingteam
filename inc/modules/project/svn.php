@@ -31,10 +31,7 @@ class svn{
 
     }
     function getURL($type,$name,$uri){
-      //  if ($type == 'dir')
             return $uri.'/'.$name;
-        /*else
-            return substr_replace($uri.'/'.$name, 'svn/view/', stripos($uri.'/'.$name,'svn/'),4);*/
     }
     function getLocalDir($i,$tree){
         while (isset($tree[$i])){
@@ -309,7 +306,8 @@ class svn{
     }
     function log($base,$parents,$svnUrl){
         $return='';$i=0;
-        $list = svnsurf::history($svnUrl.$this->GetFolders($base,$parents->page));
+        $folders = $this->GetFolders($base,$parents->page);
+        $list = svnsurf::history($svnUrl.$folders);
 
         $temp = explode ('/',$parents->UrlPastSvn);
         unset ($temp[1]);
@@ -317,23 +315,29 @@ class svn{
 
         $return .= $this->GetTitle($parents->UrlPastSvn,$parents->UrlToSvn,$parents->name,$rev);
 
-        $return .= '<table style="width:100%"><tr><th style="width:10px">'._('Revision').'</th><th>'._('Author').'</th><th>'._('Date').'</th><th>'._('Message').'</th></tr>';
+        if ($list==false)
+            $return .=  '<div class="code"><strong>'._('Error: The SVN module cannot found this file.').'</strong></div>';
+        else {
+            $return .= '<table style="width:100%"><tr><th style="width:10px">'._('View diff').'</th><th style="width:10px">'._('Revision').'</th><th>'._('Author').'</th><th>'._('Date').'</th><th>'._('Message').'</th></tr>';
 
-        foreach ($list as $element){
+            foreach ($list as $element){
 
-            if ($i%2==1) $return .= '<tr style=\'background-color : #EBf0f0\'>';
-            else $return .= '<tr>';
+                if ($i%2==1) $return .= '<tr style=\'background-color : #EBf0f0\'>';
+                else $return .= '<tr>';
 
-            //// Show info
-            $return .= '<td>'.$element['revision'].'</td>';
-            $return .= '<td>'.$element['author'].'</td>';
-            $return .= '<td>'.i18nDate($element['date'],$parents->lang).'</td>';
-            $return .= '<td>'.nl2br($element['msg']).'</td>';
+                //// Show info
+                if(($element['revision']-1) != 0 ) $return .= '<td><a href="'.$parents->UrlToSvn.'/diff/'.($element['revision']-1).'/'.$element['revision'].$folders.'"><img src="public/images/icons/status/media-playlist-shuffle.png" alt="diff" /></a></td>';
+                else $return .= '<td>&nbsp;</td>';
+                $return .= '<td><a href="'.$parents->UrlToSvn.'/r'.$element['revision'].$folders.'">'.$element['revision'].'</a></td>';
+                $return .= '<td>'.$element['author'].'</td>';
+                $return .= '<td>'.i18nDate($element['date'],$parents->lang).'</td>';
+                $return .= '<td>'.nl2br($element['msg']).'</td>';
 
-            $return .= '</tr>';
-            $i++;
+                $return .= '</tr>';
+                $i++;
+            }
+            $return .= '</table>';
         }
-        $return .= '</table>';
         return $return;
     }
 }

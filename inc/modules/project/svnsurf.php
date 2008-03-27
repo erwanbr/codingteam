@@ -52,11 +52,11 @@ function cmdlaunch($cmd)
 
 class svnsurf {
 
-    function viewfile($path, $rev=0)
+    function viewfile($path, $rev='')
     {
         $return = "";
 
-        if ($rev != 0)
+        if ($rev != '')
             $cmd = "svn cat -r $rev ".$path;
         else
             $cmd ="svn cat ".$path;
@@ -64,11 +64,11 @@ class svnsurf {
         return cmdlaunch($cmd);
     }
 
-    function listfiles($rep, $rev=0)
+    function listfiles($rep, $rev='')
     {
         $return = array();
 
-        if ($rev != 0)
+        if ($rev != '')
             $cmd = "svn ls -r $rev --xml ".$rep;
         else
             $cmd = "svn ls --xml ".$rep;
@@ -147,11 +147,11 @@ class svnsurf {
         }
         return $return;
     }
-    function info($file,$rev=0)
+    function info($file,$rev='')
     {
         $return = array();
 
-        if ($rev != 0)
+        if ($rev != '')
             $cmd= cmdlaunch("svn info --xml -r $rev ".$file);
         else
             $cmd= cmdlaunch("svn info --xml ".$file);

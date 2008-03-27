@@ -94,14 +94,14 @@ class View {
                 case 'diff':
                     // If the first parameters is a number is probably a old revision
                     $temp = explode('/',$this->UrlPastSvn);
-                    unset($temp[1]); //delete action
+                    unset($temp[1],$temp[0]); //delete action
                     if (is_numeric($temp[2])) unset($temp[2]); //delete rev if is specified
                     if (is_numeric($temp[3])) unset($temp[3]); //delete rev if is specified
                     $path = implode('/',$temp);
 
                     $header = 'Location: '.$baseurl.substr($this->UrlToSvn,1,strlen($this->UrlToSvn)).'/diff/';
-                    if (!($_POST['old'] == 0 || $_POST['old'] == 'PREV')) $header .= $_POST['old'].'/';
-                    if (!($_POST['new'] == 0 || $_POST['new'] == 'PREV')) $header .= $_POST['new'].'/';
+                    if (!($_POST['old'] == '' || $_POST['old'] == 'PREV')) $header .= $_POST['old'].'/';
+                    if (!($_POST['new'] == '' || $_POST['new'] == 'PREV')) $header .= $_POST['new'].'/';
                     if ($path != '') header($header.$path); // if he don't have path ... delete the last /
                     else header(substr($header,0,strlen($header)-1));
                     break;
@@ -112,7 +112,7 @@ class View {
                     $path = implode('/',$temp);
 
                     //redirect to the URL, with all parameters
-                    if ($_POST['rev'] != 0 && $_POST['rev'] != 'HEAD')
+                    if ($_POST['rev'] != '' && $_POST['rev'] != 'HEAD')
                         header('location: '.$this->UrlToSvn.'/r'.$_POST['rev'].$path);
                     elseif ($path == '')
                         header('location: '.$this->UrlToSvn);
@@ -162,7 +162,7 @@ class View {
                     $rev = substr(@$this->page[$base],1,strlen(@$this->page[$base]));
                     $base ++;
                 }
-                else $rev = 0;
+                else $rev = 'HEAD';
                 $info = svnsurf::info($ar_rep[$this->dbname].$this->view->GetFolders($base,$this->page),$rev);
 
                 if ($info['kind'] == 'dir') //if is a file view it, if is a folder explore it
