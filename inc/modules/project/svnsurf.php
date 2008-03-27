@@ -57,9 +57,9 @@ class svnsurf {
         $return = "";
 
         if ($rev != '')
-            $cmd = "svn cat -r $rev ".$path;
+            $cmd = 'svn cat -r '.$rev.' '.$path.'@'.$rev;
         else
-            $cmd ="svn cat ".$path;
+            $cmd = 'svn cat '.$path;
 
         return cmdlaunch($cmd);
     }
