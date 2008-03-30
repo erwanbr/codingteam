@@ -90,11 +90,11 @@ class svn{
         $return .= '&nbsp;<input type="submit" class="submit" value="'._('Submit').'" /></div></form>';
         return $return;
     }
-    function GetRevLink($rev,$info,$path,$UrlToSvn){
+    function GetRevLink($rev, $info,$path,$UrlToSvn){
         $return = '';
 
-        if (($rev != 0 && $rev != 'HEAD' && $rev <= $info['LastModRev']))
-            $return .= '<div><a href="'.$UrlToSvn.'/diff/'.($info['LastModRev']-1).'/'.$rev.''.$path.'">'._('Last change').'</a></div>';
+        if ($rev != 'HEAD')
+            $return .= '<div><a href="'.$UrlToSvn.'/diff/'.($info['LastModRev']-1).'/'.$info['revision'].''.$path.'">'._('Last change').'</a></div>';
         else
             $return .= '<div><a href="'.$UrlToSvn.'/diff/'.($info['LastModRev']-1).$path.'">'._('Last change').'</a></div>';
 
@@ -133,7 +133,7 @@ class svn{
             $return .= '</tr>';
             $return .= '<tr style="background-color : #EBf0f0">';
                 $return .= '<td valign="top">'._('Log:').'</td>';
-                $return .= '<td>'.nl2br($log['msg']).'</td>';
+                $return .= '<td>'.nl2br(htmlspecialchars($log['msg'])).'</td>';
             $return .= '</tr>';
         $return .= '</table> <br/>';
         }
@@ -195,9 +195,10 @@ class svn{
         require($basedir.'/inc/libs/geshi.php');
 
         $file = svnsurf::viewfile($svnUrl.$this->GetFolders($base,$parents->page),$rev);
-        $info = svnsurf::info($svnUrl.$this->GetFolders($base,$parents->page));
-        if ($rev != 0 && $rev != 'HEAD' && $rev >= $info['LastModRev']) // if isn't last rev
-        $info_rev = svnsurf::info($svnUrl.$this->GetFolders($base,$parents->page),$rev);
+        $info = svnsurf::info($svnUrl.$this->GetFolders($base,$parents->page),$rev);
+       /* echo $info['LastModRev'].$rev;
+        if ($rev != 'HEAD' && $rev >= $info['LastModRev']) // if isn't last rev
+            $info_rev = svnsurf::info($svnUrl.$this->GetFolders($base,$parents->page),$rev);*/
         $bin = svnsurf::is_binary($svnUrl.$this->GetFolders($base,$parents->page),$rev);
         $lang = GeSHI::get_language_name_from_extension(mb_substr(mb_strrchr($this->GetFolders($base,$parents->page), '.'), 1));
         $geshi = new GeSHi($file, $lang);
@@ -212,10 +213,7 @@ class svn{
 
         /// Lien revision
         if (!$bin){
-            if (isset($info_rev)) // If it isn't the last rev
-                $return .= $this->GetRevLink($rev, $info_rev, $this->GetFolders($base,$parents->page), $parents->UrlToSvn);
-            else
-                $return .= $this->GetRevLink($rev, $info, $this->GetFolders($base,$parents->page), $parents->UrlToSvn);
+            $return .= $this->GetRevLink($rev, $info, $this->GetFolders($base,$parents->page), $parents->UrlToSvn);
         }
 
         $return .=  '<div class="code">';
@@ -224,7 +222,7 @@ class svn{
         $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
         $geshi->set_tab_width(4);
 
-        if ($file==false)
+        if ($file===false)
             $return .=  '<strong>'._('Error: The SVN module cannot found this revision.').'</strong>';
         else{
             if ($bin)
@@ -237,22 +235,26 @@ class svn{
         return $return;
     }
     function diff($base, $old, $new, $svnUrl, $parents){
-        //$return .=  ($subdir."...");
-        $diff = svnsurf::difffile($svnUrl.$this->GetFolders($base,$parents->page),$old,$new);
+        $folder = $this->GetFolders($base,$parents->page);
+        $diff = svnsurf::difffile($svnUrl.$folder,$old,$new);
 
         /////////////////////////////////////////
         // Input for change revision
         $return .= $this->GetRevForm(array('old'=>$old,'new'=>$new));
         //////////////////////////////////////////
 
-
         foreach ($diff as $file){
             $url = $parents->UrlToSvn; //base link
 
             $return .=  '<h3 style="text-align:center">';
-            $tree = explode('/',$file['File']);
+
+            $tree = explode('/',$folder.'/'.$file['File']);
+            unset($tree[0]);
+            $count = count($tree);
+            if ($file['File'] == $tree[$count-1]) unset ($tree[$count],$count);
             $i=1;
 
+            $return .=  '<a href="'.$url.'">/'.$parents->name.'</a>';
             foreach ($tree as $level){
                 $url.= '/'.$level;
                 $return .=  '<a href="'.$url.'">/'.$level.'</a>';
@@ -331,7 +333,7 @@ class svn{
                 $return .= '<td><a href="'.$parents->UrlToSvn.'/r'.$element['revision'].$folders.'">'.$element['revision'].'</a></td>';
                 $return .= '<td>'.$element['author'].'</td>';
                 $return .= '<td>'.i18nDate($element['date'],$parents->lang).'</td>';
-                $return .= '<td>'.nl2br($element['msg']).'</td>';
+                $return .= '<td>'.nl2br(htmlspecialchars($element['msg'])).'</td>';
 
                 $return .= '</tr>';
                 $i++;

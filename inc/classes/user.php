@@ -21,7 +21,7 @@
 class User {
     protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $level, $lang;
     private $password, $keyid, $db;
-    
+
     function __construct($db)
     {
         $this->db = $db;
@@ -32,7 +32,7 @@ class User {
         return count($this->db->select('users', FALSE));
     }
 
-    function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar, $signature,
+    function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar,
     $level, $hash, $lang)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
@@ -56,7 +56,7 @@ class User {
             return TRUE;
         else
         {
-            $req = $this->db->select('users', array($where => $id), '*', 'LIMIT 1');            
+            $req = $this->db->select('users', array($where => $id), '*', 'LIMIT 1');
             if (count($req) == 1)
             {
                 $user = $req[0];
@@ -74,7 +74,7 @@ class User {
 
                 $this->password = $user['password'];
                 $this->keyid = $user['keyid'];
-            
+
                 $this->loaded = TRUE;
                 return TRUE;
             }

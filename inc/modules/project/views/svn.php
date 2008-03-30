@@ -65,8 +65,9 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
+        //print_r ($this->page);
         foreach($this->page as $folder)
-            $this->URI .= '/'.$folder;
+            if (mb_strlen($folder)!=0) $this->URI .= '/'.$folder;
         $this->UrlToSvn = substr($this->URI,0,stripos($this->URI,'/svn')+4);
         $this->UrlPastSvn = substr($this->URI,stripos($this->URI,'/svn')+4,strlen($this->URI));
 
@@ -101,7 +102,7 @@ class View {
 
                     $header = 'Location: '.$baseurl.substr($this->UrlToSvn,1,strlen($this->UrlToSvn)).'/diff/';
                     if (!($_POST['old'] == '' || $_POST['old'] == 'PREV')) $header .= $_POST['old'].'/';
-                    if (!($_POST['new'] == '' || $_POST['new'] == 'PREV')) $header .= $_POST['new'].'/';
+                    if (!($_POST['new'] == '' || $_POST['new'] == 'HEAD')) $header .= $_POST['new'].'/';
                     if ($path != '') header($header.$path); // if he don't have path ... delete the last /
                     else header(substr($header,0,strlen($header)-1));
                     break;

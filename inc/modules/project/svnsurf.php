@@ -22,7 +22,6 @@
 
 function cmdlaunch($cmd)
 {
-//echo $cmd.'<br/>';
     $output = array();
     $err = false;
 
@@ -152,7 +151,7 @@ class svnsurf {
         $return = array();
 
         if ($rev != '')
-            $cmd= cmdlaunch("svn info --xml -r $rev ".$file);
+            $cmd= cmdlaunch("svn info --xml -r $rev ".$file."@$rev");
         else
             $cmd= cmdlaunch("svn info --xml ".$file);
 
