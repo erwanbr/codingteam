@@ -28,7 +28,7 @@ class News {
 
     function getGlobalLastNews()
     {
-        return $this->ct_db->select('projects_news', FALSE, 'id, projectid, link, title, authorid, datetime', 'ORDER BY id DESC LIMIT 5');
+        return $this->ct_db->select('projects_news', FALSE, 'id, projectid, link, title, authorid, datetime', 'ORDER BY id DESC LIMIT 4');
     }
 
     function addNews($projectid, $array)
@@ -37,6 +37,7 @@ class News {
                                                            'link' => $array['link'],
                                                            'title' => $array['title'],
                                                            'text' => $array['text'],
+                                                           'allow_nl2br' => $array['allow_nl2br'],
                                                            'authorid' => $array['authorid'],
                                                            'datetime' => $array['datetime']
                                                           ));
@@ -65,6 +66,7 @@ class News {
                 $this->link = $req[0]['link'];
                 $this->title = $req[0]['title'];
                 $this->text = $req[0]['text'];
+                $this->allow_nl2br = $req[0]['allow_nl2br'];
                 $this->authorid = $req[0]['authorid'];
                 $this->datetime = $req[0]['datetime'];
                 $this->nbseen = $req[0]['nbseen'];
@@ -141,6 +143,18 @@ class News {
     {
         $this->updateField('text', $text);
         $this->text = $text;
+    }
+
+    function getAllownl2br()
+    {
+        if ($this->loaded)
+            return $this->allow_nl2br;
+    }
+
+    function setAllownl2br($allow_nl2br)
+    {
+        $this->updateField('allow_nl2br', $allow_nl2br);
+        $this->allow_nl2br = $allow_nl2br;
     }
 
     function getAuthorid()

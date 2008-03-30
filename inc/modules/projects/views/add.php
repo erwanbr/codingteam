@@ -123,7 +123,12 @@ class View {
                 if ($key != 'translations' && $key != 'language' && $key != 'platform-desc' && !is_scalar($value))
                     exit('Error.');
 
-            $projects = getClass('projects.projects', $this->ct_db, FALSE);
+            $projects = getClass('projects.projects', $this->ct_db);
+
+            if (isset($_POST['allow_nl2br']))
+                $allow_nl2br = TRUE;
+            else
+                $allow_nl2br = FALSE;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))
@@ -285,7 +290,7 @@ class View {
                     else
                     {
                         $user = getUser($_SESSION['id'], $this->ct_db);
-                        $this->svnadmin = getClass('project.svnadmin', strtolower($this->form_dbname), FALSE);
+                        $this->svnadmin = getClass('project.svnadmin', strtolower($this->form_dbname));
                         if ($this->svnadmin->createRepository())
                             $this->svnadmin->addUser($user->getNickname(), $user->getPassword());
     
@@ -304,6 +309,7 @@ class View {
                                                 'category' => $this->form_category,
                                                 'license' => $this->form_license,
                                                 'text' => $this->form_text,
+                                                'allow_nl2br' => $allow_nl2br,
                                                 'oneline' => $this->form_oneline,
                                                 'date' => date('Y-m-d H:i:s'),
                                                 'userid' => $_SESSION['id'],
@@ -328,6 +334,7 @@ class View {
                     $this->project->setCategory($this->form_category);
                     $this->project->setLicense($this->form_license);
                     $this->project->setText($this->form_text);
+                    $this->project->setAllownl2br($allow_nl2br);
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
@@ -426,7 +433,7 @@ class View {
             <h3 style="margin-top: 20px;">Technical informations</h3>
             <p style="margin: 15px;">
             <strong>'._('Tags (separated by a space):').'</strong><br />
-                <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" maxlength="50" value="';
+                <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" value="';
             if (!empty($this->form_tags))
                 $this->maincontent .= htmlspecialchars($this->form_tags);
             elseif (isset($this->project_tags))

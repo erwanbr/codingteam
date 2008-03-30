@@ -35,7 +35,8 @@ class Menu {
 
     function ToolbarMenu()
     {
-
+        $this->toolbarmenu .= '<a href="projects/browse">'._('Browse all projects').'</a> -
+                               <a href="projects/add">'._('Add your project').'</a>';
         return $this->toolbarmenu;
     }
 

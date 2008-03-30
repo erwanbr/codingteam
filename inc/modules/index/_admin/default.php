@@ -54,6 +54,11 @@ class View {
         {
             global $basedir;
 
+            if (isset($_POST['allow_nl2br']))
+                $allow_nl2br = TRUE;
+            else
+                $allow_nl2br = FALSE;
+
             // Others variables
             $user = getUser($_SESSION['id'], $this->ct_db);
             $this->form_nickname = $user->getNickname();
@@ -81,9 +86,8 @@ class View {
                     $this->form_previsualise = $this->form_text;
                 else
                 {
-                    require($basedir.'/inc/classes/texts.php');    
-                    $texts = new Texts($this->ct_db);
-                    $texts->update('default', $this->form_title, $this->form_text, $this->form_nickname, $this->form_date);
+                    $texts = getClass('texts', $this->ct_db);
+                    $texts->update('default', $this->form_title, $this->form_text, $allow_nl2br, $this->form_nickname, $this->form_date);
     
                     $this->form_finalize = sprintf(_('<strong>%s</strong> has been updated.'), $this->form_title);
                 }
@@ -95,11 +99,8 @@ class View {
     {
         global $basedir;
 
-        require_once($basedir.'/inc/classes/textview.php');    
-        $textview = new TextView();
-
-        require_once($basedir.'/inc/classes/texts.php');    
-        $texts = new Texts($this->ct_db);
+        $textview = getClass('textview');
+        $texts = getClass('texts', $this->ct_db);
 
         $txtval = $texts->get('default');
 
@@ -115,6 +116,7 @@ class View {
 
     
         $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">
+        <p>
               <input type="hidden" name="adminmodule" value="index" />
               <input type="hidden" name="formid" value="about" />
       

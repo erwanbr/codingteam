@@ -63,7 +63,7 @@ class View {
             {
                 $this->projects->updateField('is_valid', TRUE);
 
-                $this->svnadmin = getClass('project.svnadmin', strtolower($dbname), FALSE);
+                $this->svnadmin = getClass('project.svnadmin', strtolower($dbname));
                 if ($this->svnadmin->createRepository())
                     $this->svnadmin->addUser($user->getNickname(), $user->getPassword());
             }
@@ -103,22 +103,19 @@ class View {
                 $website = htmlspecialchars($list[$i]['website']);
                 $user = getUser($list[$i]['userid'], $this->ct_db);
                 $nick = $user->getNickname();
-                $textview = getClass('textview', $this->ct_db);
-                $text = $textview->prepare(map_str($list[$i]['text'], 250));
                 
                 $this->maincontent .= '<tr>
                 <td style="background: #f0f0f0;">'.$name.' ('.$dbname.')</td>
                 <td style="background: #f0f0f0;"><a href="'.$website.'">'._('Go to the website').'</a></td>
                 <td style="background: #f0f0f0;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-                <td style="background: #f0f0f0;">'.$list[$i]['date'].'</td>
+                <td style="background: #f0f0f0;" class="center">'.i18nDate($list[$i]['date'], $this->lang).'</td>
                 </tr>
                 <tr>
-                <td style="border-bottom:4px #8e8e8e solid;" colspan="4">'.$text.'
-                <div style="text-align: right">
+                <td style="border-bottom:4px #8e8e8e solid;text-align: right"" colspan="4">
                     <a href="projects/delete/'.$list[$i]['dbname'].'">'._('Delete').'</a> -
-                    <a href="projects/add/'.$list[$i]['dbname'].'">'._('Edit').'</a> -
+                    <a href="projects/add/'.$list[$i]['dbname'].'">'._('View and edit').'</a> -
                     <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'._('Validate').'</strong></a>
-                </div></td>
+                </td>
                 </tr>';
                 $i ++;
             }

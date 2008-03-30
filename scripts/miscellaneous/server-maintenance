@@ -18,4 +18,15 @@
 #
 # ***** END LICENSE BLOCK *****
 
+BASEURL='http://127.0.0.1/svn'
+BASEDIR=`pwd`
+
 /etc/init.d/apache2 restart
+
+for repository in $(ls ../../public/svn) ; do
+  if [ ! $repository == '_apache' -a ! $repository == '_authz' -a ! $repository == 'commits.log' ] ; then
+
+    cd $BASEDIR/../../public/www-website
+    svn export $BASEURL/$repository/www-website --ignore-externals --force $repository
+  fi
+done

@@ -407,7 +407,7 @@ class GeSHi {
      * NOTE: no longer used
      * @var string
      */
-    var $encoding = 'ISO-8859-1';
+    var $encoding = 'utf-8';
 
     /**
      * Should keywords be linked?
@@ -2437,7 +2437,8 @@ class GeSHi {
                     $attr_string .= $key . '="' . implode(' ', $attr) . '" ';
                 }
                 $attr_string = substr($attr_string, 0, -1);
-                $parsed_code .= "<li$attr_string>$start<pre>$line</pre>$end</li>$ls";
+                //$parsed_code .= "<li$attr_string>$start<pre>$line</pre>$end</li>$ls";
+                $parsed_code .= "<li$attr_string><pre>$line</pre></li>$ls";
                 $attrs = array();
             }
         }

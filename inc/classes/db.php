@@ -76,7 +76,7 @@ class Database
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
 
             if($rs->execute($paramArray))
-                return $rs->fetchAll();
+                return $rs->fetchAll(PDO::FETCH_ASSOC);
             $err = $rs->errorInfo();
             $this->error->displayError('An error occured.<br />'.$err[2], 1);
         }
@@ -106,7 +106,7 @@ class Database
 
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
             if($rs->execute($paramArray))
-                return $rs->fetchAll();
+                return $rs->fetchAll(PDO::FETCH_ASSOC);
             $err = $rs->errorInfo();
             $this->error->displayError('An error occured.<br />'.$err[2], 1);
         }
@@ -123,16 +123,14 @@ class Database
         try
         {
             $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
-            for ($i=0; $i < count($data); $i++) {
+            for ($i=0; $i < count($data); $i++)
+            {
                 $query .= '?';
                 if ($i != count($data)-1)
                     $query .= ', ';
             }
             $query .=')';
             $rs = $this->dbclass->prepare($query);
-
-            foreach (array_values($data) as $key => $value)
-                $key = $this->dbclass->quote($value);
 
             if($rs->execute(array_values($data)))
                 return $this->dbclass->lastInsertId();
@@ -155,21 +153,23 @@ class Database
         try
         {
             $sql_query = "UPDATE `".$table."` SET ";
-            $i = 0;
+
             $new_values = array();
+            $i = 0;
             foreach ($data as $key => $value)
             {
-                $new_values[] = " `".$key."` = :".$key." ";
-                $i++;
+                $sql_query .= '`'.$key.'` = ?';
+                if ($i != count($data)-1)
+                    $sql_query .= ', ';
+                $i ++;
             }
-            $new_values = implode(',', $new_values);
-            $sql_query = $sql_query.$new_values;
+            $sql_query .= implode(',', $new_values);
 
             $sql = array();
             $paramArray = array();
             if(is_array($where))
             {
-                $sql_query .= 'WHERE ';
+                $sql_query .= ' WHERE ';
                 foreach($where as $key => $value)
                 {
                     $sql[] = '`'.$key.'`= '.$this->dbclass->quote($value);
@@ -177,16 +177,11 @@ class Database
                 }
             }
 
-            $sql_query = $sql_query.(count($paramArray) ? ' '.join(' AND ', $sql) : '');
+            $sql_query .= (count($paramArray) ? ' '.join(' AND ', $sql) : '');
             $rs = $this->dbclass->prepare($sql_query);
 
-            foreach ($data as $key => $value)
-            {
-                $rs->bindParam(':'.$key, $value);
-            }
-
-            if($rs->execute())
-                return $rs->fetchAll();
+            if($rs->execute(array_values($data)))
+                return TRUE;
         }
         catch (PDOException $e)
         {

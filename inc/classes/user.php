@@ -19,7 +19,7 @@
 # ***** END LICENSE BLOCK *****
 
 class User {
-    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $signature, $level, $lang;
+    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $level, $lang;
     private $password, $keyid, $db;
     
     function __construct($db)
@@ -44,7 +44,6 @@ class User {
                                                 'jid' => $jabberid,
                                                 'url' => $website,
                                                 'avatar' => $avatar,
-                                                'signature' => $signature,
                                                 'level' => $level,
                                                 'keyid' => $hash,
                                                 'lang' => $lang
@@ -70,7 +69,6 @@ class User {
                 $this->jid = $user['jid'];
                 $this->url = $user['url'];
                 $this->avatar = $user['avatar'];
-                $this->signature = $user['signature'];
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
 
@@ -103,10 +101,22 @@ class User {
             return $this->id;
     }
 
+    function setId($id)
+    {
+        $this->updateField('id', $id);
+        $this->id = $id;
+    }
+
     function getNickname()
     {
         if ($this->loaded)
             return $this->nickname;
+    }
+
+    function setNickname($nickname)
+    {
+        $this->updateField('nickname', $nickname);
+        $this->nickname = $nickname;
     }
 
     function getSurname()
@@ -115,10 +125,22 @@ class User {
             return $this->surname;
     }
 
+    function setSurname($surname)
+    {
+        $this->updateField('surname', $surname);
+        $this->surname = $surname;
+    }
+
     function getName()
     {
         if ($this->loaded)
             return $this->name;
+    }
+
+    function setName($name)
+    {
+        $this->updateField('name', $name);
+        $this->name = $name;
     }
 
     function getDate()
@@ -127,10 +149,22 @@ class User {
             return $this->date;
     }
 
+    function setDate($date)
+    {
+        $this->updateField('date', $date);
+        $this->date = $date;
+    }
+
     function getEmail()
     {
         if ($this->loaded)
             return $this->email;
+    }
+
+    function setEmail($email)
+    {
+        $this->updateField('email', $email);
+        $this->email = $email;
     }
 
     function getJid()
@@ -139,10 +173,22 @@ class User {
             return $this->jid;
     }
 
+    function setJid($jid)
+    {
+        $this->updateField('jid', $jid);
+        $this->jid = $jid;
+    }
+
     function getUrl()
     {
         if ($this->loaded)
             return $this->url;
+    }
+
+    function setUrl($url)
+    {
+        $this->updateField('url', $url);
+        $this->url = $url;
     }
 
     function getAvatar()
@@ -151,10 +197,10 @@ class User {
             return $this->avatar;
     }
 
-    function getSignature()
+    function setAvatar($avatar)
     {
-        if ($this->loaded)
-            return $this->signature;
+        $this->updateField('avatar', $avatar);
+        $this->avatar = $avatar;
     }
 
     function getLevel()
@@ -163,10 +209,22 @@ class User {
             return $this->level;
     }
 
+    function setLevel($level)
+    {
+        $this->updateField('level', $level);
+        $this->level = $level;
+    }
+
     function getLang()
     {
         if ($this->loaded)
             return $this->lang;
+    }
+
+    function setLang($lang)
+    {
+        $this->updateField('lang', $lang);
+        $this->lang = $lang;
     }
 
     function getPassword()
@@ -175,10 +233,22 @@ class User {
             return $this->password;
     }
 
+    function setPassword($password)
+    {
+        $this->updateField('password', $password);
+        $this->password = $password;
+    }
+
     function getKeyid()
     {
         if ($this->loaded)
             return $this->keyid;
+    }
+
+    function setKeyid($keyid)
+    {
+        $this->updateField('keyid', $keyid);
+        $this->keyid = $keyid;
     }
 }
 ?>

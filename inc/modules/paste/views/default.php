@@ -78,7 +78,6 @@ class View {
         $rss_array['title'] = _('Notepad');
         $rss_array['link'] = $baseurl.'paste';
         $rss_array['description'] = _('Lastest pastes in the notepad.');
-        $rss_array['content'] = '';
 
         $list = $this->paste->getLastPaste(5);
 
@@ -119,15 +118,12 @@ class View {
                     $nick = htmlspecialchars($user->getNickname());
                 }
 
-                $rss_array['content'] .= '
-                <item>
-                  <title>'.htmlspecialchars($list[$i]['title']).'</title>
-                  <pubDate>'.$rfcdate.'</pubDate>
-                  <guid>'.$baseurl.'paste/show/'.$list[$i]['id'].'</guid>
-                  <link>'.$baseurl.'paste/show/'.$list[$i]['id'].'</link>
-                  <description>'.htmlspecialchars($code).'</description>
-                  <dc:creator>'.$nick.'</dc:creator>
-                </item>';
+                $rss_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['title']);
+                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
+                $rss_array['threads'][$i]['guid'] = $baseurl.'paste/show/'.$list[$i]['id'];
+                $rss_array['threads'][$i]['link'] = $baseurl.'paste/show/'.$list[$i]['id'];
+                $rss_array['threads'][$i]['dc:creator'] = $nick;
+                $rss_array['threads'][$i]['description'] = htmlspecialchars($code);
             }
         }
 

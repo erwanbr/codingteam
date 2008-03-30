@@ -62,7 +62,7 @@ class CodingTeam
 
         // Remove empty data
         foreach ($pagetag as $key => $value)
-            if (empty($value))
+            if (empty($value) || $value != 0)
                 unset($pagetag[$key]);
 
         // Redirect if no request

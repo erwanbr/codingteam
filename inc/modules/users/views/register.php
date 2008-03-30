@@ -83,9 +83,8 @@ class View {
 
             if (!$this->form_error)
                 $this->form_step = 1;
-
         }
-        elseif (count($_POST) == 11)
+        elseif (count($_POST) == 10)
         {
             $this->form_step = 1;        
             
@@ -97,7 +96,6 @@ class View {
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
-            $this->form_signature = $this->ct_db->cleanentry($_POST['signature'], FALSE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
 
             // Check if lang prefs is correct
@@ -186,8 +184,8 @@ class View {
                     $level = 'member';    
 
                 if ($user->addUser($this->form_nickname, $this->form_password1, $this->form_surname, $this->form_name,
-                $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar,
-                $this->form_signature, $level, $hash, $this->form_lang))
+                $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar, $level, $hash,
+                $this->form_lang))
                 {
                     // Send mail
                     $text = sprintf(_('Welcome on CodingTeam, %s!'."\n".'Remember your password is `%s`.'),
@@ -230,8 +228,7 @@ class View {
                         '.$page['text'].'
                       <br /><br /><span style="font-style: italic;">'._('Last modification:').' '.i18nDate($page['date'], $this->lang).'</span>
                       </div>
-                      <p><input type="checkbox" name="tou" value="yes" checked="checked" disabled="disabled" />
-                        '._('I have read and I accept this Term of use.').'</p>';
+                      <p style="font-weight: bold;">'._('» I have read and I accept this Term of use.').'</p>';
         }
         elseif ($this->form_step == 1)
         {
@@ -293,13 +290,7 @@ class View {
                 else
                     $this->maincontent .= '<option value="'.$value.'">'.$i18n[$value].'</option>';
             $this->maincontent .= '</select>
-                </p></div>
-                <div style="position: relative; width: 600px;"><h3>'._('Signature').'</h3><p>
-                    <strong>'._('This signature will be added after all your messages.').'</strong><br />
-                <textarea name="signature" rows="5" cols="70" style="width: 600px;height: 90px;">';
-            if (!empty($this->form_signature))
-                $this->maincontent .= htmlspecialchars($this->form_signature);
-            $this->maincontent .= '</textarea></p></div>';
+                </p></div>';
         }
 
         $this->maincontent .= '<p><br /><br /><input class="submit" style="width:200px;" type="submit" value="'._('Register a new account').'" /></p></form>';

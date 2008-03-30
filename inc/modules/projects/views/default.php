@@ -51,7 +51,6 @@ class View {
         $rss_array['title'] = _('Projects');
         $rss_array['link'] = $baseurl.'projects';
         $rss_array['description'] = _('Lastest projects registered.');
-        $rss_array['content'] = '';
 
         $projects = getClass('projects.projects', $this->ct_db);
         $list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
@@ -71,15 +70,12 @@ class View {
                 $user = getUser($list[$i]['userid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $rss_array['content'] .= '
-                <item>
-                  <title>'.htmlspecialchars($list[$i]['name']).'</title>
-                  <pubDate>'.$rfcdate.'</pubDate>
-                  <guid>'.$baseurl.'project/'.$list[$i]['dbname'].'</guid>
-                  <link>'.$baseurl.'project/'.$list[$i]['dbname'].'</link>
-                  <description>'.htmlspecialchars($text).'</description>
-                  <dc:creator>'.$nick.'</dc:creator>
-                </item>';
+                $rss_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['name']);
+                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
+                $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$list[$i]['dbname'];
+                $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$list[$i]['dbname'];
+                $rss_array['threads'][$i]['dc:creator'] = $nick;
+                $rss_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
         }
 

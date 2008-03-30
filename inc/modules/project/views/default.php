@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
         
         // Cache activation
-        $this->is_cachable = FALSE;
+        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -45,12 +45,17 @@ class View {
             exit(); 
         }
 
-        if (!ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if ($this->page[1] == 'api' && !empty($this->page[2]))
+            $project_to_show = $this->page[3];
+        else
+            $project_to_show = $this->page[2];
+
+        if (!ereg("^[0-9a-z_-]+$", $project_to_show))
             exit('Error.');
 
         // Load project informations
         $this->project = getClass('projects.projects', $this->ct_db);
-        $projects = $this->project->load($this->page[2], 'dbname');
+        $projects = $this->project->load($project_to_show, 'dbname');
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
 
@@ -64,6 +69,7 @@ class View {
         $this->logo = htmlspecialchars($this->project->getLogo());
         $this->tags = htmlspecialchars($this->project->getTags());
         $this->text = $this->project->getText();
+        $this->allow_nl2br = $this->project->getAllownl2br();
         $this->userid = $this->project->getUserid();
         $this->date = $this->project->getDate();
         $this->category = $this->project->getCategory();
@@ -99,6 +105,71 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
+    }
+
+    function showAPI()
+    {
+        $return = array();
+
+        $available_status = array('planned' => _('Planned'),
+                                  'development' => _('Development'),
+                                  'testing' => _('Testing'),
+                                  'alpha' => _('Alpha'),
+                                  'beta' => _('Beta'),
+                                  'stable' => _('Stable'),
+                                  'abandonned' => _('Abandonned')
+                                 );
+
+        $version_stable = $this->project_versions->getLastVersion($this->id, 'stable');
+        $version_overall = $this->project_versions->getLastVersion($this->id);
+
+        $administrators_list = array(0 => $this->username);
+        $developers_list = array(0 => $this->username);
+        $admins = $this->project_admins->getAdmins($this->id, 'project');
+
+        for ($i=1; $i<=sizeof($admins); $i++)
+        {
+            $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
+            $nick = htmlspecialchars($onenewadmin->getNickname());
+            
+            array_push($administrators_list, $nick);
+
+            if ($admins[$i - 1]['role'] == 'projectleader' OR $admins[$i - 1]['role'] == 'developer')
+                array_push($developers_list, $nick);
+        }
+
+        list($date, $hours) = split(' ', $this->date);
+        list($year, $month, $day) = split('-',$date);
+        list($hour, $min, $sec) = split(':',$hours);
+        $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year)); 
+
+        $val = explode(' ', $this->date);
+        $date = explode('-', $val[0]);
+        $time = explode(':', $val[1]);
+        $epochdate = mktime($time[0], $time[1], $time[2], $date[1], $date[2], $date[0]);
+
+        $textview = getClass('textview');
+
+        $return['unixname'] = $this->dbname;
+        $return['title'] = $this->name;
+        if ($version_stable)
+            $return['state'] = array('attribute' => array('common' => $version_stable[0]['status']),
+                                     'label' => $available_status[$version_stable[0]['status']]);
+        elseif ($version_overall)
+            $return['state'] = array('attribute' => array('common' => $version_overall[0]['status']),
+                                     'label' => $available_status[$version_overall[0]['status']]);
+        $return['download'] = $this->downloads;
+
+        $return['administrators'] = array('parent' => $administrators_list);
+        $return['developers'] = array('parent' => $developers_list);
+
+        $return['date-rfc'] = $rfcdate;
+        $return['date'] = $this->date;
+        $return['date-epoch'] = $epochdate;
+        
+        $return['description'] = $textview->prepare($this->text, $this->allow_nl2br);
+
+        return $return;
     }
 
     function showRSS()
@@ -193,7 +264,22 @@ class View {
         <ul>
         <li>'._('Project initiator: ').'<a href="users/show/'.$this->username.'"><strong>'.$this->username.'</strong></a></li>
         <li>'._('Added: ').'<strong>'.i18nDate($this->date, $this->lang).'</strong></li>
-        <li>'._('Category: ').'<a href="projects/browse/category/'.$this->category.'"><strong>'.$this->datas_category[$this->category].'</strong></a></li>
+        <li>'._('Category: ');
+
+        $catarray = explode('-', $this->category);
+        for ($j=0; $j<count($catarray); $j++)
+        {
+            if ($j == 0)
+                $cat = $catarray[$j];
+            else
+                $cat = $catarray[0].'-'.$catarray[$j];
+
+            $this->maincontent .= '<a href="projects/browse/category/'.$cat.'"><strong>'.$this->datas_category[$cat].'</strong></a>';
+            if ($this->category == $catarray[0].'-'.$catarray[$j + 1])
+                $this->maincontent .= ' » ';
+        }
+        
+        $this->maincontent .= '</li>
         <li>'._('License: ').'<a href="projects/browse/license/'.$this->license.'"><strong>'.$this->datas_license[$this->license].'</strong></a></li>
         <li>'._('Overall downloads number: ').'<strong>'.$this->downloads.'</strong></li>
         </ul>
@@ -392,8 +478,8 @@ class View {
                 <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'._('Add this admin').'" /></p></form></div>';
             }
 
-        $textview = getClass('textview', $this->ct_db);
-        $this->maincontent .= '<h2>'._('Description of the project').'</h2>'.$textview->prepare($this->text);
+        $textview = getClass('textview');
+        $this->maincontent .= '<h2>'._('Description of the project').'</h2>'.$textview->prepare($this->text, $this->allow_nl2br);
 
         return $this->maincontent;
     }

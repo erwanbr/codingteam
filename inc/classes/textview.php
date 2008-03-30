@@ -31,21 +31,19 @@ class Textview {
 
         $view = "<script type='text/javascript' src='public/functions.js'></script>
                  <script type='text/javascript'>
-                    document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
-
+                    document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
         foreach ($language as $key_ => $value_)
             $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
-                  <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>";
-
-        $view .= "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(
-        _('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, strong, em, pre, span, div</em>');
+                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" checked=\"checked\" />&nbsp;"._('Allow automatic line breaks')."</label>
+                  <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>
+                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
         
         return $view;
     }
 
-    function prepare($txt)
+    function prepare($txt, $allow_nl2br=TRUE)
     {
         // Colorize code
         if (!function_exists('code_parse'))
@@ -87,11 +85,11 @@ class Textview {
         $txt = preg_replace_callback('#\<code>(.+?)\</code\>#si','code_parse', $txt);
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
-        // Removing unallowed makups, if found.
-        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li', 'h3', 'h4', 'p', 'strong', 'em', 'pre', 'span', 'div');
+        // Removing unallowed markups, if found.
+        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li',
+                              'h3', 'h4', 'p', 'strong', 'em', 'pre', 'span', 'div', 'sub', 'sup',
+                              'table', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td');
 
-        $txt = str_replace('<?', '&lt;?', $txt);
-        $txt = str_replace('?>', '?&gt;', $txt);
         preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);
         array_shift($all_tags);
         $slashes = $all_tags[0];
@@ -99,6 +97,11 @@ class Textview {
         foreach ($all_tags as $i => $tag)
             if (!in_array($tag, $allowed_tags))
                 $txt = preg_replace('!<(\s*'.$slashes[$i].'\s*'.$tag.'[^>]*)>!', '&lt;'.'$1'.'&gt;', $txt);
+
+        // Same work for attributes
+        //$allowed_attributes = array('href', 'style', 'class', 'id', 'title', 'alt', 'colspan', 'rowspan');
+        $all_attributes = "'\\s(onload|onunload|onchange|onsubmit|onreset|onselect|onblur|onfocus|onkeydown|onkeypress|onkeyup|onclick|ondblclick|onmousedown|onmousemove|onmouseover|onmouseout|onmouseup)=(\"|\')(.*?)(\"|\')'i";
+        $txt = preg_replace($all_attributes, '', $txt);
 
         // Smileys
         $txt = str_replace(' :()', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-22.png" alt=":()" />', $txt);
@@ -114,11 +117,14 @@ class Textview {
         $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
         $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
 
-        $txt = nl2br($txt);
-        $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />');
-        $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>');
-        $txt = str_replace($arr0, $arr1, $txt);
-        
+        if ($allow_nl2br)
+        {
+            $txt = nl2br($txt);
+            $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />');
+            $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>');
+            $txt = str_replace($arr0, $arr1, $txt);
+        }
+
         return $txt;
     }
 }

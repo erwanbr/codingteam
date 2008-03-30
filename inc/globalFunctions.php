@@ -73,7 +73,7 @@ function getUser($id, $db, $loadby=FALSE)
         return FALSE;
 }
 
-function getClass($class, $arg)
+function getClass($class, $arg=FALSE)
 {
     if (mb_strstr($class, '.'))
         $base = FALSE;
@@ -97,7 +97,10 @@ function getClass($class, $arg)
     {
         require_once($file);
         $classname = ucfirst($class);
-        $object = new $classname($arg);
+        if ($arg)
+            $object = new $classname($arg);
+        else
+            $object = new $classname();
         
         return $object;
     }
@@ -111,11 +114,10 @@ function getStaticPage($basedir, $db, $page)
 
     if ($txtval)
     {
-        require($basedir.'/inc/classes/textview.php');    
-        $textview = new Textview();
+        $textview = getClass('textview');
 
         return array( 'title' => htmlspecialchars($txtval['title']),
-                      'text' => $textview->prepare($txtval['text']),
+                      'text' => $textview->prepare($txtval['text'], $txtval['allow_nl2br']),
                       'date' => $txtval['date'],
                       'author' => $txtval['author']
                     );
@@ -221,5 +223,17 @@ function is_affiliation($user_id, $project_id, $db)
         }
     }
     return $result;
+}
+
+function deleteCacheVersion($pagetag, $type='xhtml')
+{
+    if (!in_array($type, array('xhtml', 'rss')))
+        exit('Error.');
+
+    global $basedir;
+    $file = $basedir.'/public/cache/'.$type.'/'.sha1(getURLbyTags($pagetag));
+
+    if (is_file($file))
+        unlink($file);
 }
 ?>

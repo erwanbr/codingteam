@@ -47,6 +47,7 @@ class Svnadmin {
         {
             mkdir($this->basedir.'/public/svn/'.$this->project, 0755);
             exec($this->command_svn.' '.$this->basedir.'/public/svn/'.$this->project);
+            exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
             file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
             
             return TRUE;

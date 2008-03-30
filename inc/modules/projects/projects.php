@@ -21,7 +21,8 @@
 class Projects {
     private $db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms, $languages, $translations,
-    $category, $license, $text, $date, $userid, $status, $validity, $paypal, $currency;
+    $category, $license, $text, $allow_nl2br, $oneline, $date, $userid, $validity, $paypal, $currency, $downloads ,
+    $versions;
 
     function __construct($db)
     {
@@ -51,8 +52,8 @@ class Projects {
 
     function getProjectsByTag($tag, $orderby, $page, $limit, $rule)
     {
-        $req0 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), 'id');
-        $req1 = $this->db->like('projects', array('tags' => $tag, 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        $req0 = $this->db->like('projects', array('tags' => $tag.' ', 'is_valid' => TRUE), 'id');
+        $req1 = $this->db->like('projects', array('tags' => $tag.' ', 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
     }
@@ -70,11 +71,16 @@ class Projects {
                 array_push($tags, $value);
         }
 
-        sort($tags);
-        
+        $newtags = array();
         foreach ($tags as $key => $value)
+            if (!empty($value))
+                array_push($newtags, $value);
+
+        sort($newtags);
+
+        foreach ($newtags as $key => $value)
         {
-            $number = $this->db->like('projects', array('tags' => $value, 'is_valid' => TRUE), 'tags');
+            $number = $this->db->like('projects', array('tags' => $value.' ', 'is_valid' => TRUE), 'tags');
             $tags_final[$value] = count($number);
         }
 
@@ -94,6 +100,7 @@ class Projects {
                                                    'category' => $project_array['category'],
                                                    'license' => $project_array['license'],
                                                    'text' => $project_array['text'],
+                                                   'allow_nl2br' => $project_array['allow_nl2br'],
                                                    'oneline' => $project_array['oneline'],
                                                    'date' => date('Y-m-d H:i:s'),
                                                    'userid' => $project_array['userid'],
@@ -130,6 +137,7 @@ class Projects {
                                        'category' => $req[$i]['category'],
                                        'license' => $req[$i]['license'],
                                        'text' => $req[$i]['text'],
+                                       'allow_nl2br' => $req[$i]['allow_nl2br'],
                                        'oneline' => $req[$i]['oneline'],
                                        'date' => $req[$i]['date'],
                                        'userid' => $req[$i]['userid'],
@@ -157,6 +165,16 @@ class Projects {
             return FALSE;
     }
 
+    function unload()
+    {
+        $this->loaded = FALSE;
+        
+        unset($this->id, $this->name, $this->dbname, $this->website, $this->logo, $this->tags, $platforms,
+              $this->languages, $this->translations, $this->category, $this->license, $this->text, $this->allow_nl2br,
+              $this->oneline, $this->date, $this->userid, $this->validity, $this->paypal, $this->currency,
+              $this->downloads, $this->versions);
+    }
+
     function load($project_id, $loadby='id')
     {
         if ($this->loaded)
@@ -179,6 +197,7 @@ class Projects {
                 $this->category = $req[0]['category'];
                 $this->license = $req[0]['license'];
                 $this->text = $req[0]['text'];
+                $this->allow_nl2br = $req[0]['allow_nl2br'];
                 $this->oneline = $req[0]['oneline'];
                 $this->date = $req[0]['date'];
                 $this->userid = $req[0]['userid'];
@@ -276,8 +295,13 @@ class Projects {
 
     function setTags($tags)
     {
-        $this->updateField('tags', $tags);
-        $this->tags = $tags;
+        if (mb_substr($tags, -1, 1) != ' ')
+            $newtags = $tags.' ';
+        else
+            $newtags = $tags;
+
+        $this->updateField('tags', $newtags);
+        $this->tags = $newtags;
     }
     
     function getPlatforms()
@@ -350,6 +374,18 @@ class Projects {
     {
         $this->updateField('text', $text);
         $this->text = $text;
+    }
+
+    function getAllownl2br()
+    {
+        if ($this->loaded)
+            return $this->allow_nl2br;
+    }
+
+    function setAllownl2br($allow_nl2br)
+    {
+        $this->updateField('allow_nl2br', $allow_nl2br);
+        $this->allow_nl2br = $allow_nl2br;
     }
 
     function getOneline()

@@ -4,6 +4,8 @@ Options -Indexes
 
 RewriteBase /
 
+RewriteRule ^project/(.*)/web(.*)$ public/www-website/$1$2 [QSA,L]
+
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/default\.css?$
 RewriteRule ^(.*)$ index.php [QSA,L]
@@ -11,4 +13,5 @@ RewriteRule ^(.*)$ index.php [QSA,L]
 php_flag magic_quotes_gpc Off
 php_flag magic_quotes_runtime Off
 php_flag magic_quotes_sybase Off
+php_flag session.use_trans_sid Off
 php_value docref_root http://www.php.net/

@@ -26,30 +26,34 @@ class Texts {
         $this->db = $db;
     }
 
-    function update ($page, $title, $text, $nickname, $date)
+    function update ($page, $title, $text, $allow_nl2br, $nickname, $date)
     {
         $idn = count($this->db->select('texts', array('page' => $page), 'page'));
-        if ($idn == 0)
-            $insert = $this->db->insert('texts', array('page' => $page,
-                                                       'title' => $title,
-                                                       'text' => $text,
-                                                       'date' => $date,
-                                                       'author' => $nickname,
-                                                      ));
+        if ($idn === 0)
+            $this->db->insert('texts', array('page' => $page,
+                                             'title' => $title,
+                                             'text' => $text,
+                                             'allow_nl2br' => $allow_nl2br,
+                                             'date' => $date,
+                                             'author' => $nickname,
+                                            ));
         else
-            $insert = $this->db->update('texts', array('title' => $title,
-                                                       'text' => $text,
-                                                       'date' => $date,
-                                                       'author' => $nickname,
-                                                      ), array('page' => $page));
+            $this->db->update('texts', array('title' => $title,
+                                             'text' => $text,
+                                             'allow_nl2br' => $allow_nl2br,
+                                             'date' => $date,
+                                             'author' => $nickname,
+                                            ), array('page' => $page));
+
     }
 
     function get ($page)
     {
-        $req = $this->db->select('texts', array('page' => $page), 'page, title, text, date, author');
+        $req = $this->db->select('texts', array('page' => $page), 'page, title, text, allow_nl2br, date, author');
         if (count($req) == 1) 
             return array('title' => $req[0]['title'],
                          'text' => $req[0]['text'],
+                         'allow_nl2br' => $req[0]['allow_nl2br'],
                          'date' => $req[0]['date'],
                          'author' => $req[0]['author']);
         else

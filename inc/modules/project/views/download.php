@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
         
         // Cache activation
-        $this->is_cachable = FALSE;
+        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -275,10 +275,6 @@ class View {
                     }
                 }
             }
-            else
-                exit('Error.');
-        else
-            exit('Error.');
     }
 
     function showPage()

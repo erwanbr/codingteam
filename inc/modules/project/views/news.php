@@ -110,6 +110,7 @@ class View {
                 $this->news_link = htmlspecialchars($this->project_news->getLink());
                 $this->news_title = htmlspecialchars($this->project_news->getTitle());
                 $this->news_text = $this->project_news->getText();
+                $this->allow_nl2br = $this->project_news->getAllownl2br();
                 $this->news_authorid = $this->project_news->getAuthorid();
                 $this->news_datetime = $this->project_news->getDatetime();
 
@@ -129,7 +130,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('%s News - %s'), $title, $this->name),
-                                'rss'         => '',
+                                'rss'         => 'project/'.$this->dbname.'/news',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -137,6 +138,40 @@ class View {
 
     function showRSS()
     {
+        global $baseurl;
+        $rss_array['title'] = sprintf(_('%s news'), $this->name);
+        $rss_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
+        $rss_array['description'] = sprintf(_('Lastest news for %s.'), $this->name);
+
+        $list = $this->project_news->getNews($this->id, 'LIMIT 5');
+
+        if ($list)
+        {
+            for ($i=0; $i<count($list); $i++)
+            {
+                list($date, $hours) = split(' ', $list[1][$i]['datetime']);
+                list($year, $month, $day) = split('-',$date);
+                list($hour, $min, $sec) = split(':',$hours);
+                $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year));
+
+                global $basedir;
+                require_once($basedir.'/inc/classes/textview.php');    
+                $textview = new Textview();
+                $text = $textview->prepare($list[1][$i]['text']);
+
+                $user = getUser($list[1][$i]['authorid'], $this->ct_db);
+                $nick = htmlspecialchars($user->getNickname());
+
+                $rss_array['threads'][$i]['title'] = htmlspecialchars($list[1][$i]['title']);
+                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
+                $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $rss_array['threads'][$i]['dc:creator'] = $nick;
+                $rss_array['threads'][$i]['description'] = htmlspecialchars($text);
+            }
+        }
+
+        return $rss_array;
     }
 
     function treatForms()
@@ -153,6 +188,11 @@ class View {
 
                     if (isset($_POST['title']) && isset($_POST['text']))
                     {
+                        if (isset($_POST['allow_nl2br']))
+                            $allow_nl2br = TRUE;
+                        else
+                            $allow_nl2br = FALSE;
+
                         $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                         $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
@@ -172,6 +212,7 @@ class View {
                         {
                             $this->project_news->setTitle($this->form_title);
                             $this->project_news->setText($this->form_text);
+                            $this->project_news->setAllownl2br($allow_nl2br);
                         
                             $lastid = $this->project_news->getId();
                         }
@@ -180,6 +221,7 @@ class View {
                             $lastid = $this->project_news->addNews($this->id, array('link' => $link,
                                                                                     'title' => $this->form_title,
                                                                                     'text' => $this->form_text,
+                                                                                    'allow_nl2br' => $allow_nl2br,
                                                                                     'authorid' => $_SESSION['id'],
                                                                                     'datetime' => date('Y-m-d H:i:s')));
                         }
@@ -259,7 +301,7 @@ class View {
             $user = getUser($this->news_authorid, $this->ct_db);
             $nick = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= $textview->prepare($this->news_text).
+            $this->maincontent .= $textview->prepare($this->news_text, $this->allow_nl2br).
             '<div style="text-align: right;margin-top: 10px;border-top: 1px #8e8e8e solid;margin-bottom: 10px;">';
 
             if ($this->ct_session->isLogged())
@@ -271,6 +313,8 @@ class View {
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
+            $this->maincontent .= '<a href="rss/project/'.$this->dbname.'/news" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>';
+
             if (is_numeric($this->page[4]))
                 $page = $this->page[4] - 1;
             else
@@ -298,7 +342,7 @@ class View {
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.$textview->prepare($news_list[1][$i]['text']).'</div>
+                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.$textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'</div>
                 <div style="font-style: italic;margin-bottom: 20px;">';
 
                 if ($this->ct_session->isLogged())

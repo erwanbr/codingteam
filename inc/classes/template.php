@@ -35,7 +35,7 @@ class Template {
         // Remove empty data
         $page = explode('/', $page);
         foreach ($page as $key => $value)
-            if (!empty($value))
+            if (!empty($value) || $value == 0)
                 $this->page[$key] = $value;
 
         // Prepare
@@ -57,15 +57,74 @@ class Template {
 
     function parseAPI ()
     {
-        require(dirname(__FILE__).'/api.php');
-        new API($this->page, $this->ct_db);
+        // Find the module who can generate the request
+        if ($this->page[2] == 'user') 
+            $mod = $this->basedir.'/inc/modules/users/views/show.php';
+        elseif ($this->page[2] == 'project') 
+            $mod = $this->basedir.'/inc/modules/project/views/default.php';
+        elseif ($this->page[2] == 'search') 
+            exit('Not implemented.');
+        else
+            exit('CodingTeam OpenForge API');
+
+        // Open the module view in the CodingTeam way
+        if (is_file($mod))
+        {
+            require($mod);
+            $view_api = new View($this->ct_session, $this->ct_db, $this->page,
+                                 $this->error, $this->langlist, $this->lang);
+            $openforge_array = $view_api->showAPI();
+
+            if (!is_array($openforge_array))
+                exit('CodingTeam OpenForge API');
+        }
+        else
+            exit('CodingTeam OpenForge API');
+
+        // Create the OpenForge document
+        Header("Content-Type: application/xml; charset=utf-8");
+        $xml = new DOMDocument('1.0', 'utf-8');
+        $openforge = $xml->createElement('openforge');
+        $xml->appendChild($openforge);
+
+        // Append the forge info
+        $forge = $openforge->appendChild($xml->createElement('forge'));
+        $forge->appendChild($xml->createElement('name', 'CodingTeam'));
+        $forge->appendChild($xml->createElement('url', $this->baseurl));
+        $forge->appendChild($xml->createElement('version', file_get_contents($this->basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('apiversion', 0.1));
+
+        // Append the results sended by the module
+        $project = $xml->createElement('project');
+
+        foreach ($openforge_array as $key => $value)
+        {
+            // If an array is returned, we generate attribute, childs and so many :)
+            if (is_array($value))
+            {
+                $xml_tag = $project->appendChild($xml->createElement($key, $value['label']));
+
+                if (array_key_exists('attribute', $value))
+                    foreach ($value['attribute'] as $attrkey => $attrvalue)
+                        $xml_tag->setAttribute($attrkey, $attrvalue);
+
+                if (array_key_exists('parent', $value))
+                    foreach ($value['parent'] as $childkey => $childvalue)
+                        $xml_tag->appendChild($xml->createElement(mb_substr($key, 0, -1), $childvalue));
+            }
+            else
+                $project->appendChild($xml->createElement($key, $value));
+        }
+
+        $openforge->appendChild($project);
+
+        // Show the result
+        $xml->formatOutput = true; 
+        echo $xml->saveXML();
     }
     
     function parseRSS ()
     {
-        Header("Content-Type: application/rss+xml; charset=UTF-8");
-        $this->tpl = $this->basedir.'/inc/templates/main.rss';       
-
         // Converting page tags
         $j = 1;
         for ($i=1; $i<=count($this->page); $i++)
@@ -76,11 +135,11 @@ class Template {
             }
         $this->page = $newpage;
 
-        // Cache RSS feed for 7 days MAX
+        // Cache RSS feed for 7 days max.
         $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1(getURLbyTags($this->page));
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
-            // Load
+            // Find the requested module view
             if ($this->page[1] == 'project')
                 if (empty($this->page[3]))
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
@@ -94,37 +153,59 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
 
-            if (file_exists($mod))
+            // Load it !
+            if (is_file($mod))
             {
                 require($mod);
                 $view_rss = new View($this->ct_session, $this->ct_db, $this->page,
                                      $this->error, $this->langlist, $this->lang);
 
-                $rss = $view_rss->showRSS();
+                $rss_array = $view_rss->showRSS();
             
-                if (!is_array($rss))
+                if (!is_array($rss_array))
                     $this->error->displayError('404 Document not found.', 0, '404 Not Found');
             }
             else
                 $this->error->displayError('404 Document not found.', 0, '404 Not Found');
 
-            // Insert vars in tpl
-            $this->tpl_file = file_get_contents($this->tpl);
+            // Create the RSS document
+            Header("Content-Type: application/rss+xml; charset=utf-8");
+            $xml = new DOMDocument('1.0', 'utf-8');
 
-            $temp['rss:title'] = $rss['title'];
-            $temp['rss:link'] = $rss['link'];
-            $temp['rss:description'] = $rss['description'];
-            $temp['rss:lang'] = $this->lang;
+            $rss = $xml->createElement('rss');
+            $rss->setAttribute('version', '2.0');
+            $rss->setAttribute('xmlns:dc', 'http://purl.org/dc/elements/1.1/');
+            $xml->appendChild($rss);
+            
+            $channel = $xml->createElement('channel');
+            $rss->appendChild($channel);
 
-            $temp['rss:content'] = $rss['content'];
+            // Add informations on the feed
+            $channel->appendChild($xml->createElement('title', $rss_array['title']));
+            $channel->appendChild($xml->createElement('link', $rss_array['link']));
+            $channel->appendChild($xml->createElement('description', $rss_array['description']));
+            $channel->appendChild($xml->createElement('language', $this->lang));
 
-            foreach ($temp as $key => $value)
+            // Add lastests items to the feed
+            foreach ($rss_array['threads'] as $thread)
             {
-                $search[] = '{'.$key.'}';
-                $replace[] = $value;
-            }
-            $tpl_show = str_replace($search, $replace, $this->tpl_file);
+                $item = $xml->createElement('item');
 
+                $item->appendChild($xml->createElement('title', $thread['title']));
+                $item->appendChild($xml->createElement('pubDate', $thread['pubDate']));
+                $item->appendChild($xml->createElement('guid', $thread['guid']));
+                $item->appendChild($xml->createElement('link', $thread['link']));
+                $item->appendChild($xml->createElement('dc:creator', $thread['dc:creator']));
+                $item->appendChild($xml->createElement('description', $thread['description']));
+
+                $channel->appendChild($item);
+            }
+
+            // Prepare the output
+            $xml->formatOutput = true; 
+            $tpl_show = $xml->saveXML();
+
+            // Write in the cache
             $filec = fopen($cachenamefile, 'w');
             fwrite($filec, $tpl_show);
             fclose($filec);
@@ -203,6 +284,7 @@ class Template {
         $temp['link_notepad'] = _('Notepad');
         $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
         $temp['link_about'] = _('About');
+        $temp['link_tou'] = _('Terms of Use');
         $temp['link_admin'] = _('Administration');
 
         // Highlight current module in the head menu

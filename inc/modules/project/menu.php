@@ -31,16 +31,8 @@ class Menu {
         // Outputs
         $this->toolbarmenu = '';
         $this->pagemenu = '';
-    }
 
-    function ToolbarMenu()
-    {
-
-        return $this->toolbarmenu;
-    }
-
-    function PageMenu()
-    {
+        // Optional
         $tag = explode('/', $_SERVER['REQUEST_URI']);
         foreach ($tag as $key => $value)
             if (empty($value))
@@ -52,39 +44,50 @@ class Menu {
 
         $project = getClass('projects.projects', $this->ct_db, FALSE);
         $projects = $project->load($tag[2], 'dbname');
+
         if ($projects)
         {
-
-            $name = htmlspecialchars($project->getName());
-            $dbname = htmlspecialchars($project->getDbname());
-            $website = htmlspecialchars($project->getWebsite());
-
-            $this->pagemenu .= '<div id="menu">
-              <div class="submenu">
-                <a href="project/'.$dbname.'"><span class="element element8">'.$name.'</span></a>';
-
-            if (!empty($website))
-                $this->pagemenu .= '
-                <a href="'.$website.'"><span class="element element9">'._('Webiste').'</span></a>';
-                
-            $this->pagemenu .= '
-                <a href="project/'.$dbname.'/download"><span class="element element10">'._('Download').'</span></a>
-                <div class="hr"></div>
-                <a href="project/'.$dbname.'/wiki"><span class="element element11">'._('Documentation').'</span></a>
-                <a href="project/'.$dbname.'/news"><span class="element element12">'._('News').'</span></a>
-                <a href="project/'.$dbname.'/screenshots"><span class="element element13">'._('Screenshots').'</span></a>
-                <div class="hr"></div>
-                <a href="project/'.$dbname.'/code"><span class="element element14">'._('Browse the code').'</span></a>
-                <a href="project/'.$dbname.'/bugs"><span class="element element15">'._('Bug tracking').'</span></a>
-                <a href="project/'.$dbname.'/todo"><span class="element element16">'._('Todo list').'</span></a>
-                <a href="project/'.$dbname.'/i18n"><span class="element element17">'._('Translation').'</span></a>
-                <div class="hr"></div>
-                <a href="project/'.$dbname.'/comments"><span class="element element18">'._('Comments').'</span></a>
-                <a href="project/'.$dbname.'/jabber"><span class="element element19">'._('Jabber').'</span></a>
-              </div>
-              </div>';
-
+            $this->name = htmlspecialchars($project->getName());
+            $this->dbname = htmlspecialchars($project->getDbname());
+            $this->website = htmlspecialchars($project->getWebsite());
+            $this->oneline = htmlspecialchars($project->getOneline());
         }
+        else
+            exit('Error.');
+    }
+
+    function ToolbarMenu()
+    {
+        $this->toolbarmenu = $this->oneline;
+
+        return $this->toolbarmenu;
+    }
+
+    function PageMenu()
+    {
+        $this->pagemenu .= '<div id="menu">
+        <div class="submenu">
+        <a href="project/'.$this->dbname.'"><span class="element element8">'.$this->name.'</span></a>';
+
+        if (!empty($this->website))
+            $this->pagemenu .= '<a href="'.$this->website.'"><span class="element element9">'._('Webiste').'</span></a>';
+                
+        $this->pagemenu .= '
+            <a href="project/'.$this->dbname.'/download"><span class="element element10">'._('Download').'</span></a>
+            <div class="hr"></div>
+            <a href="project/'.$this->dbname.'/wiki"><span class="element element11">'._('Documentation').'</span></a>
+            <a href="project/'.$this->dbname.'/news"><span class="element element12">'._('News').'</span></a>
+            <a href="project/'.$this->dbname.'/screenshots"><span class="element element13">'._('Screenshots').'</span></a>
+            <div class="hr"></div>
+            <a href="project/'.$this->dbname.'/code"><span class="element element14">'._('Browse the code').'</span></a>
+            <a href="project/'.$this->dbname.'/bugs"><span class="element element15">'._('Bug tracking').'</span></a>
+            <a href="project/'.$this->dbname.'/todo"><span class="element element16">'._('Todo list').'</span></a>
+            <a href="project/'.$this->dbname.'/i18n"><span class="element element17">'._('Translation').'</span></a>
+            <div class="hr"></div>
+            <a href="project/'.$this->dbname.'/comments"><span class="element element18">'._('Comments').'</span></a>
+            <a href="project/'.$this->dbname.'/jabber"><span class="element element19">'._('Jabber').'</span></a>
+          </div>
+        </div>';
 
         return $this->pagemenu;
     }

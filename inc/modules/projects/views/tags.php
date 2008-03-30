@@ -72,7 +72,7 @@ class View {
         {
             $tags = $projects->getTagsArray();
 
-            $max_size = 5;
+            $max_size = 7;
             $min_size = 1;
        
             $max_qty = max(array_values($tags));

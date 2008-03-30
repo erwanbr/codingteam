@@ -57,13 +57,14 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `dbname` varchar(30) collate utf8_bin NOT NULL,
   `website` tinytext collate utf8_bin NOT NULL,
   `logo` tinytext collate utf8_bin NOT NULL,
-  `tags` varchar(50) collate utf8_bin NOT NULL,
+  `tags` tinytext collate utf8_bin NOT NULL,
   `platforms` tinytext collate utf8_bin NOT NULL,
   `languages` tinytext collate utf8_bin NOT NULL,
   `translations` tinytext collate utf8_bin NOT NULL,
   `category` tinytext collate utf8_bin NOT NULL,
   `license` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
   `oneline` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
   `userid` int(11) NOT NULL,
@@ -86,6 +87,56 @@ CREATE TABLE IF NOT EXISTS `projects_admins` (
   `role` enum('projectleader','graphicdesigner','developer','translater','packager','contributer') collate utf8_bin NOT NULL,
   UNIQUE KEY `admin` (`projectid`,`userid`,`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+--
+-- projects_bugs
+--
+
+CREATE TABLE IF NOT EXISTS `projects_bugs` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `name` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `authorid` int(11) NOT NULL,
+  `version` varchar(15) collate utf8_bin NOT NULL,
+  `priority` enum('blocker','critical','major','normal','minor','trivial') collate utf8_bin NOT NULL,
+  `type` enum('bugreport','featurerequest') collate utf8_bin NOT NULL,
+  `status` enum('unconfirmed','confirmed','working','needinformations','needcontributors','needtests','resolved','rejected') collate utf8_bin NOT NULL,
+  `assignedid` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_bugs_answers
+--
+
+CREATE TABLE IF NOT EXISTS `projects_bugs_answers` (
+  `id` int(11) NOT NULL auto_increment,
+  `bugid` int(11) NOT NULL,
+  `name` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `authorid` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_bugs_log
+--
+
+CREATE TABLE IF NOT EXISTS `projects_bugs_log` (
+  `bugid` int(11) NOT NULL,
+  `authorid` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  `version` varchar(15) collate utf8_bin NOT NULL,
+  `priority` enum('!nochange!','blocker','critical','major','normal','minor','trivial') collate utf8_bin NOT NULL,
+  `type` enum('!nochange!','bugreport','featurerequest') collate utf8_bin NOT NULL,
+  `status` enum('!nochange!','unconfirmed','confirmed','working','needinformations','needcontributors','needtests','resolved','rejected') collate utf8_bin NOT NULL,
+  `assignedid` int(11) NOT NULL
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
 -- projects_downloads
@@ -112,6 +163,7 @@ CREATE TABLE IF NOT EXISTS `projects_news` (
   `link` TINYTEXT NOT NULL,
   `title` TINYTEXT NOT NULL,
   `text` TEXT NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
   `authorid` int(11) NOT NULL,
   `datetime` DATETIME NOT NULL,
   `nbseen` int(11) NOT NULL DEFAULT '0',
@@ -152,6 +204,7 @@ CREATE TABLE IF NOT EXISTS `texts` (
   `page` varchar(42) collate utf8_bin NOT NULL,
   `title` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
   `date` datetime NOT NULL,
   `author` tinytext collate utf8_bin NOT NULL,
   UNIQUE KEY `page` (`page`)
@@ -172,7 +225,6 @@ CREATE TABLE IF NOT EXISTS `users` (
   `jid` tinytext collate utf8_bin NOT NULL,
   `url` tinytext collate utf8_bin NOT NULL,
   `avatar` tinytext collate utf8_bin NOT NULL,
-  `signature` text collate utf8_bin NOT NULL,
   `level` enum('administrator','moderator','member','banned') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
@@ -201,3 +253,12 @@ ALTER TABLE `projects_screenshots`
 
 ALTER TABLE `projects_news`
   ADD CONSTRAINT `constr_projects_projectid4` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_bugs`
+  ADD CONSTRAINT `constr_projects_projectid5` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_bugs_log`
+  ADD CONSTRAINT `constr_projects_bugs_bugid` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_bugs_answers`
+  ADD CONSTRAINT `constr_projects_bugs_bugid1` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;

@@ -59,14 +59,62 @@ class View {
         require($basedir.'/inc/data/categories.php');
 
         $page = getStaticPage($basedir, $this->ct_db, 'default');
-        $projects = getClass('projects.projects', $this->ct_db);
+        $this->project = getClass('projects.projects', $this->ct_db);
         $users = getClass('user', $this->ct_db);
 
         if ($page)
             $this->maincontent .= '<h3>'.$page['title'].'</h3>'.$page['text'];
 
-        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.sprintf(_('Registered projects: %s - Registered users: %s'), '<strong>'.$projects->countProjects().'</strong>', '<strong>'.$users->getUsersNumber().'</strong>').'</div>
+        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.sprintf(_('Registered projects: %s - Registered users: %s'), '<strong>'.$this->project->countProjects().'</strong>', '<strong>'.$users->getUsersNumber().'</strong>').'</div>
         <hr />
+
+        <div style="width: 38%;float: right;">
+        <h4>'._('Lastests commits').'</h4>
+        <ul>';
+
+        global $basedir;
+        global $baseurl;
+        if (is_file($basedir.'/public/svn/commits.log'))
+        {
+            $file = fopen($basedir.'/public/svn/commits.log', 'r');
+
+            while (!feof($file))
+            {
+                $line = fgets($file, 1024);
+                $array = explode('/', $line);
+
+                if (!empty($array[0]) && $this->project->load($array[0], 'dbname'))
+                {
+                    $rev = $array[1];
+                    $prev_rev = $array[1] - 1;
+
+                    $cmd = escapeshellcmd('svn log '.$baseurl.'svn/'.$array[0].' -r'.$rev.' --xml');
+                    ob_start();
+                    passthru($cmd);
+                    $xml = ob_get_clean();
+
+                    $simplexml = simplexml_load_string($xml);
+
+                    $project_dbname = htmlspecialchars($this->project->getDbname());
+                    $project_name = htmlspecialchars($this->project->getName());
+
+                    $user_name = htmlspecialchars($simplexml->logentry->author);
+                    $commit_log = htmlspecialchars($simplexml->logentry->msg);
+
+                    $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/svn/diff/'.$prev_rev.'/'.$rev.'"><strong>'.map_str($commit_log, 35).'</strong></a><br />
+                    <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
+                    '.sprintf(_('Revision %s commited by %s on %s'), $rev, '<a href="users/show/'.$user_name.'">'.$user_name.'</a>', '<strong>'.$project_name.'</strong>').'</span></li>';
+
+                    $this->project->unload();
+                }
+            }
+            fclose($file);
+        }
+
+        $this->maincontent .= '</ul>
+        </div>
+        
+        <div style="width: 60%;">
         <h4>'._('Projects news').'</h4>
         <ul>';
 
@@ -75,10 +123,9 @@ class View {
 
         for ($i=0; $i<count($list); $i++)
         {
-            $project = getClass('projects.projects', $this->ct_db);
-            $project->load($list[$i]['projectid']);
-            $project_dbname = htmlspecialchars($project->getDbname());
-            $project_name = htmlspecialchars($project->getName());
+            $this->project->load($list[$i]['projectid']);
+            $project_dbname = htmlspecialchars($this->project->getDbname());
+            $project_name = htmlspecialchars($this->project->getName());
 
             $user = getUser($list[$i]['authorid'], $this->ct_db);
             $user_name = htmlspecialchars($user->getNickname());
@@ -86,10 +133,13 @@ class View {
             $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 70).'</strong></a><br />
             <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
             '.sprintf(_('Written by %s on %s'), '<a href="users/show/'.$user_name.'">'.$user_name.'</a>', i18nDate($list[$i]['datetime'], $this->lang)).' - <strong>'.$project_name.'</strong></span></li>';
+
+            $this->project->unload();
         }
 
         $this->maincontent .= '</ul>
-        <div style="margin-top: 15px;clear: left;"><h4>'._('Projects categories').'</h4>
+        </div>
+        <div style="margin-top: 15px;width: 100%;"><h4>'._('Projects categories').'</h4>
         <ul>';
 
         asort ($categories);
@@ -114,15 +164,15 @@ class View {
         </tfoot>
         <tbody>';
 
-        $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'downloads DESC', 5);
+        $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'downloads DESC', 5);
 
         for ($i=0; $i<=count($projects_list); $i++)
             if (!empty($projects_list[$i]['dbname']))
             {
-                $project = htmlspecialchars($projects_list[$i]['dbname']);
+                $projectdbname = htmlspecialchars($projects_list[$i]['dbname']);
                 $projectname = htmlspecialchars($projects_list[$i]['name']);
                 $this->maincontent .= '<tr>
-                <td><a href="project/'.$project.'/download">'.$projectname.'</a></td>
+                <td><a href="project/'.$projectdbname.'/download">'.$projectname.'</a></td>
                 <td class="center"><strong>'.$projects_list[$i]['downloads'].'</strong></td>
                 </tr>';
             }
@@ -142,7 +192,7 @@ class View {
         </tfoot>
         <tbody>';
 
-        $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
+        $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
 
         for ($i=0; $i<=count($projects_list); $i++)
             if (!empty($projects_list[$i]['dbname']))
