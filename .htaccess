@@ -4,7 +4,8 @@ Options -Indexes
 
 RewriteBase /
 
-RewriteRule ^project/(.*)/web(.*)$ public/www-website/$1$2 [QSA,L]
+RewriteRule ^project/([0-9a-z_-]+)/upload/(.*)$ public/upload/projects/$1/$2 [L]
+RewriteRule ^users/avatar/([0-9a-zA-Z_-]+)$ public/upload/avatars/$1 [L]
 
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/default\.css?$

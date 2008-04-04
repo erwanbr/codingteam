@@ -24,20 +24,25 @@ Now, you have to create some directories and set these rights on:
   public/cache                  - chmod 0777 -R
     → public/cache/rss
     → public/cache/xhtml
+
   public/upload                 - chmod 0777 -R
     → public/upload/avatars
     → public/upload/projects
+
   public/svn                    - chown www-data:root -R
     → public/svn/_apache
     → public/svn/_authz
-  public/www-website            - chown www-data:root
-    → You must create public/www-website/.htaccess with this content:
-      php_flag engine off
+    → You must create public/svn/.htaccess with this content:
+      Deny from all
 
 This allows CodingTeam to create subversion repositories in the public/svn path,
 to upload files and to write cache version of the pages and the RSS files.
 Apache configurations are stored in public/_apache and authentification files
 in public/_authz.
+
+  public/www-website            - chown www-data:root
+    → You must create public/www-website/.htaccess with this content:
+      php_flag engine off
 
  *****************************
    3. CodingTeam configuration

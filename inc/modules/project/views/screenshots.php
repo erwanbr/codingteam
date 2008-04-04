@@ -198,7 +198,7 @@ class View {
                         $file = 'public/upload/projects/'.$this->dbname.'/'.$image;
         
                         if (file_exists($basedir.'/'.$file))
-                            $url = $baseurl.$file;
+                            $url = 'project/'.$this->dbname.'/upload/'.$image;
                         else
                             $url = $image;
 

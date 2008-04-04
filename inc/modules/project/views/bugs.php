@@ -129,6 +129,9 @@ class View {
             {
                 if ($this->ct_session->isLogged())
                 {
+                    if (in_array($this->project_bugs->getStatus(), array('resolved', 'rejected')))
+                        exit('Error.');
+
                     @$this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                     @$this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
@@ -742,6 +745,17 @@ class View {
 
             $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'._('» Click here to report a bug on this project.').'</a></p>
             <h2>'.sprintf(_('Bugs in version %s'), $this->version).'</h2>
+
+            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 10px;width: 65%;margin-left: auto;margin-right: auto;">
+              <tr>';
+
+            foreach ($colors as $state => $color)
+                $this->maincontent .= '<td style="width: 0.7em;border: 1px #8e8e8e solid;background: #'.$color.';">&nbsp;</td>
+                                       <td style="background: #fff;padding-right: 20px;">'.$priority[$state].'</td>';
+
+            $this->maincontent .= '</tr>
+            </table>
+
             <table style="width: 100%;">
             <thead><tr>
               <th style="width: 10%;"';
@@ -886,6 +900,18 @@ class View {
                 $this->maincontent .= '<em>'._('You must register before report bugs.').'</em>';
 
             $this->maincontent .= '<h2>'._('Lastests bugs filed').'</h2>
+
+            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 10px;width: 65%;margin-left: auto;margin-right: auto;">
+              <tr>';
+
+            foreach ($colors as $state => $color)
+                $this->maincontent .= '<td style="width: 0.7em;border: 1px #8e8e8e solid;background: #'.$color.';">&nbsp;</td>
+                                       <td style="background: #fff;padding-right: 20px;">'.$priority[$state].'</td>';
+
+            $this->maincontent .= '</tr>
+            </table>
+
+
             <table style="width: 100%;">
             <thead><tr>
               <th style="width: 10%;">'._('ID').'</th>

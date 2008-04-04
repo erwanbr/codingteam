@@ -69,7 +69,7 @@ class Textview {
                         return '<div class="code">'.$geshi->parse_code().'</div>';
                     }
                     else
-                        return '<div class="code">'.$txt.'</div>';
+                        return 'Error.';
                 }
                 else
                 {

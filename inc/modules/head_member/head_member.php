@@ -86,7 +86,7 @@ class head_member {
             elseif ($avatar == '!no!')
                 $logourl = $baseavatar;
             elseif (file_exists($basedir.'/'.$file))
-                $logourl = $file;
+                $logourl = 'users/avatar/'.$nickname;
 
             echo '<img src="'.$logourl.'" alt="avatar" />
             <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a><br />

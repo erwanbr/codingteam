@@ -2438,7 +2438,7 @@ class GeSHi {
                 }
                 $attr_string = substr($attr_string, 0, -1);
                 //$parsed_code .= "<li$attr_string>$start<pre>$line</pre>$end</li>$ls";
-                $parsed_code .= "<li$attr_string><pre>$line</pre></li>$ls";
+                $parsed_code .= "<li".$attr_string."><pre>".$line."</pre></li>".$ls;
                 $attrs = array();
             }
         }

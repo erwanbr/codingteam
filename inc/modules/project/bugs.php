@@ -55,6 +55,11 @@ class Bugs {
         return $this->ct_db->select('projects_bugs', array('projectid' => $projectid), '*', $sql);
     }
 
+    function countReportsByStatus($projectid, $status, $version)
+    {
+        return count($this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'status' => $status, 'version' => $version)));
+    }
+
     function countReports($projectid, $version=FALSE, $sql=FALSE)
     {
         if ($version)
@@ -70,13 +75,13 @@ class Bugs {
         return count($req);
     }
 
-    function load($download_id, $loadby='id')
+    function load($bug_id, $loadby='id')
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->ct_db->select('projects_bugs', array($loadby => $download_id), '*', 'LIMIT 1');
+            $req = $this->ct_db->select('projects_bugs', array($loadby => $bug_id), '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {

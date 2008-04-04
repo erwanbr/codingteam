@@ -241,11 +241,11 @@ class View {
     {
         global $basedir;
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
-        
+
         if ($this->logo == '!none!')
             $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
         elseif (file_exists($basedir.'/'.$file))
-            $logourl = $file;
+            $logourl = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
             $logourl = $this->logo;
 
