@@ -142,6 +142,27 @@ function i18nDate($date, $lang)
         return $date;
 }
 
+function convertDate($date, $in, $out)
+{
+    if ($in == 'datetime')
+    {
+        if ($out == 'rfc')
+        {
+            list($date, $hours) = split(' ', $date);
+            list($year, $month, $day) = split('-',$date);
+            list($hour, $min, $sec) = split(':',$hours);
+            return date(r, mktime($hour, $min, $sec, $month, $day, $year));
+        }
+        elseif ($out == 'timestamp')
+        {
+            $_val = explode(' ', $date);
+            $_date = explode('-', $_val[0]);
+            $_time = explode(':', $_val[1]);
+            return mktime($_time[0], $_time[1], $_time[2], $_date[1], $_date[2], $_date[0]);
+        }
+    }
+}
+
 function map_str($str, $char)
 {
     if (strlen($str) > $char)
@@ -175,13 +196,11 @@ function verify_user_level($user_id, $wished_level, $session, $error, $db)
         $user = getUser($user_id, $db);
         $level = $user->getLevel();
 
-        if ($level == $wished_level)
-            return TRUE;
-        else
-            $error->displayError('401 Unauthorized.', 0);
+        if ($level != $wished_level)
+            $error->displayError('401 Unauthorized.', 0, '401 Unauthorized');
     }
     else
-        $error->displayError('401 Unauthorized.', 0);
+        $error->displayError('401 Unauthorized.', 0, '401 Unauthorized');
 }
 
 function is_level($user_id, $wished_level, $db)
@@ -231,7 +250,7 @@ function deleteCacheVersion($pagetag, $type='xhtml')
         exit('Error.');
 
     global $basedir;
-    $file = $basedir.'/public/cache/'.$type.'/'.sha1(getURLbyTags($pagetag));
+    $file = $basedir.'/public/cache/'.$type.'/'.sha1($pagetag);
 
     if (is_file($file))
         unlink($file);

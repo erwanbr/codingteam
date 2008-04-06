@@ -146,7 +146,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
             else
                 if (empty($this->page[2]))
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
@@ -163,10 +163,10 @@ class Template {
                 $rss_array = $view_rss->showRSS();
             
                 if (!is_array($rss_array))
-                    $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
             }
             else
-                $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
 
             // Create the RSS document
             Header("Content-Type: application/rss+xml; charset=utf-8");
@@ -262,12 +262,18 @@ class Template {
                                     $this->error, $this->langlist, $this->lang);
 
             $view_loaded->treatForms();
-            
-            require($this->basedir.'/inc/modules/'.$this->page[1].'/menu.php');
-            $menu = new Menu($this->ct_db, $this->lang);
+
+            $menu_ = $this->basedir.'/inc/modules/'.$this->page[1].'/menu.php';
+            if (!is_file($menu_))
+                $this->error->displayError(_('The menu of this module is not found.'), 0);
+            else
+            {
+                require($menu_);
+                $menu = new Menu($this->ct_db, $this->lang);
+            }
         }
         else
-            $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
         
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);

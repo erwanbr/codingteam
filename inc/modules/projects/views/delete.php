@@ -53,7 +53,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[3], 'dbname');
         if (!$projects)
-            $this->error->displayError('Project not found.', 0);
+            $this->error->displayError(_('Project not found.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -65,11 +65,11 @@ class View {
 
         // Verify if user can do this
         if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            $this->error->displayError('You cannot delete a project that are not yours.', 0);
+            $this->error->displayError(_('You cannot delete a project that are not yours.'), 0);
 
         // Verify that the project is ready to show
         if (!$this->project->getValidity() && !is_level($_SESSION['id'], 'administrator', $this->ct_db))
-            $this->error->displayError('This project have to be validated.', 0); 
+            $this->error->displayError(_('This project have to be validated.'), 0); 
 
         // Delete project
         if (!empty($this->page[4]) && $this->page[4] === 'valid')

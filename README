@@ -29,6 +29,11 @@ Using these libraries:
  License: GNU General Public License, version 2 or higher
  Description: With our useful patches in order to full respect XHTML 1.0 Strict
 
+ * diff.class.php                   http://www.holomind.de/phpnet/diff.src.php
+ License: GNU General Public License, version 2 or higher
+ Description: Diff implemented in pure php, written from scratch (modified by pastebin) and
+              modified by us for decent code rendering.
+
  ************
    TRANSLATION
  ************

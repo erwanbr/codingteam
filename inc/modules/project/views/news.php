@@ -52,11 +52,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError('Project not found.', 0);
+            $this->error->displayError(_('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError('This project have to be validated.', 0);
+            $this->error->displayError(_('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -72,9 +72,9 @@ class View {
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     $title = _('Add -');
                 else
-                    $this->error->displayError('You are not an admin of this project.', 0);
+                    $this->error->displayError(_('You are not an admin of this project.'), 0);
             else
-                $this->error->displayError('You have to be logged.', 0);
+                $this->error->displayError(_('You have to be logged.'), 0);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
@@ -91,14 +91,14 @@ class View {
                         $this->news_text = htmlspecialchars($this->project_news->getText());
                     }
                     else
-                        $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+                        $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
 
                     $title = sprintf('Edit %s', _(htmlspecialchars($this->news_title)).' - ');        
                 }
                 else
-                    $this->error->displayError('You are not an admin of this project.', 0);
+                    $this->error->displayError(_('You are not an admin of this project.'), 0);
             else
-                $this->error->displayError('You have to be logged.', 0);
+                $this->error->displayError(_('You have to be logged.'), 0);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
@@ -119,7 +119,7 @@ class View {
                 $this->news_nbseen = $this->project_news->getNbseen();
             }
             else
-                $this->error->displayError('404 Document not found.', 0, '404 Not Found');
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
 
             $title = _(htmlspecialchars($this->news_title).' - ');
         }

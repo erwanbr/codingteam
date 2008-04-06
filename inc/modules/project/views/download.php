@@ -52,11 +52,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError('Project not found.', 0);
+            $this->error->displayError(_('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError('This project have to be validated.', 0);
+            $this->error->displayError(_('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -298,11 +298,11 @@ class View {
                         
                     $down = $this->project_downloads->load($this->page[5]);
                     if (!$down)
-                        $this->error->displayError('Download not found.', 0);
+                        $this->error->displayError(_('Download not found.'), 0);
 
                     $this->projectid = $this->project_downloads->getProjectid();
                     if ($this->projectid != $this->id)
-                        $this->error->displayError('You cannot edit or delete a download that are not yours.', 0);
+                        $this->error->displayError(_('You cannot edit or delete a download that are not yours.'), 0);
 
                     if (!empty($this->page[6]) && $this->page[6] == 'delete')
                     {
@@ -372,7 +372,7 @@ class View {
                     }
                 }
                 else
-                    $this->error->displayError('You cannot edit or delete a download that are not yours.', 0);
+                    $this->error->displayError(_('You cannot edit or delete a download that are not yours.'), 0);
             else
                 $this->error->displayError(_('You cannot edit or delete a download before your registration.'), 0);
         }

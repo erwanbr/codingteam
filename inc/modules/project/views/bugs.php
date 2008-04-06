@@ -52,11 +52,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError('Project not found.', 0);
+            $this->error->displayError(_('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError('This project have to be validated.', 0);
+            $this->error->displayError(_('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -82,7 +82,7 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
             if (!$this->ct_session->isLogged())
-                $this->error->displayError('You need to log in before report a bug.', 0);
+                $this->error->displayError(_('You need to log in before report a bug.'), 0);
 
             $title = sprintf(_('Report a bug - Bug tracking - %s'), $this->name);
         }
@@ -691,7 +691,7 @@ class View {
                 </form>';
             }
             else
-                $this->error->displayError('This project has no version. You could not report a bug on it!', 0);
+                $this->error->displayError(_('This project has no version. You could not report a bug on it!'), 0);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'version')
         {

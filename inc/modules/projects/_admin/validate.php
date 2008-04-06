@@ -53,7 +53,7 @@ class View {
         {
             $project = $this->projects->load($this->page[5]);
             if (!$project)
-                $this->error->displayError('Project not found.', 0);
+                $this->error->displayError(_('Project not found.'), 0);
 
             $userid = $this->projects->getUserid();
             $dbname = $this->projects->getDbname();

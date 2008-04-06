@@ -1,0 +1,439 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class View {
+    private $session, $db, $page, $error, $langlist, $lang;
+    public $is_cachable, $metatags, $maincontent;
+    
+    function __construct($session, $db, $page, $error, $langlist, $lang)
+    {
+        // Variables
+        $this->ct_session = $session;
+        $this->ct_db = $db;
+        $this->page = $page;
+        $this->error = $error;
+        $this->langlist = $langlist;
+        $this->lang = $lang;
+        
+        $this->maincontent = '';
+        
+        if (empty($this->page[2]))
+        {
+            global $baseurl;
+            Header ('Status: 301 Moved Permanently', false, 301);
+            Header ('Location: '.$baseurl.'projects');
+            exit(); 
+        }
+
+        if (!ereg("^[0-9a-z_-]+$", $this->page[2]))
+            exit('Error.');
+
+        // Load project informations
+        $this->project = getClass('projects.projects', $this->ct_db);
+        $projects = $this->project->load($this->page[2], 'dbname');
+        if (!$projects)
+            $this->error->displayError(_('Project not found.'), 0);
+
+        $this->isvalid = $this->project->getValidity();
+        if (!$this->isvalid)
+            $this->error->displayError(_('This project have to be validated.'), 0);
+
+        $this->id = $this->project->getId();
+        $this->name = htmlspecialchars($this->project->getName());
+        $this->dbname = htmlspecialchars($this->project->getDbname());
+        $this->downloads = $this->project->getDownloads();
+
+        $this->project_admins = getClass('project.admins', $this->ct_db);
+        $this->project_doc = getClass('project.doc', $this->ct_db);
+
+        // Meta tags
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
+        {
+            // Cache activation
+            $this->is_cachable = FALSE;
+
+            if (empty($this->page[5]))
+                $this->page_name = 'HomePage';
+            else
+                $this->page_name = $this->page[5];
+
+            $forcedate = explode(':', $this->page_name);
+            if (isset($forcedate[1]))
+                exit('Error.');
+
+            if ($this->project_doc->load($this->id, $this->page_name))
+                $this->page_content = $this->project_doc->getText();
+            else
+                $this->page_content = _('This is a new page!');
+
+            if (!$this->ct_session->isLogged())
+                $this->error->displayError(_('This page is not writable by everyone.'), 0);
+
+            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
+                $this->error->displayError(_('This page is not writable by everyone.'), 0);
+
+            $title = sprintf(_('Edit %s - Documentation - %s'), $this->page_name, $this->name);
+        }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
+        {
+            // Cache activation
+            $this->is_cachable = TRUE;
+
+            if (empty($this->page[5]))
+                $this->page_name = 'HomePage';
+            else
+                $this->page_name = $this->page[5];
+
+            $forcedate = explode(':', $this->page_name);
+            if (isset($forcedate[1]))
+                exit('Error.');
+
+            if (!$this->project_doc->load($this->id, $this->page_name))
+                exit('Error.');
+
+            $title = sprintf(_('%s - Revision history - Documentation - %s'), $this->page_name, $this->name);
+        }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
+        {
+            // Cache activation
+            $this->is_cachable = TRUE;
+
+            if (empty($this->page[5]))
+                $this->page_name = 'HomePage';
+            else
+                $this->page_name = $this->page[5];
+
+            $forcedate = explode(':', $this->page_name);
+            if (!isset($forcedate[1]))
+                exit('Error.');
+
+            $title = sprintf(_('%s - Diff - Documentation - %s'), $forcedate[0], $this->name);
+        }
+        elseif (empty($this->page[5]))
+        {
+            // Cache activation
+            $this->is_cachable = TRUE;
+
+            if (empty($this->page[4]))
+                $this->page_name = 'HomePage';
+            else
+                $this->page_name = $this->page[4];
+
+            $forcedate = explode(':', $this->page_name);
+            if (isset($forcedate[1]))
+            {
+                $date = $forcedate[1];
+                $this->page_name = $forcedate[0];
+            }
+            else
+                $date = 'LASTEST';
+
+            if ($this->project_doc->load($this->id, $this->page_name, $date))
+            {
+                $this->page_content = $this->project_doc->getText();
+                $this->allow_nl2br = $this->project_doc->getAllownl2br();
+            }
+            else
+            {
+                $this->page_content = _("This page doesn't exit yet.");
+                $this->allow_nl2br = FALSE;
+            }
+
+            $title = sprintf(_('%s - Documentation - %s'), $this->page_name, $this->name);
+        }
+        else
+            exit('Error.');
+
+        $this->metatags = array('title'       => $title,
+                                'rss'         => '',
+                                'description' => '',
+                                'keywords'    => ''
+                               );
+    }
+
+    function showRSS()
+    {
+    }
+
+    function treatForms()
+    {
+        // Start error handler
+        $this->form_error = 0;  
+
+        // Clean POST values
+        foreach ($_POST as $key => $value)
+            if (!is_scalar($value))
+                exit('Error.');
+
+        if (isset($_POST['text']))
+        {
+            if (!$this->ct_session->isLogged())
+                exit('Error.');
+
+            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
+                exit('Error.');
+
+            if ($this->ct_session->isLogged())
+            {
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    if (!in_array($_POST['rule'], array('true', 'false')))
+                        exit('Error.');
+
+                    if ($_POST['rule'] == 'false')
+                        $this->form_rule = FALSE;
+                    else
+                        $this->form_rule = TRUE;
+                }
+                else
+                    $this->form_rule = TRUE;
+            }
+            else
+                $this->form_rule = TRUE;
+
+            if (isset($_POST['allow_nl2br']))
+                $allow_nl2br = TRUE;
+            else
+                $allow_nl2br = FALSE;
+
+            $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
+            $this->form_log = $this->ct_db->cleanentry($_POST['log'], TRUE);
+
+            if ($this->ct_session->isLogged())
+            {
+                $unregistered_nick = '';
+                $registered_id = $_SESSION['id'];
+            }
+            else
+            {
+                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+
+                // No special chars in the nickname
+                if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                    $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+
+                // Captcha
+                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
+                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
+
+                // Check captcha
+                if (!ereg("^([0-9a-z]{40})$" , $captcha_))
+                    exit('Error.');
+                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
+                    $this->form_error = _('Please verify the captcha.');
+
+                $registered_id = '';
+            }
+
+            if ($this->form_text != $this->page_content && !$this->form_error)
+            {
+                $this->project_doc->addPage($this->id, array('link' => $this->page_name,
+                                                             'text' => $this->form_text,
+                                                             'log' => $this->form_log,
+                                                             'allow_nl2br' => $allow_nl2br,
+                                                             'is_public' => $this->form_rule,
+                                                             'datetime' => date('Y-m-d H:i:s'),
+                                                             'unregistered_nick' => $unregistered_nick,
+                                                             'registered_id' => $registered_id,
+                                                             'author_ip' => $_SESSION['ip']
+                                                            ));
+
+                deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
+                deleteCacheVersion('/project/'.$this->dbname.'/doc');
+
+                global $baseurl;
+                Header('Location: '.$baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name);
+            }
+        }
+    }
+
+    function showPage()
+    {
+        $textview = getClass('textview');
+        $this->maincontent .= '<h1>'._('Documentation').'</h1>';
+
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
+        {
+            $this->maincontent .= '<h2>Edit '.$this->page_name.'</h2>
+            <form action="'.getURLbyTags($this->page).'" method="post" id="form">';
+
+            if (is_string($this->form_error))
+                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+
+            if (!empty($this->form_text))
+                $value = htmlspecialchars($this->form_text);
+            else
+                $value = htmlspecialchars($this->page_content);
+
+            $this->maincontent .= '<p><strong>'._('Page content:').'</strong><br />'.$textview->loadView($value).'<br />
+            <br /><strong>'._('Log message:').'</strong><br />
+            <input type="text" name="log" style="width: 300px;" value="';
+
+            if (!empty($this->form_log))
+                $this->maincontent .= htmlspecialchars($this->form_log);
+            else
+                $this->maincontent .= '';
+            
+            $this->maincontent .= '" /></p>';
+
+            if (!$this->ct_session->isLogged())
+            {
+                $captcha = generateCaptcha();
+
+                $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                <strong>'._('Captcha security:').'</strong><br />
+                '._('In order to check you are not a robot, please answer to that simple question:').'<br />
+                <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
+                    <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
+                <strong>'._('Nickname:').'</strong><br />
+                <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
+                if (!empty($this->form_nickname))
+                    echo htmlspecialchars($this->form_nickname);
+                $this->maincontent .= '" /></div>';
+            }
+
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                    <strong>'._('Select the rule for this page:').'</strong><br />
+                    <select name="rule">
+                    <option value="true"';
+
+                    if ($this->project_doc->getIs_public())
+                        $this->maincontent .= ' selected="selected"';
+                    
+                    $this->maincontent .= '>'._('Everyone can edit this page').'</option>
+                    <option value="false"';
+
+                    if (!$this->project_doc->getIs_public())
+                        $this->maincontent .= ' selected="selected"';
+
+                    $this->maincontent .= '>'._('Only projects admins can edit this page').'</option>
+                    </select>
+                    </div>';
+                }
+
+            $this->maincontent .= '
+            <p><br /><br /><input type="submit" class="submit" value="'._('Edit this page').'" /></p>
+            </form>';
+        }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
+        {
+
+            $this->maincontent .= '<h2>'.sprintf(_('Revision history for %s'), $this->page_name).'</h2>
+            <table style="width: 100%;">
+            <thead><tr>
+            <th style="width: 12%;">'._('Date').'</th>
+            <th style="width: 12%;">'._('Author').'</th>
+            <th style="width: auto;">'._('Log').'</th>
+            </tr></thead>
+            <tbody>';
+
+            $log = $this->project_doc->getPageLog();
+            for ($i=0; $i<count($log); $i++)
+            {
+                $date = explode(' ', i18nDate($log[$i]['datetime'], $this->lang));
+
+                $nck = $log[$i]['unregistered_nick'];
+                if (!empty($nck))
+                    $nickname = '<strong>'.htmlspecialchars($log[$i]['unregistered_nick']).'</strong>';
+                else
+                {
+                    $user = getUser($log[$i]['registered_id'], $this->ct_db);
+                    $nick = htmlspecialchars($user->getNickname());
+                    $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
+                }
+
+                $this->maincontent .= '<tr>
+                <td class="current-td center"><a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.$date[0].'</a></td>
+                <td style="background: #f0f0f0;" class="center">'.$nickname.'</td>
+                <td style="background: #f0f0f0;">';
+
+                if ($i != (count($log) - 1))
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'._('Differences').'</a> - ';
+
+                $this->maincontent .= '<em>'.htmlspecialchars($log[$i]['log']).'</em></td>
+                </tr>';
+            }
+
+            $this->maincontent .= '</tbody>
+            </table>';
+        }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
+        {
+            $req = explode(':', $this->page_name);
+
+            $this->page_name = $req[0];
+            $first_version = $req[1];
+            $second_version = $req[2];
+
+            // Get datas for the first revision
+            if (!$this->project_doc->load($this->id, $this->page_name, $first_version))
+                exit('Error');
+
+            $first_text = $this->project_doc->getText();
+            $first_date = $this->project_doc->getDatetime();
+
+            // Reset the object
+            $this->project_doc->unload();
+
+            // Get datas for the second revision
+            if (!$this->project_doc->load($this->id, $this->page_name, $second_version))
+                exit('Error');
+
+            $second_text = $this->project_doc->getText();
+            $second_date = $this->project_doc->getDatetime();
+
+            // Request diff lib
+            global $basedir;
+            require($basedir.'/inc/libs/diff.class.php');
+            $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
+
+            $this->maincontent = '<h1>'._('Documentation').'</h1>
+            <h2>'.sprintf(_('Differences for %s'), $this->page_name).'</h2>
+            '.sprintf(_('Differences between %s and %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
+            '<div class="code">'.$diff->output.'</div>
+            
+            <p style="margin-top: 20px;display: block;margin-left: auto;margin-right: auto;width: 95%;">
+            <textarea name="first" style="width: 45%;" rows="20" cols="30" readonly="readonly">'.htmlspecialchars($first_text).'</textarea>
+            &nbsp;&nbsp;&nbsp;
+            <textarea name="second" style="width: 45%;" rows="20" cols="30" readonly="readonly">'.htmlspecialchars($second_text).'</textarea>
+            </p>';
+        }
+        elseif (empty($this->page[5]))
+        {
+            $this->maincontent .= '<h2>'.$this->page_name.'</h2>
+            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 13.2em;">
+            <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
+              <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
+
+            <a href="project/'.$this->dbname.'/doc/log/'.$this->page_name.'">
+              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'._('Revision history').'</span></a>
+            </div>';
+
+            $this->maincontent .= $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
+        }
+
+        return $this->maincontent;
+    }
+}
+?>

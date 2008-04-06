@@ -42,7 +42,7 @@ class View {
             exit('Error.');
 
         // Paste class
-        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
+        $this->paste = getClass('paste.paste', $this->ct_db);
         $id = $this->page[3];
         $this->object = $this->paste->load_by_id($id);
 
@@ -105,19 +105,20 @@ class View {
             $this->maincontent .= sprintf(_('Added by %1$s on %2$s.'), $nickname, '<em>'.i18nDate($this->paste->getDate(), $this->lang).'</em>').
                  '<br /><br />';
         
-            $req = $this->paste->getParent();
-            if ($req)
+            $parent_req = $this->paste->getParent();
+            if ($parent_req)
             {
                 $this->maincontent .= '<div style="background-image: url(\'public/images/icons/places/user-home.png\');" class="button">
-                      <strong>'.map_str(htmlspecialchars($req['title']), 60).'</strong> - <a href="paste/show/'.$req['id'].'">'._('Show').'</a> -
-                      <a href="paste/new/'.$req['id'].'">'._('Edit').'</a> -
-                      <a href="paste/download/'.$req['id'].'">'._('Download').'</a></div>';
+                      <strong>'.map_str(htmlspecialchars($parent_req['title']), 60).'</strong> - <a href="paste/show/'.$parent_req['id'].'">'._('Show').'</a> -
+                      <a href="paste/new/'.$parent_req['id'].'">'._('Edit').'</a> -
+                      <a href="paste/download/'.$parent_req['id'].'">'._('Download').'</a></div>';
             }
     
             $req = $this->paste->getChildsByPid();
             if ($req)
             {
                 $i = 0;
+                $precedent = $parent_req['id'];
                 while($i < count($req))
                 {
                     $this->maincontent .= '<div style="background-image: url(\'';
@@ -132,7 +133,12 @@ class View {
                       <strong>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
                       <a href="paste/show/'.$req[$i]['id'].'">'._('Show').'</a> -
                       <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'._('Edit').'</a> -
-                      <a href="paste/download/'.$req[$i]['id'].'">'._('Download').'</a></div>';
+                      <a href="paste/download/'.$req[$i]['id'].'">'._('Download').'</a>';
+
+                    if (isset($precedent))
+                        $this->maincontent .= ' - <a href="paste/diff/'.$precedent.':'.$req[$i]['id'].'">'._('Differences').'</a>';
+
+                    $this->maincontent .='</div>';
         
                     $i ++;
                 }
@@ -140,8 +146,9 @@ class View {
 
             global $basedir;
             require($basedir.'/inc/data/language.php');
-            $this->maincontent .= '<div class="code"><strong>'.$language[$this->paste->getLanguage()].'</strong>
-                                   <br />'.$this->paste->getCode().'</div>';
+            $this->maincontent .= '
+            <div class="code"><strong>'.$language[$this->paste->getLanguage()].'</strong>
+            <br />'.$this->paste->getCode().'</div>';
         }
         else
             $this->maincontent .= _('Error: paste not found.');

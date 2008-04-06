@@ -43,7 +43,7 @@ class Textview {
         return $view;
     }
 
-    function prepare($txt, $allow_nl2br=TRUE)
+    function prepare($txt, $allow_nl2br=TRUE, $is_wiki=FALSE)
     {
         // Colorize code
         if (!function_exists('code_parse'))
@@ -117,12 +117,46 @@ class Textview {
         $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
         $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
 
+        // Add automatic line breaks and uggly correct known errors
         if ($allow_nl2br)
         {
             $txt = nl2br($txt);
             $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />');
             $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>');
             $txt = str_replace($arr0, $arr1, $txt);
+        }
+
+        //Special rules if the text is a page from a wiki
+        if ($is_wiki)
+        {
+            // Set the name of the project
+            global $projectdbname;
+            $projectdbname = $is_wiki;
+
+            // Treatment for forced wiki link via [wiki=PageName Link name]
+            function wiki_parse($arg)
+            {
+                global $projectdbname;
+
+                if (ereg("^([A-Z]{1})([a-z]+)([A-Z]{1})([a-z]+)$", $arg[1]))
+                    return '<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[2].'</a>';
+                else
+                    return $arg[0];
+            }
+            $txt = preg_replace_callback('#\[wiki=([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)\s(.+?)\]#s', 'wiki_parse', $txt);
+
+            // Treatment for automatic wiki link via PageName
+            function wiki_parse_automatic($arg)
+            {
+                global $projectdbname;
+
+                if ($arg[0][0] == '!')
+                    return mb_substr($arg[0], 1);
+                else
+                    return ' <a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[1].'</a>';
+            }
+            $txt = preg_replace_callback('#[^doc\/|=]([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)#s', 'wiki_parse_automatic', $txt);
+
         }
 
         return $txt;

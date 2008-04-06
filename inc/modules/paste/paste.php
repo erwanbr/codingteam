@@ -94,6 +94,14 @@ class Paste {
                                                  ));
     }
 
+    function unload()
+    {
+        $this->loaded = FALSE;
+        
+        unset($this->id, $this->pid, $this->title, $this->unregistered_nick, $this->registered_id,
+        $this->author_ip, $this->language, $this->source, $this->code, $this->time, $this->date);
+    }
+
     function load_by_id($paste_id)
     {
         if ($this->loaded)

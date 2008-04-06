@@ -57,11 +57,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($project_to_show, 'dbname');
         if (!$projects)
-            $this->error->displayError('Project not found.', 0);
+            $this->error->displayError(_('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError('This project have to be validated.', 0);
+            $this->error->displayError(_('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -138,15 +138,8 @@ class View {
                 array_push($developers_list, $nick);
         }
 
-        list($date, $hours) = split(' ', $this->date);
-        list($year, $month, $day) = split('-',$date);
-        list($hour, $min, $sec) = split(':',$hours);
-        $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year)); 
-
-        $val = explode(' ', $this->date);
-        $date = explode('-', $val[0]);
-        $time = explode(':', $val[1]);
-        $epochdate = mktime($time[0], $time[1], $time[2], $date[1], $date[2], $date[0]);
+        $rfcdate = convertDate($this->date, 'datetime', 'rfc');
+        $epochdate = date('Y-m-d H:i:s', $timestamp);
 
         $textview = getClass('textview');
 

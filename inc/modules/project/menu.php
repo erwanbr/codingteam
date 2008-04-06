@@ -76,7 +76,7 @@ class Menu {
             <a href="project/'.$this->dbname.'/download"><span class="element element10">'._('Download').'</span></a>
             <a href="project/'.$this->dbname.'/roadmap"><span class="element element20">'._('Roadmap').'</span></a>
             <div class="hr"></div>
-            <a href="project/'.$this->dbname.'/wiki"><span class="element element11">'._('Documentation').'</span></a>
+            <a href="project/'.$this->dbname.'/doc"><span class="element element11">'._('Documentation').'</span></a>
             <a href="project/'.$this->dbname.'/news"><span class="element element12">'._('News').'</span></a>
             <a href="project/'.$this->dbname.'/screenshots"><span class="element element13">'._('Screenshots').'</span></a>
             <div class="hr"></div>

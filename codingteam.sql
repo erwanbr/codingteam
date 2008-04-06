@@ -139,6 +139,25 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_log` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
+-- projects_doc
+--
+
+CREATE TABLE IF NOT EXISTS `projects_doc` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `link` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `log` tinytext collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `is_public` tinyint(1) NOT NULL,
+  `datetime` datetime NOT NULL,
+  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
+  `registered_id` int(11) NOT NULL,
+  `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects_downloads
 --
 
@@ -160,12 +179,12 @@ CREATE TABLE IF NOT EXISTS `projects_downloads` (
 CREATE TABLE IF NOT EXISTS `projects_news` (
   `id` int(11) NOT NULL auto_increment,
   `projectid` int(11) NOT NULL,
-  `link` TINYTEXT NOT NULL,
-  `title` TINYTEXT NOT NULL,
-  `text` TEXT NOT NULL,
+  `link` tinytext collate utf8_bin NOT NULL,
+  `title` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
   `allow_nl2br` tinyint(1) NOT NULL,
   `authorid` int(11) NOT NULL,
-  `datetime` DATETIME NOT NULL,
+  `datetime` datetime NOT NULL,
   `nbseen` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
 ) ENGINE = InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
@@ -278,3 +297,6 @@ ALTER TABLE `projects_bugs_answers`
 
 ALTER TABLE `projects_todo`
   ADD CONSTRAINT `constr_projects_projectid6` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_doc`
+  ADD CONSTRAINT `constr_projects_projectid7` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
