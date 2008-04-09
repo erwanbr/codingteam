@@ -21,18 +21,18 @@
 
 echo 'This script create the mo.'
 
-echo -n 'Language [en_EN.UTF8]:'
-read -e LANG
+echo -n 'Language [en_GB]:'
+read -e GETTEXTLANG
 
-if [ ! $LANG ] ; then
-  LANG='en_EN.UTF8'
+if [ ! $GETTEXTLANG ] ; then
+  GETTEXTLANG='en_GB'
 fi
 
-if [ -d "../../i18n/$LANG" ] ; then
-  if [ -f "../../i18n/$LANG/LC_MESSAGES/codingteam.mo" ] ; then
-    rm ../../i18n/$LANG/LC_MESSAGES/codingteam.mo
+if [ -d "../../i18n/$GETTEXTLANG" ] ; then
+  if [ -f "../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.mo" ] ; then
+    rm ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.mo
   fi
-  msgfmt -o ../../i18n/$LANG/LC_MESSAGES/codingteam.mo ../../i18n/$LANG/LC_MESSAGES/codingteam.po
+  msgfmt ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.po -o ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.mo -v
 fi
 
 echo '[DONE]'

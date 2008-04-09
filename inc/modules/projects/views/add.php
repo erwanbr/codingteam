@@ -320,8 +320,6 @@ class View {
                 }
                 else
                 {
-                    $this->form_info = _('This project have been edited.');
-                    
                     $this->project->setName($this->form_name);
                     $this->project->setDbname($this->form_dbname);
                     $this->project->setWebsite($this->form_website);
@@ -338,6 +336,9 @@ class View {
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
+
+                    global $baseurl;
+                    Header('Location: '.$baseurl.'project/'.$this->project->getDbname());
                 }
             }
         }

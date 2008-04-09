@@ -14,9 +14,8 @@ SVN Browse:
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
- * php                              http://www.php.net (>= 5, compiled with: pdo)
+ * php                              http://www.php.net (>= 5, compiled with: pdo, gettext)
  * php-cli                          http://www.php.net/features.commandline
- * php-gettext                      http://savannah.nongnu.org/projects/php-gettext
  * subversion                       http://subversion.tigris.org
 
 Using icons from these themes:

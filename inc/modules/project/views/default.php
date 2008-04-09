@@ -160,7 +160,7 @@ class View {
         $return['date'] = $this->date;
         $return['date-epoch'] = $epochdate;
         
-        $return['description'] = $textview->prepare($this->text, $this->allow_nl2br);
+        $return['description'] = htmlspecialchars($this->text, $this->allow_nl2br);
 
         return $return;
     }

@@ -128,7 +128,7 @@ function getStaticPage($basedir, $db, $page)
 
 function i18nDate($date, $lang)
 {
-    if ($lang == 'fr')
+    if ($lang == 'fr_FR')
     {
         $d = array();
         $d['day'] = mb_substr($date, 8, 2);
@@ -250,9 +250,15 @@ function deleteCacheVersion($pagetag, $type='xhtml')
         exit('Error.');
 
     global $basedir;
-    $file = $basedir.'/public/cache/'.$type.'/'.sha1($pagetag);
 
-    if (is_file($file))
-        unlink($file);
+    $langdir = opendir($basedir.'/i18n/');
+    while ($cdl = readdir($langdir))
+        if (mb_substr($cdl, 0, 1) != '.')
+        {
+            $file = $basedir.'/public/cache/'.$type.'/'.sha1($cdl.'/'.$pagetag);
+
+            if (is_file($file))
+                unlink($file);
+        }
 }
 ?>

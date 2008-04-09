@@ -916,7 +916,7 @@ class View {
             <thead><tr>
               <th style="width: 10%;">'._('ID').'</th>
               <th style="width: 35%;">'._('Name').'</th>
-              <th style="width: 20%;">'._('Priority').'</th>
+              <th style="width: 20%;">'._('Status').'</th>
               <th style="width: 20%;">'._('Type').'</th>
               <th style="width: 15%;">'._('Version').'</th>
             </tr></thead>';
@@ -950,7 +950,7 @@ class View {
                     $this->maincontent .= ' class="current-td center"';
                 else
                     $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$priority[$bugs_list[$i]['priority']].'</td>
+                $this->maincontent .= ' >'.$status[$bugs_list[$i]['status']].'</td>
                 <td';
                 if ($orderby == 'type')            
                     $this->maincontent .= ' class="current-td center"';

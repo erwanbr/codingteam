@@ -86,7 +86,7 @@ class Session
                 if ($user->getId() == $cookiea)
                 {
                     if ($user->getLevel() == 'banned')
-                        $this->error->displayError('Banned member cannot log in.', 0);
+                        $this->error->displayError(_('Banned member cannot log in.'), 0);
                     else
                     {
                         $_SESSION['id'] = $user->getId();
@@ -124,7 +124,7 @@ class Session
             if ($user->getPassword() == $hash)
             {
                 if ($user->getLevel() == 'banned')
-                    $this->error->displayError('Banned member cannot log in.', 0);
+                    $this->error->displayError(_('Banned member cannot log in.'), 0);
                 else
                 {
                     $_SESSION['id'] = $user->getId();
@@ -140,10 +140,10 @@ class Session
                 }
             }
             else
-                $this->error->displayError('Authentification error!<br />Please verify your password (case-sensitive).', 0);
+                $this->error->displayError(_('Authentification error! Please verify your password (case-sensitive).'), 0);
         }
         else
-            $this->error->displayError('Authentification error!<br />Please verify your nickname (case-sensitive).', 0);
+            $this->error->displayError(_('Authentification error! Please verify your nickname (case-sensitive).'), 0);
     }
     
     function isLogged()

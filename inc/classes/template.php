@@ -354,7 +354,7 @@ class Template {
         // Set page content
         if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
         {
-            $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1(getURLbyTags($this->page));
+            $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1($this->lang.'/'.getURLbyTags($this->page));
             if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
             {
                 $content = $view_loaded->showPage();
@@ -376,7 +376,7 @@ class Template {
             $replace[] = $value;
         }
         $this->tpl_show = str_replace($search, $replace, $this->tpl_file);
-        
+
         // Show the result
         echo $this->tpl_show;
     }

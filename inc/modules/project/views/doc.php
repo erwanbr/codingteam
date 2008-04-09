@@ -244,22 +244,27 @@ class View {
 
             if ($this->form_text != $this->page_content && !$this->form_error)
             {
-                $this->project_doc->addPage($this->id, array('link' => $this->page_name,
-                                                             'text' => $this->form_text,
-                                                             'log' => $this->form_log,
-                                                             'allow_nl2br' => $allow_nl2br,
-                                                             'is_public' => $this->form_rule,
-                                                             'datetime' => date('Y-m-d H:i:s'),
-                                                             'unregistered_nick' => $unregistered_nick,
-                                                             'registered_id' => $registered_id,
-                                                             'author_ip' => $_SESSION['ip']
-                                                            ));
+                if (isset($_POST['previsualise']))
+                    $this->form_previsualise = $this->form_text;
+                else
+                {
+                    $this->project_doc->addPage($this->id, array('link' => $this->page_name,
+                                                                 'text' => $this->form_text,
+                                                                 'log' => $this->form_log,
+                                                                 'allow_nl2br' => $allow_nl2br,
+                                                                 'is_public' => $this->form_rule,
+                                                                 'datetime' => date('Y-m-d H:i:s'),
+                                                                 'unregistered_nick' => $unregistered_nick,
+                                                                 'registered_id' => $registered_id,
+                                                                 'author_ip' => $_SESSION['ip']
+                                                                ));
 
-                deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
-                deleteCacheVersion('/project/'.$this->dbname.'/doc');
+                    deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
+                    deleteCacheVersion('/project/'.$this->dbname.'/doc');
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name);
+                    global $baseurl;
+                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name);
+                }
             }
         }
     }
@@ -276,6 +281,12 @@ class View {
 
             if (is_string($this->form_error))
                 $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+
+            if (is_string($this->form_previsualise))
+            {
+                $output = $textview->prepare($this->form_previsualise, TRUE, $this->dbname);
+                $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$output['content'].'</div>';
+            }
 
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
@@ -333,7 +344,10 @@ class View {
                 }
 
             $this->maincontent .= '
-            <p><br /><br /><input type="submit" class="submit" value="'._('Edit this page').'" /></p>
+            <p><br /><br />
+            <input name="previsualise" type="submit" class="submit" value="'._('Previsualise').'" />
+            <input type="submit" class="submit" value="'._('Edit this page').'" style="font-weight: bold;" />
+            </p>
             </form>';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
@@ -410,7 +424,7 @@ class View {
 
             $this->maincontent = '<h1>'._('Documentation').'</h1>
             <h2>'.sprintf(_('Differences for %s'), $this->page_name).'</h2>
-            '.sprintf(_('Differences between %s and %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
+            '.sprintf(_('Differences between %s and %s (lastest).'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
             '<div class="code">'.$diff->output.'</div>
             
             <p style="margin-top: 20px;display: block;margin-left: auto;margin-right: auto;width: 95%;">
@@ -421,16 +435,51 @@ class View {
         }
         elseif (empty($this->page[5]))
         {
-            $this->maincontent .= '<h2>'.$this->page_name.'</h2>
+            $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
+
+            $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
             <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 13.2em;">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
               <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
 
             <a href="project/'.$this->dbname.'/doc/log/'.$this->page_name.'">
-              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'._('Revision history').'</span></a>
-            </div>';
+              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'._('Revision history').'</span></a>';
 
-            $this->maincontent .= $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
+            $wikimenu = $output['menu'];
+            if (!empty($output['menu']))
+            {
+                $this->maincontent .= '<div style="font-size: 0.8em;margin-top: 10px;">
+                <h3>'._('Page menu').'</h3>
+                <ul>';
+
+                $i = 0;
+                $j = 1;
+                foreach ($wikimenu as $element)
+                {
+                    $this->maincontent .= '<li style="margin-top: 10px;">
+                    <a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#title-'.$j.'" style="font-weight: bold;">'.$element[0].'</a><br />';
+                    $j ++;
+
+                    foreach ($element[1] as $subelement)
+                    {
+                        $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.$subelement.'</a><br />';
+                        $i ++;
+                    }
+
+                    $this->maincontent .= '</li>';
+                }
+
+                $this->maincontent .= '</ul>
+                </div>';
+            }
+            $this->maincontent .= '</div>';
+
+            if (!$this->project_doc->isLastest())
+                $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
+                '.sprintf(_('Warning: The page you are currently viewing is not the last revision. To view the current version, %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'._('click here').'</a>').'
+                </div>';
+
+            $this->maincontent .= $output['content'];
         }
 
         return $this->maincontent;

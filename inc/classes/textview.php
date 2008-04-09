@@ -38,7 +38,7 @@ class Textview {
                   </script>
                   <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" checked=\"checked\" />&nbsp;"._('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 700px;\">".$this->value."</textarea>
-                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
+                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
         
         return $view;
     }
@@ -85,9 +85,9 @@ class Textview {
         $txt = preg_replace_callback('#\<code>(.+?)\</code\>#si','code_parse', $txt);
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
-        // Removing unallowed markups, if found.
+        // Removing markups if not in list.
         $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li',
-                              'h3', 'h4', 'p', 'strong', 'em', 'pre', 'span', 'div', 'sub', 'sup',
+                              'h3', 'h4', 'p', 'br', 'strong', 'em', 'pre', 'span', 'div', 'sub', 'sup',
                               'table', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td');
 
         preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);
@@ -121,8 +121,8 @@ class Textview {
         if ($allow_nl2br)
         {
             $txt = nl2br($txt);
-            $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />');
-            $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>');
+            $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />', '</h3><br />', '</h4><br />');
+            $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>', '</h3>', '</h4>');
             $txt = str_replace($arr0, $arr1, $txt);
         }
 
@@ -157,9 +157,36 @@ class Textview {
             }
             $txt = preg_replace_callback('#[^doc\/|=]([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)#s', 'wiki_parse_automatic', $txt);
 
-        }
+            // Generate the menu with <h3>/<h4>
+            global $menu, $i;
+            $menu = array();
+            $i = 0;
 
-        return $txt;
+            function gen_menu($arg)
+            {
+                global $menu, $i;
+
+                if (mb_substr($arg[0], 0, 4) == '<h4>')
+                    $id = array_push($menu[count($menu) - 1][1], $arg[1]);
+                else
+                    $id = array_push($menu, array($arg[1] , array()));
+
+                if (mb_substr($arg[0], 0, 4) == '<h3>')
+                    $return = '<h3 id="title-'.$id.'">'.$arg[1].'</h3>';
+                else
+                {
+                    $return = '<h4 id="subtitle-'.$i.'">'.$arg[1].'</h4>';
+                    $i ++;
+                }
+                
+                return $return;
+            }
+            $txt = preg_replace_callback('#<h[4|3]>(.+?)</h[4|3]>#s', 'gen_menu', $txt);
+
+            return array('menu' => $menu, 'content' => $txt);
+        }
+        else
+            return $txt;
     }
 }
 ?>

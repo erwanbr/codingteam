@@ -21,18 +21,18 @@
 
 echo 'This script create the po localisation for translaters (if the po already exist, it is updated).'
 
-echo -n 'Language [en_EN.UTF8]:'
-read -e LANG
+echo -n 'Language [en_GB]:'
+read -e GETTEXTLANG
 
-if [ ! $LANG ] ; then
-  LANG='en_EN.UTF8'
+if [ ! $GETTEXTLANG ] ; then
+  GETTEXTLANG='en_GB'
 fi
 
-if [ -d "../../i18n/$LANG" ] ; then
-  if [ -f "../../i18n/$LANG/LC_MESSAGES/codingteam.po" ] ; then
-    msgmerge -U ../../i18n/$LANG/LC_MESSAGES/codingteam.po codingteam.pot
+if [ -d "../../i18n/$GETTEXTLANG" ] ; then
+  if [ -f "../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.po" ] ; then
+    msgmerge -U ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.po codingteam.pot
   else
-    msginit -i codingteam.pot -o ../../i18n/$LANG/LC_MESSAGES/codingteam.po
+    msginit -i codingteam.pot -o ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.po --locale=$GETTEXTLANG
   fi
 fi
 

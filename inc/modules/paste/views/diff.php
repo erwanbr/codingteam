@@ -85,7 +85,7 @@ class View {
         $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
 
         $this->maincontent .= '<h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>
-        <h2>'._('Differences with another revision').'</h2>'.$diff->output;
+        <h2>'.sprintf(_('Differences between revision %s and %s'), '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>', '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>').'</h2>'.$diff->output;
 
         return $this->maincontent;
     }

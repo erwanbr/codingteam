@@ -95,6 +95,18 @@ class Doc {
             return $this->ct_db->select('projects_doc', array('projectid' => $this->projectid, 'link' => $this->link), '*', 'ORDER BY id DESC');
     }
 
+    function isLastest()
+    {
+        if ($this->loaded)
+        {
+            $req = $this->ct_db->select('projects_doc', array('projectid' => $this->projectid, 'link' => $this->link), '*', 'ORDER BY id DESC LIMIT 1');
+            if ($this->id == $req[0]['id'])
+                return TRUE;
+            else
+                return FALSE; 
+        }
+    }
+
     function updateField($field, $value)
     {
         if (isset($this->id))

@@ -73,30 +73,41 @@ class CodingTeam
         }
 
         // List all available language
-        $langlist_lang = array();
-        $langlist_code = array();
+        $langlist = array();
         $langdir = opendir($basedir.'/i18n/');
         while ($cdl = readdir($langdir))
             if (mb_substr($cdl, 0, 1) != '.')
             {
-                array_push($langlist_lang, $cdl);
-                array_push($langlist_code, mb_substr($cdl, 0, 2));
+                $langlist[mb_substr($cdl, 0, 2)] = $cdl;
             }
-
-        // Sort langs alphabetically
-        sort($langlist_lang);
-        sort($langlist_code);
 
         // Get the language of the client and select it
         // This choice can be changed by user configuration
-        $accept_language = mb_substr($_SERVER["HTTP_ACCEPT_LANGUAGE"], 0, 2);
-        
-        if (in_array($accept_language, $langlist_code))
-            $lang = $accept_language;
+        $accept_language = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
 
+        foreach ($accept_language as $value) 
+        {
+            // Get the language code
+            $choice = mb_substr($value, 0, 2); 
+
+            // Check if the language is in the list 
+            if (array_key_exists($choice, $langlist))
+            {
+                $lang = $langlist[$choice];
+                break;
+            }
+
+        }
         // No language found, use english (default)
-        else
-            $lang = 'en';
+        if (empty($lang))
+            $lang = 'en_GB';
+
+        // Start Gettext support
+        putenv('LANG='.$lang.'.UTF-8');
+        setlocale(LC_ALL, $lang.'.UTF-8');
+        bindtextdomain('codingteam', $basedir.'/i18n');
+        textdomain('codingteam');
+        bind_textdomain_codeset('codingteam', 'UTF-8');
 
         // Error class
         require ($basedir.'/inc/classes/error.php');
@@ -128,20 +139,23 @@ class CodingTeam
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
         if (!empty($_SESSION['lang']))
-            if (in_array($_SESSION['lang'], $langlist_code))
-                $lang = $_SESSION['lang'];
+            if (array_key_exists($_SESSION['lang'], $langlist))
+                $lang = $langlist[$_SESSION['lang']];
             else
-                $lang = 'en';
+                $lang = 'en_GB';
 
-        // Start Gettext support
-        setlocale(LC_ALL, $lang);
-        bindtextdomain('codingteam', $basedir.'/i18n');
-        textdomain('codingteam');
+        // Change lang
+        putenv('LANG='.$lang.'.UTF-8');
+        setlocale(LC_ALL, $lang.'.UTF-8');
+
+        // Send headers
+        Header('Content-Language: '.$lang);
+        Header('Content-Type: text/html; charset=UTF-8');
 
         // Load module
         require($basedir.'/inc/classes/template.php');
         $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                $baseurl, $langlist_code, $lang, $error);
+                                $baseurl, $langlist, $lang, $error);
     }
 }
 ?>

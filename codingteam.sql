@@ -173,6 +173,41 @@ CREATE TABLE IF NOT EXISTS `projects_downloads` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- projects_forum
+--
+
+CREATE TABLE IF NOT EXISTS `projects_forum` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `category` enum('help','development','userscomments','global') collate utf8_bin NOT NULL,
+  `title` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
+  `registered_id` int(11) NOT NULL,
+  `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  `answers` int(11) NOT NULL,
+  `last_answer_date` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_forum_answers
+--
+
+CREATE TABLE IF NOT EXISTS `projects_forum_answers` (
+  `id` int(11) NOT NULL auto_increment,
+  `postid` int(11) NOT NULL,
+  `title` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
+  `registered_id` int(11) NOT NULL,
+  `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects_news
 --
 
@@ -300,3 +335,9 @@ ALTER TABLE `projects_todo`
 
 ALTER TABLE `projects_doc`
   ADD CONSTRAINT `constr_projects_projectid7` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_forum`
+  ADD CONSTRAINT `constr_projects_projectid8` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_forum_answers`
+  ADD CONSTRAINT `constr_projects_forum_postid` FOREIGN KEY (postid) REFERENCES projects_forum(id) ON DELETE CASCADE;
