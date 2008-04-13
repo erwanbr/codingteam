@@ -80,21 +80,63 @@ class View {
         for ($i=0; $i<count($listkeys); $i++)
         {
             $this->maincontent .= '<h2>'.$listkeys[$i]['group'].'</h2>
-            <table style="margin-bottom: 20px;">
+            <table style="margin-bottom: 20px;width: 100%;">
             <thead><tr>
-            <th style="width:150px;" class="current-th">'._('Key name').'</th>
-            <th style="width:250px;">'._('Key value').'</th>
-            <th style="width:300px;">'._('Key description (english only)').'</th>
+            <th style="width: 16%;" class="current-th">'._('Key name').'</th>
+            <th style="width: 250px;">'._('Key value').'</th>
+            <th style="">'._('Key description (english only)').'</th>
             </tr></thead>
             <tbody>';
 
             for ($j=0; $j<count($listkeys[$i]['keys']); $j++)
             {
                 $inputname = $listkeys[$i]['group'].'_'.$listkeys[$i]['keys'][$j]['field'];
+                $field = $listkeys[$i]['keys'][$j]['field'];
+                $text = $listkeys[$i]['keys'][$j]['text'];
+                $value = htmlspecialchars($listkeys[$i]['keys'][$j]['value']);
+
                 $this->maincontent .= '<tr>
-                <td class="current-td">'.$listkeys[$i]['keys'][$j]['field'].'</td>
-                <td>&nbsp;<input type="text" name="key_'.$inputname.'" value="'.htmlspecialchars($listkeys[$i]['keys'][$j]['value']).'" style="margin: 0px;width: 245px;" /></td>
-                <td><em>'.$listkeys[$i]['keys'][$j]['text'].'</em></td>
+                <td class="current-td">';
+
+                if (empty($text))
+                    $this->maincontent .= '<em>'.$field.'</em>';
+                else
+                    $this->maincontent .= $field;
+
+                $this->maincontent .= '</td>
+                <td>&nbsp;';
+
+                if (in_array($value, array('true', 'false')))
+                {
+                    $this->maincontent .= '<select name="key_'.$inputname.'" style="margin: 0px;width: 250px;">
+                    <option value="true"';
+
+                    if ($value == 'true')
+                     $this->maincontent .= ' selected="selected"';
+
+                    $this->maincontent .= '>True</option>
+                    <option value="false"';
+
+                    if ($value == 'false')
+                     $this->maincontent .= ' selected="selected"';
+
+                    $this->maincontent .= '>False</option>
+                    </select>';
+                }
+                else
+                {
+                    $this->maincontent .= '<input type="text" name="key_'.$inputname.'" value="'.$value.'"';
+
+                    if (empty($text))
+                        $this->maincontent .= ' style="margin: 0px;width: 245px;background: #f0f0f0;" disabled="disabled"';
+                    else
+                        $this->maincontent .= ' style="margin: 0px;width: 245px;"';
+
+                    $this->maincontent .= ' />';
+                }
+
+                $this->maincontent .= '</td>
+                <td><em>'.$text.'</em></td>
                 </tr>';
             }
 

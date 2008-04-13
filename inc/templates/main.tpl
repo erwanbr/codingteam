@@ -25,7 +25,7 @@
 		        <li><a href="index" {tpl:index}>CodingTeam</a></li>
 		        <li><a href="projects" {tpl:projects}>{link_freesoftwareprojects}</a></li>
 		        <li><a href="forum" {tpl:forum}>{link_forum}</a></li>
-		        <li><a href="jabber" {tpl:jabber}>{link_jabberserver}</a></li>
+		        <li><a href="jabber/default/nbuser:desc" {tpl:jabber}>{link_jabberserver}</a></li>
 		        <li><a href="paste" {tpl:paste}>{link_notepad}</a></li>
 		    </ul>
         </div>

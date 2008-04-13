@@ -14,9 +14,19 @@ SVN Browse:
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
- * php                              http://www.php.net (>= 5, compiled with: pdo, gettext)
+ * php                              http://www.php.net (>= 5, compiled with: pdo, gettext, simplexml)
  * php-cli                          http://www.php.net/features.commandline
  * subversion                       http://subversion.tigris.org
+
+CodingTeam also needs a Jabber server. See: http://www.jabber.org/servers
+
+Database layer:
+ * Tested with MySQL (>= 5)
+ * Should work with Postgresql or SQLite (please report any bugs)
+
+ *****************************
+   LEGAL NOTES
+ *****************************
 
 Using icons from these themes:
  * Human Gnome  (Oct 28 2006)       http://www.gnome-look.org/content/show.php?content=47925
@@ -24,18 +34,22 @@ Using icons from these themes:
  Description: Tangoish theme with bright orange colours
 
 Using these libraries:
- * GeSHi 1.0.7.20                   http://qbnz.com/highlighter/
- License: GNU General Public License, version 2 or higher
- Description: With our useful patches in order to full respect XHTML 1.0 Strict
-
  * diff.class.php                   http://www.holomind.de/phpnet/diff.src.php
  License: GNU General Public License, version 2 or higher
  Description: Diff implemented in pure php, written from scratch (modified by pastebin) and
               modified by us for decent code rendering.
 
- ************
+ * GeSHi 1.0.7.20                   http://qbnz.com/highlighter
+ License: GNU General Public License, version 2 or higher
+ Description: With our useful patches in order to full respect XHTML 1.0 Strict
+
+ * MUCkl 0.4.3                      http://www.muckl.org
+ License: GNU General Public License, version 2 or higher
+ Description: MUCkl is a web based groupchat application.
+
+ *****************************
    TRANSLATION
- ************
+ *****************************
 
 Translaters can use scripts included in the scripts/i18n directory.
 In order to translate CodingTeam, you may follow these steps:
@@ -54,16 +68,16 @@ Now translate the po file in i18n/your_language/LC_MESSAGES
 You can do that simply by lauching:
     ./create_mo
 
- ************
+ *****************************
    JABBER MUCs
- ************
+ *****************************
 
-For development questions: codingteam-dev@conference.codingteam.net
+For developement questions: codingteam-dev@conference.codingteam.net
 For support or other questions: codingteam@conference.codingteam.net
 
- ************
+ *****************************
    WARNING
- ************
+ *****************************
 
 This program isn't usable!
 Please see CodingTeam 0.42 at http://svn.codingteam.net/code/source/tags/0.42

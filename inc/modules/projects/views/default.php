@@ -124,7 +124,7 @@ class View {
         <a href="rss/projects" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
         <table style="width: 100%;">
         <thead><tr>
-        <th style="width: 60%;" colspan="2">'._('Project name').'</th>
+        <th colspan="2">'._('Project name').'</th>
         <th style="width: 15%;" class="center">'._('Registered').'</th>
         <th style="width: 10%;" class="center">'._('Versions').'</th>
         <th style="width: 15%;" class="center">'._('Downloads').'</th>
@@ -165,7 +165,7 @@ class View {
                     $logourl = $logo;
 
                 $this->maincontent .= '<tr>
-                <td class="center" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
                 <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
                 <td style="background: #f0f0f0;" class="center">'.i18nDate($date, $this->lang).'</td>

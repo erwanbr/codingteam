@@ -74,6 +74,9 @@ class View {
         // Delete project
         if (!empty($this->page[4]) && $this->page[4] === 'valid')
         {
+            $svnadmin = getClass('project.svnadmin', $this->dbname);
+            $svnadmin->deleteRepository();
+
             $this->project->deleteProject();
             $this->form_info = sprintf(_('%s has been deleted!'), $this->name);
         }

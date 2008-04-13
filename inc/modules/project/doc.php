@@ -105,6 +105,8 @@ class Doc {
             else
                 return FALSE; 
         }
+        else
+            return TRUE;
     }
 
     function updateField($field, $value)

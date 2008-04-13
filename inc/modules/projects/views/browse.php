@@ -198,7 +198,7 @@ class View {
             
             <table style="width: 100%;">
             <thead><tr>
-            <th style="width: 40%;"';
+            <th';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= ' colspan="2">

@@ -1,6 +1,9 @@
 This file is a step-by-step how to for install and set up CodingTeam on your
 own server.
 
+Before read this document, you should install all dependencies listed in the
+README file.
+
  *****************************
    1. Apache configuration
  *****************************
@@ -35,14 +38,23 @@ Now, you have to create some directories and set these rights on:
     → You must create public/svn/.htaccess with this content:
       Deny from all
 
-This allows CodingTeam to create subversion repositories in the public/svn path,
-to upload files and to write cache version of the pages and the RSS files.
-Apache configurations are stored in public/_apache and authentification files
-in public/_authz.
+    This allows CodingTeam to create subversion repositories in the public/svn path,
+    to upload files and to write cache version of the pages and the RSS files.
+    Apache configurations are stored in public/_apache and authentification files
+    in public/_authz.
 
   public/www-website            - chown www-data:root
     → You must create public/www-website/.htaccess with this content:
       php_flag engine off
+
+    This folder is use for storing the files of the project's website.
+
+  public/muclogs
+    → You must create public/muclogs/.htaccess with this content:
+      Options +Indexes
+
+    This folder should contains logs of your Jabber server rooms and it must be
+    readable by Apache.
 
  *****************************
    3. CodingTeam configuration
@@ -60,7 +72,7 @@ Here a little explanations of the possibles values:
 
   db->type:                The software that run the database
                            There are 3 database software supported:
-                               * for MySQL 3.x/4.x/5.x: `mysql`
+                               * for MySQL 5.x:         `mysql`
                                * for PostgreSQL:        `pgsql`
                                * for SQLite 2/3:        `sqlite`
   db->path:                The path to the database file (only for SQLite)
@@ -79,7 +91,8 @@ for CodingTeam:
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
-  ('jabber', 'server', 'domain', 'The domain of the jabber server.'), 
+  ('jabber', 'server', 'domain', 'The domain of the jabber server.'),
+  ('jabber', 'muc', 'conference.domain', 'The Jabber ID of the conference component.'),
   ('jabber', 'username', 'username', 'The username of the bot.'),
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
@@ -91,6 +104,22 @@ only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve the
 avatar of a member via his Jabber account. You could install your own Omnipresence
 and use it instead of the JabberFR ones.
 See: http://www.codingteam.net/project/omnipresence
+
+Now, you have to configure MUCKl (the web-based client for Jabber chatrooms).
+There are 2 files to edit in inc/libs, start by rename them:
+
+  $ mv config.js-example config.js && mv .htaccess-example .htaccess
+
+In config.js, you should set XMPPDOMAIN and MUCSERVER (at lines 52-53).
+XMPPDOMAIN is the equivalent of `jabber.server` and MUCSERVER of `jabber.muc`!
+
+In .htaccess, you should edit the URL to your Jabber server at line 9.
+Note that HTTP polling needs some configuration on the server-side.
+
+Additionaly, you need to enable 3 Apache modules:
+ - proxy
+ - proxy_connect
+ - proxy_http
 
  *****************************
    4. CodingTeam maintenance

@@ -263,7 +263,7 @@ class View {
 
         $this->maincontent .= '</select><br /><br />
         <strong>'._('Code:').'</strong><br />
-        <textarea name="code" cols="100" rows="20" style="width:700px;">';
+        <textarea name="code" cols="100" rows="20" style="width: 95%;">';
         
         if (!empty($this->form_code))
             $this->maincontent .= htmlspecialchars($this->form_code);

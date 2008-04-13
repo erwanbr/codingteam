@@ -351,11 +351,17 @@ class Template {
         // Set page left menu
         $temp['view:pagemenu'] = $menu->PageMenu(); 
 
+        // Set the expiration time (default is one week)
+        if (isset($view_loaded->time_expire))
+            $time_expire = $view_loaded->time_expire;
+        else
+            $time_expire = ( 3600 * 24 * 7 );
+
         // Set page content
         if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
         {
             $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1($this->lang.'/'.getURLbyTags($this->page));
-            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
+            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - $time_expire) || !file_exists($cachenamefile))
             {
                 $content = $view_loaded->showPage();
                 $filec = fopen($cachenamefile, 'w');

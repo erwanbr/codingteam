@@ -125,7 +125,7 @@ class View {
             
             <table style="width: 100%;">
             <thead><tr>
-            <th style="width: 40%;"';
+            <th';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= ' colspan="2">
@@ -239,7 +239,7 @@ class View {
                         $logourl = $logo;
 
                     $this->maincontent .= '<tr>
-                    <td rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                    <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
                     <td';
                     if ($orderby == 'name')            

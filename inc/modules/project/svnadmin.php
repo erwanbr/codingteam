@@ -41,6 +41,21 @@ class Svnadmin {
 </Location>";
     }
 
+    function deleteRepository()
+    {
+        if (!empty($this->project))
+        {
+            if (is_dir($this->basedir.'/public/svn/'.$this->project))
+                exec('rm -rf '.$this->basedir.'/public/svn/'.$this->project);
+
+            if (is_file($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd'))
+                unlink($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd');
+
+            if (is_file($this->basedir.'/public/svn/_apache/'.$this->project.'.conf'))
+                unlink($this->basedir.'/public/svn/_apache/'.$this->project.'.conf');
+        }
+    }
+
     function createRepository()
     {
         if (!is_dir($this->basedir.'/public/svn/'.$this->project))

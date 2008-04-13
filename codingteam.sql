@@ -208,6 +208,18 @@ CREATE TABLE IF NOT EXISTS `projects_forum_answers` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- projects_jabber
+--
+
+CREATE TABLE IF NOT EXISTS `projects_jabber` (
+  `projectid` int(11) NOT NULL,
+  `jid` varchar(255) collate utf8_bin NOT NULL,
+  `desc` tinytext collate utf8_bin NOT NULL,
+  `nbuser` int(11) NOT NULL,
+  UNIQUE KEY `projectid` (`projectid`,`jid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+--
 -- projects_news
 --
 
@@ -341,3 +353,6 @@ ALTER TABLE `projects_forum`
 
 ALTER TABLE `projects_forum_answers`
   ADD CONSTRAINT `constr_projects_forum_postid` FOREIGN KEY (postid) REFERENCES projects_forum(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_jabber`
+  ADD CONSTRAINT `constr_projects_projectid9` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

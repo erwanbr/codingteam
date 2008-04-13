@@ -104,9 +104,11 @@ sub, sup {
 #container {
   padding: 5px;
   margin-bottom: 5px;
-  margin-left: auto;
+  margin-left: 5px;
+  margin-right: 5px;
+  /* margin-left: auto;
   margin-right: auto;
-  width: 990px;
+  width: 990px; */
   background-color: #ffffff;
   border-left: 1px #8e8e8e solid;  
   border-right: 1px #8e8e8e solid;
@@ -333,7 +335,7 @@ sub, sup {
 }
 
 #menu .submenu .element21 {
-  background-image: url('../../public/images/icons/actions/appointment-new.png');
+  background-image: url('../../public/images/icons/stock/form/stock_form-time-field.png');
 }
 
 #menu .submenu .hr {
