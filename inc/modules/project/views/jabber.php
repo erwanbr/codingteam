@@ -157,25 +157,36 @@ class View {
             </tr></thead>
             <tbody>';
 
-            foreach ($this->project_jabber->getRooms($this->id) as $room)
+            if (count($this->project_jabber->getRooms($this->id)) > 0)
             {
-                $this->maincontent .= '<tr>
-                <td><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
-                <td>'.htmlspecialchars($room['desc']).'</td>
-                <td class="current-td center">'.$room['nbuser'].'</td>';
+                foreach ($this->project_jabber->getRooms($this->id) as $room)
+                {
+                    $this->maincontent .= '<tr>
+                    <td><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
+                    <td>'.htmlspecialchars($room['desc']);
 
-                $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'._('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+                    if ($this->ct_session->isLogged())
+                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                            $this->maincontent .= ' <a href="project/'.$this->dbname.'/jabber/delete/'.$room['jid'].'">'._('(delete)').'</a>';
 
-                global $basedir;
-                if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                    $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'._('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
-                else
-                    $this->maincontent .= '<td class="center">&nbsp;</td>';
+                    $this->maincontent .= '</td>
+                    <td class="current-td center">'.$room['nbuser'].'</td>';
 
-                $this->maincontent .= '</tr>';
+                    $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'._('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+
+                    global $basedir;
+                    if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
+                        $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'._('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                    else
+                        $this->maincontent .= '<td class="center">&nbsp;</td>';
+
+                    $this->maincontent .= '</tr>';
+                }
             }
+            else
+                $this->maincontent .= '<tr><td><em>'._('No rooms.').'</em></td></tr>';
 
-            $this->maincontent .= '</tobdy>
+            $this->maincontent .= '</tbody>
             </table>';
 
             if ($this->ct_session->isLogged())
@@ -186,7 +197,7 @@ class View {
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
                     <p>
                     <strong>'._('Jabber ID: ').'</strong>&nbsp;<input type="text" name="jid" style="width: 200px;" />@'.$mucserver.'<br /><br />
-                    <input class="submit" type="submit" value="'._('Add this room').'" /></p>
+                    <input class="submit" type="submit" value="'._('Add this room').'" />
                     </p>
                     </form>
                     </div>';

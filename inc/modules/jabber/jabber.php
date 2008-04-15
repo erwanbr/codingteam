@@ -79,7 +79,7 @@ class Jabber {
                 else
                 {
                     $nb = 0;
-                    $desc = _('No description found.');
+                    $desc = '';
                 }
 
                 $this->ct_db->update('projects_jabber', array('desc' => $desc, 'nbuser' => $nb), array('jid' => $room['jid']));

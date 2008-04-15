@@ -146,6 +146,9 @@ class View {
 
     function showPage()
     {
+        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'._('Notepad').'</h1>
+        <h2>'._('Add a new entrie').'</h2>';
+
         global $basedir;
         $captcha = generateCaptcha();
 

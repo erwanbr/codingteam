@@ -137,12 +137,13 @@ class View {
     function showPage()
     {
         $list = $this->paste->getLastPaste(20);
+        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'._('Notepad').'</h1>';
 
         if (!$list)
             $this->maincontent .= '<em>'._('Not yet.').'</em>';
         else
         {
-            $this->maincontent .= '<h4>'._('Last 20 pastes').'</h4>
+            $this->maincontent .= '<h2>'._('Last 20 pastes').'</h2>
             <a href="rss/paste" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
             <table style="width: 100%;">
             <thead>

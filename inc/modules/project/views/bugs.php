@@ -547,8 +547,6 @@ class View {
                 while($i < count($answers_list))
                 {
                     $id = $answers_list[$i]['id'];
-                    $user = getUser($answers_list[$i]['authorid'], $this->ct_db);
-                    $nick = htmlspecialchars($user->getNickname());
 
                     // Date of the answer
                     $dateexploded = explode(' ', $answers_list[$i]['datetime']);
@@ -574,14 +572,14 @@ class View {
                     $this->maincontent .= '
                     <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;" id="a'.$id.'">
                       <tr>
-                        <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;font-weight: bold;color: #505050;" colspan="2">
-                          <a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$id.'">'.htmlspecialchars($answers_list[$i]['name']).'</strong>
+                        <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;color: #505050;" colspan="2">
+                          <a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$id.'"><strong>'.htmlspecialchars($answers_list[$i]['name']).'</strong></a> - <em>'.i18nDate($answers_list[$i]['datetime'], $this->lang).'</em>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-left: 5px;width: 25%;color: #505050;background: #f4f4f4;vertical-align: top;">
-                         '.sprintf(_('Posted by %s'), '<a href="users/show/'.$nick.'"><strong>'.$nick.'</strong></a>').'<br />
-                         <em>'.i18nDate($answers_list[$i]['datetime'], $this->lang).'</em><br /><br />
+                         '.show_user_infos('', $answers_list[$i]['authorid'], $this->ct_db, $this->lang).'
+                         <br /><br />
                          '.sprintf(_('Elapsed time: %s %s days (%s hours)'), '<br />', $diff_days, $diff_hours).'
                         </td>
                         <td style="padding-left: 5px;width: 75%;color: #505050;background: #ffffff;vertical-align: top;">
@@ -699,7 +697,7 @@ class View {
                                'name:asc', 'name:desc',
                                'priority:desc',
                                'type:asc', 'type:desc',
-                               'version:asc', 'version:desc'
+                               'status:asc', 'status:desc'
                               );
 
             if (!empty($this->page[6]) && $this->page[6] == 'forceclosed')
@@ -731,10 +729,10 @@ class View {
             else
                 $start = $page * $max;
 
-            if (empty($arg1) || ereg("^[0-9]+$", $arg1))
+            if (empty($arg0) || ereg("^[0-9]+$", $arg0))
                 list($orderby, $rule) = array('priority', 'asc');
             else
-                list($orderby, $rule) = explode(':', $arg1);
+                list($orderby, $rule) = explode(':', $arg0);
 
             if (!$showclosed)
                 $sql = 'AND `status` != \'resolved\' AND `status` != \'rejected\' ORDER BY '.$orderby.' '.strtoupper($rule).', datetime DESC LIMIT '.$start.','.$max;
@@ -762,37 +760,67 @@ class View {
             if ($orderby == 'id')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/id:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/id:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/id:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/id:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('ID').'</th>
               <th style="width: 35%;"';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('Name').'</th>
               <th style="width: 20%;"';
             if ($orderby == 'priority')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/priority:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/priority:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('Priority').'</th>
               <th style="width: 20%;"';
             if ($orderby == 'type')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/type:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/type:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/type:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/type:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('Type').'</th>
               <th style="width: 15%;"';
             if ($orderby == 'version')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/version:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version.'/version:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('Version').'</th>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/status:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
+            if ($showclosed)
+                $this->maincontent .= '/forceclosed';
+                $this->maincontent .= '/status:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+                '._('Status').'</th>
             </tr></thead>
             <tbody>
             <tfoot>
@@ -879,11 +907,11 @@ class View {
                     $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
                 $this->maincontent .= ' >'.$type[$bugs_list[$i]['type']].'</td>
                 <td';
-                if ($orderby == 'version')            
+                if ($orderby == 'status')            
                     $this->maincontent .= ' class="current-td center"';
                 else
                     $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$bugs_list[$i]['version'].'</td>
+                $this->maincontent .= ' >'.$status[$bugs_list[$i]['status']].'</td>
                 </tr>';
             }
 

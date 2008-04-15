@@ -261,4 +261,60 @@ function deleteCacheVersion($pagetag, $type='xhtml')
                 unlink($file);
         }
 }
+
+function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $toolbar=TRUE)
+{
+    $return = '';
+    $config = getClass('config', $ct_db);
+    $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
+
+    if (!empty($unregistered_nick))
+        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: 32px;height: 32px;" />
+        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span style="color: #8e8e8e;font-style: italic;">'._('Anonymous user').'</span>';
+    else
+    {
+        $user = getUser($registered_id, $ct_db);
+        $avatar = htmlspecialchars($user->getAvatar());
+        $nickname = htmlspecialchars($user->getNickname());
+        $jabberid = htmlspecialchars($user->getJid());
+        $website = htmlspecialchars($user->getUrl());
+
+        global $basedir;
+        global $baseurl;
+        $omnipresence_url = $config->get('jabber', 'omnipresence-url');
+            
+        $file = 'public/upload/avatars/'.$nickname;
+        
+        if ($avatar == '!jabber!')
+            $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).'&amp;default='.$baseurl.$baseavatar;
+        elseif ($avatar == '!no!')
+            $logourl = $baseavatar;
+        elseif (file_exists($basedir.'/'.$file))
+            $logourl = 'users/avatar/'.$nickname;
+
+        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: 32px;height: 32px;" />
+        <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a>';
+
+        if (!empty($jabberid))
+            $return .= '<br /><span style="color: #8e8e8e;font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, -3).'.txt"></script></span>';
+
+        if ($toolbar)
+        {
+            $return .= '
+            <div style="background: #f0f0f0;width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
+            <a href="mailto:'.htmlspecialchars($user->getEmail()).'" title="'._('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'._('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
+
+            if (!empty($jabberid))
+                $return .= '<a href="xmpp:'.$jabberid.'" title="'._('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'._('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
+
+            if (!empty($website))
+                $return .= '<a href="'.$website.'" title="'._('View the website of the user').'"><img src="public/images/icons/apps/web-browser.png" alt="'._('View the website of the user').'" style="margin-right: 5px;" /></a>';
+                
+            $return .= '<a href="api/user/'.$nickname.'" title="'._('OpenForge API').'"><img src="public/images/icons/mimetypes/x-office-address-book.png" alt="'._('OpenForge API').'" style="margin-left: 10px;" /></a>
+            </div>';
+        }
+    }
+
+    return $return;
+}
 ?>

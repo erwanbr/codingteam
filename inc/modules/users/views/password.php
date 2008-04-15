@@ -72,7 +72,7 @@ class View {
             {
                 $key = $user->getKeyid();
                 $text = sprintf(_('This is your personnal key (42 characters) for the step 2 of password recovering:'."\n".'%s'), $key);
-                $mail = sendmail(_('Recovering password: your key'), $text, $user->getEmail());
+                $mail = sendmail(_('Recovering password: your key'), $text, $user->getEmail(), $this->ct_db);
                 if (!$mail)
                     $this->form_error = _('Mail cannot be sended!');
                 else
@@ -96,8 +96,33 @@ class View {
             if (!$this->form_error)
             {
                 $user = getUser($key, $this->ct_db, 'keyid');
+                $classadm = getClass('project.admins', $this->ct_db);
+                $classprj = getClass('projects.projects', $this->ct_db);
+
                 if ($user)
                 {
+                    foreach (array('projects', 'projects_admins') as $type)
+                    {
+                        $projects = $classadm->getAdmins($user->getId(), 'user', $type);
+
+                        foreach ($projects as $project)
+                        {
+                            if (isset($project['projectid']))
+                                $id = $project['projectid'];
+                            else
+                                $id = $project['id'];
+
+                            $classprj->load($id);
+                            $dbname = $classprj->getDbname(); 
+
+                            $classsvnadm = getClass('project.svnadmin', $dbname); 
+                            $classsvnadm->deleteUser($user->getNickname());
+                            $classsvnadm->addUser($user->getNickname(), sha1($password0));
+
+                            $classprj->unload();
+                        }
+                    }
+
                     $user->updateField('password', sha1($password0));
                     
                     $this->ct_session->login($user->getNickname(), $password0, 0);

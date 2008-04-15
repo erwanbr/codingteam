@@ -285,7 +285,6 @@ class Template {
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
         $temp['link_freesoftwareprojects'] = _('Projects');
-        $temp['link_forum'] = _('Forum');
         $temp['link_jabberserver'] = _('Jabber');
         $temp['link_notepad'] = _('Notepad');
         $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');

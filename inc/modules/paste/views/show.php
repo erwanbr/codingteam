@@ -87,24 +87,16 @@ class View {
     
             <h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>';
 
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_level($_SESSION['id'], 'moderator', $this->ct_db))
-                {
-                    $this->maincontent .= '<a href="paste/delete/'.$id.'"><img src="public/images/icons/actions/edit-delete.png" alt="delete" style="margin-right: 10px;" /></a>';
-                }
+            $this->maincontent .= '<table style="width: 100%;"><tr><td style="width: 20%;">
+            '.show_user_infos($this->paste->getUnregistered_nick(), $this->paste->getRegistered_id(), $this->ct_db, $this->lang, FALSE).'</td>
+            <td style="vertical-align: top;"><em>'.sprintf(_('Added on %s'), i18nDate($this->paste->getDate(), $this->lang)).'</em>';
 
-            $nck = $this->paste->getUnregistered_nick();
-            if (!empty($nck))
-                $nickname = '<strong>'.htmlspecialchars($this->paste->getUnregistered_nick()).'</strong>';
-            else
-            {
-                $user = getUser($this->paste->getRegistered_id(), $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
-                $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
-            }
-            $this->maincontent .= sprintf(_('Added by %1$s on %2$s.'), $nickname, '<em>'.i18nDate($this->paste->getDate(), $this->lang).'</em>').
-                 '<br /><br />';
-        
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
+                    $this->maincontent .= '<br /><a href="paste/delete/'.$id.'">'._('Delete this paste').'</a>';
+
+            $this->maincontent .= '</td></tr></table>';
+
             $parent_req = $this->paste->getParent();
             if ($parent_req)
             {

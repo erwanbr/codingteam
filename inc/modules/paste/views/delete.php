@@ -47,7 +47,7 @@ class View {
 
         // Delete if rights
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_level($_SESSION['id'], 'moderator', $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
             {
                 $this->paste->removePaste($id);
             

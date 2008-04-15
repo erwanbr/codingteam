@@ -443,7 +443,7 @@ class View {
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))            
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/delete/admin/'.$nick.'">
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'">
                     <img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>';
 
             $this->maincontent .= '&nbsp;</td>

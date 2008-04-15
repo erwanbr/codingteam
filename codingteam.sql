@@ -179,7 +179,7 @@ CREATE TABLE IF NOT EXISTS `projects_downloads` (
 CREATE TABLE IF NOT EXISTS `projects_forum` (
   `id` int(11) NOT NULL auto_increment,
   `projectid` int(11) NOT NULL,
-  `category` enum('help','development','userscomments','global') collate utf8_bin NOT NULL,
+  `category` enum('help','developement','userscomments','global') collate utf8_bin NOT NULL,
   `title` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
   `allow_nl2br` tinyint(1) NOT NULL,
@@ -188,6 +188,8 @@ CREATE TABLE IF NOT EXISTS `projects_forum` (
   `author_ip` varchar(15) collate utf8_bin NOT NULL,
   `answers` int(11) NOT NULL,
   `last_answer_date` datetime NOT NULL,
+  `datetime` datetime NOT NULL,
+  `is_open` tinyint(1) NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
@@ -198,12 +200,12 @@ CREATE TABLE IF NOT EXISTS `projects_forum` (
 CREATE TABLE IF NOT EXISTS `projects_forum_answers` (
   `id` int(11) NOT NULL auto_increment,
   `postid` int(11) NOT NULL,
-  `title` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
   `allow_nl2br` tinyint(1) NOT NULL,
   `unregistered_nick` tinytext collate utf8_bin NOT NULL,
   `registered_id` int(11) NOT NULL,
   `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  `datetime` datetime NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
@@ -300,11 +302,11 @@ CREATE TABLE IF NOT EXISTS `users` (
   `surname` tinytext collate utf8_bin NOT NULL,
   `name` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
-  `email` tinytext collate utf8_bin NOT NULL,
+  `email` varchar(255) collate utf8_bin NOT NULL,
   `jid` tinytext collate utf8_bin NOT NULL,
   `url` tinytext collate utf8_bin NOT NULL,
   `avatar` tinytext collate utf8_bin NOT NULL,
-  `level` enum('administrator','moderator','member','banned') collate utf8_bin NOT NULL,
+  `level` enum('administrator','member','banned') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),

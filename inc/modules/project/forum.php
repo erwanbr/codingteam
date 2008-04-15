@@ -1,0 +1,313 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class Forum {
+    private $ct_db;
+    public $id, $projectid, $category, $title, $text, $allow_nl2br, $unregistered_nick, $registered_id,
+    $author_ip,$answers, $last_answer_date, $is_open;
+
+    function __construct($db)
+    {
+        $this->ct_db = $db;
+    }
+
+    function addAnswer($postid, $array)
+    {
+        return $this->ct_db->insert('projects_forum_answers', array('postid' => $postid,
+                                                                    'text' => $array['text'],
+                                                                    'allow_nl2br' => $array['allow_nl2br'],
+                                                                    'unregistered_nick' => $array['unregistered_nick'],
+                                                                    'registered_id' => $array['registered_id'],
+                                                                    'author_ip' => $array['author_ip'],
+                                                                    'datetime' => $array['datetime']
+                                                                   ));
+    }
+
+    function editAnswer($postid, $array)
+    {
+        return $this->ct_db->update('projects_forum_answers', array('text' => $array['text'],
+                                                                    'allow_nl2br' => $array['allow_nl2br']
+                                                                   ), array('id' => $postid));
+    }
+
+    function loadAnswer($postid)
+    {
+        $req = $this->ct_db->select('projects_forum_answers', array('id' => $postid), 'text, registered_id', $sql);
+
+        return array('text' => $req[0]['text'], 'authorid' => $req[0]['registered_id']);
+    }
+
+    function addTopic($projectid, $array)
+    {
+        return $this->ct_db->insert('projects_forum', array('projectid' => $projectid,
+                                                            'category' => $array['category'],
+                                                            'title' => $array['title'],
+                                                            'text' => $array['text'],
+                                                            'allow_nl2br' => $array['allow_nl2br'],
+                                                            'unregistered_nick' => $array['unregistered_nick'],
+                                                            'registered_id' => $array['registered_id'],
+                                                            'author_ip' => $array['author_ip'],
+                                                            'datetime' => $array['datetime'],
+                                                            'is_open' => TRUE
+                                                           ));
+    }
+
+    function countTopics($category, $projectid)
+    {
+        return count($this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'id'));
+    }
+
+    function countMessages($category, $projectid)
+    {
+        $topics = $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'id');
+        $global = count($topics);
+        foreach ($topics as $topic)
+        {
+            $global = $global + count($this->ct_db->select('projects_forum_answers', array('postid' => $topic['id']), 'id'));
+        }
+
+        return $global;
+    }
+
+    function getTopics($category, $projectid, $sql='')
+    {
+        return $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), '*', $sql);
+    }
+
+    function deleteTopic($projectid, $id)
+    {
+        return $this->ct_db->delete('projects_forum', array('projectid' => $projectid, 'id' => $id));
+    }
+
+    function toggleClose($projectid, $id)
+    {
+        $req = $this->ct_db->select('projects_forum', array('id' => $id), 'is_open');
+        
+        if ($req[0]['is_open'])
+            $value = FALSE;
+        else
+            $value = TRUE;
+
+        return $this->ct_db->update('projects_forum', array('is_open' => $value), array('projectid' => $projectid, 'id' => $id));
+    }
+
+    function load($post_id, $loadby='id')
+    {
+        if ($this->loaded)
+            return TRUE;
+        else
+        {
+            $req = $this->ct_db->select('projects_forum', array($loadby => $post_id), '*', 'LIMIT 1');
+
+            if (count($req) == 1)
+            {
+                $this->id = $req[0]['id'];
+                $this->projectid = $req[0]['projectid'];
+                $this->category = $req[0]['category'];
+                $this->title = $req[0]['title'];
+                $this->text = $req[0]['text'];
+                $this->allow_nl2br = $req[0]['allow_nl2br'];
+                $this->unregistered_nick = $req[0]['unregistered_nick'];
+                $this->registered_id = $req[0]['registered_id'];
+                $this->author_ip = $req[0]['author_ip'];
+                $this->answers = $req[0]['answers'];
+                $this->last_answer_date = $req[0]['last_answer_date'];
+                $this->datetime = $req[0]['datetime'];
+                $this->is_open = $req[0]['is_open'];
+
+                $this->loaded = TRUE;
+                return TRUE;
+            }
+            else
+                return FALSE;
+        }
+    }
+
+    function getAnswersList($sql='')
+    {
+        $req0 = count($this->ct_db->select('projects_forum_answers', array('postid' => $this->id)));
+        $req1 = $this->ct_db->select('projects_forum_answers', array('postid' => $this->id), '*', $sql);
+        
+        return array($req0, $req1);
+    }
+
+    function updateField($field, $value)
+    {
+        if (isset($this->id))
+            $this->ct_db->update('projects_forum', array($field => $value), array('id' => $this->id));
+    }
+
+    function getId()
+    {
+        if ($this->loaded)
+            return $this->id;
+    }
+
+    function setId($id)
+    {
+        $this->updateField('id', $id);
+        $this->id = $id;
+    }
+
+    function getProjectid()
+    {
+        if ($this->loaded)
+            return $this->projectid;
+    }
+
+    function setProjectid($projectid)
+    {
+        $this->updateField('projectid', $projectid);
+        $this->projectid = $projectid;
+    }
+
+    function getCategory()
+    {
+        if ($this->loaded)
+            return $this->category;
+    }
+
+    function setCategory($category)
+    {
+        $this->updateField('category', $category);
+        $this->category = $category;
+    }
+
+    function getTitle()
+    {
+        if ($this->loaded)
+            return $this->title;
+    }
+
+    function setTitle($title)
+    {
+        $this->updateField('title', $title);
+        $this->title = $title;
+    }
+
+    function getText()
+    {
+        if ($this->loaded)
+            return $this->text;
+    }
+
+    function setText($text)
+    {
+        $this->updateField('text', $text);
+        $this->text = $text;
+    }
+
+    function getAllownl2br()
+    {
+        if ($this->loaded)
+            return $this->allow_nl2br;
+    }
+
+    function setAllownl2br($allow_nl2br)
+    {
+        $this->updateField('allow_nl2br', $allow_nl2br);
+        $this->allow_nl2br = $allow_nl2br;
+    }
+
+    function getUnregistered_nick()
+    {
+        if ($this->loaded)
+            return $this->unregistered_nick;
+    }
+
+    function setUnregistered_nick($unregistered_nick)
+    {
+        $this->updateField('unregistered_nick', $unregistered_nick);
+        $this->unregistered_nick = $unregistered_nick;
+    }
+
+    function getRegistered_id()
+    {
+        if ($this->loaded)
+            return $this->registered_id;
+    }
+
+    function setRegistered_id($registered_id)
+    {
+        $this->updateField('registered_id', $registered_id);
+        $this->registered_id = $registered_id;
+    }
+
+    function getAuthor_ip()
+    {
+        if ($this->loaded)
+            return $this->author_ip;
+    }
+
+    function setAuthor_ip($author_ip)
+    {
+        $this->updateField('author_ip', $author_ip);
+        $this->author_ip = $author_ip;
+    }
+
+    function getAnswers()
+    {
+        if ($this->loaded)
+            return $this->answers;
+    }
+
+    function setAnswers($answers)
+    {
+        $this->updateField('answers', $answers);
+        $this->answers = $answers;
+    }
+
+    function getLast_answer_date()
+    {
+        if ($this->loaded)
+            return $this->last_answer_date;
+    }
+
+    function setLast_answer_date($last_answer_date)
+    {
+        $this->updateField('last_answer_date', $last_answer_date);
+        $this->last_answer_date = $last_answer_date;
+    }
+
+    function getDatetime()
+    {
+        if ($this->loaded)
+            return $this->datetime;
+    }
+
+    function setDatetime($datetime)
+    {
+        $this->updateField('datetime', $datetime);
+        $this->datetime = $datetime;
+    }
+
+    function getIs_open()
+    {
+        if ($this->loaded)
+            return $this->is_open;
+    }
+
+    function setIs_open($is_open)
+    {
+        $this->updateField('is_open', $is_open);
+        $this->is_open = $is_open;
+    }
+}
+?>

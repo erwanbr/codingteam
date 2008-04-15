@@ -132,11 +132,6 @@ class View {
             {
                 if($i != $page)
                 {
-                    if (!empty($this->keyword))
-                        $link = '/'.$this->listby.'/'.$this->keyword;
-                    else
-                        $link = '';
-
                     $this->maincontent .= '&nbsp;<a href="jabber/default/'.$orderby.':'.$rule;
                     if ($i != 0)
                         $this->maincontent .= '/'.($i + 1);
@@ -183,17 +178,23 @@ class View {
             <td';
             if ($orderby == 'jid')            
                 $this->maincontent .= ' class="current-td"';
-            $this->maincontent .= ' style="background: '.$color.';"><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
+            else
+                $this->maincontent .= ' style="background: '.$color.';"';
+                
+            $this->maincontent .= '><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
             <td';
             if ($orderby == 'desc')            
                 $this->maincontent .= ' class="current-td"';
-            $this->maincontent .= ' style="background: '.$color.';">'.htmlspecialchars($room['desc']).'</td>
+            else
+                $this->maincontent .= ' style="background: '.$color.';"';
+                
+            $this->maincontent .= '>'.htmlspecialchars($room['desc']).'</td>
             <td';
             if ($orderby == 'nbuser')            
                 $this->maincontent .= ' class="current-td center"';
             else
-                $this->maincontent .= ' class="center"';
-            $this->maincontent .= ' style="background: '.$color.';">'.$room['nbuser'].'</td>';
+                $this->maincontent .= ' class="center" style="background: '.$color.';"';
+            $this->maincontent .= '>'.$room['nbuser'].'</td>';
 
             $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'._('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
@@ -208,7 +209,7 @@ class View {
             $i ++;
         }
 
-        $this->maincontent .= '</tobdy>
+        $this->maincontent .= '</tbody>
         </table>';
 
 

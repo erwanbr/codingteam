@@ -67,8 +67,7 @@ class View {
                 $exadmin = getUser($this->page[4], $this->ct_db, 'nickname');
                 $userid = $exadmin->getId();
 
-
-                $project_admins = getClass('project.admin', $this->ct_db);
+                $project_admins = getClass('project.admins', $this->ct_db);
 
                 // Remove administrator rights
                 $project_admins->removeAdmin($id, $userid);

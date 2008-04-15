@@ -19,6 +19,7 @@ Depends:
  * subversion                       http://subversion.tigris.org
 
 CodingTeam also needs a Jabber server. See: http://www.jabber.org/servers
+All Jabber features are tested and work good with ejabberd.
 
 Database layer:
  * Tested with MySQL (>= 5)

@@ -39,7 +39,7 @@ class Admins {
         return $this->ct_db->delete('projects_admins', array('projectid' => $projectid, 'userid' => $userid));
     }
 
-    function getAdmins($keyword, $by)
+    function getAdmins($keyword, $by, $table='projects_admins')
     {
         switch ($by)
         {
@@ -55,7 +55,7 @@ class Admins {
             exit('Error.');
         }
 
-        return $this->ct_db->select('projects_admins', $array, '*');
+        return $this->ct_db->select($table, $array, '*');
     }
 }
 ?>
