@@ -65,18 +65,40 @@ class View {
         $this->project_forum = getClass('project.forum', $this->ct_db);
 
         // Delete a topic
-        if (!empty($this->page[4]) && ( $this->page[4] == 'delete' || $this->page[4] == 'toggleclose' ) && !empty($this->page[5]) && is_numeric($this->page[5]))
+        if (!empty($this->page[4]) && ( $this->page[4] == 'delete' || $this->page[4] == 'toggleclose' ) && !empty($this->page[5]))
         {
             if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
                     if ($this->page[4] == 'delete')
-                        $this->project_forum->deleteTopic($this->id, $this->page[5]);
+                    {
+                        if ($this->page[5] == 'topic')
+                            $this->project_forum->deleteTopic($this->id, $this->page[6]);
+                        elseif ($this->page[5] == 'answer')
+                        {
+                            $this->project_forum->deleteAnswer($this->page[7], $this->page[6]);
+
+                            if (!$this->project_forum->load($this->page[6]))
+                                $this->error->displayError(_('Post not found.'), 0);
+
+                            if ($this->id != $this->project_forum->getProjectid())
+                                exit('Error.');
+
+                            $answers = $this->project_forum->getAnswers(); 
+                            $this->project_forum->setAnswers($answers - 1);
+                        }
+
+                        $id = $this->page[6];
+                    }
                     elseif ($this->page[4] == 'toggleclose')
+                    {
                         $this->project_forum->toggleClose($this->id, $this->page[5]);
+                        $id = $this->page[5];
+                    }
 
                     global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
+                    exit();
                 }
                 else
                     exit('Error.');
@@ -133,6 +155,9 @@ class View {
 
                 if (!$this->project_forum->load($this->page[5]))
                     $this->error->displayError(_('Post not found.'), 0);
+
+                if (!$this->project_forum->getIs_open())
+                    $this->error->displayError(_('Topic is closed.'), 0);
 
                 if (!$this->ct_session->isLogged() && $_SESSION['id'] != $this->project_forum->getRegistered_id() || !is_level($_SESSION['id'], 'administrator', $this->ct_db) || !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     exit('Error.');
@@ -206,7 +231,76 @@ class View {
             if (!is_scalar($value))
                 exit('Error.');
 
-        if (count($_POST) >= 2)
+        if (count($_POST) >= 2 && $this->page[4] == 'add')
+        {
+            $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
+            $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
+
+            $this->form_cat = $this->ct_db->cleanentry($_POST['cat'], TRUE);
+            if (!array_key_exists($this->form_cat, $this->categories))
+                exit('Error.');
+
+            if (empty($this->form_text) || empty($this->form_title))
+                $this->form_error = _('Please write a title and a text.');
+
+            if (isset($_POST['allow_nl2br']))
+                $allow_nl2br = TRUE;
+            else
+                $allow_nl2br = FALSE;
+
+            if ($this->ct_session->isLogged())
+            {
+                $unregistered_nick = '';
+                $registered_id = $_SESSION['id'];
+            }
+            else
+            {
+                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+
+                // No special chars in the nickname
+                if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                    $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+
+                // Captcha
+                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
+                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
+
+                // Check captcha
+                if (!ereg("^([0-9a-z]{40})$" , $captcha_))
+                    exit('Error.');
+                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
+                    $this->form_error = _('Please verify the captcha.');
+
+                $registered_id = '';
+            }
+
+            if (!$this->form_error && $this->action == 'add')
+            {
+                $id = $this->project_forum->addTopic($this->id, array('category' => $this->form_cat,
+                                                                      'title' => $this->form_title,
+                                                                      'text' => $this->form_text,
+                                                                      'allow_nl2br' => $allow_nl2br,
+                                                                      'unregistered_nick' => $unregistered_nick,
+                                                                      'registered_id' => $registered_id,
+                                                                      'author_ip' => $_SESSION['ip'],
+                                                                      'datetime' => date('Y-m-d H:i:s')
+                                                                     ));
+
+                global $baseurl;
+                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
+            }
+            elseif (!$this->form_error && $this->action == 'edit')
+            {
+                $this->project_forum->setTitle($this->form_title);
+                $this->project_forum->setText($this->form_text);
+                $this->project_forum->setCategory($this->form_cat);
+                $this->project_forum->setAllownl2br($allow_nl2br);
+
+                global $baseurl;
+                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+            }
+        }
+        elseif (count($_POST) >= 1 && $this->page[4] == 'answer')
         {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
@@ -276,7 +370,7 @@ class View {
 
                 $answers = $this->project_forum->getAnswers();
                 $this->project_forum->setAnswers($answers + 1);
-                $this->project_forum->setLast_answer_date($date);
+                $this->project_forum->setLast_answer_id($id);
 
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$id);
@@ -304,80 +398,8 @@ class View {
                                                                        'allow_nl2br' => $allow_nl2br
                                                                       ));
 
-                $answers = $this->project_forum->getAnswers();
-                $this->project_forum->setAnswers($answers + 1);
-                $this->project_forum->setLast_answer_date($date);
-
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$this->page[6]);
-            }
-        }
-        elseif (count($_POST) >= 4)
-        {
-            $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
-            $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
-
-            $this->form_cat = $this->ct_db->cleanentry($_POST['cat'], TRUE);
-            if (!array_key_exists($this->form_cat, $this->categories))
-                exit('Error.');
-
-            if (empty($this->form_text) || empty($this->form_title))
-                $this->form_error = _('Please write a title and a text.');
-
-            if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
-            else
-                $allow_nl2br = FALSE;
-
-            if ($this->ct_session->isLogged())
-            {
-                $unregistered_nick = '';
-                $registered_id = $_SESSION['id'];
-            }
-            else
-            {
-                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-
-                // No special chars in the nickname
-                if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
-                    $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
-
-                // Captcha
-                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
-                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
-
-                // Check captcha
-                if (!ereg("^([0-9a-z]{40})$" , $captcha_))
-                    exit('Error.');
-                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
-                    $this->form_error = _('Please verify the captcha.');
-
-                $registered_id = '';
-            }
-
-            if (!$this->form_error && $this->action == 'add')
-            {
-                $id = $this->project_forum->addTopic($this->id, array('category' => $this->form_cat,
-                                                                      'title' => $this->form_title,
-                                                                      'text' => $this->form_text,
-                                                                      'allow_nl2br' => $allow_nl2br,
-                                                                      'unregistered_nick' => $unregistered_nick,
-                                                                      'registered_id' => $registered_id,
-                                                                      'author_ip' => $_SESSION['ip'],
-                                                                      'datetime' => date('Y-m-d H:i:s')
-                                                                     ));
-
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
-            }
-            elseif (!$this->form_error && $this->action == 'edit')
-            {
-                $this->project_forum->setTitle($this->form_title);
-                $this->project_forum->setText($this->form_text);
-                $this->project_forum->setCategory($this->form_cat);
-
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
             }
         }
     }
@@ -437,7 +459,7 @@ class View {
             else
                 $start = $page * $max;
 
-            $topics = $this->project_forum->getTopics($this->page[5], $this->id, 'ORDER BY last_answer_date DESC, id DESC LIMIT '.$start.','.$max);
+            $topics = $this->project_forum->getTopics($this->page[5], $this->id, 'ORDER BY last_answer_id DESC, id DESC LIMIT '.$start.','.$max);
 
             $this->maincontent .= '
             <table style="width: 100%;">
@@ -513,10 +535,28 @@ class View {
                 if (!$topic['is_open'])
                     $this->maincontent .= '<span style="text-decoration: line-through;font-weight: bold;">'.map_str(htmlspecialchars($topic['title']), 50).'</span>';
                 else
-                    $this->maincontent .= '<strong>'.map_str(htmlspecialchars($topic['title']), 50).'</strong>';
+                    $this->maincontent .= '<strong>'.map_str(htmlspecialchars($topic['title']), 60).'</strong>';
 
                 $this->maincontent .= '</a><br />
-                <span style="color: #8e8e8e;font-style: italic;">'.i18nDate($topic['datetime'], $this->lang).'</span></td>
+                <span style="color: #8e8e8e;font-style: italic;">'.i18nDate($topic['datetime'], $this->lang);
+
+                $max = 10;
+                $total = $topic['answers'];
+                $pages = (int)(ceil($total / $max));
+
+                if ($pages > 1)
+                {
+                    $return = '';
+                    for ($a=1; $a<=$pages; $a++)
+                        if ($a != 1)
+                            $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'/'.$a.'">'.$a.'</a>';
+                        else
+                            $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
+
+                    $this->maincontent .= ' - '.sprintf(_('Pages:%s.'), $return);
+                }
+
+                $this->maincontent .= '</span></td>
                 <td class="center" style="background: '.$color.';">'.$nick.'</td>
                 <td class="center" style="font-weight: bold;background: '.$color.';">'.$topic['answers'].'</td>
                 </tr>';
@@ -539,7 +579,7 @@ class View {
 
             if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= ' - <a href="project/'.$this->dbname.'/forum/delete/'.$this->post_id.'">'._('Delete this topic').'</a>
+                    $this->maincontent .= ' - <a href="project/'.$this->dbname.'/forum/delete/topic/'.$this->post_id.'">'._('Delete this topic').'</a>
                     - <a href="project/'.$this->dbname.'/forum/toggleclose/'.$this->post_id.'">'._('Open/Close this topic').'</a>';
 
             $this->maincontent .= '</div>
@@ -548,21 +588,27 @@ class View {
             if (!$this->project_forum->getIs_open())
                 $this->maincontent .= 'text-decoration: line-through';
 
-            $this->maincontent .= '">'.$this->post_title.'</a></h2>
-            <table style="width: 100%;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">
-             <tr>
-              <td style="width: 20%;background: #fefefe;border-right: 1px #8a8 solid;vertical-align: top;">'
-              .show_user_infos($this->post_unregistered_nick, $this->post_registered_id, $this->ct_db, $this->lang).
-              '<br /><br /><em>'.sprintf(_('Posted on %s.'), i18nDate($this->project_forum->getDatetime(), $this->lang)).'</em>';
+            $this->maincontent .= '">'.$this->post_title.'</a></h2>';
 
-            if ($this->ct_session->isLogged() && $_SESSION['id'] == $this->post_registered_id || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                $this->maincontent .= '<br />
-                <a href="project/'.$this->dbname.'/forum/add/'.$this->post_id.'">'._('Edit').'</a>';
+            if (isset($this->page[6]) && $this->page[6] == 1 || !isset($this->page[6]))
+            {
+                $this->maincontent .= '<table style="width: 100%;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">
+                 <tr>
+                  <td style="width: 20%;background: #fefefe;border-right: 1px #8a8 solid;vertical-align: top;">'
+                  .show_user_infos($this->post_unregistered_nick, $this->post_registered_id, $this->ct_db, $this->lang).
+                  '<br /><br /><em>'.sprintf(_('Posted on %s.'), i18nDate($this->project_forum->getDatetime(), $this->lang)).'</em>';
 
-            $this->maincontent .= '</td>
-              <td style="padding: 5px;vertical-align: top;">'.$textview->prepare($this->project_forum->getText(), $this->project_forum->getAllownl2br()).'</td>
-             </tr>            
-            </table>';
+                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $this->post_registered_id || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
+                    $this->maincontent .= '<br />
+                    <ul style="margin-top: 10px;">
+                      <li><a href="project/'.$this->dbname.'/forum/add/'.$this->post_id.'">'._('Edit').'</a></li>
+                    </ul>';
+
+                $this->maincontent .= '</td>
+                  <td style="padding: 5px;vertical-align: top;">'.$textview->prepare($this->project_forum->getText(), $this->project_forum->getAllownl2br()).'</td>
+                 </tr>            
+                </table>';
+            }
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $page = $this->page[6] - 1;
@@ -579,9 +625,6 @@ class View {
             $answers = $this->project_forum->getAnswersList('LIMIT '.$start.','.$max);
             foreach ($answers[1] as $answer)
             {
-
-
-
                 $this->maincontent .= '
                 <table style="margin-top: 20px;width: 100%;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;" id="answer'.$answer['id'].'">
                  <tr>
@@ -589,9 +632,17 @@ class View {
                   .show_user_infos($answer['unregistered_nick'], $answer['registered_id'], $this->ct_db, $this->lang).
                   '<br /><br /><em>'.sprintf(_('Posted on %s.'), i18nDate($answer['datetime'], $this->lang)).'</em>';
 
-                if ($this->ct_session->isLogged() && $_SESSION['id'] == $this->answer['registered_id'] || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $this->answer['registered_id'] || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
+                {
                     $this->maincontent .= '<br />
-                    <a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'/'.$answer['id'].'">'._('Edit').'</a>';
+                    <ul style="margin-top: 10px;">
+                      <li><a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'/'.$answer['id'].'">'._('Edit').'</a></li>';
+
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                        $this->maincontent .= '<li><a href="project/'.$this->dbname.'/forum/delete/answer/'.$this->post_id.'/'.$answer['id'].'">'._('Delete').'</a></li>';
+
+                    $this->maincontent .= '</ul>';
+                }
 
                 $this->maincontent .= '</td>
                   <td style="padding: 5px;vertical-align: top;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>

@@ -54,6 +54,11 @@ class Forum {
         return array('text' => $req[0]['text'], 'authorid' => $req[0]['registered_id']);
     }
 
+    function deleteAnswer($id, $postid)
+    {
+        return $this->ct_db->delete('projects_forum_answers', array('id' => $id, 'postid' => $postid));
+    }
+
     function addTopic($projectid, $array)
     {
         return $this->ct_db->insert('projects_forum', array('projectid' => $projectid,
@@ -76,12 +81,11 @@ class Forum {
 
     function countMessages($category, $projectid)
     {
-        $topics = $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'id');
+        $topics = $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'answers');
         $global = count($topics);
+
         foreach ($topics as $topic)
-        {
-            $global = $global + count($this->ct_db->select('projects_forum_answers', array('postid' => $topic['id']), 'id'));
-        }
+            $global = $global + $topic['answers'];
 
         return $global;
     }
@@ -128,7 +132,7 @@ class Forum {
                 $this->registered_id = $req[0]['registered_id'];
                 $this->author_ip = $req[0]['author_ip'];
                 $this->answers = $req[0]['answers'];
-                $this->last_answer_date = $req[0]['last_answer_date'];
+                $this->last_answer_id = $req[0]['last_answer_id'];
                 $this->datetime = $req[0]['datetime'];
                 $this->is_open = $req[0]['is_open'];
 
@@ -274,16 +278,16 @@ class Forum {
         $this->answers = $answers;
     }
 
-    function getLast_answer_date()
+    function getLast_answer_id()
     {
         if ($this->loaded)
-            return $this->last_answer_date;
+            return $this->last_answer_id;
     }
 
-    function setLast_answer_date($last_answer_date)
+    function setLast_answer_id($last_answer_id)
     {
-        $this->updateField('last_answer_date', $last_answer_date);
-        $this->last_answer_date = $last_answer_date;
+        $this->updateField('last_answer_id', $last_answer_id);
+        $this->last_answer_id = $last_answer_id;
     }
 
     function getDatetime()

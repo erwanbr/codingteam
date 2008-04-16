@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS `projects_forum` (
   `registered_id` int(11) NOT NULL,
   `author_ip` varchar(15) collate utf8_bin NOT NULL,
   `answers` int(11) NOT NULL,
-  `last_answer_date` datetime NOT NULL,
+  `last_answer_id` int(11) NOT NULL,
   `datetime` datetime NOT NULL,
   `is_open` tinyint(1) NOT NULL,
   PRIMARY KEY  (`id`)
