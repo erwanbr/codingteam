@@ -49,6 +49,9 @@ class View {
             $this->error->displayError(_('You cannot register a new account as a registered user.'), 0);
 
         $this->config = getClass('config', $this->ct_db);
+
+        if (!$this->config->get('users', 'allow-registration'))
+            $this->error->displayError(_('Users registration has been temporarily disabled.'), 0);
     }
 
     function showRSS()

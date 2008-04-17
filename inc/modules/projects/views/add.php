@@ -104,6 +104,11 @@ class View {
         $this->datas_license = $licenses;
         
         $this->config = getClass('config', $this->ct_db);
+
+        if (!$this->config->get('projects', 'allow-adding'))
+            $this->error->displayError(_('Adding project has been temporarily disabled.'), 0);
+
+        $this->donation = $this->config->get('projects', 'allow-donation');
     }
 
     function showRSS()
@@ -146,10 +151,19 @@ class View {
 
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
             $this->form_tags = $this->ct_db->cleanentry($_POST['tags'], TRUE);
-            $this->form_paypal = $this->ct_db->cleanentry($_POST['paypal'], TRUE);
-            $this->form_currency = $this->ct_db->cleanentry($_POST['currency'], TRUE);
-            if (!in_array($this->form_currency, array('USD', 'EUR')))
-                exit('Error.');
+
+            if ($this->donation)
+            {
+                $this->form_paypal = $this->ct_db->cleanentry($_POST['paypal'], TRUE);
+                $this->form_currency = $this->ct_db->cleanentry($_POST['currency'], TRUE);
+                if (!in_array($this->form_currency, array('USD', 'EUR')))
+                    exit('Error.');
+            }
+            else
+            {
+                $this->form_paypal = '';
+                $this->form_currency = 'USD';
+            }
 
             $this->form_oneline = $this->ct_db->cleanentry($_POST['oneline'], TRUE);
             if (empty($this->form_oneline))
@@ -384,33 +398,39 @@ class View {
                 $this->maincontent .= htmlspecialchars($this->form_website);
             elseif (isset($this->project_website))
                 $this->maincontent .= $this->project_website;
-            $this->maincontent .= '" /><br />
-            <strong>'._('Paypal ID for donation:').'</strong><br />
-            <input type="text" name="paypal" style="width: 350px;margin-bottom: 15px;" value="';
-            if (!empty($this->form_paypal))
-                $this->maincontent .= htmlspecialchars($this->form_paypal);
-            elseif (isset($this->project_paypalid))
-                $this->maincontent .= $this->project_paypalid;
-            $this->maincontent .= '" /><br />
-            <strong>'._('Paypal currency:').'</strong><br />
-            <select name="currency" style="width: 355px;margin-bottom: 15px;">';
-            $currency_list = array('EUR' => 'Euro (EUR)',
-                                   'USD' => 'United States Dollar (USD)');
-            
-            foreach ($currency_list as $key => $value)
-            {
-                if (!empty($this->form_currency))
-                    $selected = $this->form_currency;
-                elseif (isset($this->project_paypalcur))
-                $this->maincontent .= $this->project_paypalcur;
+            $this->maincontent .= '" /><br />';
 
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (!empty($selected) && $selected == $key)
-                    $this->maincontent .= 'selected="selected"';
-                $this->maincontent .= '>'.$value.'</option>';
+            if ($this->donation)
+            {
+                $this->maincontent .= '<strong>'._('Paypal ID for donation:').'</strong><br />
+                <input type="text" name="paypal" style="width: 350px;margin-bottom: 15px;" value="';
+                if (!empty($this->form_paypal))
+                    $this->maincontent .= htmlspecialchars($this->form_paypal);
+                elseif (isset($this->project_paypalid))
+                    $this->maincontent .= $this->project_paypalid;
+                $this->maincontent .= '" /><br />
+            
+                <strong>'._('Paypal currency:').'</strong><br />
+                <select name="currency" style="width: 355px;margin-bottom: 15px;">';
+                $currency_list = array('EUR' => 'Euro (EUR)',
+                                       'USD' => 'United States Dollar (USD)');
+
+                foreach ($currency_list as $key => $value)
+                {
+                    if (!empty($this->form_currency))
+                        $selected = $this->form_currency;
+                    elseif (isset($this->project_paypalcur))
+                        $this->maincontent .= $this->project_paypalcur;
+
+                    $this->maincontent .= '<option value="'.$key.'" ';
+                    if (!empty($selected) && $selected == $key)
+                        $this->maincontent .= 'selected="selected"';
+                    $this->maincontent .= '>'.$value.'</option>';
+                }
+                $this->maincontent .= '</select><br />';
             }
-            $this->maincontent .= '</select><br />
-            <strong>'._('Logo:').'<span style="color: red;">&nbsp;*</span></strong><br />';
+
+            $this->maincontent .= '<strong>'._('Logo:').'<span style="color: red;">&nbsp;*</span></strong><br />';
 
             if ($this->action == 'edit')
                 $this->maincontent .= '<label><input type="radio" name="logo" value="savesettings" checked="checked" /><em>'._('Do not change the current logo').'</em></label><br />

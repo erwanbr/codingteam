@@ -97,7 +97,11 @@ for CodingTeam:
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
 
-  ('projects', 'needvalidate', 'true', 'true or false if you want to validate all new projects.');
+  ('projects', 'needvalidate', 'true', 'true or false if you want to validate all new projects.'),
+  ('projects', 'allow-adding', 'true', 'true or false if you want to disable projects adding.'),
+  ('projects', 'allow-donation', 'true', 'true or false if you want to disable projects donation.'),
+
+  ('users', 'allow-registration', 'true', 'true or false if you want to disable users registration.');
 
 By default, omnipresence-jid and omnipresence-url are already sets because it's the
 only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve the
