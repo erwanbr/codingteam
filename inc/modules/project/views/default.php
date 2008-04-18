@@ -99,6 +99,16 @@ class View {
         $this->datas_category = $categories;
         $this->datas_license = $licenses;
 
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
+
         // Meta tags
         $this->metatags = array('title'       => $this->name,
                                 'rss'         => '',
@@ -246,8 +256,7 @@ class View {
         <a href="api/project/'.$this->dbname.'">
         <span style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'._('OpenForge API').'</span></a>';
 
-        $config = getClass('config', $this->ct_db);
-        $donation = $config->get('projects', 'allow-donation');
+        $donation = $this->config->get('projects', 'allow-donation');
 
         if (!empty($this->paypal) && $donation)
             $this->maincontent .= '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business='.urlencode($this->paypal).'&amp;item_name='.$this->name.'%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code='.$this->currency.'&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
@@ -368,7 +377,7 @@ class View {
         $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
         $lastdev = $this->project_versions->getLastVersion($this->id, 'development');
         if ($laststable)
-            $this->maincontent .= sprintf(_('Lastest stable version: %s'),
+            $this->maincontent .= sprintf(_('Latest stable version: %s'),
             '<a href="project/'.$this->dbname.'/versions/'.$laststable[0]['version'].'"><strong>'.$laststable[0]['version'].'</strong></a>');
 
         if ($laststable && $lastdev)
@@ -377,7 +386,7 @@ class View {
             $this->maincontent .= _('No versions found!');
 
         if ($lastdev)
-            $this->maincontent .= sprintf(_('Lastest development version: %s'),
+            $this->maincontent .= sprintf(_('Latest development version: %s'),
             '<a href="project/'.$this->dbname.'/versions/'.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>');
 
         $this->maincontent .= '</div>';

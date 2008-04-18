@@ -50,7 +50,7 @@ class View {
         global $baseurl;
         $rss_array['title'] = _('Projects');
         $rss_array['link'] = $baseurl.'projects';
-        $rss_array['description'] = _('Lastest projects registered.');
+        $rss_array['description'] = _('Latest projects registered.');
 
         $projects = getClass('projects.projects', $this->ct_db);
         $list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
@@ -101,15 +101,7 @@ class View {
             if (empty($catarray[1]))
             {
                 $this->maincontent .= '<li style="float: left;width: 30%;">
-                <a href="projects/browse/category/'.$key.'"><strong>'.$value.'</strong></a>';
-
-                /* $bigcat = $key.'-';
-                foreach ($subcategories as $subkey => $subvalue)
-                    if (substr_count($subkey, $bigcat))
-                        $this->maincontent .= '<br />»
-                        <a href="projects/browse/category/'.$subkey.'">'.$subvalue.'</a>'; */
-
-                $this->maincontent .= '</li>';
+                <a href="projects/browse/category/'.$key.'"><strong>'.$value.'</strong></a></li>';
             }
 
         }
@@ -120,16 +112,19 @@ class View {
 
         $this->maincontent .= '
 
-        <h4 style="clear: left;padding-top: 15px;">'._('Lastest projects registered').'</h4>
+        <h4 style="clear: left;padding-top: 15px;">'._('Latest projects registered').'</h4>
         <a href="rss/projects" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
         <table style="width: 100%;">
         <thead><tr>
         <th colspan="2">'._('Project name').'</th>
         <th style="width: 15%;" class="center">'._('Registered').'</th>
-        <th style="width: 10%;" class="center">'._('Versions').'</th>
+        <th style="width: 10%;" class="center">'._('Popularity').'</th>
         <th style="width: 15%;" class="center">'._('Downloads').'</th>
         </tr></thead>
         <tbody>';
+
+        $this->config = getClass('config', $this->ct_db);
+        $overall = $this->config->get('projects', 'overall-popularity');
 
         for ($i=0; $i<=count($projects_list); $i++)
         {
@@ -142,7 +137,7 @@ class View {
                 $website = htmlspecialchars($projects_list[$i]['website']);
                 $downloads = $projects_list[$i]['downloads'];
                 $category = $projects_list[$i]['category'];
-                $versions = $projects_list[$i]['versions'];
+                $popularity = $projects_list[$i]['popularity'];
                 $date = mb_substr($projects_list[$i]['date'], 0, 10);
                 $userid = $projects_list[$i]['userid'];
 
@@ -169,7 +164,7 @@ class View {
 
                 <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
                 <td style="background: #f0f0f0;" class="center">'.i18nDate($date, $this->lang).'</td>
-                <td style="background: #f0f0f0;" class="center"><strong>'.$versions.'</strong></td>
+                <td style="background: #f0f0f0;" class="center"><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
                 <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
                 </tr>
                 <tr>

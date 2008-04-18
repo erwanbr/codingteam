@@ -67,6 +67,16 @@ class View {
         $this->project_versions = getClass('project.versions', $this->ct_db);
         $this->project_todo = getClass('project.todo', $this->ct_db);
 
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
+
         // Meta tags
         if (empty($this->page[4]))
             $title = sprintf(_('Todo list - %s'), $this->name);

@@ -77,6 +77,9 @@ class View {
             $svnadmin = getClass('project.svnadmin', $this->dbname);
             $svnadmin->deleteRepository();
 
+            global $basedir;
+            exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
+
             $this->project->deleteProject();
             $this->form_info = sprintf(_('%s has been deleted!'), $this->name);
         }

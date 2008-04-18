@@ -124,9 +124,19 @@ class View {
             $title = _(htmlspecialchars($this->news_title).' - ');
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
-            $title = _('Lastests');
+            $title = _('Latest');
         else
             exit('Error.');
+
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('%s News - %s'), $title, $this->name),
@@ -141,7 +151,7 @@ class View {
         global $baseurl;
         $rss_array['title'] = sprintf(_('%s news'), $this->name);
         $rss_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
-        $rss_array['description'] = sprintf(_('Lastest news for %s.'), $this->name);
+        $rss_array['description'] = sprintf(_('Latest news for %s.'), $this->name);
 
         $list = $this->project_news->getNews($this->id, 'LIMIT 5');
 

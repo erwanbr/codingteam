@@ -128,7 +128,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $title,
-                                'rss'         => '',
+                                'rss'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -150,7 +150,7 @@ class View {
         {
             if (!empty($this->checkone) && in_array($this->checkone, array('name:asc', 'name:desc',
                                                                            'date:asc',
-                                                                           'versions:asc', 'versions:desc', 
+                                                                           'popularity:asc', 'popularity:desc', 
                                                                            'downloads:asc', 'downloads:desc')))
                 $order = $this->checkone;
             elseif (!empty($this->checkone) && ereg("^[0-9]+$", $this->checkone))
@@ -194,6 +194,9 @@ class View {
             else
                $link = '/';
 
+            $this->config = getClass('config', $this->ct_db);
+            $overall = $this->config->get('projects', 'overall-popularity');
+
             $this->maincontent .= '<h4>'.sprintf($this->header, $projects_list[0]).'</h4>
             
             <table style="width: 100%;">
@@ -213,12 +216,12 @@ class View {
             <a href="projects/browse'.$link.'"><img src="public/images/sort-desc.gif" alt="sort" /></a>
             '._('Registered').'</th>
             <th style="width: 20%;"';
-            if ($orderby == 'status')            
+            if ($orderby == 'popularity')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
-            <a href="projects/browse'.$link.'versions:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-            <a href="projects/browse'.$link.'versions:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Versions').'</th>
+            <a href="projects/browse'.$link.'popularity:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
+            <a href="projects/browse'.$link.'popularity:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
+            '._('Popularity').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'downloads')            
                 $this->maincontent .= ' class="current-th"'; 
@@ -291,7 +294,7 @@ class View {
                     $website = htmlspecialchars($value['website']);
                     $downloads = $value['downloads'];
                     $category = $value['category'];
-                    $versions = $value['versions'];
+                    $popularity = $value['popularity'];
                     $date = mb_substr($value['date'], 0, 10);
                     $userid = $value['userid'];
     
@@ -331,11 +334,11 @@ class View {
                         $this->maincontent .=' style="background: #f0f0f0;" class="center"';
                     $this->maincontent .= '>'.i18nDate($date, $this->lang).'</td>
                     <td';
-                    if ($orderby == 'versions')            
+                    if ($orderby == 'popularity')            
                         $this->maincontent .= ' class="current-td center"';
                     else
                         $this->maincontent .= ' style="background: #f0f0f0;" class="center"';
-                    $this->maincontent .= '><strong>'.$versions.'</strong></td>
+                    $this->maincontent .= '><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
                     <td';
                     if ($orderby == 'downloads')            
                         $this->maincontent .= ' class="current-td center"';

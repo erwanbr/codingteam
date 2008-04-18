@@ -262,14 +262,19 @@ function deleteCacheVersion($pagetag, $type='xhtml')
         }
 }
 
-function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $toolbar=TRUE)
+function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $toolbar=TRUE, $details=FALSE)
 {
     $return = '';
     $config = getClass('config', $ct_db);
     $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
 
+    if ($details)
+        $length = 100;
+    else
+        $length = 32;
+
     if (!empty($unregistered_nick))
-        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: 32px;height: 32px;" />
+        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: '.$length.'px;height: '.$length.'px;" />
         <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span style="color: #8e8e8e;font-style: italic;">'._('Anonymous user').'</span>';
     else
     {
@@ -292,11 +297,15 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         elseif (file_exists($basedir.'/'.$file))
             $logourl = 'users/avatar/'.$nickname;
 
-        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: 32px;height: 32px;" />
+        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: '.$length.'px;height: '.$length.'px;" />
         <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a>';
 
         if (!empty($jabberid))
             $return .= '<br /><span style="color: #8e8e8e;font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, -3).'.txt"></script></span>';
+
+        if ($details)
+            $return .= '<br /><br />'.htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname()).'
+            <br /><span style="color: #8e8e8e;">'.sprintf(_('Registered on %s.'), i18nDate($user->getDate(), $lang)).'</span>';
 
         if ($toolbar)
         {

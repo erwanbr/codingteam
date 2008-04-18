@@ -77,7 +77,7 @@ class View {
         global $baseurl;
         $rss_array['title'] = _('Notepad');
         $rss_array['link'] = $baseurl.'paste';
-        $rss_array['description'] = _('Lastest pastes in the notepad.');
+        $rss_array['description'] = _('Latest pastes in the notepad.');
 
         $list = $this->paste->getLastPaste(5);
 

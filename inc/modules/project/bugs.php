@@ -50,7 +50,7 @@ class Bugs {
             return $this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'version' => $version));
     }
 
-    function getLastestsBugs($projectid, $sql)
+    function getLatestBugs($projectid, $sql)
     {
         return $this->ct_db->select('projects_bugs', array('projectid' => $projectid), '*', $sql);
     }
@@ -115,6 +115,17 @@ class Bugs {
     function addAnswer($array)
     {
         return $this->ct_db->insert('projects_bugs_answers', $array);
+    }
+
+    function getAttachements()
+    {
+        if ($this->loaded)
+            return $this->ct_db->select('projects_bugs_attachements', array('bugid' => $this->id), '*', 'ORDER BY id ASC');
+    }
+
+    function addAttachements($array)
+    {
+        return $this->ct_db->insert('projects_bugs_attachements', $array);
     }
 
     function getLog()

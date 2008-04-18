@@ -38,7 +38,11 @@ class View {
         if (!empty($this->page[4]) && !empty($this->page[5]) && $this->page[4] == 'join')
             $this->is_cachable = FALSE;
         else
+        {
+            // Cache activation for 15 minutes only
             $this->is_cachable = TRUE;
+            $this->time_expire = 60 * 15;
+        }
 
         if (empty($this->page[2]))
         {
@@ -68,6 +72,16 @@ class View {
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_jabber = getClass('project.jabber', $this->ct_db);
+
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('Jabber - %s'), $this->name),

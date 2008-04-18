@@ -43,7 +43,7 @@ class View {
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => $this->nickname,
+        $this->metatags = array('title'       => htmlspecialchars($this->nickname),
                                 'rss'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -60,16 +60,120 @@ class View {
 
     function showPage()
     {
+        global $basedir;
+        require_once($basedir.'/inc/data/categories.php');
         $user = getUser($this->nickname, $this->ct_db, 'nickname');
         if ($user)
         {
-            $user = $user->getNickname();
+            $nick = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= 'PROFILE ' . $user;
+            $this->maincontent .= '<h1 style="margin-bottom: 10px;">'.$nick.'</h1>
+            <div style="width: 40%;float: left;padding-bottom: 20px;padding-right: 30px;">'.show_user_infos('', $user->getId(), $this->ct_db, $this->lang, TRUE, TRUE).'</div>
+            <ul>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-bugs">'._('Show bugs reports from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-doc">'._('Show documentation from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-forum">'._('Show messages from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-news">'._('Show news from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=notepad">'._('Show paste from this user').'</a></li>
+            </ul>
+            <h2 style="clear: left;">'._('Projects').'</h2>
+            <table style="width: 100%;">
+            <thead><tr>
+              <th colspan="2">'._('Project name').'</th>
+              <th style="width: 15%;" class="center">'._('Registered').'</th>
+              <th style="width: 10%;" class="center">'._('Popularity').'</th>
+              <th style="width: 15%;" class="center">'._('Downloads').'</th>
+            </tr></thead>
+            <tbody>';
+
+            $classadm = getClass('project.admins', $this->ct_db);
+            $classprj = getClass('projects.projects', $this->ct_db);
+
+            $this->config = getClass('config', $this->ct_db);
+            $overall = $this->config->get('projects', 'overall-popularity');
+
+            foreach (array('projects', 'projects_admins') as $type)
+            {
+                $projects = $classadm->getAdmins($user->getId(), 'user', $type);
+
+                foreach ($projects as $project)
+                {
+                    if (isset($project['projectid']))
+                        $id = $project['projectid'];
+                    else
+                        $id = $project['id'];
+
+                    $classprj->load($id);
+
+                    $name = htmlspecialchars($classprj->getName());
+                    $dbname = htmlspecialchars($classprj->getDbname());
+                    $logo = htmlspecialchars($classprj->getLogo());
+                    $text = htmlspecialchars($classprj->getOneline());
+                    $website = htmlspecialchars($classprj->getWebsite());
+                    $date = explode(' ', $classprj->getDate());
+                    $popularity = $classprj->getPopularity();
+                    $downloads = $classprj->getDownloads();
+                    $category = $classprj->getCategory();
+
+                    $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+        
+                    if ($logo == '!none!')
+                        $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                    elseif (file_exists($basedir.'/'.$file))
+                        $logourl = 'project/'.$dbname.'/upload/'.$logo;
+                    else
+                        $logourl = $logo;
+
+                    $this->maincontent .= '<tr>
+                    <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+
+                    <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
+                    <td style="background: #f0f0f0;" class="center">'.i18nDate($date[0], $this->lang).'</td>
+                    <td style="background: #f0f0f0;" class="center"><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
+                    <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
+                    </tr>
+                    <tr>
+                    <td colspan="3">
+                     '.$text.'&nbsp;
+                    </td>
+                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+                    $this->maincontent .= '</tr>
+                    <tr>
+                    <td colspan="4">
+                    <ul><li>'._('Filed in: ');
+                    $catarray = explode('-', $category);
+                    for ($j=0; $j<count($catarray); $j++)
+                    {
+                        if ($j == 0)
+                            $cat = $catarray[$j];
+                        else
+                            $cat = $catarray[0].'-'.$catarray[$j];
+
+                        $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
+                        if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                            $this->maincontent .= ' » ';
+                    }
+                    $this->maincontent .= '</li></ul></td>';
+
+                    if (!empty($website))
+                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                    else
+                        $this->maincontent .= '<td>&nbsp;</td>';
+
+                    $this->maincontent .= '</tr>
+                    <tr><td style="height: 15px;">&nbsp;</td></tr>';
+
+                        $classprj->unload();
+                }
+            }
+
+            $this->maincontent .= '
+            </tbody>
+            </table>';
 
         }
         else
-            $this->maincontent .= _('User not found.');
+            $this->error->displayError(_('User not found.'), 0);
 
         return $this->maincontent;
     }

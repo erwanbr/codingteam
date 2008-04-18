@@ -31,28 +31,15 @@ class head_search {
 
     function treatForms()
     {
-        if (isset($_POST['headsearch']))
-        {
-            if (!is_scalar($_POST['headsearch']))
-                exit('Error.');
-
-            Header('Location: '.$this->url.'search/'.$this->ct_db->cleanentry($_POST['headsearch'], TRUE));
-        }
     }
 
     function getPageContent()
     {
         echo '
-        <form action="'.getURLbyTags($this->page).'" method="post">
+        <form action="search/" method="get">
           <p style="float: left;padding-right: 3px;">
-            <input type="text" size="15" maxlength="255" name="headsearch" value="" />
-            <input class="submit" style="font-weight: bold;" type="submit" value="'._('Search').'" />
-          </p>
-        </form>
-
-        <form action="search/advanced" method="post">
-          <p>
-            <input class="submit" type="submit" value="'._('Advanced search').'" />
+            <input type="text" size="15" maxlength="255" name="keyword" value="" />
+            <input class="submit" type="submit" value="'._('Search').'" />
           </p>
         </form>';
     }

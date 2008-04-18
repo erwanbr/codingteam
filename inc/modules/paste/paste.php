@@ -213,6 +213,12 @@ class Paste {
             return $this->time;
     }
 
+    function setTime($time)
+    {
+        $this->db->update('notepad', array('time' => $time), array('id' => $this->id));
+        $this->time = $time;
+    }
+
     function getDate()
     {
         if ($this->loaded)

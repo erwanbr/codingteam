@@ -63,6 +63,16 @@ class View {
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_doc = getClass('project.doc', $this->ct_db);
 
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
+
         // Meta tags
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
@@ -143,7 +153,7 @@ class View {
                 $this->page_name = $forcedate[0];
             }
             else
-                $date = 'LASTEST';
+                $date = 'LATEST';
 
             if ($this->project_doc->load($this->id, $this->page_name, $date))
             {
@@ -424,7 +434,7 @@ class View {
 
             $this->maincontent = '<h1>'._('Documentation').'</h1>
             <h2>'.sprintf(_('Differences for %s'), $this->page_name).'</h2>
-            '.sprintf(_('Differences between %s and %s (lastest).'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
+            '.sprintf(_('Differences between %s and %s (latest).'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
             '<div class="code">'.$diff->output.'</div>
             
             <p style="margin-top: 20px;display: block;margin-left: auto;margin-right: auto;width: 95%;">
@@ -474,7 +484,7 @@ class View {
             }
             $this->maincontent .= '</div>';
 
-            if (!$this->project_doc->isLastest())
+            if (!$this->project_doc->isLatest())
                 $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
                 '.sprintf(_('Warning: The page you are currently viewing is not the last revision. To view the current version, %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'._('click here').'</a>').'
                 </div>';

@@ -74,8 +74,6 @@ Here a little explanations of the possibles values:
                            There are 3 database software supported:
                                * for MySQL 5.x:         `mysql`
                                * for PostgreSQL:        `pgsql`
-                               * for SQLite 2/3:        `sqlite`
-  db->path:                The path to the database file (only for SQLite)
   db->hostname:            The hostname of your mysql base
   db->database:            The mysql database 
   db->username:            The mysql user

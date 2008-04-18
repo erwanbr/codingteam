@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',
   `versions` int(11) NOT NULL default '0',
+  `popularity` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
@@ -121,6 +122,23 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_answers` (
   `authorid` int(11) NOT NULL,
   `datetime` datetime NOT NULL,
   PRIMARY KEY  (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_bugs_attachements
+--
+
+ CREATE TABLE IF NOT EXISTS `projects_bugs_attachements` (
+  `id` int(11) NOT NULL auto_increment,
+  `bugid` int(11) NOT NULL,
+  `type` enum('file','paste') collate utf8_bin NOT NULL,
+  `file` varchar(255) collate utf8_bin NOT NULL,
+  `paste` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  `authorid` int(11) NOT NULL,
+  PRIMARY KEY  (`id`),
+  UNIQUE KEY `file` (`file`),
+  UNIQUE KEY `paste` (`paste`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
@@ -343,6 +361,9 @@ ALTER TABLE `projects_bugs_log`
 
 ALTER TABLE `projects_bugs_answers`
   ADD CONSTRAINT `constr_projects_bugs_bugid1` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_bugs_attachements`
+  ADD CONSTRAINT `constr_projects_bugs_bugid2` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;
 
 ALTER TABLE `projects_todo`
   ADD CONSTRAINT `constr_projects_projectid6` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

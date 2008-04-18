@@ -51,13 +51,13 @@ class Doc {
         $this->datetime, $this->unregistered_nick, $this->registered_id, $this->author_ip);
     }
 
-    function load($projectid, $link, $timestamp='LASTEST')
+    function load($projectid, $link, $timestamp='LATEST')
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            if ($timestamp == 'LASTEST')
+            if ($timestamp == 'LATEST')
                 $where = array('projectid' => $projectid, 'link' => $link);
             else
             {
@@ -95,7 +95,7 @@ class Doc {
             return $this->ct_db->select('projects_doc', array('projectid' => $this->projectid, 'link' => $this->link), '*', 'ORDER BY id DESC');
     }
 
-    function isLastest()
+    function isLatest()
     {
         if ($this->loaded)
         {

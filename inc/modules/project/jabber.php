@@ -49,7 +49,7 @@ class Jabber {
 
     function getRooms($projectid)
     {
-        return $this->ct_db->select('projects_jabber', array('projectid' => $projectid), '*');
+        return $this->ct_db->select('projects_jabber', array('projectid' => $projectid), '*', 'ORDER BY nbuser DESC');
     }
 }
 ?>

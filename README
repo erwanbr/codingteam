@@ -23,7 +23,7 @@ All Jabber features are tested and work good with ejabberd.
 
 Database layer:
  * Tested with MySQL (>= 5)
- * Should work with Postgresql or SQLite (please report any bugs)
+ * Should work with Postgresql (please report any bugs)
 
  *****************************
    LEGAL NOTES

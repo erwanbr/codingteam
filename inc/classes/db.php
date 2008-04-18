@@ -41,10 +41,6 @@ class Database
                     $this->dbclass = new PDO('pgsql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
                 break;
 
-                case 'sqlite':
-                    $this->dbclass = new PDO('sqlite:'.$path, $username, $password, $pdoconf);
-                break;
-
                 default:
                     exit('Error: database type not supported, aborting.');
             }
@@ -86,12 +82,12 @@ class Database
         }
     }
 
-    function like($table, $where, $what='*', $optional='')
+    function like($table, $where, $what='*', $optional='', $operator='AND')
     {
         // Trying to select data
         try
         {
-            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` ';
+            $sql1 = 'SELECT '.$what.' FROM '.$table.' ';
             $sql2 = array();
             $paramArray = array();
             if(is_array($where))
@@ -99,12 +95,12 @@ class Database
                 $sql1 .= 'WHERE ';
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'` LIKE "%'.$value.'%"';
+                    $sql2[] = ''.$key.' LIKE "%'.$value.'%"';
                     $paramArray[] = $value;
                 }
             }
 
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional);
             if($rs->execute($paramArray))
                 return $rs->fetchAll(PDO::FETCH_ASSOC);
             $err = $rs->errorInfo();

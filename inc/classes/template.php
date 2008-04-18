@@ -137,7 +137,7 @@ class Template {
 
         // Cache RSS feed for 7 days max.
         $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1(getURLbyTags($this->page));
-        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
+        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) > time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
             // Find the requested module view
             if ($this->page[1] == 'project')
@@ -186,7 +186,7 @@ class Template {
             $channel->appendChild($xml->createElement('description', $rss_array['description']));
             $channel->appendChild($xml->createElement('language', $this->lang));
 
-            // Add lastests items to the feed
+            // Add latest items to the feed
             foreach ($rss_array['threads'] as $thread)
             {
                 $item = $xml->createElement('item');
@@ -247,6 +247,8 @@ class Template {
                 $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
             else
                 $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/_admin/'.$this->page[3].'.php';
+        elseif ($this->page[1] == 'search')
+            $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
         elseif (empty($this->page[1]))
             $mod = $this->basedir.'/inc/modules/index/views/default.php';
         else

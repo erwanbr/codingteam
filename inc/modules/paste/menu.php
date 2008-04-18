@@ -43,7 +43,7 @@ class Menu {
     {
         $this->pagemenu .= '<div id="menu">
           <div class="submenu">
-          '._('Last entries:').'<br />';
+          '._('Latest entries:').'<br />';
 
         $paste = getClass('paste.paste', $this->ct_db, FALSE);
         $list = $paste->getLastPaste(5);

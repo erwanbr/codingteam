@@ -2,7 +2,6 @@
 <codingteam>
     <db>
         <type></type>
-        <path></path>
         <hostname></hostname>
         <database></database>
         <username></username>

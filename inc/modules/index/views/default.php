@@ -69,7 +69,7 @@ class View {
         <hr />
 
         <div style="width: 38%;float: right;">
-        <h4>'._('Lastests commits').'</h4>
+        <h4>'._('Latest commits').'</h4>
         <ul>';
 
         global $basedir;
@@ -181,7 +181,7 @@ class View {
         </table>
         </div>
         
-        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Lastests projects').'</h4>
+        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Latest projects').'</h4>
         <table style="width: 100%;">
         <thead><tr>
         <th>'._('Project name').'</th>
