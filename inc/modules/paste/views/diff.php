@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
         
         // Cache activation
-        $this->is_cachable = FALSE;
+        $this->is_cachable = TRUE;
 
         // Security
         $explode = explode(':', $this->page[3]);

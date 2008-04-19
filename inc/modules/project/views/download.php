@@ -214,11 +214,17 @@ class View {
                             $this->project_downloads->setFile($this->form_file_);
                         }
 
+                        $previous_version = $this->project_downloads->getVersion();
+
                         $this->project_downloads->setName($this->form_filename);
                         $this->project_downloads->setText($this->form_description);
                         $this->project_downloads->setVersion($this->form_version);
 
                         $this->form_info = _('Your download have been edited!');
+
+                        deleteCacheVersion('/project/'.$this->dbname.'/download');
+                        deleteCacheVersion('/project/'.$this->dbname.'/download/'.$this->form_version);
+                        deleteCacheVersion('/project/'.$this->dbname.'/download/'.$previous_version);
                     }
                 }
                 elseif (count($_POST) >= 4 && !isset($_POST['edit']))
@@ -282,6 +288,9 @@ class View {
                                                                                'file' => $this->form_file_
                                                                               ));
                         $this->form_info = _('Your download have been added!');
+
+                        deleteCacheVersion('/project/'.$this->dbname.'/download');
+                        deleteCacheVersion('/project/'.$this->dbname.'/download/'.$this->form_version);
                     }
                 }
             }

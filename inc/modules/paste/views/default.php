@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
         
         // Cache activation
-        $this->is_cachable = FALSE;
+        $this->is_cachable = TRUE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Notepad'),

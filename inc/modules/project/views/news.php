@@ -235,6 +235,10 @@ class View {
                                                                                     'authorid' => $_SESSION['id'],
                                                                                     'datetime' => date('Y-m-d H:i:s')));
                         }
+
+                        deleteCacheVersion('/project/'.$this->dbname.'/news');
+                        deleteCacheVersion('/project/'.$this->dbname.'/news', 'rss');
+                        deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);    
     
                         global $baseurl;
                         Header('Location: '.$baseurl.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);

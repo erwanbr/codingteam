@@ -136,8 +136,8 @@ class Template {
         $this->page = $newpage;
 
         // Cache RSS feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1(getURLbyTags($this->page));
-        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) > time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
+        $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1($this->lang.'/'.getURLbyTags($this->page));
+        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
             // Find the requested module view
             if ($this->page[1] == 'project')

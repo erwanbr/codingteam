@@ -138,6 +138,12 @@ class View {
                                                    'time' => $this->form_time,
                                                   ));
 
+                deleteCacheVersion('/paste');
+                deleteCacheVersion('/paste', 'rss');
+                
+                if ($pid != 0)
+                    deleteCacheVersion('/paste/show/'.$pid);
+
                 global $baseurl;
                 Header('Location: '.$baseurl.'paste/show/'.$id);
             }

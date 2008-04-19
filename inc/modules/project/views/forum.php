@@ -296,15 +296,25 @@ class View {
                                                                       'datetime' => date('Y-m-d H:i:s')
                                                                      ));
 
+                deleteCacheVersion('/project/'.$this->dbname.'/forum');
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
+
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
             }
             elseif (!$this->form_error && $this->action == 'edit')
             {
+                $previous_cat = $this->project_forum->getCategory();
+
                 $this->project_forum->setTitle($this->form_title);
                 $this->project_forum->setText($this->form_text);
                 $this->project_forum->setCategory($this->form_cat);
                 $this->project_forum->setAllownl2br($allow_nl2br);
+
+                deleteCacheVersion('/project/'.$this->dbname.'/forum');
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$previous_cat);
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
@@ -382,6 +392,9 @@ class View {
                 $this->project_forum->setAnswers($answers + 1);
                 $this->project_forum->setLast_answer_id($id);
 
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->project_forum->getCategory());
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$id);
             }
@@ -407,6 +420,8 @@ class View {
                 $this->project_forum->editAnswer($this->page[6], array('text' => $this->form_text,
                                                                        'allow_nl2br' => $allow_nl2br
                                                                       ));
+
+                deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$this->page[6]);

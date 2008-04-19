@@ -90,6 +90,7 @@ class View {
                     $texts->update('about', $this->form_title, $this->form_text, $allow_nl2br, $this->form_nickname, $this->form_date);
     
                     $this->form_finalize = sprintf(_('<strong>%s</strong> has been updated.'), $this->form_title);
+                    deleteCacheVersion('/index/about');
                 }
             }
         }

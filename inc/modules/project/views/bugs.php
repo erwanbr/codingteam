@@ -280,6 +280,9 @@ class View {
                                                            'datetime' => date('Y-m-d H:i:s'),
                                                            'authorid' => $_SESSION['id']
                                                           ));
+
+                deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
             }
@@ -307,6 +310,8 @@ class View {
                                                                        'authorid' => $_SESSION['id'],
                                                                        'datetime' => date('Y-m-d H:i:s')
                                                                       ));
+
+                        deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
 
                         global $baseurl;
                         Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
@@ -380,6 +385,7 @@ class View {
                         else
                             array_push($edited_values, array('assignedid' => 0));
 
+                        $previous_version = $this->project_bugs->getVersion();
                         if ($this->project_bugs->getVersion() != $new_version)
                         {
                             $this->project_bugs->setVersion($new_version);
@@ -396,6 +402,17 @@ class View {
                                     $logentry[$key] = $value;
 
                             $this->project_bugs->addLog($logentry);
+
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version);
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version.'/forceclosed');
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version);
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version.'/forceclosed');
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap');
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$new_version);
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$new_version.'/forceclosed');
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$previous_version);
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$previous_version.'/forceclosed');
 
                             global $baseurl;
                             Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -437,6 +454,14 @@ class View {
                                                                            'type' => $this->form_type,
                                                                            'datetime' => date('Y-m-d H:i:s')
                                                                           ));
+
+                    deleteCacheVersion('/project/'.$this->dbname.'/bugs');
+                    deleteCacheVersion('/project/'.$this->dbname.'/bugs', 'rss');
+                    deleteCacheVersion('/project/'.$this->dbname.'/version/'.$this->form_version);
+                    deleteCacheVersion('/project/'.$this->dbname.'/version/'.$this->form_version.'/forceclosed');
+                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap');
+                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$this->form_version);
+                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$this->form_version.'/forceclosed');
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$lastid);

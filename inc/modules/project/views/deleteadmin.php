@@ -76,6 +76,8 @@ class View {
                 if ($svnadmin)
                     $svnadmin->deleteUser($exadmin->getNickname());
 
+                deleteCacheVersion('/project/'.$this->dbname);
+
                 global $baseurl;
                 Header ('Location: '.$baseurl.'project/'.$this->page[2]);
                 exit();

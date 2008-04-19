@@ -94,7 +94,6 @@ class View {
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
-
                 // Start error handler
                 $this->form_error = 0;
                 $this->form_info = 0;
@@ -164,6 +163,7 @@ class View {
                                                                                    'file' => $this->form_file_
                                                                                   ));
                         $this->form_info = _('Your screenshot have been added!');
+                        deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
                     }
                 }
             }
@@ -174,7 +174,10 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
                     $this->project_screenshots->deleteScreenshot($this->id, $this->page[5], $this->dbname);
+                    deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
+                }
 
         $versions = $this->project_versions->getVersions($this->id);
         $available_status = array('planned' => _('Planned'),

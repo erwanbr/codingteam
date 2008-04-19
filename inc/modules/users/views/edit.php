@@ -162,6 +162,8 @@ class View {
                 if ($this->form_avatar != '!nochange!')
                     $this->user->setAvatar($this->form_avatar);
 
+                deleteCacheVersion('/users/show/'.$this->nickname);
+
                 global $baseurl;
                 Header('Location: '.$baseurl.'users/show/'.$this->nickname);
             }

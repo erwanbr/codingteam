@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
         
         // Cache activation
-        $this->is_cachable = FALSE;
+        $this->is_cachable = TRUE;
 
         // Security
         if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))

@@ -331,6 +331,16 @@ class View {
                                                 'mail_paypal' => $this->form_paypal,
                                                 'cur_paypal' => $this->form_currency
                                                ));
+
+                    deleteCacheVersion('/index');
+                    deleteCacheVersion('/projects/browse');
+                    deleteCacheVersion('/projects/tags');
+                    deleteCacheVersion('/projects');
+                    deleteCacheVersion('/projects', 'rss');
+                    
+                    $tagslist = explode(' ', $this->form_tags);
+                    foreach ($tagslist as $tag)
+                        deleteCacheVersion('/projects/tags/'.$tag);
                 }
                 else
                 {
@@ -350,6 +360,14 @@ class View {
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
+
+                    deleteCacheVersion('/projects/browse');
+                    deleteCacheVersion('/projects/tags');
+                    $tagslist = explode(' ', $this->form_tags);
+                    foreach ($tagslist as $tag)
+                        deleteCacheVersion('/projects/tags/'.$tag);
+
+                    deleteCacheVersion('/project/'.$this->form_dbname);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->project->getDbname());

@@ -270,6 +270,7 @@ class View {
                                                                 ));
 
                     deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
+                    deleteCacheVersion('/project/'.$this->dbname.'/doc/log/'.$this->page_name);
                     deleteCacheVersion('/project/'.$this->dbname.'/doc');
 
                     global $baseurl;
