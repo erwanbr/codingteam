@@ -18,6 +18,17 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Texts class
+ *
+ * Update or get texts from database (like Terms of Use).
+ */
+
+
+/**
+ * Texts class
+ */
 class Texts {
     private $db;
     
@@ -26,6 +37,23 @@ class Texts {
         $this->db = $db;
     }
 
+    /**
+     * Update
+     *
+     * Create the text if not exists, else update it
+     * @param $page
+     *   The name of the page.
+     * @param $title
+     *   The title of the page.
+     * @param $text
+     *   The content of the page.
+     * @param $allow_nl2br
+     *   The nl2br rule.
+     * @param $nickname
+     *   The nickname of the page author.
+     * @param $date
+     *   The date (in datetime format).
+     */
     function update ($page, $title, $text, $allow_nl2br, $nickname, $date)
     {
         $idn = count($this->db->select('texts', array('page' => $page), 'page'));
@@ -47,6 +75,17 @@ class Texts {
 
     }
 
+
+    /**
+     * Get
+     *
+     * Get the text from the database
+     * @param $page
+     *   The name of the page.
+     * @return
+     *   An array with the title, the text, the nl2br rule, the date and the author.
+     *   Return FALSE if text not foud.
+     */
     function get ($page)
     {
         $req = $this->db->select('texts', array('page' => $page), 'page, title, text, allow_nl2br, date, author');
@@ -56,8 +95,8 @@ class Texts {
                          'allow_nl2br' => $req[0]['allow_nl2br'],
                          'date' => $req[0]['date'],
                          'author' => $req[0]['author']);
-        else
-            return FALSE;
+
+        return FALSE;
     }
 }
 ?>

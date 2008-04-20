@@ -83,11 +83,11 @@ class Menu {
             <a href="project/'.$this->dbname.'/svn"><span class="element element14">'._('Browse the code').'</span></a>
             <a href="project/'.$this->dbname.'/roadmap"><span class="element element20">'._('Roadmap').'</span></a>
             <a href="project/'.$this->dbname.'/bugs"><span class="element element15">'._('Bug tracking').'</span></a>
-            <a href="project/'.$this->dbname.'/todo"><span class="element element16">'._('Todo list').'</span></a>
             <a href="project/'.$this->dbname.'/i18n"><span class="element element17">'._('Translation').'</span></a>
             <div class="hr"></div>
             <a href="project/'.$this->dbname.'/forum"><span class="element element18">'._('Forum').'</span></a>
             <a href="project/'.$this->dbname.'/jabber"><span class="element element19">'._('Jabber').'</span></a>
+            {plugin:menu}
           </div>
         </div>';
 

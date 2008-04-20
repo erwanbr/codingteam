@@ -18,8 +18,23 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the base class of CodingTeam
+ *
+ * Retrieve the configuration file and connect to the database.
+ * Set the language for gettext translations.
+ * Start error, session and template classes.
+ */
+
+
+// Require all global functions
 require(dirname(__FILE__).'/../globalFunctions.php');
 
+
+/**
+ * CodingTeam class
+ */
 class CodingTeam
 {
     protected $db_type, $db_path, $db_hostname, $db_database, $db_username, $db_password;
@@ -46,17 +61,17 @@ class CodingTeam
         $this->db_username = $xml->db->username;
         $this->db_password = $xml->db->password;
 
-        // Automatically select the base url
-        global $baseurl;
-
+        // Change the protocol if using HTTPS
         if ($_SERVER['HTTPS'] == 'on')
             $url_prefix = 'https';
         else
             $url_prefix = 'http';
 
+        // Set the base URL of CodingTeam
+        global $baseurl;
         $baseurl = $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/';
 
-        // Request GET data
+        // Request URI datas
         $this->ct_get_uri = $_SERVER['REQUEST_URI'];
         $pagetag = explode('/', $this->ct_get_uri);
 
@@ -102,9 +117,11 @@ class CodingTeam
         if (empty($lang))
             $lang = 'en_GB';
 
-        // Start Gettext support
+        // Change locale
         putenv('LANG='.$lang.'.UTF-8');
         setlocale(LC_ALL, $lang.'.UTF-8');
+
+        // Start Gettext support
         bindtextdomain('codingteam', $basedir.'/i18n');
         textdomain('codingteam');
         bind_textdomain_codeset('codingteam', 'UTF-8');
@@ -118,14 +135,15 @@ class CodingTeam
         function ecatch ($errno, $errstr, $errfile, $errline, $errcontext)
         {
             global $error;
-        
+
+            // Handle all errors but E_NOTICE and E_USER_NOTICE
             if ($errno != 8 && $errno != 1024)
                 $error->displayError(array($errno, $errstr, $errfile, $errline, $errcontext), 3);
 
             return $errno;
         }
 
-        // Start errors catcher
+        // Start errors handler
         set_error_handler('ecatch', E_ALL);
 
         // Class: Database layer
@@ -144,15 +162,15 @@ class CodingTeam
             else
                 $lang = 'en_GB';
 
-        // Change lang
+        // Change locale another time (registered users can force it)
         putenv('LANG='.$lang.'.UTF-8');
         setlocale(LC_ALL, $lang.'.UTF-8');
 
-        // Send headers
+        // Send Language and Type headers
         Header('Content-Language: '.$lang);
         Header('Content-Type: text/html; charset=UTF-8');
 
-        // Load module
+        // Class: Template
         require($basedir.'/inc/classes/template.php');
         $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
                                 $baseurl, $langlist, $lang, $error);

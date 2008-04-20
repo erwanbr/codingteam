@@ -110,7 +110,7 @@ class View {
 
 
         $projectsforum_dbrules = array('name' => 'projects_forum.title',
-                                       'author' => 'projects_forum.registered_id OR projects_forum_answers.registered_id',
+                                       'author' => '(projects_forum.registered_id OR projects_forum_answers.registered_id)',
                                        'date' => 'projects_forum.datetime OR projects_forum_answers.datetime',
                                        'content' => 'projects_forum.text OR projects_forum_answers.text',
                                        'db-table' => 'projects_forum, projects_forum_answers'

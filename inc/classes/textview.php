@@ -18,17 +18,42 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Textview class
+ *
+ * Get a textarea (with optional Javascript content).
+ * Parse texts for CodingTeam.
+ */
+
+
+/**
+ * Textview class
+ */
 class Textview {
     private $value, $id;
 
+
+    /**
+     * Load the view
+     *
+     * Generate a pretty textarea with optional Javascript content.
+     * @param $value
+     *   The content of the textarea.
+     * @return
+     *   The pretty textarea.
+     */
     function loadView ($value)
     {
         $this->value = $value;
         $this->id = 'text';
 
+        // Include programming languages list
         global $basedir;
         require($basedir.'/inc/data/language.php');
 
+        // Require functions.js
+        // If Javascript is disabled, this functions are not shown to the user
         $view = "<script type='text/javascript' src='public/functions.js'></script>
                  <script type='text/javascript'>
                     document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
@@ -39,15 +64,38 @@ class Textview {
                   <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" checked=\"checked\" />&nbsp;"._('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 95%;\">".$this->value."</textarea>
                   <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
-        
+
         return $view;
     }
 
+
+    /**
+     * Prepare
+     *
+     * Parse users's HTML
+     * @param $txt
+     *   The text that have to be prepared.
+     * @param $allow_nl2br (optional)
+     *   The nl2br rule.
+     * @param $is_wiki (optional)
+     *   TRUE if the text is from a wiki.
+     * @return
+     *   The safe text.
+     */
     function prepare($txt, $allow_nl2br=TRUE, $is_wiki=FALSE)
     {
-        // Colorize code
         if (!function_exists('code_parse'))
         {
+
+            /**
+             * Code parse
+             *
+             * Use GESHI to colorize the code
+             * @param $code
+             *   The code.
+             * @return
+             *   The colorized code.
+             */
             function code_parse($code)
             {
                 global $basedir;
@@ -73,6 +121,7 @@ class Textview {
                 }
                 else
                 {
+                    // Colorize the code
                     $geshi = new GeSHi($code[1], 'text');
                     $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
                     $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
@@ -81,7 +130,8 @@ class Textview {
                 }
             }
         }
-        
+
+        // Match all `code` markups
         $txt = preg_replace_callback('#\<code>(.+?)\</code\>#si','code_parse', $txt);
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
@@ -90,6 +140,7 @@ class Textview {
                               'h3', 'h4', 'p', 'br', 'strong', 'em', 'pre', 'span', 'div', 'sub', 'sup',
                               'table', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td');
 
+        // Edit all markups that are not in the allowed list
         preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);
         array_shift($all_tags);
         $slashes = $all_tags[0];
@@ -98,8 +149,7 @@ class Textview {
             if (!in_array($tag, $allowed_tags))
                 $txt = preg_replace('!<(\s*'.$slashes[$i].'\s*'.$tag.'[^>]*)>!', '&lt;'.'$1'.'&gt;', $txt);
 
-        // Same work for attributes
-        //$allowed_attributes = array('href', 'style', 'class', 'id', 'title', 'alt', 'colspan', 'rowspan');
+        // Delete all attributes listed below
         $all_attributes = "'\\s(onload|onunload|onchange|onsubmit|onreset|onselect|onblur|onfocus|onkeydown|onkeypress|onkeyup|onclick|ondblclick|onmousedown|onmousemove|onmouseover|onmouseout|onmouseup)=(\"|\')(.*?)(\"|\')'i";
         $txt = preg_replace($all_attributes, '', $txt);
 
@@ -133,7 +183,15 @@ class Textview {
             global $projectdbname;
             $projectdbname = $is_wiki;
 
-            // Treatment for forced wiki link via [wiki=PageName Link name]
+            /**
+             * Wiki parse
+             *
+             * Treatment for forced wiki link via [wiki=PageName Link name]
+             * @param $arg
+             *   The text matched by preg_replace_callback.
+             * @return
+             *   The link.
+             */
             function wiki_parse($arg)
             {
                 global $projectdbname;
@@ -145,7 +203,15 @@ class Textview {
             }
             $txt = preg_replace_callback('#\[wiki=([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)\s(.+?)\]#s', 'wiki_parse', $txt);
 
-            // Treatment for automatic wiki link via PageName
+            /**
+             * Wiki parse automatic
+             *
+             * Treatment for automatic wiki link via Pagename
+             * @param $arg
+             *   The text matched by preg_replace_callback.
+             * @return
+             *   The link.
+             */
             function wiki_parse_automatic($arg)
             {
                 global $projectdbname;
@@ -162,6 +228,15 @@ class Textview {
             $menu = array();
             $i = 0;
 
+            /**
+             * Generate the menu
+             *
+             * Use all the h3 and h4 of the text to generate a menu
+             * @param $arg
+             *   The text matched by preg_replace_callback.
+             * @return
+             *   The menu.
+             */
             function gen_menu($arg)
             {
                 global $menu, $i;

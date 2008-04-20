@@ -58,7 +58,7 @@ class View {
         global $basedir;
         require($basedir.'/inc/data/categories.php');
 
-        $page = getStaticPage($basedir, $this->ct_db, 'default');
+        $page = getStaticPage($this->ct_db, 'default');
         $this->project = getClass('projects.projects', $this->ct_db);
         $users = getClass('user', $this->ct_db);
 

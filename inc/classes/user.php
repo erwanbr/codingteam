@@ -18,6 +18,17 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the User class
+ *
+ * Get user datas, edit them and delete the user.
+ */
+
+
+/**
+ * User class
+ */
 class User {
     protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $level, $lang;
     private $password, $keyid, $db;
@@ -27,6 +38,13 @@ class User {
         $this->db = $db;
     }
 
+
+    /**
+     * Get users number
+     *
+     * @return
+     *   An int.
+     */
     function getUsersNumber()
     {
         return count($this->db->select('users', FALSE));

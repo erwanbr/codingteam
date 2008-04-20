@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin active="FALSE">
+  <name version="0.1" license="AGPLv3" name="Todo list"/>
+  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <description>
+    This plugin implements a todo list for projects that can add/edit/remove tasks and class them by version.
+  </description>
+
+  <dependencies>
+    <sql import="plugin.sql"/>
+  </dependencies>
+
+  <module name="project">
+    <view name="todo" file="todo"/>
+  </module>
+</plugin>

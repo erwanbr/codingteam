@@ -18,7 +18,17 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Session class
+ *
+ * Init session, (auto) log-in, log-out and test status
+ */
 
+
+/**
+ * Session class
+ */
 class Session
 {
     private $ip, $method;

@@ -18,6 +18,18 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Database class
+ *
+ * Connect to MySQL or PostgreSQL.
+ * Functions for insert, update, delete, select and select with LIKE rather than `=`.
+ */
+
+
+/**
+ * Database class
+ */
 class Database
 {
     private $type, $path, $hostname, $database, $username, $password, $error;
@@ -51,6 +63,22 @@ class Database
         }
     }
 
+
+    /**
+     * Select
+     *
+     * Treatment for a SELECT request.
+     * @param $table
+     *   The table in the database.
+     * @param $where
+     *   An array like 'field' => 'value'.
+     * @param $what (optional)
+     *   The list of wished field's value.
+     * @param $optional (optional)
+     *   SQL syntax.
+     * @return
+     *   The fetched results.
+     */
     function select($table, $where, $what='*', $optional='')
     {
         // Trying to select data
@@ -82,6 +110,24 @@ class Database
         }
     }
 
+
+    /**
+     * Like
+     *
+     * Treatment for a SELECT request with LIKE rather than `=`.
+     * @param $table
+     *   The table in the database.
+     * @param $where
+     *   An array like 'field' => 'value'.
+     * @param $what (optional)
+     *   The list of wished field's value.
+     * @param $optional (optional)
+     *   SQL syntax.
+     * @param $operator (optional)
+     *   `AND` or `OR`.
+     * @return
+     *   The fetched results.
+     */
     function like($table, $where, $what='*', $optional='', $operator='AND')
     {
         // Trying to select data
@@ -112,6 +158,18 @@ class Database
         }
     }
 
+
+    /**
+     * Insert
+     *
+     * Treatment for a INSERT database.
+     * @param $table
+     *   The table in the database.
+     * @param $data
+     *   The datas in an array like 'field' => 'value'.
+     * @return
+     *   The database id of this record.
+     */
     function insert($table, $data)
     {
         if (!is_array($data)) new exception($data.' must be an array.');
@@ -143,6 +201,18 @@ class Database
         }
     }
 
+
+    /**
+     * Update
+     *
+     * Treatment for an UPDATE request.
+     * @param $table
+     *   The table in the database.
+     * @param $data
+     *   The new datas in an array like 'field' => 'value'.
+     * @param $where
+     *   An array like 'field' => 'value'.
+     */
     function update($table, $data, $where)
     {
         // Trying to update data
@@ -185,6 +255,16 @@ class Database
         }
     }
 
+
+    /**
+     * Delete
+     *
+     * Treatment for a DELETE request.
+     * @param $table
+     *   The table in the database.
+     * @param $where
+     *   An array like 'field' => 'value'.
+     */
     function delete($table, $where)
     {
         // Trying to delete data
@@ -215,6 +295,18 @@ class Database
         }
     }
 
+
+    /**
+     * Clean entry
+     *
+     * Remove dangerous characters from the string.
+     * @param $postval
+     *   The user's data.
+     * @param $line
+     *   TRUE if $postval contains only 1 line.
+     * @return
+     *   The safe entry.
+     */
     function cleanentry($postval, $line)
     {
         

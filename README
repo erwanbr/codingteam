@@ -25,6 +25,8 @@ Database layer:
  * Tested with MySQL (>= 5)
  * Should work with Postgresql (please report any bugs)
 
+If you want to regenerate the documentations, you need Doxygen.
+
  *****************************
    LEGAL NOTES
  *****************************

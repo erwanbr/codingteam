@@ -18,6 +18,24 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file include all global functions
+ *
+ * This file include all global functions needed by a lot of files of the
+ * whole CodingTeam software.
+ */
+
+
+/**
+ * Generate a captcha
+ *
+ * Create two number that have to be sum. Generate a hash based on the 
+ * SESSION `alea`.
+ *
+ * @return
+ *   An array with the first number, the second and the result hash.
+ */
 function generateCaptcha()
 {
     $n1 = rand(0, 10);
@@ -28,6 +46,18 @@ function generateCaptcha()
     return array($n1, $n2, $n3);
 }
 
+
+/**
+ * Generate an unique identifier
+ *
+ * Generate an identifier based on all ASCII characters or only on 
+ * alphanumeric characters.
+ *
+ * @param $ascii (optional)
+ *   TRUE if you want to use all ASCII characters.
+ * @return
+ *   The identifier.
+ */
 function generateUniqueID($ascii=TRUE)
 {
     if ($ascii)
@@ -47,6 +77,18 @@ function generateUniqueID($ascii=TRUE)
     return $hash;
 }
 
+
+/**
+ * Transform tags in real URL
+ *
+ * Tags is the request array made by CodingTeam. This function use it
+ * to generate the real URL
+ *
+ * @param $tag
+ *   Often $this->page (in module's views).
+ * @return
+ *   An URL.
+ */
 function getURLbyTags($tag)
 {
     $ret = '';
@@ -56,6 +98,22 @@ function getURLbyTags($tag)
     return mb_substr($ret, 0, -1);
 }
 
+
+/**
+ * Get user informations
+ *
+ * Get a class instance for an user. This function load the class
+ * and return the class instance.
+ *
+ * @param $id
+ *   Database id of the user.
+ * @param $db
+ *   The instance of the database class.
+ * @param $loadby (optional)
+ *   Database field to load from.
+ * @return
+ *   An instance of User class.
+ */
 function getUser($id, $db, $loadby=FALSE)
 {
     global $basedir;
@@ -73,6 +131,20 @@ function getUser($id, $db, $loadby=FALSE)
         return FALSE;
 }
 
+/**
+ * Get a class
+ *
+ * Require a file, load the class and return the class instance.
+ * If the class name contains `.`, the class is from a module. If not,
+ * this is a global class.
+ *
+ * @param $class
+ *   Name of the class.
+ * @param $arg (optional)
+ *   Argument for class loading.
+ * @return
+ *   An instance of the class.
+ */
 function getClass($class, $arg=FALSE)
 {
     if (mb_strstr($class, '.'))
@@ -106,8 +178,22 @@ function getClass($class, $arg=FALSE)
     }
 }
 
-function getStaticPage($basedir, $db, $page)
+
+/**
+ * Get a static page
+ *
+ * Search if the page exists in the database and return it.
+ *
+ * @param $db
+ *   The instance of the database class.
+ * @param $page
+ *   The name of the page.
+ * @return
+ *   An array with the title, the text, the date and the author of the page.
+ */
+function getStaticPage($db, $page)
 {
+    global $basedir;
     require($basedir.'/inc/classes/texts.php');
     $texts = new Texts($db);
     $txtval = $texts->get($page);
@@ -122,10 +208,23 @@ function getStaticPage($basedir, $db, $page)
                       'author' => $txtval['author']
                     );
     }
-    else
-        return FALSE;
+    
+    return FALSE;
 }
 
+
+/**
+ * Internationalize date
+ *
+ * Change the format of the date in human readable.
+ *
+ * @param $date
+ *   A date in the datetime format.
+ * @param $lang
+ *   A language code.
+ * @return
+ *   The new date.
+ */
 function i18nDate($date, $lang)
 {
     if ($lang == 'fr_FR')
@@ -142,10 +241,27 @@ function i18nDate($date, $lang)
         return $date;
 }
 
+
+/**
+ * Convert a date
+ *
+ * Convert a date from a format to another.
+ *
+ * @param $date
+ *   The date.
+ * @param $in
+ *   The input format.
+ * @param $out
+ *   The output format.
+ * @return
+ *   The new date.
+ */
 function convertDate($date, $in, $out)
 {
+    // Input date is a datetime
     if ($in == 'datetime')
     {
+        // Ouput date is RFC-822 compliant 
         if ($out == 'rfc')
         {
             list($date, $hours) = split(' ', $date);
@@ -153,6 +269,7 @@ function convertDate($date, $in, $out)
             list($hour, $min, $sec) = split(':',$hours);
             return date(r, mktime($hour, $min, $sec, $month, $day, $year));
         }
+        // Output date is a Unix timestamp
         elseif ($out == 'timestamp')
         {
             $_val = explode(' ', $date);
@@ -163,6 +280,20 @@ function convertDate($date, $in, $out)
     }
 }
 
+
+/**
+ * Truncate a string
+ *
+ * Truncate a string with a certain number of allowed characters and
+ * put a `...` after the string. 
+ *
+ * @param $str
+ *   The string.
+ * @param $char
+ *   The number of allowed characters.
+ * @return
+ *   The new string.
+ */
 function map_str($str, $char)
 {
     if (strlen($str) > $char)
@@ -171,6 +302,23 @@ function map_str($str, $char)
         return mb_substr($str, 0, $char);
 }
 
+
+/**
+ * Send a mail
+ *
+ * Send a mail with pretty headers.
+ *
+ * @param $subject
+ *   The subject of the mail.
+ * @param $text
+ *   The content of the mail.
+ * @param $to
+ *   The receiver of the mail.
+ * @param $db
+ *   The instance of the database class.
+ * @return
+ *   A boolean: TRUE if the mail is sended.
+ */
 function sendmail($subject, $text, $to, $db)
 {
     $config = getClass('config', $db);
@@ -185,10 +333,27 @@ function sendmail($subject, $text, $to, $db)
 
     if (mail($to, $subject, $text_, $headers))
         return TRUE;
-    else
-        return FALSE;
+
+    return FALSE;
 }
 
+
+/**
+ * Verifiy the level of the user
+ *
+ * Exit with a 401 HTPP code if the level of the user is not the wished one. 
+ *
+ * @param $user_id
+ *   The database id of the user.
+ * @param $wished_level
+ *   The level to be tested.
+ * @param $session
+ *   The instance of the session class.
+ * @param $error
+ *   The instance of the error class.
+ * @param $db
+ *   The instance of the database class.
+ */
 function verify_user_level($user_id, $wished_level, $session, $error, $db)
 {
     if ($session->isLogged())
@@ -203,6 +368,21 @@ function verify_user_level($user_id, $wished_level, $session, $error, $db)
         $error->displayError('401 Unauthorized.', 0, '401 Unauthorized');
 }
 
+
+/**
+ * Test the level
+ *
+ * Test if the level of the user is the wished one. 
+ *
+ * @param $user_id
+ *   The database id of the user.
+ * @param $wished_level
+*   The level to be tested.
+ * @param $db
+ *   The instance of the database class.
+ * @return
+ *   A boolean: TRUE if both user level and wished level are equal.
+ */
 function is_level($user_id, $wished_level, $db)
 {
     if ($user_id)
@@ -212,13 +392,26 @@ function is_level($user_id, $wished_level, $db)
 
         if ($level == $wished_level)
             return TRUE;
-        else
-            return FALSE;
     }
-    else
-        return FALSE;
+
+    return FALSE;
 }
 
+
+/**
+ * Test affiliation
+ *
+ * Test if the user is affiliated with the project as a project administrator. 
+ *
+ * @param $user_id
+ *   The database id of the user.
+ * @param $project_id
+*   The database id of the project.
+ * @param $db
+ *   The instance of the database class.
+ * @return
+ *   A boolean: TRUE if user is a project administrator.
+ */
 function is_affiliation($user_id, $project_id, $db)
 {
     $project = getClass('projects.projects', $db);
@@ -227,12 +420,12 @@ function is_affiliation($user_id, $project_id, $db)
     $result = FALSE;
     if ($iffound)
     {
-        // Initiator
+        // Project initiator
         if ($user_id == $project->getUserid())
             $result = TRUE;
         else
         {
-            // Administrator
+            // Project administrator
             $admins = getClass('project.admins', $db);
             $admins_list = $admins->getAdmins($project_id, 'project');
 
@@ -244,6 +437,17 @@ function is_affiliation($user_id, $project_id, $db)
     return $result;
 }
 
+
+/**
+ * Delete a cached page
+ *
+ * Delete the version of a page stored in the cache. 
+ *
+ * @param $pagetag
+ *   Often $this->page (in module's views).
+ * @param $type (optional)
+ *   The type of the page, `xhtml` or `rss`
+ */
 function deleteCacheVersion($pagetag, $type='xhtml')
 {
     if (!in_array($type, array('xhtml', 'rss')))
@@ -251,6 +455,7 @@ function deleteCacheVersion($pagetag, $type='xhtml')
 
     global $basedir;
 
+    // Delete cached page for all available langs
     $langdir = opendir($basedir.'/i18n/');
     while ($cdl = readdir($langdir))
         if (mb_substr($cdl, 0, 1) != '.')
@@ -262,6 +467,27 @@ function deleteCacheVersion($pagetag, $type='xhtml')
         }
 }
 
+
+/**
+ * Show user infos
+ *
+ * Show the nickname and the avatar of an user and can show a contact toolbar too. 
+ *
+ * @param $unregistered_nick
+ *   The nickname of the user if not registered.
+ * @param $registered_id
+ *   The database id of the registered user.
+ * @param $ct_db
+ *   The instance of the database class.
+ * @param $lang
+ *   The lang.
+ * @param $toolbar (optional)
+ *   TRUE if you want to see the contact toolbar.
+ * @param $details (optional)
+ *   TRUE if you want to get more details on the user.
+ * @return
+ *   A piece of XHTML code that presents an user.
+ */
 function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $toolbar=TRUE, $details=FALSE)
 {
     $return = '';

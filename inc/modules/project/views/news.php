@@ -236,6 +236,7 @@ class View {
                                                                                     'datetime' => date('Y-m-d H:i:s')));
                         }
 
+                        deleteCacheVersion('/index');
                         deleteCacheVersion('/project/'.$this->dbname.'/news');
                         deleteCacheVersion('/project/'.$this->dbname.'/news', 'rss');
                         deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);    

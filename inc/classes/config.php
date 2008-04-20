@@ -18,6 +18,17 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Config class
+ *
+ * Update, get or list the configuration keys stored in the database.
+ */
+
+
+/**
+ * Config class
+ */
 class Config {
     private $db;
     
@@ -26,6 +37,18 @@ class Config {
         $this->db = $db;
     }
 
+
+    /**
+     * Update
+     *
+     * Update if the key exists or create it.
+     * @param $group
+     *   The group of the key.
+     * @param $field
+     *   The field of the key.
+     * @param $value
+     *   The value of the key.
+     */
     function update($group, $field, $value)
     {
         $idn = count($this->db->select('config', array('group' => $group, 'field' => $field)));
@@ -38,6 +61,14 @@ class Config {
                                                 , array('group' => $group, 'field' => $field));
     }
 
+
+    /**
+     * List keys
+     *
+     * List all the stored configuration keys.
+     * @return
+     *   An array with the keys list.
+     */
     function listkeys()
     {
         $req = $this->db->select('config', FALSE, '*', 'GROUP BY `group`');
@@ -53,6 +84,18 @@ class Config {
         return $return;
     }
 
+
+    /**
+     * Get
+     *
+     * Get a configuration key.
+     * @param $group
+     *   The group of the key.
+     * @param $field
+     *   The field of the key.
+     * @return
+     *   The value of the key.
+     */
     function get($group, $field)
     {
         $req = $this->db->select('config', array('group' => $group, 'field' => $field), 'value');
@@ -78,8 +121,8 @@ class Config {
             else
                 return $return;
         }
-        else
-            return FALSE;
+
+        return FALSE;
     }
 }
 ?>

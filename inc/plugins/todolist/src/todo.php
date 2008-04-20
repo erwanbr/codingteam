@@ -65,7 +65,9 @@ class View {
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_versions = getClass('project.versions', $this->ct_db);
-        $this->project_todo = getClass('project.todo', $this->ct_db);
+        
+        require_once(dirname(__FILE__).'/todo.class.php');
+        $this->project_todo = new Todo($this->ct_db);
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();

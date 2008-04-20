@@ -64,7 +64,7 @@ class Menu {
         $this->pagemenu .= '<div class="hr"></div>
           <a href="paste/new">
           <span class="element element2">'._('Paste!').'</span></a>
-
+          {plugin:menu}
           </div>
           </div>';
 

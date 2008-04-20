@@ -48,6 +48,7 @@ class Menu {
               <a href="projects/tags"><span class="element element5">'._('Tags cloud').'</span></a>
               <div class="hr"></div>
               <a href="projects/add"><span class="element element2">'._('Add a project').'</span></a>
+              {plugin:menu}
           </div>
           </div>';
 

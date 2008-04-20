@@ -18,6 +18,18 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the Template class
+ *
+ * Parse request of the user.
+ * Can output XHTML, RSS or XML (for the OpenForge API).
+ */
+
+
+/**
+ * Template class
+ */
 class Template {
     private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error;
 
@@ -55,6 +67,12 @@ class Template {
         }
     }
 
+
+    /**
+     * Parse API
+     *
+     * Print the XML outpult
+     */
     function parseAPI ()
     {
         // Find the module who can generate the request
@@ -122,7 +140,13 @@ class Template {
         $xml->formatOutput = true; 
         echo $xml->saveXML();
     }
-    
+
+
+    /**
+     * Parse RSS
+     *
+     * Print the RSS output and save it in the cache for 7 days
+     */
     function parseRSS ()
     {
         // Converting page tags
@@ -153,7 +177,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
 
-            // Load it !
+            // Load it the module
             if (is_file($mod))
             {
                 require($mod);
@@ -216,10 +240,16 @@ class Template {
         // Show the result
         echo $tpl_show;
     }
-    
+
+
+    /**
+     * Parse XHTML
+     *
+     * Print the XHTML output and save it in the cache for 7 days if user is not logged
+     */
     function parseXHTML ()
     {
-        // Load all head modules
+        // Find all head modules
         $headmodules = array();
         $head = array();
         $dir = $this->basedir.'/inc/modules/';
@@ -228,6 +258,7 @@ class Template {
             if (substr($mod, 0, 5) == 'head_')
                 array_push($headmodules, $mod);
 
+        // Load all head modules
         for($i=0; $i<count($headmodules); $i++)
         {
             require($this->basedir.'/inc/modules/'.$headmodules[$i].'/'.$headmodules[$i].'.php');
@@ -237,32 +268,110 @@ class Template {
             
         $temp['tpl:lang'] = $this->lang;
 
+        // Find the view for the request
         if ($this->page[1] == 'project')
+        {
             if (empty($this->page[3]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+            {
+                $module = $this->page[1];
+                $view = 'views/default';
+            }
             else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+            {
+                $module = $this->page[1];
+                $view = 'views/'.$this->page[3];
+            }
+        }
         elseif ($this->page[1] == 'admin')
+        {
             if (empty($this->page[2]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+            {
+                $module = $this->page[1];
+                $view = 'views/default';
+            }
             else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[2].'/_admin/'.$this->page[3].'.php';
+            {
+                $module = $this->page[2];
+                $view = '_admin/'.$this->page[3];
+            }
+        }
         elseif ($this->page[1] == 'search')
-            $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+        {
+            $module = $this->page[1];
+            $view = 'views/default';
+        }
         elseif (empty($this->page[1]))
-            $mod = $this->basedir.'/inc/modules/index/views/default.php';
+        {
+            $module = 'index';
+            $view = 'views/default';
+        }
         else
+        {
             if (empty($this->page[2]))
-                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+            {
+                $module = $this->page[1];
+                $view = 'views/default';
+            }
             else
-                $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
+            {
+                $module = $this->page[1];
+                $view = 'views/'.$this->page[2];
+            }
+        }
 
+        // Load plugins
+        $pluginsdir = opendir($this->basedir.'/inc/plugins/');
+        while ($plugin = readdir($pluginsdir))
+        {
+            $xmlfile = $this->basedir.'/inc/plugins/'.$plugin.'/infos.xml';
+
+            if (is_file($xmlfile))
+            {
+                $plugin_xml = simplexml_load_file($xmlfile);
+
+                $is_active = $plugin_xml->attributes();
+
+                if ($is_active == 'TRUE' && isset($plugin_xml->module))
+                { 
+                    $plugin_module = $plugin_xml->module['name'];
+
+                    if ($plugin_module == $module)
+                    {
+                        foreach ($plugin_xml->module->view as $plugin_view)
+                        {
+                            if ($view == 'views/'.$plugin_view['name'])
+                            {
+                                $module = $plugin;
+                                $view = 'src/'.$plugin_view['file'];
+                            }
+                        }
+
+                        $menufile = $this->basedir.'/inc/plugins/'.$plugin.'/menu.php';
+                        if (is_file($menufile))
+                        {
+                            ob_start();
+                            include($menufile);
+                            $additionalmenu = ob_get_clean();
+                        }
+                    }
+                }
+            }
+        }
+
+        // Load the view from module or plugin
+        if (mb_substr($view, 0, 3) == 'src')
+            $mod = $this->basedir.'/inc/plugins/'.$module.'/'.$view.'.php';
+        else
+            $mod = $this->basedir.'/inc/modules/'.$module.'/'.$view.'.php';
+
+        // Load the module
         if (is_file($mod))
         {
             require($mod);
             $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
                                     $this->error, $this->langlist, $this->lang);
 
+            // Do treatment for POST datas
             $view_loaded->treatForms();
 
             $menu_ = $this->basedir.'/inc/modules/'.$this->page[1].'/menu.php';
@@ -323,7 +432,7 @@ class Template {
             $temp['view:head_search'] = ob_get_clean();
         }
         
-        // Set page data
+        // Set page Meta-Tags
         $meta = '';
         foreach ($view_loaded->metatags as $key => $value)
         {
@@ -347,10 +456,16 @@ class Template {
         $temp['htmlmeta'] = $meta;
 
         // Set page toolbar menu
-        $temp['view:toolbarmenu'] = $menu->ToolbarMenu(); 
+        $temp['view:toolbarmenu'] = $menu->ToolbarMenu();
         
         // Set page left menu
-        $temp['view:pagemenu'] = $menu->PageMenu(); 
+        $basemenu = $menu->PageMenu();
+
+        // If a plugin has other elements to put in the menu: put them
+        if ($additionalmenu)
+            $temp['view:pagemenu'] = str_replace('{plugin:menu}', $additionalmenu, $basemenu);
+        else
+            $temp['view:pagemenu'] = str_replace('{plugin:menu}', '', $basemenu);
 
         // Set the expiration time (default is one week)
         if (isset($view_loaded->time_expire))
@@ -358,7 +473,7 @@ class Template {
         else
             $time_expire = ( 3600 * 24 * 7 );
 
-        // Set page content
+        // Set page content and save in the cache
         if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
         {
             $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1($this->lang.'/'.getURLbyTags($this->page));

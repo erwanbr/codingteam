@@ -18,7 +18,19 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class ErrorHandler {
+/**
+ * @file
+ * This file contains the ErrorHandler class
+ *
+ * Handle all PHP and CodingTeam errors, show and exit.
+ */
+
+
+/**
+ * ErrorHandler class
+ */
+class ErrorHandler
+{
     public $lang, $baseurl, $basedir;
 
     function __construct ($lang, $baseurl, $basedir)
@@ -33,11 +45,24 @@ class ErrorHandler {
             $this->debug = FALSE;
     }
 
+
+    /**
+     * Load the view
+     *
+     * Generate a pretty textarea with optional Javascript content.
+     * @param $error
+     *   The error message.
+     * @param $status
+     *   The error status.
+     * @param $http (optional)
+     *   HTTP Headers to send.
+     */
     function displayError ($error, $status, $http='')
     {
         if (!empty($http))
             Header('HTTP/1.0 '.$http);
 
+        // Error status
         if ($status == 0)
             $erstat = _('Banal');
         elseif ($status == 1)
@@ -49,12 +74,33 @@ class ErrorHandler {
         else
             exit('Error.');
 
-        $html = $this->getHTML();
+        $html = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+                <html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
+                <head>
+                    <base href="{tpl:baseurl}" />
+                    <title>'._('An error has occured').' - CodingTeam</title>
+                    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+                    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
+                    <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
+                </head>
+                <body>
+                    <div id="container">
+                        <div id="content">
+                            <h1>'._('An error has occured.').'</h1>
+                            <p>&nbsp;</p>
+                            <div class="error-{erstat}">{error}</div>
+                            <p>&nbsp;</p>
+                            {text}
+                        </div>
+                    </div>
+                </body>
+                </html>';
 
         // Globals
         $temp['tpl:lang'] = $this->lang;
         $temp['tpl:baseurl'] = $this->baseurl;
         $temp['tpl:cssdir'] = 'inc/templates/';
+        $temp['tpl:logosimages'] = 'public/images/logos/';
         $temp['erstat'] = $status;
 
         // Error
@@ -127,31 +173,6 @@ class ErrorHandler {
         
         echo $output;
         exit();
-    }
-
-    function getHTML ()
-    {
-        return '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-                <html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
-                <head>
-                    <base href="{tpl:baseurl}" />
-                    <title>'._('An error has occured').' - CodingTeam</title>
-                    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-                    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
-                    <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
-                </head>
-                <body>
-                    <div id="container">
-                        <div id="content">
-                            <h1>'._('An error has occured.').'</h1>
-                            <p>&nbsp;</p>
-                            <div class="error-{erstat}">{error}</div>
-                            <p>&nbsp;</p>
-                            {text}
-                        </div>
-                    </div>
-                </body>
-                </html>';
     }
 }
 ?>

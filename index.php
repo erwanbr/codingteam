@@ -18,9 +18,13 @@
 #
 # ***** END LICENSE BLOCK *****
 
+// Disable notice errors
 error_reporting(E_ALL ^ E_NOTICE);
+
+// Set Unicode (utf-8) as default encoding for string manipulation
 mb_internal_encoding('UTF-8');
 
+// Include the CodingTeam class
 $basedir = dirname(__FILE__);
 require($basedir.'/inc/classes/codingteam.php');
 

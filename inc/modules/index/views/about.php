@@ -55,8 +55,7 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-        $page = getStaticPage($basedir, $this->ct_db, 'about');
+        $page = getStaticPage($this->ct_db, 'about');
 
         if ($page)
             $this->maincontent = '<h3>'.$page['title'].'</h3><br />'.$page['text'];

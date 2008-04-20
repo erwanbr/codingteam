@@ -36,7 +36,8 @@ class Menu {
     function ToolbarMenu()
     {
         $this->toolbarmenu .= '<a href="projects/add">'._('Add your project').'</a> -
-                               <a href="users/register">'._('Register').'</a>';
+                               <a href="users/register">'._('Register').'</a>
+                               {plugin:menu}';
 
         return $this->toolbarmenu;
     }

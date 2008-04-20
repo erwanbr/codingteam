@@ -524,6 +524,7 @@ acronym:hover {
   background-color: #565248;
   border-left: 4px solid #000000;
   color: #ffffff;
+  font-family: "DejaVu Sans Mono", monospace;
 }
 
 .error-0 {
