@@ -35,6 +35,7 @@ class Menu {
 
     function ToolbarMenu()
     {
+        $this->toolbarmenu .= '{plugin:menu:top}';
 
         return $this->toolbarmenu;
     }

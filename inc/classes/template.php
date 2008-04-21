@@ -349,9 +349,10 @@ class Template {
                         $menufile = $this->basedir.'/inc/plugins/'.$plugin.'/menu.php';
                         if (is_file($menufile))
                         {
-                            ob_start();
                             include($menufile);
-                            $additionalmenu = ob_get_clean();
+                 
+                            $ptopmenu = ptoolbarMenu();                          
+                            $pbasemenu = pleftMenu();
                         }
                     }
                 }
@@ -456,16 +457,22 @@ class Template {
         $temp['htmlmeta'] = $meta;
 
         // Set page toolbar menu
-        $temp['view:toolbarmenu'] = $menu->ToolbarMenu();
-        
+        $topmenu = $menu->ToolbarMenu();
+
+        // If a plugin has other elements to put in the menu: put them
+        if ($ptopmenu)
+            $temp['view:toolbarmenu'] = str_replace('{plugin:menu:top}', $ptopmenu, $topmenu);
+        else
+            $temp['view:toolbarmenu'] = str_replace('{plugin:menu:top}', '', $topmenu);
+
         // Set page left menu
         $basemenu = $menu->PageMenu();
 
         // If a plugin has other elements to put in the menu: put them
-        if ($additionalmenu)
-            $temp['view:pagemenu'] = str_replace('{plugin:menu}', $additionalmenu, $basemenu);
+        if ($pbasemenu)
+            $temp['view:pagemenu'] = str_replace('{plugin:menu:left}', $pbasemenu, $basemenu);
         else
-            $temp['view:pagemenu'] = str_replace('{plugin:menu}', '', $basemenu);
+            $temp['view:pagemenu'] = str_replace('{plugin:menu:left}', '', $basemenu);
 
         // Set the expiration time (default is one week)
         if (isset($view_loaded->time_expire))

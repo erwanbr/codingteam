@@ -47,7 +47,7 @@ class Menu {
         <ul>
         <li><a href="admin/admin/keys">'._('Key editor').'</a></li>
         <li><a href="admin/admin/plugins">'._('Plugins').'</a></li>
-        {plugin:menu}
+        {plugin:menu:left}
         </ul>
         </div>';
 

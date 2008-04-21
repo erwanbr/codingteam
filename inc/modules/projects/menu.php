@@ -36,7 +36,8 @@ class Menu {
     function ToolbarMenu()
     {
         $this->toolbarmenu .= '<a href="projects/browse">'._('Browse all projects').'</a> -
-                               <a href="projects/add">'._('Add your project').'</a>';
+                               <a href="projects/add">'._('Add your project').'</a>
+                               {plugin:menu:top}';
         return $this->toolbarmenu;
     }
 
@@ -48,7 +49,7 @@ class Menu {
               <a href="projects/tags"><span class="element element5">'._('Tags cloud').'</span></a>
               <div class="hr"></div>
               <a href="projects/add"><span class="element element2">'._('Add a project').'</span></a>
-              {plugin:menu}
+              {plugin:menu:left}
           </div>
           </div>';
 

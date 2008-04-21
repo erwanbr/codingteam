@@ -87,7 +87,7 @@ class Menu {
             <div class="hr"></div>
             <a href="project/'.$this->dbname.'/forum"><span class="element element18">'._('Forum').'</span></a>
             <a href="project/'.$this->dbname.'/jabber"><span class="element element19">'._('Jabber').'</span></a>
-            {plugin:menu}
+            {plugin:menu:left}
           </div>
         </div>';
 

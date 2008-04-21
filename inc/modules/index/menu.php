@@ -37,7 +37,7 @@ class Menu {
     {
         $this->toolbarmenu .= '<a href="projects/add">'._('Add your project').'</a> -
                                <a href="users/register">'._('Register').'</a>
-                               {plugin:menu}';
+                               {plugin:menu:top}';
 
         return $this->toolbarmenu;
     }
