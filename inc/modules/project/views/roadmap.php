@@ -154,10 +154,10 @@ class View {
 
                 $this->maincontent .= '
                 <div style="float: left;">
-                  <div style="float: left;background: #'.$colors['done'].';width: '.(int)( $done_bugs_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-left: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['working'].';width: '.(int)( $working_bugs_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['todo'].';width: '.(int)( $todo_bugs_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
+                  <div style="float: left;background: #'.$colors['done'].';width: '.(int)( $done_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-left: 1px #8e8e8e solid;">&nbsp;</div>
+                  <div style="float: left;background: #'.$colors['working'].';width: '.(int)( $working_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
+                  <div style="float: left;background: #'.$colors['todo'].';width: '.(int)( $todo_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
+                  <div style="float: left;background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
                 </div>
 
                 <div style="margin-top: 17px;">

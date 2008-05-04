@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Notepad'),
@@ -45,7 +42,7 @@ class View {
                                );
 
         // Delete
-        $this->paste = getClass('paste.paste', $db, FALSE);
+        $this->paste = getClass('paste.paste', $db);
         $list = $this->paste->getAllPaste();
 
         if ($list)

@@ -18,38 +18,33 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Menu {
-    private $db, $lang;
-    public $toolbarmenu, $pagemenu;
+class AdminMenu {
+    private $db, $lang, $session, $page;
+    public $notepadmenu, $pagemenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $session, $page)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
-        // Outputs
-        $this->toolbarmenu = '';
-        $this->pagemenu = '';
-    }
+        $this->session = $session;
+        $this->page = $page;
+        $this->xmlmodule = $xmlmodule;
 
-    function ToolbarMenu()
-    {
-        $this->toolbarmenu .= _('Welcome on CodingTeam administration.');
+        // Notepad menu
+        $this->notepadmenu = '';
 
-        return $this->toolbarmenu;
-    }
+        // Page menu
+        $this->pagemenu .= '
+        <ul id="rootmenu">
 
-    function PageMenu()
-    {
-        $this->pagemenu .= '<div id="menu">
-        <div class="submenu">
-        <ul>
-        <li><a href="admin/admin/keys">'._('Key editor').'</a></li>
-        <li><a href="admin/admin/plugins">'._('Plugins').'</a></li>
-        {plugin:menu:left}
-        </ul>
-        </div>';
+          <li><a href="admin/admin/keys">Tools <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            <ul class="submenu">
+              <li><a href="admin/admin/keys">'._('Key editor').'</a></li>
+              <li><a href="admin/admin/modules">'._('Modules configuration').'</a></li>
+              <li><a href="admin/admin/filemanager">'._('File manager').'</a></li>
+            </ul>
+          </li>';
 
         if ($handle = opendir(dirname(__FILE__).'/../'))
         {
@@ -68,7 +63,7 @@ class Menu {
 
             for ($i=0; $i<count($modules); $i++)
             {
-                $class = ucfirst($modules[$i][1].'Menu');
+                $class = ucfirst($modules[$i][1].'AdminMenu');
                 require($modules[$i][0]);
 
                 $menu = new $class($this->ct_db, $this->lang);
@@ -76,8 +71,17 @@ class Menu {
             }
         }
 
-        $this->pagemenu .= '</div>';
+        $this->pagemenu .= '</ul>
+        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+    }
 
+    function getNotepadMenu()
+    {
+        return $this->notepadmenu;
+    }
+
+    function getPageMenu()
+    {
         return $this->pagemenu;
     }
 }

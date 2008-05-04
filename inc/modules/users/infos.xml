@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name version="0.1" license="AGPLv3" name="Users"/>
+  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <description>
+    A module for register and edit accounts.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="edit" active="TRUE"/>
+    <view name="logout" active="TRUE"/>
+    <view name="password" active="TRUE"/>
+    <view name="register" active="TRUE"/>
+    <view name="show" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="2"/>
+</module>

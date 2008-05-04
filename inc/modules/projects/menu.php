@@ -18,41 +18,56 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Menu {
-    private $db, $lang;
-    public $toolbarmenu, $pagemenu;
+class ProjectsMenu {
+    private $db, $lang, $session, $page, $xmlmodule;
+    public $notepadmenu, $pagemenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
-        // Outputs
-        $this->toolbarmenu = '';
-        $this->pagemenu = '';
+        $this->session = $session;
+        $this->page = $page;
+        $this->xmlmodule = $xmlmodule;
+
+        $views = array();
+        foreach ($this->xmlmodule as $view)
+            $views[(string) $view['name']] = (string) $view['active'];
+
+        // Notepad menu
+        $this->notepadmenu = array('module' => 'projects', 'link' => 'projects', 'title' => _('Projects'), 'position' => 1);
+
+        // Page menu
+        $this->pagemenu = '<ul id="rootmenu">';
+
+        if ($views['default'] == 'TRUE')
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
+            <a href="projects">'._('Latest projects').'</a></li>';
+
+        if ($views['browse'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/edit-find.png\');"' : '' ).'>
+            <a href="projects/browse">'._('Browse all projects').'</a></li>';
+
+        if ($views['tags'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ? 'class="current" style="background-image: url(\'../../public/images/icons/status/weather-overcast.png\');"' : '' ).'>
+            <a href="projects/tags">'._('Tags cloud').'</a></li>';
+
+        if ($views['add'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/list-add.png\');"' : '' ).'>
+            <a href="projects/add">'._('Add a project').'</a></li>';         
+
+        $this->pagemenu .= '</ul>
+        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
     }
 
-    function ToolbarMenu()
+    function getNotepadMenu()
     {
-        $this->toolbarmenu .= '<a href="projects/browse">'._('Browse all projects').'</a> -
-                               <a href="projects/add">'._('Add your project').'</a>
-                               {plugin:menu:top}';
-        return $this->toolbarmenu;
+        return $this->notepadmenu;
     }
 
-    function PageMenu()
+    function getPageMenu()
     {
-        $this->pagemenu .= '<div id="menu">
-          <div class="submenu">
-              <a href="projects/browse"><span class="element element6">'._('Browse').'</span></a>
-              <a href="projects/tags"><span class="element element5">'._('Tags cloud').'</span></a>
-              <div class="hr"></div>
-              <a href="projects/add"><span class="element element2">'._('Add a project').'</span></a>
-              {plugin:menu:left}
-          </div>
-          </div>';
-
         return $this->pagemenu;
     }
 }

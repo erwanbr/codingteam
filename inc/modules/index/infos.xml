@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name version="0.1" license="AGPLv3" name="Index"/>
+  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <description>
+    A simple module that show homepage, about and terms of use.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="default" active="TRUE"/>
+    <view name="about" active="TRUE"/>
+    <view name="tou" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="2"/>
+</module>

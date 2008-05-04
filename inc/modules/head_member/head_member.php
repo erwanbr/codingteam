@@ -61,9 +61,9 @@ class head_member {
             '._('You are not logged in.').'<br />
             <a href="users/register">'._('Register').'</a> -
             <a href="users/password">'._('Password remember').'</a><br />
-            <input type="text" size="15" maxlength="255" name="nickname" value="" />
+            <input type="text" size="15" maxlength="255" name="nickname" />
             &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />
-            <input type="password" size="15" maxlength="255" name="password" value="" />
+            <input type="password" size="15" maxlength="255" name="password" />
             &nbsp;&nbsp;<input class="submit" type="submit" value="'._('Log in').'" />
             </p>
             </form>';

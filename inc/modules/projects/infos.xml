@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name version="0.1" license="AGPLv3" name="Projects"/>
+  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <description>
+    A module for viewing, browsing and adding projects to the forge.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="default" active="TRUE"/>
+    <view name="add" active="TRUE"/>
+    <view name="browse" active="TRUE"/>
+    <view name="delete" active="TRUE"/>
+    <view name="tags" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="2"/>
+</module>

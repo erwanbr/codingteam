@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name version="0.1" license="AGPLv3" name="Project"/>
+  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <description>
+    A module for browsing a project.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="bugs" active="TRUE"/>
+    <view name="default" active="TRUE"/>
+    <view name="deleteadmin" active="TRUE"/>
+    <view name="doc" active="TRUE"/>
+    <view name="download" active="TRUE"/>
+    <view name="forum" active="TRUE"/>
+    <view name="i18n" active="TRUE"/>
+    <view name="jabber" active="TRUE"/>
+    <view name="news" active="TRUE"/>
+    <view name="roadmap" active="TRUE"/>
+    <view name="screenshots" active="TRUE"/>
+    <view name="svn" active="TRUE"/>
+    <view name="timeline" active="TRUE"/>
+    <view name="todo" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="3"/>
+</module>

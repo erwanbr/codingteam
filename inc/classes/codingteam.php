@@ -85,6 +85,7 @@ class CodingTeam
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             Header ('Location: '.$baseurl.'index');
+            exit();
         }
 
         // List all available language

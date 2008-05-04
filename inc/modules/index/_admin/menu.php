@@ -18,7 +18,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class IndexMenu {
+class IndexAdminMenu {
     private $db, $lang;
     public $adminmenu;
     
@@ -34,15 +34,13 @@ class IndexMenu {
 
     function showMenu()
     {
-        $this->adminmenu .= '<div class="submenu">
-
-          <span class="element element4"><strong>'._('Index').'</strong></span>
-          <ul>
+        $this->adminmenu .= '
+          <li><a href="admin/index/default">'._('Index').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            <ul class="submenu">
               <li><a href="admin/index/default">'._('Default').'</a></li>
               <li><a href="admin/index/about">'._('About').'</a></li>
-          </ul>
-
-        </div>';
+            </ul>
+          </li>';
         
         return $this->adminmenu;
     }

@@ -18,31 +18,37 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Menu {
-    private $db, $lang;
-    public $toolbarmenu, $pagemenu;
+class JabberMenu {
+    private $db, $lang, $session, $page, $xmlmodule;
+    public $notepadmenu, $pagemenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
-        // Outputs
-        $this->toolbarmenu = '';
+        $this->session = $session;
+        $this->page = $page;
+        $this->xmlmodule = $xmlmodule;
+
+        $views = array();
+        foreach ($this->xmlmodule as $view)
+            $views[(string) $view['name']] = (string) $view['active'];
+
+        // Notepad menu
+        $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => _('Jabber'), 'position' => 2);
+
+        // Page menu
         $this->pagemenu = '';
     }
 
-    function ToolbarMenu()
+    function getNotepadMenu()
     {
-        $this->toolbarmenu .= '{plugin:menu:top}';
-
-        return $this->toolbarmenu;
+        return $this->notepadmenu;
     }
 
-    function PageMenu()
+    function getPageMenu()
     {
-
         return $this->pagemenu;
     }
 }

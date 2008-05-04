@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Validation - Projects - Administration'),
@@ -47,7 +44,7 @@ class View {
         // Only admins
         verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
 
-        $this->projects = getClass('projects.projects', $this->ct_db, FALSE);
+        $this->projects = getClass('projects.projects', $this->ct_db);
 
         if (!empty($this->page[4]) && !empty($this->page[5]) && in_array($this->page[4], array('delete', 'approval')) && is_numeric($this->page[5]))
         {

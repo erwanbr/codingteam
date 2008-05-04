@@ -56,7 +56,11 @@ class Template {
         case 'api':
             $this->parseAPI();
             break;
-        
+
+        case 'atom':
+            $this->parseAtom();
+            break;
+
         case 'rss':
             $this->parseRSS();
             break;
@@ -177,7 +181,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
 
-            // Load it the module
+            // Load the module
             if (is_file($mod))
             {
                 require($mod);
@@ -245,10 +249,195 @@ class Template {
     /**
      * Parse XHTML
      *
-     * Print the XHTML output and save it in the cache for 7 days if user is not logged
+     * Print the XHTML output and save it in the cache for 7 days if user is not logged.
      */
     function parseXHTML ()
     {
+        // Test if URL contains _GET datas and delete them from the page array
+        $_page_ = array();
+        foreach ($this->page as $arg)
+        {
+            if (mb_substr($arg, 0, 1) != '?')
+                array_push($_page_, $arg);
+        }
+        $this->page = $_page_;
+
+        // If a > 0 the page cannot be stored in the cache
+        $a = 0;
+        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search');
+        foreach ($nocache_keywords as $key)
+            if (in_array($key, $this->page))
+                $a ++;
+
+        if (!$this->ct_session->isLogged($this->ct_db) && $a == 0)
+        {
+            // Set default expire time to one week (3600 * 24 * 7)
+            $time = 604800;
+
+            // Set the name of the file stored in cache
+            $file = $this->basedir.'/public/cache/xhtml/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
+
+            // If the page is already stored in the cache
+            if (is_file($file))
+            {
+                // Get meta information
+                $cachefile = fopen($file, 'r');
+                $firstline = htmlspecialchars(fgets($cachefile, 1024));
+
+                // Set new expire time
+                $info = explode('=', $firstline);
+                if ($info[0] == 'expire')
+                    $time = $info[1];
+
+                fclose($cachefile);
+            }
+
+            // Rewrite the page in cache if expired or not exists
+            if ( ( is_file($file) && filemtime($file) < ( time() - $time ) ) || !is_file($file) )
+            {
+                $view = $this->loadView();
+
+                // Write meta information if expired time is not default
+                if ($view['expire'] != $time)
+                    $additional = "expire=".$view['expire']."\n";
+                else
+                    $additional = '';
+
+                // Save in cache
+                file_put_contents($file, $additional.$view['content']);
+                $content = $view['content'];
+            }
+            // Just include the cache version
+            else
+            {
+                $cachefile = file($file);
+                $content = '';
+
+                // Check if the first line contains meta information
+                if (mb_substr(htmlspecialchars($cachefile[0]), 0, 7) == 'expire=')
+                    $start = 1;
+                else
+                    $start = 0;
+
+                for ($i=$start; $i<count($cachefile); $i++)
+                    $content .= $cachefile[$i];
+            }
+        }
+        // The user is logged: no cache
+        else
+        {
+            $view = $this->loadView();
+            $content = $view['content'];
+        }
+
+        // Show the page
+        echo str_replace('{tpl:baseurl}', $this->baseurl, $content);
+    }
+
+
+    /**
+     * Load view
+     *
+     * Load view from module or plugin and return it in a view for parseXHTML.
+     * @return
+     *   An array that contains XHTML string and expire time.
+     */
+    function loadView ()
+    {
+        // Set default expire time to one week (3600 * 24 * 7)
+        $time_expire = 604800;
+
+        // Load module
+        $xmlfile = $this->basedir.'/inc/modules/'.$this->page[1].'/infos.xml';
+
+        if (is_file($xmlfile))
+        {
+            // Start SimpleXML for parsing module informations
+            $module_xml = simplexml_load_file($xmlfile);
+            $is_active = $module_xml['active'];
+
+            // If module is active
+            if ($is_active == 'TRUE' && isset($module_xml->views))
+            {
+                // Get position of module and view in the URL
+                $behavior_module = (int)($module_xml->behavior['module-position']);
+                $behavior_view = (int)($module_xml->behavior['view-position']);
+
+                // Set the module
+                if (!isset($this->page[$behavior_module]))
+                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                else
+                    $module = $this->page[$behavior_module];
+
+                // Set the view
+                if (!isset($this->page[$behavior_view]))
+                    $wished_view = 'default';
+                else
+                    $wished_view = $this->page[$behavior_view];
+
+                // Fetch all views
+                foreach ($module_xml->views->view as $view)
+                {
+                    // If this the requested view
+                    if ($view['name'] == $wished_view)
+                    {
+                        $moduleview = 'views/'.$wished_view;
+
+                        // Exit if view is disabled
+                        $is_active = $view['active']; 
+                        if ($is_active == 'FALSE')
+                            $this->error->displayError(_('This feature has been disabled by an administrator.'), 0);
+
+                        // Use another expire time if set
+                        if (!empty($view['expire']))
+                            $time_expire = $view['expire'];
+                    }
+                }
+            }
+            else
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+
+            // This is not admin module
+            $is_this_admin = FALSE;
+        }
+        // If this is the admin module
+        elseif ($this->page[1] == 'admin')
+        {
+            if (!isset($this->page[2]))
+            {
+                $module = 'admin';
+                $moduleview = 'views/default';
+            }
+            else
+            {
+                $module = $this->page[2];
+                $moduleview = '_admin/'.$this->page[3];
+            }
+
+            // This is admin module
+            $is_this_admin = TRUE;
+        }
+        else
+            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+
+        // Load the module
+        $mod = $this->basedir.'/inc/modules/'.$module.'/'.$moduleview.'.php';
+
+        if (is_file($mod))
+        {
+            require($mod);
+            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
+                                    $this->error, $this->langlist, $this->lang);
+
+            // Do treatment for POST datas
+            $view_loaded->treatForms();
+        }
+        else
+            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+
+        // Insert the content in the page
+        $temp['view:pagecontent'] = $view_loaded->showPage();
+
         // Find all head modules
         $headmodules = array();
         $head = array();
@@ -265,158 +454,73 @@ class Template {
             $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
             $head[$headmodules[$i]]->treatForms();
         }
-            
-        $temp['tpl:lang'] = $this->lang;
-
-        // Find the view for the request
-        if ($this->page[1] == 'project')
-        {
-            if (empty($this->page[3]))
-            {
-                $module = $this->page[1];
-                $view = 'views/default';
-            }
-            else
-            {
-                $module = $this->page[1];
-                $view = 'views/'.$this->page[3];
-            }
-        }
-        elseif ($this->page[1] == 'admin')
-        {
-            if (empty($this->page[2]))
-            {
-                $module = $this->page[1];
-                $view = 'views/default';
-            }
-            else
-            {
-                $module = $this->page[2];
-                $view = '_admin/'.$this->page[3];
-            }
-        }
-        elseif ($this->page[1] == 'search')
-        {
-            $module = $this->page[1];
-            $view = 'views/default';
-        }
-        elseif (empty($this->page[1]))
-        {
-            $module = 'index';
-            $view = 'views/default';
-        }
-        else
-        {
-            if (empty($this->page[2]))
-            {
-                $module = $this->page[1];
-                $view = 'views/default';
-            }
-            else
-            {
-                $module = $this->page[1];
-                $view = 'views/'.$this->page[2];
-            }
-        }
-
-        // Load plugins
-        $pluginsdir = opendir($this->basedir.'/inc/plugins/');
-        while ($plugin = readdir($pluginsdir))
-        {
-            $xmlfile = $this->basedir.'/inc/plugins/'.$plugin.'/infos.xml';
-
-            if (is_file($xmlfile))
-            {
-                $plugin_xml = simplexml_load_file($xmlfile);
-
-                $is_active = $plugin_xml->attributes();
-
-                if ($is_active == 'TRUE' && isset($plugin_xml->module))
-                { 
-                    $plugin_module = $plugin_xml->module['name'];
-
-                    if ($plugin_module == $module)
-                    {
-                        foreach ($plugin_xml->module->view as $plugin_view)
-                        {
-                            if ($view == 'views/'.$plugin_view['name'])
-                            {
-                                $module = $plugin;
-                                $view = 'src/'.$plugin_view['file'];
-                            }
-                        }
-
-                        $menufile = $this->basedir.'/inc/plugins/'.$plugin.'/menu.php';
-                        if (is_file($menufile))
-                        {
-                            include($menufile);
-                 
-                            $ptopmenu = ptoolbarMenu();                          
-                            $pbasemenu = pleftMenu();
-                        }
-                    }
-                }
-            }
-        }
-
-        // Load the view from module or plugin
-        if (mb_substr($view, 0, 3) == 'src')
-            $mod = $this->basedir.'/inc/plugins/'.$module.'/'.$view.'.php';
-        else
-            $mod = $this->basedir.'/inc/modules/'.$module.'/'.$view.'.php';
-
-        // Load the module
-        if (is_file($mod))
-        {
-            require($mod);
-            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
-                                    $this->error, $this->langlist, $this->lang);
-
-            // Do treatment for POST datas
-            $view_loaded->treatForms();
-
-            $menu_ = $this->basedir.'/inc/modules/'.$this->page[1].'/menu.php';
-            if (!is_file($menu_))
-                $this->error->displayError(_('The menu of this module is not found.'), 0);
-            else
-            {
-                require($menu_);
-                $menu = new Menu($this->ct_db, $this->lang);
-            }
-        }
-        else
-            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
         
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
-        $temp['tpl:baseurl'] = $this->baseurl;
+        $temp['tpl:lang'] = $this->lang;
         $temp['tpl:cssdir'] = 'inc/templates/';
         $temp['tpl:images'] = 'public/images/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
-    
+
         // Set global values
         $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
-        $temp['link_freesoftwareprojects'] = _('Projects');
-        $temp['link_jabberserver'] = _('Jabber');
-        $temp['link_notepad'] = _('Notepad');
         $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
         $temp['link_about'] = _('About');
         $temp['link_tou'] = _('Terms of Use');
         $temp['link_admin'] = _('Administration');
 
-        // Highlight current module in the head menu
-        $modules = array('index', 'projects', 'forum', 'jabber', 'paste');
-        foreach ($modules as $mod)
+        // Generate the NotepadMenu
+        $tabs = array();
+        $modlist = array();
+        $modulesdir = opendir($this->basedir.'/inc/modules/');
+        while ($module_ = readdir($modulesdir))
         {
-            $temp['tpl:'.$mod] = '';
-        
-            if ($this->page[1] == $mod)
-                $temp['tpl:'.$mod] = 'id="current"';
-            elseif ($this->page[1] == 'project')
-                $temp['tpl:projects'] = 'id="current"';
-            elseif (!in_array($this->page[1], $modules) && $this->page[1] != 'project')
-                $temp['tpl:index'] = 'id="current"';
+            $xmlfile = $this->basedir.'/inc/modules/'.$module_.'/infos.xml';
+
+            if (is_file($xmlfile))
+            {
+                $module_xml = simplexml_load_file($xmlfile);
+                $is_active = $module_xml['active'];
+
+                if ($is_active == 'TRUE')
+                {
+                    require_once($this->basedir.'/inc/modules/'.$module_.'/menu.php');
+                    $classname = ucfirst($module_).'Menu';
+                    $modmenu = new $classname($this->ct_db, $this->lang, $this->ct_session, $this->page, $module_xml->views->view);
+                    $mmenu = $modmenu->getNotepadMenu();
+
+                    if ($module_ == $module)
+                        $menu = $modmenu;
+
+                    if (is_array($mmenu))
+                    {
+                        array_push($tabs, $mmenu);
+                        array_push($modlist, $module_);
+                    }
+                }
+            }
         }
+
+        // Sort tabs
+        $tabs_ = array();
+        foreach ($tabs as $tab_)
+        {
+            if (isset($tab_['position']))
+                $tabs_[$tab_['position']] = $tab_;
+            else
+                $tabs_[count($tabs_) + 1] = $tab_;
+        }
+        ksort($tabs_);
+
+        // Show the tabs
+        foreach ($tabs_ as $tab)
+        {
+            if ($tab['module'] == $this->page[1] || ($tab['module'] == 'projects' && $this->page[1] == 'project') || ($tab['module'] == 'index' && $this->page[1] != 'project' && !in_array($this->page[1], $modlist)))
+                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).'" id="current">'.htmlspecialchars($tab['title']).'</a></li>';
+            else
+                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).'">'.htmlspecialchars($tab['title']).'</a></li>';
+        }
+        $temp['tpl:notepadmenu'] = $npmenu;
 
         // Set global views
         if (array_key_exists('head_member', $head))
@@ -456,47 +560,30 @@ class Template {
         }
         $temp['htmlmeta'] = $meta;
 
-        // Set page toolbar menu
-        $topmenu = $menu->ToolbarMenu();
-
-        // If a plugin has other elements to put in the menu: put them
-        if ($ptopmenu)
-            $temp['view:toolbarmenu'] = str_replace('{plugin:menu:top}', $ptopmenu, $topmenu);
-        else
-            $temp['view:toolbarmenu'] = str_replace('{plugin:menu:top}', '', $topmenu);
-
-        // Set page left menu
-        $basemenu = $menu->PageMenu();
-
-        // If a plugin has other elements to put in the menu: put them
-        if ($pbasemenu)
-            $temp['view:pagemenu'] = str_replace('{plugin:menu:left}', $pbasemenu, $basemenu);
-        else
-            $temp['view:pagemenu'] = str_replace('{plugin:menu:left}', '', $basemenu);
-
-        // Set the expiration time (default is one week)
-        if (isset($view_loaded->time_expire))
-            $time_expire = $view_loaded->time_expire;
-        else
-            $time_expire = ( 3600 * 24 * 7 );
-
-        // Set page content and save in the cache
-        if ($view_loaded->is_cachable && !$this->ct_session->isLogged($this->ct_db))
+        // Load the menu if administration interface
+        if ($is_this_admin)
         {
-            $cachenamefile = $this->basedir.'/public/cache/xhtml/'.sha1($this->lang.'/'.getURLbyTags($this->page));
-            if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - $time_expire) || !file_exists($cachenamefile))
-            {
-                $content = $view_loaded->showPage();
-                $filec = fopen($cachenamefile, 'w');
-                fwrite($filec, $content);
-                fclose($filec);
-                $temp['view:pagecontent'] = $content;
-            }
-            else
-                $temp['view:pagecontent'] = file_get_contents($cachenamefile);
+            require_once($this->basedir.'/inc/modules/admin/menu.php');
+            $classname = 'AdminMenu';
+            $menu = new $classname($this->ct_db, $this->lang, $this->ct_session, $this->page);
         }
+
+        // Get page menu
+        if (!isset($menu))
+            exit('Error.'); 
+
+        $basemenu = $menu->getPageMenu();
+        $temp['view:pagemenu'] = $basemenu;
+
+        // Add infos links
+        $temp['view:infos'] = '<ul>';
+
+        if ($this->ct_session->isLogged())
+            $temp['view:infos'] .= '<li><a href="projects/add">'._('Add a project').'</a></li>';
         else
-            $temp['view:pagecontent'] = $view_loaded->showPage();
+            $temp['view:infos'] .= '<li><a href="users/register">'._('Register').'</a></li>';
+
+        $temp['view:infos'] .= '</ul>';
 
         // Edit the template
         foreach ($temp as $key => $value)
@@ -506,8 +593,9 @@ class Template {
         }
         $this->tpl_show = str_replace($search, $replace, $this->tpl_file);
 
-        // Show the result
-        echo $this->tpl_show;
+        return array('content' => $this->tpl_show,
+                     'expire' => $time_expire
+                    );
     }
 }
 ?>

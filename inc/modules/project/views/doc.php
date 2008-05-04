@@ -449,7 +449,7 @@ class View {
             $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
 
             $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
-            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 13.2em;">
+            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 17%;">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
               <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
 

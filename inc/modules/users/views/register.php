@@ -223,7 +223,7 @@ class View {
                 &nbsp;&nbsp;&nbsp;&nbsp;<input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
                 <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></p></div>';
     
-            $page = getStaticPage($basedir, $this->ct_db, 'tou');
+            $page = getStaticPage($this->ct_db, 'tou');
     
             if ($page)
                 $this->maincontent .= '<p><br /><br /><strong>'.$page['title'].'</strong></p>

@@ -27,6 +27,18 @@ class head_search {
         $this->ct_db = $ct_db;
         $this->page = $page;
         $this->url = $url;
+
+        $this->in_array = array('projects' => _('Projects'),
+                                'projects-bugs' => _('Bugs'),
+                                'projects-doc' => _('Documentation'),
+                                'projects-downloads' => _('Downloads'),
+                                'projects-forum' => _('Forum'),
+                                'projects-news' => _('News'),
+                                'projects-screenshots' => _('Screenshots'),
+                                'projects-todo' => _('Todo list'),
+                                'notepad' => _('Notepad'),
+                                'users' => _('Users')
+                                );
     }
 
     function treatForms()
@@ -37,8 +49,26 @@ class head_search {
     {
         echo '
         <form action="search/" method="get">
-          <p style="float: left;padding-right: 3px;">
-            <input type="text" size="15" maxlength="255" name="keyword" value="" />
+          <p style="float: left;padding-right: 3px;">';
+
+        if ($this->page[1] == 'project' && isset($this->page[2]))
+            echo '<input type="hidden" name="project" value="'.htmlspecialchars($this->page[2]).'" />';
+
+        echo '<input type="text" size="15" maxlength="255" name="keyword" style="width: 200px;" />
+              <select name="in" style="width: 140px;">';
+
+        foreach ($this->in_array as $key => $value)
+        {
+            echo '<option value="'.$key.'">';
+
+            $explode = explode('-', $key);
+            if (isset($explode[1]))
+                echo '&nbsp;&nbsp;';
+
+            echo $value.'</option>';
+        }
+
+        echo '</select>
             <input class="submit" type="submit" value="'._('Search').'" />
           </p>
         </form>';

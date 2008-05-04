@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -34,15 +34,12 @@ class View {
         
         $this->maincontent = '';
         
-        // Cache activation
-        $this->is_cachable = FALSE;
-
         // Security
         if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
             exit('Error.');
 
         // Paste class
-        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
+        $this->paste = getClass('paste.paste', $this->ct_db);
         $id = $this->page[3];
 
         // Delete if rights

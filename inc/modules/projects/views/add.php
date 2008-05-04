@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         // Exit if not logged
         if (!$this->ct_session->isLogged())
@@ -45,7 +42,7 @@ class View {
         if (!empty($this->page[3]) && ereg("^[0-9a-z_-]+$", $this->page[3]))
         {
             // Load project informations
-            $this->project = getClass('projects.projects', $this->ct_db, FALSE);
+            $this->project = getClass('projects.projects', $this->ct_db);
             $projects = $this->project->load($this->page[3], 'dbname');
             
             if (!$projects)

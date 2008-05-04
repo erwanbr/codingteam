@@ -4,11 +4,14 @@
   padding: 0;
   margin: 0;
   font-family: "DejaVu sans", Verdana, sans-serif;
-  font-size: 0.99em; /* 0.99em - 11px */
+  font-size: 0.99em;
   background: transparent;
 }
 
 body {
+  /* ugly, ugly, ugly, ugly IE hack */
+  behavior:url("../../public/csshover.htc");
+
   background: #f0f0f0;
   color: #000000;
 }
@@ -130,7 +133,7 @@ sub, sup {
   margin-left: 15px;
   margin-bottom: 16px;
   font-weight: normal;
-  font-size: 1.2em; /* 1.2em - 14px */
+  font-size: 1.2em;
   color: #ff9933;
   background-color: transparent;
 }
@@ -166,7 +169,7 @@ sub, sup {
   
 #header #navlist {
   list-style-type: none;
-  margin-top: 1.5em;
+  margin-top: 2.0em;
 }
 
 #header #navlist li {
@@ -174,7 +177,7 @@ sub, sup {
 }
 
 #header #navlist li a {
-  font-size: 0.85em; /* 0.85em - 10px */
+  font-size: 0.95em;
   background: #f3f3f3;
   line-height: 14px;
   font-weight: bold;
@@ -186,177 +189,130 @@ sub, sup {
 }
   
 #header #navlist li a:hover {
-  background: #fff;
+  background: #FFFFE0;
 }
   
 #header #navlist  a#current {
-  border-bottom: 1px solid #fff;
-  background: #FFFFE0;
+  border-bottom: 1px solid #FFFFE0;
+  background: #fff;
   color: #000;
 }
 
-
-/* HEAD MENU */
-#toolbar {
-  position: relative;
+#informationbox {
   background: #FFFFE0;
-  height: 2.0em;
+  width: 80%;
+  height: 2.7em;
+  line-height: 2.7em;
+  vertical-align: middle;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  border: 1px #f0f0f0 solid;
+  -moz-border-radius: 5px;
 }
 
-#toolbar #text {
-  font-size: 0.85em; /* 0.85em - 10px */
-  position: absolute;
-  display: inline;
-  top: 0px;
-  left: 0px;
-  margin-top: 0.5em;
-  margin-left: 0.5em;
+#informationbox #search {
+  padding-left: 10px;
 }
 
-#toolbar #text a {
-  color: #8B795E;
+#informationbox #infos {
+  float: right;
 }
 
-#toolbar #search {
-  position: absolute;
-  bottom: 1px;
-  right: 0px;
-  margin-top: 0.5em;
+#informationbox #infos ul {
+  list-style-type: none;
 }
+
+#informationbox #infos ul li a {
+  font-weight: bold;
+  color: #000;
+  margin: 0.5em;
+}
+
 
 /* MENU */
-#menu {
-  float: left;
-  width: 260px;
-}
-
-#menu .submenu {
-  margin-top: 10px;
-  margin-left: 5px;
-  padding: 5px 15px 5px 15px;
-  width: 200px;
-  border: 1px #527bad solid;
-  background: #f4f4f4;
-}
-
-#menu .submenu .element {
-  margin-top: 5px;
-  padding-left: 25px;
-  background-repeat: no-repeat;
-  background-position: left top;
-  height: 20px;
-  display: block;
-  overflow: hidden; 
-}
-
-#menu .submenu .element:hover {
-  color: #2F4F4F;
-  -moz-opacity: .6;
-}
-
-#menu .submenu .element1 {
-  background-image: url('../../public/images/icons/actions/edit-paste.png');
-}
-
-#menu .submenu .element2 {
-  background-image: url('../../public/images/icons/actions/list-add.png');
-}
-
-#menu .submenu .element3 {
-  background-image: url('../../public/images/icons/stock/generic/stock_people.png');
-}
-
-#menu .submenu .element4 {
-  background-image: url('../../public/images/icons/stock/net/stock_internet.png');
-}
-
-#menu .submenu .element5 {
-  background-image: url('../../public/images/icons/status/weather-overcast.png');
-}
-
-#menu .submenu .element6 {
-  background-image: url('../../public/images/icons/actions/edit-find.png');
-}
-
-#menu .submenu .element7 {
-  background-image: url('../../public/images/icons/mimetypes/package-x-generic.png');
-}
-
-#menu .submenu .element8 {
-  background-image: url('../../public/images/icons/places/user-desktop.png');
-}
-
-#menu .submenu .element9 {
-  background-image: url('../../public/images/icons/apps/web-browser.png');
-}
-
-#menu .submenu .element10 {
-  background-image: url('../../public/images/icons/actions/go-bottom.png');
-}
-
-#menu .submenu .element11 {
-  background-image: url('../../public/images/icons/apps/accessories-dictionary.png');
-}
-
-#menu .submenu .element12 {
-  background-image: url('../../public/images/icons/emblems/emblem-important.png');
-}
-
-#menu .submenu .element13 {
-  background-image: url('../../public/images/icons/mimetypes/image-x-generic.png');
-}
-
-#menu .submenu .element14 {
-  background-image: url('../../public/images/icons/places/folder-remote.png');
-}
-
-#menu .submenu .element15 {
-  background-image: url('../../public/images/icons/categories/preferences-system.png');
-}
-
-#menu .submenu .element16 {
-  background-image: url('../../public/images/icons/stock/document/stock_todo.png');
-}
-
-#menu .submenu .element17 {
-  background-image: url('../../public/images/icons/apps/preferences-desktop-locale.png');
-}
-
-#menu .submenu .element18 {
-  background-image: url('../../public/images/icons/actions/mail-reply-all.png');
-}
-
-#menu .submenu .element19 {
-  background-image: url('../../public/images/icons/apps/im-jabber.png');
-}
-
-#menu .submenu .element20 {
-  background-image: url('../../public/images/icons/mimetypes/x-office-calendar.png');
-}
-
-#menu .submenu .element21 {
-  background-image: url('../../public/images/icons/stock/form/stock_form-time-field.png');
-}
-
-#menu .submenu .hr {
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border-top: 1px #8e8e8e solid;
-}
-
-#menu .submenu ul { 
+#rootmenu {
+  margin-top: 1.0em;
   list-style-type: none;
-  padding-left: 5px;
+  position: absolute;
+  width: 98%;
+  border-bottom: 1px #ccc solid;
 }
 
-#menu .submenu ul li:before {
-  content: '» ';
+#rootmenu li {
+  font-weight: bold;
+  font-size: 0.85em;
+  float: left;
+  margin-right: 5px;
+  border-left: 1px #ccc solid;
+  border-top: 1px #ccc solid;
+  border-right: 1px #ccc solid;
+  background: #f3f3f3;
+  border-bottom: 2px #f3f3f3 solid;
+}
+
+#rootmenu .submenu {
+  margin-left: -1px;
+  width: 152px;
+  position: absolute;
+  display: none;
+  list-style-type: none;
+  border-bottom: 1px #ccc solid;
+}
+
+#rootmenu .submenu li {
+  background: transparent;
+  font-weight: normal;
+  font-size: 0.85em;
+  float: none;
+  width: 150px;
+  border-left: 1px #ccc solid;
+  border-right: 1px #ccc solid;
+  border-top: 1px #ccc solid;
+}
+
+#rootmenu li a {
+  display: block;
+  height: 1%;
+  color: #000;
+  padding: 5px;
+  border-right: 1px solid #fff;
+  text-decoration: none;
+}
+
+#rootmenu .current {
+  background-color: #fff;
+  border-bottom: 2px #ccc solid;
+  padding-left: 16px;
+  background-repeat: no-repeat;
+  background-position: center left;
+}
+
+#rootmenu li a:hover {
+  background-color: #fff;
+}
+
+#rootmenu .submenu li a:link, #rootmenu .submenu li a:visited {
+  display: block;
+  color: #000;
+  text-decoration: none;
+
+  background: #f3f3f3;
+  -moz-opacity: .95;
+}
+
+#rootmenu .submenu li a:hover {
+  background-color: #FFFFE0;
+}
+
+#rootmenu li:hover > .submenu {
+  display: block;
 }
 
 
 /* CONTENT */
 #content {
-  margin-top: 10px;
+  margin-top: 1.0em;
   min-height: 500px;
   overflow: auto;
 }
@@ -364,7 +320,7 @@ sub, sup {
 #content h1 {
   white-space: nowrap;
   font-family: sans-serif;
-  font-size: 1.8em; /* 1.8em - 22px */
+  font-size: 1.8em;
   font-weight: bold;
   color: #363636;
   overflow: hidden;
@@ -388,7 +344,7 @@ sub, sup {
   padding-left: 10px;
   margin-bottom: 5px;
   font-weight: normal;
-  font-size: 1.2em; /* 1.2em - 14px */
+  font-size: 1.2em;
   color: #ff9933;
 }
 
@@ -396,7 +352,7 @@ sub, sup {
   padding-left: 10px;
   margin-bottom: 5px;
   font-weight: normal;
-  font-size: 1.2em; /* 1.2em - 14px */
+  font-size: 1.2em;
   color: #8e8e8e;
 }
 

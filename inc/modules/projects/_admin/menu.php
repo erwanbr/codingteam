@@ -18,7 +18,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class ProjectsMenu {
+class ProjectsAdminMenu {
     private $db, $lang;
     public $adminmenu;
     
@@ -34,15 +34,13 @@ class ProjectsMenu {
 
     function showMenu()
     {
-        $this->adminmenu .= '<div class="submenu">
-
-          <span class="element element7"><strong>'._('Projects').'</strong></span>
-          <ul>
+        $this->adminmenu .= '
+          <li><a href="admin/projects/validate">'._('Projects').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            <ul class="submenu">
               <li><a href="admin/projects/validate">'._('Validation').'</a></li>
-          </ul>
+            </ul>
+          </li>';
 
-        </div>';
-        
         return $this->adminmenu;
     }
 }

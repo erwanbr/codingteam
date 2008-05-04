@@ -18,7 +18,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class UsersMenu {
+class UsersAdminMenu {
     private $db, $lang;
     public $adminmenu;
     
@@ -34,15 +34,13 @@ class UsersMenu {
 
     function showMenu()
     {
-        $this->adminmenu .= '<div class="submenu">
-
-          <span class="element element3"><strong>'._('Users').'</strong></span>
-          <ul>
+        $this->adminmenu .= '
+          <li><a href="admin/users/tou">'._('Users').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            <ul class="submenu">
               <li><a href="admin/users/tou">'._('Terms of Use').'</a></li>
-          </ul>
+            </ul>
+          </li>';
 
-        </div>';
-        
         return $this->adminmenu;
     }
 }

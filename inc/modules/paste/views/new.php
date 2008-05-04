@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Paste to the notepad'),
@@ -45,7 +42,7 @@ class View {
                                );
 
         // Paste class
-        $this->paste = getClass('paste.paste', $this->ct_db, FALSE);
+        $this->paste = getClass('paste.paste', $this->ct_db);
     }
 
     function showRSS()

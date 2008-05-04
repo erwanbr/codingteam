@@ -65,9 +65,7 @@ class View {
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_versions = getClass('project.versions', $this->ct_db);
-        
-        require_once(dirname(__FILE__).'/todo.class.php');
-        $this->project_todo = new Todo($this->ct_db);
+        $this->project_todo = getClass('project.todo', $this->ct_db);
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -264,9 +262,9 @@ class View {
 
                     $this->maincontent .= '
                     <div style="float: left;">
-                      <div style="float: left;background: #'.$colors['done'].';width: '.(int)( $done_tasks_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-left: 1px #8e8e8e solid;">&nbsp;</div>
-                      <div style="float: left;background: #'.$colors['working'].';width: '.(int)( $working_tasks_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
-                      <div style="float: left;background: #'.$colors['todo'].';width: '.(int)( $todo_tasks_percent * 6 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
+                      <div style="float: left;background: #'.$colors['done'].';width: '.(int)( $done_tasks_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-left: 1px #8e8e8e solid;">&nbsp;</div>
+                      <div style="float: left;background: #'.$colors['working'].';width: '.(int)( $working_tasks_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
+                      <div style="float: left;background: #'.$colors['todo'].';width: '.(int)( $todo_tasks_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
                     </div>
 
                     <div style="margin-top: 17px;">

@@ -30,24 +30,6 @@ CREATE TABLE IF NOT EXISTS `config` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
--- notepad
---
-
-CREATE TABLE IF NOT EXISTS `notepad` (
-  `id` int(11) NOT NULL auto_increment,
-  `pid` int(11) NOT NULL,
-  `title` tinytext collate utf8_bin NOT NULL,
-  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
-  `registered_id` int(11) NOT NULL,
-  `author_ip` varchar(15) collate utf8_bin NOT NULL,
-  `language` tinytext collate utf8_bin NOT NULL,
-  `source` text collate utf8_bin NOT NULL,
-  `time` enum('d','m','f') collate utf8_bin NOT NULL,
-  `date` datetime NOT NULL,
-  PRIMARY KEY  (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
-
---
 -- projects
 --
 
@@ -270,6 +252,19 @@ CREATE TABLE IF NOT EXISTS `projects_screenshots` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- projects_todo
+--
+
+CREATE TABLE IF NOT EXISTS `projects_todo` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `version` varchar(15) collate utf8_bin NOT NULL,
+  `status` enum('done','todo','working') COLLATE utf8_bin NOT NULL,
+  `task` tinytext collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE = InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects_versions
 --
 
@@ -342,6 +337,9 @@ ALTER TABLE `projects_news`
 
 ALTER TABLE `projects_bugs`
   ADD CONSTRAINT `constr_projects_projectid5` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_todo`
+  ADD CONSTRAINT `constr_projects_projectid6` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
 
 ALTER TABLE `projects_bugs_log`
   ADD CONSTRAINT `constr_projects_bugs_bugid` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;

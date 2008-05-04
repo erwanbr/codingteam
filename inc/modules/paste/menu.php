@@ -18,56 +18,48 @@
 #
 # ***** END LICENSE BLOCK *****
 
-class Menu {
-    private $db, $lang;
-    public $toolbarmenu, $pagemenu;
+class PasteMenu {
+    private $db, $lang, $session, $page, $xmlmodule;
+    public $notepadmenu, $pagemenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
-        // Outputs
-        $this->toolbarmenu = '';
-        $this->pagemenu = '';
+        $this->session = $session;
+        $this->page = $page;
+        $this->xmlmodule = $xmlmodule;
+
+        $views = array();
+        foreach ($this->xmlmodule as $view)
+            $views[(string) $view['name']] = (string) $view['active'];
+
+        // Notepad menu
+        $this->notepadmenu = array('module' => 'paste', 'link' => 'paste', 'title' => _('Notepad'), 'position' => 3);
+
+        // Page menu
+        $this->pagemenu = '<ul id="rootmenu">';
+
+        if ($views['default'] == 'TRUE')
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
+            <a href="paste">'._('Latest entries').'</a></li>';
+
+        if ($views['new'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/list-add.png\');"' : '' ).'>
+            <a href="paste/new">'._('Paste!').'</a></li>';         
+
+        $this->pagemenu .= '</ul>
+        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
     }
 
-    function ToolbarMenu()
+    function getNotepadMenu()
     {
-
-        return $this->toolbarmenu;
+        return $this->notepadmenu;
     }
 
-    function PageMenu()
+    function getPageMenu()
     {
-        $this->pagemenu .= '<div id="menu">
-          <div class="submenu">
-          '._('Latest entries:').'<br />';
-
-        $paste = getClass('paste.paste', $this->ct_db, FALSE);
-        $list = $paste->getLastPaste(5);
-
-        if (!$list)
-            $this->pagemenu .= '<em>'._('Not yet.').'</em>';
-        else
-        {
-            $i = 0;
-            while ($i < count($list))
-            {
-                $this->pagemenu .= '<a href="paste/show/'.$list[$i]['id'].'">
-                        <span class="element element1">'.map_str(htmlspecialchars($list[$i]['title']), 24).'</span></a>';
-                $i ++;
-            }
-        }
-
-        $this->pagemenu .= '<div class="hr"></div>
-          <a href="paste/new">
-          <span class="element element2">'._('Paste!').'</span></a>
-          {plugin:menu:left}
-          </div>
-          </div>';
-
         return $this->pagemenu;
     }
 }

@@ -22,21 +22,18 @@
 
         <div id="navcontainer">
 	        <ul id="navlist">
-		        <li><a href="index" {tpl:index}>CodingTeam</a></li>
-		        <li><a href="projects" {tpl:projects}>{link_freesoftwareprojects}</a></li>
-		        <li><a href="jabber/default/nbuser:desc" {tpl:jabber}>{link_jabberserver}</a></li>
-		        <li><a href="paste" {tpl:paste}>{link_notepad}</a></li>
+	            {tpl:notepadmenu}
 		    </ul>
         </div>
+    </div>
 
-        <div id="toolbar">
-            <div id="text">
-                {view:toolbarmenu}
-            </div>
+    <div id="informationbox">
+        <div id="search">
+            {view:head_search}        
+        </div>
 
-            <div id="search">
-                {view:head_search}
-            </div>
+        <div id="infos">
+            {view:infos}
         </div>
     </div>
 

@@ -404,8 +404,8 @@ class View {
             <h2>'.$this->page[4].'</h2>
             <table style="width: 100%;">
             <thead><tr>
-            <th style="width: 80%;">'._('Name').'</th>
-            <th style="width: 20%;">'._('Downloads').'</th>
+            <th>'._('Name').'</th>
+            <th style="width: 10%;">'._('Downloads').'</th>
             </tr></thead>
             <tbody>';
 
@@ -460,8 +460,8 @@ class View {
                         $this->maincontent .= '<h2>'.sprintf(_('Last stable : %s'), htmlspecialchars($laststable[0]['version'])).'</h2>
                         <table style="margin-bottom: 20px;width: 100%;">
                         <thead><tr>
-                        <th style="width: 80%;">'._('Name').'</th>
-                        <th style="width: 20%;">'._('Downloads').'</th>
+                        <th>'._('Name').'</th>
+                        <th style="width: 10%;">'._('Downloads').'</th>
                         </tr></thead>
                         <tbody>';
 
