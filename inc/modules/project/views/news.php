@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -140,18 +137,18 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('%s News - %s'), $title, $this->name),
-                                'rss'         => 'project/'.$this->dbname.'/news',
+                                'feed'         => 'project/'.$this->dbname.'/news',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
         global $baseurl;
-        $rss_array['title'] = sprintf(_('%s news'), $this->name);
-        $rss_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
-        $rss_array['description'] = sprintf(_('Latest news for %s.'), $this->name);
+        $feed_array['title'] = sprintf(_('%s news'), $this->name);
+        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
+        $feed_array['description'] = sprintf(_('Latest news for %s.'), $this->name);
 
         $list = $this->project_news->getNews($this->id, 'LIMIT 5');
 
@@ -159,11 +156,6 @@ class View {
         {
             for ($i=0; $i<count($list); $i++)
             {
-                list($date, $hours) = split(' ', $list[1][$i]['datetime']);
-                list($year, $month, $day) = split('-',$date);
-                list($hour, $min, $sec) = split(':',$hours);
-                $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year));
-
                 global $basedir;
                 require_once($basedir.'/inc/classes/textview.php');    
                 $textview = new Textview();
@@ -172,16 +164,16 @@ class View {
                 $user = getUser($list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $rss_array['threads'][$i]['title'] = htmlspecialchars($list[1][$i]['title']);
-                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
-                $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
-                $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
-                $rss_array['threads'][$i]['dc:creator'] = $nick;
-                $rss_array['threads'][$i]['description'] = htmlspecialchars($text);
+                $feed_array['threads'][$i]['title'] = htmlspecialchars($list[1][$i]['title']);
+                $feed_array['threads'][$i]['pubDate'] = $list[1][$i]['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $feed_array['threads'][$i]['dc:creator'] = $nick;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
         }
 
-        return $rss_array;
+        return $feed_array;
     }
 
     function treatForms()
@@ -238,7 +230,6 @@ class View {
 
                         deleteCacheVersion('/index');
                         deleteCacheVersion('/project/'.$this->dbname.'/news');
-                        deleteCacheVersion('/project/'.$this->dbname.'/news', 'rss');
                         deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);    
     
                         global $baseurl;

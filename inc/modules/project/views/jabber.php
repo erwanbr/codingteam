@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,16 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        if (!empty($this->page[4]) && !empty($this->page[5]) && $this->page[4] == 'join')
-            $this->is_cachable = FALSE;
-        else
-        {
-            // Cache activation for 15 minutes only
-            $this->is_cachable = TRUE;
-            $this->time_expire = 60 * 15;
-        }
 
         if (empty($this->page[2]))
         {
@@ -85,13 +75,13 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('Jabber - %s'), $this->name),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

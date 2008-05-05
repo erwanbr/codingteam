@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,13 +33,10 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Edit an account'),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -65,7 +62,7 @@ class View {
         $this->config = getClass('config', $this->ct_db);
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

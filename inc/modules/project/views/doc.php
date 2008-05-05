@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -76,9 +76,6 @@ class View {
         // Meta tags
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
-            // Cache activation
-            $this->is_cachable = FALSE;
-
             if (empty($this->page[5]))
                 $this->page_name = 'HomePage';
             else
@@ -103,9 +100,6 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
-            // Cache activation
-            $this->is_cachable = TRUE;
-
             if (empty($this->page[5]))
                 $this->page_name = 'HomePage';
             else
@@ -122,9 +116,6 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
         {
-            // Cache activation
-            $this->is_cachable = TRUE;
-
             if (empty($this->page[5]))
                 $this->page_name = 'HomePage';
             else
@@ -138,9 +129,6 @@ class View {
         }
         elseif (empty($this->page[5]))
         {
-            // Cache activation
-            $this->is_cachable = TRUE;
-
             if (empty($this->page[4]))
                 $this->page_name = 'HomePage';
             else
@@ -172,13 +160,13 @@ class View {
             exit('Error.');
 
         $this->metatags = array('title'       => $title,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

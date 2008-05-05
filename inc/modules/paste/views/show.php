@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         // Security
         if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
@@ -53,13 +50,13 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $title,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

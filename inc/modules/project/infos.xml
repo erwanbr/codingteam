@@ -16,13 +16,13 @@
     <view name="download" active="TRUE"/>
     <view name="forum" active="TRUE"/>
     <view name="i18n" active="TRUE"/>
-    <view name="jabber" active="TRUE"/>
+    <view name="jabber" active="TRUE" expire="900"/>
     <view name="news" active="TRUE"/>
     <view name="roadmap" active="TRUE"/>
     <view name="screenshots" active="TRUE"/>
     <view name="svn" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
-    <view name="todo" active="TRUE"/>
+    <view name="todo" active="FALSE"/>
   </views>
 
   <behavior module-position="1" view-position="3"/>

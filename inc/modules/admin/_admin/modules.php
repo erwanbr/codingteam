@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,13 +33,10 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Modules - Admin - Administration'),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -58,15 +55,15 @@ class View {
             if (is_file($file) && is_writable($file))
             {
                 // Change the active attribute
-                $plugin_xml = simplexml_load_file($file);
-                $plugin_xml['active'] = 'TRUE';
+                $module_xml = simplexml_load_file($file);
+                $module_xml['active'] = 'TRUE';
 
-                file_put_contents($file, $plugin_xml->asXML());
+                file_put_contents($file, $module_xml->asXML());
 
                 // Load SQL dependencies
-                if (isset($plugin_xml->dependencies->sql['import']))
+                if (isset($module_xml->dependencies->sql['import']))
                 {
-                    $sql = file_get_contents($basedir.'/inc/modules/'.$this->page[5].'/'.$plugin_xml->dependencies->sql['import']);
+                    $sql = file_get_contents($basedir.'/inc/modules/'.$this->page[5].'/'.$module_xml->dependencies->sql['import']);
 
                     // Execute them
                     $rs = $this->ct_db->dbclass->prepare($sql);
@@ -88,10 +85,10 @@ class View {
             if (is_file($file) && is_writable($file))
             {
                 // Change the active attribute
-                $plugin_xml = simplexml_load_file($file);
-                $plugin_xml['active'] = 'FALSE';
+                $module_xml = simplexml_load_file($file);
+                $module_xml['active'] = 'FALSE';
 
-                file_put_contents($file, $plugin_xml->asXML());
+                file_put_contents($file, $module_xml->asXML());
 
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
@@ -106,10 +103,15 @@ class View {
 
             if (is_file($file) && is_writable($file))
             {
-
-                // TODO
-
-
+                $view_xml = simplexml_load_file($file);
+                foreach ($view_xml->views->view as $view)
+                {
+                    if ($view['name'] == $this->page[6])
+                    {
+                        $view['active'] = 'TRUE';
+                    }
+                }
+                file_put_contents($file, $view_xml->asXML());
 
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
@@ -118,17 +120,22 @@ class View {
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'disview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
-            if ($this->page[5] == 'default')
+            if ($this->page[6] == 'default')
                 $this->error->displayError(_('This view cannot be disabled.'), 0);
 
             $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
             {
-
-                // TODO
-
-
+                $view_xml = simplexml_load_file($file);
+                foreach ($view_xml->views->view as $view)
+                {
+                    if ($view['name'] == $this->page[6])
+                    {
+                        $view['active'] = 'FALSE';
+                    }
+                }
+                file_put_contents($file, $view_xml->asXML());
 
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
@@ -191,10 +198,16 @@ class View {
                 $module_xml = simplexml_load_file($xmlfile);
 
                 $name = $module_xml->name->attributes();
-
+                $author = $module_xml->author->attributes();
 
                 $this->maincontent .= '<h1>'._('Modules').'</h1>
                 <h2>'.htmlspecialchars($name['name']).' '.htmlspecialchars($name['version']).'</h2>
+                <p style="border-bottom: 1px #ccc solid;margin-bottom: 10px;padding-bottom: 5px;">
+                  <em>'.htmlspecialchars($module_xml->description).'</em><br />
+                  <strong>'.htmlspecialchars($author['author']).'</strong> -
+                  <a href="'.htmlspecialchars($author['url']).'">[url]</a> -
+                  <a href="mailto:'.htmlspecialchars($author['mail']).'">[mail]</a>
+                </p>
                 <table style="margin-bottom: 20px;width: 100%;">
                  <thead>
                   <tr>
@@ -204,6 +217,7 @@ class View {
                  </thead>
                  <tbody>';
 
+                $i = -1;
                 foreach ($module_xml->views->view as $view)
                 {
                     if ($view['active'] == 'TRUE')
@@ -214,7 +228,7 @@ class View {
                     else
                     {
                         $color = '#EE9572';
-                        $link = '<a href="admin/admin/modules/enview/'.htmlspecialchars($this->page[5]).''.htmlspecialchars($view['name']).'">'._('Enable').'</a>';
+                        $link = '<a href="admin/admin/modules/enview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'._('Enable').'</a>';
                     }
 
                     if ($i & 1)
@@ -225,8 +239,10 @@ class View {
                     $this->maincontent .= '<tr>
                     <td style="width: 15px;background: '.$color.';">&nbsp;</td>
                     <td style="background: '.$bg.';"><strong>'.htmlspecialchars($view['name']).'</strong></td>
-                    <td style="background: '.$bg.';" class="center">'.$link.'</td>
+                    <td style="background: '.$bg.';" class="center">'.( ($view['name'] == 'default') ? '-' : $link ).'</td>
                     </tr>';
+
+                    $i ++;
                 }
 
                 $this->maincontent .= '</tbody>
@@ -285,7 +301,7 @@ class View {
                     <td style="width: 5px;background: '.$color.';">&nbsp;</td>
                     <td style="background: '.$bg.';"><a href="admin/admin/modules/confmod/'.$module.'"><strong>'.htmlspecialchars($name['name']).'</strong></a></td>
                     <td style="background: '.$bg.';"><em>'.htmlspecialchars($module_xml->description).'</em></td>
-                    <td style="background: '.$bg.';" class="center">'.$link.'</td>
+                    <td style="background: '.$bg.';" class="center">'.( (in_array($module, array('users', 'index', 'projects', 'project'))) ? '-' : $link ).'</td>
                     </tr>';
 
                     $i ++;
@@ -294,18 +310,21 @@ class View {
 
             $this->maincontent .= '</tbody>
             </table>';
-        }
 
-        $this->maincontent .= '<div style="border-top: 1px #8e8e8e solid;background: #f4f4f4;padding: 5px;">
-        <strong>'._('Upload a module:').'</strong><br />
-          <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-            <p>
-              <em>'._('Select the *.zip file of the module you want to install (the compressed file must content a directory).').'</em><br />
-                <input type="file" name="modulefile" style="margin-right: 30px;" />
-                <input type="submit" class="submit" value="'._('Install').'" />
-            </p>
-          </form>
-        </div>';
+
+
+            $this->maincontent .= '<div style="border-top: 1px #8e8e8e solid;background: #f4f4f4;padding: 5px;">
+            <strong>'._('Upload a module:').'</strong><br />
+              <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
+                <p>
+                  <em>'._('Select the *.zip file of the module you want to install (the compressed file must content a directory).').'</em><br />
+                    <input type="file" name="modulefile" style="margin-right: 30px;" />
+                    <input type="submit" class="submit" value="'._('Install').'" />
+                </p>
+              </form>
+            </div>';
+
+        }
 
         return $this->maincontent;
     }

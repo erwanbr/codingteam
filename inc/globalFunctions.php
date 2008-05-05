@@ -278,6 +278,21 @@ function convertDate($date, $in, $out)
             return mktime($_time[0], $_time[1], $_time[2], $_date[1], $_date[2], $_date[0]);
         }
     }
+    // Input date is a timestamp
+    elseif ($in == 'timestamp')
+    {
+        // Output date is RFC-3339 compliant
+        if ($out == 'rfc.3339')
+        {
+            $date_ = date('Y-m-d\TH:i:s', $date);
+            $matches = array();
+            if (preg_match('/^([\-+])(\d{2})(\d{2})$/', date('O', $date), $matches))
+                $date_ .= $matches[1].$matches[2].':'.$matches[3];
+            else
+                $date_ .= 'Z';
+        }
+        return $date_;
+    }
 }
 
 
@@ -445,14 +460,11 @@ function is_affiliation($user_id, $project_id, $db)
  *
  * @param $pagetag
  *   Often $this->page (in module's views).
- * @param $type (optional)
- *   The type of the page, `xhtml` or `rss`
+ * @param $recursive (optional)
+ *   TRUE if recursive deletion requested
  */
-function deleteCacheVersion($pagetag, $type='xhtml')
+function deleteCacheVersion($pagetag, $recursive=FALSE)
 {
-    if (!in_array($type, array('xhtml', 'rss')))
-        exit('Error.');
-
     global $basedir;
 
     // Delete cached page for all available langs
@@ -460,10 +472,28 @@ function deleteCacheVersion($pagetag, $type='xhtml')
     while ($cdl = readdir($langdir))
         if (mb_substr($cdl, 0, 1) != '.')
         {
-            $file = $basedir.'/public/cache/'.$type.'/'.sha1($cdl.'/'.$pagetag);
+            // Delete cached page for all type (xhtml, rss and atom)
+            foreach (array('xhtml', 'rss', 'atom') as $type)
+            {
+                $file = $basedir.'/public/cache/'.$type.'/'.$cdl.str_replace('/', '-', $pagetag);
+                if (is_file($file))
+                    unlink($file);
 
-            if (is_file($file))
-                unlink($file);
+                if ($recursive)
+                {
+                    // Delete cached page that name starts with pagetag
+                    $recdir = opendir($basedir.'/public/cache/'.$type);
+                    while ($rec = readdir($recdir))
+                        if (mb_substr($rec, 0, 1) != '.')
+                        {
+                            $strduo = $cdl.str_replace('/', '-', $pagetag);
+                            if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
+                            {
+                                unlink($basedir.'/public/cache/'.$type.'/'.$rec);
+                            }
+                        }
+                }
+            }
         }
 }
 

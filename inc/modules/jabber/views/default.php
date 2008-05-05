@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Jabber'),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -45,7 +45,7 @@ class View {
         $this->jabber = getClass('jabber.jabber', $this->ct_db);
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

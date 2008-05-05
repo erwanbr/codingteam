@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -118,9 +115,9 @@ class View {
                                );
 
         if (empty($this->page[4]))
-            $this->metatags['rss'] = 'project/'.$this->dbname.'/bugs';
+            $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs';
         else
-            $this->metatags['rss'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+            $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
 
         // Arrays
         $this->type = array('bugreport' => _('Bug report'),
@@ -144,15 +141,15 @@ class View {
                          );
     }
 
-    function showRSS()
+    function showFeed()
     {
         global $baseurl;
 
         if (empty($this->page[4]))
         {
-            $rss_array['title'] = _('Bugs');
-            $rss_array['link'] = 'project/'.$this->dbname.'/bugs/';
-            $rss_array['description'] = sprintf(_('Latest bugs for %s.'), $this->name);
+            $feed_array['title'] = _('Bugs');
+            $feed_array['link'] = 'project/'.$this->dbname.'/bugs/';
+            $feed_array['description'] = sprintf(_('Latest bugs for %s.'), $this->name);
 
             $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
             $i = 0;
@@ -161,62 +158,62 @@ class View {
                 $user = getUser($bug['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $rss_array['threads'][$i]['title'] = htmlspecialchars($bug['name']);
-                $rss_array['threads'][$i]['pubDate'] = convertDate($bug['datetime'], 'datetime', 'rfc');
-                $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
-                $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
-                $rss_array['threads'][$i]['dc:creator'] = $nick;
-                $rss_array['threads'][$i]['description'] = htmlspecialchars($bug['text']);
+                $feed_array['threads'][$i]['title'] = htmlspecialchars($bug['name']);
+                $feed_array['threads'][$i]['pubDate'] = $bug['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
+                $feed_array['threads'][$i]['dc:creator'] = $nick;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($bug['text']);
                 
                 $i ++;
             }
         }
         else
         {
-        $rss_array['title'] = _('Bug #'.$this->bugid);
-        $rss_array['link'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
-        $rss_array['description'] = _('Complete log for this bug report.');
+            $feed_array['title'] = _('Bug #'.$this->bugid);
+            $feed_array['link'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+            $feed_array['description'] = _('Complete log for this bug report.');
 
-        $log_list = $this->project_bugs->getLog();
-        $i = 0;
-        while($i < count($log_list))
-        {
-            $date = $log_list[$i]['datetime'];
-            $user = getUser($log_list[$i]['authorid'], $this->ct_db);
-            $nick = htmlspecialchars($user->getNickname());
-
-            $editlist = _('Bug properties has been changed by an administrator.');
-            if ($log_list[$i]['type'] != '!nochange!')
-                $editlist .= '<br />'.sprintf(_('Type changed to %s'), '<strong>'.$this->type[$log_list[$i]['type']].'</strong>');
-
-            if ($log_list[$i]['priority'] != '!nochange!')
-                $editlist .= '<br />'.sprintf(_('Priority changed to %s'), '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>');
-
-            if ($log_list[$i]['status'] != '!nochange!')
-                $editlist .= '<br />'.sprintf(_('Status changed to %s'), '<strong>'.$this->status[$log_list[$i]['status']].'</strong>');
-
-            if ($log_list[$i]['version'] != '!nochange!')
-                $editlist .= '<br />'.sprintf(_('Version changed to %s'), '<strong>'.$log_list[$i]['version'].'</strong>');
-
-            if ($log_list[$i]['assignedid'] != 0)
+            $log_list = $this->project_bugs->getLog();
+            $i = 0;
+            while($i < count($log_list))
             {
-                $user = getUser($log_list[$i]['assignedid'], $this->ct_db);
+                $date = $log_list[$i]['datetime'];
+                $user = getUser($log_list[$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
-            }
+                $editlist = _('Bug properties has been changed by an administrator.');
+                if ($log_list[$i]['type'] != '!nochange!')
+                    $editlist .= '<br />'.sprintf(_('Type changed to %s'), '<strong>'.$this->type[$log_list[$i]['type']].'</strong>');
 
-            $rss_array['threads'][$i]['title'] = sprintf(_('Change %s by %s'), i18nDate($date, $this->lang), $nick);
-            $rss_array['threads'][$i]['pubDate'] = convertDate($date, 'datetime', 'rfc');
-            $rss_array['threads'][$i]['guid'] = $date.'-log';
-            $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
-            $rss_array['threads'][$i]['dc:creator'] = $nick;
-            $rss_array['threads'][$i]['description'] = htmlspecialchars($editlist);
-            
-            $i ++;
+                if ($log_list[$i]['priority'] != '!nochange!')
+                    $editlist .= '<br />'.sprintf(_('Priority changed to %s'), '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>');
+
+                if ($log_list[$i]['status'] != '!nochange!')
+                    $editlist .= '<br />'.sprintf(_('Status changed to %s'), '<strong>'.$this->status[$log_list[$i]['status']].'</strong>');
+
+                if ($log_list[$i]['version'] != '!nochange!')
+                    $editlist .= '<br />'.sprintf(_('Version changed to %s'), '<strong>'.$log_list[$i]['version'].'</strong>');
+
+                if ($log_list[$i]['assignedid'] != 0)
+                {
+                    $user = getUser($log_list[$i]['assignedid'], $this->ct_db);
+                    $nick = htmlspecialchars($user->getNickname());
+
+                    $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
+                }
+
+                $feed_array['threads'][$i]['title'] = sprintf(_('Change %s by %s'), i18nDate($date, $this->lang), $nick);
+                $feed_array['threads'][$i]['pubDate'] = $date;
+                $feed_array['threads'][$i]['guid'] = $date.'-log';
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+                $feed_array['threads'][$i]['dc:creator'] = $nick;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($editlist);
+
+                $i ++;
+            }
         }
-        }
-        return $rss_array;
+        return $feed_array;
     }
 
     function treatForms()
@@ -404,15 +401,9 @@ class View {
                             $this->project_bugs->addLog($logentry);
 
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version);
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version.'/forceclosed');
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version);
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version.'/forceclosed');
-                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap');
-                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$new_version);
-                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$new_version.'/forceclosed');
-                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$previous_version);
-                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$previous_version.'/forceclosed');
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version, TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version, TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
 
                             global $baseurl;
                             Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -456,12 +447,8 @@ class View {
                                                                           ));
 
                     deleteCacheVersion('/project/'.$this->dbname.'/bugs');
-                    deleteCacheVersion('/project/'.$this->dbname.'/bugs', 'rss');
-                    deleteCacheVersion('/project/'.$this->dbname.'/version/'.$this->form_version);
-                    deleteCacheVersion('/project/'.$this->dbname.'/version/'.$this->form_version.'/forceclosed');
-                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap');
-                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$this->form_version);
-                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap/version'.$this->form_version.'/forceclosed');
+                    deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$this->form_version, TRUE);
+                    deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$lastid);

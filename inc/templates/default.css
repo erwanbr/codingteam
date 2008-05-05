@@ -527,6 +527,46 @@ acronym:hover {
   display: none;
 }
 
+#content .fstree ul {
+  vertical-align: middle;
+  line-height: 1.5em;
+  height: 1.5em;
+  font-size: 1.4em;
+  background: #f3f3f3;
+  border-bottom: 1px #ccc dashed;
+  margin-bottom: 15px;
+}
+
+#content .fstree ul li {
+  list-style-type: none;
+  list-style-image: none;
+  float: left;
+}
+
+#content .fstree ul li a {
+  padding-left: 20px;
+  display: block;
+  width: auto;
+}
+
+#content .fstree ul li a:hover {
+  text-decoration: none;
+}
+
+#content .fstree .current a {
+  color: #000;
+}
+
+#content .fstree .dir {
+  font-style: italic; 
+  background: transparent url('../../public/images/icons/places/folder.png') center left no-repeat;
+}
+
+#content .fstree .file {
+  background: transparent url('../../public/images/icons/places/file.png') center left no-repeat;
+}
+ 
+
 /* FOOTER */
 #footer {
   margin-top: 10px;

@@ -37,7 +37,7 @@ class Jabber {
         $return = array();
 
         $timestamp = $cfg->get('jabber', 'disco-timestamp');
-        if (!$timestamp || ($timestamp + 60 * 15) < time())
+        if (!$timestamp || ( $timestamp + (60 * 15) ) < time())
         {
             set_time_limit(0);
 

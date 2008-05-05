@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Administration'),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );

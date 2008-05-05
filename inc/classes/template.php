@@ -147,6 +147,119 @@ class Template {
 
 
     /**
+     * Parse Atom
+     *
+     * Print the Atom output and save it in the cache for 7 days
+     */
+    function parseAtom ()
+    {
+        // Converting page tags
+        $j = 1;
+        for ($i=1; $i<=count($this->page); $i++)
+            if ($this->page[$i] != 'atom')
+            {
+                $newpage[$j] = $this->page[$i];
+                $j ++;
+            }
+        $this->page = $newpage;
+
+        // Cache Atom feed for 7 days max.
+        $cachenamefile = $this->basedir.'/public/cache/atom/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
+        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile) )
+        {
+            // Find the requested module view
+            if ($this->page[1] == 'project')
+                if (empty($this->page[3]))
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                else
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+            elseif ($this->page[1] == 'admin')
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+            else
+                if (empty($this->page[2]))
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                else
+                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
+
+            // Load the module
+            if (is_file($mod))
+            {
+                require($mod);
+                $view_atom = new View($this->ct_session, $this->ct_db, $this->page,
+                                     $this->error, $this->langlist, $this->lang);
+
+                $atom_array = $view_atom->showFeed();
+            
+                if (!is_array($atom_array))
+                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+            }
+            else
+                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+
+            // Create the Atom document
+            Header("Content-Type: application/atom+xml; charset=utf-8");
+            $xml = new DOMDocument('1.0', 'utf-8');
+
+            $atom = $xml->createElement('feed');
+            $atom->setAttribute('xmlns', 'http://www.w3.org/2005/Atom');
+            $atom->setAttribute('xml:lang', mb_substr($this->lang, 0, 2));
+            $xml->appendChild($atom);
+
+            global $baseurl;
+            $atom->appendChild($xml->createElement('id', $baseurl.'atom/'.getURLByTags($this->page)));
+            $atom->appendChild($xml->createElement('title', $atom_array['title']));
+            $atom->appendChild($xml->createElement('updated', convertDate(time(), 'timestamp', 'rfc.3339')));
+
+            $link = $xml->createElement('link');
+            $link->setAttribute('rel', 'self');
+            $link->setAttribute('href', $baseurl.'atom/'.getURLByTags($this->page));
+            $link->setAttribute('type', 'application/atom+xml');
+            $atom->appendChild($link);
+
+            // Add latest items to the feed
+            foreach ($atom_array['threads'] as $thread)
+            {
+                $item = $xml->createElement('entry');
+                $item->appendChild($xml->createElement('title', $thread['title']));
+
+                $time = convertDate($thread['pubDate'], 'datetime', 'timestamp');
+                $item->appendChild($xml->createElement('published', convertDate($time, 'timestamp', 'rfc.3339')));
+
+                $item->appendChild($xml->createElement('id', $thread['guid']));
+                $link = $xml->createElement('link');
+                $link->setAttribute('href', $thread['link']);
+                $item->appendChild($link);
+
+                $author = $xml->createElement('author');
+                $author->appendChild($xml->createElement('name', $thread['dc:creator']));
+                $author->appendChild($xml->createElement('uri', $baseurl.'users/show/'.$thread['dc:creator']));
+                $item->appendChild($author);
+
+                $link = $xml->createElement('content', $thread['description']);
+                $link->setAttribute('type', 'html');
+                $item->appendChild($link);
+
+                $atom->appendChild($item);
+            }
+
+            // Prepare the output
+            $xml->formatOutput = true; 
+            $tpl_show = $xml->saveXML();
+
+            // Write in the cache
+            $filec = fopen($cachenamefile, 'w');
+            fwrite($filec, $tpl_show);
+            fclose($filec);
+        }
+        else
+            $tpl_show = file_get_contents($cachenamefile);
+        
+        // Show the result
+        echo $tpl_show;
+    }
+
+
+    /**
      * Parse RSS
      *
      * Print the RSS output and save it in the cache for 7 days
@@ -164,7 +277,7 @@ class Template {
         $this->page = $newpage;
 
         // Cache RSS feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/rss/'.sha1($this->lang.'/'.getURLbyTags($this->page));
+        $cachenamefile = $this->basedir.'/public/cache/rss/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
             // Find the requested module view
@@ -188,7 +301,7 @@ class Template {
                 $view_rss = new View($this->ct_session, $this->ct_db, $this->page,
                                      $this->error, $this->langlist, $this->lang);
 
-                $rss_array = $view_rss->showRSS();
+                $rss_array = $view_rss->showFeed();
             
                 if (!is_array($rss_array))
                     $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
@@ -212,7 +325,7 @@ class Template {
             $channel->appendChild($xml->createElement('title', $rss_array['title']));
             $channel->appendChild($xml->createElement('link', $rss_array['link']));
             $channel->appendChild($xml->createElement('description', $rss_array['description']));
-            $channel->appendChild($xml->createElement('language', $this->lang));
+            $channel->appendChild($xml->createElement('language', mb_substr($this->lang, 0, 2)));
 
             // Add latest items to the feed
             foreach ($rss_array['threads'] as $thread)
@@ -220,7 +333,7 @@ class Template {
                 $item = $xml->createElement('item');
 
                 $item->appendChild($xml->createElement('title', $thread['title']));
-                $item->appendChild($xml->createElement('pubDate', $thread['pubDate']));
+                $item->appendChild($xml->createElement('pubDate', convertDate($thread['pubDate'], 'datetime', 'rfc')));
                 $item->appendChild($xml->createElement('guid', $thread['guid']));
                 $item->appendChild($xml->createElement('link', $thread['link']));
                 $item->appendChild($xml->createElement('dc:creator', $thread['dc:creator']));
@@ -264,7 +377,7 @@ class Template {
 
         // If a > 0 the page cannot be stored in the cache
         $a = 0;
-        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search');
+        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search', 'join');
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
                 $a ++;
@@ -547,9 +660,10 @@ class Template {
                 $temp['title'] = $value;
                 break;
 
-            case 'rss':
+            case 'feed':
                 if (!empty($value))
-                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="rss/'.$value.'" />'."\n";
+                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="rss/'.$value.'" />'."\n".
+                         '    <link rel="alternate" type="application/atom+xml" title="Atom 1.0" href="atom/'.$value.'" />'."\n";
                 break;
 
             default:

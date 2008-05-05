@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => 'Download',
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -65,7 +65,7 @@ class View {
         }
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

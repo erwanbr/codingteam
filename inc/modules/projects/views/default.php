@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,19 +33,16 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         // Meta tags
         $this->metatags = array('title'       => _('Projects'),
-                                'rss'         => 'projects',
+                                'feed'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
         global $baseurl;
         $rss_array['title'] = _('Projects');
@@ -59,11 +56,6 @@ class View {
         {
             for ($i=0; $i<count($list); $i++)
             {
-                list($date, $hours) = split(' ', $list[$i]['date']);
-                list($year, $month, $day) = split('-',$date);
-                list($hour, $min, $sec) = split(':',$hours);
-                $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year));
-
                 $textview = getClass('textview', $this->ct_db);
                 $text = $textview->prepare($list[$i]['text']);
 
@@ -71,7 +63,7 @@ class View {
                 $nick = htmlspecialchars($user->getNickname());
 
                 $rss_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['name']);
-                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
+                $rss_array['threads'][$i]['pubDate'] = $list[$i]['date'];
                 $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$list[$i]['dbname'];
                 $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$list[$i]['dbname'];
                 $rss_array['threads'][$i]['dc:creator'] = $nick;

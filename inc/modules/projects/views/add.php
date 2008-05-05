@@ -84,7 +84,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $this->title,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -108,7 +108,7 @@ class View {
         $this->donation = $this->config->get('projects', 'allow-donation');
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 
@@ -330,10 +330,9 @@ class View {
                                                ));
 
                     deleteCacheVersion('/index');
-                    deleteCacheVersion('/projects/browse');
+                    deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags');
                     deleteCacheVersion('/projects');
-                    deleteCacheVersion('/projects', 'rss');
                     
                     $tagslist = explode(' ', $this->form_tags);
                     foreach ($tagslist as $tag)

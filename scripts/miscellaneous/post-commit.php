@@ -49,5 +49,9 @@ if (is_file($basedir.'commits.log'))
     fclose($file);
 }
 
+// Write this commit to the log
 file_put_contents($basedir.'commits.log', $global_line);
+
+// Delete cache for subversion browser
+deleteCacheVersion('/project/'.$project.'/svn', TRUE);
 ?>

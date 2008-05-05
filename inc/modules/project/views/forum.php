@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -127,9 +127,6 @@ class View {
         if (empty($this->page[4]))
         {
             $title = sprintf(_('Forum - %s'), $this->name);
-
-            // Cache activation
-            $this->is_cachable = TRUE;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'category' && !empty($this->page[5]))
         {
@@ -137,9 +134,6 @@ class View {
                 exit('Error.');
 
             $title = sprintf(_('%s - Forum - %s'), $this->categories[$this->page[5]], $this->name);
-
-            // Cache activation
-            $this->is_cachable = TRUE;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
@@ -153,9 +147,6 @@ class View {
             $this->post_cat = $this->project_forum->getCategory();
 
             $title = sprintf(_('%s - Forum - %s'), $this->post_title, $this->name);
-
-            // Cache activation
-            $this->is_cachable = TRUE;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
@@ -183,9 +174,6 @@ class View {
                 $this->action = 'add';
                 $title = sprintf(_('Post a new topic - Forum - %s'), $this->name);
             }
-
-            // Cache activation
-            $this->is_cachable = FALSE;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'answer')
         {
@@ -220,14 +208,14 @@ class View {
             exit('Error.');
 
         $this->metatags = array('title'       => $title,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
 
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

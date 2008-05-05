@@ -59,13 +59,13 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => '',
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

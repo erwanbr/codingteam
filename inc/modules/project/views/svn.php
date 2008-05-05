@@ -19,7 +19,7 @@
 # ***** END LICENSE BLOCK *****
 
 class View {
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     public $session, $db, $page, $error, $langlist, $lang, $URI,$svnsurf;
 
     function __construct($session, $db, $page, $error, $langlist, $lang)
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
 
         $this->maincontent = '';
-
-        // Cache activation
-        $this->is_cachable = FALSE;
 
         if (empty($this->page[2]))
         {
@@ -71,7 +68,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $this->name.' SVN',
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -83,6 +80,10 @@ class View {
 
         $this->view = getClass('project.svn', '', FALSE);
         $this->svnsurf = getClass('project.svnsurf', '', FALSE);
+    }
+
+    function showFeed()
+    {
     }
 
     function treatForms()

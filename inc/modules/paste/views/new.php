@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Paste to the notepad'),
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -45,7 +45,7 @@ class View {
         $this->paste = getClass('paste.paste', $this->ct_db);
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 
@@ -136,7 +136,6 @@ class View {
                                                   ));
 
                 deleteCacheVersion('/paste');
-                deleteCacheVersion('/paste', 'rss');
                 
                 if ($pid != 0)
                     deleteCacheVersion('/paste/show/'.$pid);

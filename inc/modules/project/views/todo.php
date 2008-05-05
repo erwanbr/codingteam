@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -103,8 +100,7 @@ class View {
                 if (!empty($this->page[6]) && $this->page[6] == 'delete')
                 {
                     $this->project_todo->deleteTask(); 
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo');
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo/version/'.$this->project_todo->getVersion());
+                    deleteCacheVersion('/project/'.$this->dbname.'/todo', TRUE);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/todo/version/'.$this->project_todo->getVersion());
@@ -122,7 +118,7 @@ class View {
         }
 
         $this->metatags = array('title'       => $title,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -135,7 +131,7 @@ class View {
         $this->versions = $this->project_versions->getVersions($this->id);
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 
@@ -169,8 +165,7 @@ class View {
                                                                   'task' => $this->form_task
                                                                  ));
 
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo');
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo/version/'.$this->form_version);
+                    deleteCacheVersion('/project/'.$this->dbname.'/todo', TRUE);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/todo/version/'.$this->form_version);
@@ -196,9 +191,7 @@ class View {
                     $this->project_todo->setVersion($this->form_version);
                     $this->project_todo->setStatus($this->form_status);
 
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo');
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo/version/'.$this->form_version);
-                    deleteCacheVersion('/project/'.$this->dbname.'/todo/version/'.$previous_version);
+                    deleteCacheVersion('/project/'.$this->dbname.'/todo', TRUE);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/todo/version/'.$this->form_version);

@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => _('Notepad'),
-                                'rss'         => 'paste',
+                                'feed'         => 'paste',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -69,12 +69,12 @@ class View {
         }
     }
 
-    function showRSS()
+    function showFeed()
     {
         global $baseurl;
-        $rss_array['title'] = _('Notepad');
-        $rss_array['link'] = $baseurl.'paste';
-        $rss_array['description'] = _('Latest pastes in the notepad.');
+        $feed_array['title'] = _('Notepad');
+        $feed_array['link'] = $baseurl.'paste';
+        $feed_array['description'] = _('Latest pastes in the notepad.');
 
         $list = $this->paste->getLastPaste(5);
 
@@ -82,11 +82,6 @@ class View {
         {
             for ($i=0; $i<count($list); $i++)
             {
-                list($date, $hours) = split(' ', $list[$i]['date']);
-                list($year, $month, $day) = split('-',$date);
-                list($hour, $min, $sec) = split(':',$hours);
-                $rfcdate = date(r, mktime($hour, $min, $sec, $month, $day, $year));
-
                 // Colorize the code
                 global $basedir;
                 require($basedir.'/inc/data/language.php');
@@ -115,16 +110,16 @@ class View {
                     $nick = htmlspecialchars($user->getNickname());
                 }
 
-                $rss_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['title']);
-                $rss_array['threads'][$i]['pubDate'] = $rfcdate;
-                $rss_array['threads'][$i]['guid'] = $baseurl.'paste/show/'.$list[$i]['id'];
-                $rss_array['threads'][$i]['link'] = $baseurl.'paste/show/'.$list[$i]['id'];
-                $rss_array['threads'][$i]['dc:creator'] = $nick;
-                $rss_array['threads'][$i]['description'] = htmlspecialchars($code);
+                $feed_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['title']);
+                $feed_array['threads'][$i]['pubDate'] = $list[$i]['date'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'paste/show/'.$list[$i]['id'];
+                $feed_array['threads'][$i]['link'] = $baseurl.'paste/show/'.$list[$i]['id'];
+                $feed_array['threads'][$i]['dc:creator'] = $nick;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($code);
             }
         }
 
-        return $rss_array;
+        return $feed_array;
     }
 
     function treatForms()

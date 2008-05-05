@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -34,9 +34,6 @@ class View {
         
         $this->maincontent = '';
         
-        // Cache activation
-        $this->is_cachable = TRUE;
-
         // Security
         $explode = explode(':', $this->page[3]);
         $this->firstpaste = $explode[0];
@@ -45,14 +42,14 @@ class View {
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('%s Diff - Paste'), $this->page[3]),
-                                'rss'         => '',
+        $this->metatags = array('title'       => sprintf(_('Differences %s - Paste'), $this->page[3]),
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -34,9 +34,6 @@ class View {
         
         $this->maincontent = '';
         
-        // Cache activation
-        $this->is_cachable = TRUE;
-
         // List project by tags if tag specified
         if (!empty($this->page[3]))
         {
@@ -128,13 +125,13 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $title,
-                                'rss'         => 'projects',
+                                'feed'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
                                );
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 

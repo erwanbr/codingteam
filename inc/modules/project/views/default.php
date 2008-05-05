@@ -20,7 +20,7 @@
 
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
-    public $is_cachable, $metatags, $maincontent;
+    public $metatags, $maincontent;
     
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -33,9 +33,6 @@ class View {
         $this->lang = $lang;
         
         $this->maincontent = '';
-        
-        // Cache activation
-        $this->is_cachable = TRUE;
 
         if (empty($this->page[2]))
         {
@@ -111,7 +108,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $this->name,
-                                'rss'         => '',
+                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -175,7 +172,7 @@ class View {
         return $return;
     }
 
-    function showRSS()
+    function showFeed()
     {
     }
 
@@ -238,6 +235,8 @@ class View {
                 $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
             }
         }
+
+        deleteCacheVersion('/project/'.$this->dbname);
     }
 
     function showPage()
