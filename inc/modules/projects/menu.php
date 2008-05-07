@@ -46,8 +46,57 @@ class ProjectsMenu {
             <a href="projects">'._('Latest projects').'</a></li>';
 
         if ($views['browse'] == 'TRUE')
+        {
             $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/edit-find.png\');"' : '' ).'>
-            <a href="projects/browse">'._('Browse all projects').'</a></li>';
+            <a href="projects/browse">'._('Browse all projects').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            <ul class="submenu">
+
+              <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'._('Category').'</a>
+                <ul class="subsubmenu">';
+
+            global $basedir;
+            require($basedir.'/inc/data/categories.php');
+
+            asort ($categories);
+            foreach ($categories as $key => $value)
+            {
+                $catarray = explode('-', $key);
+
+                if (empty($catarray[1]))
+                {
+                    $this->pagemenu .= '<li><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
+                }
+
+            }
+
+            $this->pagemenu .='</ul>
+              </li>
+
+              <li><a href="projects/browse/map#system"><span style="float: right;">»</span>'._('System').'</a>
+                <ul class="subsubmenu">';
+
+            $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
+                             'bsd' => 'BSD (*BSD, Mac OS)',
+                             'msdos' => 'MS-DOS - Microsoft Windows',
+                             'others' => _('Others'),
+                             'all' => _('Platform independant')
+                            );
+
+            foreach ($systems as $key => $value)
+                $this->pagemenu .= '<li><a href="projects/browse/system/'.$key.'">'.$value.'</a></li>';
+
+            $this->pagemenu .='</ul>
+              </li>
+
+              <li><a href="projects/browse/map#license">'._('License').'</a></li>
+
+              <li><a href="projects/browse/map#language">'._('Language').'</a></li>
+
+              <li><a href="projects/browse/map#translation">'._('Translation').'</a></li>
+
+            </ul>            
+            </li>';
+        }
 
         if ($views['tags'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ? 'class="current" style="background-image: url(\'../../public/images/icons/status/weather-overcast.png\');"' : '' ).'>

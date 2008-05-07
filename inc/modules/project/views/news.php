@@ -319,7 +319,11 @@ class View {
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
-            $this->maincontent .= '<a href="rss/project/'.$this->dbname.'/news" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>';
+            $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/news">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/news">'._('Atom').'</a>').'</span>
+            </div>';
 
             if (is_numeric($this->page[4]))
                 $page = $this->page[4] - 1;

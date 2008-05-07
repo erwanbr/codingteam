@@ -32,8 +32,14 @@ class Downloads {
                                                                 'name' => $array['filename'],
                                                                 'text' => $array['description'],
                                                                 'version' => $array['version'],
-                                                                'file' => $array['file']
+                                                                'file' => $array['file'],
+                                                                'date' => date('Y-m-d H:i:s', time())
                                                                ));
+    }
+
+    function getLatestDownloads($projectid)
+    {
+        return $this->ct_db->select('projects_downloads', array('projectid' => $projectid), 'name, version, text, date', 'ORDER BY id DESC LIMIT 5');
     }
 
     function getDownloadsByVersion($projectid, $version)
@@ -85,6 +91,7 @@ class Downloads {
                 $this->version = $req[0]['version'];
                 $this->file = $req[0]['file'];
                 $this->downloads = $req[0]['downloads'];
+                $this->date = $req[0]['date'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -189,5 +196,18 @@ class Downloads {
         $this->updateField('downloads', $downloads);
         $this->downloads = $downloads;
     }
+
+    function getDate()
+    {
+        if ($this->loaded)
+            return $this->date;
+    }
+
+    function setDate($date)
+    {
+        $this->updateField('date', $date);
+        $this->date = $date;
+    }
+
 }
 ?>

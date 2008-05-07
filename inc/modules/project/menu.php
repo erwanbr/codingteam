@@ -68,12 +68,12 @@ class ProjectMenu {
 
         if ($this->views['default'] == 'TRUE')
             $this->pagemenu .= '<li '.( (!isset($this->page[3])) ? 'class="current" style="background-image: url(\'../../public/images/icons/places/user-desktop.png\');"' : '' ).'>
-            <a href="project/'.$this->dbname.'">'.$this->name.'</a>
+            <a href="project/'.$this->dbname.'">'.map_str($this->name, 20).'</a>
               '.( (!empty($this->website)) ? '<ul class="submenu"><li><a href="'.$this->website.'">'._('Website').'</a></li></ul>' : '' ).'
             </li>';
 
         if ($this->views['timeline'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[3] == 'timeline') ? 'class="current" style="background-image: url(\'../../public/images/icons/form/stock_form-time-field.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( ($this->page[3] == 'timeline') ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
             <a href="project/'.$this->dbname.'/timeline">'._('Timeline').'</a></li>';
 
         if ($this->views['download'] == 'TRUE')
@@ -85,7 +85,7 @@ class ProjectMenu {
             $this->pagemenu .= '<li '.( ($this->page[3] == 'svn') ? 'class="current" style="background-image: url(\'../../public/images/icons/places/folder-remote.png\');"' : '' ).'>
             <a href="project/'.$this->dbname.'/svn">'._('Code').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
               <ul class="submenu">
-                <li><a href="'.$baseurl.'/svn/'.$this->dbname.'">'._('Repository').'</a></li>
+                <li><a href="'.$baseurl.'svn/'.$this->dbname.'">'._('Repository').'</a></li>
                 <li><a href="project/'.$this->dbname.'/svn"><strong>'._('Browse the code').'</strong></a></li>
               </ul>
             </li>';

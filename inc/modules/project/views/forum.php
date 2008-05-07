@@ -127,6 +127,7 @@ class View {
         if (empty($this->page[4]))
         {
             $title = sprintf(_('Forum - %s'), $this->name);
+            $this->metatags['feed'] = 'project/'.$this->dbname.'/forum';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'category' && !empty($this->page[5]))
         {
@@ -207,16 +208,45 @@ class View {
         else
             exit('Error.');
 
-        $this->metatags = array('title'       => $title,
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
-
+        $this->metatags['title'] = $title;
     }
 
     function showFeed()
     {
+        global $baseurl;
+
+        if (empty($this->page[4]))
+        {
+            $feed_array['title'] = sprintf(_('%s forum'), $this->name);
+            $feed_array['link'] = 'project/'.$this->dbname.'/forum';
+            $feed_array['description'] = sprintf(_('Latest forum messages for %s.'), $this->name);
+
+            $messages_list = $this->project_forum->getLatestMessages($this->id);
+
+            $i = 0;
+            foreach ($messages_list as $message)
+            {
+                $nck = $message['unregistered_nick'];
+                if (!empty($nck))
+                    $nickname = htmlspecialchars($nck);
+                else
+                {
+                    $user = getUser($message['registered_id'], $this->ct_db);
+                    $nickname = htmlspecialchars($user->getNickname());
+                }
+
+                $feed_array['threads'][$i]['title'] = htmlspecialchars($message['title']);
+                $feed_array['threads'][$i]['pubDate'] = $message['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/forum/show/'.$message['id'];
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/forum/show/'.$message['id'];
+                $feed_array['threads'][$i]['dc:creator'] = $nickname;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($message['text']);
+
+                $i ++;
+            }
+
+            return $feed_array;
+        }
     }
 
     function treatForms()
@@ -453,7 +483,13 @@ class View {
             }
 
             $this->maincontent .= '</tbody>
-            </table>';
+            </table>
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/forum">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/forum">'._('Atom').'</a>').'</span>
+            </div>';
 
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'category' && !empty($this->page[5]))

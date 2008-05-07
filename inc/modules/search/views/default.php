@@ -60,7 +60,6 @@ class View {
                                 'users' => _('Users')
                                 );
 
-
         // Retrieve all search criterias
         foreach ($_GET as $key => $value)
             if (!empty($_GET[$key]))

@@ -164,7 +164,7 @@ class Template {
         $this->page = $newpage;
 
         // Cache Atom feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/atom/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
+        $cachenamefile = $this->basedir.'/public/cache/atom/'.$this->lang.'-'.str_replace('/', '-', getURLbyTags($this->page));
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile) )
         {
             // Find the requested module view
@@ -208,6 +208,7 @@ class Template {
             global $baseurl;
             $atom->appendChild($xml->createElement('id', $baseurl.'atom/'.getURLByTags($this->page)));
             $atom->appendChild($xml->createElement('title', $atom_array['title']));
+            $atom->appendChild($xml->createElement('tagline', $atom_array['description']));
             $atom->appendChild($xml->createElement('updated', convertDate(time(), 'timestamp', 'rfc.3339')));
 
             $link = $xml->createElement('link');
@@ -217,29 +218,32 @@ class Template {
             $atom->appendChild($link);
 
             // Add latest items to the feed
-            foreach ($atom_array['threads'] as $thread)
+            if (is_array($atom_array['threads']))
             {
-                $item = $xml->createElement('entry');
-                $item->appendChild($xml->createElement('title', $thread['title']));
+                foreach ($atom_array['threads'] as $thread)
+                {
+                    $item = $xml->createElement('entry');
+                    $item->appendChild($xml->createElement('title', $thread['title']));
 
-                $time = convertDate($thread['pubDate'], 'datetime', 'timestamp');
-                $item->appendChild($xml->createElement('published', convertDate($time, 'timestamp', 'rfc.3339')));
+                    $time = convertDate($thread['pubDate'], 'datetime', 'timestamp');
+                    $item->appendChild($xml->createElement('published', convertDate($time, 'timestamp', 'rfc.3339')));
 
-                $item->appendChild($xml->createElement('id', $thread['guid']));
-                $link = $xml->createElement('link');
-                $link->setAttribute('href', $thread['link']);
-                $item->appendChild($link);
+                    $item->appendChild($xml->createElement('id', $thread['guid']));
+                    $link = $xml->createElement('link');
+                    $link->setAttribute('href', $thread['link']);
+                    $item->appendChild($link);
 
-                $author = $xml->createElement('author');
-                $author->appendChild($xml->createElement('name', $thread['dc:creator']));
-                $author->appendChild($xml->createElement('uri', $baseurl.'users/show/'.$thread['dc:creator']));
-                $item->appendChild($author);
+                    $author = $xml->createElement('author');
+                    $author->appendChild($xml->createElement('name', $thread['dc:creator']));
+                    $author->appendChild($xml->createElement('uri', $baseurl.'users/show/'.$thread['dc:creator']));
+                    $item->appendChild($author);
 
-                $link = $xml->createElement('content', $thread['description']);
-                $link->setAttribute('type', 'html');
-                $item->appendChild($link);
+                    $link = $xml->createElement('content', $thread['description']);
+                    $link->setAttribute('type', 'html');
+                    $item->appendChild($link);
 
-                $atom->appendChild($item);
+                    $atom->appendChild($item);
+                }
             }
 
             // Prepare the output
@@ -277,7 +281,7 @@ class Template {
         $this->page = $newpage;
 
         // Cache RSS feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/rss/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
+        $cachenamefile = $this->basedir.'/public/cache/rss/'.$this->lang.'-'.str_replace('/', '-', getURLbyTags($this->page));
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
             // Find the requested module view
@@ -328,18 +332,21 @@ class Template {
             $channel->appendChild($xml->createElement('language', mb_substr($this->lang, 0, 2)));
 
             // Add latest items to the feed
-            foreach ($rss_array['threads'] as $thread)
+            if (is_array($rss_array['threads']))
             {
-                $item = $xml->createElement('item');
+                foreach ($rss_array['threads'] as $thread)
+                {
+                    $item = $xml->createElement('item');
 
-                $item->appendChild($xml->createElement('title', $thread['title']));
-                $item->appendChild($xml->createElement('pubDate', convertDate($thread['pubDate'], 'datetime', 'rfc')));
-                $item->appendChild($xml->createElement('guid', $thread['guid']));
-                $item->appendChild($xml->createElement('link', $thread['link']));
-                $item->appendChild($xml->createElement('dc:creator', $thread['dc:creator']));
-                $item->appendChild($xml->createElement('description', $thread['description']));
+                    $item->appendChild($xml->createElement('title', $thread['title']));
+                    $item->appendChild($xml->createElement('pubDate', convertDate($thread['pubDate'], 'datetime', 'rfc')));
+                    $item->appendChild($xml->createElement('guid', $thread['guid']));
+                    $item->appendChild($xml->createElement('link', $thread['link']));
+                    $item->appendChild($xml->createElement('dc:creator', $thread['dc:creator']));
+                    $item->appendChild($xml->createElement('description', $thread['description']));
 
-                $channel->appendChild($item);
+                    $channel->appendChild($item);
+                }
             }
 
             // Prepare the output

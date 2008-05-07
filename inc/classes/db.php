@@ -37,7 +37,7 @@ class Database
     function __construct($type, $path, $hostname, $database, $username, $password, $error)
     {
         $this->error = $error;
-        
+
         // Trying to connect to the database
         try
         {
@@ -79,12 +79,25 @@ class Database
      * @return
      *   The fetched results.
      */
-    function select($table, $where, $what='*', $optional='')
+    function select($_table, $where, $what='*', $optional='')
     {
         // Trying to select data
         try
         {
-            $sql1 = 'SELECT '.$what.' FROM `'.$table.'` ';
+
+            // Handle requests in more than one table
+            if (strstr($_table, ', '))
+            {
+                $table_ =explode(', ', $_table);
+                $table = '';    
+
+                for($i=0; $i<count($table_); $i++)
+                    $table .= '`'.$table_[$i].'`'.(((count($table_) - 1) > $i) ? ', ' : '');
+            }
+            else
+                $table = '`'.$_table.'`';
+
+            $sql1 = 'SELECT '.$what.' FROM '.$table.' ';
             $sql2 = array();
             $paramArray = array();
             if(is_array($where))

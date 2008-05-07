@@ -147,7 +147,7 @@ class View {
 
         if (empty($this->page[4]))
         {
-            $feed_array['title'] = _('Bugs');
+            $feed_array['title'] = sprintf(_('%s bugs'), $this->name);
             $feed_array['link'] = 'project/'.$this->dbname.'/bugs/';
             $feed_array['description'] = sprintf(_('Latest bugs for %s.'), $this->name);
 
@@ -576,7 +576,7 @@ class View {
 
               <tr>
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'._('History:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;">
+                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">
                 <ul>
                   <li style="border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.sprintf(_('%s - create by %s'), '<em>'.i18nDate($datetime, $this->lang).'</em>', $author_nick).'</span></li>';
 
@@ -614,7 +614,13 @@ class View {
                 }
 
                 $this->maincontent .= '</ul>
-                <br /><a href="rss/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'" class="feed"><img src="public/images/feed.png" alt="feed" style="width: 14px;" />'._('Get the RSS 2.0 feed').'</a>
+
+                <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+                <spanclass="button">'.sprintf(
+                _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('RSS').'</a>',
+                '<a href="atom/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('Atom').'</a>').'</span>
+                </div>
+
                 </td>
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'._('Attachements:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">';
@@ -1104,7 +1110,7 @@ class View {
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
                     $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
                 else
-                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 30);
+                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 50);
                 $this->maincontent .= '</a></td>
                 <td';
                 if ($orderby == 'priority')            
@@ -1151,7 +1157,6 @@ class View {
             $this->maincontent .= '</tr>
             </table>
 
-            <a href="rss/project/'.$this->dbname.'/bugs" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
             <table style="width: 100%;">
             <thead><tr>
               <th style="width: 10%;">'._('ID').'</th>
@@ -1182,7 +1187,7 @@ class View {
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
                     $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
                 else
-                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 30);                
+                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 50);                
                 
                 $this->maincontent .= '</a></td>
                 <td';
@@ -1207,10 +1212,16 @@ class View {
             }
 
             $this->maincontent .= '</table>
-            
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/bugs">'._('Atom').'</a>').'</span>
+            </div>
+
             <h2>'._('Show by version').'</h2>
             <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
-    
+
             $colors = array('planned' => 'AFEEEE',
                             'development' => 'E0FFFF',
                             'testing' => 'FAEBD7',

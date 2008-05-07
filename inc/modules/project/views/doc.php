@@ -113,6 +113,8 @@ class View {
                 exit('Error.');
 
             $title = sprintf(_('%s - Revision history - Documentation - %s'), $this->page_name, $this->name);
+
+            $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
         {
@@ -159,15 +161,43 @@ class View {
         else
             exit('Error.');
 
-        $this->metatags = array('title'       => $title,
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags['title'] = $title;
+
+        $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
     }
 
     function showFeed()
     {
+        global $baseurl;
+
+        if (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
+        {
+            $feed_array['title'] = sprintf(_('%s log'), $this->page_name);
+            $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
+            $feed_array['description'] = sprintf(_('Revision history for %s.'), $this->page_name);
+
+            $log = $this->project_doc->getPageLog();
+            for ($i=0; $i<count($log); $i++)
+            {
+                $nck = $log[$i]['unregistered_nick'];
+                if (!empty($nck))
+                    $nickname = htmlspecialchars($nck);
+                else
+                {
+                    $user = getUser($log[$i]['registered_id'], $this->ct_db);
+                    $nickname = htmlspecialchars($user->getNickname());
+                }
+
+                $feed_array['threads'][$i]['title'] = sprintf(_('%s - %s'), $this->page_name, i18nDate($log[$i]['datetime'], $this->lang));
+                $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['dc:creator'] = $nickname;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($log[$i]['log']);
+            }
+
+            return $feed_array;
+        }
     }
 
     function treatForms()
@@ -353,9 +383,16 @@ class View {
         {
 
             $this->maincontent .= '<h2>'.sprintf(_('Revision history for %s'), $this->page_name).'</h2>
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'</span>
+            </div>
+
             <table style="width: 100%;">
             <thead><tr>
-            <th style="width: 12%;">'._('Date').'</th>
+            <th class="current-th" style="width: 12%;">'._('Date').'</th>
             <th style="width: 12%;">'._('Author').'</th>
             <th style="width: auto;">'._('Log').'</th>
             </tr></thead>
@@ -437,7 +474,7 @@ class View {
             $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
 
             $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
-            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 17%;">
+            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 19%;">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
               <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
 
@@ -471,14 +508,22 @@ class View {
                 $this->maincontent .= '</ul>
                 </div>';
             }
-            $this->maincontent .= '</div>';
+            $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'</span>
+            </div>
+
+            </div>';
 
             if (!$this->project_doc->isLatest())
                 $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
                 '.sprintf(_('Warning: The page you are currently viewing is not the last revision. To view the current version, %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'._('click here').'</a>').'
                 </div>';
 
-            $this->maincontent .= $output['content'];
+            $this->maincontent .= $output['content'].'
+
+            ';
         }
 
         return $this->maincontent;

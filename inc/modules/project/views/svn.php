@@ -78,8 +78,8 @@ class View {
         $this->UrlToSvn = substr($this->URI,0,stripos($this->URI,'/svn')+4);
         $this->UrlPastSvn = substr($this->URI,stripos($this->URI,'/svn')+4,strlen($this->URI));
 
-        $this->view = getClass('project.svn', '', FALSE);
-        $this->svnsurf = getClass('project.svnsurf', '', FALSE);
+        $this->view = getClass('project.svn');
+        $this->svnsurf = getClass('project.svnsurf');
     }
 
     function showFeed()

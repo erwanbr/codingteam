@@ -76,7 +76,6 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => sprintf(_('Download - %s'), $this->name),
-                                'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -117,10 +116,39 @@ class View {
 
             exit();
         }
+
+        // Add feed
+        if (!isset($this->page[4]))
+            $this->metatags['feed'] = 'project/'.$this->dbname.'/download';
     }
 
     function showFeed()
     {
+        global $baseurl;
+
+        if (!isset($this->page[4]))
+        {
+            $feed_array['title'] = sprintf(_('%s download'), $this->name);
+            $feed_array['link'] = 'project/'.$this->dbname.'/download';
+            $feed_array['description'] = sprintf(_('Latest downloads for %s.'), $this->name);
+
+            $download_list = $this->project_downloads->getLatestDownloads($this->id);
+
+            $i = 0;
+            foreach ($download_list as $downfile)
+            {
+                $feed_array['threads'][$i]['title'] = htmlspecialchars($downfile['name']);
+                $feed_array['threads'][$i]['pubDate'] = $downfile['date'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/download/'.$downfile['version'];
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/download/'.$downfile['version'];
+                $feed_array['threads'][$i]['dc:creator'] = $this->name;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($downfile['text']);
+
+                $i ++;
+            }
+
+            return $feed_array;
+        }
     }
 
     function treatForms()
@@ -444,7 +472,13 @@ class View {
         }
         else
         {
-            $this->maincontent .= '<h1>'._('Download').'</h1>';
+            $this->maincontent .= '<h1>'._('Download').'</h1>
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/download">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/download">'._('Atom').'</a>').'</span>
+            </div>';
         
             if (count($versions) >= 1)
             {

@@ -51,7 +51,39 @@ class View {
 
     function showPage()
     {
-        $this->maincontent = _('Welcome on the CodingTeam administration panel.');
+        global $basedir, $baseurl;
+
+        $this->maincontent = '<h1>'._('Administration').'</h1>'.
+        _('Welcome on the CodingTeam administration panel.').
+        '<table style="width: 100%;margin-top: 20px;">
+        <thead><tr>
+        <th style="width: 30%;">'._('Server informations').'</th>
+        <th>'._('Value').'</th>
+        </tr></thead>
+        <tbody>
+
+        <tr>
+        <td>'._('CodingTeam version').'</td>
+        <td><em>'.file_get_contents($basedir.'/VERSION').'</em></td>
+        </tr>
+
+        <tr>
+        <td>'._('Base directory').'</td>
+        <td><em>'.$basedir.'</em></td>
+        </tr>
+
+        <tr>
+        <td>'._('Base URL').'</td>
+        <td><em>'.$baseurl.'</em></td>
+        </tr>
+
+        <tr>
+        <td>'._('Server identification').'</td>
+        <td>'.str_replace('address', 'em', $_SERVER['SERVER_SIGNATURE']).'</td>
+        </tr>
+
+        </tbody>
+        </table>';
     
         return $this->maincontent;
     }

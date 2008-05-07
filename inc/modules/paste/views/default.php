@@ -136,7 +136,7 @@ class View {
         else
         {
             $this->maincontent .= '<h2>'._('Last 20 pastes').'</h2>
-            <a href="rss/paste" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
+
             <table style="width: 100%;">
             <thead>
             <tr>
@@ -172,7 +172,13 @@ class View {
                 $i ++;
             }
             $this->maincontent .= '</tbody>
-            </table>';
+            </table>
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            <spanclass="button">'.sprintf(
+            _('Feed subscription: %s or %s.'), '<a href="rss/paste">'._('RSS').'</a>',
+            '<a href="atom/paste">'._('Atom').'</a>').'</span>
+            </div>';
         }
 
         return $this->maincontent;

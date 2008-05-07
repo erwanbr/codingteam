@@ -108,7 +108,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => $this->name,
-                                'feed'         => '',
+                                'feed'        => 'project/'.$this->dbname.'/timeline',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -251,7 +251,7 @@ class View {
         else
             $logourl = $this->logo;
 
-        $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
+        $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;background: #FFFAFA;width: 40%;">
         <a href="api/project/'.$this->dbname.'">
         <span style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'._('OpenForge API').'</span></a>';
 
@@ -261,7 +261,55 @@ class View {
             $this->maincontent .= '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business='.urlencode($this->paypal).'&amp;item_name='.$this->name.'%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code='.$this->currency.'&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
             <span style="background-image: url(\'public/images/icons/mimetypes/application-certificate.png\');" class="button">'._('Make a donation').'</span></a>';
 
-        $this->maincontent .= '</div>
+        $admins = $this->project_admins->getAdmins($this->id, 'project');
+        $css = ( (sizeof($admins) > 0) ? 'border-bottom: 1px #8e8e8e dotted;' : '' );
+
+        $this->maincontent .= '<hr />
+        <strong>'._('Project administrators').'</strong>
+
+        <table style="padding-left: 10px;width: 100%;">
+        <tr><td style="'.$css.'width: 65%;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>';
+
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                $this->maincontent .= '<td style="'.$css.'width: 25%;background: #FFFAFA;">'._('Project leader').'</td>
+                <td style="'.$css.'width: 10%;background: #FFFAFA;">&nbsp;</td>';
+            else
+                $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">'._('Project leader').'</td>';
+        else
+            $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">'._('Project leader').'</td>';
+
+        $this->maincontent .= '</tr>';
+
+        $working = array('projectleader' => _('Project leader'),
+                         'graphicdesigner' => _('Graphic designer'),
+                         'developer' => _('Developer'),
+                         'translater' => _('Translater'),
+                         'packager' => _('Packager'),
+                         'contributer' => _('Contributer'));
+
+        for ($i=1; $i<=sizeof($admins); $i++)
+        {
+            $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
+            $nick = htmlspecialchars($onenewadmin->getNickname());
+
+            $css = ( (sizeof($admins) > $i) ? 'border-bottom: 1px #8e8e8e dotted;' : '' );
+
+            $this->maincontent .= '<tr><td style="'.$css.'background: #FFFAFA;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
+            <td style="'.$css.'background: #FFFAFA;">'.$working[$admins[$i - 1]['role']].'</td>';
+
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">
+                    <a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'"><img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>
+                    </td>';
+
+            $this->maincontent .= '</tr>';
+
+        }
+        $this->maincontent .= '</table>
+
+        </div>
         <h1>'.$this->name.'</h1>
         <a href="'.$logourl.'">
         <img src="'.$logourl.'" alt="'.$this->dbname.'" style="float: left;width: 80px;height: 80px;margin: 10px;" /></a>
@@ -412,12 +460,14 @@ class View {
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
-                $this->maincontent .= '<div class="adminbox"><h3>'._('Add a version').'</h3>';
-        
+                $this->maincontent .= '<div class="adminbox">';
+
                 if (is_string($this->form_error))
                     $this->maincontent .= '<em>'.$this->form_error.'</em>';
 
-                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                $this->maincontent .= '<h3>'._('Add a version').'</h3>
+
+                <form action="'.getURLbyTags($this->page).'" method="post">
                 <p style="position: absolute;"><strong>'._('Version: ').'</strong><br />&nbsp;<input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" /></p>
                 <p style="position: relative;margin-left: 250px;"><strong>'._('Status: ').'</strong><br />&nbsp;<select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">';
 
@@ -425,51 +475,9 @@ class View {
                     $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
 
                 $this->maincontent .= '</select>
-                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'._('Add this version').'" /></p></form></div>';
-            }
+                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'._('Add this version').'" /></p></form>';
 
-        $this->maincontent .= '<h2>'._('Project administrators').'</h2>
-        <table style="padding-left: 10px;width: 100%;">
-        <tr><td style="width: 65%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>
-            <td style="width: 25%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'._('Project leader').'</td>
-            <td style="width: 10%;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">&nbsp;</td>
-        </tr>';
-
-        $working = array('projectleader' => _('Project leader'),
-                         'graphicdesigner' => _('Graphic designer'),
-                         'developer' => _('Developer'),
-                         'translater' => _('Translater'),
-                         'packager' => _('Packager'),
-                         'contributer' => _('Contributer'));
-
-        $admins = $this->project_admins->getAdmins($this->id, 'project');
-
-        for ($i=1; $i<=sizeof($admins); $i++)
-        {
-            $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
-            $nick = htmlspecialchars($onenewadmin->getNickname());
-            $this->maincontent .= '<tr><td style="width: 400px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-            <td style="width: 250px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">'.$working[$admins[$i - 1]['role']].'</td>
-            <td style="width: 50px;border-bottom: 1px #8e8e8e dotted;background: #FFFAFA;">';
-
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))            
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'">
-                    <img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>';
-
-            $this->maincontent .= '&nbsp;</td>
-            </tr>';
-
-        }
-        $this->maincontent .= '</table>';
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            {
-                $this->maincontent .= '<div class="adminbox"><h3>'._('Add an administrator').'</h3>';
-        
-                if (is_string($this->form_error))
-                    $this->maincontent .= '<em>'.$this->form_error.'</em>';
+                $this->maincontent .= '<h3>'._('Add an administrator').'</h3>';
 
                 $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
                 <p style="position: absolute;"><strong>'._('Nickname: ').'</strong><br />&nbsp;<input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" /></p>

@@ -83,7 +83,8 @@ class View {
         global $basedir;
         require_once($basedir.'/inc/data/categories.php');
         $subcategories = $categories;
-        $this->maincontent .= '<h3>'._('Categories').'</h3><ul>';
+        $this->maincontent .= '<h1>'._('Projects').'</h1>
+        <h2>'._('Categories').'</h2><ul>';
 
         asort ($categories);
         foreach ($categories as $key => $value)
@@ -103,9 +104,8 @@ class View {
         $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
 
         $this->maincontent .= '
-
-        <h4 style="clear: left;padding-top: 15px;">'._('Latest projects registered').'</h4>
-        <a href="rss/projects" class="feed"><img src="public/images/feed.png" alt="feed" />'._('Get the RSS 2.0 feed').'</a>
+        <div style="height: 10px;clear: left;">&nbsp;</div>
+        <h2>'._('Latest projects registered').'</h2>
         <table style="width: 100%;">
         <thead><tr>
         <th colspan="2">'._('Project name').'</th>
@@ -193,7 +193,13 @@ class View {
         }
 
         $this->maincontent .= '</tbody>
-        </table>';
+        </table>
+
+        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+        <spanclass="button">'.sprintf(
+        _('Feed subscription: %s or %s.'), '<a href="rss/projects">'._('RSS').'</a>',
+        '<a href="atom/projects">'._('Atom').'</a>').'</span>
+        </div>';
 
         return $this->maincontent;
     }

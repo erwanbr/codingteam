@@ -113,6 +113,11 @@ class View {
             $this->checkone = $this->page[5];
             $this->checktwo = $this->page[6];
         }
+        elseif ($this->page[3] == 'map')
+        {
+            $title = _('Projects map');
+            unset($this->listby);
+        }
         else
         {
             $this->listby = 'all';
@@ -408,6 +413,77 @@ class View {
                 
                 $this->maincontent .= '</ul>';
             }
+        }
+        elseif ($this->page[3] == 'map')
+        {
+            global $basedir;
+            $this->maincontent .= '<h1>'._('Projects map').'</h1>
+            
+            <h2 id="category">'._('Category').'</h2>
+            <ul>';
+            require($basedir.'/inc/data/categories.php');
+            asort ($categories);
+
+            foreach ($categories as $key => $value)
+            {
+                $catarray = explode('-', $key);
+
+                if (empty($catarray[1]))
+                {
+                    $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
+                }
+
+            }
+            $this->maincontent .= '</ul>
+
+            <div style="clear: left;height: 5px;">&nbsp;</div>
+            <h2 id="system">'._('System').'</h2>
+            <ul>';
+
+            $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
+                             'bsd' => 'BSD (*BSD, Mac OS)',
+                             'msdos' => 'MS-DOS - Microsoft Windows',
+                             'others' => _('Others'),
+                             'all' => _('Platform independant')
+                            );
+
+            foreach ($systems as $key => $value)
+                $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/system/'.$key.'">'.$value.'</a></li>';
+
+            $this->maincontent .= '</ul>
+
+            <div style="clear: left;height: 5px;">&nbsp;</div>
+            <h2 id="license">'._('License').'</h2>
+            <ul>';
+            require($basedir.'/inc/data/licenses.php');
+            asort ($licenses);
+
+            foreach ($licenses as $key => $value)
+                $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/license/'.$key.'">'.$value.'</a></li>';
+  
+            $this->maincontent .= '</ul>
+
+            <div style="clear: left;height: 5px;">&nbsp;</div>
+            <h2 id="language">'._('Language').'</h2>
+            <ul>';
+            require($basedir.'/inc/data/language.php');
+            asort ($language);
+
+            foreach ($language as $key => $value)
+                $this->maincontent .= '<li style="float: left;width: 15%;"><a href="projects/browse/language/'.$key.'">'.$value.'</a></li>';
+  
+            $this->maincontent .= '</ul>
+
+            <div style="clear: left;height: 5px;">&nbsp;</div>
+            <h2 id="translation">'._('Translation').'</h2>
+            <ul>';
+            require($basedir.'/inc/data/i18n.php');
+            asort ($i18n);
+
+            foreach ($i18n as $key => $value)
+                $this->maincontent .= '<li style="float: left;width: 15%;"><a href="projects/browse/translation/'.$key.'">'.$value.'</a></li>';
+
+            $this->maincontent .= '</ul>';
         }
 
         return $this->maincontent;

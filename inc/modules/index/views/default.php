@@ -150,7 +150,7 @@ class View {
 
         $this->maincontent .= '</ul>
         </div>
-        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Mosts downloaded projects').'</h4>
+        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Most downloaded projects').'</h4>
         <table style="width: 100%;">
         <thead><tr>
         <th>'._('Project name').'</th>
@@ -204,6 +204,13 @@ class View {
 
         $this->maincontent .= '</tbody>
         </table>
+
+        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+        <spanclass="button">'.sprintf(
+        _('Feed subscription: %s or %s.'), '<a href="rss/projects">'._('RSS').'</a>',
+        '<a href="atom/projects">'._('Atom').'</a>').'</span>
+        </div>
+
         </div>';
 
         return $this->maincontent;

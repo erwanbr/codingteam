@@ -21,11 +21,16 @@
 class Forum {
     private $ct_db;
     public $id, $projectid, $category, $title, $text, $allow_nl2br, $unregistered_nick, $registered_id,
-    $author_ip,$answers, $last_answer_date, $is_open;
+    $author_ip, $answers, $last_answer_id, $is_open;
 
     function __construct($db)
     {
         $this->ct_db = $db;
+    }
+
+    function getLatestMessages($pid)
+    {
+        return $this->ct_db->select('projects_forum', array('projectid' => $pid), 'id, title, datetime, unregistered_nick, registered_id, text', 'ORDER BY id DESC LIMIT 5');
     }
 
     function addAnswer($postid, $array)

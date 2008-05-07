@@ -9,9 +9,6 @@
 }
 
 body {
-  /* ugly, ugly, ugly, ugly IE hack */
-  behavior:url("../../public/csshover.htc");
-
   background: #f0f0f0;
   color: #000000;
 }
@@ -43,7 +40,6 @@ input, textarea, select {
 }
 
 .required-input {
-  /* background: #FFEFD5 url('../../public/images/icons/emblems/emblem-important.png') no-repeat top left; */
   background: #FFEFD5;
   padding-left: 20px;
   color: #000;
@@ -109,9 +105,6 @@ sub, sup {
   margin-bottom: 5px;
   margin-left: 5px;
   margin-right: 5px;
-  /* margin-left: auto;
-  margin-right: auto;
-  width: 990px; */
   background-color: #ffffff;
   border-left: 1px #8e8e8e solid;  
   border-right: 1px #8e8e8e solid;
@@ -209,6 +202,7 @@ sub, sup {
   margin-top: 10px;
   border: 1px #f0f0f0 solid;
   -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
 }
 
 #informationbox #search {
@@ -251,26 +245,6 @@ sub, sup {
   border-bottom: 2px #f3f3f3 solid;
 }
 
-#rootmenu .submenu {
-  margin-left: -1px;
-  width: 152px;
-  position: absolute;
-  display: none;
-  list-style-type: none;
-  border-bottom: 1px #ccc solid;
-}
-
-#rootmenu .submenu li {
-  background: transparent;
-  font-weight: normal;
-  font-size: 0.85em;
-  float: none;
-  width: 150px;
-  border-left: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  border-top: 1px #ccc solid;
-}
-
 #rootmenu li a {
   display: block;
   height: 1%;
@@ -278,6 +252,14 @@ sub, sup {
   padding: 5px;
   border-right: 1px solid #fff;
   text-decoration: none;
+}
+
+#rootmenu li a:hover {
+  background-color: #fff;
+}
+
+#rootmenu li:hover > .submenu, #rootmenu li:hover > .subsubmenu {
+  display: block;
 }
 
 #rootmenu .current {
@@ -288,11 +270,7 @@ sub, sup {
   background-position: center left;
 }
 
-#rootmenu li a:hover {
-  background-color: #fff;
-}
-
-#rootmenu .submenu li a:link, #rootmenu .submenu li a:visited {
+#rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
   display: block;
   color: #000;
   text-decoration: none;
@@ -301,12 +279,34 @@ sub, sup {
   -moz-opacity: .95;
 }
 
-#rootmenu .submenu li a:hover {
+#rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {
   background-color: #FFFFE0;
 }
 
-#rootmenu li:hover > .submenu {
-  display: block;
+#rootmenu .submenu, #rootmenu .subsubmenu {
+  margin-left: -1px;
+  width: 152px;
+  position: absolute;
+  display: none;
+  list-style-type: none;
+  border-bottom: 1px #ccc solid;
+}
+
+#rootmenu .subsubmenu {
+  border-left: 5px #C1FFC1 solid;
+  margin-left: 140px;
+  top: 0;
+}
+
+#rootmenu .submenu li, #rootmenu .subsubmenu li {
+  background: transparent;
+  font-weight: normal;
+  font-size: 0.85em;
+  float: none;
+  width: 150px;
+  border-left: 1px #ccc solid;
+  border-right: 1px #ccc solid;
+  border-top: 1px #ccc solid;
 }
 
 
@@ -360,9 +360,12 @@ sub, sup {
   display: block;
   text-align: right;
   color: #2F4F4F;
-  padding-bottom: 5px;
-  height: 1.5em;
+  margin-bottom: 5px;
   margin-right: 5px;
+
+  background-repeat: no-repeat;
+  background-position: center right;
+  padding-right: 14px;
 }
 
 #content .feed img {
@@ -525,6 +528,17 @@ acronym:hover {
   width: 0px;
   height: 0px;
   display: none;
+}
+
+#content .timeline li {
+  margin-bottom: 10px;
+  padding: 2px;
+}
+
+#content .timeline li:hover {
+  background: #f3f3f3;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
 }
 
 #content .fstree ul {
