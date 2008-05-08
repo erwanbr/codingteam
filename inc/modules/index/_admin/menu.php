@@ -35,7 +35,7 @@ class IndexAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin/index/default">'._('Index').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+          <li><a href="admin">'._('Index').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
               <li><a href="admin/index/default">'._('Default').'</a></li>
               <li><a href="admin/index/about">'._('About').'</a></li>

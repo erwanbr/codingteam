@@ -39,18 +39,17 @@ class JabberMenu {
         $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => _('Jabber'), 'position' => 2);
 
         // Page menu
-        $this->pagemenu = '<ul id="rootmenu">';
+        $this->pagemenu = '';
 
-        if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'default') ? 'class="current" style="background-image: url(\'../../public/images/icons/apps/im-jabber.png\');"' : '' ).'>
-            <a href="jabber/default/nbuser:desc">'._('Chat rooms list').'</a></li>';
+        if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')
+            $this->pagemenu .= '<ul id="rootmenu">
+            <li '.( ($this->page[2] == 'default') ? 'class="current" style="background-image: url(\'public/images/icons/apps/im-jabber.png\');"' : '' ).'>
+            <a href="jabber/default/nbuser:desc">'._('Chat rooms list').'</a></li>
 
-        if ($views['fortunes'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'fortunes') ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/emoticons/stock_smiley-25.png\');"' : '' ).'>
-            <a href="jabber/fortunes">'._('Fortunes').'</a></li>';
+            <li '.( ($this->page[2] == 'fortunes') ? 'class="current" style="background-image: url(\'public/images/icons/stock/emoticons/stock_smiley-25.png\');"' : '' ).'>
+            <a href="jabber/fortunes">'._('Fortunes').'</a></li>
 
-        $this->pagemenu .= '</ul>
-        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+            </ul><div style="margin-bottom: 3.0em;">&nbsp;</div>';
     }
 
     function getNotepadMenu()

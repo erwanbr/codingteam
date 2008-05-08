@@ -173,7 +173,7 @@ class View {
                 if (is_dir($basedir.'/public'.$request.$file))
                 {
                     $this->maincontent .= '<tr>
-                    <td style="background:'.$color.';width: 16px;"><img src="../../public/images/icons/places/folder.png" alt="dir" /></td>
+                    <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
                     <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
                     <td style="background:'.$color.';" class="current-td center">-</td>
                     </tr>';
@@ -181,7 +181,7 @@ class View {
                 else
                 {
                     $this->maincontent .= '<tr>
-                    <td style="background:'.$color.';width: 16px;"><img src="../../public/images/icons/places/file.png" alt="dir" /></td>
+                    <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
                     <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
                     <td style="background:'.$color.';" class="current-td center"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'._('Delete').'</a></td>
                     </tr>';

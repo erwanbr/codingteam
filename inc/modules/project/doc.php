@@ -28,6 +28,11 @@ class Doc {
         $this->ct_db = $db;
     }
 
+    function getLatest($projectid)
+    {
+        return $this->ct_db->select('projects_doc', array('projectid' => $projectid), '*', 'ORDER BY id DESC LIMIT 5');
+    }
+
     function addPage($projectid, $array)
     {
         return $this->ct_db->insert('projects_doc', array('projectid' => $projectid,

@@ -42,9 +42,11 @@ class Timeline {
 
         $feeds = array('atom/project/'.$dbname.'/download' => 'download',
                        'atom/project/'.$dbname.'/bugs'     => 'bugs',
-                       'atom/project/'.$dbname.'/forum'    => 'forum'
+                       'atom/project/'.$dbname.'/news'    => 'news',
+                       'atom/project/'.$dbname.'/doc'    => 'doc'
                       );
 
+        // Fetch all feeds
         foreach ($feeds as $feed => $type)
         {
             if ($file = simplexml_load_file($baseurl.$feed))
@@ -61,6 +63,12 @@ class Timeline {
                     if (!isset($timeline[$global_date[0]]))
                         $timeline[$global_date[0]] = array($global_date[0]);
 
+                    if ($type == 'doc')
+                    {
+                        $title_ = explode(' - ', $title);
+                        $title = $title_[0];
+                    }
+
                     array_push($timeline[$global_date[0]], array('title'  => $title,
                                                                  'time'   => $global_date[1],
                                                                  'link'   => $link,
@@ -73,7 +81,16 @@ class Timeline {
             }
         }
 
-        sort($timeline, SORT_STRING);
+        // Sort by date
+        function sort_timeline_by_date($a, $b)
+        {
+            if ($a[0] == $b[0])
+                return 0;
+
+            return ($a[0] < $b[0]) ? 1 : -1;
+        }
+
+        usort($timeline, 'sort_timeline_by_date');
         return $timeline;
     }
 }

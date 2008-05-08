@@ -486,9 +486,9 @@ class View {
             </table>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/forum">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/forum">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/forum">'._('Atom').'</a>').'
             </div>';
 
         }

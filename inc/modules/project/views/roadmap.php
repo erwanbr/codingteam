@@ -157,6 +157,8 @@ class View {
                   <div style="float: left;background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
                 </div>
 
+
+
                 <div style="margin-top: 17px;">
                   <span style="padding-left: 20px;">'.(int)$done_bugs_percent.'%</span>
                 </div>

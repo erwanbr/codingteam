@@ -42,13 +42,13 @@ class ProjectsMenu {
         $this->pagemenu = '<ul id="rootmenu">';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
             <a href="projects">'._('Latest projects').'</a></li>';
 
         if ($views['browse'] == 'TRUE')
         {
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/edit-find.png\');"' : '' ).'>
-            <a href="projects/browse">'._('Browse all projects').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ? 'class="current" style="background-image: url(\'public/images/icons/actions/edit-find.png\');"' : '' ).'>
+            <a href="projects/browse">'._('Browse all projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
 
               <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'._('Category').'</a>
@@ -99,11 +99,11 @@ class ProjectsMenu {
         }
 
         if ($views['tags'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ? 'class="current" style="background-image: url(\'../../public/images/icons/status/weather-overcast.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ? 'class="current" style="background-image: url(\'public/images/icons/status/weather-overcast.png\');"' : '' ).'>
             <a href="projects/tags">'._('Tags cloud').'</a></li>';
 
         if ($views['add'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/list-add.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ? 'class="current" style="background-image: url(\'public/images/icons/actions/list-add.png\');"' : '' ).'>
             <a href="projects/add">'._('Add a project').'</a></li>';         
 
         $this->pagemenu .= '</ul>

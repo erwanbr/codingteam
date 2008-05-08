@@ -35,7 +35,7 @@ class ProjectsAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin/projects/validate">'._('Projects').' <img src="../../public/images/dropdown.png" alt="dropdown" /></a>
+          <li><a href="admin">'._('Projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
               <li><a href="admin/projects/validate">'._('Validation').'</a></li>
             </ul>

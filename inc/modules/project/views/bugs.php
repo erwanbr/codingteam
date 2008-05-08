@@ -616,9 +616,9 @@ class View {
                 $this->maincontent .= '</ul>
 
                 <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-                <spanclass="button">'.sprintf(
+                '.sprintf(
                 _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('RSS').'</a>',
-                '<a href="atom/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('Atom').'</a>').'</span>
+                '<a href="atom/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('Atom').'</a>').'
                 </div>
 
                 </td>
@@ -1214,9 +1214,9 @@ class View {
             $this->maincontent .= '</table>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/bugs">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/bugs">'._('Atom').'</a>').'
             </div>
 
             <h2>'._('Show by version').'</h2>

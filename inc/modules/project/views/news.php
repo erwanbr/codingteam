@@ -320,9 +320,9 @@ class View {
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
             $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/news">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/news">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/news">'._('Atom').'</a>').'
             </div>';
 
             if (is_numeric($this->page[4]))

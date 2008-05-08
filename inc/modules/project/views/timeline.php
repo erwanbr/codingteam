@@ -87,7 +87,8 @@ class View {
         // Translation :)
         $this->types = array('download' => _('downloads'),
                              'bugs'     => _('bugs'),
-                             'forum'    => _('forum')
+                             'news'     => _('news'),
+                             'doc'      => _('documentation')
                             );
     }
 
@@ -135,11 +136,12 @@ class View {
     function showPage()
     {
         $this->maincontent .= '<h1>'._('Timeline').'</h1>
+        '._('This page show all recent events like bugs reports, downloads files, documentation pages, or news for the whole project.').'
 
-        <div class="feed" style="background-image: url(\'../../public/images/feed.png\');">
-        <spanclass="button">'.sprintf(
+        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+        '.sprintf(
         _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/timeline">'._('RSS').'</a>',
-        '<a href="atom/project/'.$this->dbname.'/timeline">'._('Atom').'</a>').'</span>
+        '<a href="atom/project/'.$this->dbname.'/timeline">'._('Atom').'</a>').'
         </div>';
 
         foreach ($this->timeline as $date)

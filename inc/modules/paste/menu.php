@@ -42,11 +42,11 @@ class PasteMenu {
         $this->pagemenu = '<ul id="rootmenu">';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'../../public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
             <a href="paste">'._('Latest entries').'</a></li>';
 
         if ($views['new'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ? 'class="current" style="background-image: url(\'../../public/images/icons/actions/list-add.png\');"' : '' ).'>
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ? 'class="current" style="background-image: url(\'public/images/icons/actions/list-add.png\');"' : '' ).'>
             <a href="paste/new">'._('Paste!').'</a></li>';         
 
         $this->pagemenu .= '</ul>

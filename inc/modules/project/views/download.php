@@ -475,9 +475,9 @@ class View {
             $this->maincontent .= '<h1>'._('Download').'</h1>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/download">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/download">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/download">'._('Atom').'</a>').'
             </div>';
         
             if (count($versions) >= 1)

@@ -175,9 +175,9 @@ class View {
             </table>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/paste">'._('RSS').'</a>',
-            '<a href="atom/paste">'._('Atom').'</a>').'</span>
+            '<a href="atom/paste">'._('Atom').'</a>').'
             </div>';
         }
 

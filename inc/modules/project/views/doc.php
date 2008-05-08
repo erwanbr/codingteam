@@ -198,6 +198,34 @@ class View {
 
             return $feed_array;
         }
+        elseif (empty($this->page[4]))
+        {
+            $feed_array['title'] = sprintf(_('%s documentation'), $this->name);
+            $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/';
+            $feed_array['description'] = sprintf(_('Recent modifications to the documentation of %s.'), $this->name);
+
+            $log = $this->project_doc->getLatest($this->id);
+            for ($i=0; $i<count($log); $i++)
+            {
+                $nck = $log[$i]['unregistered_nick'];
+                if (!empty($nck))
+                    $nickname = htmlspecialchars($nck);
+                else
+                {
+                    $user = getUser($log[$i]['registered_id'], $this->ct_db);
+                    $nickname = htmlspecialchars($user->getNickname());
+                }
+
+                $feed_array['threads'][$i]['title'] = sprintf(_('%s - %s'), $this->page_name, i18nDate($log[$i]['datetime'], $this->lang));
+                $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['dc:creator'] = $nickname;
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($log[$i]['log']);
+            }
+
+            return $feed_array;
+        }
     }
 
     function treatForms()
@@ -385,9 +413,9 @@ class View {
             $this->maincontent .= '<h2>'.sprintf(_('Revision history for %s'), $this->page_name).'</h2>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
             </div>
 
             <table style="width: 100%;">
@@ -509,9 +537,9 @@ class View {
                 </div>';
             }
             $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            <spanclass="button">'.sprintf(
+            '.sprintf(
             _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'</span>
+            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
             </div>
 
             </div>';

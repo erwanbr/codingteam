@@ -356,7 +356,7 @@ sub, sup {
   color: #8e8e8e;
 }
 
-#content .feed {
+.feed {
   display: block;
   text-align: right;
   color: #2F4F4F;
@@ -368,7 +368,7 @@ sub, sup {
   padding-right: 14px;
 }
 
-#content .feed img {
+.feed img {
   margin-left: 5px;
   float: right;
 }
