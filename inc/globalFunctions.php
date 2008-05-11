@@ -106,11 +106,11 @@ function getURLbyTags($tag)
  * and return the class instance.
  *
  * @param $id
- *   Database id of the user.
+ *   Database identifier of the user.
  * @param $db
  *   The instance of the database class.
  * @param $loadby (optional)
- *   Database field to load from.
+ *   Database field to load from (empty if identifier).
  * @return
  *   An instance of User class.
  */
@@ -160,7 +160,7 @@ function getClass($class, $arg=FALSE)
         $grep = explode('.', $class);
         $module = $grep[0];
         $class = $grep[1];
-        $file = $basedir.'/inc/modules/'.$module.'/'.$class.'.php';
+        $file = $basedir.'/inc/modules/'.$module.'/models/'.$class.'.php';
     }
 
     if (!file_exists($file))

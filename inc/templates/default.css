@@ -579,7 +579,32 @@ acronym:hover {
 #content .fstree .file {
   background: transparent url('../../public/images/icons/places/file.png') center left no-repeat;
 }
- 
+
+#content .fortune {
+  padding-left: 20px;
+  padding-bottom: 10px;
+  margin-left: 10px;
+  margin-bottom: 20px;
+  border-left: 1px #ccc solid;
+  border-bottom: 1px #ccc solid;  
+}
+
+#content .fortune h1 {
+  font-size: 1.2em;
+}
+
+#content .fortune h1 a {
+  letter-spacing: 0.1em;
+  font-variant: small-caps;
+  color: #ccc; 
+}
+
+#content .fortune .vote {
+  padding-top: 5px;
+  margin-right: 10px;
+  float: right;
+}
+
 
 /* FOOTER */
 #footer {

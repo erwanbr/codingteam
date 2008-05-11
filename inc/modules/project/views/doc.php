@@ -536,21 +536,31 @@ class View {
                 $this->maincontent .= '</ul>
                 </div>';
             }
-            $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
-            </div>
-
-            </div>';
+            $this->maincontent .= '</div>';
 
             if (!$this->project_doc->isLatest())
                 $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
                 '.sprintf(_('Warning: The page you are currently viewing is not the last revision. To view the current version, %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'._('click here').'</a>').'
                 </div>';
 
-            $this->maincontent .= $output['content'].'
+            $this->maincontent .= $output['content'];
 
+            if (!$this->project_doc->isLatest())
+                $this->maincontent .= '<br />
+                <textarea cols="100" rows="20" style="margin-top: 20px;width: 98%;">'.htmlspecialchars($this->project_doc->getText()).'</textarea>';
+
+            $this->maincontent .= '<div style="margin-top: 10px;border-top: 1px #ccc solid;">&nbsp;</div>
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');margin-bottom: 10px;">
+            '.sprintf(
+            _('This page feed: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
+            </div>
+
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            '.sprintf(
+            _('Global feed: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc">'._('RSS').'</a>',
+            '<a href="atom/project/'.$this->dbname.'/doc">'._('Atom').'</a>').'
+            </div>
             ';
         }
 

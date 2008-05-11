@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Jabber'),
+        $this->metatags = array('title'       => _('Chat rooms list - Jabber'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -89,7 +89,7 @@ class View {
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
 
-        $this->maincontent .= '<h1>'._('Jabber').'</h1>
+        $this->maincontent .= '<h1>'._('Chat rooms list').'</h1>
         <p>'._("This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account.").'</p>
         <table style="width: 100%;margin-top: 15px;">
         <thead><tr>

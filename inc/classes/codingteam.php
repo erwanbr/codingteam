@@ -55,7 +55,6 @@ class CodingTeam
         // Import configuration
         $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
         $this->db_type = $xml->db->type;
-        $this->db_path = $xml->db->path;
         $this->db_hostname = $xml->db->hostname;
         $this->db_database = $xml->db->database;
         $this->db_username = $xml->db->username;
@@ -149,8 +148,8 @@ class CodingTeam
 
         // Class: Database layer
         require($basedir.'/inc/classes/db.php');
-        $ct_db = new Database($this->db_type, $this->db_path, $this->db_hostname, $this->db_database, 
-                              $this->db_username, $this->db_password, $error);
+        $ct_db = new Database($this->db_type, $this->db_hostname, $this->db_database, $this->db_username,
+                              $this->db_password, $error);
 
         // Class: Session
         require($basedir.'/inc/classes/session.php');

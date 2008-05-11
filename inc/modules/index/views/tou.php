@@ -55,7 +55,7 @@ class View {
         $page = getStaticPage($this->ct_db, 'tou');
 
         if ($page)
-            $this->maincontent = '<h3>'.$page['title'].'</h3><br />'.$page['text'];
+            $this->maincontent = '<h1>'.$page['title'].'</h1><br />'.$page['text'];
         else
             $this->maincontent = _('No document.');
 

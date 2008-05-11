@@ -32,9 +32,9 @@
  */
 class Database
 {
-    private $type, $path, $hostname, $database, $username, $password, $error;
+    private $type, $hostname, $database, $username, $password, $error;
 
-    function __construct($type, $path, $hostname, $database, $username, $password, $error)
+    function __construct($type, $hostname, $database, $username, $password, $error)
     {
         $this->error = $error;
 

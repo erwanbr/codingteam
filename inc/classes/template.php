@@ -384,7 +384,7 @@ class Template {
 
         // If a > 0 the page cannot be stored in the cache
         $a = 0;
-        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search', 'join');
+        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search', 'join', 'vote');
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
                 $a ++;

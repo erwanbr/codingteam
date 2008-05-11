@@ -58,6 +58,7 @@ class View {
         $this->jabberid = $this->user->getJid();
         $this->website = $this->user->getUrl();
         $this->lang = $this->user->getLang();
+        $this->notif = $this->user->getNotif();
 
         $this->config = getClass('config', $this->ct_db);
     }
@@ -84,6 +85,11 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
+            $this->form_notif = $this->ct_db->cleanentry($_POST['notif'], TRUE);
+
+            // Check if notif is correct
+            if (!in_array($this->form_notif, array('jabber', 'mail', 'none')))
+                exit('Error.');
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
@@ -155,6 +161,7 @@ class View {
                 $this->user->setJid($this->form_jabberid);
                 $this->user->setUrl($this->form_website);
                 $this->user->setLang($this->form_lang);
+                $this->user->setNotif($this->form_notif);
                 
                 if ($this->form_avatar != '!nochange!')
                     $this->user->setAvatar($this->form_avatar);
@@ -211,6 +218,25 @@ class View {
         elseif (!empty($this->form_website))
             $this->maincontent .= htmlspecialchars($this->form_website);
         $this->maincontent .= '" />
+            <br /><br /><strong>'._('Notification:').'</strong><br />
+            <select name="notif" style="width:250px;">';
+
+        $notifs = array('jabber' => _('Send via Jabber'),
+                        'mail' => _('Send via mail'),
+                        'none' => _('Do not send')
+                       );
+
+        if (!empty($this->form_notif))
+            $_notif = $this->form_notif;
+        elseif (!empty($this->notif))
+            $_notif = $this->notif;
+
+        foreach ($notifs as $key => $value)
+            $this->maincontent .= '<option value='.$key.' '.( ($key == $_notif) ?
+                                  'selected="selected"' :
+                                  '' ).'>'.$value.'</option>';
+
+        $this->maincontent .= '</select>
             </p></div>
             <div style="position: relative;width: 250px;"><h3>'._('Personnal information').'</h3><p>
             <strong>'._('Name:').'</strong><br />
@@ -236,7 +262,7 @@ class View {
 
         require($basedir.'/inc/data/i18n.php');
         foreach ($this->langlist as $key => $value)
-            if ($value == $lg)
+            if (mb_substr($value, 0, 2) == $lg)
                 $this->maincontent .= '<option value="'.$value.'" selected="selected">'.$i18n[$value].'</option>';
             else
                 $this->maincontent .= '<option value="'.$value.'">'.$i18n[$value].'</option>';

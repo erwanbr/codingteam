@@ -30,6 +30,21 @@ CREATE TABLE IF NOT EXISTS `config` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
+-- jabber_fortunes
+--
+
+CREATE TABLE IF NOT EXISTS `jabber_fortunes` (
+  `id` int(11) NOT NULL auto_increment,
+  `vote` int(11) NOT NULL default '0',
+  `text` text collate utf8_bin NOT NULL,
+  `unregistered_nick` tinytext collate utf8_bin NOT NULL,
+  `registered_id` int(11) NOT NULL,
+  `author_ip` varchar(15) collate utf8_bin NOT NULL,
+  `datetime` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects
 --
 
@@ -310,6 +325,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `level` enum('administrator','member','banned') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
+  `notif` enum('jabber','mail','none') collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`),

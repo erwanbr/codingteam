@@ -80,27 +80,20 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
-
-        // Get a timeline
-        $this->timeline = $this->project_timeline->getTimeline($this->id);
-
-        // Translation :)
-        $this->types = array('download' => _('downloads'),
-                             'bugs'     => _('bugs'),
-                             'news'     => _('news'),
-                             'doc'      => _('documentation')
-                            );
     }
 
     function showFeed()
     {
         global $baseurl;
 
+        // Get a timeline
+        $timeline = $this->project_timeline->getTimeline($this->id, TRUE);
+
         $feed_array['title'] = sprintf(_('%s timeline'), $this->name);
         $feed_array['link'] = 'project/'.$this->dbname.'/timeline';
         $feed_array['description'] = sprintf(_('Latest events for %s.'), $this->name);
 
-        foreach ($this->timeline as $date_)
+        foreach ($timeline as $date_)
         {
             $date = $date_[0];
 
@@ -144,7 +137,17 @@ class View {
         '<a href="atom/project/'.$this->dbname.'/timeline">'._('Atom').'</a>').'
         </div>';
 
-        foreach ($this->timeline as $date)
+        // Translation :)
+        $types = array('download' => _('downloads'),
+                       'bugs'     => _('bugs'),
+                       'news'     => _('news'),
+                       'doc'      => _('documentation')
+                      );
+
+        // Get a timeline
+        $timeline = $this->project_timeline->getTimeline($this->id);
+
+        foreach ($timeline as $date)
         {
             $this->maincontent .= '<h2>'.i18nDate($date[0], $this->lang).'</h2>
             <ul class="timeline">'; 
@@ -164,7 +167,7 @@ class View {
                     <em>'.$item['time'].'</em>
                     '.sprintf(_('%s by %s in %s'), '<a href="'.htmlspecialchars($item['link']).'" style="font-weight: bold;color: #000;">'.htmlspecialchars($item['title']).'</a>',
                                                    $nick,
-                                                   '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$this->types[$item['type']].'</a>').
+                                                   '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>').
                     '<br /><span style="color: #8e8e8e;font-style: italic;">'.htmlspecialchars($item['text']).'</span>
                     </li>';
                 }

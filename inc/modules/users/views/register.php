@@ -84,7 +84,7 @@ class View {
             if (!$this->form_error)
                 $this->form_step = 1;
         }
-        elseif (count($_POST) == 10)
+        elseif (count($_POST) == 11)
         {
             $this->form_step = 1;        
             
@@ -97,6 +97,11 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
+            $this->form_notif = $this->ct_db->cleanentry($_POST['notif'], TRUE);
+
+            // Check if notif is correct
+            if (!in_array($this->form_notif, array('jabber', 'mail', 'none')))
+                exit('Error.');
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
@@ -259,6 +264,20 @@ class View {
             if (!empty($this->form_website))
                 $this->maincontent .= htmlspecialchars($this->form_website);
             $this->maincontent .= '" />
+            <br /><br /><strong>'._('Notification:').'</strong><br />
+            <select name="notif" style="width:250px;">';
+
+            $notifs = array('jabber' => _('Send via Jabber'),
+                            'mail' => _('Send via mail'),
+                            'none' => _('Do not send')
+                           );
+
+            foreach ($notifs as $key => $value)
+                $this->maincontent .= '<option value='.$key.' '.( ($key == $this->form_notif) ?
+                                      'selected="selected"' :
+                                      '' ).'>'.$value.'</option>';
+
+            $this->maincontent .= '</select>
             </p></div>
             <div style="position: relative;width: 250px;"><h3>'._('Account information').'</h3><p><strong>'._('Nickname:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="';

@@ -46,8 +46,13 @@ class JabberMenu {
             <li '.( ($this->page[2] == 'default') ? 'class="current" style="background-image: url(\'public/images/icons/apps/im-jabber.png\');"' : '' ).'>
             <a href="jabber/default/nbuser:desc">'._('Chat rooms list').'</a></li>
 
-            <li '.( ($this->page[2] == 'fortunes') ? 'class="current" style="background-image: url(\'public/images/icons/stock/emoticons/stock_smiley-25.png\');"' : '' ).'>
-            <a href="jabber/fortunes">'._('Fortunes').'</a></li>
+            <li '.( ($this->page[2] == 'fortunes') ? 'class="current" style="background-image: url(\'public/images/icons/stock/image/stock_draw-callouts.png\');"' : '' ).'>
+            <a href="jabber/fortunes">'._('Fortunes').'</a>
+            <ul class="submenu">
+              <li><a href="jabber/fortunes">'._('Latest fortunes').'</a></li>
+              <li><a href="jabber/fortunes/top">'._('Top').'</a></li>
+              <li><a href="jabber/fortunes/add"><strong>'._('Add a fortune').'</strong></a></li>
+            </ul></li>
 
             </ul><div style="margin-bottom: 3.0em;">&nbsp;</div>';
     }

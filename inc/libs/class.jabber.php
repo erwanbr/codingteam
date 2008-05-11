@@ -1842,7 +1842,7 @@ class JabberPHP
 
 
 
-class MakeXML extends Jabber
+class MakeXML extends JabberPHP
 {
 	var $nodes;
 

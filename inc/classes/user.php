@@ -50,8 +50,39 @@ class User {
         return count($this->db->select('users', FALSE));
     }
 
+
+    /**
+     * Add an user
+     *
+     * @param $nickname
+     *   Nickname of the user.
+     * @param $password
+     *   Password of the user.
+     * @param $surname
+     *   Surname of the user.
+     * @param $name
+     *   Name of the user.
+     * @param $mail
+     *   Mail of the user.
+     * @param $jabberid
+     *   Jabber ID of the user.
+     * @param $website
+     *   Website URL of the user.
+     * @param $avatar
+     *   Avatar of the user.
+     * @param $level
+     *   Level of the user.
+     * @param $hash
+     *   Unique hash of the user.
+     * @param $lang
+     *   Speaking-language of the user.
+     * @param $notif
+     *   'jabber', 'mail' or 'none' for notification
+     * @return
+     *   The identifier of the new member.
+     */
     function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar,
-    $level, $hash, $lang)
+                     $level, $hash, $lang)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
                                                 'password' => sha1($password),
@@ -64,10 +95,22 @@ class User {
                                                 'avatar' => $avatar,
                                                 'level' => $level,
                                                 'keyid' => $hash,
-                                                'lang' => $lang
+                                                'lang' => $lang,
+                                                'notif' => $notif
                                                ));
     }
 
+
+    /**
+     * Load an user
+     *
+     * @param $value
+     *   One value that can identify the user (id, nickname or hash).
+     * @param $where
+     *   Database field that corresponds with value.
+     * @return
+     *   A boolean (TRUE if the user is loaded).
+     */
     function load($id, $where)
     {
         if (isset($this->loaded))
@@ -89,6 +132,7 @@ class User {
                 $this->avatar = $user['avatar'];
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
+                $this->notif = $user['notif'];
 
                 $this->password = $user['password'];
                 $this->keyid = $user['keyid'];
@@ -267,6 +311,18 @@ class User {
     {
         $this->updateField('keyid', $keyid);
         $this->keyid = $keyid;
+    }
+
+    function getNotif()
+    {
+        if ($this->loaded)
+            return $this->notif;
+    }
+
+    function setNotif($notif)
+    {
+        $this->updateField('notif', $notif);
+        $this->notif = $notif;
     }
 }
 ?>

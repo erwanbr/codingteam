@@ -26,7 +26,7 @@ class Timeline {
         $this->ct_db = $db;
     }
 
-    function getTimeline($projectid)
+    function getTimeline($projectid, $_feed_=FALSE)
     {
         $project = getClass('projects.projects', $this->ct_db);
         $projects = $project->load($projectid);
@@ -82,12 +82,20 @@ class Timeline {
         }
 
         // Sort by date
+        global $is_feed;
+        $is_feed = $_feed_;
+
         function sort_timeline_by_date($a, $b)
         {
+            global $is_feed;
+
             if ($a[0] == $b[0])
                 return 0;
 
-            return ($a[0] < $b[0]) ? 1 : -1;
+            if ($is_feed)
+                return ($a[0] < $b[0]) ? -1 : 1;
+            else
+                return ($a[0] < $b[0]) ? 1 : -1;
         }
 
         usort($timeline, 'sort_timeline_by_date');
