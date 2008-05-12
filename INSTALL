@@ -106,6 +106,10 @@ for CodingTeam:
   INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
 
+  ('fenrir', 'xmlrpc-host', 'localhost', 'The host to contact the bot.'),
+  ('fenrir', 'xmlrpc-port', '8000', 'The port to contact the bot.'),
+  ('fenrir', 'xmlrpc-password', 'abcd', 'The password of the bot to fight spam.'),
+
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
   ('jabber', 'server', 'domain', 'The domain of the jabber server.'),

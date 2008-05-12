@@ -63,28 +63,24 @@ class Notification {
             // Send the notification via Jabber
             if ($type == 'jabber')
             {
-                // FIXME: this _SUCKS_, it's not a good idea and it's not designed to stay here
-                // A better way should be send a request to a bot, not via Jabber, who sends
-                // notifications via Jabber
-
                 $cfg = getClass('config', $this->db);
 
-                global $basedir;
-                require_once($basedir.'/inc/libs/class.jabber.php');
+                // Use the XML-RPC librairy to speak to the bot
+                require($basedir.'/inc/libs/xmlrpc/xmlrpc.inc');
 
-                $jab = new JabberPHP;
-                $jab->server = $cfg->get('jabber', 'server');
-                $jab->port = 5222;
-                $jab->username = $cfg->get('jabber', 'username');
-                $jab->password = $cfg->get('jabber', 'password');
-                $jab->resource = 'NOTIFBOT-'.time();
+                // Start a client connection
+                $host = $cfg->get('fenrir', 'xmlrpc-host').':'.$cfg->get('fenrir', 'xmlrpc-port');
+                $client = new xmlrpc_client($host);
+                $message = new xmlrpcmsg('send', array(new xmlrpcval(_('CodingTeam notification'), 'string'),
+                                                       new xmlrpcval($text, 'string'),
+                                                       new xmlrpcval($user->getJid(), 'string'),
+                                                       new xmlrpcval($cfg->get('fenrir', 'xmlrpc-password'), 'string')
+                                                      ));
 
-                $jab->Connect();
-                $jab->SendAuth();
-
-                $jab->SendMessage($user->getJid(), 'chat', NULL, array('body' => $text));
-
-                $jab->Disconnect();
+                // Send the notification
+                $resp = $client->send($message);
+                if (!$resp->faultCode())
+                    return TRUE;
             }
             // Send the notification via mail
             elseif ($type == 'mail')

@@ -50,6 +50,10 @@ Using these libraries:
  License: GNU General Public License, version 2 or higher
  Description: MUCkl is a web based groupchat application.
 
+ * XML-RPC for PHP 2.2.1            http://phpxmlrpc.sourceforge.net/
+ License: BSD License
+ Description: A PHP implementation of the XML-RPC web RPC protocol.
+
  *****************************
    TRANSLATION
  *****************************
