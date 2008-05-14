@@ -19,39 +19,54 @@
 #
 # ***** END LICENSE BLOCK *****
 
+// Handle args
 if (empty($argv[1]) || empty($argv[2]))
     exit('Error.'); 
 
-$basedir = dirname(__FILE__).'/../../public/svn/';
+// Find were we are
+$base = dirname(__FILE__);
+$whereis = '/scripts/miscellaneous';
+$length = -mb_strlen($whereis);
 
-$var = explode('/', $argv[1]);
-$project = $var[ count($var) - 1 ];
-
-$number = $argv[2];
-
-$global_line = $project.'/'.$number."\n";
-
-if (is_file($basedir.'commits.log'))
+if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 {
-    $file = fopen($basedir.'commits.log', 'r');
-    $i = 0;        
-    while (!feof($file))
+    // Set the CodingTeam basedir
+    $basedir = mb_substr($base, 0, $length);
+
+    // Treatment for args
+    $var = explode('/', $argv[1]);
+    $project = $var[ count($var) - 1 ];
+
+    $number = $argv[2];
+
+    // The line to write in the commits log
+    $global_line = $project.'/'.$number."\n";
+
+    // Commits log
+    $svnlog = $basedir.'/public/svn/commits.log';
+    if (is_file($svnlog))
     {
-        $line = fgets($file, 1024);
-
-        if (!empty($line) && $i < 4)
+        $file = fopen($svnlog, 'r');
+        $i = 0;        
+        while (!feof($file))
         {
-            $global_line .= $line."\n";
+            $line = fgets($file, 1024);
+
+            if (!empty($line) && $i < 4)
+            {
+                $global_line .= $line."\n";
+            }
+
+            $i ++;
         }
-
-        $i ++;
+        fclose($file);
     }
-    fclose($file);
+
+    // Write this commit to the log
+    file_put_contents($svnlog, $global_line);
+
+    // Delete cache for subversion browser
+    require($basedir.'/inc/globalFunctions.php');
+    deleteCacheVersion('/project/'.$project.'/svn', TRUE);
 }
-
-// Write this commit to the log
-file_put_contents($basedir.'commits.log', $global_line);
-
-// Delete cache for subversion browser
-deleteCacheVersion('/project/'.$project.'/svn', TRUE);
 ?>

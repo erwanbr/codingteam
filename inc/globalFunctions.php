@@ -153,8 +153,12 @@ function getClass($class, $arg=FALSE)
         $base = TRUE;
 
     global $basedir;
+
+    // This class is from the core of CodingTeam
     if ($base)
         $file = $basedir.'/inc/classes/'.$class.'.php';
+
+    // This class is a model of a module
     else
     {
         $grep = explode('.', $class);
