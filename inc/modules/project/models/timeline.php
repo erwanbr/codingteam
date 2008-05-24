@@ -42,8 +42,8 @@ class Timeline {
 
         $feeds = array('atom/project/'.$dbname.'/download' => 'download',
                        'atom/project/'.$dbname.'/bugs'     => 'bugs',
-                       'atom/project/'.$dbname.'/news'    => 'news',
-                       'atom/project/'.$dbname.'/doc'    => 'doc'
+                       'atom/project/'.$dbname.'/news'     => 'news',
+                       'atom/project/'.$dbname.'/doc'      => 'doc'
                       );
 
         // Fetch all feeds
@@ -79,6 +79,85 @@ class Timeline {
 
                 }
             }
+        }
+
+        // Add bugs log to the timeline
+        $bugs = getClass('project.bugs', $this->ct_db);
+        $bugs_log = $bugs->timelineGetLog($projectid);
+
+        // Arrays
+        $type = array('bugreport' => _('Bug report'),
+                      'featurerequest' => _('Feature request')
+                     );
+        $status = array('unconfirmed' => _('Unconfirmed'),
+                        'confirmed' => _('Confirmed'),
+                        'working' => _('Working'),
+                        'needinformations' => _('Need informations'),
+                        'needcontributors' => _('Need contributors'),
+                        'needtests' => _('Need tests'),
+                        'resolved' => _('Resolved'),
+                        'rejected' => _('Rejected')
+                       );
+        $priority = array('blocker' => _('Blocker'),
+                          'critical' => _('Critical'),
+                          'major' => _('Major'),
+                          'normal' => _('Normal'),
+                          'minor' => _('Minor'),
+                          'trivial' => _('Trivial')
+                         );
+
+        foreach ($bugs_log as $bug)
+        {
+            $global_date = explode(' ', $bug['datetime']);
+            if (!isset($timeline[$global_date[0]]))
+                $timeline[$global_date[0]] = array($global_date[0]);
+
+            $user = getUser($bug['authorid'], $this->ct_db);
+            $author = htmlspecialchars($user->getNickname());
+
+            $editlist = '';
+            if ($bug['type'] != '!nochange!')
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('type changed to %s'), $type[$bug['type']]);
+
+            if ($bug['priority'] != '!nochange!')
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('priority changed to %s'), $priority[$bug['priority']]);
+
+            if ($bug['status'] != '!nochange!')
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('status changed to %s'), $status[$bug['status']]);
+
+            if ($bug['version'] != '!nochange!')
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('version changed to %s'), $bug['version']);
+
+            if ($bug['assignedid'] != 0)
+            {
+                $user = getUser($bug['assignedid'], $this->ct_db);
+                $nick = htmlspecialchars($user->getNickname());
+
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('assign to %s'), $nick);
+            }
+
+            if ($bug['attachement'] != 0)
+            {
+                $attach = $bugs->getAttachementById($bug['attachement']);
+
+                if (!empty($attach['file']))
+                    $type = _('file');
+                else
+                    $type = _('paste');
+
+                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('attached a %s'), $type);
+            }
+
+            if ($bug['answer'] != 0)
+                $editlist .= ((!empty($editlist)) ? ', ' : '')._('added an answer');
+
+            array_push($timeline[$global_date[0]], array('title'  => sprintf(_('Changes on #%s'), $bug['bugid']),
+                                                         'time'   => $global_date[1],
+                                                         'link'   => 'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
+                                                         'author' => $author,
+                                                         'text'   => map_str($editlist, 50),
+                                                         'type'   => 'bugs'
+                                                         ));
         }
 
         // Sort by date

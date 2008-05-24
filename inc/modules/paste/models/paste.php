@@ -192,9 +192,7 @@ class Paste {
                 if (file_exists($basedir.'/inc/libs/geshi/'.$this->language.'.php'))
                 {
                     $geshi = new GeSHi($this->source, $this->language);
-                    $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                    $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
-                    $geshi->set_tab_width(4);
+                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
                     $code = $geshi->parse_code();
                 }
                 else

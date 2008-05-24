@@ -117,7 +117,7 @@ class Template {
         $forge->appendChild($xml->createElement('apiversion', 0.1));
 
         // Append the results sended by the module
-        $project = $xml->createElement('project');
+        $project = $xml->createElement($this->page[2]);
 
         foreach ($openforge_array as $key => $value)
         {
@@ -388,6 +388,9 @@ class Template {
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
                 $a ++;
+
+        if (isset($_POST['nickname']) && isset($_POST['password']))
+            $a ++;
 
         if (!$this->ct_session->isLogged($this->ct_db) && $a == 0)
         {

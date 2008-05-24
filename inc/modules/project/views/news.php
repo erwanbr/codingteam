@@ -97,7 +97,7 @@ class View {
             else
                 $this->error->displayError(_('You have to be logged.'), 0);
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
+        elseif (!empty($this->page[4]) && in_array($this->page[4], array('delete', 'show')) && !empty($this->page[5]))
         {
             $arr = explode('-', $this->page[5]);
 
@@ -141,6 +141,19 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
+
+        // Delete a news
+        if (isset($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5]))
+        { 
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    $this->project_news->delete();
+                }
+
+            global $baseurl;
+            Header('Location: '.$baseurl.'project/'.$this->dbname.'/news');
+        }
     }
 
     function showFeed()
@@ -198,17 +211,17 @@ class View {
                         $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                         $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
-                        $search = array('@[éèêëÊË]@i',
-                                        '@[àâäÂÄ]@i',
-                                        '@[îïÎÏ]@i',
-                                        '@[ûùüÛÜ]@i',
-                                        '@[ôöÔÖ]@i',
+                        $search = array('@[éèêë]@i',
+                                        '@[àâä]@i',
+                                        '@[îï]@i',
+                                        '@[ûùü]@i',
+                                        '@[ôö]@i',
                                         '@[ç]@i',
                                         '@[ ]@i',
                                         '@[^a-zA-Z0-9_]@'
                                        );
                         $replace = array('e', 'a', 'i', 'u', 'o', 'c', '_', '');
-                        $link = preg_replace($search, $replace, $this->form_title);
+                        $link = strtolower(preg_replace($search, $replace, mb_strtoupper($this->form_title)));
 
                         if (isset($_POST['edit']))
                         {
@@ -308,14 +321,15 @@ class View {
             $nick = htmlspecialchars($user->getNickname());
 
             $this->maincontent .= $textview->prepare($this->news_text, $this->allow_nl2br).
-            '<div style="text-align: right;margin-top: 10px;border-top: 1px #8e8e8e solid;margin-bottom: 10px;">';
+            '<div style="text-align: right;margin-top: 10px;border-top: 1px #ccc solid;margin-bottom: 10px;color: #8e8e8e;font-style: italic;">';
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'._('Edit').'</a> - ';
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/delete/'.$this->news_id.'-'.$this->news_link.'">'._('Delete').'</a> -
+                    <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'._('Edit').'</a> - ';
 
             $this->maincontent .= sprintf(_('Written by %s on %s'), '<a href="users/show/'.$nick.'">'.$nick.'</a>', i18nDate($this->news_datetime, $this->lang)).'
-            - '.sprintf(_('%s seens'), $this->news_nbseen).'</div>';
+            - <strong>'.sprintf(_('%s seens'), $this->news_nbseen).'</strong></div>';
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
@@ -352,16 +366,7 @@ class View {
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.$textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'</div>
-                <div style="font-style: italic;margin-bottom: 20px;">';
-
-                if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<a href="project/'.$this->dbname.'/news/edit/'.$news_list[1][$i]['id'].'-'.htmlspecialchars($news_list[1][$i]['link']).'">'._('Edit').'</a> - ';
-
-                $this->maincontent .= sprintf(_('Written by %s on %s'), '<a href="users/show/'.$nick.'">'.$nick.'</a>', i18nDate($news_list[1][$i]['datetime'], $this->lang)).'
-                - '.sprintf(_('%s seens'), $news_list[1][$i]['nbseen']).'</div>';
-          
+                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.$textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'</div>';
             }
 
             $this->maincontent .= '<table style="width: 100%;"><tfoot>

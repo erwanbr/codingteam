@@ -79,6 +79,12 @@ class News {
         }
     }
 
+    function delete()
+    {
+        if (isset($this->id))
+            $this->ct_db->delete('projects_news', array('id' => $this->id));
+    }
+
     function updateField($field, $value)
     {
         if (isset($this->id))

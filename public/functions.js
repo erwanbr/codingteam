@@ -60,4 +60,4 @@ function insert_in_textarea(txt)
     document.write('<a onclick="insert_in_textarea(\' :P\');" title=":P"> \
                     <img src="/public/images/icons/stock/emoticons/stock_smiley-10.png" class="javascriptbutton" alt=":P" /></a>');
     document.write('<a onclick="insert_in_textarea(\' 8)\');" title="8)"> \
-                    <img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" class="javascriptbutton" alt="8)" /></a>');
+                    <img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" class="javascriptbutton" alt="8)" /></a><br />');

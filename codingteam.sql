@@ -133,9 +133,7 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_answers` (
   `paste` int(11) NOT NULL,
   `datetime` datetime NOT NULL,
   `authorid` int(11) NOT NULL,
-  PRIMARY KEY  (`id`),
-  UNIQUE KEY `file` (`file`),
-  UNIQUE KEY `paste` (`paste`)
+  PRIMARY KEY  (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
@@ -144,13 +142,16 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_answers` (
 
 CREATE TABLE IF NOT EXISTS `projects_bugs_log` (
   `bugid` int(11) NOT NULL,
+  `projectid` int(11) NOT NULL,
   `authorid` int(11) NOT NULL,
   `datetime` datetime NOT NULL,
   `version` varchar(15) collate utf8_bin NOT NULL,
   `priority` enum('!nochange!','blocker','critical','major','normal','minor','trivial') collate utf8_bin NOT NULL,
   `type` enum('!nochange!','bugreport','featurerequest') collate utf8_bin NOT NULL,
   `status` enum('!nochange!','unconfirmed','confirmed','working','needinformations','needcontributors','needtests','resolved','rejected') collate utf8_bin NOT NULL,
-  `assignedid` int(11) NOT NULL
+  `assignedid` int(11) NOT NULL default '0',
+  `attachement` int(11) NOT NULL default '0',
+  `answer` int(11) NOT NULL default '0'
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --

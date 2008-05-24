@@ -146,43 +146,6 @@ class View {
 
     function treatForms()
     {
-        if (!empty($_FILES))
-        {
-            global $basedir;
-            $modules_dir = $basedir.'/inc/modules/';
-            $tmp_file = $_FILES['pluginfile']['tmp_name'];
-
-            if(!is_uploaded_file($tmp_file))
-                $this->form_error = _('File not found.');
-
-            if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['modulefile']['name']))
-                exit('Error: Unidentified error occurred.');
-
-            if ($_FILES['modulefile']['type'] == 'application/x-zip')
-                exit('Error: Unidentified error occurred.');
-
-            $filename = strtolower($_FILES['modulefile']['name']);
-
-            if(!move_uploaded_file($tmp_file, $modules_dir.$filename))
-                $this->error->displayError(_('Error when trying to upload file.'), 0);
-
-            if (mime_content_type($modules_dir.$filename) != 'application/x-zip')
-            {
-                unlink($modules_dir.$filename);
-                exit('Error: Unidentified error occurred.');
-            }
-
-            $zip = new ZipArchive;
-            if ($zip->open($modules_dir.$filename))
-            {
-                $zip->extractTo($modules_dir);
-                $zip->close();
-                unlink($modules_dir.$filename);
-
-                global $baseurl;
-                Header('Location: '.$baseurl.'admin/admin/modules');
-            }
-        }
     }
 
     function showPage()
@@ -310,20 +273,6 @@ class View {
 
             $this->maincontent .= '</tbody>
             </table>';
-
-
-
-            $this->maincontent .= '<div style="border-top: 1px #8e8e8e solid;background: #f4f4f4;padding: 5px;">
-            <strong>'._('Upload a module:').'</strong><br />
-              <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                <p>
-                  <em>'._('Select the *.zip file of the module you want to install (the compressed file must content a directory).').'</em><br />
-                    <input type="file" name="modulefile" style="margin-right: 30px;" />
-                    <input type="submit" class="submit" value="'._('Install').'" />
-                </p>
-              </form>
-            </div>';
-
         }
 
         return $this->maincontent;

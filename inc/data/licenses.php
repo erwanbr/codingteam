@@ -18,6 +18,16 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the list of all authorized license on the forge
+ *
+ * You can add, delete or edit all these licenses. Feel fre to edit this
+ * list if you want to edit the license's panel on your forge.
+ * If you are searching for free (as in freedom) licenses, you can see
+ * this page: http://en.wikipedia.org/wiki/Comparison_of_free_software_licences
+ */
+
 $licenses['afl'] = 'Academic Free License';
 $licenses['al20'] = 'Apache License 2.0';
 $licenses['asl'] = 'Apache Software License';
@@ -27,8 +37,8 @@ $licenses['cpl'] = 'Common Public License';
 $licenses['cecill'] = 'CeCILL';
 $licenses['efl2'] = 'Eiffel Forum License 2.0';
 $licenses['epl'] = 'Eclipse Public License';
-$licenses['gnugpl'] = 'GNU General Public License';
 $licenses['gnuagpl'] = 'GNU Affero General Public License';
+$licenses['gnugpl'] = 'GNU General Public License';
 $licenses['gnulgpl'] = 'GNU Lesser General Public License';
 $licenses['ibmpl'] = 'IBM Public License';
 $licenses['iosl'] = 'Intel Open Source License';

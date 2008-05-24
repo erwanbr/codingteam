@@ -203,6 +203,21 @@ class View {
                     $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
                 }
 
+                if ($log_list[$i]['attachement'] != 0)
+                {
+                    $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
+
+                    if (!empty($attach['file']))
+                        $type = _('file');
+                    else
+                        $type = _('paste');
+
+                    $editlist .= '<br />'.sprintf(_('Attached a %s'), $type);
+                }
+
+                if ($log_list[$i]['answer'] != 0)
+                    $editlist .= '<br />'._('Added an answer');
+
                 $feed_array['threads'][$i]['title'] = sprintf(_('Change %s by %s'), i18nDate($date, $this->lang), $nick);
                 $feed_array['threads'][$i]['pubDate'] = $date;
                 $feed_array['threads'][$i]['guid'] = $date.'-log';
@@ -270,13 +285,35 @@ class View {
                     $paste = '';
                 }
 
-                $this->project_bugs->addAttachements(array('bugid' => $this->bugid,
-                                                           'type' => $this->type,
-                                                           'file' => $filename,
-                                                           'paste' => $paste,
-                                                           'datetime' => date('Y-m-d H:i:s'),
-                                                           'authorid' => $_SESSION['id']
-                                                          ));
+                $file = $this->project_bugs->addAttachements(array('bugid' => $this->bugid,
+                                                                   'type' => $this->type,
+                                                                   'file' => $filename,
+                                                                   'paste' => $paste,
+                                                                   'datetime' => date('Y-m-d H:i:s'),
+                                                                   'authorid' => $_SESSION['id']
+                                                                  ));
+
+                // Add the attachement to the log
+                $edited_values = array();
+                array_push($edited_values, array('bugid' => $this->bugid));
+                array_push($edited_values, array('projectid' => $this->id));
+                array_push($edited_values, array('authorid' => $_SESSION['id']));
+                array_push($edited_values, array('datetime' => date('Y-m-d H:i:s')));
+
+                array_push($edited_values, array('version' => '!nochange!'));
+                array_push($edited_values, array('priority' => '!nochange!'));
+                array_push($edited_values, array('type' => '!nochange!'));
+                array_push($edited_values, array('status' => '!nochange!'));
+                array_push($edited_values, array('assignedid' => 0));
+                array_push($edited_values, array('answer' => 0));
+
+                array_push($edited_values, array('attachement' => $file));
+
+                foreach ($edited_values as $key)
+                    foreach ($key as $key => $value)
+                        $logentry[$key] = $value;
+
+                $this->project_bugs->addLog($logentry);
 
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
 
@@ -308,6 +345,28 @@ class View {
                                                                        'datetime' => date('Y-m-d H:i:s')
                                                                       ));
 
+                        // Add the answer to the log
+                        $edited_values = array();
+                        array_push($edited_values, array('bugid' => $this->bugid));
+                        array_push($edited_values, array('projectid' => $this->id));
+                        array_push($edited_values, array('authorid' => $_SESSION['id']));
+                        array_push($edited_values, array('datetime' => date('Y-m-d H:i:s')));
+
+                        array_push($edited_values, array('version' => '!nochange!'));
+                        array_push($edited_values, array('priority' => '!nochange!'));
+                        array_push($edited_values, array('type' => '!nochange!'));
+                        array_push($edited_values, array('status' => '!nochange!'));
+                        array_push($edited_values, array('assignedid' => 0));
+                        array_push($edited_values, array('attachement' => 0));
+
+                        array_push($edited_values, array('answer' => $lastid));
+
+                        foreach ($edited_values as $key)
+                            foreach ($key as $key => $value)
+                                $logentry[$key] = $value;
+
+                        $this->project_bugs->addLog($logentry);
+
                         deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
 
                         global $baseurl;
@@ -324,6 +383,7 @@ class View {
                     {
                         $edited_values = array();
                         array_push($edited_values, array('bugid' => $this->bugid));
+                        array_push($edited_values, array('projectid' => $this->id));
                         array_push($edited_values, array('authorid' => $_SESSION['id']));
                         array_push($edited_values, array('datetime' => date('Y-m-d H:i:s')));
                         $nb_edit = 0;
@@ -609,6 +669,21 @@ class View {
                         $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
                     }
 
+                    if ($log_list[$i]['attachement'] != 0)
+                    {
+                        $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
+
+                        if (!empty($attach['file']))
+                            $type = _('file');
+                        else
+                            $type = _('paste');
+
+                        $editlist .= '<br />'.sprintf(_('Attached a %s'), $type);
+                    }
+
+                    if ($log_list[$i]['answer'] != 0)
+                        $editlist .= '<br />'._('Added an answer');
+
                     $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.sprintf(_('%s - update by %s %s'), '<em>'.i18nDate($date, $this->lang).'</em>', '<a href="users/show/'.$nick_.'">'.$nick_.'</a>', $editlist).'</span></li>';
                     $i ++;
                 }
@@ -850,7 +925,7 @@ class View {
                         else
                             $value = '';
 
-                        $this->maincontent .= $textview->loadView($value).
+                        $this->maincontent .= $textview->loadView($value, TRUE).
                         '<br /><br />
                         <input class="submit" type="submit" value="'._('Send!').'" />
                         </p>
@@ -898,9 +973,9 @@ class View {
 
                 <strong>'._('Describe the bug:').'</strong><br />';
                 if (!empty($this->form_text))
-                    $this->maincontent .= $textview->loadView($this->form_text);
+                    $this->maincontent .= $textview->loadView($this->form_text, TRUE);
                 else
-                    $this->maincontent .= $textview->loadView('');
+                    $this->maincontent .= $textview->loadView('', TRUE);
                 $this->maincontent .= '<br />
 
                 <input class="submit" type="submit" value="'._('Report this bug!').'" style="margin-top: 20px;" />
@@ -974,7 +1049,7 @@ class View {
 
             <table style="width: 100%;">
             <thead><tr>
-              <th style="width: 10%;"';
+              <th style="width: 5%;"';
             if ($orderby == 'id')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
@@ -987,7 +1062,7 @@ class View {
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/id:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('ID').'</th>
-              <th style="width: 35%;"';
+              <th';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
@@ -1159,8 +1234,8 @@ class View {
 
             <table style="width: 100%;">
             <thead><tr>
-              <th style="width: 10%;">'._('ID').'</th>
-              <th style="width: 35%;">'._('Name').'</th>
+              <th style="width: 2%;">'._('ID').'</th>
+              <th>'._('Name').'</th>
               <th style="width: 20%;">'._('Status').'</th>
               <th style="width: 20%;">'._('Type').'</th>
               <th style="width: 15%;">'._('Version').'</th>

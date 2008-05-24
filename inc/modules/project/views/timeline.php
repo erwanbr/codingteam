@@ -129,7 +129,6 @@ class View {
     function showPage()
     {
         $this->maincontent .= '<h1>'._('Timeline').'</h1>
-        '._('This page show all recent events like bugs reports, downloads files, documentation pages, or news for the whole project.').'
 
         <div class="feed" style="background-image: url(\'public/images/feed.png\');">
         '.sprintf(

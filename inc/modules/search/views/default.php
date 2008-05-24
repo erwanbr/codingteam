@@ -139,29 +139,31 @@ class View {
             }
 
         // Show by project/version
-        $sql = '';
-        if (!empty($this->project))
+        if ($this->in != 'projects')
         {
-            $prjclass = getClass('projects.projects', $this->ct_db);
-            if ($prjclass->load($this->project, 'dbname'))
-                $sql = 'AND `projectid` = "'.$prjclass->getId().'" ';
-        }
-
-        if (!empty($this->version))
-        {
-            $prjclass = getClass('projects.projects', $this->ct_db);
-            if ($prjclass->load($this->project, 'dbname'))
+            $sql = '';
+            if (!empty($this->project))
             {
-                $vrnclass = getClass('project.versions', $this->ct_db);
-                if ($vrnclass->versionExist($prjclass->getId(), $this->version))
-                    $sql = 'AND `version` = "'.$this->version.'" ';
+                $prjclass = getClass('projects.projects', $this->ct_db);
+                if ($prjclass->load($this->project, 'dbname'))
+                    $sql = 'AND `projectid` = "'.$prjclass->getId().'" ';
+            }
+
+            if (!empty($this->version))
+            {
+                $prjclass = getClass('projects.projects', $this->ct_db);
+                if ($prjclass->load($this->project, 'dbname'))
+                {
+                    $vrnclass = getClass('project.versions', $this->ct_db);
+                    if ($vrnclass->versionExist($prjclass->getId(), $this->version))
+                        $sql = 'AND `version` = "'.$this->version.'" ';
+                }
             }
         }
 
         if (!empty($this->keyword))
         {
             $this->search_results = $this->ct_db->like($rules['db-table'], $where, '*', $sql, 'OR');
-            print_r($this->search_results);
         }
 
         // Show the real nickname to user
@@ -243,6 +245,28 @@ class View {
         </form>
         <h2>'._('Results').'</h2>';
 
+        global $baseurl;
+        foreach ($this->search_results as $result)
+        {
+            // Project
+            if (isset($result['text']) && isset($result['name']) && isset($result['dbname']))
+                $this->maincontent .= '<a href="project/'.htmlspecialchars($result['dbname']).'" style="font-size: 1.2em;color: #0000FF;">'.
+                                      htmlspecialchars($result['name']).'</a><br /><span style="padding-left: 5px;">'.map_str(htmlspecialchars($result['text']), 200).
+                                      '</span><br />
+                                      <a href="project/'.htmlspecialchars($result['dbname']).'" style="color: #228B22;">'.$baseurl.'project/'.htmlspecialchars($result['dbname']).'</a>
+                                      <br /><br />';
+
+
+            // Project - Forum
+            if (isset($result['title']) && isset($result['text']) && isset($result['id']))
+                $this->maincontent .= '<a href="project/'.htmlspecialchars($result['dbname']).'" style="font-size: 1.2em;color: #0000FF;">'.
+                                      htmlspecialchars($result['title']).'</a><br /><span style="padding-left: 5px;">'.map_str(htmlspecialchars($result['text']), 200).
+                                      '</span><br />
+                                      <a href="project/'.htmlspecialchars($result['dbname']).'" style="color: #228B22;">'.$baseurl.'project/'.htmlspecialchars($result['dbname']).'</a>
+                                      <br /><br />';
+
+
+        }
 
         return $this->maincontent;
     }

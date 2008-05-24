@@ -27,6 +27,21 @@ class Bugs {
         $this->ct_db = $db;
     }
 
+    function timelineGetLog($projectid)
+    {
+        return $this->ct_db->select('projects_bugs_log', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT 5');
+    }
+
+    function getAttachementById($id)
+    {
+        return $this->ct_db->select('projects_bugs_attachements', array('id' => $id), '*', 'LIMIT 1');
+    }
+
+    function getAnswerById($id)
+    {
+        return $this->ct_db->select('projects_bugs_answers', array('id' => $id), '*', 'LIMIT 1');
+    }
+
     function addBug($projectid, $array)
     {
         return $this->ct_db->insert('projects_bugs', array('projectid' => $projectid,

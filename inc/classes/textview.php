@@ -40,10 +40,12 @@ class Textview {
      * Generate a pretty textarea with optional Javascript content.
      * @param $value
      *   The content of the textarea.
+     * @param $serious (optional)
+     *   If TRUE, don't show the toolbar
      * @return
      *   The pretty textarea.
      */
-    function loadView ($value)
+    function loadView ($value, $serious=FALSE)
     {
         $this->value = $value;
         $this->id = 'text';
@@ -54,9 +56,9 @@ class Textview {
 
         // Require functions.js
         // If Javascript is disabled, this functions are not shown to the user
-        $view = "<script type='text/javascript' src='public/functions.js'></script>
+        $view = (( !$serious ) ? "<script type='text/javascript' src='public/functions.js'></script>" : '' ). "
                  <script type='text/javascript'>
-                    document.write('<br />"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
+                    document.write('"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
         foreach ($language as $key_ => $value_)
             $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
         $view .= "</select>');
@@ -101,7 +103,7 @@ class Textview {
                 global $basedir;
                 require($basedir.'/inc/data/language.php');
                 require_once($basedir.'/inc/libs/geshi.php');
-        
+
                 if (!empty($code[2]))
                 {
                     $lang = $code[1];
@@ -109,25 +111,35 @@ class Textview {
         
                     // Colorize the code
                     if(array_key_exists($lang, $language) && file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
-                    {
                         $geshi = new GeSHi($txt, $lang);
-                        $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                        $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
-                        $geshi->set_tab_width(4);
-                        return '<div class="code">'.$geshi->parse_code().'</div>';
-                    }
                     else
-                        return 'Error.';
+                        $geshi = new GeSHi($code[1], 'text');
                 }
                 else
-                {
-                    // Colorize the code
                     $geshi = new GeSHi($code[1], 'text');
-                    $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                    $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
-                    $geshi->set_tab_width(4);
-                    return '<div class="code">'.$geshi->parse_code().'</div>';            
+
+                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
+                $_code = $geshi->parse_code();
+
+                $hash = mb_substr(generateUniqueID(FALSE), 0, 5);
+
+                $code_ = explode("\n", $_code);
+                $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;">';
+                $i = 1;
+                foreach ($code_ as $line)
+                {
+                    if ($i & 1)
+                        $color = '#F0FFFF';
+                    else
+                        $color = '#FFF0F5';
+
+                    $code .= '<tr id="'.$hash.'-line-'.$i.'"><td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#'.$hash.'-line-'.$i.'">'.$i.'</a></td><td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td></tr>';
+
+                    $i ++;
                 }
+                $code .= '</table>';
+
+                return $code;
             }
         }
 

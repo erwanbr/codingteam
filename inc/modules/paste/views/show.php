@@ -133,11 +133,30 @@ class View {
                 }
             }
 
+            $_code = $this->paste->getCode();
+            $code_ = explode("\n", $_code);
+            $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 20px;">';
+            $i = 1;
+            foreach ($code_ as $line)
+            {
+                if ($i & 1)
+                    $color = '#F0FFFF';
+                else
+                    $color = '#FFF0F5';
+
+                $code .= '<tr id="line-'.$i.'">
+                <td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;">
+                        <a href="'.getURLByTags($this->page).'#line-'.$i.'">'.$i.'</a></td>
+                <td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td>
+                </tr>';
+
+                $i ++;
+            }
+            $code .= '</table>';
+
             global $basedir;
             require($basedir.'/inc/data/language.php');
-            $this->maincontent .= '
-            <div class="code"><strong>'.$language[$this->paste->getLanguage()].'</strong>
-            <br />'.$this->paste->getCode().'</div>';
+            $this->maincontent .= $code;
         }
         else
             $this->maincontent .= _('Error: paste not found.');

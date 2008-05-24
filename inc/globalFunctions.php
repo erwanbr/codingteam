@@ -89,7 +89,7 @@ function generateUniqueID($ascii=TRUE)
  * @return
  *   An URL.
  */
-function getURLbyTags($tag)
+function getURLbyTags($tag=FALSE)
 {
     $ret = '';
     foreach ($tag as $key => $value)
@@ -197,9 +197,7 @@ function getClass($class, $arg=FALSE)
  */
 function getStaticPage($db, $page)
 {
-    global $basedir;
-    require($basedir.'/inc/classes/texts.php');
-    $texts = new Texts($db);
+    $texts = getClass('texts', $db);
     $txtval = $texts->get($page);
 
     if ($txtval)

@@ -33,9 +33,9 @@ class head_member {
 
     function treatForms()
     {
-        if (isset($_POST['nickname']) AND isset($_POST['password']))
+        if (isset($_POST['nickname']) && isset($_POST['password']))
         {
-            if (!is_scalar($_POST['nickname']) AND !is_scalar($_POST['password']))
+            if (!is_scalar($_POST['nickname']) && !is_scalar($_POST['password']))
                 exit('Error.');
         
             if (!$this->ct_session->isLogged())

@@ -47,6 +47,45 @@ class View {
                                );
     }
 
+    function showAPI()
+    {
+        $return = array();
+
+            $classadm = getClass('project.admins', $this->ct_db);
+            $classprj = getClass('projects.projects', $this->ct_db);
+
+        $user = getUser($this->nickname, $this->ct_db, 'nickname');
+        if ($user)
+        {
+            $nick = htmlspecialchars($user->getNickname());
+            $name = htmlspecialchars($user->getName());
+            $surname = htmlspecialchars($user->getSurname());
+            $date = $user->getDate();
+
+            $rfcdate = convertDate($date, 'datetime', 'rfc');
+            $epochdate = date('Y-m-d H:i:s', $timestamp);
+
+            $return['nickname'] = $nick;
+            $return['firstname'] = $name;
+            $return['lastname'] = $surname;
+
+            $return['date-rfc'] = $rfcdate;
+            $return['date'] = $date;
+            $return['date-epoch'] = $epochdate;
+
+            $projects = array();
+            foreach (array('projects', 'projects_admins') as $type)
+            {
+                $projects_ = $classadm->getAdmins($user->getId(), 'user', $type);
+                foreach ($projects_ as $project)
+                    array_push($projects, $project['dbname']); 
+            }
+            $return['projects'] = array('parent' => $projects);
+        }
+
+        return $return;
+    }
+
     function showFeed()
     {
     }

@@ -47,6 +47,7 @@ input, textarea, select {
 
 textarea, pre, pre span {
   font-family: "DejaVu Sans Mono", monospace;
+  font-size: 1.0em;
 }
 
 .submit {
