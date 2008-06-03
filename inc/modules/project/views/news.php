@@ -165,7 +165,7 @@ class View {
 
         $list = $this->project_news->getNews($this->id, 'LIMIT 5');
 
-        if ($list)
+        if (!empty($list[1]))
         {
             for ($i=0; $i<count($list); $i++)
             {
@@ -243,7 +243,8 @@ class View {
 
                         deleteCacheVersion('/index');
                         deleteCacheVersion('/project/'.$this->dbname.'/news');
-                        deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);    
+                        deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
     
                         global $baseurl;
                         Header('Location: '.$baseurl.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);

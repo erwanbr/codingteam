@@ -86,15 +86,20 @@ class View {
                 exit('Error.');
 
             if ($this->project_doc->load($this->id, $this->page_name))
+            {
+                $authorized = $this->project_doc->getIs_public();
+                if (!$authorized)
+                {
+                    if (!$this->ct_session->isLogged())
+                        $this->error->displayError(_('This page is not writable by everyone.'), 0);
+                    if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
+                        $this->error->displayError(_('This page is not writable by everyone.'), 0);
+                }
+
                 $this->page_content = $this->project_doc->getText();
+            }
             else
                 $this->page_content = _('This is a new page!');
-
-            if (!$this->ct_session->isLogged())
-                $this->error->displayError(_('This page is not writable by everyone.'), 0);
-
-            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
-                $this->error->displayError(_('This page is not writable by everyone.'), 0);
 
             $title = sprintf(_('Edit %s - Documentation - %s'), $this->page_name, $this->name);
         }
@@ -304,6 +309,7 @@ class View {
                     $this->form_previsualise = $this->form_text;
                 else
                 {
+
                     $this->project_doc->addPage($this->id, array('link' => $this->page_name,
                                                                  'text' => $this->form_text,
                                                                  'log' => $this->form_log,
@@ -318,6 +324,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
                     deleteCacheVersion('/project/'.$this->dbname.'/doc/log/'.$this->page_name);
                     deleteCacheVersion('/project/'.$this->dbname.'/doc');
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name);
@@ -333,6 +340,12 @@ class View {
 
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
+            if (!empty($this->page_content))
+                if ($this->project_doc->getAllownl2br())
+                    $allow = TRUE;
+                else
+                    $allow = FALSE;
+
             $this->maincontent .= '<h2>Edit '.$this->page_name.'</h2>
             <form action="'.getURLbyTags($this->page).'" method="post" id="form">';
 
@@ -341,7 +354,12 @@ class View {
 
             if (is_string($this->form_previsualise))
             {
-                $output = $textview->prepare($this->form_previsualise, TRUE, $this->dbname);
+                if (isset($_POST['allow_nl2br']))
+                    $allow_nl2br = TRUE;
+                else
+                    $allow_nl2br = FALSE;
+
+                $output = $textview->prepare($this->form_previsualise, $allow_nl2br, $this->dbname);
                 $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$output['content'].'</div>';
             }
 
@@ -350,7 +368,7 @@ class View {
             else
                 $value = htmlspecialchars($this->page_content);
 
-            $this->maincontent .= '<p><strong>'._('Page content:').'</strong><br />'.$textview->loadView($value).'<br />
+            $this->maincontent .= '<p><strong>'._('Page content:').'</strong><br />'.$textview->loadView($value, $allow).'<br />
             <br /><strong>'._('Log message:').'</strong><br />
             <input type="text" name="log" style="width: 300px;" value="';
 
@@ -502,7 +520,7 @@ class View {
             $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
 
             $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
-            <div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 19%;">
+            <div style="float: right;padding-left: 5px;margin-left: 5px;margin-bottom: 5px;padding-right: 5px;border-bottom: 1px #8e8e8e dashed;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 19%;">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
               <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
 
@@ -536,7 +554,8 @@ class View {
                 $this->maincontent .= '</ul>
                 </div>';
             }
-            $this->maincontent .= '</div>';
+            $this->maincontent .= '</div>
+            <div style="min-height: 100px;">';
 
             if (!$this->project_doc->isLatest())
                 $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
@@ -549,7 +568,8 @@ class View {
                 $this->maincontent .= '<br />
                 <textarea cols="100" rows="20" style="margin-top: 20px;width: 98%;">'.htmlspecialchars($this->project_doc->getText()).'</textarea>';
 
-            $this->maincontent .= '<div style="margin-top: 10px;border-top: 1px #ccc solid;">&nbsp;</div>
+            $this->maincontent .= '</div>
+            <div style="margin-top: 10px;border-top: 1px #ccc solid;">&nbsp;</div>
             <div class="feed" style="background-image: url(\'public/images/feed.png\');margin-bottom: 10px;">
             '.sprintf(
             _('This page feed: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',

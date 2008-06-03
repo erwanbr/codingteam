@@ -32,6 +32,11 @@ class Bugs {
         return $this->ct_db->select('projects_bugs_log', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT 5');
     }
 
+    function bugHasAttachement($id)
+    {
+        return count($this->ct_db->select('projects_bugs_attachements', array('bugid' => $id), '*', 'LIMIT 1'));
+    }
+
     function getAttachementById($id)
     {
         return $this->ct_db->select('projects_bugs_attachements', array('id' => $id), '*', 'LIMIT 1');

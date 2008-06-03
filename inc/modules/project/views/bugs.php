@@ -316,6 +316,7 @@ class View {
                 $this->project_bugs->addLog($logentry);
 
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -368,6 +369,7 @@ class View {
                         $this->project_bugs->addLog($logentry);
 
                         deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
                         global $baseurl;
                         Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
@@ -376,7 +378,7 @@ class View {
                 else
                     exit('Error.');
             }
-            elseif (count($_POST) == 5)
+            elseif (count($_POST) == 5 && !isset($_POST['name']) && !isset($_POST['text']))
             {
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -464,6 +466,7 @@ class View {
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version, TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version, TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
                             global $baseurl;
                             Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -509,6 +512,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/bugs');
                     deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$this->form_version, TRUE);
                     deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$lastid);
@@ -530,12 +534,12 @@ class View {
                                   'stable' => _('Stable'),
                                   'abandonned' => _('Abandonned')
                                  );
-        $colors = array('blocker' => 'EE9572',
-                        'critical' => 'FAEBD7',
-                        'major' => 'FFFACD',
-                        'normal' => 'AFEEEE',
-                        'minor' => 'E0FFFF',
-                        'trivial' => 'E0FFFF'
+        $colors = array('blocker' => 'CD2626',
+                        'critical' => 'FFA500',
+                        'major' => 'FFD700',
+                        'normal' => '0000CD',
+                        'minor' => '4169E1',
+                        'trivial' => '00BFFF'
                        );
         $explode = explode(':', $this->page[4]);
 
@@ -617,7 +621,7 @@ class View {
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$this->type[$bugtype].'</td>
 
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Priority:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;font-weight: bold;background: #'.$colors[$bugpriority].';">'.$this->priority[$bugpriority].'</td>
+                <td style="padding-left: 5px;width: 30%;color: #505050;font-weight: bold;color: #'.$colors[$bugpriority].';">'.$this->priority[$bugpriority].'</td>
               </tr>
               <tr>
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Status:').'</td>
@@ -925,7 +929,7 @@ class View {
                         else
                             $value = '';
 
-                        $this->maincontent .= $textview->loadView($value, TRUE).
+                        $this->maincontent .= $textview->loadView($value, TRUE, TRUE).
                         '<br /><br />
                         <input class="submit" type="submit" value="'._('Send!').'" />
                         </p>
@@ -973,9 +977,9 @@ class View {
 
                 <strong>'._('Describe the bug:').'</strong><br />';
                 if (!empty($this->form_text))
-                    $this->maincontent .= $textview->loadView($this->form_text, TRUE);
+                    $this->maincontent .= $textview->loadView($this->form_text, TRUE, TRUE);
                 else
-                    $this->maincontent .= $textview->loadView('', TRUE);
+                    $this->maincontent .= $textview->loadView('', TRUE, TRUE);
                 $this->maincontent .= '<br />
 
                 <input class="submit" type="submit" value="'._('Report this bug!').'" style="margin-top: 20px;" />
@@ -1037,16 +1041,6 @@ class View {
             $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'._('» Click here to report a bug on this project.').'</a></p>
             <h2>'.sprintf(_('Bugs in version %s'), $this->version).'</h2>
 
-            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 10px;width: 65%;margin-left: auto;margin-right: auto;">
-              <tr>';
-
-            foreach ($colors as $state => $color)
-                $this->maincontent .= '<td style="width: 0.7em;border: 1px #8e8e8e solid;background: #'.$color.';">&nbsp;</td>
-                                       <td style="background: #fff;padding-right: 20px;">'.$this->priority[$state].'</td>';
-
-            $this->maincontent .= '</tr>
-            </table>
-
             <table style="width: 100%;">
             <thead><tr>
               <th style="width: 5%;"';
@@ -1075,7 +1069,7 @@ class View {
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('Name').'</th>
-              <th style="width: 20%;"';
+              <th style="width: 10%;"';
             if ($orderby == 'priority')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
@@ -1088,21 +1082,8 @@ class View {
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/priority:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '._('Priority').'</th>
-              <th style="width: 20%;"';
-            if ($orderby == 'type')            
-                $this->maincontent .= ' class="current-th"';
-                $this->maincontent .= ' >
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
-            if ($showclosed)
-                $this->maincontent .= '/forceclosed';
-                $this->maincontent .= '/type:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-                <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
-            if ($showclosed)
-                $this->maincontent .= '/forceclosed';
-                $this->maincontent .= '/type:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('Type').'</th>
-              <th style="width: 15%;"';
-            if ($orderby == 'version')            
+              <th style="width: 10%;"';
+            if ($orderby == 'status')            
                 $this->maincontent .= ' class="current-th"';
                 $this->maincontent .= ' >
                 <a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
@@ -1118,7 +1099,7 @@ class View {
             <tbody>
             <tfoot>
             <tr>
-            <td colspan="4">';
+            <td colspan="3">';
             if (!$showclosed)
                 $totalbugs = $this->project_bugs->countReports($this->id, $this->version, 'AND `status` != \'resolved\' AND `status` != \'rejected\'');
             else
@@ -1167,44 +1148,74 @@ class View {
 
             for ($i=0; $i<count($bugs_list); $i++)
             {
+                if ($i & 1)
+                    $color = '#f0f0f0';
+                else
+                    $color = '#fff';
+
                 $id = $bugs_list[$i]['id'];
 
                 $this->maincontent .= '<tr>
-                <td';
-                if ($orderby == 'id')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
-                <td';
-                if ($orderby == 'name')            
-                    $this->maincontent .= ' class="current-td"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';"';
-                $this->maincontent .= ' ><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">';
+                <td style="background: '.$color.';" class="center" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
+                <td  style="background: '.$color.';padding: 5px;">';
+
+                // Show a little icon if it's a feature request
+                if ($bugs_list[$i]['type'] == 'featurerequest')
+                    $this->maincontent .= '<img src="public/images/request.png" title="'._('Feature request').'" alt="'._('Feature request').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if this bug has attachements
+                $has_attachements = $this->project_bugs->bugHasAttachement($bugs_list[$i]['id']);
+                if ($has_attachements)
+                    $this->maincontent .= '<img src="public/images/package.png" title="'._('Attachement').'" alt="'._('Attachement').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if it's a new bug report (unconfirmed)
+                if ($bugs_list[$i]['status'] == 'unconfirmed')
+                    $this->maincontent .= '<img src="public/images/li.png" title="'._('Unconfirmed').'" alt="'._('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
+                // Show a little icon if this bug is resolved
+                elseif ($bugs_list[$i]['status'] == 'resolved')
+                    $this->maincontent .= '<img src="public/images/valid.png" title="'._('Resolved and closed').'" alt="'._('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if it's a new bug report (unconfirmed)
+                if (in_array($bugs_list[$i]['priority'], array('blocker', 'critical')))
+                    $this->maincontent .= '<img src="public/images/important.png" title="'.$this->priority[$bugs_list[$i]['priority']].'" alt="'.$this->priority[$bugs_list[$i]['priority']].'" style="float: right;padding-left: 5px;" />';
+
+                $this->maincontent .= '<a href="project/'.$this->dbname.'/bugs/show/'.$id.'" style="display: block;">';
+
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
                     $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
                 else
-                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 50);
-                $this->maincontent .= '</a></td>
-                <td';
-                if ($orderby == 'priority')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$this->priority[$bugs_list[$i]['priority']].'</td>
-                <td';
-                if ($orderby == 'type')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$this->type[$bugs_list[$i]['type']].'</td>
-                <td';
-                if ($orderby == 'status')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$this->status[$bugs_list[$i]['status']].'</td>
+                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 75);
+
+                $this->maincontent .= '</a>
+                </td>
+                <td style="background: '.$color.';color: #'.$colors[$bugs_list[$i]['priority']].';" class="center" >'.$this->priority[$bugs_list[$i]['priority']].'</td>
+                <td style="background: '.$color.';';
+
+                // Colors
+                switch ($bugs_list[$i]['status'])
+                {
+                    case 'unconfirmed':
+                    case 'needinformations':
+                    case 'needcontributors':
+                    case 'needtests':
+                        $this->maincontent .= 'color: #696969;';
+                    break;
+
+                    case 'working':
+                    case 'confirmed':
+                        $this->maincontent .= 'color: #5F9EA0;';
+                    break;                        
+
+                    case 'resolved':
+                        $this->maincontent .= 'color: #228B22;';
+                    break;
+
+                    case 'rejected':
+                        $this->maincontent .= 'color: #FF6347;';
+                    break;
+                }
+
+                $this->maincontent .= '</td>" class="center">'.$this->status[$bugs_list[$i]['status']].'</td>
                 </tr>';
             }
 
@@ -1222,67 +1233,84 @@ class View {
 
             $this->maincontent .= '<h2>'._('Latest bugs filed').'</h2>
 
-            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 10px;width: 65%;margin-left: auto;margin-right: auto;">
-              <tr>';
-
-            foreach ($colors as $state => $color)
-                $this->maincontent .= '<td style="width: 0.7em;border: 1px #8e8e8e solid;background: #'.$color.';">&nbsp;</td>
-                                       <td style="background: #fff;padding-right: 20px;">'.$this->priority[$state].'</td>';
-
-            $this->maincontent .= '</tr>
-            </table>
-
-            <table style="width: 100%;">
+            <table style="width: 100%;border-bottom: 1px #8e8e8e solid;margin-bottom: 5px;">
             <thead><tr>
-              <th style="width: 2%;">'._('ID').'</th>
+              <th style="width: 5%;">'._('ID').'</th>
               <th>'._('Name').'</th>
-              <th style="width: 20%;">'._('Status').'</th>
-              <th style="width: 20%;">'._('Type').'</th>
-              <th style="width: 15%;">'._('Version').'</th>
+              <th style="width: 10%;">'._('Priority').'</th>
+              <th style="width: 10%;">'._('Status').'</th>
             </tr></thead>';
 
             for ($i=0; $i<count($bugs_list); $i++)
             {
+                if ($i & 1)
+                    $color = '#f0f0f0';
+                else
+                    $color = '#fff';
+
                 $id = $bugs_list[$i]['id'];
 
                 $this->maincontent .= '<tr>
-                <td';
-                if ($orderby == 'id')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
-                <td';
-                if ($orderby == 'name')            
-                    $this->maincontent .= ' class="current-td"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';"';
-                $this->maincontent .= ' ><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">';
-                
+                <td style="background: '.$color.';" class="center" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
+                <td  style="background: '.$color.';padding: 5px;">';
+
+                // Show a little icon if it's a feature request
+                if ($bugs_list[$i]['type'] == 'featurerequest')
+                    $this->maincontent .= '<img src="public/images/request.png" title="'._('Feature request').'" alt="'._('Feature request').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if this bug has attachements
+                $has_attachements = $this->project_bugs->bugHasAttachement($bugs_list[$i]['id']);
+                if ($has_attachements)
+                    $this->maincontent .= '<img src="public/images/package.png" title="'._('Attachement').'" alt="'._('Attachement').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if it's a new bug report (unconfirmed)
+                if ($bugs_list[$i]['status'] == 'unconfirmed')
+                    $this->maincontent .= '<img src="public/images/li.png" title="'._('Unconfirmed').'" alt="'._('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
+                // Show a little icon if this bug is resolved
+                elseif ($bugs_list[$i]['status'] == 'resolved')
+                    $this->maincontent .= '<img src="public/images/valid.png" title="'._('Resolved and closed').'" alt="'._('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
+
+                // Show a little icon if it's a new bug report (unconfirmed)
+                if (in_array($bugs_list[$i]['priority'], array('blocker', 'critical')))
+                    $this->maincontent .= '<img src="public/images/important.png" title="'.$this->priority[$bugs_list[$i]['priority']].'" alt="'.$this->priority[$bugs_list[$i]['priority']].'" style="float: right;padding-left: 5px;" />';
+
+                $this->maincontent .= '<a href="project/'.$this->dbname.'/bugs/show/'.$id.'" style="display: block;">';
+
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
                     $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
                 else
-                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 50);                
-                
-                $this->maincontent .= '</a></td>
-                <td';
-                if ($orderby == 'priority')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$this->status[$bugs_list[$i]['status']].'</td>
-                <td';
-                if ($orderby == 'type')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$this->type[$bugs_list[$i]['type']].'</td>
-                <td';
-                if ($orderby == 'version')            
-                    $this->maincontent .= ' class="current-td center"';
-                else
-                    $this->maincontent .= ' style="background: #'.$colors[$bugs_list[$i]['priority']].';" class="center"';
-                $this->maincontent .= ' >'.$bugs_list[$i]['version'].'</td>
+                    $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 75);
+
+                $this->maincontent .= '</a>
+                </td>
+                <td style="background: '.$color.';color: #'.$colors[$bugs_list[$i]['priority']].';" class="center" >'.$this->priority[$bugs_list[$i]['priority']].'</td>
+                <td style="background: '.$color.';';
+
+                // Colors
+                switch ($bugs_list[$i]['status'])
+                {
+                    case 'unconfirmed':
+                    case 'needinformations':
+                    case 'needcontributors':
+                    case 'needtests':
+                        $this->maincontent .= 'color: #696969;';
+                    break;
+
+                    case 'working':
+                    case 'confirmed':
+                        $this->maincontent .= 'color: #5F9EA0;';
+                    break;                        
+
+                    case 'resolved':
+                        $this->maincontent .= 'color: #228B22;';
+                    break;
+
+                    case 'rejected':
+                        $this->maincontent .= 'color: #FF6347;';
+                    break;
+                }
+
+                $this->maincontent .= '" class="center">'.$this->status[$bugs_list[$i]['status']].'</td>
                 </tr>';
             }
 

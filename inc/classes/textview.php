@@ -40,12 +40,14 @@ class Textview {
      * Generate a pretty textarea with optional Javascript content.
      * @param $value
      *   The content of the textarea.
+     * @param $check
+     *   If TRUE, allow_nl2br is checked.
      * @param $serious (optional)
      *   If TRUE, don't show the toolbar
      * @return
      *   The pretty textarea.
      */
-    function loadView ($value, $serious=FALSE)
+    function loadView ($value, $check=TRUE, $serious=FALSE)
     {
         $this->value = $value;
         $this->id = 'text';
@@ -63,7 +65,7 @@ class Textview {
             $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
-                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" checked=\"checked\" />&nbsp;"._('Allow automatic line breaks')."</label>
+                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;"._('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 98%;\">".$this->value."</textarea>
                   <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
 
@@ -124,7 +126,7 @@ class Textview {
                 $hash = mb_substr(generateUniqueID(FALSE), 0, 5);
 
                 $code_ = explode("\n", $_code);
-                $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;">';
+                $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;">';
                 $i = 1;
                 foreach ($code_ as $line)
                 {
@@ -231,7 +233,7 @@ class Textview {
                 if ($arg[0][0] == '!')
                     return mb_substr($arg[0], 1);
                 else
-                    return ' <a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[1].'</a>';
+                    return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[1].'</a>';
             }
             $txt = preg_replace_callback('#[^doc\/|=]([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)#s', 'wiki_parse_automatic', $txt);
 

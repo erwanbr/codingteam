@@ -122,6 +122,7 @@ class View {
         <table style="width: 100%;">
         <thead><tr>
         <th colspan="2">'._('File name').'</th>
+        <th style="width: 10%;">'._('Size').'</th>
         <th style="width: 10%;" class="current-th">'._('Options').'</th>
         </tr></thead>
         <tbody>';
@@ -175,6 +176,7 @@ class View {
                     $this->maincontent .= '<tr>
                     <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
                     <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
+                    <td style="background:'.$color.';" class="center">-</td>
                     <td style="background:'.$color.';" class="current-td center">-</td>
                     </tr>';
                 }
@@ -183,6 +185,7 @@ class View {
                     $this->maincontent .= '<tr>
                     <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
                     <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
+                    <td style="background:'.$color.';" class="center">'.format_size(filesize($basedir.'/public'.$request.$file)).'</td>
                     <td style="background:'.$color.';" class="current-td center"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'._('Delete').'</a></td>
                     </tr>';
                 }

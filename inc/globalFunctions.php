@@ -481,6 +481,10 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
                 if (is_file($file))
                     unlink($file);
 
+                // For some browsers and users who loves / at the end of URLs
+                if (is_file($file.'-'))
+                    unlink($file.'-');
+
                 if ($recursive)
                 {
                     // Delete cached page that name starts with pagetag
@@ -498,6 +502,24 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
             }
         }
 }
+
+
+/**
+ * Reformat a size
+ *
+ * Improve the readability of a file size for humans
+ *
+ * @param $size
+ *   The size to format
+ */
+function format_size($size)
+{
+    $sizes = array('B', 'kB', 'MB', 'GB');
+    for ($i=0; $size > 1024 && $i < count($sizes) - 1; $i++)
+        $size /= 1024;
+
+    return round($size, 0).' '.$sizes[$i];
+} 
 
 
 /**

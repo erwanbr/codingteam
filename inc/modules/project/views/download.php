@@ -316,6 +316,7 @@ class View {
 
                         deleteCacheVersion('/project/'.$this->dbname.'/download');
                         deleteCacheVersion('/project/'.$this->dbname.'/download/'.$this->form_version);
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
                     }
                 }
             }
@@ -430,6 +431,7 @@ class View {
             <table style="width: 100%;">
             <thead><tr>
             <th>'._('Name').'</th>
+            <th style="width: 10%;">'._('Size').'</th>
             <th style="width: 10%;">'._('Downloads').'</th>
             </tr></thead>
             <tbody>';
@@ -462,6 +464,9 @@ class View {
 
                     $this->maincontent .= '<br />
                     <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
+                    <td class="center" style="background: '.$color.';">'.(
+                    (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
+                    ).'</td>
                     <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
                     </tr>';
                 }
@@ -492,6 +497,7 @@ class View {
                         <table style="margin-bottom: 20px;width: 100%;">
                         <thead><tr>
                         <th>'._('Name').'</th>
+                        <th style="width: 10%;">'._('Size').'</th>
                         <th style="width: 10%;">'._('Downloads').'</th>
                         </tr></thead>
                         <tbody>';
@@ -520,6 +526,9 @@ class View {
 
                             $this->maincontent .= '<br />
                             <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
+                            <td class="center" style="background: '.$color.';">'.(
+                            (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
+                            ).'</td>
                             <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
                             </tr>';
                         }

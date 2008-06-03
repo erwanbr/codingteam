@@ -694,7 +694,7 @@ class View {
                 }
 
                 $this->maincontent .= '</td>
-                  <td style="padding: 5px;vertical-align: top;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>
+                  <td style="padding: 5px;vertical-align: top;overflow: auto;display: block;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>
                  </tr>            
                 </table>';
             }
