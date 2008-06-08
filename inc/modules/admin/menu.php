@@ -40,9 +40,9 @@ class AdminMenu {
 
           <li><a href="admin">Tools <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
-              <li><a href="admin/admin/keys">'._('Key editor').'</a></li>
-              <li><a href="admin/admin/modules">'._('Modules configuration').'</a></li>
-              <li><a href="admin/admin/filemanager">'._('File manager').'</a></li>
+              <li><a href="admin/admin/keys">'.i18n('Key editor').'</a></li>
+              <li><a href="admin/admin/modules">'.i18n('Modules configuration').'</a></li>
+              <li><a href="admin/admin/filemanager">'.i18n('File manager').'</a></li>
             </ul>
           </li>';
 

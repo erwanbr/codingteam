@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -75,7 +75,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Timeline - %s'), $this->name),
+        $this->metatags = array('title'       => i18n('Timeline - %(name)s', array('name' => $this->name)),
                                 'feed'        => 'project/'.$this->dbname.'/timeline',
                                 'description' => '',
                                 'keywords'    => ''
@@ -89,9 +89,9 @@ class View {
         // Get a timeline
         $timeline = $this->project_timeline->getTimeline($this->id, TRUE);
 
-        $feed_array['title'] = sprintf(_('%s timeline'), $this->name);
+        $feed_array['title'] = i18n('%(name)s timeline', array('name' => $this->name));
         $feed_array['link'] = 'project/'.$this->dbname.'/timeline';
-        $feed_array['description'] = sprintf(_('Latest events for %s.'), $this->name);
+        $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
 
         foreach ($timeline as $date_)
         {
@@ -128,19 +128,19 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('Timeline').'</h1>
+        $this->maincontent .= '<h1>'.i18n('Timeline').'</h1>
 
         <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.sprintf(
-        _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/timeline">'._('RSS').'</a>',
-        '<a href="atom/project/'.$this->dbname.'/timeline">'._('Atom').'</a>').'
-        </div>';
+        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+               array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.i18n('RSS').'</a>',
+                     'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.i18n('Atom').'</a>'
+              )).'</div>';
 
         // Translation :)
-        $types = array('download' => _('downloads'),
-                       'bugs'     => _('bugs'),
-                       'news'     => _('news'),
-                       'doc'      => _('documentation')
+        $types = array('download' => i18n('downloads'),
+                       'bugs'     => i18n('bugs'),
+                       'news'     => i18n('news'),
+                       'doc'      => i18n('documentation')
                       );
 
         // Get a timeline
@@ -161,13 +161,13 @@ class View {
                     else
                         $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
 
-
                     $this->maincontent .= '<li>
                     <em>'.$item['time'].'</em>
-                    '.sprintf(_('%s by %s in %s'), '<a href="'.htmlspecialchars($item['link']).'" style="font-weight: bold;color: #000;">'.htmlspecialchars($item['title']).'</a>',
-                                                   $nick,
-                                                   '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>').
-                    '<br /><span style="color: #8e8e8e;font-style: italic;">'.htmlspecialchars($item['text']).'</span>
+                    '.i18n('%(title)s by %(nick)s in %(type)s',
+                           array('title' => '<a href="'.htmlspecialchars($item['link']).'" style="font-weight: bold;color: #000;">'.htmlspecialchars($item['title']).'</a>',
+                                 'nick' => $nick,
+                                 'type' => '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>'
+                          )).'<br /><span style="color: #8e8e8e;font-style: italic;">'.htmlspecialchars($item['text']).'</span>
                     </li>';
                 }
 

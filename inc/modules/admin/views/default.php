@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Administration'),
+        $this->metatags = array('title'       => i18n('Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -53,32 +53,32 @@ class View {
     {
         global $basedir, $baseurl;
 
-        $this->maincontent = '<h1>'._('Administration').'</h1>'.
-        _('Welcome on the CodingTeam administration panel.').
+        $this->maincontent = '<h1>'.i18n('Administration').'</h1>'.
+        i18n('Welcome on the CodingTeam administration panel.').
         '<table style="width: 100%;margin-top: 20px;">
         <thead><tr>
-        <th style="width: 30%;">'._('Server informations').'</th>
-        <th>'._('Value').'</th>
+        <th style="width: 30%;">'.i18n('Server informations').'</th>
+        <th>'.i18n('Value').'</th>
         </tr></thead>
         <tbody>
 
         <tr>
-        <td>'._('CodingTeam version').'</td>
+        <td>'.i18n('CodingTeam version').'</td>
         <td><em>'.file_get_contents($basedir.'/VERSION').'</em></td>
         </tr>
 
         <tr>
-        <td>'._('Base directory').'</td>
+        <td>'.i18n('Base directory').'</td>
         <td><em>'.$basedir.'</em></td>
         </tr>
 
         <tr>
-        <td>'._('Base URL').'</td>
+        <td>'.i18n('Base URL').'</td>
         <td><em>'.$baseurl.'</em></td>
         </tr>
 
         <tr>
-        <td>'._('Server identification').'</td>
+        <td>'.i18n('Server identification').'</td>
         <td>'.str_replace('address', 'em', $_SERVER['SERVER_SIGNATURE']).'</td>
         </tr>
 

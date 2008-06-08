@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <module active="TRUE">
-  <name version="0.1" license="AGPLv3" name="Search"/>
-  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <name name="Search"/>
   <description>
     A module for searching in the forge.
   </description>

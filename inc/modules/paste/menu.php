@@ -36,18 +36,20 @@ class PasteMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'paste', 'link' => 'paste', 'title' => _('Notepad'), 'position' => 3);
+        $this->notepadmenu = array('module' => 'paste', 'link' => 'paste', 'title' => i18n('Notepad'), 'position' => 3);
 
         // Page menu
         $this->pagemenu = '<ul id="rootmenu">';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
-            <a href="paste">'._('Latest entries').'</a></li>';
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ?
+                               'class="current"><a href="paste"><img src="public/images/icons/stock/form/stock_form-time-field.png" style="float: left;padding-right: 5px;">' :
+                               '><a href="paste">' ).i18n('Latest entries').'</a></li>';
 
         if ($views['new'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ? 'class="current" style="background-image: url(\'public/images/icons/actions/list-add.png\');"' : '' ).'>
-            <a href="paste/new">'._('Paste!').'</a></li>';         
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ?
+                               'class="current"><a href="paste/new"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="paste/new">' ).i18n('Paste!').'</a></li>';         
 
         $this->pagemenu .= '</ul>
         <div style="margin-bottom: 3.0em;">&nbsp;</div>';

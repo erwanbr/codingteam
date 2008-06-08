@@ -19,14 +19,12 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo 'This script create the pot model for translaters.'
+echo 'Starting creation of the pot model.'
 
 if [ -f "codingteam.pot" ] ; then
   rm codingteam.pot
 fi
 
-find ../../ -name '*.php' | grep -v '../../inc/libs/' > file_list.txt
-xgettext -o codingteam.pot -f file_list.txt --from-code=utf-8 --language=PHP --copyright-holder=CodingTeam --keyword=_ 
+find ../../ -name '*.php' | grep -v '../../public' | grep -v '../../inc/libs/' > file_list.txt
+xgettext -o codingteam.pot -f file_list.txt --from-code=utf-8 --language=PHP --copyright-holder=CodingTeam --keyword=i18n 
 rm file_list.txt
-
-echo '[DONE]'

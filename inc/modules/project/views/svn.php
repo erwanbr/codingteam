@@ -145,7 +145,7 @@ class View {
         switch (@$this->page[$base])
         {
             case 'diff':
-                $this->metatags['title'] = _('Diff').' '.$this->metatags['title'];
+                $this->metatags['title'] = i18n('Diff').' '.$this->metatags['title'];
                 $base ++;
                 if (is_numeric(@$this->page[$base]))
                 {
@@ -162,12 +162,12 @@ class View {
                 $this->maincontent .= $this->view->diff($base, $old, $new, $ar_rep[$this->dbname], $this);
                 break;
             case 'log':
-                $this->metatags['log'] = _('Log').' '.$this->metatags['title'];
+                $this->metatags['log'] = i18n('Log').' '.$this->metatags['title'];
                 $base ++;
                 $this->maincontent .= $this->view->log($base,$this,$ar_rep[$this->dbname]);
                 break;
             default:
-                $this->metatags['title'] = _('Explore').' '.$this->metatags['title'];
+                $this->metatags['title'] = i18n('Explore').' '.$this->metatags['title'];
 
                 if (is_numeric(substr(@$this->page[$base],1,strlen(@$this->page[$base]))))
                 {

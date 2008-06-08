@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -72,20 +72,23 @@ class View {
             $this->bugid = $this->page[5];
             $bug = $this->project_bugs->load($this->bugid);
             if (!$bug)
-                $this->error->displayError(_('No bug report found for this id number.'), 0);
+                $this->error->displayError(i18n('No bug report found for this id number.'), 0);
 
-            $title = sprintf(_('Show #%s - Bug tracking - %s'), $this->bugid, $this->name);
+            $title = i18n('Show #%(bugid)d - Bug tracking - %(name)s',
+                          array('bugid' => $this->bugid,
+                                'name' => $this->name
+                         ));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
             if (!$this->ct_session->isLogged())
-                $this->error->displayError(_('You need to log in before report a bug.'), 0);
+                $this->error->displayError(i18n('You need to log in before report a bug.'), 0);
 
-            $title = sprintf(_('Report a bug - Bug tracking - %s'), $this->name);
+            $title = i18n('Report a bug - Bug tracking - %(name)s', array('name' => $this->name));
         }
         elseif (empty($this->page[4]))
         {
-            $title = sprintf(_('Bug tracking - %s'), $this->name);
+            $title = i18n('Bug tracking - %(name)s', array('name' => $this->name));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'version' && !empty($this->page[5]))
         {
@@ -93,7 +96,10 @@ class View {
                 exit('Error.');
 
             $this->version = $this->page[5];
-            $title = sprintf(_('Bugs in version %s - %s'), $this->version, $this->name);
+            $title = i18n('Bugs in version %(version)s- %(name)s',
+                          array('version' => $this->version.' ',
+                                'name' => $this->name
+                         ));
         }
         else
             exit('Error.');
@@ -120,24 +126,24 @@ class View {
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
 
         // Arrays
-        $this->type = array('bugreport' => _('Bug report'),
-                      'featurerequest' => _('Feature request')
+        $this->type = array('bugreport' => i18n('Bug report'),
+                      'featurerequest' => i18n('Feature request')
                      );
-        $this->status = array('unconfirmed' => _('Unconfirmed'),
-                        'confirmed' => _('Confirmed'),
-                        'working' => _('Working'),
-                        'needinformations' => _('Need informations'),
-                        'needcontributors' => _('Need contributors'),
-                        'needtests' => _('Need tests'),
-                        'resolved' => _('Resolved'),
-                        'rejected' => _('Rejected')
+        $this->status = array('unconfirmed' => i18n('Unconfirmed'),
+                        'confirmed' => i18n('Confirmed'),
+                        'working' => i18n('Working'),
+                        'needinformations' => i18n('Need informations'),
+                        'needcontributors' => i18n('Need contributors'),
+                        'needtests' => i18n('Need tests'),
+                        'resolved' => i18n('Resolved'),
+                        'rejected' => i18n('Rejected')
                        );
-        $this->priority = array('blocker' => _('Blocker'),
-                          'critical' => _('Critical'),
-                          'major' => _('Major'),
-                          'normal' => _('Normal'),
-                          'minor' => _('Minor'),
-                          'trivial' => _('Trivial')
+        $this->priority = array('blocker' => i18n('Blocker'),
+                          'critical' => i18n('Critical'),
+                          'major' => i18n('Major'),
+                          'normal' => i18n('Normal'),
+                          'minor' => i18n('Minor'),
+                          'trivial' => i18n('Trivial')
                          );
     }
 
@@ -147,9 +153,9 @@ class View {
 
         if (empty($this->page[4]))
         {
-            $feed_array['title'] = sprintf(_('%s bugs'), $this->name);
+            $feed_array['title'] = i18n('%(name)s bugs', array('name' => $this->name));
             $feed_array['link'] = 'project/'.$this->dbname.'/bugs/';
-            $feed_array['description'] = sprintf(_('Latest bugs for %s.'), $this->name);
+            $feed_array['description'] = i18n('Latest bugs for %(name)s.', array('name' => $this->name));
 
             $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
             $i = 0;
@@ -170,9 +176,9 @@ class View {
         }
         else
         {
-            $feed_array['title'] = _('Bug #'.$this->bugid);
+            $feed_array['title'] = i18n('Bug #'.$this->bugid);
             $feed_array['link'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
-            $feed_array['description'] = _('Complete log for this bug report.');
+            $feed_array['description'] = i18n('Complete log for this bug report.');
 
             $log_list = $this->project_bugs->getLog();
             $i = 0;
@@ -182,25 +188,25 @@ class View {
                 $user = getUser($log_list[$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $editlist = _('Bug properties has been changed by an administrator.');
+                $editlist = i18n('Bug properties has been changed by an administrator.');
                 if ($log_list[$i]['type'] != '!nochange!')
-                    $editlist .= '<br />'.sprintf(_('Type changed to %s'), '<strong>'.$this->type[$log_list[$i]['type']].'</strong>');
+                    $editlist .= '<br />'.i18n('Type changed to %(type)s', array('type' => '<strong>'.$this->type[$log_list[$i]['type']].'</strong>'));
 
                 if ($log_list[$i]['priority'] != '!nochange!')
-                    $editlist .= '<br />'.sprintf(_('Priority changed to %s'), '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>');
+                    $editlist .= '<br />'.i18n('Priority changed to %(priority)s', array('priority' => '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>'));
 
                 if ($log_list[$i]['status'] != '!nochange!')
-                    $editlist .= '<br />'.sprintf(_('Status changed to %s'), '<strong>'.$this->status[$log_list[$i]['status']].'</strong>');
+                    $editlist .= '<br />'.i18n('Status changed to %(status)s', array('status' => '<strong>'.$this->status[$log_list[$i]['status']].'</strong>'));
 
                 if ($log_list[$i]['version'] != '!nochange!')
-                    $editlist .= '<br />'.sprintf(_('Version changed to %s'), '<strong>'.$log_list[$i]['version'].'</strong>');
+                    $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$log_list[$i]['version'].'</strong>'));
 
                 if ($log_list[$i]['assignedid'] != 0)
                 {
                     $user = getUser($log_list[$i]['assignedid'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
 
-                    $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
+                    $editlist .= '<br />'.i18n('Assign to %(nick)s', array('nick' => '<strong>'.$nick.'</strong>'));
                 }
 
                 if ($log_list[$i]['attachement'] != 0)
@@ -208,17 +214,20 @@ class View {
                     $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
 
                     if (!empty($attach['file']))
-                        $type = _('file');
+                        $type = i18n('file');
                     else
-                        $type = _('paste');
+                        $type = i18n('paste');
 
-                    $editlist .= '<br />'.sprintf(_('Attached a %s'), $type);
+                    $editlist .= '<br />'.i18n('Attached a %(type)s', array('type' => $type));
                 }
 
                 if ($log_list[$i]['answer'] != 0)
-                    $editlist .= '<br />'._('Added an answer');
+                    $editlist .= '<br />'.i18n('Added an answer');
 
-                $feed_array['threads'][$i]['title'] = sprintf(_('Change %s by %s'), i18nDate($date, $this->lang), $nick);
+                $feed_array['threads'][$i]['title'] = i18n('Change %(date)s by %(nick)s',
+                                                           array('date' => i18nDate($date, $this->lang),
+                                                                 'nick' => $nick
+                                                          ));
                 $feed_array['threads'][$i]['pubDate'] = $date;
                 $feed_array['threads'][$i]['guid'] = $date.'-log';
                 $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
@@ -488,7 +497,7 @@ class View {
                 $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
                 if (empty($this->form_name) OR empty($this->form_text))
-                    $this->form_error = _('All fields are required to report a bug!');
+                    $this->form_error = i18n('All fields are required to report a bug!');
 
                 $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
                 if (!$this->project_versions->versionExist($this->id, $this->form_version))
@@ -524,15 +533,15 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('Bug tracking').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Bug tracking').'</h1>';
         $versions = $this->project_versions->getVersions($this->id);
-        $available_status = array('planned' => _('Planned'),
-                                  'development' => _('Development'),
-                                  'testing' => _('Testing'),
-                                  'alpha' => _('Alpha'),
-                                  'beta' => _('Beta'),
-                                  'stable' => _('Stable'),
-                                  'abandonned' => _('Abandonned')
+        $available_status = array('planned' => i18n('Planned'),
+                                  'development' => i18n('Development'),
+                                  'testing' => i18n('Testing'),
+                                  'alpha' => i18n('Alpha'),
+                                  'beta' => i18n('Beta'),
+                                  'stable' => i18n('Stable'),
+                                  'abandonned' => i18n('Abandonned')
                                  );
         $colors = array('blocker' => 'CD2626',
                         'critical' => 'FFA500',
@@ -564,7 +573,7 @@ class View {
                 $assigned_nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
             }
             else
-                $assigned_nick = '<em>'._('Not assigned yet!').'</em>';
+                $assigned_nick = '<em>'.i18n('Not assigned yet!').'</em>';
 
             // Date of the bug report
             $dateexploded = explode(' ', $datetime);
@@ -603,46 +612,46 @@ class View {
             $this->maincontent .= '
             <table style="border: 1px solid #c0c0c0;margin-top: 20px;width: 100%;">
               <tr>
-                <td style="padding-left: 10px;background: #f0f0f0;height: 30px;font-weight: bold;color: #505050;" colspan="4">'.sprintf(_('Bug report #%s'), $this->bugid).'</td>
+                <td style="padding-left: 10px;background: #f0f0f0;height: 30px;font-weight: bold;color: #505050;" colspan="4">'.i18n('Bug report #%(bugid)d', array('bugid' => $this->bugid)).'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Name:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Name:').'</td>
                 <td style="padding-left: 5px;width: 80%;color: #505050;background: #ffffff;" colspan="3"><a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.$name.'</a></td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Date added:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Date added:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.i18nDate($datetime, $this->lang).'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Elapsed time:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.sprintf(_('%s days (%s hours)'), $diff_days, $diff_hours).'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Elapsed time:').'</td>
+                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.i18n('%(days)d days (%(hours)d hours)', array('days' => $diff_days, 'hours' => $diff_hours)).'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Type:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Type:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$this->type[$bugtype].'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Priority:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Priority:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;font-weight: bold;color: #'.$colors[$bugpriority].';">'.$this->priority[$bugpriority].'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Status:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Status:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;font-weight: bold;">'.$this->status[$bugstatus].'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Affected version:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Affected version:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;"><a href="project/'.$this->dbname.'/versions/'.$version.'">'.$version.'</a></td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Reported by:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Reported by:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$author_nick.'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'._('Assigned to:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Assigned to:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$assigned_nick.'</td>
               </tr>
 
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'._('History:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'.i18n('History:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">
                 <ul>
-                  <li style="border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.sprintf(_('%s - create by %s'), '<em>'.i18nDate($datetime, $this->lang).'</em>', $author_nick).'</span></li>';
+                  <li style="border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(date)s - create by %(nick)s', array('date' => '<em>'.i18nDate($datetime, $this->lang).'</em>', 'nick' => $author_nick)).'</span></li>';
 
                 $log_list = $this->project_bugs->getLog();
                 $i = 0;
@@ -654,23 +663,23 @@ class View {
 
                     $editlist = '';
                     if ($log_list[$i]['type'] != '!nochange!')
-                        $editlist .= '<br />'.sprintf(_('Type changed to %s'), '<strong>'.$this->type[$log_list[$i]['type']].'</strong>');
+                        $editlist .= '<br />'.i18n('Type changed to %(type)s', array('type' => '<strong>'.$this->type[$log_list[$i]['type']].'</strong>'));
 
                     if ($log_list[$i]['priority'] != '!nochange!')
-                        $editlist .= '<br />'.sprintf(_('Priority changed to %s'), '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>');
+                        $editlist .= '<br />'.i18n('Priority changed to %(priority)s', array('priority' => '<strong>'.$this->priority[$log_list[$i]['priority']].'</strong>'));
 
                     if ($log_list[$i]['status'] != '!nochange!')
-                        $editlist .= '<br />'.sprintf(_('Status changed to %s'), '<strong>'.$this->status[$log_list[$i]['status']].'</strong>');
+                        $editlist .= '<br />'.i18n('Status changed to %(status)s', array('status' => '<strong>'.$this->status[$log_list[$i]['status']].'</strong>'));
 
                     if ($log_list[$i]['version'] != '!nochange!')
-                        $editlist .= '<br />'.sprintf(_('Version changed to %s'), '<strong>'.$log_list[$i]['version'].'</strong>');
+                        $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$log_list[$i]['version'].'</strong>'));
 
                     if ($log_list[$i]['assignedid'] != 0)
                     {
                         $user = getUser($log_list[$i]['assignedid'], $this->ct_db);
                         $nick = htmlspecialchars($user->getNickname());
 
-                        $editlist .= '<br />'.sprintf(_('Assign to %s'), '<strong>'.$nick.'</strong>');
+                        $editlist .= '<br />'.i18n('Assign to %(nick)s', array('nick' => '<strong>'.$nick.'</strong>'));
                     }
 
                     if ($log_list[$i]['attachement'] != 0)
@@ -678,46 +687,50 @@ class View {
                         $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
 
                         if (!empty($attach['file']))
-                            $type = _('file');
+                            $type = i18n('file');
                         else
-                            $type = _('paste');
+                            $type = i18n('paste');
 
-                        $editlist .= '<br />'.sprintf(_('Attached a %s'), $type);
+                        $editlist .= '<br />'.i18n('Attached a %(type)s', array('type' => $type));
                     }
 
                     if ($log_list[$i]['answer'] != 0)
-                        $editlist .= '<br />'._('Added an answer');
+                        $editlist .= '<br />'.i18n('Added an answer');
 
-                    $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.sprintf(_('%s - update by %s %s'), '<em>'.i18nDate($date, $this->lang).'</em>', '<a href="users/show/'.$nick_.'">'.$nick_.'</a>', $editlist).'</span></li>';
+                    $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(date)s - update by %(nick)s %(modifications)s',
+                                                                                                                                                                             array('date' => '<em>'.i18nDate($date, $this->lang).'</em>',
+                                                                                                                                                                                   'nick' => '<a href="users/show/'.$nick_.'">'.$nick_.'</a>',
+                                                                                                                                                                                   'modifications' => $editlist
+                                                                                                                                                                            )).'</span></li>';
                     $i ++;
                 }
 
                 $this->maincontent .= '</ul>
 
                 <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-                '.sprintf(
-                _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('RSS').'</a>',
-                '<a href="atom/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'._('Atom').'</a>').'
-                </div>
+                '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                       array('rss' => '<a href="rss/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.i18n('RSS').'</a>',
+                             'atom' => '<a href="atom/project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.i18n('Atom').'</a>'
+                      )).'</div>
 
                 </td>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'._('Attachements:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'.i18n('Attachements:').'</td>
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">';
 
                 if ($this->ct_session->isLogged())
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" enctype="multipart/form-data" method="post">
                      <p>
-                     <strong>'._('Add a file:').'</strong><br />
+                     <strong>'.i18n('Add a file:').'</strong><br />
                      <input type="file" name="upload" style="margin-right: 10px;" />
-                     <input type="submit" class="submit" value="'._('Ok').'" />
+                     <input type="submit" class="submit" value="'.i18n('Ok').'" />
                      </p>
                     </form>
 
                     <form action="'.getURLbyTags($this->page).'" method="post">
                      <p style="margin-top: 5px;padding-bottom: 10px;border-bottom: 1px #ccc solid;">
-                     <strong>'._('Add a paste:').'</strong><br />
-                     '._('Enter the paste id: ').'<input type="text" name="pasteid" style="margin-right: 10px;width: 40px;" />
-                     <input type="submit" class="submit" value="'._('Ok').'" />
+                     <strong>'.i18n('Add a paste:').'</strong><br />
+                     '.i18n('Enter the paste id: ').'<input type="text" name="pasteid" style="margin-right: 10px;width: 40px;" />
+                     <input type="submit" class="submit" value="'.i18n('Ok').'" />
                      </p>
                     </form>';
 
@@ -744,7 +757,7 @@ class View {
                     }
 
                     $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;">
-                    <span style="color: #8e8e8e;font-size: 1.0em;">'.sprintf(_('%s by %s'), $attachement, $nick).'<br />'.sprintf(_('Added on %s'), '<em>'.$date.'</em>').'</span>';
+                    <span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(attach)s by %(nick)s', array('attach' => $attachement, 'nick' => $nick)).'<br />'.i18n('Added on %(date)s', array('date' => '<em>'.$date.'</em>')).'</span>';
                     $i ++;
                 }
 
@@ -762,14 +775,14 @@ class View {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
-                    $this->maincontent .= '<div class="adminbox"><h3>'._('Edit this report informations').'</h3>';
+                    $this->maincontent .= '<div class="adminbox"><h3>'.i18n('Edit this report informations').'</h3>';
         
                     if (is_string($this->form_error))
                         $this->maincontent .= '<em>'.$this->form_error.'</em>';
 
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
                     <p style="position: absolute;">
-                    <strong>'._('Type:').'</strong><br />
+                    <strong>'.i18n('Type:').'</strong><br />
                     <select name="type" style="margin-bottom: 5px;width: 205px;">';
 
                     foreach ($this->type as $key => $value)
@@ -780,7 +793,7 @@ class View {
 
                     $this->maincontent .= '</select><br />
 
-                    <strong>'._('Priority:').'</strong><br />
+                    <strong>'.i18n('Priority:').'</strong><br />
                     <select name="priority" style="margin-bottom: 5px;width: 205px;">';
 
                     foreach ($this->priority as $key => $value)
@@ -791,11 +804,11 @@ class View {
 
                     $this->maincontent .= '</select><br />
 
-                    <input class="submit" style="margin-top: 15px;" type="submit" value="'._('Edit this report').'" />
+                    <input class="submit" style="margin-top: 15px;" type="submit" value="'.i18n('Edit this report').'" />
                     </p>
 
                     <p style="position: relative;margin-left: 300px;">
-                    <strong>'._('Status:').'</strong><br />
+                    <strong>'.i18n('Status:').'</strong><br />
                     <select name="status" style="margin-bottom: 5px;width: 205px;">';
 
                     foreach ($this->status as $key => $value)
@@ -806,7 +819,7 @@ class View {
 
                     $this->maincontent .= '</select><br />
 
-                    <strong>'._('Assign to:').'</strong><br />
+                    <strong>'.i18n('Assign to:').'</strong><br />
                     <select name="assignto" style="margin-bottom: 5px;width: 205px;">';
 
                     $arr = $this->project_admins->getAdmins($this->id, 'project');
@@ -823,7 +836,7 @@ class View {
                     }
                     $this->maincontent .= '</select><br />
 
-                    <strong>'._('Version:').'</strong><br />
+                    <strong>'.i18n('Version:').'</strong><br />
                     <select name="version" style="margin-bottom: 5px;width: 205px;">';
 
                     foreach ($versions as $key)
@@ -877,8 +890,10 @@ class View {
                         <td style="padding-left: 5px;width: 25%;color: #505050;border-right: 1px #c0c0c0 solid;vertical-align: top;">
                          '.show_user_infos('', $answers_list[$i]['authorid'], $this->ct_db, $this->lang).'
                          <br /><br />
-                         '.sprintf(_('Elapsed time: %s %s days (%s hours)'), '<br />', $diff_days, $diff_hours).'
-                        </td>
+                         '.i18n('Elapsed time:<br />%(days)d days (%(hours)d hours)',
+                                array('days' => $diff_days,
+                                      'hours' => $diff_hours
+                               )).'</td>
                         <td style="padding-left: 5px;width: 75%;color: #505050;background: #ffffff;vertical-align: top;">
                           '.$textview->prepare($answers_list[$i]['text'], $answers_list[$i]['allow_nl2br']).'
                         </td>
@@ -896,7 +911,7 @@ class View {
                     <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;">
                       <tr>
                         <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;font-weight: bold;color: #505050;" colspan="2">
-                          <strong>'._('This bug is closed.').'</strong>
+                          <strong>'.i18n('This bug is closed.').'</strong>
                         </td>
                       </tr>
                     </table>';
@@ -906,7 +921,7 @@ class View {
                     <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;">
                       <tr>
                         <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;font-weight: bold;color: #505050;" colspan="2">
-                          <strong>'._('Post to this thread').'</strong>
+                          <strong>'.i18n('Post to this thread').'</strong>
                         </td>
                       </tr>
                       <tr>
@@ -914,7 +929,7 @@ class View {
                         <form action="'.getURLbyTags($this->page).'" method="post" id="form">
                         <p>
                         <input type="hidden" name="answer" value="TRUE" />
-                        <strong>'._('Title:').'</strong><br />
+                        <strong>'.i18n('Title:').'</strong><br />
                         <input type="text" style="width:200px;" maxlength="255" name="title" value="';
                         if (!empty($this->form_title))
                             $this->maincontent .= htmlspecialchars($this->form_title);
@@ -922,7 +937,7 @@ class View {
                             $this->maincontent .= 'Re: '.$name;
 
                         $this->maincontent .= '" /><br /><br />
-                        <strong>'._('Message:').'</strong><br />';
+                        <strong>'.i18n('Message:').'</strong><br />';
 
                         if (!empty($this->form_text))
                             $value = htmlspecialchars($this->form_text);
@@ -931,7 +946,7 @@ class View {
 
                         $this->maincontent .= $textview->loadView($value, TRUE, TRUE).
                         '<br /><br />
-                        <input class="submit" type="submit" value="'._('Send!').'" />
+                        <input class="submit" type="submit" value="'.i18n('Send!').'" />
                         </p>
                         </form>
                         </td>
@@ -946,20 +961,20 @@ class View {
             {
                 $textview = getClass('textview');
 
-                $this->maincontent .= '<h2>'._('Report a bug').'</h2>';
+                $this->maincontent .= '<h2>'.i18n('Report a bug').'</h2>';
 
                 if (is_string($this->form_error))
                     $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
                 $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">
 
-                <strong>'._('Title:').'</strong><br />
+                <strong>'.i18n('Title:').'</strong><br />
                 <input type="text" style="width:200px;margin-bottom: 10px;" maxlength="255" name="name" value="';
                 if (!empty($this->form_name))
                     $this->maincontent .= $this->form_name;
                 $this->maincontent .= '" /><br />
 
-                <strong>'._('Affected version:').'</strong><br />
+                <strong>'.i18n('Affected version:').'</strong><br />
                 <select style="width:205px;margin-bottom: 10px;" name="version">';
                 $i = 0;
                 while($i < count($versions))
@@ -969,24 +984,24 @@ class View {
                 }
                 $this->maincontent .= '</select><br />
 
-                <strong>'._('Report type:').'</strong><br />
+                <strong>'.i18n('Report type:').'</strong><br />
                 <select style="width:205px;margin-bottom: 10px;" name="type">';
                 foreach ($this->type as $key => $value)
                     $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
                 $this->maincontent .= '</select><br />
 
-                <strong>'._('Describe the bug:').'</strong><br />';
+                <strong>'.i18n('Describe the bug:').'</strong><br />';
                 if (!empty($this->form_text))
                     $this->maincontent .= $textview->loadView($this->form_text, TRUE, TRUE);
                 else
                     $this->maincontent .= $textview->loadView('', TRUE, TRUE);
                 $this->maincontent .= '<br />
 
-                <input class="submit" type="submit" value="'._('Report this bug!').'" style="margin-top: 20px;" />
+                <input class="submit" type="submit" value="'.i18n('Report this bug!').'" style="margin-top: 20px;" />
                 </form>';
             }
             else
-                $this->error->displayError(_('This project has no version. You could not report a bug on it!'), 0);
+                $this->error->displayError(i18n('This project has no version. You could not report a bug on it!'), 0);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'version')
         {
@@ -1038,8 +1053,8 @@ class View {
 
             $bugs_list = $this->project_bugs->getBugsByVersion($this->id, $this->version, $sql);
 
-            $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'._('» Click here to report a bug on this project.').'</a></p>
-            <h2>'.sprintf(_('Bugs in version %s'), $this->version).'</h2>
+            $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>
+            <h2>'.i18n('Bugs in version %(version)s', array('version' => $this->version.' ')).'</h2>
 
             <table style="width: 100%;">
             <thead><tr>
@@ -1055,7 +1070,7 @@ class View {
             if ($showclosed)
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/id:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('ID').'</th>
+                '.i18n('ID').'</th>
               <th';
             if ($orderby == 'name')            
                 $this->maincontent .= ' class="current-th"';
@@ -1068,7 +1083,7 @@ class View {
             if ($showclosed)
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('Name').'</th>
+                '.i18n('Name').'</th>
               <th style="width: 10%;"';
             if ($orderby == 'priority')            
                 $this->maincontent .= ' class="current-th"';
@@ -1081,7 +1096,7 @@ class View {
             if ($showclosed)
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/priority:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('Priority').'</th>
+                '.i18n('Priority').'</th>
               <th style="width: 10%;"';
             if ($orderby == 'status')            
                 $this->maincontent .= ' class="current-th"';
@@ -1094,7 +1109,7 @@ class View {
             if ($showclosed)
                 $this->maincontent .= '/forceclosed';
                 $this->maincontent .= '/status:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-                '._('Status').'</th>
+                '.i18n('Status').'</th>
             </tr></thead>
             <tbody>
             <tfoot>
@@ -1142,7 +1157,11 @@ class View {
                 $write = ($start + 1);
             
             $this->maincontent .= '&nbsp;</td>
-            <td style="text-align: right;">'.sprintf(_('%s - %s of %s'), $write, $total, $totalbugs).'</td>
+            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+                                                  array('start' => $write,
+                                                        'max' => $total,
+                                                        'total' => $totalbugs
+                                                 )).'</td>
             </tr>
             </tfoot>';
 
@@ -1161,19 +1180,19 @@ class View {
 
                 // Show a little icon if it's a feature request
                 if ($bugs_list[$i]['type'] == 'featurerequest')
-                    $this->maincontent .= '<img src="public/images/request.png" title="'._('Feature request').'" alt="'._('Feature request').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/request.png" title="'.i18n('Feature request').'" alt="'.i18n('Feature request').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if this bug has attachements
                 $has_attachements = $this->project_bugs->bugHasAttachement($bugs_list[$i]['id']);
                 if ($has_attachements)
-                    $this->maincontent .= '<img src="public/images/package.png" title="'._('Attachement').'" alt="'._('Attachement').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/package.png" title="'.i18n('Attachement').'" alt="'.i18n('Attachement').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if it's a new bug report (unconfirmed)
                 if ($bugs_list[$i]['status'] == 'unconfirmed')
-                    $this->maincontent .= '<img src="public/images/li.png" title="'._('Unconfirmed').'" alt="'._('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/li.png" title="'.i18n('Unconfirmed').'" alt="'.i18n('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
                 // Show a little icon if this bug is resolved
                 elseif ($bugs_list[$i]['status'] == 'resolved')
-                    $this->maincontent .= '<img src="public/images/valid.png" title="'._('Resolved and closed').'" alt="'._('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/valid.png" title="'.i18n('Resolved and closed').'" alt="'.i18n('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if it's a new bug report (unconfirmed)
                 if (in_array($bugs_list[$i]['priority'], array('blocker', 'critical')))
@@ -1227,18 +1246,18 @@ class View {
             $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
 
             if ($this->ct_session->isLogged())
-                $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'._('» Click here to report a bug on this project.').'</a></p>';
+                $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>';
             else
-                $this->maincontent .= '<em>'._('You must register before report bugs.').'</em>';
+                $this->maincontent .= '<em>'.i18n('You must register before report bugs.').'</em>';
 
-            $this->maincontent .= '<h2>'._('Latest bugs filed').'</h2>
+            $this->maincontent .= '<h2>'.i18n('Latest bugs filed').'</h2>
 
             <table style="width: 100%;border-bottom: 1px #8e8e8e solid;margin-bottom: 5px;">
             <thead><tr>
-              <th style="width: 5%;">'._('ID').'</th>
-              <th>'._('Name').'</th>
-              <th style="width: 10%;">'._('Priority').'</th>
-              <th style="width: 10%;">'._('Status').'</th>
+              <th style="width: 5%;">'.i18n('ID').'</th>
+              <th>'.i18n('Name').'</th>
+              <th style="width: 10%;">'.i18n('Priority').'</th>
+              <th style="width: 10%;">'.i18n('Status').'</th>
             </tr></thead>';
 
             for ($i=0; $i<count($bugs_list); $i++)
@@ -1256,19 +1275,19 @@ class View {
 
                 // Show a little icon if it's a feature request
                 if ($bugs_list[$i]['type'] == 'featurerequest')
-                    $this->maincontent .= '<img src="public/images/request.png" title="'._('Feature request').'" alt="'._('Feature request').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/request.png" title="'.i18n('Feature request').'" alt="'.i18n('Feature request').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if this bug has attachements
                 $has_attachements = $this->project_bugs->bugHasAttachement($bugs_list[$i]['id']);
                 if ($has_attachements)
-                    $this->maincontent .= '<img src="public/images/package.png" title="'._('Attachement').'" alt="'._('Attachement').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/package.png" title="'.i18n('Attachement').'" alt="'.i18n('Attachement').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if it's a new bug report (unconfirmed)
                 if ($bugs_list[$i]['status'] == 'unconfirmed')
-                    $this->maincontent .= '<img src="public/images/li.png" title="'._('Unconfirmed').'" alt="'._('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/li.png" title="'.i18n('Unconfirmed').'" alt="'.i18n('Unconfirmed').'" style="float: right;padding-left: 5px;" />';
                 // Show a little icon if this bug is resolved
                 elseif ($bugs_list[$i]['status'] == 'resolved')
-                    $this->maincontent .= '<img src="public/images/valid.png" title="'._('Resolved and closed').'" alt="'._('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
+                    $this->maincontent .= '<img src="public/images/valid.png" title="'.i18n('Resolved and closed').'" alt="'.i18n('Resolved and closed').'" style="float: right;padding-left: 5px;" />';
 
                 // Show a little icon if it's a new bug report (unconfirmed)
                 if (in_array($bugs_list[$i]['priority'], array('blocker', 'critical')))
@@ -1317,12 +1336,12 @@ class View {
             $this->maincontent .= '</table>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/bugs">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/bugs">'._('Atom').'</a>').'
-            </div>
+            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/project/'.$this->dbname.'/bugs">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/project/'.$this->dbname.'/bugs">'.i18n('Atom').'</a>'
+                  )).'</div>
 
-            <h2>'._('Show by version').'</h2>
+            <h2>'.i18n('Show by version').'</h2>
             <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
 
             $colors = array('planned' => 'AFEEEE',
@@ -1348,11 +1367,10 @@ class View {
                     <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
                     <td style="width: 15%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><strong>'.$version.'</strong></td>
                     <td style="width: 63%;border-bottom: 1px #8e8e8e dotted;background: #fff;">
-                    <a href="project/'.$this->dbname.'/bugs/version/'.$version.'">'._('view only active bugs').'</a> -
-                    <a href="project/'.$this->dbname.'/bugs/version/'.$version.'/forceclosed">'._('view all bugs (including closed)').'</a>
+                    <a href="project/'.$this->dbname.'/bugs/version/'.$version.'">'.i18n('view only active bugs').'</a> -
+                    <a href="project/'.$this->dbname.'/bugs/version/'.$version.'/forceclosed">'.i18n('view all bugs (including closed)').'</a>
                     </td>
-                    <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.sprintf(
-                    _('%s bug(s) reported'), '<strong>'.$this->project_bugs->countReports($this->id, $version).'</strong>').'</td>
+                    <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.i18n('%(n)s bug(s) reported', array('n' => '<strong>'.$this->project_bugs->countReports($this->id, $version).'</strong>')).'</td>
                     </tr>';
                 }
                 $i ++;

@@ -26,6 +26,12 @@
  * Parse texts for CodingTeam.
  */
 
+// The following two lines are ugly, yes.
+// But, it's the more "sexy" way to do what I want to do:
+// allow users to click a line number for each code posted
+// on a page and avoid conflicts.
+global $textview_number_of_code_in_this_page;
+$textview_number_of_code_in_this_page = 0;
 
 /**
  * Textview class
@@ -60,14 +66,14 @@ class Textview {
         // If Javascript is disabled, this functions are not shown to the user
         $view = (( !$serious ) ? "<script type='text/javascript' src='public/functions.js'></script>" : '' ). "
                  <script type='text/javascript'>
-                    document.write('"._('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
+                    document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
         foreach ($language as $key_ => $value_)
             $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
-                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;"._('Allow automatic line breaks')."</label>
+                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 98%;\">".$this->value."</textarea>
-                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">"._('Need help?')."</a> - ".sprintf(_('Authorized (X)HTML tags: %s.'), '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>');
+                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>'));
 
         return $view;
     }
@@ -123,10 +129,12 @@ class Textview {
                 $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
                 $_code = $geshi->parse_code();
 
-                $hash = mb_substr(generateUniqueID(FALSE), 0, 5);
+                global $textview_number_of_code_in_this_page;
+                $textview_number_of_code_in_this_page ++;
+                $hash = $textview_number_of_code_in_this_page;
 
                 $code_ = explode("\n", $_code);
-                $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;">';
+                $code = '<table style="width: 100%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;overflow: auto;display: block;">';
                 $i = 1;
                 foreach ($code_ as $line)
                 {
@@ -135,7 +143,7 @@ class Textview {
                     else
                         $color = '#FFF0F5';
 
-                    $code .= '<tr id="'.$hash.'-line-'.$i.'"><td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#'.$hash.'-line-'.$i.'">'.$i.'</a></td><td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td></tr>';
+                    $code .= '<tr id="'.$hash.'-line-'.$i.'"><td style="width: 1%;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#'.$hash.'-line-'.$i.'">'.$i.'</a></td><td style="padding-left: 10px;background: '.$color.';"><pre>'.$line.'</pre></td></tr>';
 
                     $i ++;
                 }
@@ -210,12 +218,15 @@ class Textview {
             {
                 global $projectdbname;
 
-                if (ereg("^([A-Z]{1})([a-z]+)([A-Z]{1})([a-z]+)$", $arg[1]))
-                    return '<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[2].'</a>';
+                if ($arg[0][0] == '!')
+                    return mb_substr($arg[0], 1);
                 else
-                    return $arg[0];
+                    if (ereg("^([A-Z]{1})([a-z]+)([A-Z]{1})([a-z]+)$", $arg[1]))
+                        return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[2].'</a>';
+                    else
+                        return $arg[0];
             }
-            $txt = preg_replace_callback('#\[wiki=([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)\s(.+?)\]#s', 'wiki_parse', $txt);
+            $txt = preg_replace_callback('#[^.]\[wiki=([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)\s(.+?)\]#s', 'wiki_parse', $txt);
 
             /**
              * Wiki parse automatic

@@ -64,13 +64,13 @@ class ErrorHandler
 
         // Error status
         if ($status == 0)
-            $erstat = _('Banal');
+            $erstat = i18n('Banal');
         elseif ($status == 1)
-            $erstat = _('Important');
+            $erstat = i18n('Important');
         elseif ($status == 2)
-            $erstat = _('Critical');
+            $erstat = i18n('Critical');
         elseif ($status == 3)
-            $erstat = _('Code error');
+            $erstat = i18n('Code error');
         else
             exit('Error.');
 
@@ -78,7 +78,7 @@ class ErrorHandler
                 <html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
                 <head>
                     <base href="{tpl:baseurl}" />
-                    <title>'._('An error has occured').' - CodingTeam</title>
+                    <title>'.i18n('An error has occured').' - CodingTeam</title>
                     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
                     <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
                     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
@@ -86,7 +86,7 @@ class ErrorHandler
                 <body>
                     <div id="container">
                         <div id="content">
-                            <h1>'._('An error has occured.').'</h1>
+                            <h1>'.i18n('An error has occured.').'</h1>
                             <p>&nbsp;</p>
                             <div class="error-{erstat}">{error}</div>
                             <p>&nbsp;</p>
@@ -127,13 +127,15 @@ class ErrorHandler
                     $errmsg = 'E_UNKNOWN';
             }
         
-            $temp['error'] = _('An error occured.').'<br />'.$error[1].' ('.$error[0].' - '.$errmsg.')<br />'.sprintf(_('In: %1s at line %2s'), $error[2], $error[3]);
+            $temp['error'] = i18n('An error occured.').'<br />'.$error[1].' ('.$error[0].' - '.$errmsg.')<br />'.i18n('In: %(file)s at line %(line)d', array('file' => $error[2],
+                                                                                                                                                             'line' => $error[3]
+                                                                                                                                                            ));
         }
         else
             $temp['error'] = $error;
 
         if ($status == 0)
-            $temp['text'] = '<a href="'.$baseurl.'">'._('Go to the index').'</a>';
+            $temp['text'] = '<a href="'.$baseurl.'">'.i18n('Go to the index').'</a>';
         else
         {
             ob_start();
@@ -141,25 +143,26 @@ class ErrorHandler
             $datas = ob_get_clean();
 
             $temp['text'] = '<table style="width: 100%;">
-                             <tr><td>'._('Bug status:').'</td>
+                             <tr><td>'.i18n('Bug status:').'</td>
                                  <td><strong>'.$erstat.'</strong></td></tr>
-                             <tr><td style="background: #f0f0f0;">'._('Affects:').'</td>
+                             <tr><td style="background: #f0f0f0;">'.i18n('Affects:').'</td>
                                  <td style="background: #f0f0f0;"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td></tr>
-                             <tr><td>'._('CodingTeam version:').'</td>
+                             <tr><td>'.i18n('CodingTeam version:').'</td>
                                  <td><strong>'.file_get_contents($this->basedir.'/VERSION').'</strong></td></tr>
-                             <tr><td style="width: 150px;background: #f0f0f0;">'._('Server identification:').'</td>
+                             <tr><td style="width: 150px;background: #f0f0f0;">'.i18n('Server identification:').'</td>
                                  <td style="background: #f0f0f0;">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td></tr>
-                             <tr><td>'._('Date/time:').'</td>
+                             <tr><td>'.i18n('Date/time:').'</td>
                                  <td>'.date('Y-m-d H:i:s').'</td></tr>
                           </table>
                           <p>&nbsp;</p>
-                          <p>'._('What to do if you can reproduce this bug.').'</p>
+                          <p>'.i18n('What to do if you can reproduce this bug.').'</p>
                           <div class="error-"><ul>
-                              <li class="li"><strong>'._('Contact your server admin').'</strong><br />
-                              '._('It is the first thing to do when you see a bug on your forge.').'</li>
-                              <li class="li"><strong>'._('Report this bug to upstream').'</strong><br />
-                              '.sprintf(_('You can send all datas on this page to the CodingTeam bug tracker at this page: %s.'), '<a href="http://www.codingteam.net/project/codingteam/bugs">http://www.codingteam.net/project/codingteam/bugs</a>').'<br />
-                              '._('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
+                              <li class="li"><strong>'.i18n('Contact your server admin').'</strong><br />
+                              '.i18n('It is the first thing to do when you see a bug on your forge.').'</li>
+                              <li class="li"><strong>'.i18n('Report this bug to upstream').'</strong><br />
+                              '.i18n('You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s.',
+                                     array('url' => '<a href="http://www.codingteam.net/project/codingteam/bugs">http://www.codingteam.net/project/codingteam/bugs</a>')).'<br />
+                              '.i18n('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
                           </ul></div>';
         }
 

@@ -28,16 +28,16 @@ class head_search {
         $this->page = $page;
         $this->url = $url;
 
-        $this->in_array = array('projects' => _('Projects'),
-                                'projects-bugs' => _('Bugs'),
-                                'projects-doc' => _('Documentation'),
-                                'projects-downloads' => _('Downloads'),
-                                'projects-forum' => _('Forum'),
-                                'projects-news' => _('News'),
-                                'projects-screenshots' => _('Screenshots'),
-                                'projects-todo' => _('Todo list'),
-                                'notepad' => _('Notepad'),
-                                'users' => _('Users')
+        $this->in_array = array('projects' => i18n('Projects'),
+                                'projects-bugs' => i18n('Bugs'),
+                                'projects-doc' => i18n('Documentation'),
+                                'projects-downloads' => i18n('Downloads'),
+                                'projects-forum' => i18n('Forum'),
+                                'projects-news' => i18n('News'),
+                                'projects-screenshots' => i18n('Screenshots'),
+                                'projects-todo' => i18n('Todo list'),
+                                'notepad' => i18n('Notepad'),
+                                'users' => i18n('Users')
                                 );
     }
 
@@ -69,7 +69,7 @@ class head_search {
         }
 
         echo '</select>
-            <input class="submit" type="submit" value="'._('Search').'" />
+            <input class="submit" type="submit" value="'.i18n('Search').'" />
           </p>
         </form>';
     }

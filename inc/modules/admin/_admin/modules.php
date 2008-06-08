@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Modules - Admin - Administration'),
+        $this->metatags = array('title'       => i18n('Modules - Admin - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -73,12 +73,12 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
             else
-                $this->error->displayError(_("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'dismod' && !empty($this->page[5]))
         {
             if (in_array($this->page[5], array('users', 'index', 'projects', 'project')))
-                $this->error->displayError(_('This module cannot be disabled.'), 0);
+                $this->error->displayError(i18n('This module cannot be disabled.'), 0);
 
             $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
 
@@ -93,7 +93,7 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
             else
-                $this->error->displayError(_("The configuration file for this modules doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this modules doesn't exists or is not writable."), 0);
         }
 
         // Enable or disable views
@@ -116,12 +116,12 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
-                $this->error->displayError(_("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'disview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
             if ($this->page[6] == 'default')
-                $this->error->displayError(_('This view cannot be disabled.'), 0);
+                $this->error->displayError(i18n('This view cannot be disabled.'), 0);
 
             $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
 
@@ -140,7 +140,7 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
-                $this->error->displayError(_("The configuration file for this modules doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this modules doesn't exists or is not writable."), 0);
         }
     }
 
@@ -161,21 +161,17 @@ class View {
                 $module_xml = simplexml_load_file($xmlfile);
 
                 $name = $module_xml->name->attributes();
-                $author = $module_xml->author->attributes();
 
-                $this->maincontent .= '<h1>'._('Modules').'</h1>
-                <h2>'.htmlspecialchars($name['name']).' '.htmlspecialchars($name['version']).'</h2>
+                $this->maincontent .= '<h1>'.i18n('Modules').'</h1>
+                <h2>'.htmlspecialchars($name['name']).'</h2>
                 <p style="border-bottom: 1px #ccc solid;margin-bottom: 10px;padding-bottom: 5px;">
-                  <em>'.htmlspecialchars($module_xml->description).'</em><br />
-                  <strong>'.htmlspecialchars($author['author']).'</strong> -
-                  <a href="'.htmlspecialchars($author['url']).'">[url]</a> -
-                  <a href="mailto:'.htmlspecialchars($author['mail']).'">[mail]</a>
+                  <em>'.htmlspecialchars($module_xml->description).'</em>
                 </p>
                 <table style="margin-bottom: 20px;width: 100%;">
                  <thead>
                   <tr>
-                   <th colspan="2">'._('Name').'</th>
-                   <th style="width: 15%;">'._('Actions').'</th>
+                   <th colspan="2">'.i18n('Name').'</th>
+                   <th style="width: 15%;">'.i18n('Actions').'</th>
                   </tr>
                  </thead>
                  <tbody>';
@@ -186,12 +182,12 @@ class View {
                     if ($view['active'] == 'TRUE')
                     {
                         $color = '#C1FFC1';
-                        $link = '<a href="admin/admin/modules/disview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'._('Disable').'</a>';
+                        $link = '<a href="admin/admin/modules/disview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'.i18n('Disable').'</a>';
                     }
                     else
                     {
                         $color = '#EE9572';
-                        $link = '<a href="admin/admin/modules/enview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'._('Enable').'</a>';
+                        $link = '<a href="admin/admin/modules/enview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'.i18n('Enable').'</a>';
                     }
 
                     if ($i & 1)
@@ -217,14 +213,14 @@ class View {
         }
         else
         {
-            $this->maincontent .= '<h1>'._('Modules').'</h1>
-            <h2>'._('Modules').'</h2>
+            $this->maincontent .= '<h1>'.i18n('Modules').'</h1>
+            <h2>'.i18n('Modules').'</h2>
             <table style="margin-bottom: 20px;width: 100%;">
              <thead>
               <tr>
-               <th style="width: 20%;" colspan="2">'._('Name').'</th>
-               <th>'._('Informations').'</th>
-               <th style="width: 15%;">'._('Actions').'</th>
+               <th style="width: 20%;" colspan="2">'.i18n('Name').'</th>
+               <th>'.i18n('Informations').'</th>
+               <th style="width: 15%;">'.i18n('Actions').'</th>
               </tr>
              </thead>
              <tbody>';
@@ -247,12 +243,12 @@ class View {
                     if ($is_active == 'TRUE')
                     {
                         $color = '#C1FFC1';
-                        $link = '<a href="admin/admin/modules/dismod/'.$module.'">'._('Disable').'</a>';
+                        $link = '<a href="admin/admin/modules/dismod/'.$module.'">'.i18n('Disable').'</a>';
                     }
                     else
                     {
                         $color = '#EE9572';
-                        $link = '<a href="admin/admin/modules/enmod/'.$module.'">'._('Enable').'</a>';
+                        $link = '<a href="admin/admin/modules/enmod/'.$module.'">'.i18n('Enable').'</a>';
                     }
 
                     if ($i & 1)

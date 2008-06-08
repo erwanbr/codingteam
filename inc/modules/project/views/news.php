@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -67,11 +67,11 @@ class View {
         {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $title = _('Add -');
+                    $title = i18n('Add -');
                 else
-                    $this->error->displayError(_('You are not an admin of this project.'), 0);
+                    $this->error->displayError(i18n('You are not an admin of this project.'), 0);
             else
-                $this->error->displayError(_('You have to be logged.'), 0);
+                $this->error->displayError(i18n('You have to be logged.'), 0);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
@@ -88,14 +88,14 @@ class View {
                         $this->news_text = htmlspecialchars($this->project_news->getText());
                     }
                     else
-                        $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                        $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
-                    $title = sprintf('Edit %s', _(htmlspecialchars($this->news_title)).' - ');        
+                    $title = i18n('Edit %(title)s - ', array('title' => $this->news_title));        
                 }
                 else
-                    $this->error->displayError(_('You are not an admin of this project.'), 0);
+                    $this->error->displayError(i18n('You are not an admin of this project.'), 0);
             else
-                $this->error->displayError(_('You have to be logged.'), 0);
+                $this->error->displayError(i18n('You have to be logged.'), 0);
         }
         elseif (!empty($this->page[4]) && in_array($this->page[4], array('delete', 'show')) && !empty($this->page[5]))
         {
@@ -116,12 +116,12 @@ class View {
                 $this->news_nbseen = $this->project_news->getNbseen();
             }
             else
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
-            $title = _(htmlspecialchars($this->news_title).' - ');
+            $title = i18n(htmlspecialchars($this->news_title).' - ');
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
-            $title = _('Latest');
+            $title = i18n('Latest');
         else
             exit('Error.');
 
@@ -136,7 +136,10 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('%s News - %s'), $title, $this->name),
+        $this->metatags = array('title'       => i18n('%(title)s News - %(name)s',
+                                                      array('title' => $title,
+                                                            'name' => $this->name
+                                                     )),
                                 'feed'         => 'project/'.$this->dbname.'/news',
                                 'description' => '',
                                 'keywords'    => ''
@@ -159,9 +162,9 @@ class View {
     function showFeed()
     {
         global $baseurl;
-        $feed_array['title'] = sprintf(_('%s news'), $this->name);
+        $feed_array['title'] = i18n('%(name)s news', array('name' => $this->name));
         $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
-        $feed_array['description'] = sprintf(_('Latest news for %s.'), $this->name);
+        $feed_array['description'] = i18n('Latest news for %(name)s.', array('name' => $this->name));
 
         $list = $this->project_news->getNews($this->id, 'LIMIT 5');
 
@@ -259,12 +262,12 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('News').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('News').'</h1>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
-                $this->maincontent .= '<a href="project/'.$this->dbname.'/news/add">'._('Add a new post').'</a>';
+                $this->maincontent .= '<a href="project/'.$this->dbname.'/news/add">'.i18n('Add a new post').'</a>';
 
                 if (!empty($this->page[4]) && $this->page[4] == 'add' || $this->page[4] == 'edit')
                 {
@@ -273,9 +276,9 @@ class View {
                     $textview = new TextView();
 
                     if ($this->page[4] == 'edit')
-                        $this->maincontent .= '<h2>'._('Edit this post').'</h2>';
+                        $this->maincontent .= '<h2>'.i18n('Edit this post').'</h2>';
                     else
-                        $this->maincontent .= '<h2>'._('Add a new post').'</h2>';
+                        $this->maincontent .= '<h2>'.i18n('Add a new post').'</h2>';
 
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form"><p>';
 
@@ -283,7 +286,7 @@ class View {
                         $this->maincontent .= '<input type="hidden" name="edit" value="'.$this->news_id.'-'.$this->news_link.'" />';
 
                     $this->maincontent .= '
-                    <strong>'._('Post title:').'</strong><br />
+                    <strong>'.i18n('Post title:').'</strong><br />
                     <input type="text" style="width:200px;" maxlength="255" name="title" value="';
                     if (!empty($this->form_title))
                         $this->maincontent .= htmlspecialchars($this->form_title);
@@ -293,7 +296,7 @@ class View {
                         $this->maincontent .= '';
 
                     $this->maincontent .= '" /><br /><br />
-                    <strong>'._('Content:').'</strong><br />';
+                    <strong>'.i18n('Content:').'</strong><br />';
 
                     if (!empty($this->form_text))
                         $value = htmlspecialchars($this->form_text);
@@ -304,7 +307,7 @@ class View {
 
                     $this->maincontent .= $textview->loadView($value).
                     '<br /><br />
-                    <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'._('Set up').'" />
+                    <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
                     </p>
                     </form>';
                 }
@@ -326,19 +329,21 @@ class View {
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/delete/'.$this->news_id.'-'.$this->news_link.'">'._('Delete').'</a> -
-                    <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'._('Edit').'</a> - ';
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/delete/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Delete').'</a> -
+                    <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit').'</a> - ';
 
-            $this->maincontent .= sprintf(_('Written by %s on %s'), '<a href="users/show/'.$nick.'">'.$nick.'</a>', i18nDate($this->news_datetime, $this->lang)).'
-            - <strong>'.sprintf(_('%s seens'), $this->news_nbseen).'</strong></div>';
+            $this->maincontent .= i18n('Written by %(nick)s on %(date)s',
+                                       array('nick' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
+                                             'date' => i18nDate($this->news_datetime, $this->lang)
+                                      )).'- <strong>'.i18n('%(n)d seens', array('n' => $this->news_nbseen)).'</strong></div>';
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
             $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/news">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/news">'._('Atom').'</a>').'
-            </div>';
+            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/project/'.$this->dbname.'/news">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/project/'.$this->dbname.'/news">'.i18n('Atom').'</a>'
+                  )).'</div>';
 
             if (is_numeric($this->page[4]))
                 $page = $this->page[4] - 1;
@@ -404,7 +409,11 @@ class View {
                 $write = ($start + 1);
             
             $this->maincontent .= '</td>
-            <td style="text-align: right;">'.sprintf(_('%s - %s of %s'), $write, $total, $news_list[0]).'</td>
+            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+                                                  array('start' => $write,
+                                                        'max' => $total,
+                                                        'total' => $news_list[0]
+                                                 )).'</td>
             </tr>
             </tfoot>
             </table>';

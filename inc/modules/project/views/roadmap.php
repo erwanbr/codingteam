@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -75,7 +75,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Roadmap - %s'), $this->name),
+        $this->metatags = array('title'       => i18n('Roadmap - %(name)s', array('name' => $this->name)),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -93,17 +93,17 @@ class View {
     function showPage()
     {
         $versions = $this->project_versions->getVersions($this->id);
-        $this->maincontent .= '<h1>'._('Roadmap').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Roadmap').'</h1>';
 
         $colors = array('cancelled' => 'EE9572',
                         'todo' => 'FAEBD7',
                         'working' => 'FFFACD',
                         'done' => 'C1FFC1'
                        );
-        $states = array('cancelled' => _('Cancelled'),
-                        'todo' => _('Todo'),
-                        'working' => _('Working'),
-                        'done' => _('Done')
+        $states = array('cancelled' => i18n('Cancelled'),
+                        'todo' => i18n('Todo'),
+                        'working' => i18n('Working'),
+                        'done' => i18n('Done')
                        );
         $version_colors = array('planned' => 'AFEEEE',
                                 'development' => 'E0FFFF',
@@ -163,7 +163,10 @@ class View {
                   <span style="padding-left: 20px;">'.(int)$done_bugs_percent.'%</span>
                 </div>
 
-                <div style="padding-top: 30px;margin-bottom: 30px;">'.sprintf(_('%s bug(s) on %s are marked as resolved.'), '<strong>'.$done_bugs.'</strong>', '<strong>'.$total_bugs.'</strong>').'&nbsp;</div>';
+                <div style="padding-top: 30px;margin-bottom: 30px;">'.i18n('%(done)s bug(s) on %(total)s are marked as resolved.',
+                                                                           array('done' => '<strong>'.$done_bugs.'</strong>',
+                                                                                 'total' => '<strong>'.$total_bugs.'</strong>'
+                                                                          )).'&nbsp;</div>';
 
             }
 

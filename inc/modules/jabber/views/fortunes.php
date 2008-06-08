@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Fortunes - Jabber'),
+        $this->metatags = array('title'       => i18n('Fortunes - Jabber'),
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -61,7 +61,7 @@ class View {
                     $this->fortunes->setVote($votes - 1);
             }
             else
-                $this->error->displayError(_('Fortune not found or vote already counted for today.'), 0);
+                $this->error->displayError(i18n('Fortune not found or vote already counted for today.'), 0);
 
             deleteCacheVersion('/jabber/fortunes', TRUE);
 
@@ -85,9 +85,9 @@ class View {
     function showFeed()
     {
         global $baseurl;
-        $feed_array['title'] = _('Fortunes');
+        $feed_array['title'] = i18n('Fortunes');
         $feed_array['link'] = $baseurl.'jabber/fortunes';
-        $feed_array['description'] = _('Latest fortunes.');
+        $feed_array['description'] = i18n('Latest fortunes.');
 
         $list = $this->fortunes->getLatestFortunes(0, 5);
 
@@ -141,7 +141,7 @@ class View {
 
                 // No special chars in the nickname
                 if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
-                    $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+                    $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
                 $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
@@ -151,7 +151,7 @@ class View {
                 if (!ereg("^([0-9a-z]{40})$" , $captcha_))
                     exit('Error.');
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
-                    $this->form_error = _('Please verify the captcha.');
+                    $this->form_error = i18n('Please verify the captcha.');
 
                 $registered_id = '';
             }
@@ -173,8 +173,8 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('Fortunes').'</h1>
-        <a href="jabber/fortunes/add">'._('Add a new fortune').'</a>';
+        $this->maincontent .= '<h1>'.i18n('Fortunes').'</h1>
+        <a href="jabber/fortunes/add">'.i18n('Add a new fortune').'</a>';
 
         if ((empty($this->page[3]) || $this->page[3] == 'top') || (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
         {
@@ -205,13 +205,11 @@ class View {
                 $fortunes_list = $this->fortunes->getLatestFortunes($start, $max);
 
                 $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-                '.sprintf(
-                _('Feed subscription: %s or %s.'), '<a href="rss/jabber/fortunes">'._('RSS').'</a>',
-                '<a href="atom/jabber/fortunes">'._('Atom').'</a>').'
-                </div>';
+                '.i18n('Feed subscription: %(rss)s or %(atom)s.', array('rss' => '<a href="rss/jabber/fortunes">'.i18n('RSS').'</a>',
+                                                                        'atom' => '<a href="atom/jabber/fortunes">'.i18n('Atom').'</a>')).'</div>';
             }
 
-            $this->maincontent .= '<h2>'.sprintf(_('Browsing %s fortunes'), $fortunes_list[0]).'</h2>';
+            $this->maincontent .= '<h2>'.i18n('Browsing %(n)d fortunes', array('n' => $fortunes_list[0])).'</h2>';
 
             foreach ($fortunes_list[1] as $fortune)
             {
@@ -222,7 +220,7 @@ class View {
                   <a href="jabber/fortunes/vote/'.$fortune['id'].'/good"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
                 </div>
 
-                <h1><a href="jabber/fortunes/show/'.$fortune['id'].'">'._('Show this fortune').'</a></h1>
+                <h1><a href="jabber/fortunes/show/'.$fortune['id'].'">'.i18n('Show this fortune').'</a></h1>
 
                 <p>
                 '.$this->fortunes->pretty_fortune($fortune['text']).'
@@ -230,7 +228,7 @@ class View {
 
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$fortune['id'].'">'._('Delete this fortune').'</a></li></ul>';
+                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$fortune['id'].'">'.i18n('Delete this fortune').'</a></li></ul>';
 
                 $this->maincontent .= '</div>'; 
 
@@ -265,7 +263,11 @@ class View {
                 $write = ($start + 1);
             
             $this->maincontent .= '</td>
-            <td style="text-align: right;">'.sprintf(_('%s - %s of %s'), $write, $total, $fortunes_list[0]).'</td>
+            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+                                                  array('start' => $write,
+                                                        'max' => $total,
+                                                        'total' => $fortunes_list[0]
+                                                 )).'</td>
             </tr>
             </tfoot>
             </table>';
@@ -274,7 +276,7 @@ class View {
         {
             if (is_numeric($this->page[4]) && $this->fortunes->load($this->page[4]))
             {
-                $this->maincontent .= '<h2>'.sprintf(_('Showing fortune #%s'), $this->page[4]).'</h2>';
+                $this->maincontent .= '<h2>'.i18n('Showing fortune #%(id)d', array('id' => $this->page[4])).'</h2>';
 
                 $this->maincontent .= '<div class="fortune">
                 <div class="vote">
@@ -283,7 +285,7 @@ class View {
                   <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/good"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
                 </div>
 
-                <h1><a href="jabber/fortunes/show/'.$this->fortunes->getId().'">'._('Permanent link').'</a></h1>
+                <h1><a href="jabber/fortunes/show/'.$this->fortunes->getId().'">'.i18n('Permanent link').'</a></h1>
 
                 <p>
                 '.$this->fortunes->pretty_fortune($this->fortunes->getText()).'
@@ -291,7 +293,7 @@ class View {
 
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$this->fortunes->getId().'">'._('Delete this fortune').'</a></li></ul>';
+                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$this->fortunes->getId().'">'.i18n('Delete this fortune').'</a></li></ul>';
 
                 $this->maincontent .= '</div>'; 
 
@@ -301,14 +303,14 @@ class View {
         }
         elseif ($this->page[3] == 'add')
         {
-            $this->maincontent .= '<h2>'._('Add a fortune').'</h2>';
+            $this->maincontent .= '<h2>'.i18n('Add a fortune').'</h2>';
 
             if (is_string($this->form_error))
                 $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
             $this->maincontent .= '<form action="'.getURLByTags($this->page).'" method="post">
             <p>
-            <strong>'._('Fortune:').'</strong><br />
+            <strong>'.i18n('Fortune:').'</strong><br />
             <textarea name="text" cols="100" rows="10" style="width: 98%;"></textarea>';
 
             if (!$this->ct_session->isLogged())
@@ -316,12 +318,12 @@ class View {
                 $captcha = generateCaptcha();
 
                 $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
-                <strong>'._('Captcha security:').'</strong><br />
-                '._('In order to check you are not a robot, please answer to that simple question:').'<br />
+                <strong>'.i18n('Captcha security:').'</strong><br />
+                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
                     <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'._('Nickname:').'</strong><br />
+                <strong>'.i18n('Nickname:').'</strong><br />
                 <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
                 if (!empty($this->form_nickname))
                     echo htmlspecialchars($this->form_nickname);
@@ -330,7 +332,7 @@ class View {
             else
                 $this->maincontent .= '<br /><br />';
 
-            $this->maincontent .= '<input type="submit" class="submit" value="'._('Quote it!').'" />
+            $this->maincontent .= '<input type="submit" class="submit" value="'.i18n('Quote it!').'" />
             </p>
             </form>';
         }

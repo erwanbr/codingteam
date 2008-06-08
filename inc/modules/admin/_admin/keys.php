@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Keys editor - Admin - Administration'),
+        $this->metatags = array('title'       => i18n('Keys editor - Admin - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -71,7 +71,7 @@ class View {
     function showPage()
     {
         $listkeys = $this->config->listkeys();
-        $this->maincontent .= '<h1>'._('Keys editor').'</h1>
+        $this->maincontent .= '<h1>'.i18n('Keys editor').'</h1>
         <form action="'.getURLByTags($this->page).'" method="post">';
         
         for ($i=0; $i<count($listkeys); $i++)
@@ -79,9 +79,9 @@ class View {
             $this->maincontent .= '<h2>'.$listkeys[$i]['group'].'</h2>
             <table style="margin-bottom: 20px;width: 100%;">
             <thead><tr>
-            <th style="width: 16%;" class="current-th">'._('Key name').'</th>
-            <th style="width: 250px;">'._('Key value').'</th>
-            <th style="">'._('Key description (english only)').'</th>
+            <th style="width: 16%;" class="current-th">'.i18n('Key name').'</th>
+            <th style="width: 250px;">'.i18n('Key value').'</th>
+            <th style="">'.i18n('Key description (english only)').'</th>
             </tr></thead>
             <tbody>';
 
@@ -137,7 +137,7 @@ class View {
             </table>';
         }
 
-        $this->maincontent .= '<p><input type="submit" class="submit" style="float: right;" value="'._('Change configuration settings').'" /></p>
+        $this->maincontent .= '<p><input type="submit" class="submit" style="float: right;" value="'.i18n('Change configuration settings').'" /></p>
         </form>';
 
         return $this->maincontent;

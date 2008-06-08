@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('About'),
+        $this->metatags = array('title'       => i18n('About'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -57,7 +57,7 @@ class View {
         if ($page)
             $this->maincontent = '<h1>'.$page['title'].'</h1><br />'.$page['text'];
         else
-            $this->maincontent = _('No document.');
+            $this->maincontent = i18n('No document.');
 
         return $this->maincontent;
     }

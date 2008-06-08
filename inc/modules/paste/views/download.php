@@ -53,7 +53,7 @@ class View {
         $ext = $this->paste->getLanguage();        
         
         if (!$this->paste)
-            exit(_('Error: paste not found.'));
+            exit(i18n('Error: paste not found.'));
         else
         {
             Header('Content-Type: application/force-download');

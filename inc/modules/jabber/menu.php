@@ -36,22 +36,24 @@ class JabberMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => _('Jabber'), 'position' => 2);
+        $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => i18n('Jabber'), 'position' => 2);
 
         // Page menu
         $this->pagemenu = '';
 
         if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')
             $this->pagemenu .= '<ul id="rootmenu">
-            <li '.( ($this->page[2] == 'default') ? 'class="current" style="background-image: url(\'public/images/icons/apps/im-jabber.png\');"' : '' ).'>
-            <a href="jabber/default/nbuser:desc">'._('Chat rooms list').'</a></li>
+            <li '.( ($this->page[2] == 'default') ?
+            'class="current"><a href="jabber/default/nbuser:desc"><img src="public/images/icons/apps/im-jabber.png" style="float: left;padding-right: 5px;" />' :
+            '><a href="jabber/default/nbuser:desc">' ).i18n('Chat rooms list').'</a></li>
 
-            <li '.( ($this->page[2] == 'fortunes') ? 'class="current" style="background-image: url(\'public/images/icons/stock/image/stock_draw-callouts.png\');"' : '' ).'>
-            <a href="jabber/fortunes">'._('Fortunes').'</a>
+            <li '.( ($this->page[2] == 'fortunes') ?
+            'class="current"><a href="jabber/fortunes"><img src="public/images/icons/stock/image/stock_draw-callouts.png" style="float: left;padding-right: 5px;" />' :
+            '><a href="jabber/fortunes">' ).i18n('Fortunes').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
-              <li><a href="jabber/fortunes">'._('Latest fortunes').'</a></li>
-              <li><a href="jabber/fortunes/top">'._('Top').'</a></li>
-              <li><a href="jabber/fortunes/add"><strong>'._('Add a fortune').'</strong></a></li>
+              <li><a href="jabber/fortunes">'.i18n('Latest fortunes').'</a></li>
+              <li><a href="jabber/fortunes/top">'.i18n('Top').'</a></li>
+              <li><a href="jabber/fortunes/add"><strong>'.i18n('Add a fortune').'</strong></a></li>
             </ul></li>
 
             </ul><div style="margin-bottom: 3.0em;">&nbsp;</div>';

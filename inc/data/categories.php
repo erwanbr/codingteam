@@ -18,82 +18,82 @@
 #
 # ***** END LICENSE BLOCK *****
 
-$categories['calculation'] = _('Calculation');
-$categories['calculation-clustering'] = _('Clustering');
-$categories['calculation-mathematic'] = _('Mathematic');
+$categories['calculation'] = i18n('Calculation');
+$categories['calculation-clustering'] = i18n('Clustering');
+$categories['calculation-mathematic'] = i18n('Mathematic');
 
-$categories['database'] = _('Database');
-$categories['database-engine'] = _('Engine');
-$categories['database-frontend'] = _('Front-End');
+$categories['database'] = i18n('Database');
+$categories['database-engine'] = i18n('Engine');
+$categories['database-frontend'] = i18n('Front-End');
 
-$categories['financial'] = _('Company and finance');
-$categories['financial-accounting'] = _('Accounting');
-$categories['financial-erp'] = _('ERP');
-$categories['financial-budgeting'] = _('Budgeting and forecasting');
-$categories['financial-business'] = _('Business');
-$categories['financial-crm'] = _('CRM');
+$categories['financial'] = i18n('Company and finance');
+$categories['financial-accounting'] = i18n('Accounting');
+$categories['financial-erp'] = i18n('ERP');
+$categories['financial-budgeting'] = i18n('Budgeting and forecasting');
+$categories['financial-business'] = i18n('Business');
+$categories['financial-crm'] = i18n('CRM');
 
-$categories['game'] = _('Game');
-$categories['game-fps'] = _('First person shooter');
-$categories['game-mud'] = _('Multi-User Dungeons');
-$categories['game-rts'] = _('Real time strategy');
-$categories['game-rp'] = _('Role-Playing');
+$categories['game'] = i18n('Game');
+$categories['game-fps'] = i18n('First person shooter');
+$categories['game-mud'] = i18n('Multi-User Dungeons');
+$categories['game-rts'] = i18n('Real time strategy');
+$categories['game-rp'] = i18n('Role-Playing');
 
-$categories['hardware'] = _('Hardware');
-$categories['hardware-driver'] = _('Driver');
-$categories['hardware-mainframe'] = _('Mainframe');
+$categories['hardware'] = i18n('Hardware');
+$categories['hardware-driver'] = i18n('Driver');
+$categories['hardware-mainframe'] = i18n('Mainframe');
 
-$categories['image'] = _('Image and graphics');
-$categories['image-3d'] = _('3D modeling/rendering');
-$categories['image-editor'] = _('Editor');
-$categories['image-conversion'] = _('Conversion');
+$categories['image'] = i18n('Image and graphics');
+$categories['image-3d'] = i18n('3D modeling/rendering');
+$categories['image-editor'] = i18n('Editor');
+$categories['image-conversion'] = i18n('Conversion');
 
-$categories['multimedia'] = _('Multimedia');
-$categories['multimedia-audio'] = _('Audio');
-$categories['multimedia-video'] = _('Video');
+$categories['multimedia'] = i18n('Multimedia');
+$categories['multimedia-audio'] = i18n('Audio');
+$categories['multimedia-video'] = i18n('Video');
 
-$categories['network'] = _('Internet and network');
-$categories['network-browser'] = _('Browser');
-$categories['network-im'] = _('Instant messaging');
-$categories['network-mailing'] = _('Mailing and addressbook');
-$categories['network-monitoring'] = _('Monitoring');
-$categories['network-utils'] = _('Utilities');
-$categories['network-wireless'] = _('Wireless');
+$categories['network'] = i18n('Internet and network');
+$categories['network-browser'] = i18n('Browser');
+$categories['network-im'] = i18n('Instant messaging');
+$categories['network-mailing'] = i18n('Mailing and addressbook');
+$categories['network-monitoring'] = i18n('Monitoring');
+$categories['network-utils'] = i18n('Utilities');
+$categories['network-wireless'] = i18n('Wireless');
 
-$categories['office'] = _('Office');
-$categories['office-calendar'] = _('Calendar');
-$categories['office-project'] = _('Project management');
-$categories['office-suite'] = _('Suite');
+$categories['office'] = i18n('Office');
+$categories['office-calendar'] = i18n('Calendar');
+$categories['office-project'] = i18n('Project management');
+$categories['office-suite'] = i18n('Suite');
 
-$categories['os'] = _('Operating System');
-$categories['os-de'] = _('Desktop Environment');
-$categories['os-filesystem'] = _('Filesystem');
-$categories['os-kernel'] = _('Kernel');
-$categories['os-wm'] = _('Window Manager');
+$categories['os'] = i18n('Operating System');
+$categories['os-de'] = i18n('Desktop Environment');
+$categories['os-filesystem'] = i18n('Filesystem');
+$categories['os-kernel'] = i18n('Kernel');
+$categories['os-wm'] = i18n('Window Manager');
 
-$categories['programming'] = _('Programming');
-$categories['programming-compiler'] = _('Compiler');
-$categories['programming-documentation'] = _('Documentation');
-$categories['programming-framework'] = _('Framework');
-$categories['programming-i18n'] = _('Internationalization');
-$categories['programming-interpreter'] = _('Interpreter');
-$categories['programming-quality'] = _('Quality assurance');
-$categories['programming-version'] = _('Version control');
+$categories['programming'] = i18n('Programming');
+$categories['programming-compiler'] = i18n('Compiler');
+$categories['programming-documentation'] = i18n('Documentation');
+$categories['programming-framework'] = i18n('Framework');
+$categories['programming-i18n'] = i18n('Internationalization');
+$categories['programming-interpreter'] = i18n('Interpreter');
+$categories['programming-quality'] = i18n('Quality assurance');
+$categories['programming-version'] = i18n('Version control');
 
-$categories['scientific'] = _('Scientific and Engineering');
-$categories['scientific-ai'] = _('Artificial Intelligence');
-$categories['scientific-astronomy'] = _('Astronomy');
-$categories['scientific-cad'] = _('CAD');
-$categories['scientific-chemistry'] = _('Chemistry and physic');
+$categories['scientific'] = i18n('Scientific and Engineering');
+$categories['scientific-ai'] = i18n('Artificial Intelligence');
+$categories['scientific-astronomy'] = i18n('Astronomy');
+$categories['scientific-cad'] = i18n('CAD');
+$categories['scientific-chemistry'] = i18n('Chemistry and physic');
 
-$categories['security'] = _('Security');
-$categories['security-cryptography'] = _('Cryptography');
-$categories['security-firewall'] = _('Firewall');
+$categories['security'] = i18n('Security');
+$categories['security-cryptography'] = i18n('Cryptography');
+$categories['security-firewall'] = i18n('Firewall');
 
-$categories['sysadmin'] = _('System administration');
-$categories['sysadmin-authentification'] = _('Authentification');
-$categories['sysadmin-shell'] = _('Shell');
-$categories['sysadmin-utils'] = _('Utilities');
+$categories['sysadmin'] = i18n('System administration');
+$categories['sysadmin-authentification'] = i18n('Authentification');
+$categories['sysadmin-shell'] = i18n('Shell');
+$categories['sysadmin-utils'] = i18n('Utilities');
 
-$categories['other'] = _('Other');
+$categories['other'] = i18n('Other');
 ?>

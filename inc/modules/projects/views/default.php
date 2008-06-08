@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Projects'),
+        $this->metatags = array('title'       => i18n('Projects'),
                                 'feed'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
@@ -45,9 +45,9 @@ class View {
     function showFeed()
     {
         global $baseurl;
-        $rss_array['title'] = _('Projects');
+        $rss_array['title'] = i18n('Projects');
         $rss_array['link'] = $baseurl.'projects';
-        $rss_array['description'] = _('Latest projects registered.');
+        $rss_array['description'] = i18n('Latest projects registered.');
 
         $projects = getClass('projects.projects', $this->ct_db);
         $list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
@@ -83,8 +83,8 @@ class View {
         global $basedir;
         require_once($basedir.'/inc/data/categories.php');
         $subcategories = $categories;
-        $this->maincontent .= '<h1>'._('Projects').'</h1>
-        <h2>'._('Categories').'</h2><ul>';
+        $this->maincontent .= '<h1>'.i18n('Projects').'</h1>
+        <h2>'.i18n('Categories').'</h2><ul>';
 
         asort ($categories);
         foreach ($categories as $key => $value)
@@ -105,13 +105,13 @@ class View {
 
         $this->maincontent .= '
         <div style="height: 10px;clear: left;">&nbsp;</div>
-        <h2>'._('Latest projects registered').'</h2>
+        <h2>'.i18n('Latest projects registered').'</h2>
         <table style="width: 100%;">
         <thead><tr>
-        <th colspan="2">'._('Project name').'</th>
-        <th style="width: 15%;" class="center">'._('Registered').'</th>
-        <th style="width: 10%;" class="center">'._('Popularity').'</th>
-        <th style="width: 15%;" class="center">'._('Downloads').'</th>
+        <th colspan="2">'.i18n('Project name').'</th>
+        <th style="width: 15%;" class="center">'.i18n('Registered').'</th>
+        <th style="width: 10%;" class="center">'.i18n('Popularity').'</th>
+        <th style="width: 15%;" class="center">'.i18n('Downloads').'</th>
         </tr></thead>
         <tbody>';
 
@@ -133,13 +133,13 @@ class View {
                 $date = mb_substr($projects_list[$i]['date'], 0, 10);
                 $userid = $projects_list[$i]['userid'];
 
-                $available_status = array('planned' => _('Planned'),
-                                          'development' => _('Development'),
-                                          'testing' => _('Testing'),
-                                          'alpha' => _('Alpha'),
-                                          'beta' => _('Beta'),
-                                          'stable' => _('Stable'),
-                                          'abandonned' => _('Abandonned')
+                $available_status = array('planned' => i18n('Planned'),
+                                          'development' => i18n('Development'),
+                                          'testing' => i18n('Testing'),
+                                          'alpha' => i18n('Alpha'),
+                                          'beta' => i18n('Beta'),
+                                          'stable' => i18n('Stable'),
+                                          'abandonned' => i18n('Abandonned')
                                          );
 
                 $file = 'public/upload/projects/'.$dbname.'/'.$logo;
@@ -163,11 +163,11 @@ class View {
                 <td colspan="3">
                  '.$text.'&nbsp;
                 </td>
-                <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+                <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
                 $this->maincontent .= '</tr>
                 <tr>
                 <td colspan="4">
-                <ul><li>'._('Filed in: ');
+                <ul><li>'.i18n('Filed in: ');
                 $catarray = explode('-', $category);
                 for ($j=0; $j<count($catarray); $j++)
                 {
@@ -183,7 +183,7 @@ class View {
                 $this->maincontent .= '</li></ul></td>';
 
                 if (!empty($website))
-                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
                 else
                     $this->maincontent .= '<td>&nbsp;</td>';
 
@@ -196,9 +196,10 @@ class View {
         </table>
 
         <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.sprintf(
-        _('Feed subscription: %s or %s.'), '<a href="rss/projects">'._('RSS').'</a>',
-        '<a href="atom/projects">'._('Atom').'</a>').'
+        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+               array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
+                     'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'
+              )).'
         </div>';
 
         return $this->maincontent;

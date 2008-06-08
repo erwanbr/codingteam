@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Delete a project'),
+        $this->metatags = array('title'       => i18n('Delete a project'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -50,7 +50,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[3], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -58,15 +58,15 @@ class View {
 
         // Exit if not logged
         if (!$this->ct_session->isLogged())
-            $this->error->displayError(_('You cannot delete a project before your registration.'), 0);
+            $this->error->displayError(i18n('You cannot delete a project before your registration.'), 0);
 
         // Verify if user can do this
         if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            $this->error->displayError(_('You cannot delete a project that are not yours.'), 0);
+            $this->error->displayError(i18n('You cannot delete a project that are not yours.'), 0);
 
         // Verify that the project is ready to show
         if (!$this->project->getValidity() && !is_level($_SESSION['id'], 'administrator', $this->ct_db))
-            $this->error->displayError(_('This project have to be validated.'), 0); 
+            $this->error->displayError(i18n('This project have to be validated.'), 0); 
 
         // Delete project
         if (!empty($this->page[4]) && $this->page[4] === 'valid')
@@ -78,7 +78,7 @@ class View {
             exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
 
             $this->project->deleteProject();
-            $this->form_info = sprintf(_('%s has been deleted!'), $this->name);
+            $this->form_info = i18n('%(project)s has been deleted!', array('project' => $this->name));
         }
     }
 
@@ -96,9 +96,11 @@ class View {
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
         else
         {
-            $this->maincontent .= '<h1>'.sprintf(_('Delete %s!'), $this->name).'</h1>
-            <p>'._('Do you <strong>REALLY</strong> want to delete this project ?').'<br />';
-            $this->maincontent .= sprintf(_('If you know what you are doing, %s to delete this project.'), '<a href="projects/delete/'.$this->dbname.'/valid">'._('click here').'</a>').'</p>';
+            $this->maincontent .= '<h1>'.i18n('Delete %(project)s!', array('project' => $this->name)).'</h1>
+            <p>'.i18n('Do you <strong>REALLY</strong> want to delete this project ?').'<br />';
+            $this->maincontent .= i18n('If you know what you are doing, %(link)s to delete this project.',
+                                       array('link' => '<a href="projects/delete/'.$this->dbname.'/valid">'.i18n('click here').'</a>'
+                                      )).'</p>';
 
         }
 

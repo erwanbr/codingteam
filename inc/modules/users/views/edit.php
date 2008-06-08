@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Edit an account'),
+        $this->metatags = array('title'       => i18n('Edit an account'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -43,12 +43,12 @@ class View {
 
         // Exit if logged
         if (!$this->ct_session->isLogged())
-            $this->error->displayError(_('You cannot edit an account as an unregistered user.'), 0);
+            $this->error->displayError(i18n('You cannot edit an account as an unregistered user.'), 0);
 
         // Exit if not admin or not username
         $this->user = getUser($this->page[3], $this->ct_db, 'nickname');
         if ($_SESSION['id'] != $this->user->getId() && !is_level($_SESSION['id'], 'administrator', $this->ct_db))
-            $this->error->displayError(_('This is not your account!'), 0);
+            $this->error->displayError(i18n('This is not your account!'), 0);
 
         $this->nickname = $this->user->getNickname();
 
@@ -97,7 +97,7 @@ class View {
 
             // Test
             if (empty($this->form_mail) OR empty($this->form_name) OR empty($this->form_surname))
-                    $this->form_error = _('Mail, name and surname fields are required to proceed the account modification.');
+                    $this->form_error = i18n('Mail, name and surname fields are required to proceed the account modification.');
             
             // Avatars
             if (!in_array($_POST['avatar'], array('jabber', 'upload', 'no', 'nochange')))
@@ -113,7 +113,7 @@ class View {
                         unlink($content_dir.$this->nickname);
 
                     if (empty($this->form_jabberid))
-                        $this->form_error = _('You should set up a Jabber ID for your avatar.');
+                        $this->form_error = i18n('You should set up a Jabber ID for your avatar.');
                     else
                         $this->form_avatar = '!jabber!';
                     break;
@@ -133,7 +133,7 @@ class View {
                     $tmp_file = $_FILES['userfile']['tmp_name'];
 
                     if(!is_uploaded_file($tmp_file))
-                        $this->form_error = _('File not found.');
+                        $this->form_error = i18n('File not found.');
 
                     if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['userfile']['name']))
                         exit('Error: Unidentified error occurred.');
@@ -141,13 +141,13 @@ class View {
                     $type_file = $_FILES['userfile']['type'];
 
                     if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png'))
-                        $this->form_error = _('Filetype not acceptable.');
+                        $this->form_error = i18n('Filetype not acceptable.');
 
                     if (file_exists($content_dir.$this->nickname))
                         unlink($content_dir.$this->nickname);
 
                     if(!move_uploaded_file($tmp_file, $content_dir.$this->nickname))
-                        $this->form_error = _('Error when trying to upload file.');
+                        $this->form_error = i18n('Error when trying to upload file.');
                             
                     $this->form_avatar = $this->nickname;
                     break;
@@ -185,9 +185,9 @@ class View {
         $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">';
 
         $omnipresence_jid = $this->config->get('jabber', 'omnipresence-jid');
-        $this->maincontent .= '<div style="margin-left: 700px;position: absolute;"><h3>'._('Avatar').'</h3><p>
+        $this->maincontent .= '<div style="margin-left: 700px;position: absolute;"><h3>'.i18n('Avatar').'</h3><p>
         <label><input type="radio" name="avatar" value="jabber" /><strong>&nbsp;'.('Avatar of your Jabber account').'</strong><br />'.
-        sprintf(_('Register to %s.'), '<a href="xmpp:'.$omnipresence_jid.'">'.$omnipresence_jid.'</a>').'</label>
+        i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnipresence_jid.'">'.$omnipresence_jid.'</a>')).'</label>
         <br /><br />
         <label><input type="radio" name="avatar" value="upload" /><strong>&nbsp;'.('This avatar:').'</strong><br />
         <input name="userfile" type="file" /></label>
@@ -196,34 +196,34 @@ class View {
         <br /><br />
         <label><input type="radio" name="avatar" value="nochange" checked="checked" /><strong>&nbsp;'.('Do not change avatar').'</strong></label>
         </p></div>
-        <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'._('Contact information').'</h3><p>
-        <strong>'._('Mail:').'</strong><br />
+        <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'.i18n('Contact information').'</h3><p>
+        <strong>'.i18n('Mail:').'</strong><br />
         <input type="text" style="width:232px;" name="mail" class="required-input" value="';
         if (!empty($this->mail))
             $this->maincontent .= htmlspecialchars($this->mail);
         elseif (!empty($this->form_mail))
             $this->maincontent .= htmlspecialchars($this->form_mail);
         $this->maincontent .= '" />
-            <br /><br /><strong>'._('Jabber ID:').'</strong><br />
+            <br /><br /><strong>'.i18n('Jabber ID:').'</strong><br />
             <input type="text" style="width:250px;" name="jabberid" value="';
         if (!empty($this->jabberid))
             $this->maincontent .= htmlspecialchars($this->jabberid);
         elseif (!empty($this->form_jabberid))
             $this->maincontent .= htmlspecialchars($this->form_jabberid);
         $this->maincontent .= '" />
-            <br /><br /><strong>'._('Website:').'</strong><br />
+            <br /><br /><strong>'.i18n('Website:').'</strong><br />
             <input type="text" style="width:250px;" name="website" value="';
         if (!empty($this->website))
             $this->maincontent .= htmlspecialchars($this->website);
         elseif (!empty($this->form_website))
             $this->maincontent .= htmlspecialchars($this->form_website);
         $this->maincontent .= '" />
-            <br /><br /><strong>'._('Notification:').'</strong><br />
+            <br /><br /><strong>'.i18n('Notification:').'</strong><br />
             <select name="notif" style="width:250px;">';
 
-        $notifs = array('jabber' => _('Send via Jabber'),
-                        'mail' => _('Send via mail'),
-                        'none' => _('Do not send')
+        $notifs = array('jabber' => i18n('Send via Jabber'),
+                        'mail' => i18n('Send via mail'),
+                        'none' => i18n('Do not send')
                        );
 
         if (!empty($this->form_notif))
@@ -238,22 +238,22 @@ class View {
 
         $this->maincontent .= '</select>
             </p></div>
-            <div style="position: relative;width: 250px;"><h3>'._('Personnal information').'</h3><p>
-            <strong>'._('Name:').'</strong><br />
+            <div style="position: relative;width: 250px;"><h3>'.i18n('Personnal information').'</h3><p>
+            <strong>'.i18n('Name:').'</strong><br />
                 <input type="text" style="width:225px;" name="name" class="required-input" value="';
         if (!empty($this->name))
             $this->maincontent .= htmlspecialchars($this->name);
         elseif (!empty($this->form_name))
             $this->maincontent .= htmlspecialchars($this->form_name);
         $this->maincontent .= '" />
-            <br /><br /><strong>'._('Surname:').'</strong><br />
+            <br /><br /><strong>'.i18n('Surname:').'</strong><br />
             <input type="text" style="width:225px;" name="surname" class="required-input" value="';
         if (!empty($this->surname))
             $this->maincontent .= htmlspecialchars($this->surname);
         elseif (!empty($this->form_surname))
             $this->maincontent .= htmlspecialchars($this->form_surname);
         $this->maincontent .= '" />
-            <br /><br /><strong>'._('Prefered language:').'</strong><br />
+            <br /><br /><strong>'.i18n('Prefered language:').'</strong><br />
             <select style="width:250px;" name="lang">';
         if (!empty($this->lang))
             $lg = $this->lang;
@@ -269,7 +269,7 @@ class View {
         $this->maincontent .= '</select>
             </p></div>';
 
-        $this->maincontent .= '<p><br /><br /><input class="submit" style="width:200px;" type="submit" value="'._('Edit your account').'" /></p></form>';
+        $this->maincontent .= '<p><br /><br /><input class="submit" style="width:200px;" type="submit" value="'.i18n('Edit your account').'" /></p></form>';
       
         return $this->maincontent;
     }

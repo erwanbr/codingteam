@@ -35,9 +35,9 @@ class UsersAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin">'._('Users').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
+          <li><a href="admin">'.i18n('Users').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
-              <li><a href="admin/users/tou">'._('Terms of Use').'</a></li>
+              <li><a href="admin/users/tou">'.i18n('Terms of Use').'</a></li>
             </ul>
           </li>';
 

@@ -44,9 +44,9 @@ class View {
         $this->object = $this->paste->load_by_id($id);
 
         if ($this->object)
-            $title = sprintf(_('%s - Paste'), map_str(htmlspecialchars($this->paste->getTitle()), 50));
+            $title = i18n('%(title)s - Paste', array('title' => map_str(htmlspecialchars($this->paste->getTitle()), 50)));
         else
-            $title = _('Not found');
+            $title = i18n('Not found');
 
         // Meta tags
         $this->metatags = array('title'       => $title,
@@ -74,23 +74,23 @@ class View {
                               border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
                     <a href="paste/download/'.$id.'">
                       <span style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
-                        '._('Download').'</span></a>
+                        '.i18n('Download').'</span></a>
                     <a href="paste/new/'.$id;
             if ($this->paste->getPid() != 0)
                 $this->maincontent .= '/'.$this->paste->getPid();
             $this->maincontent .= '">
                       <span style="background-image: url(\'public/images/icons/actions/document-new.png\');" class="button">
-                        '._('Edit').'</span></a></div>
+                        '.i18n('Edit').'</span></a></div>
     
             <h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>';
 
             $this->maincontent .= '<table style="width: 100%;"><tr><td style="width: 20%;">
             '.show_user_infos($this->paste->getUnregistered_nick(), $this->paste->getRegistered_id(), $this->ct_db, $this->lang, FALSE).'</td>
-            <td style="vertical-align: top;"><em>'.sprintf(_('Added on %s'), i18nDate($this->paste->getDate(), $this->lang)).'</em>';
+            <td style="vertical-align: top;"><em>'.i18n('Added on %(date)s', array('date' => i18nDate($this->paste->getDate(), $this->lang))).'</em>';
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
-                    $this->maincontent .= '<br /><a href="paste/delete/'.$id.'">'._('Delete this paste').'</a>';
+                    $this->maincontent .= '<br /><a href="paste/delete/'.$id.'">'.i18n('Delete this paste').'</a>';
 
             $this->maincontent .= '</td></tr></table>';
 
@@ -98,9 +98,9 @@ class View {
             if ($parent_req)
             {
                 $this->maincontent .= '<div style="background-image: url(\'public/images/icons/places/user-home.png\');" class="button">
-                      <strong>'.map_str(htmlspecialchars($parent_req['title']), 60).'</strong> - <a href="paste/show/'.$parent_req['id'].'">'._('Show').'</a> -
-                      <a href="paste/new/'.$parent_req['id'].'">'._('Edit').'</a> -
-                      <a href="paste/download/'.$parent_req['id'].'">'._('Download').'</a></div>';
+                      <strong>'.map_str(htmlspecialchars($parent_req['title']), 60).'</strong> - <a href="paste/show/'.$parent_req['id'].'">'.i18n('Show').'</a> -
+                      <a href="paste/new/'.$parent_req['id'].'">'.i18n('Edit').'</a> -
+                      <a href="paste/download/'.$parent_req['id'].'">'.i18n('Download').'</a></div>';
             }
     
             $req = $this->paste->getChildsByPid();
@@ -120,12 +120,12 @@ class View {
                     $this->maincontent .= '\');
                       margin-left: 20px;border-left: 1px #8e8e8e dashed;background-position: 5px top;" class="button">
                       <strong>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
-                      <a href="paste/show/'.$req[$i]['id'].'">'._('Show').'</a> -
-                      <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'._('Edit').'</a> -
-                      <a href="paste/download/'.$req[$i]['id'].'">'._('Download').'</a>';
+                      <a href="paste/show/'.$req[$i]['id'].'">'.i18n('Show').'</a> -
+                      <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'.i18n('Edit').'</a> -
+                      <a href="paste/download/'.$req[$i]['id'].'">'.i18n('Download').'</a>';
 
                     if (isset($precedent))
-                        $this->maincontent .= ' - <a href="paste/diff/'.$precedent.':'.$req[$i]['id'].'">'._('Differences').'</a>';
+                        $this->maincontent .= ' - <a href="paste/diff/'.$precedent.':'.$req[$i]['id'].'">'.i18n('Differences').'</a>';
 
                     $this->maincontent .='</div>';
         
@@ -159,7 +159,7 @@ class View {
             $this->maincontent .= $code;
         }
         else
-            $this->maincontent .= _('Error: paste not found.');
+            $this->maincontent .= i18n('Error: paste not found.');
 
         return $this->maincontent;
     }

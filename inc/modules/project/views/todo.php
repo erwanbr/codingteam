@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -76,12 +76,12 @@ class View {
 
         // Meta tags
         if (empty($this->page[4]))
-            $title = sprintf(_('Todo list - %s'), $this->name);
+            $title = i18n('Todo list - %(name)s', array('name' => $this->name));
         elseif (!empty($this->page[4]) && ( $this->page[4] == 'add' || !empty($this->page[4]) && $this->page[4] == 'edit' ))
         {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $title = sprintf(_('Administration - Todo list - %s'), $this->name);
+                    $title = i18n('Administration - Todo list - %(name)s', array('name' => $this->name));
                 else
                     exit('Error.');
             else
@@ -91,11 +91,11 @@ class View {
             {
                 $task = $this->project_todo->load($this->page[5]);
                 if (!$task)
-                    $this->error->displayError(_('Task not found.'), 0);
+                    $this->error->displayError(i18n('Task not found.'), 0);
 
                 $this->projectid = $this->project_todo->getProjectid();
                 if ($this->projectid != $this->id)
-                    $this->error->displayError(_('You cannot edit or delete a task that are not yours.'), 0);
+                    $this->error->displayError(i18n('You cannot edit or delete a task that are not yours.'), 0);
 
                 if (!empty($this->page[6]) && $this->page[6] == 'delete')
                 {
@@ -114,7 +114,10 @@ class View {
             else
                 $this->version = htmlspecialchars($this->page[5]);
 
-            $title = sprintf(_('Version %s - Todo list - %s'), $this->version, $this->name);
+            $title = i18n('Version %(version)s- Todo list - %(name)s',
+                          array('version' => $this->version.' ',
+                                'name' => $this->name
+                         ));
         }
 
         $this->metatags = array('title'       => $title,
@@ -124,9 +127,9 @@ class View {
                                );
 
         // Arrays
-        $this->status = array('done' => _('Done'),
-                              'todo' => _('Todo'),
-                              'working' => _('Working')
+        $this->status = array('done' => i18n('Done'),
+                              'todo' => i18n('Todo'),
+                              'working' => i18n('Working')
                              );
         $this->versions = $this->project_versions->getVersions($this->id);
     }
@@ -201,23 +204,23 @@ class View {
 
     function showPage()
     {
-        $available_status = array('planned' => _('Planned'),
-                                  'development' => _('Development'),
-                                  'testing' => _('Testing'),
-                                  'alpha' => _('Alpha'),
-                                  'beta' => _('Beta'),
-                                  'stable' => _('Stable'),
-                                  'abandonned' => _('Abandonned')
+        $available_status = array('planned' => i18n('Planned'),
+                                  'development' => i18n('Development'),
+                                  'testing' => i18n('Testing'),
+                                  'alpha' => i18n('Alpha'),
+                                  'beta' => i18n('Beta'),
+                                  'stable' => i18n('Stable'),
+                                  'abandonned' => i18n('Abandonned')
                                  );
         $colors = array('todo' => 'FAEBD7',
                         'working' => 'FFFACD',
                         'done' => 'C1FFC1'
                        );
-        $this->maincontent .= '<h1>'._('Todo list').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Todo list').'</h1>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                $this->maincontent .= '<a href="project/'.$this->dbname.'/todo/add">'._('Add a task to the todo list').'</a>';
+                $this->maincontent .= '<a href="project/'.$this->dbname.'/todo/add">'.i18n('Add a task to the todo list').'</a>';
 
         if (empty($this->page[4]))
         {
@@ -264,7 +267,10 @@ class View {
                       <span style="padding-left: 20px;">'.(int)$done_tasks_percent.'%</span>
                     </div>
 
-                    <div style="padding-top: 30px;margin-bottom: 30px;">'.sprintf(_('%s task(s) on %s are marked as done.'), '<strong>'.$done_tasks.'</strong>', '<strong>'.$total_tasks.'</strong>').'&nbsp;</div>';
+                    <div style="padding-top: 30px;margin-bottom: 30px;">'.i18n('%(done)s task(s) on %(total)s are marked as done.',
+                                                                               array('done' => '<strong>'.$done_tasks.'</strong>',
+                                                                                     'total' => '<strong>'.$total_tasks.'</strong>'
+                                                                         )).'&nbsp;</div>';
 
                 }
 
@@ -273,36 +279,36 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
-            $this->maincontent .= '<div class="adminbox"><h3>'._('Add a task').'</h3>
+            $this->maincontent .= '<div class="adminbox"><h3>'.i18n('Add a task').'</h3>
             <form action="'.getURLbyTags($this->page).'" method="post">
             <p>
             
-            <strong>'._('Task: ').'<span style="color: red;">&nbsp;*</span></strong><br />
+            <strong>'.i18n('Task: ').'<span style="color: red;">&nbsp;*</span></strong><br />
             <input type="text" name="task" style="margin-bottom: 5px;width: 200px;" /><br />
 
-            <strong>'._('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;">';
+            <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;">';
             for ($i=0; $i<count($this->versions); $i++)
                 $this->maincontent .= '<option value="'.$this->versions[$i]['version'].'">'.$this->versions[$i]['version'].' ('.$available_status[$this->versions[$i]['status']].')</option>';
             $this->maincontent .= '</select><br />
 
-            <strong>'._('Status: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="status" style="margin-bottom: 8px;width: 205px;">';
+            <strong>'.i18n('Status: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="status" style="margin-bottom: 8px;width: 205px;">';
             foreach ($this->status as $key => $value)
                 $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
             $this->maincontent .= '</select><br />
 
-            <br /><input style="width: 200px;" class="submit" type="submit" value="'._('Add this task').'" />
+            <br /><input style="width: 200px;" class="submit" type="submit" value="'.i18n('Add this task').'" />
             </p>
             </form>
             </div>';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'edit')
         {
-            $this->maincontent .= '<div class="adminbox"><h3>'.sprintf(_('Edit %s'), $name).'</h3>
+            $this->maincontent .= '<div class="adminbox"><h3>'.i18n('Edit %(name)s', array('name' => htmlspecialchars($this->project_todo->getTask()))).'</h3>
             <form action="'.getURLbyTags($this->page).'" method="post">
             <input type="hidden" name="action" value="edit" />
             <p>
             
-            <strong>'._('Task: ').'<span style="color: red;">&nbsp;*</span></strong><br />
+            <strong>'.i18n('Task: ').'<span style="color: red;">&nbsp;*</span></strong><br />
             <input type="text" name="task" style="margin-bottom: 5px;width: 200px;" value="';
             if (!empty($this->form_task))
                 $this->maincontent .= htmlspecialchars($this->form_task);
@@ -311,7 +317,7 @@ class View {
 
             $this->maincontent .= '" /><br />
 
-            <strong>'._('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;">';
+            <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;">';
             if (!empty($this->form_version))
                 $editversion = $this->form_version;
             else
@@ -328,7 +334,7 @@ class View {
             }
             $this->maincontent .= '</select><br />
 
-            <strong>'._('Status: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="status" style="margin-bottom: 8px;width: 205px;">';
+            <strong>'.i18n('Status: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="status" style="margin-bottom: 8px;width: 205px;">';
             if (!empty($this->form_status))
                 $editstatus = $this->form_status;
             else
@@ -345,14 +351,15 @@ class View {
             }
             $this->maincontent .= '</select><br />
 
-            <br /><input style="width: 200px;" class="submit" type="submit" value="'._('Edit this task').'" />
+            <br /><input style="width: 200px;" class="submit" type="submit" value="'.i18n('Edit this task').'" />
             </p>
             </form>
             </div>
                             
-            <div class="adminbox"><h3>'.sprintf(_('Delete %s'), $name).'</h3>
-            '.sprintf(_('If you are sure of what you are doing, %s to delete this task.'), '<a href="project/'.$this->dbname.'/todo/edit/'.$this->page[5].'/delete">'._('click here').'</a>').'
-            </div>';
+            <div class="adminbox"><h3>'.i18n('Delete').'</h3>
+            '.i18n('If you are sure of what you are doing, %(link)s to delete this task.',
+                   array('link' => '<a href="project/'.$this->dbname.'/todo/edit/'.$this->page[5].'/delete">'.i18n('click here').'</a>'
+                  )).'</div>';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'version')
         {
@@ -362,8 +369,8 @@ class View {
             <table style="width: 100%;">
               <thead>
                 <tr>
-                  <th style="width: 90%;">'._('Task').'</th>
-                  <th style="width: 10%;" class="center">'._('Status').'</th>
+                  <th style="width: 90%;">'.i18n('Task').'</th>
+                  <th style="width: 10%;" class="center">'.i18n('Status').'</th>
                 </tr>
               </thead>
 
@@ -381,7 +388,7 @@ class View {
 
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= ' - <a href="project/'.$this->dbname.'/todo/edit/'.$tasks[$i]['id'].'">'._('Edit').'</a>';
+                        $this->maincontent .= ' - <a href="project/'.$this->dbname.'/todo/edit/'.$tasks[$i]['id'].'">'.i18n('Edit').'</a>';
 
                 $this->maincontent .= '</td>
                   <td style="background: #'.$colors[$tasks[$i]['status']].'" class="center">'.$this->status[$tasks[$i]['status']].'</td>

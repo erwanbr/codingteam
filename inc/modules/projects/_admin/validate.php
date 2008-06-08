@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Validation - Projects - Administration'),
+        $this->metatags = array('title'       => i18n('Validation - Projects - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -50,7 +50,7 @@ class View {
         {
             $project = $this->projects->load($this->page[5]);
             if (!$project)
-                $this->error->displayError(_('Project not found.'), 0);
+                $this->error->displayError(i18n('Project not found.'), 0);
 
             $userid = $this->projects->getUserid();
             $dbname = $this->projects->getDbname();
@@ -80,15 +80,15 @@ class View {
         $list = $this->projects->listProjects(array('is_valid' => FALSE), 'id DESC');
 
         if (!$list)
-            $this->maincontent .= '<em>'._('No projects found.').'</em>';
+            $this->maincontent .= '<em>'.i18n('No projects found.').'</em>';
         else
         {
             $this->maincontent .= '<table>
             <thead><tr>
-            <th style="width:250px;">'._('Name').'</th>
-            <th style="width:150px;">'._('Website').'</th>
-            <th style="width:150px;">'._('Initiator').'</th>
-            <th style="width:150px;">'._('Date').'</th>
+            <th style="width:250px;">'.i18n('Name').'</th>
+            <th style="width:150px;">'.i18n('Website').'</th>
+            <th style="width:150px;">'.i18n('Initiator').'</th>
+            <th style="width:150px;">'.i18n('Date').'</th>
             </tr></thead>
             <tbody>';
             
@@ -103,15 +103,15 @@ class View {
                 
                 $this->maincontent .= '<tr>
                 <td style="background: #f0f0f0;">'.$name.' ('.$dbname.')</td>
-                <td style="background: #f0f0f0;"><a href="'.$website.'">'._('Go to the website').'</a></td>
+                <td style="background: #f0f0f0;"><a href="'.$website.'">'.i18n('Go to the website').'</a></td>
                 <td style="background: #f0f0f0;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
                 <td style="background: #f0f0f0;" class="center">'.i18nDate($list[$i]['date'], $this->lang).'</td>
                 </tr>
                 <tr>
                 <td style="border-bottom:4px #8e8e8e solid;text-align: right"" colspan="4">
-                    <a href="projects/delete/'.$list[$i]['dbname'].'">'._('Delete').'</a> -
-                    <a href="projects/add/'.$list[$i]['dbname'].'">'._('View and edit').'</a> -
-                    <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'._('Validate').'</strong></a>
+                    <a href="projects/delete/'.$list[$i]['dbname'].'">'.i18n('Delete').'</a> -
+                    <a href="projects/add/'.$list[$i]['dbname'].'">'.i18n('View and edit').'</a> -
+                    <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'.i18n('Validate').'</strong></a>
                 </td>
                 </tr>';
                 $i ++;

@@ -28,6 +28,45 @@
 
 
 /**
+ * Translate a string and add arguments
+ *
+ * Gets the translated string from gettext and add arguments in it with
+ * the Python way instead of the *ugly* PHP way (sprintf).
+ *
+ * @param $str
+ *   The string to be translated.
+ * @param $args
+ *   All arguments to be added.
+ * @return
+ *   The translated and formatted string.
+ */
+function i18n($str, $args=array())
+{
+    // Get the translated string
+    $str = gettext($str);
+
+    // Add arguments to the string if exist
+    if (count($args) > 0)
+        // Fetching all arguments
+        foreach ($args as $key => $value)
+        {
+            // Decimal value
+            if (is_numeric($value))
+                $type = 'd';
+            // String value
+            elseif (is_string($value))
+                $type = 's';
+
+            // Replace
+            $str = str_replace('%('.$key.')'.$type, $value, $str);
+        }
+
+    // Return the translated string with arguments
+    return $str;
+}
+
+
+/**
  * Generate a captcha
  *
  * Create two number that have to be sum. Generate a hash based on the 
@@ -555,7 +594,7 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
 
     if (!empty($unregistered_nick))
         $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: '.$length.'px;height: '.$length.'px;" />
-        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span style="color: #8e8e8e;font-style: italic;">'._('Anonymous user').'</span>';
+        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span style="color: #8e8e8e;font-style: italic;">'.i18n('Anonymous user').'</span>';
     else
     {
         $user = getUser($registered_id, $ct_db);
@@ -585,21 +624,21 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
 
         if ($details)
             $return .= '<br /><br />'.htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname()).'
-            <br /><span style="color: #8e8e8e;">'.sprintf(_('Registered on %s.'), i18nDate($user->getDate(), $lang)).'</span>';
+            <br /><span style="color: #8e8e8e;">'.i18n('Registered on %(date)s.', array('date' => i18nDate($user->getDate(), $lang))).'</span>';
 
         if ($toolbar)
         {
             $return .= '
             <div style="background: #f0f0f0;width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
-            <a href="mailto:'.htmlspecialchars($user->getEmail()).'" title="'._('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'._('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
+            <a href="mailto:'.htmlspecialchars($user->getEmail()).'" title="'.i18n('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'.i18n('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
 
             if (!empty($jabberid))
-                $return .= '<a href="xmpp:'.$jabberid.'" title="'._('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'._('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
+                $return .= '<a href="xmpp:'.$jabberid.'" title="'.i18n('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'.i18n('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
 
             if (!empty($website))
-                $return .= '<a href="'.$website.'" title="'._('View the website of the user').'"><img src="public/images/icons/apps/web-browser.png" alt="'._('View the website of the user').'" style="margin-right: 5px;" /></a>';
+                $return .= '<a href="'.$website.'" title="'.i18n('View the website of the user').'"><img src="public/images/icons/apps/web-browser.png" alt="'.i18n('View the website of the user').'" style="margin-right: 5px;" /></a>';
                 
-            $return .= '<a href="api/user/'.$nickname.'" title="'._('OpenForge API').'"><img src="public/images/icons/mimetypes/x-office-address-book.png" alt="'._('OpenForge API').'" style="margin-left: 10px;" /></a>
+            $return .= '<a href="api/user/'.$nickname.'" title="'.i18n('OpenForge API').'"><img src="public/images/icons/mimetypes/x-office-address-book.png" alt="'.i18n('OpenForge API').'" style="margin-left: 10px;" /></a>
             </div>';
         }
     }

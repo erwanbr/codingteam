@@ -38,10 +38,10 @@ class View {
         if (!empty($this->page[3]))
         {
             $this->listby = htmlspecialchars($this->page[3]);
-            $title = sprintf(_('Projects with tag %s'), $this->listby);
+            $title = i18n('Projects with tag %(tag)s', array('tag' => $this->listby));
         }
         else
-            $title = _('Tags cloud'); 
+            $title = i18n('Tags cloud'); 
 
         // Meta tags
         $this->metatags = array('title'       => $title,
@@ -63,7 +63,7 @@ class View {
     {
         $projects = getClass('projects.projects', $this->ct_db);
         
-        $this->maincontent .= '<h3>'._('Tags cloud').'</h3>';
+        $this->maincontent .= '<h3>'.i18n('Tags cloud').'</h3>';
 
         if (!isset($this->listby))
         {
@@ -121,7 +121,10 @@ class View {
             $this->config = getClass('config', $this->ct_db);
             $overall = $this->config->get('projects', 'overall-popularity');
 
-            $this->maincontent .= '<h4>'.sprintf(_('Browsing <strong>%s</strong> projects found with tag <strong>%s</strong>.'), $projects_list[0], $this->listby).'</h4>
+            $this->maincontent .= '<h4>'.i18n('Browsing <strong>%(n)d</strong> projects found with tag <strong>%(tag)s</strong>.',
+                                              array('n' => $projects_list[0],
+                                                    'tag' => $this->listby
+                                             )).'</h4>
             
             <table style="width: 100%;">
             <thead><tr>
@@ -131,28 +134,28 @@ class View {
             $this->maincontent .= ' colspan="2">
             <a href="projects/tags/'.$this->listby.'/name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Project name').'</th>
+            '.i18n('Project name').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'date')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/tags/'.$this->listby.'/date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Registered').'</th>
+            '.i18n('Registered').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'popularity')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/tags/'.$this->listby.'/popularity:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/popularity:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Popularity').'</th>
+            '.i18n('Popularity').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'downloads')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/tags/'.$this->listby.'/downloads:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/tags/'.$this->listby.'/downloads:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Downloads').'</th>
+            '.i18n('Downloads').'</th>
             </tr></thead>          
             <tfoot>
             <tr>
@@ -193,7 +196,11 @@ class View {
                 $write = ($start + 1);
             
             $this->maincontent .= '</td>
-            <td style="text-align: right;">'.sprintf(_('%s - %s of %s'), $write, $total, $projects_list[0]).'</td>
+            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+                                                  array('start' => $write,
+                                                        'max' => $total,
+                                                        'total' => $projects_list[0]
+                                                 )).'</td>
             </tr>
             </tfoot>
             <tbody>';
@@ -218,13 +225,13 @@ class View {
                     $date = mb_substr($value['date'], 0, 10);
                     $userid = $value['userid'];
 
-                    $available_status = array('planned' => _('Planned'),
-                                              'development' => _('Development'),
-                                              'testing' => _('Testing'),
-                                              'alpha' => _('Alpha'),
-                                              'beta' => _('Beta'),
-                                              'stable' => _('Stable'),
-                                              'abandonned' => _('Abandonned')
+                    $available_status = array('planned' => i18n('Planned'),
+                                              'development' => i18n('Development'),
+                                              'testing' => i18n('Testing'),
+                                              'alpha' => i18n('Alpha'),
+                                              'beta' => i18n('Beta'),
+                                              'stable' => i18n('Stable'),
+                                              'abandonned' => i18n('Abandonned')
                                              );
     
                     global $basedir;
@@ -270,12 +277,12 @@ class View {
                     <td colspan="3">
                     '.$text.'&nbsp;
                     </td>
-                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
 
                     $this->maincontent .= '</tr>
                     <tr>
                     <td colspan="4">
-                    <ul><li>'._('Filed in: ');
+                    <ul><li>'.i18n('Filed in: ');
     
                     $catarray = explode('-', $category);
 
@@ -295,7 +302,7 @@ class View {
                     $this->maincontent .= '</li></ul></td>';
 
                     if (!empty($website))
-                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
                     else
                         $this->maincontent .= '<td>&nbsp;</td>';
 

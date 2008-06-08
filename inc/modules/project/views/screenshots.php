@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -75,7 +75,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Screenshots - %s'), $this->name),
+        $this->metatags = array('title'       => i18n('Screenshots - %(name)s', array('name' => $this->name)),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -107,7 +107,7 @@ class View {
                     $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
 
                     if (empty($this->form_name))
-                        $this->form_error = _('You should write a name!');
+                        $this->form_error = i18n('You should write a name!');
 
                     if (!$this->project_versions->versionExist($this->id, $this->form_version))
                         exit('Error.');
@@ -118,7 +118,7 @@ class View {
                     case 'url':
                         $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
                         if (empty($this->form_file_))
-                            $this->form_error = _('You should choose the URL of the file.');
+                            $this->form_error = i18n('You should choose the URL of the file.');
                         break;
             
                     case 'upload':
@@ -127,7 +127,7 @@ class View {
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
-                            $this->form_error = _('File not found.');
+                            $this->form_error = i18n('File not found.');
 
                         if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
                             exit('Error: Unidentified error occurred.');
@@ -138,12 +138,12 @@ class View {
                             mkdir($content_dir, 0755);
 
                         if (file_exists($content_dir.$filename))
-                            $this->form_error = _('This file already exist!');
+                            $this->form_error = i18n('This file already exist!');
                 
                         if (!$this->form_error)
                         {
                             if(!move_uploaded_file($tmp_file, $content_dir.$filename))
-                                $this->form_error = _('Error when trying to upload file.');
+                                $this->form_error = i18n('Error when trying to upload file.');
                             
                             $this->form_file_ = $filename;
                         }
@@ -159,7 +159,7 @@ class View {
                                                                                    'version' => $this->form_version,
                                                                                    'file' => $this->form_file_
                                                                                   ));
-                        $this->form_info = _('Your screenshot have been added!');
+                        $this->form_info = i18n('Your screenshot have been added!');
                         deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
                     }
                 }
@@ -177,16 +177,16 @@ class View {
                 }
 
         $versions = $this->project_versions->getVersions($this->id);
-        $available_status = array('planned' => _('Planned'),
-                                  'development' => _('Development'),
-                                  'testing' => _('Testing'),
-                                  'alpha' => _('Alpha'),
-                                  'beta' => _('Beta'),
-                                  'stable' => _('Stable'),
-                                  'abandonned' => _('Abandonned')
+        $available_status = array('planned' => i18n('Planned'),
+                                  'development' => i18n('Development'),
+                                  'testing' => i18n('Testing'),
+                                  'alpha' => i18n('Alpha'),
+                                  'beta' => i18n('Beta'),
+                                  'stable' => i18n('Stable'),
+                                  'abandonned' => i18n('Abandonned')
                                  );
 
-        $this->maincontent .= '<h1>'._('Screenshots').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Screenshots').'</h1>';
 
         if (count($versions) >= 1)
         {
@@ -228,7 +228,7 @@ class View {
 
         }
         else
-            $this->maincontent .= '<em>'._('This project has no version. You could browse screenshots!').'</em>';
+            $this->maincontent .= '<em>'.i18n('This project has no version. You could browse screenshots!').'</em>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -242,11 +242,11 @@ class View {
                         $this->maincontent .= '<div style="clear: left;" class="box info">'.$this->form_info.'</div>';
                     else
                     {
-                        $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'._('Add a screenshot').'</h3>';
+                        $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'.i18n('Add a screenshot').'</h3>';
 
                         $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                        <p style="position: absolute;"><strong>'._('Name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="name" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <strong>'._('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
+                        <p style="position: absolute;"><strong>'.i18n('Name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="name" style="margin-bottom: 5px;width: 200px;" /><br />
+                        <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
 
                         $i = 0;
                         while($i < count($versions))
@@ -256,9 +256,9 @@ class View {
                         }
                 
                         $this->maincontent .= '</select><br />
-                        <input style="width: 200px;margin-top: 10px;" class="submit" type="submit" value="'._('Add this picture').'" /></p>
+                        <input style="width: 200px;margin-top: 10px;" class="submit" type="submit" value="'.i18n('Add this picture').'" /></p>
                         <p style="position: relative;margin-left: 250px;">
-                        <strong>'._('File').'<span style="color: red;">&nbsp;*</span></strong>
+                        <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
                         <span style="border-left: 1px #8e8e8e dotted;display: block;padding: 5px;margin-left: 10px;">
                         <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
                         <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />

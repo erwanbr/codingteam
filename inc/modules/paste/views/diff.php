@@ -42,7 +42,7 @@ class View {
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Differences %s - Paste'), $this->page[3]),
+        $this->metatags = array('title'       => i18n('Differences %(id)s - Paste', array('id' => $this->page[3])),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -82,7 +82,10 @@ class View {
         $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
 
         $this->maincontent .= '<h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>
-        <h2>'.sprintf(_('Differences between revision %s and %s'), '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>', '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>').'</h2>'.$diff->output;
+        <h2>'.i18n('Differences between revision %(first)s and %(second)s',
+                   array('first' => '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>',
+                         'second' => '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>'
+                  )).'</h2>'.$diff->output;
 
         return $this->maincontent;
     }

@@ -106,19 +106,19 @@ class View {
             $this->maincontent .= '<h1 style="margin-bottom: 10px;">'.$nick.'</h1>
             <div style="width: 40%;float: left;padding-bottom: 20px;padding-right: 30px;">'.show_user_infos('', $user->getId(), $this->ct_db, $this->lang, TRUE, TRUE).'</div>
             <ul>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-bugs">'._('Show bugs reports from this user').'</a></li>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-doc">'._('Show documentation from this user').'</a></li>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-forum">'._('Show messages from this user').'</a></li>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-news">'._('Show news from this user').'</a></li>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=notepad">'._('Show paste from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-bugs">'.i18n('Show bugs reports from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-doc">'.i18n('Show documentation from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-forum">'.i18n('Show messages from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=projects-news">'.i18n('Show news from this user').'</a></li>
+              <li><a href="search/?keyword='.$nick.'&as=author&in=notepad">'.i18n('Show paste from this user').'</a></li>
             </ul>
-            <h2 style="clear: left;">'._('Projects').'</h2>
+            <h2 style="clear: left;">'.i18n('Projects').'</h2>
             <table style="width: 100%;">
             <thead><tr>
-              <th colspan="2">'._('Project name').'</th>
-              <th style="width: 15%;" class="center">'._('Registered').'</th>
-              <th style="width: 10%;" class="center">'._('Popularity').'</th>
-              <th style="width: 15%;" class="center">'._('Downloads').'</th>
+              <th colspan="2">'.i18n('Project name').'</th>
+              <th style="width: 15%;" class="center">'.i18n('Registered').'</th>
+              <th style="width: 10%;" class="center">'.i18n('Popularity').'</th>
+              <th style="width: 15%;" class="center">'.i18n('Downloads').'</th>
             </tr></thead>
             <tbody>';
 
@@ -172,11 +172,11 @@ class View {
                     <td colspan="3">
                      '.$text.'&nbsp;
                     </td>
-                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
                     $this->maincontent .= '</tr>
                     <tr>
                     <td colspan="4">
-                    <ul><li>'._('Filed in: ');
+                    <ul><li>'.i18n('Filed in: ');
                     $catarray = explode('-', $category);
                     for ($j=0; $j<count($catarray); $j++)
                     {
@@ -192,7 +192,7 @@ class View {
                     $this->maincontent .= '</li></ul></td>';
 
                     if (!empty($website))
-                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
                     else
                         $this->maincontent .= '<td>&nbsp;</td>';
 
@@ -209,7 +209,7 @@ class View {
 
         }
         else
-            $this->error->displayError(_('User not found.'), 0);
+            $this->error->displayError(i18n('User not found.'), 0);
 
         return $this->maincontent;
     }

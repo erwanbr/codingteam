@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Terms of use - Users - Administration'),
+        $this->metatags = array('title'       => i18n('Terms of use - Users - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -75,7 +75,7 @@ class View {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], TRUE);
 
             if (empty($this->form_title) OR empty($this->form_text))
-                $this->form_error = _('You need to write a title and a text for this document.');
+                $this->form_error = i18n('You need to write a title and a text for this document.');
 
             if (!$this->form_error)
             {
@@ -86,7 +86,7 @@ class View {
                     $texts = getClass('texts', $this->ct_db);
                     $texts->update('tou', $this->form_title, $this->form_text, $allow_nl2br, $this->form_nickname, $this->form_date);
     
-                    $this->form_finalize = sprintf(_('<strong>%s</strong> has been updated.'), $this->form_title);
+                    $this->form_finalize = i18n('<strong>%(title)s</strong> has been updated.', array('title' => $this->form_title));
                 }
             }
         }
@@ -102,9 +102,7 @@ class View {
         $txtval = $texts->get('tou');
 
         if (is_string($this->form_previsualise))
-            $txt = $textview->verifyText($this->form_previsualise);
-            if ($txt == $this->form_previsualise and !empty($txt))
-                $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->colorizeCode($txt).'</div>';
+            $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->prepare($this->form_previsualise).'</div>';
 
         if (is_string($this->form_finalize))
             $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';
@@ -118,17 +116,17 @@ class View {
               <input type="hidden" name="adminmodule" value="users" />
               <input type="hidden" name="formid" value="tou" />
               
-              <strong>'._('Document title:').'</strong><br />
+              <strong>'.i18n('Document title:').'</strong><br />
               <input type="text" style="width:200px;" maxlength="255" name="title" value="';
         if (!empty($this->form_title))
             $this->maincontent .= htmlspecialchars($this->form_title);
         elseif (!empty($txtval['title']))
             $this->maincontent .= $txtval['title'];
         else
-            $this->maincontent .= _('Terms of Use');
+            $this->maincontent .= i18n('Terms of Use');
 
         $this->maincontent .= '" /><br /><br />
-        <strong>'._('Content:').'</strong><br />';
+        <strong>'.i18n('Content:').'</strong><br />';
 
         if (!empty($this->form_text))
             $value = htmlspecialchars($this->form_text);
@@ -139,8 +137,8 @@ class View {
         
         $this->maincontent .= $textview->loadView($value).
         '<br /><br />
-        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'._('Previsualise').'" />
-              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'._('Set up').'" />
+        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Previsualise').'" />
+              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
               </p>
               </form>';
 

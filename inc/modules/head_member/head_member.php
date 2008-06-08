@@ -58,13 +58,13 @@ class head_member {
         if (!$this->ct_session->isLogged($this->ct_db))
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
             <p>
-            '._('You are not logged in.').'<br />
-            <a href="users/register">'._('Register').'</a> -
-            <a href="users/password">'._('Password remember').'</a><br />
+            '.i18n('You are not logged in.').'<br />
+            <a href="users/register">'.i18n('Register').'</a> -
+            <a href="users/password">'.i18n('Password remember').'</a><br />
             <input type="text" size="15" maxlength="255" name="nickname" />
-            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'._('Automatic').'</label><br />
+            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'.i18n('Automatic').'</label><br />
             <input type="password" size="15" maxlength="255" name="password" />
-            &nbsp;&nbsp;<input class="submit" type="submit" value="'._('Log in').'" />
+            &nbsp;&nbsp;<input class="submit" type="submit" value="'.i18n('Log in').'" />
             </p>
             </form>';
         else
@@ -91,8 +91,8 @@ class head_member {
             echo '<img src="'.$logourl.'" alt="avatar" />
             <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a><br />
             <ul>
-                <li><a href="users/edit/'.$nickname.'">'._('Edit profile').'</a></li>
-                <li><a href="users/logout">'._('Log out').'</a></li>
+                <li><a href="users/edit/'.$nickname.'">'.i18n('Edit profile').'</a></li>
+                <li><a href="users/logout">'.i18n('Log out').'</a></li>
             </ul>';
         }
     }

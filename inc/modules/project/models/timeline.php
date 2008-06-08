@@ -86,24 +86,24 @@ class Timeline {
         $bugs_log = $bugs->timelineGetLog($projectid);
 
         // Arrays
-        $type = array('bugreport' => _('Bug report'),
-                      'featurerequest' => _('Feature request')
+        $type = array('bugreport' => i18n('Bug report'),
+                      'featurerequest' => i18n('Feature request')
                      );
-        $status = array('unconfirmed' => _('Unconfirmed'),
-                        'confirmed' => _('Confirmed'),
-                        'working' => _('Working'),
-                        'needinformations' => _('Need informations'),
-                        'needcontributors' => _('Need contributors'),
-                        'needtests' => _('Need tests'),
-                        'resolved' => _('Resolved'),
-                        'rejected' => _('Rejected')
+        $status = array('unconfirmed' => i18n('Unconfirmed'),
+                        'confirmed' => i18n('Confirmed'),
+                        'working' => i18n('Working'),
+                        'needinformations' => i18n('Need informations'),
+                        'needcontributors' => i18n('Need contributors'),
+                        'needtests' => i18n('Need tests'),
+                        'resolved' => i18n('Resolved'),
+                        'rejected' => i18n('Rejected')
                        );
-        $priority = array('blocker' => _('Blocker'),
-                          'critical' => _('Critical'),
-                          'major' => _('Major'),
-                          'normal' => _('Normal'),
-                          'minor' => _('Minor'),
-                          'trivial' => _('Trivial')
+        $priority = array('blocker' => i18n('Blocker'),
+                          'critical' => i18n('Critical'),
+                          'major' => i18n('Major'),
+                          'normal' => i18n('Normal'),
+                          'minor' => i18n('Minor'),
+                          'trivial' => i18n('Trivial')
                          );
 
         foreach ($bugs_log as $bug)
@@ -117,23 +117,27 @@ class Timeline {
 
             $editlist = '';
             if ($bug['type'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('type changed to %s'), $type[$bug['type']]);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('type changed to %(type)s',
+                                                                    array('type' => $type[$bug['type']]));
 
             if ($bug['priority'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('priority changed to %s'), $priority[$bug['priority']]);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('priority changed to %(priority)s',
+                                                                    array('priority' => $priority[$bug['priority']]));
 
             if ($bug['status'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('status changed to %s'), $status[$bug['status']]);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('status changed to %(status)s',
+                                                                    array('status' => $status[$bug['status']]));
 
             if ($bug['version'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('version changed to %s'), $bug['version']);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('version changed to %(version)s',
+                                                                    array('version' => $bug['version']));
 
             if ($bug['assignedid'] != 0)
             {
                 $user = getUser($bug['assignedid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('assign to %s'), $nick);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('assign to %(nick)s', array('nick' => $nick));
             }
 
             if ($bug['attachement'] != 0)
@@ -141,17 +145,17 @@ class Timeline {
                 $attach = $bugs->getAttachementById($bug['attachement']);
 
                 if (!empty($attach['file']))
-                    $type = _('file');
+                    $type = i18n('file');
                 else
-                    $type = _('paste');
+                    $type = i18n('paste');
 
-                $editlist .= ((!empty($editlist)) ? ', ' : '').sprintf(_('attached a %s'), $type);
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('attached a %(type)s', array('type' => $type));
             }
 
             if ($bug['answer'] != 0)
-                $editlist .= ((!empty($editlist)) ? ', ' : '')._('added an answer');
+                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('added an answer');
 
-            array_push($timeline[$global_date[0]], array('title'  => sprintf(_('Changes on #%s'), $bug['bugid']),
+            array_push($timeline[$global_date[0]], array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
                                                          'time'   => $global_date[1],
                                                          'link'   => 'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
                                                          'author' => $author,

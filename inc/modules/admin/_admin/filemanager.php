@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('File manager - Admin - Administration'),
+        $this->metatags = array('title'       => i18n('File manager - Admin - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -79,8 +79,8 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('File manager').'</h1>
-        <p style="margin-bottom: 20px;">'._('This feature allows you to manage files uploaded and stored in cache.').'</p>
+        $this->maincontent .= '<h1>'.i18n('File manager').'</h1>
+        <p style="margin-bottom: 20px;">'.i18n('This feature allows you to manage files uploaded and stored in cache.').'</p>
         <div class="fstree"><ul>';
 
         $place_ = array('public');
@@ -121,9 +121,9 @@ class View {
         $this->maincontent .= '</ul></div>
         <table style="width: 100%;">
         <thead><tr>
-        <th colspan="2">'._('File name').'</th>
-        <th style="width: 10%;">'._('Size').'</th>
-        <th style="width: 10%;" class="current-th">'._('Options').'</th>
+        <th colspan="2">'.i18n('File name').'</th>
+        <th style="width: 10%;">'.i18n('Size').'</th>
+        <th style="width: 10%;" class="current-th">'.i18n('Options').'</th>
         </tr></thead>
         <tbody>';
 
@@ -186,7 +186,7 @@ class View {
                     <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
                     <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
                     <td style="background:'.$color.';" class="center">'.format_size(filesize($basedir.'/public'.$request.$file)).'</td>
-                    <td style="background:'.$color.';" class="current-td center"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'._('Delete').'</a></td>
+                    <td style="background:'.$color.';" class="current-td center"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'.i18n('Delete').'</a></td>
                     </tr>';
                 }
 

@@ -44,7 +44,7 @@ class Notification {
      * @param $userid
      *   The identifier of the user.
      * @param $text
-     *   The text to notify.
+     *   An array that contains text to notify and args.
      * @param $defaultlang
      *   The default lang to be restored.
      */
@@ -57,7 +57,6 @@ class Notification {
         if (in_array($type, array('jabber', 'mail')))
         {
             // Change locale settings
-            putenv('LANG='.$user->getLang().'.UTF-8');
             setlocale(LC_ALL, $user->getLang().'.UTF-8');
 
             // Send the notification via Jabber
@@ -71,8 +70,8 @@ class Notification {
                 // Start a client connection
                 $host = $cfg->get('fenrir', 'xmlrpc-host').':'.$cfg->get('fenrir', 'xmlrpc-port');
                 $client = new xmlrpc_client($host);
-                $message = new xmlrpcmsg('send', array(new xmlrpcval(_('CodingTeam notification'), 'string'),
-                                                       new xmlrpcval($text, 'string'),
+                $message = new xmlrpcmsg('send', array(new xmlrpcval(i18n('CodingTeam notification'), 'string'),
+                                                       new xmlrpcval(i18n($text[0], $text[1]), 'string'),
                                                        new xmlrpcval($user->getJid(), 'string'),
                                                        new xmlrpcval($cfg->get('fenrir', 'xmlrpc-password'), 'string')
                                                       ));
@@ -85,12 +84,11 @@ class Notification {
             // Send the notification via mail
             elseif ($type == 'mail')
             {
-                if (sendmail(_('CodingTeam notification'), $text, $user->getEmail(), $this->db))
+                if (sendmail(i18n('CodingTeam notification'), $text, $user->getEmail(), $this->db))
                     return TRUE;
             }
 
             // Restore local settings
-            putenv('LANG='.$this->lang.'.UTF-8');
             setlocale(LC_ALL, $this->lang.'.UTF-8');
         }
 

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <module active="TRUE">
-  <name version="0.1" license="AGPLv3" name="Project"/>
-  <author url="http://www.codingteam.net" mail="webmaster@codingteam.net" author="CodingTeam"/>
+  <name name="Project"/>
   <description>
-    A module for browsing a project.
+    A module for browsing, developing and managing a project.
   </description>
 
   <dependencies/>
@@ -15,7 +14,6 @@
     <view name="doc" active="TRUE"/>
     <view name="download" active="TRUE"/>
     <view name="forum" active="TRUE"/>
-    <view name="i18n" active="TRUE"/>
     <view name="jabber" active="TRUE" expire="900"/>
     <view name="news" active="TRUE"/>
     <view name="roadmap" active="TRUE"/>
@@ -23,6 +21,7 @@
     <view name="svn" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
     <view name="todo" active="FALSE"/>
+    <view name="translations" active="TRUE"/>
   </views>
 
   <behavior module-position="1" view-position="3"/>

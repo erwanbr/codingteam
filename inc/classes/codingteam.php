@@ -118,7 +118,6 @@ class CodingTeam
             $lang = 'en_GB';
 
         // Change locale
-        putenv('LANG='.$lang.'.UTF-8');
         setlocale(LC_ALL, $lang.'.UTF-8');
 
         // Start Gettext support
@@ -163,7 +162,6 @@ class CodingTeam
                 $lang = 'en_GB';
 
         // Change locale another time (registered users can force it)
-        putenv('LANG='.$lang.'.UTF-8');
         setlocale(LC_ALL, $lang.'.UTF-8');
 
         // Send Language and Type headers

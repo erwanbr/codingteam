@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Index'),
+        $this->metatags = array('title'       => i18n('Index'),
                                 'feed'         => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
@@ -62,11 +62,14 @@ class View {
         if ($page)
             $this->maincontent .= '<h3>'.$page['title'].'</h3>'.$page['text'];
 
-        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.sprintf(_('Registered projects: %s - Registered users: %s'), '<strong>'.$this->project->countProjects().'</strong>', '<strong>'.$users->getUsersNumber().'</strong>').'</div>
+        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.i18n('Registered projects: %(projects)s - Registered users: %(users)s',
+                                                                                    array('projects' => '<strong>'.$this->project->countProjects().'</strong>',
+                                                                                          'users' => '<strong>'.$users->getUsersNumber().'</strong>'
+                                                                                   )).'</div>
         <hr />
 
         <div style="width: 38%;float: right;">
-        <h4>'._('Latest commits').'</h4>
+        <h4>'.i18n('Latest commits').'</h4>
         <ul>';
 
         global $basedir;
@@ -100,7 +103,11 @@ class View {
 
                     $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/svn/diff/'.$prev_rev.'/'.$rev.'"><strong>'.map_str($commit_log, 35).'</strong></a><br />
                     <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
-                    '.sprintf(_('Revision %s commited by %s on %s'), $rev, '<a href="users/show/'.$user_name.'">'.$user_name.'</a>', '<strong>'.$project_name.'</strong>').'</span></li>';
+                    '.i18n('Revision %(rev)d commited by %(author)s on %(project)s',
+                           array('rev' => (int)$rev,
+                                 'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
+                                 'project' => '<strong>'.$project_name.'</strong>'
+                          )).'</span></li>';
 
                     $this->project->unload();
                 }
@@ -112,7 +119,7 @@ class View {
         </div>
         
         <div style="width: 60%;">
-        <h4>'._('Projects news').'</h4>
+        <h4>'.i18n('Projects news').'</h4>
         <ul>';
 
         $news = getClass('project.news', $this->ct_db);
@@ -129,14 +136,17 @@ class View {
 
             $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 70).'</strong></a><br />
             <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
-            '.sprintf(_('Written by %s on %s'), '<a href="users/show/'.$user_name.'">'.$user_name.'</a>', i18nDate($list[$i]['datetime'], $this->lang)).' - <strong>'.$project_name.'</strong></span></li>';
+            '.i18n('Written by %(author)s on %(date)s',
+                   array('author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
+                         'date' => i18nDate($list[$i]['datetime'], $this->lang)
+                  )).' - <strong>'.$project_name.'</strong></span></li>';
 
             $this->project->unload();
         }
 
         $this->maincontent .= '</ul>
         </div>
-        <div style="margin-top: 15px;width: 100%;"><h4>'._('Projects categories').'</h4>
+        <div style="margin-top: 15px;width: 100%;"><h4>'.i18n('Projects categories').'</h4>
         <ul>';
 
         asort ($categories);
@@ -150,14 +160,14 @@ class View {
 
         $this->maincontent .= '</ul>
         </div>
-        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Most downloaded projects').'</h4>
+        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'.i18n('Most downloaded projects').'</h4>
         <table style="width: 100%;">
         <thead><tr>
-        <th>'._('Project name').'</th>
-        <th style="width: 20%;">'._('Downloads').'</th>
+        <th>'.i18n('Project name').'</th>
+        <th style="width: 20%;">'.i18n('Downloads').'</th>
         </tr></thead>
         <tfoot>
-        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse/downloads:desc">'._('More »').'</a></td></tr>        
+        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse/downloads:desc">'.i18n('More »').'</a></td></tr>        
         </tfoot>
         <tbody>';
 
@@ -178,14 +188,14 @@ class View {
         </table>
         </div>
         
-        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'._('Latest projects').'</h4>
+        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'.i18n('Latest projects').'</h4>
         <table style="width: 100%;">
         <thead><tr>
-        <th>'._('Project name').'</th>
-        <th style="width: 20%;">'._('Registered').'</th>
+        <th>'.i18n('Project name').'</th>
+        <th style="width: 20%;">'.i18n('Registered').'</th>
         </tr></thead>
         <tfoot>
-        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse">'._('More »').'</a></td></tr>        
+        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse">'.i18n('More »').'</a></td></tr>        
         </tfoot>
         <tbody>';
 
@@ -206,9 +216,10 @@ class View {
         </table>
 
         <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.sprintf(
-        _('Feed subscription: %s or %s.'), '<a href="rss/projects">'._('RSS').'</a>',
-        '<a href="atom/projects">'._('Atom').'</a>').'
+        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+               array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
+                     'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'
+              )).'
         </div>
 
         </div>';

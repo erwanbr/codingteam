@@ -35,29 +35,29 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Search'),
+        $this->metatags = array('title'       => i18n('Search'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
 
         // Available criterias
-        $this->as_array = array('name' => _('Name/Title'),
-                                'author' => _('Author'),
-                                'date' => _('Date'),
-                                'content' => _('Content')
+        $this->as_array = array('name' => i18n('Name/Title'),
+                                'author' => i18n('Author'),
+                                'date' => i18n('Date'),
+                                'content' => i18n('Content')
                                );
 
-        $this->in_array = array('projects' => _('Projects'),
-                                'projects-bugs' => _('Bugs'),
-                                'projects-doc' => _('Documentation'),
-                                'projects-downloads' => _('Downloads'),
-                                'projects-forum' => _('Forum'),
-                                'projects-news' => _('News'),
-                                'projects-screenshots' => _('Screenshots'),
-                                'projects-todo' => _('Todo list'),
-                                'notepad' => _('Notepad'),
-                                'users' => _('Users')
+        $this->in_array = array('projects' => i18n('Projects'),
+                                'projects-bugs' => i18n('Bugs'),
+                                'projects-doc' => i18n('Documentation'),
+                                'projects-downloads' => i18n('Downloads'),
+                                'projects-forum' => i18n('Forum'),
+                                'projects-news' => i18n('News'),
+                                'projects-screenshots' => i18n('Screenshots'),
+                                'projects-todo' => i18n('Todo list'),
+                                'notepad' => i18n('Notepad'),
+                                'users' => i18n('Users')
                                 );
 
         // Retrieve all search criterias
@@ -186,16 +186,16 @@ class View {
 
     function showPage()
     {
-        $this->maincontent .= '<h1>'._('Search in CodingTeam').'</h1>
-        <h2>'._('Edit criterias').'</h2>
+        $this->maincontent .= '<h1>'.i18n('Search in CodingTeam').'</h1>
+        <h2>'.i18n('Edit criterias').'</h2>
         <form action="'.getURLbyTags($this->page).'/" method="get">
         <table style="width: 50%;">
          <tr>
-          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'._('Search for:').'</strong></td>
+          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'.i18n('Search for:').'</strong></td>
           <td style="padding-left: 10px;"><input type="text" name="keyword" style="width: 95%" value="'.((!empty($this->keyword)) ? htmlspecialchars($this->keyword) : '').'" /></td>
          </tr>
          <tr>
-          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'._('As:').'</strong></td>
+          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'.i18n('As:').'</strong></td>
           <td style="padding-left: 10px;">';
 
         foreach ($this->as_array as $key => $value)
@@ -210,7 +210,7 @@ class View {
 
         $this->maincontent .= '</td>
          <tr>
-          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'._('In:').'</strong></td>
+          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'.i18n('In:').'</strong></td>
           <td style="padding-left: 10px;">
             <select name="in" style="width: 95%;">';
 
@@ -234,16 +234,16 @@ class View {
           </td>
          </tr>
          <tr>
-          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'._('Show by project:').'</strong></td>
+          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'.i18n('Show by project:').'</strong></td>
           <td style="padding-left: 10px;padding-bottom: 10px;border-bottom: 1px #ccc solid;"><input type="text" name="project" style="width: 50%;" value="'.((!empty($this->project)) ? htmlspecialchars($this->project) : '').'" />
-          <strong>'._('version: ').'</strong><input type="text" name="version" style="width: 20%;" value="'.((!empty($this->version)) ? htmlspecialchars($this->version) : '').'" /></td>
+          <strong>'.i18n('version: ').'</strong><input type="text" name="version" style="width: 20%;" value="'.((!empty($this->version)) ? htmlspecialchars($this->version) : '').'" /></td>
          </tr>
         </table>
         <p>
-          <input type="submit" class="submit" value="'._('Search').'" style="margin-top: 30px;width: 150px;" />
+          <input type="submit" class="submit" value="'.i18n('Search').'" style="margin-top: 30px;width: 150px;" />
         </p>
         </form>
-        <h2>'._('Results').'</h2>';
+        <h2>'.i18n('Results').'</h2>';
 
         global $baseurl;
         foreach ($this->search_results as $result)

@@ -19,7 +19,7 @@
 #
 # ***** END LICENSE BLOCK *****
 
-echo 'This script create the mo.'
+echo 'Starting creation of the mo binary.'
 
 echo -n 'Language [en_GB]:'
 read -e GETTEXTLANG
@@ -34,5 +34,3 @@ if [ -d "../../i18n/$GETTEXTLANG" ] ; then
   fi
   msgfmt ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.po -o ../../i18n/$GETTEXTLANG/LC_MESSAGES/codingteam.mo -v
 fi
-
-echo '[DONE]'

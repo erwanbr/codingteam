@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Notepad'),
+        $this->metatags = array('title'       => i18n('Notepad'),
                                 'feed'         => 'paste',
                                 'description' => '',
                                 'keywords'    => ''
@@ -72,9 +72,9 @@ class View {
     function showFeed()
     {
         global $baseurl;
-        $feed_array['title'] = _('Notepad');
+        $feed_array['title'] = i18n('Notepad');
         $feed_array['link'] = $baseurl.'paste';
-        $feed_array['description'] = _('Latest pastes in the notepad.');
+        $feed_array['description'] = i18n('Latest pastes in the notepad.');
 
         $list = $this->paste->getLastPaste(5);
 
@@ -129,20 +129,20 @@ class View {
     function showPage()
     {
         $list = $this->paste->getLastPaste(20);
-        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'._('Notepad').'</h1>';
+        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'.i18n('Notepad').'</h1>';
 
         if (!$list)
-            $this->maincontent .= '<em>'._('Not yet.').'</em>';
+            $this->maincontent .= '<em>'.i18n('Not yet.').'</em>';
         else
         {
-            $this->maincontent .= '<h2>'._('Last 20 pastes').'</h2>
+            $this->maincontent .= '<h2>'.i18n('Last 20 pastes').'</h2>
 
             <table style="width: 100%;">
             <thead>
             <tr>
-              <th>'._('Snippet title').'</th>
-              <th>'._('Author').'</th>
-              <th>'._('Language').'</th>
+              <th>'.i18n('Snippet title').'</th>
+              <th>'.i18n('Author').'</th>
+              <th>'.i18n('Language').'</th>
             </tr>
             </thead>
             <tbody>';
@@ -175,10 +175,10 @@ class View {
             </table>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Feed subscription: %s or %s.'), '<a href="rss/paste">'._('RSS').'</a>',
-            '<a href="atom/paste">'._('Atom').'</a>').'
-            </div>';
+            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/paste">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/paste">'.i18n('Atom').'</a>'
+                  )).'</div>';
         }
 
         return $this->maincontent;

@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Default - Index - Administration'),
+        $this->metatags = array('title'       => i18n('Default - Index - Administration'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -75,7 +75,7 @@ class View {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], TRUE);
 
             if (empty($this->form_title) OR empty($this->form_text))
-                $this->form_error = _('You need to write a title and a text for this document.');
+                $this->form_error = i18n('You need to write a title and a text for this document.');
 
             if (!$this->form_error)
             {
@@ -86,7 +86,7 @@ class View {
                     $texts = getClass('texts', $this->ct_db);
                     $texts->update('default', $this->form_title, $this->form_text, $allow_nl2br, $this->form_nickname, $this->form_date);
     
-                    $this->form_finalize = sprintf(_('<strong>%s</strong> has been updated.'), $this->form_title);
+                    $this->form_finalize = i18n('<strong>%(title)s</strong> has been updated.', array('title' => $this->form_title));
                     deleteCacheVersion('/index');
                 }
             }
@@ -118,17 +118,17 @@ class View {
               <input type="hidden" name="adminmodule" value="index" />
               <input type="hidden" name="formid" value="about" />
       
-              <strong>'._('Document title:').'</strong><br />
+              <strong>'.i18n('Document title:').'</strong><br />
               <input type="text" style="width:200px;" maxlength="255" name="title" value="';
         if (!empty($this->form_title))
             $this->maincontent .= htmlspecialchars($this->form_title);
         elseif (!empty($txtval['title']))
             $this->maincontent .= $txtval['title'];
         else
-            $this->maincontent .= _('Welcome');
+            $this->maincontent .= i18n('Welcome');
 
         $this->maincontent .= '" /><br /><br />
-        <strong>'._('Content:').'</strong><br />';
+        <strong>'.i18n('Content:').'</strong><br />';
 
         if (!empty($this->form_text))
             $value = htmlspecialchars($this->form_text);
@@ -139,8 +139,8 @@ class View {
 
         $this->maincontent .= $textview->loadView($value).
         '<br /><br />
-        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'._('Previsualise').'" />
-              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'._('Set up').'" />
+        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Previsualise').'" />
+              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
               </p>
               </form>';
             

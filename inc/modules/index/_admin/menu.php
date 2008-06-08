@@ -35,10 +35,10 @@ class IndexAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin">'._('Index').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
+          <li><a href="admin">'.i18n('Index').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
-              <li><a href="admin/index/default">'._('Default').'</a></li>
-              <li><a href="admin/index/about">'._('About').'</a></li>
+              <li><a href="admin/index/default">'.i18n('Default').'</a></li>
+              <li><a href="admin/index/about">'.i18n('About').'</a></li>
             </ul>
           </li>';
         

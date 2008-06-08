@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Password recovering'),
+        $this->metatags = array('title'       => i18n('Password recovering'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -43,7 +43,7 @@ class View {
 
         // Exit if logged
         if ($this->ct_session->isLogged())
-            $this->error->displayError(_('You cannot recover your password when you are logged.'), 0);
+            $this->error->displayError(i18n('You cannot recover your password when you are logged.'), 0);
     }
 
     function showFeed()
@@ -68,15 +68,15 @@ class View {
             if ($user)
             {
                 $key = $user->getKeyid();
-                $text = sprintf(_('This is your personnal key (42 characters) for the step 2 of password recovering:'."\n".'%s'), $key);
-                $mail = sendmail(_('Recovering password: your key'), $text, $user->getEmail(), $this->ct_db);
+                $text = i18n('This is your personnal key (42 characters) for the second step of password recovering:'."\n".'%(key)s', array('key' => $key));
+                $mail = sendmail(i18n('Recovering password: your key'), $text, $user->getEmail(), $this->ct_db);
                 if (!$mail)
-                    $this->form_error = _('Mail cannot be sended!');
+                    $this->form_error = i18n('Mail cannot be sended!');
                 else
-                    $this->form_info = _('Please check your mails.');
+                    $this->form_info = i18n('Please check your mails.');
             }
             else
-                $this->form_error = _('No user found with this email.');
+                $this->form_error = i18n('No user found with this email.');
         }
         elseif (count($_POST) == 3)
         {
@@ -85,10 +85,10 @@ class View {
             $password1 = $this->ct_db->cleanentry($_POST['password1'], TRUE);
         
             if (strlen($key) != 42)
-                $this->form_error = _('Key length is wrong!');
+                $this->form_error = i18n('Key length is wrong!');
 
             if ($password0 != $password1)
-                $this->form_error = _('Please confirm your password!');
+                $this->form_error = i18n('Please confirm your password!');
 
             if (!$this->form_error)
             {
@@ -127,7 +127,7 @@ class View {
                     Header('Location: '.$baseurl.'index');
                 }
                 else
-                    $this->form_error = _('No user found with this key.');
+                    $this->form_error = i18n('No user found with this key.');
             }
         }
     }
@@ -140,22 +140,22 @@ class View {
         elseif (is_string($this->form_info))
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
 
-        $this->maincontent .= '<h3>'._('Step 1: Verify your email').'</h3>
-            <p>'._('Write the email adress of your account. You will soon receive a key for the step 2.').'</p>
+        $this->maincontent .= '<h3>'.i18n('Step 1: Verify your email').'</h3>
+            <p>'.i18n('Write the email adress of your account. You will soon receive a key for the step 2.').'</p>
             <form action="'.getURLbyTags($this->page).'" method="post">
-            <strong>'._('Email: ').'</strong><br />&nbsp;<input type="text" name="mail" />
-            <p><input class="submit" type="submit" value="'._('Go!').'" /></p></form>
+            <strong>'.i18n('Email: ').'</strong><br />&nbsp;<input type="text" name="mail" />
+            <p><input class="submit" type="submit" value="'.i18n('Go!').'" /></p></form>
 
             <br /><br />
 
-            <h3>'._('Step 2: Create a new password').'</h3>
-            <p>'._('Write the key you just receive by mail and set your new password.').'</p>
+            <h3>'.i18n('Step 2: Create a new password').'</h3>
+            <p>'.i18n('Write the key you just receive by mail and set your new password.').'</p>
             <form action="'.getURLbyTags($this->page).'" method="post">
-            <strong>'._('Key: ').'</strong><br />&nbsp;<input type="text" name="key" style="margin-bottom: 5px;" /><br />
-            <strong>'._('New password: ').'</strong><br />&nbsp;<input type="password" name="password0" style="margin-bottom: 5px;" /><br />
-            <strong>'._('Password confirm: ').'</strong><br />&nbsp;<input type="password" name="password1" />
+            <strong>'.i18n('Key: ').'</strong><br />&nbsp;<input type="text" name="key" style="margin-bottom: 5px;" /><br />
+            <strong>'.i18n('New password: ').'</strong><br />&nbsp;<input type="password" name="password0" style="margin-bottom: 5px;" /><br />
+            <strong>'.i18n('Password confirm: ').'</strong><br />&nbsp;<input type="password" name="password1" />
       
-            <p><input class="submit" type="submit" value="'._('Go!').'" /></p></form>';
+            <p><input class="submit" type="submit" value="'.i18n('Go!').'" /></p></form>';
       
         return $this->maincontent;
     }

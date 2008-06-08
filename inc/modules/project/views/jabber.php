@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -74,7 +74,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => sprintf(_('Jabber - %s'), $this->name),
+        $this->metatags = array('title'       => i18n('Jabber - %(name)s', array('name' => $this->name)),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -119,21 +119,21 @@ class View {
 
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
-        $this->maincontent .= '<h1>'._('Jabber').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Jabber').'</h1>';
 
         if (!empty($this->page[4]) && !empty($this->page[5]) && $this->page[4] == 'join')
         {
             if (!$this->project_jabber->roomExists($this->id, $this->page[5]))
                 exit('Error.');
 
-            $this->maincontent .= '<h2>'.sprintf(_('You are currently speaking on %s room'), '<a href="xmpp:'.htmlspecialchars($this->page[5]).'@'.$mucserver.'?join">'.htmlspecialchars($this->page[5]).'</a>').'</h2>';
+            $this->maincontent .= '<h2>'.i18n('You are currently speaking on %(jabberid)s room', array('jabberid' => '<a href="xmpp:'.htmlspecialchars($this->page[5]).'@'.$mucserver.'?join">'.htmlspecialchars($this->page[5]).'</a>')).'</h2>';
 
             if (!$this->ct_session->isLogged() && !isset($_POST['nickname']))
             {
                 $this->maincontent .= '<form action="'.getURLByTags($this->page).'" method="post">
                 <p>
-                <strong>'._('Nickname:').'</strong>&nbsp;<input type="text" name="nickname" /><br />
-                <input type="submit" class="submit" value="'._('Join the room!').'" />
+                <strong>'.i18n('Nickname:').'</strong>&nbsp;<input type="text" name="nickname" /><br />
+                <input type="submit" class="submit" value="'.i18n('Join the room!').'" />
                 </p>
                 </form>';
             }
@@ -154,9 +154,9 @@ class View {
         {
             $this->maincontent .= '<table style="width: 100%;margin-top: 15px;">
             <thead><tr>
-            <th style="width: 15%;">'._('Room name').'</th>
-            <th>'._('Description').'</th>
-            <th style="width: 10%;" class="current-th center">'._('Occupants').'</th>
+            <th style="width: 15%;">'.i18n('Room name').'</th>
+            <th>'.i18n('Description').'</th>
+            <th style="width: 10%;" class="current-th center">'.i18n('Occupants').'</th>
             <th style="width: 42px;" colspan="2">&nbsp;</th>
             </tr></thead>
             <tbody>';
@@ -171,16 +171,16 @@ class View {
 
                     if ($this->ct_session->isLogged())
                         if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                            $this->maincontent .= ' <a href="project/'.$this->dbname.'/jabber/delete/'.$room['jid'].'">'._('(delete)').'</a>';
+                            $this->maincontent .= ' <a href="project/'.$this->dbname.'/jabber/delete/'.$room['jid'].'">'.i18n('(delete)').'</a>';
 
                     $this->maincontent .= '</td>
                     <td class="current-td center">'.$room['nbuser'].'</td>';
 
-                    $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'._('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+                    $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
                     global $basedir;
                     if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                        $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'._('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                        $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
                     else
                         $this->maincontent .= '<td class="center">&nbsp;</td>';
 
@@ -188,7 +188,7 @@ class View {
                 }
             }
             else
-                $this->maincontent .= '<tr><td><em>'._('No rooms.').'</em></td></tr>';
+                $this->maincontent .= '<tr><td><em>'.i18n('No rooms.').'</em></td></tr>';
 
             $this->maincontent .= '</tbody>
             </table>';
@@ -196,12 +196,12 @@ class View {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
-                    $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'._('Add a room').'</h3>';
+                    $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'.i18n('Add a room').'</h3>';
 
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
                     <p>
-                    <strong>'._('Jabber ID: ').'</strong>&nbsp;<input type="text" name="jid" style="width: 200px;" />@'.$mucserver.'<br /><br />
-                    <input class="submit" type="submit" value="'._('Add this room').'" />
+                    <strong>'.i18n('Jabber ID: ').'</strong>&nbsp;<input type="text" name="jid" style="width: 200px;" />@'.$mucserver.'<br /><br />
+                    <input class="submit" type="submit" value="'.i18n('Add this room').'" />
                     </p>
                     </form>
                     </div>';

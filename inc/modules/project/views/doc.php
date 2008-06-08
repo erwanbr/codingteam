@@ -49,11 +49,11 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $this->isvalid = $this->project->getValidity();
         if (!$this->isvalid)
-            $this->error->displayError(_('This project have to be validated.'), 0);
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -91,17 +91,20 @@ class View {
                 if (!$authorized)
                 {
                     if (!$this->ct_session->isLogged())
-                        $this->error->displayError(_('This page is not writable by everyone.'), 0);
+                        $this->error->displayError(i18n('This page is not writable by everyone.'), 0);
                     if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
-                        $this->error->displayError(_('This page is not writable by everyone.'), 0);
+                        $this->error->displayError(i18n('This page is not writable by everyone.'), 0);
                 }
 
                 $this->page_content = $this->project_doc->getText();
             }
             else
-                $this->page_content = _('This is a new page!');
+                $this->page_content = i18n('This is a new page!');
 
-            $title = sprintf(_('Edit %s - Documentation - %s'), $this->page_name, $this->name);
+            $title = i18n('Edit %(title)s - Documentation - %(name)s',
+                          array('title' => $this->page_name,
+                                'name' => $this->name
+                         ));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
@@ -117,7 +120,10 @@ class View {
             if (!$this->project_doc->load($this->id, $this->page_name))
                 exit('Error.');
 
-            $title = sprintf(_('%s - Revision history - Documentation - %s'), $this->page_name, $this->name);
+            $title = i18n('%(title)s - Revision history - Documentation - %(name)s',
+                          array('title' => $this->page_name,
+                                'name' => $this->name
+                         ));
 
             $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
         }
@@ -132,7 +138,10 @@ class View {
             if (!isset($forcedate[1]))
                 exit('Error.');
 
-            $title = sprintf(_('%s - Diff - Documentation - %s'), $forcedate[0], $this->name);
+            $title = i18n('%(title)s - Differences - Documentation - %(name)s',
+                          array('title' => $forcedate[0],
+                                'name' => $this->name
+                         ));
         }
         elseif (empty($this->page[5]))
         {
@@ -157,11 +166,16 @@ class View {
             }
             else
             {
-                $this->page_content = _("This page doesn't exit yet.");
+                $this->page_content = i18n("This page doesn't exit yet.<br /><br />
+                To make a link you have to use the !CamelCase style, for example: HomePage.<br />
+                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>![wiki=PageName link name]</em>)!");
                 $this->allow_nl2br = FALSE;
             }
 
-            $title = sprintf(_('%s - Documentation - %s'), $this->page_name, $this->name);
+            $title = i18n('%(title)s - Documentation - %(name)s',
+                          array('title' => $this->page_name,
+                                'name' => $this->name
+                         ));
         }
         else
             exit('Error.');
@@ -177,9 +191,9 @@ class View {
 
         if (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
-            $feed_array['title'] = sprintf(_('%s log'), $this->page_name);
+            $feed_array['title'] = i18n('%(name)s log', array('name' => $this->page_name));
             $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
-            $feed_array['description'] = sprintf(_('Revision history for %s.'), $this->page_name);
+            $feed_array['description'] = i18n('Revision history for %(name)s.', array('name' => $this->page_name));
 
             $log = $this->project_doc->getPageLog();
             for ($i=0; $i<count($log); $i++)
@@ -193,7 +207,10 @@ class View {
                     $nickname = htmlspecialchars($user->getNickname());
                 }
 
-                $feed_array['threads'][$i]['title'] = sprintf(_('%s - %s'), $this->page_name, i18nDate($log[$i]['datetime'], $this->lang));
+                $feed_array['threads'][$i]['title'] = i18n('%(name)s - %(date)s',
+                                                           array('name' => $this->page_name,
+                                                                 'date' => i18nDate($log[$i]['datetime'], $this->lang)
+                                                          ));
                 $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
                 $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
                 $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
@@ -205,9 +222,9 @@ class View {
         }
         elseif (empty($this->page[4]))
         {
-            $feed_array['title'] = sprintf(_('%s documentation'), $this->name);
+            $feed_array['title'] = i18n('%(name)s documentation', array('name' => $this->name));
             $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/';
-            $feed_array['description'] = sprintf(_('Recent modifications to the documentation of %s.'), $this->name);
+            $feed_array['description'] = i18n('Recent modifications to the documentation of %(name)s.', array('name' => $this->name));
 
             $log = $this->project_doc->getLatest($this->id);
             for ($i=0; $i<count($log); $i++)
@@ -221,7 +238,10 @@ class View {
                     $nickname = htmlspecialchars($user->getNickname());
                 }
 
-                $feed_array['threads'][$i]['title'] = sprintf(_('%s - %s'), $this->page_name, i18nDate($log[$i]['datetime'], $this->lang));
+                $feed_array['threads'][$i]['title'] = i18n('%(name)s - %(date)s',
+                                                           array('name' => $this->page_name,
+                                                                 'date' => i18nDate($log[$i]['datetime'], $this->lang)
+                                                          ));
                 $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
                 $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
                 $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
@@ -288,7 +308,7 @@ class View {
 
                 // No special chars in the nickname
                 if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
-                    $this->form_error = _('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+                    $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
                 $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
@@ -298,7 +318,7 @@ class View {
                 if (!ereg("^([0-9a-z]{40})$" , $captcha_))
                     exit('Error.');
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
-                    $this->form_error = _('Please verify the captcha.');
+                    $this->form_error = i18n('Please verify the captcha.');
 
                 $registered_id = '';
             }
@@ -336,7 +356,7 @@ class View {
     function showPage()
     {
         $textview = getClass('textview');
-        $this->maincontent .= '<h1>'._('Documentation').'</h1>';
+        $this->maincontent .= '<h1>'.i18n('Documentation').'</h1>';
 
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
@@ -368,8 +388,8 @@ class View {
             else
                 $value = htmlspecialchars($this->page_content);
 
-            $this->maincontent .= '<p><strong>'._('Page content:').'</strong><br />'.$textview->loadView($value, $allow).'<br />
-            <br /><strong>'._('Log message:').'</strong><br />
+            $this->maincontent .= '<p><strong>'.i18n('Page content:').'</strong><br />'.$textview->loadView($value, $allow).'<br />
+            <br /><strong>'.i18n('Log message:').'</strong><br />
             <input type="text" name="log" style="width: 300px;" value="';
 
             if (!empty($this->form_log))
@@ -384,12 +404,12 @@ class View {
                 $captcha = generateCaptcha();
 
                 $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
-                <strong>'._('Captcha security:').'</strong><br />
-                '._('In order to check you are not a robot, please answer to that simple question:').'<br />
+                <strong>'.i18n('Captcha security:').'</strong><br />
+                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
                     <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'._('Nickname:').'</strong><br />
+                <strong>'.i18n('Nickname:').'</strong><br />
                 <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
                 if (!empty($this->form_nickname))
                     echo htmlspecialchars($this->form_nickname);
@@ -400,47 +420,48 @@ class View {
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
                     $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
-                    <strong>'._('Select the rule for this page:').'</strong><br />
+                    <strong>'.i18n('Select the rule for this page:').'</strong><br />
                     <select name="rule">
                     <option value="true"';
 
                     if ($this->project_doc->getIs_public())
                         $this->maincontent .= ' selected="selected"';
                     
-                    $this->maincontent .= '>'._('Everyone can edit this page').'</option>
+                    $this->maincontent .= '>'.i18n('Everyone can edit this page').'</option>
                     <option value="false"';
 
                     if (!$this->project_doc->getIs_public())
                         $this->maincontent .= ' selected="selected"';
 
-                    $this->maincontent .= '>'._('Only projects admins can edit this page').'</option>
+                    $this->maincontent .= '>'.i18n('Only projects admins can edit this page').'</option>
                     </select>
                     </div>';
                 }
 
             $this->maincontent .= '
             <p><br /><br />
-            <input name="previsualise" type="submit" class="submit" value="'._('Previsualise').'" />
-            <input type="submit" class="submit" value="'._('Edit this page').'" style="font-weight: bold;" />
+            <input name="previsualise" type="submit" class="submit" value="'.i18n('Previsualise').'" />
+            <input type="submit" class="submit" value="'.i18n('Edit this page').'" style="font-weight: bold;" />
             </p>
             </form>';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
 
-            $this->maincontent .= '<h2>'.sprintf(_('Revision history for %s'), $this->page_name).'</h2>
+            $this->maincontent .= '<h2>'.i18n('Revision history for %(name)s', array('name' => $this->page_name)).'</h2>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Feed subscription: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
+            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('Atom').'</a>'
+                  )).'
             </div>
 
             <table style="width: 100%;">
             <thead><tr>
-            <th class="current-th" style="width: 12%;">'._('Date').'</th>
-            <th style="width: 12%;">'._('Author').'</th>
-            <th style="width: auto;">'._('Log').'</th>
+            <th class="current-th" style="width: 12%;">'.i18n('Date').'</th>
+            <th style="width: 12%;">'.i18n('Author').'</th>
+            <th style="width: auto;">'.i18n('Log').'</th>
             </tr></thead>
             <tbody>';
 
@@ -465,7 +486,7 @@ class View {
                 <td style="background: #f0f0f0;">';
 
                 if ($i != (count($log) - 1))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'._('Differences').'</a> - ';
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.i18n('Differences').'</a> - ';
 
                 $this->maincontent .= '<em>'.htmlspecialchars($log[$i]['log']).'</em></td>
                 </tr>';
@@ -504,10 +525,12 @@ class View {
             require($basedir.'/inc/libs/diff.class.php');
             $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
 
-            $this->maincontent = '<h1>'._('Documentation').'</h1>
-            <h2>'.sprintf(_('Differences for %s'), $this->page_name).'</h2>
-            '.sprintf(_('Differences between %s and %s (latest).'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>', '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>').
-            '<div class="code">'.$diff->output.'</div>
+            $this->maincontent = '<h1>'.i18n('Documentation').'</h1>
+            <h2>'.i18n('Differences for %(name)s', array('name' => $this->page_name)).'</h2>
+            '.i18n('Differences between %(first)s and %(second)s (latest).',
+                   array('first' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>',
+                         'second' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>'
+                  )).'<div class="code">'.$diff->output.'</div>
             
             <p style="margin-top: 20px;display: block;margin-left: auto;margin-right: auto;width: 95%;">
             <textarea name="first" style="width: 45%;" rows="20" cols="30" readonly="readonly">'.htmlspecialchars($first_text).'</textarea>
@@ -522,16 +545,16 @@ class View {
             $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
             <div style="float: right;padding-left: 5px;margin-left: 5px;margin-bottom: 5px;padding-right: 5px;border-bottom: 1px #8e8e8e dashed;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 19%;">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
-              <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'._('Edit this page').'</span></a>
+              <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'.i18n('Edit this page').'</span></a>
 
             <a href="project/'.$this->dbname.'/doc/log/'.$this->page_name.'">
-              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'._('Revision history').'</span></a>';
+              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'.i18n('Revision history').'</span></a>';
 
             $wikimenu = $output['menu'];
             if (!empty($output['menu']))
             {
                 $this->maincontent .= '<div style="font-size: 0.8em;margin-top: 10px;">
-                <h3>'._('Page menu').'</h3>
+                <h3>'.i18n('Page menu').'</h3>
                 <ul>';
 
                 $i = 0;
@@ -559,7 +582,8 @@ class View {
 
             if (!$this->project_doc->isLatest())
                 $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
-                '.sprintf(_('Warning: The page you are currently viewing is not the last revision. To view the current version, %s.'), '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'._('click here').'</a>').'
+                '.i18n('Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s.', 
+                       array('link' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.i18n('click here').'</a>')).'
                 </div>';
 
             $this->maincontent .= $output['content'];
@@ -571,15 +595,17 @@ class View {
             $this->maincontent .= '</div>
             <div style="margin-top: 10px;border-top: 1px #ccc solid;">&nbsp;</div>
             <div class="feed" style="background-image: url(\'public/images/feed.png\');margin-bottom: 10px;">
-            '.sprintf(
-            _('This page feed: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'._('Atom').'</a>').'
+            '.i18n('This page feed: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('Atom').'</a>'
+                  )).'
             </div>
 
             <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.sprintf(
-            _('Global feed: %s or %s.'), '<a href="rss/project/'.$this->dbname.'/doc">'._('RSS').'</a>',
-            '<a href="atom/project/'.$this->dbname.'/doc">'._('Atom').'</a>').'
+            '.i18n('Global feed: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc">'.i18n('Atom').'</a>'
+                  )).'
             </div>
             ';
         }

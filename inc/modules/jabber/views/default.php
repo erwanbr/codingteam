@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Chat rooms list - Jabber'),
+        $this->metatags = array('title'       => i18n('Chat rooms list - Jabber'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''
@@ -89,8 +89,8 @@ class View {
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
 
-        $this->maincontent .= '<h1>'._('Chat rooms list').'</h1>
-        <p>'._("This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account.").'</p>
+        $this->maincontent .= '<h1>'.i18n('Chat rooms list').'</h1>
+        <p>'.i18n("This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account.").'</p>
         <table style="width: 100%;margin-top: 15px;">
         <thead><tr>
         <th style="width: 15%;"';
@@ -99,21 +99,21 @@ class View {
         $this->maincontent .= '>
         <a href="jabber/default/jid:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
         <a href="jabber/default/jid:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '._('Room name').'</th>
+        '.i18n('Room name').'</th>
         <th';
         if ($orderby == 'desc')            
             $this->maincontent .= ' class="current-th"';
         $this->maincontent .= '>
         <a href="jabber/default/desc:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
         <a href="jabber/default/desc:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '._('Description').'</th>
+        '.i18n('Description').'</th>
         <th style="width: 10%;"';
         if ($orderby == 'nbuser')            
             $this->maincontent .= ' class="current-th"';
         $this->maincontent .= '>
         <a href="jabber/default/nbuser:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
         <a href="jabber/default/nbuser:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '._('Occupants').'</th>
+        '.i18n('Occupants').'</th>
         <th style="width: 42px;" colspan="2">&nbsp;</th>
         </tr></thead>
         <tfoot>
@@ -153,7 +153,11 @@ class View {
             $write = ($start + 1);
             
         $this->maincontent .= '&nbsp;</td>
-        <td style="text-align: right;" colspan="3">'.sprintf(_('%s - %s of %s'), $write, $total, $nb_rooms).'</td>
+        <td style="text-align: right;" colspan="3">'.i18n('%(first)d → %(max)d of %(total)d',
+                                                          array('first' => $write,
+                                                                'max' => $total,
+                                                                'total' => $nb_rooms
+                                                         )).'</td>
         </tr>
         </tfoot>
         <tbody>';
@@ -192,11 +196,11 @@ class View {
                 $this->maincontent .= ' class="center" style="background: '.$color.';"';
             $this->maincontent .= '>'.$room['nbuser'].'</td>';
 
-            $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'._('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+            $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
             global $basedir;
             if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'._('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
             else
                 $this->maincontent .= '<td class="center" style="background: '.$color.';">&nbsp;</td>';
 

@@ -36,22 +36,24 @@ class ProjectsMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'projects', 'link' => 'projects', 'title' => _('Projects'), 'position' => 1);
+        $this->notepadmenu = array('module' => 'projects', 'link' => 'projects', 'title' => i18n('Projects'), 'position' => 1);
 
         // Page menu
         $this->pagemenu = '<ul id="rootmenu">';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ? 'class="current" style="background-image: url(\'public/images/icons/stock/form/stock_form-time-field.png\');"' : '' ).'>
-            <a href="projects">'._('Latest projects').'</a></li>';
+            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ?
+                               'class="current"><a href="projects"><img src="public/images/icons/stock/form/stock_form-time-field.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="projects">' ).i18n('Latest projects').'</a></li>';
 
         if ($views['browse'] == 'TRUE')
         {
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ? 'class="current" style="background-image: url(\'public/images/icons/actions/edit-find.png\');"' : '' ).'>
-            <a href="projects/browse">'._('Browse all projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ?
+                               'class="current"><a href="projects/browse"><img src="public/images/icons/actions/edit-find.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="projects/browse">' ).i18n('Browse all projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
 
-              <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'._('Category').'</a>
+              <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'.i18n('Category').'</a>
                 <ul class="subsubmenu">';
 
             global $basedir;
@@ -72,14 +74,14 @@ class ProjectsMenu {
             $this->pagemenu .='</ul>
               </li>
 
-              <li><a href="projects/browse/map#system"><span style="float: right;">»</span>'._('System').'</a>
+              <li><a href="projects/browse/map#system"><span style="float: right;">»</span>'.i18n('System').'</a>
                 <ul class="subsubmenu">';
 
             $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
                              'bsd' => 'BSD (*BSD, Mac OS)',
                              'msdos' => 'MS-DOS - Microsoft Windows',
-                             'others' => _('Others'),
-                             'all' => _('Platform independant')
+                             'others' => i18n('Others'),
+                             'all' => i18n('Platform independant')
                             );
 
             foreach ($systems as $key => $value)
@@ -88,23 +90,25 @@ class ProjectsMenu {
             $this->pagemenu .='</ul>
               </li>
 
-              <li><a href="projects/browse/map#license">'._('License').'</a></li>
+              <li><a href="projects/browse/map#license">'.i18n('License').'</a></li>
 
-              <li><a href="projects/browse/map#language">'._('Language').'</a></li>
+              <li><a href="projects/browse/map#language">'.i18n('Language').'</a></li>
 
-              <li><a href="projects/browse/map#translation">'._('Translation').'</a></li>
+              <li><a href="projects/browse/map#translation">'.i18n('Translation').'</a></li>
 
             </ul>            
             </li>';
         }
 
         if ($views['tags'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ? 'class="current" style="background-image: url(\'public/images/icons/status/weather-overcast.png\');"' : '' ).'>
-            <a href="projects/tags">'._('Tags cloud').'</a></li>';
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ?
+                               'class="current"><a href="projects/tags"><img src="public/images/icons/status/weather-overcast.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="projects/tags">' ).i18n('Tags cloud').'</a></li>';
 
         if ($views['add'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ? 'class="current" style="background-image: url(\'public/images/icons/actions/list-add.png\');"' : '' ).'>
-            <a href="projects/add">'._('Add a project').'</a></li>';         
+            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ?
+                               'class="current"><a href="projects/add"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="projects/add">' ).i18n('Add a project').'</a></li>';         
 
         $this->pagemenu .= '</ul>
         <div style="margin-bottom: 3.0em;">&nbsp;</div>';

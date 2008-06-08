@@ -51,8 +51,8 @@ class View {
         $platformslist = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
                                'bsd' => 'BSD (*BSD, Mac OS)',
                                'msdos' => 'MS-DOS - Microsoft Windows',
-                               'others' => _('Others'),
-                               'all' => _('Platform independant')
+                               'others' => i18n('Others'),
+                               'all' => i18n('Platform independant')
                               );
 
         if (in_array($this->listby, array('category', 'license', 'language', 'translation', 'system', 'versions')))
@@ -61,51 +61,51 @@ class View {
             {
             case 'category':
                 if (!array_key_exists($this->keyword, $categories))
-                    $this->error->displayError(_('Bad request.'), 0);
+                    $this->error->displayError(i18n('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects filed in <strong>%s</strong>.'), '<strong>%s</strong>', $categories[$this->keyword]);
-                    $title = sprintf(_('Browsing projects filed under %s.'), $categories[$this->keyword]);
+                    $this->header = i18n('Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>.', array('category' => $categories[$this->keyword]));
+                    $title = i18n('Browsing projects filed under %(category)s.', array('category' => $categories[$this->keyword]));
                 }
                 break;
             
             case 'license':
                 if (!array_key_exists($this->keyword, $licenses))
-                    $this->error->displayError(_('Bad request.'), 0);
+                    $this->error->displayError(i18n('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects published under <strong>%s</strong>.'), '<strong>%s</strong>', $licenses[$this->keyword]);
-                    $title = sprintf(_('Browsing projects published under %s.'), $licenses[$this->keyword]);
+                    $this->header = i18n('Browsing <strong>%d</strong> projects published under <strong>%(license)s</strong>.', array('license' => $licenses[$this->keyword]));
+                    $title = i18n('Browsing projects published under %(license)s.', array('license' => $licenses[$this->keyword]));
                 }
                 break;
 
             case 'language':
                 if (!array_key_exists($this->keyword, $language))
-                    $this->error->displayError(_('Bad request.'), 0);
+                    $this->error->displayError(i18n('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects programmed with <strong>%s</strong>.'), '<strong>%s</strong>', $language[$this->keyword]);
-                    $title = sprintf(_('Browsing projects programmed with %s.'), $language[$this->keyword]);
+                    $this->header = i18n('Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</strong>.', array('language' => $language[$this->keyword]));
+                    $title = i18n('Browsing projects programmed with %(language)s.', array('language' => $language[$this->keyword]));
                 }
                 break;
 
             case 'translation':
                 if (!array_key_exists($this->keyword, $i18n))
-                    $this->error->displayError(_('Bad request.'), 0);
+                    $this->error->displayError(i18n('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects available in <strong>%s</strong>.'), '<strong>%s</strong>', $i18n[$this->keyword]);
-                    $title = sprintf(_('Browsing projects in %s phase.'), $i18n[$this->keyword]);
+                    $this->header = i18n('Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>.', array('i18n' => $i18n[$this->keyword]));
+                    $title = i18n('Browsing projects available in %(i18n)s.', array('i18n' => $i18n[$this->keyword]));
                 }
                 break;
 
             case 'system':
                 if (!array_key_exists($this->keyword, $platformslist))
-                    $this->error->displayError(_('Bad request.'), 0);
+                    $this->error->displayError(i18n('Bad request.'), 0);
                 else
                 {
-                    $this->header = sprintf(_('Browsing %s projects available under <strong>%s</strong>.'), '<strong>%s</strong>', $platformslist[$this->keyword]);
-                    $title = sprintf(_('Browsing projects available under %s.'), $platformslist[$this->keyword]);
+                    $this->header = i18n('Browsing <strong>%d</strong> projects available under <strong>%(platform)s</strong>.', array('platform' => $platformslist[$this->keyword]));
+                    $title = i18n('Browsing projects available under %(platform)s.', array('platform' => $platformslist[$this->keyword]));
                 }
                 break;
             }
@@ -115,14 +115,14 @@ class View {
         }
         elseif ($this->page[3] == 'map')
         {
-            $title = _('Projects map');
+            $title = i18n('Projects map');
             unset($this->listby);
         }
         else
         {
             $this->listby = 'all';
-            $this->header = _('Browsing <strong>%s</strong> projects.');
-            $title = _('Browsing projects.');
+            $this->header = i18n('Browsing <strong>%s</strong> projects.');
+            $title = i18n('Browsing projects.');
 
             $this->checkone = $this->page[3];
             $this->checktwo = $this->page[4];
@@ -209,28 +209,28 @@ class View {
             $this->maincontent .= ' colspan="2">
             <a href="projects/browse'.$link.'name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Project name').'</th>
+            '.i18n('Project name').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'date')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Registered').'</th>
+            '.i18n('Registered').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'popularity')            
                 $this->maincontent .= ' class="current-th"';
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'popularity:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'popularity:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Popularity').'</th>
+            '.i18n('Popularity').'</th>
             <th style="width: 20%;"';
             if ($orderby == 'downloads')            
                 $this->maincontent .= ' class="current-th"'; 
             $this->maincontent .= '>
             <a href="projects/browse'.$link.'downloads:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
             <a href="projects/browse'.$link.'downloads:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '._('Downloads').'</th>
+            '.i18n('Downloads').'</th>
             </tr></thead>
             <tfoot>
             <tr>
@@ -276,7 +276,11 @@ class View {
                 $write = ($start + 1);
             
             $this->maincontent .= '&nbsp;</td>
-            <td style="text-align: right;">'.sprintf(_('%s - %s of %s'), $write, $total, $projects_list[0]).'</td>
+            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+                                                  array('start' => $write,
+                                                        'max' => $total,
+                                                        'total' => $projects_list[0]
+                                                 )).'</td>
             </tr>
             </tfoot>
             <tbody>';
@@ -300,13 +304,13 @@ class View {
                     $date = mb_substr($value['date'], 0, 10);
                     $userid = $value['userid'];
     
-                    $available_status = array('planned' => _('Planned'),
-                                              'development' => _('Development'),
-                                              'testing' => _('Testing'),
-                                              'alpha' => _('Alpha'),
-                                              'beta' => _('Beta'),
-                                              'stable' => _('Stable'),
-                                              'abandonned' => _('Abandonned')
+                    $available_status = array('planned' => i18n('Planned'),
+                                              'development' => i18n('Development'),
+                                              'testing' => i18n('Testing'),
+                                              'alpha' => i18n('Alpha'),
+                                              'beta' => i18n('Beta'),
+                                              'stable' => i18n('Stable'),
+                                              'abandonned' => i18n('Abandonned')
                                              );
     
                     global $basedir;
@@ -352,12 +356,12 @@ class View {
                     <td colspan="3">
                     '.$text.'&nbsp;
                     </td>
-                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'._('Download').'</strong></a></td>';
+                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
     
                     $this->maincontent .= '</tr>
                     <tr>
                     <td colspan="4">
-                    <ul><li>'._('Filed in: ');
+                    <ul><li>'.i18n('Filed in: ');
     
                     $catarray = explode('-', $category);
     
@@ -377,7 +381,7 @@ class View {
                     $this->maincontent .= '</li></ul></td>';
     
                     if (!empty($website))
-                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'._('Website').'</strong></a></td>';
+                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
                     else
                         $this->maincontent .= '<td>&nbsp;</td>';
     
@@ -417,9 +421,9 @@ class View {
         elseif ($this->page[3] == 'map')
         {
             global $basedir;
-            $this->maincontent .= '<h1>'._('Projects map').'</h1>
+            $this->maincontent .= '<h1>'.i18n('Projects map').'</h1>
             
-            <h2 id="category">'._('Category').'</h2>
+            <h2 id="category">'.i18n('Category').'</h2>
             <ul>';
             require($basedir.'/inc/data/categories.php');
             asort ($categories);
@@ -437,14 +441,14 @@ class View {
             $this->maincontent .= '</ul>
 
             <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="system">'._('System').'</h2>
+            <h2 id="system">'.i18n('System').'</h2>
             <ul>';
 
             $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
                              'bsd' => 'BSD (*BSD, Mac OS)',
                              'msdos' => 'MS-DOS - Microsoft Windows',
-                             'others' => _('Others'),
-                             'all' => _('Platform independant')
+                             'others' => i18n('Others'),
+                             'all' => i18n('Platform independant')
                             );
 
             foreach ($systems as $key => $value)
@@ -453,7 +457,7 @@ class View {
             $this->maincontent .= '</ul>
 
             <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="license">'._('License').'</h2>
+            <h2 id="license">'.i18n('License').'</h2>
             <ul>';
             require($basedir.'/inc/data/licenses.php');
             asort ($licenses);
@@ -464,7 +468,7 @@ class View {
             $this->maincontent .= '</ul>
 
             <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="language">'._('Language').'</h2>
+            <h2 id="language">'.i18n('Language').'</h2>
             <ul>';
             require($basedir.'/inc/data/language.php');
             asort ($language);
@@ -475,7 +479,7 @@ class View {
             $this->maincontent .= '</ul>
 
             <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="translation">'._('Translation').'</h2>
+            <h2 id="translation">'.i18n('Translation').'</h2>
             <ul>';
             require($basedir.'/inc/data/i18n.php');
             asort ($i18n);

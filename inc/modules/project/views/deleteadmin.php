@@ -49,7 +49,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(_('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0);
 
         $id = $this->project->getId();
         $dbname = $this->project->getDbname();
@@ -80,7 +80,7 @@ class View {
                 exit();
              }
              else
-                 $this->error->displayError(_("This project isn't yours."), 0);
+                 $this->error->displayError(i18n("This project isn't yours."), 0);
 
         // Meta tags
         $this->metatags = array('title'       => '',

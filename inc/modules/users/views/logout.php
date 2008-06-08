@@ -35,7 +35,7 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => _('Logging out...'),
+        $this->metatags = array('title'       => i18n('Logging out...'),
                                 'feed'         => '',
                                 'description' => '',
                                 'keywords'    => ''

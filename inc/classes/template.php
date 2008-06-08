@@ -174,7 +174,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
             else
                 if (empty($this->page[2]))
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
@@ -191,10 +191,10 @@ class Template {
                 $atom_array = $view_atom->showFeed();
             
                 if (!is_array($atom_array))
-                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
             }
             else
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
             // Create the Atom document
             Header("Content-Type: application/atom+xml; charset=utf-8");
@@ -291,7 +291,7 @@ class Template {
                 else
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
             else
                 if (empty($this->page[2]))
                     $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
@@ -308,10 +308,10 @@ class Template {
                 $rss_array = $view_rss->showFeed();
             
                 if (!is_array($rss_array))
-                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
             }
             else
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
             // Create the RSS document
             Header("Content-Type: application/rss+xml; charset=utf-8");
@@ -488,7 +488,7 @@ class Template {
 
                 // Set the module
                 if (!isset($this->page[$behavior_module]))
-                    $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
                 else
                     $module = $this->page[$behavior_module];
 
@@ -509,7 +509,7 @@ class Template {
                         // Exit if view is disabled
                         $is_active = $view['active']; 
                         if ($is_active == 'FALSE')
-                            $this->error->displayError(_('This feature has been disabled by an administrator.'), 0);
+                            $this->error->displayError(i18n('This feature has been disabled by an administrator.'), 0);
 
                         // Use another expire time if set
                         if (!empty($view['expire']))
@@ -518,7 +518,7 @@ class Template {
                 }
             }
             else
-                $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
             // This is not admin module
             $is_this_admin = FALSE;
@@ -541,7 +541,7 @@ class Template {
             $is_this_admin = TRUE;
         }
         else
-            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+            $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
         // Load the module
         $mod = $this->basedir.'/inc/modules/'.$module.'/'.$moduleview.'.php';
@@ -556,7 +556,7 @@ class Template {
             $view_loaded->treatForms();
         }
         else
-            $this->error->displayError(_('404 Document not found.'), 0, '404 Not Found');
+            $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
         // Insert the content in the page
         $temp['view:pagecontent'] = $view_loaded->showPage();
@@ -586,11 +586,11 @@ class Template {
         $temp['tpl:logosimages'] = 'public/images/logos/';
 
         // Set global values
-        $temp['slogan'] = _('Create. Participate. Evolve. Free Software.');
-        $temp['poweredby'] = sprintf(_('Powered by CodingTeam %s'), '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>');
-        $temp['link_about'] = _('About');
-        $temp['link_tou'] = _('Terms of Use');
-        $temp['link_admin'] = _('Administration');
+        $temp['slogan'] = i18n('Create. Participate. Evolve. Free Software.');
+        $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s', array('version' => '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>'));
+        $temp['link_about'] = i18n('About');
+        $temp['link_tou'] = i18n('Terms of Use');
+        $temp['link_admin'] = i18n('Administration');
 
         // Generate the NotepadMenu
         $tabs = array();
@@ -703,9 +703,9 @@ class Template {
         $temp['view:infos'] = '<ul>';
 
         if ($this->ct_session->isLogged())
-            $temp['view:infos'] .= '<li><a href="projects/add">'._('Add a project').'</a></li>';
+            $temp['view:infos'] .= '<li><a href="projects/add">'.i18n('Add a project').'</a></li>';
         else
-            $temp['view:infos'] .= '<li><a href="users/register">'._('Register').'</a></li>';
+            $temp['view:infos'] .= '<li><a href="users/register">'.i18n('Register').'</a></li>';
 
         $temp['view:infos'] .= '</ul>';
 
