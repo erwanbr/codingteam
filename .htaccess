@@ -2,6 +2,9 @@ Options +FollowSymlinks
 RewriteEngine on
 Options -Indexes
 
+RewriteCond %{HTTP_HOST} ^([^.]+)\.([^.]+)?$
+RewriteRule ^(.*) http://www.%2/project/%1 [R=301,L]
+
 RewriteBase /
 
 RewriteRule ^project/([0-9a-z_-]+)/upload/(.*)$ public/upload/projects/$1/$2 [L]

@@ -94,7 +94,7 @@ class ProjectMenu {
                                'class="current"><a href="project/'.$this->dbname.'/svn"><img src="public/images/icons/places/folder-remote.png" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/svn">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
-                                    <li><a href="'.$baseurl.'svn/'.$this->dbname.'">'.i18n('Repository').'</a></li>
+                                    <li><a href="svn/'.$this->dbname.'">'.i18n('Repository').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/svn"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';

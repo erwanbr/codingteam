@@ -15,6 +15,8 @@ You have to set up a VirtualHost for CodingTeam like this:
     include /path/to/codingteam/public/svn/_apache/*
   </VirtualHost>
 
+  include /path/to/codingteam/public/www-website/_apache/*
+
 This means that the configuration for subversion repositories will be loaded
 automatically at each reboot of the HTTPD server (see the section 4).
 
@@ -61,10 +63,7 @@ It must be readable by Apache.
 Just set the owner www-data:root on this directory recursively.
 
   public/www-website
-
-You must create public/www-website/.htaccess with this content:
-
-  php_flag engine off
+    → public/www-website/_apache
 
 If you want, you can create a folder for the logs of all Jabber rooms. This
 folder must be readable by Apache, but not writable.
