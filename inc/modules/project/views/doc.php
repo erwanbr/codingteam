@@ -168,7 +168,7 @@ class View {
             {
                 $this->page_content = i18n("This page doesn't exit yet.<br /><br />
                 To make a link you have to use the !CamelCase style, for example: HomePage.<br />
-                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>![wiki=PageName link name]</em>)!");
+                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>[wiki=!PageName link name]</em>)!");
                 $this->allow_nl2br = FALSE;
             }
 

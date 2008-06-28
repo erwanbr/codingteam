@@ -312,7 +312,7 @@ class View {
         </div>
         <h1>'.$this->name.'</h1>
         <a href="'.$logourl.'">
-        <img src="'.$logourl.'" alt="'.$this->dbname.'" style="float: left;width: 80px;height: 80px;margin: 10px;" /></a>
+        <img src="'.$logourl.'" alt="'.$this->dbname.'" style="float: left;width: 80px;height: 80px;margin: 10px;padding-right: 20px;" /></a>
         <ul>
         <li>'.i18n('Project initiator: ').'<a href="users/show/'.$this->username.'"><strong>'.$this->username.'</strong></a></li>
         <li>'.i18n('Added: ').'<strong>'.i18nDate($this->date, $this->lang).'</strong></li>

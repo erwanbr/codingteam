@@ -221,12 +221,12 @@ class Textview {
                 if ($arg[0][0] == '!')
                     return mb_substr($arg[0], 1);
                 else
-                    if (ereg("^([A-Z]{1})([a-z]+)([A-Z]{1})([a-z]+)$", $arg[1]))
-                        return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[2].'</a>';
+                    if (ereg("^(([A-Z]{1}[a-z]+){2,})$", $arg[1]))
+                        return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[3].'</a>';
                     else
                         return $arg[0];
             }
-            $txt = preg_replace_callback('#[^.]\[wiki=([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)\s(.+?)\]#s', 'wiki_parse', $txt);
+            $txt = preg_replace_callback('#[^.]\[wiki=(([A-Z]{1}[a-z]+){2,})\s(.+?)\]#s', 'wiki_parse', $txt);
 
             /**
              * Wiki parse automatic
@@ -243,10 +243,12 @@ class Textview {
 
                 if ($arg[0][0] == '!')
                     return mb_substr($arg[0], 1);
+                elseif ($arg[0][0] == '/')
+                    return $arg[0][0].$arg[1];
                 else
                     return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[1].'</a>';
             }
-            $txt = preg_replace_callback('#[^doc\/|=]([A-Z]{1}[a-z]+[A-Z]{1}[a-z]+)#s', 'wiki_parse_automatic', $txt);
+            $txt = preg_replace_callback('#[^.](([A-Z]{1}[a-z]+){2,})#s', 'wiki_parse_automatic', $txt);
 
             // Generate the menu with <h3>/<h4>
             global $menu, $i;
