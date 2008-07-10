@@ -70,7 +70,7 @@ class ErrorHandler
         elseif ($status == 2)
             $erstat = i18n('Critical');
         elseif ($status == 3)
-            $erstat = i18n('Code error');
+            $erstat = i18n('Internal error');
         else
             exit('Error.');
 

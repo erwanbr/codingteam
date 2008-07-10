@@ -18,6 +18,7 @@
     <view name="news" active="TRUE"/>
     <view name="roadmap" active="TRUE"/>
     <view name="screenshots" active="TRUE"/>
+    <view name="statistics" active="TRUE"/>
     <view name="svn" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
     <view name="todo" active="FALSE"/>

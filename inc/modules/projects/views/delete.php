@@ -71,14 +71,31 @@ class View {
         // Delete project
         if (!empty($this->page[4]) && $this->page[4] === 'valid')
         {
-            $svnadmin = getClass('project.svnadmin', $this->dbname);
-            $svnadmin->deleteRepository();
+            if (isset($_SESSION['token']) && isset($_SESSION['token_time']) &&
+                $_SESSION['token'] == sha1($_SESSION['alea'] + $_SESSION['token_time']) && 
+                $_SESSION['token_project'] == $this->id &&
+                time() < ($_SESSION['token_time'] + 600000))
+            {
+                $svnadmin = getClass('project.svnadmin', $this->dbname);
+                $svnadmin->deleteRepository();
 
-            global $basedir;
-            exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
+                global $basedir;
+                exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
 
-            $this->project->deleteProject();
-            $this->form_info = i18n('%(project)s has been deleted!', array('project' => $this->name));
+                $this->project->deleteProject();
+                $this->form_info = i18n('%(project)s has been deleted!', array('project' => $this->name));
+
+                unset($_SESSION['token']);
+                unset($_SESSION['token_time']);
+                unset($_SESSION['token_project']);
+            }
+            else
+            {
+                unset($_SESSION['token']);
+                unset($_SESSION['token_time']);
+                unset($_SESSION['token_project']);
+                exit('Error.');
+            }
         }
     }
 
@@ -96,6 +113,11 @@ class View {
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
         else
         {
+            // Fight Cross-Site Request Forgeries with a token
+            $_SESSION['token'] = sha1($_SESSION['alea'] + time());
+            $_SESSION['token_time'] = time();
+            $_SESSION['token_project'] = $this->id;
+
             $this->maincontent .= '<h1>'.i18n('Delete %(project)s!', array('project' => $this->name)).'</h1>
             <p>'.i18n('Do you <strong>REALLY</strong> want to delete this project ?').'<br />';
             $this->maincontent .= i18n('If you know what you are doing, %(link)s to delete this project.',

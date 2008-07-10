@@ -609,6 +609,32 @@ acronym:hover {
   float: right;
 }
 
+#content .statistic {
+  background-color: #fffafa;
+  padding: 10px;
+  margin: 10px;
+  border: 1px #ccc solid;
+  position: relative;
+}
+
+#content .statistic object {
+  background-color: #fff;
+  border: 1px #ccc solid;
+  padding: 5px;
+}
+
+#content .statistic .export {
+  position: absolute;
+  padding: 10px;
+  right: 0;
+  bottom: 0;
+}
+
+#content ul, #content ol, #content p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
 
 /* FOOTER */
 #footer {

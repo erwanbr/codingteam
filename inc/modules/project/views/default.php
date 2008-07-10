@@ -417,7 +417,8 @@ class View {
                         'stable' => 'C1FFC1',
                         'abandonned' => 'EEE8AA'
                        );
-        
+
+        /*
         $this->maincontent .= '</ul><h2>'.i18n('Versions').'</h2>
         <div class="center">';
 
@@ -456,6 +457,7 @@ class View {
             }
             $this->maincontent .= '</table>';
         }
+        */
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))

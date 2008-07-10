@@ -130,11 +130,11 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
         {
             if (empty($this->page[5]))
-                $this->page_name = 'HomePage';
+                $this->page_name_diff = 'HomePage';
             else
-                $this->page_name = $this->page[5];
+                $this->page_name_diff = $this->page[5];
 
-            $forcedate = explode(':', $this->page_name);
+            $forcedate = explode(':', $this->page_name_diff);
             if (!isset($forcedate[1]))
                 exit('Error.');
 
@@ -142,6 +142,9 @@ class View {
                           array('title' => $forcedate[0],
                                 'name' => $this->name
                          ));
+
+            $req = explode(':', $this->page_name_diff);
+            $this->page_name = $req[0];
         }
         elseif (empty($this->page[5]))
         {
@@ -181,8 +184,13 @@ class View {
             exit('Error.');
 
         $this->metatags['title'] = $title;
-
         $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
+
+        // Check if the given pagename is correct
+        $is_valid_pagename = ereg('^(([A-Z]{1}[a-z]+){2,})$', urldecode($this->page_name));
+        if (!$is_valid_pagename)
+            $this->error->displayError(i18n('Page name is not well formed.'), 0);
+
     }
 
     function showFeed()
@@ -497,9 +505,7 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
         {
-            $req = explode(':', $this->page_name);
-
-            $this->page_name = $req[0];
+            $req = explode(':', $this->page_name_diff);
             $first_version = $req[1];
             $second_version = $req[2];
 

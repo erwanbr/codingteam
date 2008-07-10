@@ -48,7 +48,8 @@ Using these libraries:
 
  * MUCkl 0.4.3                      http://www.muckl.org
  License: GNU General Public License, version 2 or higher
- Description: MUCkl is a web based groupchat application.
+ Description: MUCkl is a web based groupchat application, we updated the distributed version
+              of JSJaC to get MUCkl working under Firefox 3 (thanks to Stefan Strigler).
 
  * XML-RPC for PHP 2.2.1            http://phpxmlrpc.sourceforge.net/
  License: BSD License

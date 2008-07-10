@@ -65,6 +65,11 @@ class Template {
             $this->parseRSS();
             break;
 
+        case 'svg':
+            require($this->basedir.'/inc/classes/svg.php');
+            new SVG($this->ct_db, $this->basedir, $this->baseurl, $this->page);
+            break;
+
         default:
             $this->parseXHTML();
             break;

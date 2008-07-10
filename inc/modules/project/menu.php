@@ -145,6 +145,11 @@ class ProjectMenu {
                                'class="current"><a href="project/'.$this->dbname.'/jabber"><img src="public/images/icons/apps/im-jabber.png" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/jabber">' ).i18n('Chat rooms').'</a></li>';
 
+        if ($this->views['statistics'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[3] == 'statistics') ?
+                               'class="current"><a href="project/'.$this->dbname.'/statistics"><img src="public/images/icons/stock/chart/stock_chart-toggle-axes-title.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="project/'.$this->dbname.'/statistics">' ).i18n('Statistics').'</a></li>';
+
         $this->pagemenu .= '</ul>
         <div style="margin-bottom: 3.0em;">&nbsp;</div>';
 

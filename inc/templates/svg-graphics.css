@@ -1,0 +1,44 @@
+.refline
+{
+    stroke:#596171;
+    stroke-width:2px;
+}
+
+.refleft
+{
+    fill: #000000;
+    font-family: "DejaVu sans", Verdana, sans-serif;
+    font-size: 11px;
+}
+
+.reftext
+{
+    fill: #586070;
+    font-family: "DejaVu sans", Verdana, sans-serif;
+    font-size: 11px;
+}
+
+.bubbletext
+{
+    fill: none;
+    font-family: "DejaVu sans", Verdana, sans-serif;
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+.gbar:hover #graphicbar
+{
+    fill: #2A3F73;
+    stroke: #2F4F7B;
+}
+
+.gbar:hover #bubble
+{
+    fill: white;
+    stroke: grey;
+}
+
+.gbar:hover .bubbletext
+{
+    fill: black;
+}

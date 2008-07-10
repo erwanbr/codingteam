@@ -92,7 +92,7 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'version' && !empty($this->page[5]))
         {
-            if (!$this->project_versions->versionExist($this->id, $this->form_version))
+            if (!$this->project_versions->versionExist($this->id, $this->page[5]))
                 exit('Error.');
 
             $this->version = $this->page[5];
