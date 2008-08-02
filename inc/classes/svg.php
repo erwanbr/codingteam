@@ -82,7 +82,7 @@ class SVG {
         {
             $version = $version['version'];
             $bugs = $project_bugs->countReports($this->id, $version);
-            /* // TEST VALUES
+            // TEST VALUES
             if ($version == 'trunk')
                 $bugs = 42;
             elseif ($version == '0.42')
@@ -99,7 +99,7 @@ class SVG {
                 $bugs = 0;
             else
                 $bugs = 0;
-            */
+            
 
             $bugs_total = $bugs_total + $bugs;
             $bugs_array[$version] = $bugs;
@@ -211,7 +211,7 @@ class SVG {
             $buge = $project_bugs->countReportsByStatus($this->id, 'needcontributors', $version);
             $bugf = $project_bugs->countReportsByStatus($this->id, 'needtests', $version);
             $bugs_open = $buga + $bugb + $bugc + $bugd + $buge + $bugf;
-            /* TEST VALUES
+            // TEST VALUES
             if ($version == 'trunk')
                 $bugs_open = 31;
             elseif ($version == '0.42')
@@ -228,7 +228,7 @@ class SVG {
                 $bugs_open = 0;
             else
                 $bugs_open = 0;
-            */
+            
 
             $openbugs = 233 - ceil($bugs_open / ($scale[4] / 100) * 2);
             $top = 233 - ceil($bugs / ($scale[4] / 100) * 2);

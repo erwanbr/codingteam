@@ -159,6 +159,8 @@ class Database
                 }
             }
 
+            print_r($sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional);
+
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional);
             if($rs->execute($paramArray))
                 return $rs->fetchAll(PDO::FETCH_ASSOC);

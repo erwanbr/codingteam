@@ -637,7 +637,7 @@ class View {
                 <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;font-weight: bold;">'.$this->status[$bugstatus].'</td>
 
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Affected version:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;"><a href="project/'.$this->dbname.'/versions/'.$version.'">'.$version.'</a></td>
+                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;"><a href="project/'.$this->dbname.'/download/'.$version.'">'.$version.'</a></td>
               </tr>
               <tr>
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Reported by:').'</td>

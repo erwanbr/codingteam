@@ -6,11 +6,11 @@ it under the terms of the GNU Affero General Public License as
 published by the Free Software Foundation, version 3 only.
 
 Project site:
- * http://www.codingteam.net/project/source
+ * http://codingteam.codingteam.net
 
 SVN Browse:
- * http://svn.codingteam.net/code/source
- * http://www.codingteam.net/project/source/svn
+ * http://svn.codingteam.net/code/codingteam
+ * http://www.codingteam.net/project/codingteam/svn
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
@@ -18,7 +18,7 @@ Depends:
  * php-cli                          http://www.php.net/features.commandline
  * subversion                       http://subversion.tigris.org
 
-CodingTeam also needs a Jabber server. See: http://www.jabber.org/servers
+CodingTeam can also uses a Jabber server. See: http://www.jabber.org/servers
 All Jabber features are tested and work good with ejabberd.
 
 Database layer:
@@ -82,10 +82,3 @@ You can do that simply by lauching:
 
 For developement questions: codingteam-dev@conference.codingteam.net
 For support or other questions: codingteam@conference.codingteam.net
-
- *****************************
-   WARNING
- *****************************
-
-This program isn't usable!
-Please see CodingTeam 0.42 at http://svn.codingteam.net/code/source/tags/0.42

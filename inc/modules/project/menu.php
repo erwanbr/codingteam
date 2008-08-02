@@ -89,13 +89,13 @@ class ProjectMenu {
                                '><a href="project/'.$this->dbname.'/download">' ).i18n('Download').'</a></li>';
 
         global $baseurl;
-        if ($this->views['svn'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[3] == 'svn') ?
-                               'class="current"><a href="project/'.$this->dbname.'/svn"><img src="public/images/icons/places/folder-remote.png" style="float: left;padding-right: 5px;" />' :
-                               '><a href="project/'.$this->dbname.'/svn">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
+        if ($this->views['browse'] == 'TRUE')
+            $this->pagemenu .= '<li '.( ($this->page[3] == 'browse') ?
+                               'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" style="float: left;padding-right: 5px;" />' :
+                               '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
                                     <li><a href="svn/'.$this->dbname.'">'.i18n('Repository').'</a></li>
-                                    <li><a href="project/'.$this->dbname.'/svn"><strong>'.i18n('Browse the code').'</strong></a></li>
+                                    <li><a href="project/'.$this->dbname.'/browse"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';
 

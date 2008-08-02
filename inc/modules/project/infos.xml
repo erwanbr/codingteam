@@ -19,7 +19,7 @@
     <view name="roadmap" active="TRUE"/>
     <view name="screenshots" active="TRUE"/>
     <view name="statistics" active="TRUE"/>
-    <view name="svn" active="TRUE"/>
+    <view name="browse" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
     <view name="todo" active="FALSE"/>
     <view name="translations" active="TRUE"/>

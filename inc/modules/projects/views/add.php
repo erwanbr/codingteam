@@ -382,8 +382,9 @@ class View {
         else
         {
             global $baseurl;
-            $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
-            <h3>Basic informations</h3>
+            $this->maincontent .= '<h1>'.i18n('Add a project').'</h1>
+            <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
+            <h3>'.i18n('Basic informations').'</h3>
             <p style="margin: 15px;">
             <strong>'.i18n('Name:').'<span style="color: red;">&nbsp;*</span></strong><br />
             <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="';
@@ -465,7 +466,7 @@ class View {
                 $this->maincontent .= ' /><em>'.i18n('By upload:').'</em></label><br />
                     <input type="file" name="logo-upload" style="width: 350px;" /></div>
 
-            <h3 style="margin-top: 20px;">Technical informations</h3>
+            <h3 style="margin-top: 20px;">'.i18n('Technical informations').'</h3>
             <p style="margin: 15px;">
             <strong>'.i18n('Tags (separated by a space):').'</strong><br />
                 <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" value="';
@@ -545,7 +546,7 @@ class View {
             $this->maincontent .= '</select><br />
             </p>
 
-            <h3 style="margin-top: 20px;">Final informations</h3>
+            <h3 style="margin-top: 20px;">'.i18n('Final informations').'</h3>
             <p style="margin: 15px;">
             <strong>'.i18n('Category:').'<span style="color: red;">&nbsp;*</span></strong><br />
             <select name="category" style="width: 350px;margin-bottom: 15px;">';

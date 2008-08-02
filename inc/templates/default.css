@@ -189,7 +189,7 @@ sub, sup {
 }
   
 #header #navlist  a#current {
-  border-bottom: 1px solid #FFFFE0;
+  border-bottom: 1px solid #fff;
   background: #fff;
   color: #000;
 }
@@ -298,6 +298,7 @@ sub, sup {
   border-left: 5px #C1FFC1 solid;
   margin-left: 140px;
   top: 0;
+  left: 10px;
 }
 
 #rootmenu .submenu li, #rootmenu .subsubmenu li {
@@ -354,7 +355,6 @@ sub, sup {
 #content h4 {
   padding-left: 10px;
   margin-bottom: 5px;
-  margin-top: 10px;
   font-weight: normal;
   font-size: 1.2em;
   color: #8e8e8e;
@@ -532,6 +532,12 @@ acronym:hover {
   width: 0px;
   height: 0px;
   display: none;
+}
+
+.diffnew {
+  background: #00FF7F;
+  color: #008B45;
+  font-weight: bold;
 }
 
 #content .timeline li {

@@ -199,7 +199,8 @@ class View {
             $this->config = getClass('config', $this->ct_db);
             $overall = $this->config->get('projects', 'overall-popularity');
 
-            $this->maincontent .= '<h4>'.sprintf($this->header, $projects_list[0]).'</h4>
+            $this->maincontent .= '<h1>'.i18n('Projects').'</h1>
+            <h2>'.sprintf($this->header, $projects_list[0]).'</h2>
             
             <table style="width: 100%;">
             <thead><tr>

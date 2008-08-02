@@ -233,6 +233,9 @@ class View {
             {
                 $this->project_versions->addVersion($projectid, $version, $status);
                 $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
+
+                global $baseurl;
+                Header('Location: '.$baseurl.'project/'.$this->dbname.'/download/'.$version);
             }
         }
 

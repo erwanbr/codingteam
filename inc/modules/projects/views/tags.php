@@ -63,7 +63,7 @@ class View {
     {
         $projects = getClass('projects.projects', $this->ct_db);
         
-        $this->maincontent .= '<h3>'.i18n('Tags cloud').'</h3>';
+        $this->maincontent .= '<h1>'.i18n('Tags cloud').'</h1>';
 
         if (!isset($this->listby))
         {
