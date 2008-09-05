@@ -32,41 +32,60 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 {
     // Set the CodingTeam basedir
     $basedir = mb_substr($base, 0, $length);
+    require($basedir.'/inc/globalFunctions.php');
 
     // Treatment for args
     $var = explode('/', $argv[1]);
     $project = $var[ count($var) - 1 ];
+    $rev = $argv[2];
+    $prev_rev = $rev - 1;
 
-    $number = $argv[2];
+    // Check if the configuration file exist
+    if (!file_exists($basedir.'/inc/codingteam.cfg'))
+        die ('There are no configuration file. CodingTeam cannot start.');
 
-    // The line to write in the commits log
-    $global_line = $project.'/'.$number."\n";
+    // Check if the configuration file is well formed
+    $xml = new DomDocument();
+    $xml->load($basedir.'/inc/codingteam.cfg');
+    if (!$xml->schemaValidate($basedir.'/inc/codingteam-conf.xsd'))
+        die ('The configuration file is not well formed. CodingTeam cannot start.');
 
-    // Commits log
-    $svnlog = $basedir.'/public/svn/commits.log';
-    if (is_file($svnlog))
-    {
-        $file = fopen($svnlog, 'r');
-        $i = 0;        
-        while (!feof($file))
-        {
-            $line = fgets($file, 1024);
+    // Import configuration
+    $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
+    $db_type = $xml->db->type;
+    $db_hostname = $xml->db->hostname;
+    $db_database = $xml->db->database;
+    $db_username = $xml->db->username;
+    $db_password = $xml->db->password;
 
-            if (!empty($line) && $i < 4)
-            {
-                $global_line .= $line."\n";
-            }
+    // Database connection
+    require($basedir.'/inc/classes/db.php');
+    $ct_db = new Database($db_type, $db_hostname, $db_database,
+                          $db_username, $db_password);
 
-            $i ++;
-        }
-        fclose($file);
-    }
+    // Project identifier
+    $prj_class = getClass('projects.projects', $ct_db);
+    $prj_obj = $prj_class->load($project, 'dbname');
+    if ($prj_obj)
+        $prj_id = $prj_class->getId();
+    else
+        exit('POST-COMMIT HOOK FAILED');
 
-    // Write this commit to the log
-    file_put_contents($svnlog, $global_line);
+    // Get commits information
+    $author = exec(escapeshellcmd('svnlook author '.$argv[1].' -r'.$rev));
+    $date = exec(escapeshellcmd('svnlook date '.$argv[1].' -r'.$rev));
+    $datetime = mb_substr($date, 0, 19);
+
+    $cmd = escapeshellcmd('svnlook log '.$argv[1].' -r'.$rev);
+    ob_start();
+    passthru($cmd);
+    $log = ob_get_clean();
+
+    $cmt_class = getClass('projects.commits', $ct_db);
+    $cmt_class->push($prj_id, $rev, $prev_rev, $log, $author, $datetime);
 
     // Delete cache for subversion browser
-    require($basedir.'/inc/globalFunctions.php');
-    deleteCacheVersion('/project/'.$project.'/svn', TRUE);
+    deleteCacheVersion('/project/'.$project.'/browse', TRUE);
+    deleteCacheVersion('/index');
 }
 ?>

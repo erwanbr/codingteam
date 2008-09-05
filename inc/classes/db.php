@@ -23,7 +23,7 @@
  * This file contains the Database class
  *
  * Connect to MySQL or PostgreSQL.
- * Functions for insert, update, delete, select and select with LIKE rather than `=`.
+ * Functions for insert, update, delete, select.
  */
 
 
@@ -34,7 +34,7 @@ class Database
 {
     private $type, $hostname, $database, $username, $password, $error;
 
-    function __construct($type, $hostname, $database, $username, $password, $error)
+    function __construct($type, $hostname, $database, $username, $password, $error=FALSE)
     {
         $this->error = $error;
 
@@ -54,12 +54,13 @@ class Database
                 break;
 
                 default:
-                    exit('Error: database type not supported, aborting.');
+                    exit('Error: database type not supported by CodingTeam, aborting.');
             }
         }
         catch (PDOException $e)
         {
-            $this->error->displayError('The link to the database could not be etablished.<br />'.$e->getMessage(), 2);
+            if ($error)
+                $this->error->displayError('The link to the database could not be etablished.<br />'.$e->getMessage(), 2);
         }
     }
 
@@ -71,15 +72,17 @@ class Database
      * @param $table
      *   The table in the database.
      * @param $where
-     *   An array like 'field' => 'value'.
+     *   An array like 'field' => 'value' (can be 'field => array('value', 'LIKE')).
      * @param $what (optional)
      *   The list of wished field's value.
      * @param $optional (optional)
      *   SQL syntax.
+     * @param $operator (optional)
+     *   A string for the SQL operator (AND or OR).
      * @return
      *   The fetched results.
      */
-    function select($_table, $where, $what='*', $optional='')
+    function select($_table, $where, $what='*', $optional='', $operator='AND')
     {
         // Trying to select data
         try
@@ -103,73 +106,36 @@ class Database
             if(is_array($where))
             {
                 $sql1 .= 'WHERE ';
-                foreach($where as $key => $value)
+
+                foreach ($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`= '.$this->dbclass->quote($value);
-                    $paramArray[] = $value;
+                    if (!is_array($value))
+                    {
+                        $sql2[] = '`'.$key.'` = '.$this->dbclass->quote($value);
+                        $paramArray[] = $value;
+                    }
+                    elseif ($value[1] == 'LIKE')
+                    {
+                        $sql2[] = '`'.$key.'` LIKE '.$this->dbclass->quote('%'.$value[0].'%');
+                        $paramArray[] = $value[0];
+                    }
                 }
             }
 
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : '').' '.$optional);
+            $sqlline = $sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional;
+            $rs = $this->dbclass->prepare($sqlline);
 
             if($rs->execute($paramArray))
                 return $rs->fetchAll(PDO::FETCH_ASSOC);
+
             $err = $rs->errorInfo();
-            $this->error->displayError('An error occured.<br />'.$err[2], 1);
+            if ($error)
+                $this->error->displayError('An error occured.<br />'.$err[2], 1);
         }
         catch (PDOException $e)
         {
-            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
-        }
-    }
-
-
-    /**
-     * Like
-     *
-     * Treatment for a SELECT request with LIKE rather than `=`.
-     * @param $table
-     *   The table in the database.
-     * @param $where
-     *   An array like 'field' => 'value'.
-     * @param $what (optional)
-     *   The list of wished field's value.
-     * @param $optional (optional)
-     *   SQL syntax.
-     * @param $operator (optional)
-     *   `AND` or `OR`.
-     * @return
-     *   The fetched results.
-     */
-    function like($table, $where, $what='*', $optional='', $operator='AND')
-    {
-        // Trying to select data
-        try
-        {
-            $sql1 = 'SELECT '.$what.' FROM '.$table.' ';
-            $sql2 = array();
-            $paramArray = array();
-            if(is_array($where))
-            {
-                $sql1 .= 'WHERE ';
-                foreach($where as $key => $value)
-                {
-                    $sql2[] = ''.$key.' LIKE "%'.$value.'%"';
-                    $paramArray[] = $value;
-                }
-            }
-
-            print_r($sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional);
-
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional);
-            if($rs->execute($paramArray))
-                return $rs->fetchAll(PDO::FETCH_ASSOC);
-            $err = $rs->errorInfo();
-            $this->error->displayError('An error occured.<br />'.$err[2], 1);
-        }
-        catch (PDOException $e)
-        {
-            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+            if ($error)
+                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
         }
     }
 
@@ -203,16 +169,19 @@ class Database
 
             if($rs->execute(array_values($data)))
                 return $this->dbclass->lastInsertId();
-            else {
+            else
+            {
                 $err = $rs->errorInfo();
-                $this->error->displayError('An error occured.<br />'.$err[2], 1);
-                return FALSE;
+
+                if ($error)
+                    $this->error->displayError('An error occured.<br />'.$err[2], 1);
             }
 
         }
         catch (PDOException $e)
         {
-            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+            if ($error)
+                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
         }
     }
 
@@ -266,7 +235,8 @@ class Database
         }
         catch (PDOException $e)
         {
-            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+            if ($error)
+                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
         }
     }
 
@@ -302,11 +272,13 @@ class Database
                 return TRUE;
             
             $err = $rs->errorInfo();
-            $this->error->displayError('An error occured.<br />'.$err[2], 1);
+            if ($error)
+                $this->error->displayError('An error occured.<br />'.$err[2], 1);
         }
         catch (PDOException $e)
         {
-            $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+            if ($error)
+                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
         }
     }
 

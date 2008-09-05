@@ -118,7 +118,7 @@ class Svnbrowser {
         <li class="dir"><a href="'.$UrlToSvn;
         if ($rev != 0)
             $temp .= '/r'.$rev;        
-        $temp .= '"><strong>~</strong></a></li>';
+        $temp .= '"><strong>/</strong></a></li>';
 
         for($i=1;$i<$nb;$i++)
         {
@@ -137,20 +137,20 @@ class Svnbrowser {
         <thead>
           <tr>
             <th colspan="2"><span style="float: right;"><a href="'.$UrlToSvn.'/log'.$path.'">'.i18n('Revision log').'</a></span>
-            '._('Information on the revision').'</th>
+            '.i18n('Information on the revision').'</th>
           </tr>
         </thead>
         <tbody>
           <tr style="background-color : #EBf0f0">
-            <td style="width: 20%;">'._('Revision:').'</td>
+            <td style="width: 20%;">'.i18n('Revision:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? 0 : $log['revision'].' <a href="'.$UrlToSvn.'/diff/'.($log['revision'] - 1).'/'.$info['revision'].$path.'">'.i18n('(differences)').'</a>').'</td>
           </tr>
           <tr>
-            <td style="width: 20%;">'._('Author:').'</td>
+            <td style="width: 20%;">'.i18n('Author:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? '-' : '<a href="users/show/'.htmlspecialchars($log['author']).'">'.htmlspecialchars($log['author']).'</a>' ).'</td>
           </tr>
           <tr style="background-color : #EBf0f0">
-            <td style="width: 20%;">'._('Log message:').'</td>
+            <td style="width: 20%;">'.i18n('Log message:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? '-' : nl2br(htmlspecialchars($log['msg'])) ).'</td>
           </tr>
           <tr>
@@ -162,7 +162,7 @@ class Svnbrowser {
         foreach ($revisions as $name => $rev)
         {
             if ($i == 1)
-                $return .= _(' to ');
+                $return .= i18n(' to ');
             $return .= ' <input type="text" style="width: 5.0em;" name="'.$name.'" value="'.$rev.'"';
             $return .= ' /> ';
             $i++;
@@ -195,7 +195,7 @@ class Svnbrowser {
         foreach ($revisions as $name => $rev)
         {
             if ($i == 1)
-                $return .= _(' to ');
+                $return .= i18n(' to ');
             $return .= ' <input type="text" style="width: 5.0em;" name="'.$name.'" value="'.$rev.'"';
             $return .= ' /> ';
             $i++;
@@ -319,7 +319,7 @@ class Svnbrowser {
         $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
 
         if ($file===false)
-            $return .=  '<strong>'._('Revision not found.').'</strong>';
+            $return .=  '<strong>'.i18n('Revision not found.').'</strong>';
         else
         {
             if ($bin)
@@ -374,7 +374,7 @@ class Svnbrowser {
 
             $i = 1;
 
-            $return .=  '<li class="dir"><a href="'.$url.'"><strong>~</strong></a></li>';
+            $return .=  '<li class="dir"><a href="'.$url.'"><strong>/</strong></a></li>';
             foreach ($tree as $level)
             {
                 $link .= '/'.$tree[$i];
@@ -386,101 +386,103 @@ class Svnbrowser {
 
             $return .= '</ul></div>';
 
-            foreach ($file['Part'] as $part)
-            {
-                $return .=  '<table style="width: 100%;overflow: auto;display: block;">
-                <thead>
-                  <tr>
-                    <th style="width: 3%;">'._('Old').'</th>
-                    <th style="width: 3%;">'._('New').'</th>
-                    <th>'._('Code').'</th>
-                  </tr>
-                </thead>';
-
-                $LNum_old = $part['Start-'];
-                $LNum_new = $part['Start+'];
-                foreach($part['code'] as $line)
+            if (count($file['Part']) > 0)
+                foreach ($file['Part'] as $part)
                 {
-                    switch (mb_substr($line, 0, 1))
+                    $return .=  '<table style="width: 100%;overflow: auto;display: block;">
+                    <thead>
+                      <tr>
+                        <th style="width: 3%;">'.i18n('Old').'</th>
+                        <th style="width: 3%;">'.i18n('New').'</th>
+                        <th>'.i18n('Code').'</th>
+                      </tr>
+                    </thead>';
+
+                    $LNum_old = $part['Start-'];
+                    $LNum_new = $part['Start+'];
+                    foreach($part['code'] as $line)
                     {
-                        case '-':
-                            $line_ = htmlspecialchars($line);
-                            $line = mb_substr($line_, 1, strlen($line_));
-                            $return .=  '<tr>
-                            <td>'.$LNum_old.'</td>
-                            <td>&nbsp;</td>
-                            <td style="background-color: #FFBBBB;">
-                              <pre>'.$line.'</pre>
-                            </td>';
-                            $LNum_old++;
-                            $return .=  '</tr>';
+                        switch (mb_substr($line, 0, 1))
+                        {
+                            case '-':
+                                $line_ = htmlspecialchars($line);
+                                $line = mb_substr($line_, 1, strlen($line_));
+                                $return .=  '<tr>
+                                <td>'.$LNum_old.'</td>
+                                <td>&nbsp;</td>
+                                <td style="background-color: #FFBBBB;">
+                                  <pre>'.$line.'</pre>
+                                </td>';
+                                $LNum_old++;
+                                $return .=  '</tr>';
 
-                            $latest_del = $line;
-                            break;
+                                $latest_del = $line;
+                                break;
 
-                        case '+':
-                            $line_ = htmlspecialchars($line);
-                            $line = mb_substr($line_, 1, strlen($line_));
+                            case '+':
+                                $line_ = htmlspecialchars($line);
+                                $line = mb_substr($line_, 1, strlen($line_));
 
-                            if (!empty($latest_del) && !empty($line))
-                            {
-                                for ($i=0; $i<strlen($latest_del); $i++)
-                                    if ($latest_del[$i] != $line[$i])
-                                    {
-                                        $start = $i;
-                                        break;
-                                    }
-
-                                $p_len = mb_strlen($latest_del) - 1;
-                                $n_len = mb_strlen($line) - 1;
-                                $i = max($p_len, $n_len);
-                                while ($i >= 0)
+                                if (!empty($latest_del) && !empty($line))
                                 {
-                                    if ($latest_del[$p_len] != $line[$n_len])
+                                    for ($i=0; $i<strlen($latest_del); $i++)
+                                        if ($latest_del[$i] != $line[$i])
+                                        {
+                                            $start = $i;
+                                            break;
+                                        }
+
+                                    $p_len = mb_strlen($latest_del) - 1;
+                                    $n_len = mb_strlen($line) - 1;
+                                    $i = max($p_len, $n_len);
+                                    while ($i >= 0)
                                     {
-                                        $end = $i + 1;
-                                        break;
+                                        if ($latest_del[$p_len] != $line[$n_len])
+                                        {
+                                            $end = $i + 1;
+                                            break;
+                                        }
+
+                                        $p_len --;
+                                        $n_len --;
+                                        $i --;
                                     }
 
-                                    $p_len --;
-                                    $n_len --;
-                                    $i --;
+                                    $new = mb_substr($line, $start, $end - $start);
+                                    $line = str_replace($new, '<span class="diffnew">'.$new.'</span>', $line);
+                                    $latest_del = '';
                                 }
+                                $return .=  '<tr>
+                                <td>&nbsp;</td>
+                                <td>'.$LNum_new.'</td>
+                                <td style="background-color: #BBFFBB;">
+                                  <pre>'.$line.'</pre>
+                                </td>';
+                                $LNum_new++;
+                                $return .=  '</tr>';
+                                break;
 
-                                $new = mb_substr($line, $start, $end - $start);
-                                $line = str_replace($new, '<span class="diffnew">'.$new.'</span>', $line);
-                                $latest_del = '';
-                            }
-                            $return .=  '<tr>
-                            <td>&nbsp;</td>
-                            <td>'.$LNum_new.'</td>
-                            <td style="background-color: #BBFFBB;">
-                              <pre>'.$line.'</pre>
-                            </td>';
-                            $LNum_new++;
-                            $return .=  '</tr>';
-                            break;
+                            case '\\':
+                                break;
 
-                        case '\\':
-                            break;
-
-                        default:
-                            $line = htmlspecialchars($line);
-                            $return .=  '<tr>
-                            <td>'.$LNum_old.'</td>
-                            <td>'.$LNum_new.'</td>
-                            <td>
-                              <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
-                            </td>';
-                            $LNum_old++;
-                            $LNum_new++;
-                            $return .=  '</tr>';
-                            break;
+                            default:
+                                $line = htmlspecialchars($line);
+                                $return .=  '<tr>
+                                <td>'.$LNum_old.'</td>
+                                <td>'.$LNum_new.'</td>
+                                <td>
+                                  <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
+                                </td>';
+                                $LNum_old++;
+                                $LNum_new++;
+                                $return .=  '</tr>';
+                                break;
+                        }
                     }
+                     $return .= '</table>';
                 }
-                 $return .= '</table>';
-            }
         }
+
         return $return;
     }
 
@@ -500,13 +502,20 @@ class Svnbrowser {
         if (!$list)
             $return .= '<strong>'.i18n('This file or directory does not exist.').'</strong>';
         else {
-            $return .= '<table style="width: 100%;">
+            $return .= '
+            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
+            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
+                   array('rss' => '<a href="rss'.htmlspecialchars($parents->UrlToSvn).'">'.i18n('RSS').'</a>',
+                         'atom' => '<a href="atom'.htmlspecialchars($parents->UrlToSvn).'">'.i18n('Atom').'</a>'
+                  )).'</div>
+
+            <table style="width: 100%;">
             <thead>
               <tr>
-                <th style="width: 7%;">'._('Revision').'</th>
-                <th style="width: 10%;">'._('Author').'</th>
-                <th style="width: 15%;">'._('Date').'</th>
-                <th>'._('Message').'</th>
+                <th style="width: 7%;">'.i18n('Revision').'</th>
+                <th style="width: 10%;">'.i18n('Author').'</th>
+                <th style="width: 15%;">'.i18n('Date').'</th>
+                <th>'.i18n('Message').'</th>
               </tr>
             </thead>
             <tbody>';

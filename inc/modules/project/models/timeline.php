@@ -26,7 +26,7 @@ class Timeline {
         $this->ct_db = $db;
     }
 
-    function getTimeline($projectid, $_feed_=FALSE)
+    function getTimeline($projectid)
     {
         $project = getClass('projects.projects', $this->ct_db);
         $projects = $project->load($projectid);
@@ -43,7 +43,8 @@ class Timeline {
         $feeds = array('atom/project/'.$dbname.'/download' => 'download',
                        'atom/project/'.$dbname.'/bugs'     => 'bugs',
                        'atom/project/'.$dbname.'/news'     => 'news',
-                       'atom/project/'.$dbname.'/doc'      => 'doc'
+                       'atom/project/'.$dbname.'/doc'      => 'doc',
+                       'atom/project/'.$dbname.'/browse'   => 'browse'
                       );
 
         // Fetch all feeds
@@ -76,7 +77,6 @@ class Timeline {
                                                                  'text'   => map_str($text, 50),
                                                                  'type'   => $type
                                                                 ));
-
                 }
             }
         }
@@ -165,20 +165,12 @@ class Timeline {
         }
 
         // Sort by date
-        global $is_feed;
-        $is_feed = $_feed_;
-
         function sort_timeline_by_date($a, $b)
         {
-            global $is_feed;
-
             if ($a[0] == $b[0])
                 return 0;
 
-            if ($is_feed)
-                return ($a[0] < $b[0]) ? -1 : 1;
-            else
-                return ($a[0] < $b[0]) ? 1 : -1;
+            return ($a[0] < $b[0]) ? 1 : -1;
         }
 
         usort($timeline, 'sort_timeline_by_date');

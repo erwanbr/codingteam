@@ -19,4 +19,4 @@
 # ***** END LICENSE BLOCK *****
 
 # Restart Apache
-/etc/init.d/apache2 restart
+/etc/init.d/apache2 force-reload

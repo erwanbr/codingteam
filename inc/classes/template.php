@@ -50,6 +50,23 @@ class Template {
             if (!empty($value) || $value == 0)
                 $this->page[$key] = $value;
 
+        // Popularity contest
+        // Each projects have a popularity score and this score is resetted each months.
+        $cfg = getClass('config', $this->ct_db);
+        $timestamp = $cfg->get('projects', 'popularity-timestamp');
+        if (!$timestamp || ( $timestamp + (86400 * 30) ) < time())
+        {
+            // Reset popularity for each projects
+            $this->ct_db->update('projects', array('popularity' => 0), FALSE);
+
+            // Reset contest
+            $cfg->update('projects', 'popularity-timestamp', time());
+            $cfg->update('projects', 'overall-popularity', 0);
+        }
+
+        // Cache maximum
+        $this->cache_max_files = (int)$cfg->get('global', 'cache-max-files');
+
         // Prepare
         switch ($this->page[1])
         {
@@ -80,7 +97,7 @@ class Template {
     /**
      * Parse API
      *
-     * Print the XML outpult
+     * Print the XML output
      */
     function parseAPI ()
     {
@@ -90,7 +107,7 @@ class Template {
         elseif ($this->page[2] == 'project') 
             $mod = $this->basedir.'/inc/modules/project/views/default.php';
         elseif ($this->page[2] == 'search') 
-            exit('Not implemented.');
+            $mod = $this->basedir.'/inc/modules/search/views/default.php';
         else
             exit('CodingTeam OpenForge API');
 
@@ -101,53 +118,9 @@ class Template {
             $view_api = new View($this->ct_session, $this->ct_db, $this->page,
                                  $this->error, $this->langlist, $this->lang);
             $openforge_array = $view_api->showAPI();
-
-            if (!is_array($openforge_array))
-                exit('CodingTeam OpenForge API');
         }
         else
             exit('CodingTeam OpenForge API');
-
-        // Create the OpenForge document
-        Header("Content-Type: application/xml; charset=utf-8");
-        $xml = new DOMDocument('1.0', 'utf-8');
-        $openforge = $xml->createElement('openforge');
-        $xml->appendChild($openforge);
-
-        // Append the forge info
-        $forge = $openforge->appendChild($xml->createElement('forge'));
-        $forge->appendChild($xml->createElement('name', 'CodingTeam'));
-        $forge->appendChild($xml->createElement('url', $this->baseurl));
-        $forge->appendChild($xml->createElement('version', file_get_contents($this->basedir.'/VERSION')));
-        $forge->appendChild($xml->createElement('apiversion', 0.1));
-
-        // Append the results sended by the module
-        $project = $xml->createElement($this->page[2]);
-
-        foreach ($openforge_array as $key => $value)
-        {
-            // If an array is returned, we generate attribute, childs and so many :)
-            if (is_array($value))
-            {
-                $xml_tag = $project->appendChild($xml->createElement($key, $value['label']));
-
-                if (array_key_exists('attribute', $value))
-                    foreach ($value['attribute'] as $attrkey => $attrvalue)
-                        $xml_tag->setAttribute($attrkey, $attrvalue);
-
-                if (array_key_exists('parent', $value))
-                    foreach ($value['parent'] as $childkey => $childvalue)
-                        $xml_tag->appendChild($xml->createElement(mb_substr($key, 0, -1), $childvalue));
-            }
-            else
-                $project->appendChild($xml->createElement($key, $value));
-        }
-
-        $openforge->appendChild($project);
-
-        // Show the result
-        $xml->formatOutput = true; 
-        echo $xml->saveXML();
     }
 
 
@@ -170,6 +143,7 @@ class Template {
 
         // Cache Atom feed for 7 days max.
         $cachenamefile = $this->basedir.'/public/cache/atom/'.$this->lang.'-'.str_replace('/', '-', getURLbyTags($this->page));
+
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile) )
         {
             // Find the requested module view
@@ -254,6 +228,28 @@ class Template {
             // Prepare the output
             $xml->formatOutput = true; 
             $tpl_show = $xml->saveXML();
+
+            // Maximum files in cache
+            $cachedir_ = $this->basedir.'/public/cache/atom/';
+            $cachedir = opendir($cachedir_);
+
+            $counter = 0;
+            $cache_files = array();
+
+            // Count files in cache and create array
+            while($f = readdir($cachedir))
+                if (is_file($cachedir_.$f))
+                {
+                    $cache_files[filemtime($cachedir_.$f)] = $cachedir_.$f;
+
+                    $counter ++;
+                }
+            closedir($cachedir);
+            ksort($cache_files);
+
+            // If we need to delete the oldest file before save our new one
+            if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
+                unlink(reset($cache_files));
 
             // Write in the cache
             $filec = fopen($cachenamefile, 'w');
@@ -358,6 +354,28 @@ class Template {
             $xml->formatOutput = true; 
             $tpl_show = $xml->saveXML();
 
+            // Maximum files in cache
+            $cachedir_ = $this->basedir.'/public/cache/rss/';
+            $cachedir = opendir($cachedir_);
+
+            $counter = 0;
+            $cache_files = array();
+
+            // Count files in cache and create array
+            while($f = readdir($cachedir))
+                if (is_file($cachedir_.$f))
+                {
+                    $cache_files[filemtime($cachedir_.$f)] = $cachedir_.$f;
+
+                    $counter ++;
+                }
+            closedir($cachedir);
+            ksort($cache_files);
+
+            // If we need to delete the oldest file before save our new one
+            if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
+                unlink(reset($cache_files));
+
             // Write in the cache
             $filec = fopen($cachenamefile, 'w');
             fwrite($filec, $tpl_show);
@@ -389,7 +407,8 @@ class Template {
 
         // If a > 0 the page cannot be stored in the cache
         $a = 0;
-        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin', 'new', 'add', 'edit', 'answer', 'search', 'join', 'vote');
+        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin',
+                                  'new', 'add', 'edit', 'answer', 'search', 'join', 'vote');
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
                 $a ++;
@@ -430,6 +449,28 @@ class Template {
                     $additional = "expire=".$view['expire']."\n";
                 else
                     $additional = '';
+
+                // Maximum files in cache
+                $cachedir_ = $this->basedir.'/public/cache/xhtml/';
+                $cachedir = opendir($cachedir_);
+
+                $counter = 0;
+                $cache_files = array();
+
+                // Count files in cache and create array
+                while($f = readdir($cachedir))
+                    if (is_file($cachedir_.$f))
+                    {
+                        $cache_files[filemtime($cachedir_.$f)] = $cachedir_.$f;
+
+                        $counter ++;
+                    }
+                closedir($cachedir);
+                ksort($cache_files);
+
+                // If we need to delete the oldest file before save our new one
+                if ((count($cache_files) - 1) > $this->cache_max_files)
+                    unlink(reset($cache_files));
 
                 // Save in cache
                 file_put_contents($file, $additional.$view['content']);
@@ -597,7 +638,7 @@ class Template {
         $temp['link_tou'] = i18n('Terms of Use');
         $temp['link_admin'] = i18n('Administration');
 
-        // Generate the NotepadMenu
+        // Generate the menu
         $tabs = array();
         $modlist = array();
         $modulesdir = opendir($this->basedir.'/inc/modules/');

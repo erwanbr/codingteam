@@ -22,7 +22,6 @@
     <view name="browse" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
     <view name="todo" active="FALSE"/>
-    <view name="translations" active="TRUE"/>
   </views>
 
   <behavior module-position="1" view-position="3"/>

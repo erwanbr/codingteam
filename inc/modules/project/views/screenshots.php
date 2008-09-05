@@ -228,7 +228,7 @@ class View {
 
         }
         else
-            $this->maincontent .= '<em>'.i18n('This project has no version. You could browse screenshots!').'</em>';
+            $this->maincontent .= '<em>'.i18n('This project has no version. You could not browse screenshots!').'</em>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))

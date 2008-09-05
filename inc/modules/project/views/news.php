@@ -170,7 +170,7 @@ class View {
 
         if (!empty($list[1]))
         {
-            for ($i=0; $i<count($list); $i++)
+            for ($i=0; $i<count($list[1]); $i++)
             {
                 global $basedir;
                 require_once($basedir.'/inc/classes/textview.php');    
@@ -178,13 +178,12 @@ class View {
                 $text = $textview->prepare($list[1][$i]['text']);
 
                 $user = getUser($list[1][$i]['authorid'], $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($list[1][$i]['title']);
                 $feed_array['threads'][$i]['pubDate'] = $list[1][$i]['datetime'];
                 $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
                 $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
-                $feed_array['threads'][$i]['dc:creator'] = $nick;
+                $feed_array['threads'][$i]['dc:creator'] = htmlspecialchars($user->getNickname());
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
         }
@@ -335,7 +334,7 @@ class View {
             $this->maincontent .= i18n('Written by %(nick)s on %(date)s',
                                        array('nick' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
                                              'date' => i18nDate($this->news_datetime, $this->lang)
-                                      )).'- <strong>'.i18n('%(n)d seens', array('n' => $this->news_nbseen)).'</strong></div>';
+                                      )).' - <strong>'.i18n('%(n)d seens', array('n' => $this->news_nbseen)).'</strong></div>';
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {

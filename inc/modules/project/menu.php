@@ -111,11 +111,6 @@ class ProjectMenu {
                                   </ul>
                                 </li>';
 
-        if ($this->views['translations'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[3] == 'translations') ?
-                                        'class="current"><a href="project/'.$this->dbname.'/translations"><img src="public/images/icons/apps/preferences-desktop-locale.png" style="float: left;padding-right: 5px;" />' :
-                                        '><a href="project/'.$this->dbname.'/translations">' ).i18n('Translation').'</a></li>';
-
         if ($this->views['doc'] == 'TRUE')
             $this->pagemenu .= '<li '.( (in_array($this->page[3], array('doc', 'screenshots', 'news'))) ?
                                'class="current"><a href="project/'.$this->dbname.'/doc"><img src="public/images/icons/apps/accessories-dictionary.png" style="float: left;padding-right: 5px;" />' :

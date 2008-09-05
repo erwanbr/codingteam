@@ -31,12 +31,8 @@ class head_search {
         $this->in_array = array('projects' => i18n('Projects'),
                                 'projects-bugs' => i18n('Bugs'),
                                 'projects-doc' => i18n('Documentation'),
-                                'projects-downloads' => i18n('Downloads'),
                                 'projects-forum' => i18n('Forum'),
                                 'projects-news' => i18n('News'),
-                                'projects-screenshots' => i18n('Screenshots'),
-                                'projects-todo' => i18n('Todo list'),
-                                'notepad' => i18n('Notepad'),
                                 'users' => i18n('Users')
                                 );
     }

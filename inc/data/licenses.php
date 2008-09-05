@@ -28,32 +28,12 @@
  * this page: http://en.wikipedia.org/wiki/Comparison_of_free_software_licences
  */
 
-$licenses['afl'] = 'Academic Free License';
 $licenses['al20'] = 'Apache License 2.0';
-$licenses['asl'] = 'Apache Software License';
-$licenses['apsl'] = 'Apple Public Source License';
 $licenses['bsd'] = 'BSD License';
-$licenses['cpl'] = 'Common Public License';
 $licenses['cecill'] = 'CeCILL';
-$licenses['efl2'] = 'Eiffel Forum License 2.0';
-$licenses['epl'] = 'Eclipse Public License';
+$licenses['cpl'] = 'Common Public License';
 $licenses['gnuagpl'] = 'GNU Affero General Public License';
 $licenses['gnugpl'] = 'GNU General Public License';
 $licenses['gnulgpl'] = 'GNU Lesser General Public License';
-$licenses['ibmpl'] = 'IBM Public License';
-$licenses['iosl'] = 'Intel Open Source License';
-$licenses['mpl'] = 'Mozilla Public License (1.0, 1.1)';
-$licenses['npl'] = 'Netscape Public License (1.0, 1.1)';
-$licenses['osl'] = 'Open Software License';
-$licenses['phpl'] = 'PHP License';
-$licenses['pal'] = 'Perl Artistic License';
-$licenses['cnripl'] = 'Python License';
-$licenses['psfl'] = 'Python Software Foundation License';
-$licenses['sl'] = 'Sleepycat Software Product License';
-$licenses['sissl'] = 'Sun Industry Standards Source License';
-$licenses['spl'] = 'Sun Public License';
-$licenses['w3c'] = 'W3C Software License';
-$licenses['wxwll'] = 'wxWindows Library License';
-$licenses['zll'] = 'zlib/libpng';
-$licenses['zpl'] = 'Zope Public License';
+$licenses['mit'] = 'X11/MIT License';
 ?>

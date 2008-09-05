@@ -65,7 +65,7 @@ class View {
                 else
                 {
                     $this->header = i18n('Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>.', array('category' => $categories[$this->keyword]));
-                    $title = i18n('Browsing projects filed under %(category)s.', array('category' => $categories[$this->keyword]));
+                    $title = i18n('Browsing projects filed under %(category)s', array('category' => $categories[$this->keyword]));
                 }
                 break;
             
@@ -75,7 +75,7 @@ class View {
                 else
                 {
                     $this->header = i18n('Browsing <strong>%d</strong> projects published under <strong>%(license)s</strong>.', array('license' => $licenses[$this->keyword]));
-                    $title = i18n('Browsing projects published under %(license)s.', array('license' => $licenses[$this->keyword]));
+                    $title = i18n('Browsing projects published under %(license)s', array('license' => $licenses[$this->keyword]));
                 }
                 break;
 
@@ -85,7 +85,7 @@ class View {
                 else
                 {
                     $this->header = i18n('Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</strong>.', array('language' => $language[$this->keyword]));
-                    $title = i18n('Browsing projects programmed with %(language)s.', array('language' => $language[$this->keyword]));
+                    $title = i18n('Browsing projects programmed with %(language)s', array('language' => $language[$this->keyword]));
                 }
                 break;
 
@@ -95,7 +95,7 @@ class View {
                 else
                 {
                     $this->header = i18n('Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>.', array('i18n' => $i18n[$this->keyword]));
-                    $title = i18n('Browsing projects available in %(i18n)s.', array('i18n' => $i18n[$this->keyword]));
+                    $title = i18n('Browsing projects available in %(i18n)s', array('i18n' => $i18n[$this->keyword]));
                 }
                 break;
 
@@ -105,7 +105,7 @@ class View {
                 else
                 {
                     $this->header = i18n('Browsing <strong>%d</strong> projects available under <strong>%(platform)s</strong>.', array('platform' => $platformslist[$this->keyword]));
-                    $title = i18n('Browsing projects available under %(platform)s.', array('platform' => $platformslist[$this->keyword]));
+                    $title = i18n('Browsing projects available under %(platform)s', array('platform' => $platformslist[$this->keyword]));
                 }
                 break;
             }
@@ -122,7 +122,7 @@ class View {
         {
             $this->listby = 'all';
             $this->header = i18n('Browsing <strong>%s</strong> projects.');
-            $title = i18n('Browsing projects.');
+            $title = i18n('Browsing projects');
 
             $this->checkone = $this->page[3];
             $this->checktwo = $this->page[4];
@@ -189,7 +189,12 @@ class View {
 
             list($orderby, $rule) = explode(':', $order);
 
-            $projects_list = $projects->getProjectsByWhere(array($field => $this->keyword, 'is_valid' => TRUE), $orderby, $page, 'LIMIT '.$start.','.$max, strtoupper($rule), $this->listby);
+            if (in_array($this->listby, array('language', 'translation', 'system')))
+                $where = array($field => array($this->keyword, 'LIKE'), 'is_valid' => TRUE);
+            else
+                $where = array($field => $this->keyword, 'is_valid' => TRUE);
+
+            $projects_list = $projects->getProjectsByWhere($where, $orderby, $page, 'LIMIT '.$start.','.$max, strtoupper($rule), $this->listby);
 
             if ($this->listby != 'all')
                 $link = '/'.$this->listby.'/'.$this->keyword.'/';
@@ -313,7 +318,7 @@ class View {
                                               'stable' => i18n('Stable'),
                                               'abandonned' => i18n('Abandonned')
                                              );
-    
+
                     global $basedir;
                     require($basedir.'/inc/data/categories.php');
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
@@ -345,7 +350,7 @@ class View {
                         $this->maincontent .= ' class="current-td center"';
                     else
                         $this->maincontent .= ' style="background: #f0f0f0;" class="center"';
-                    $this->maincontent .= '><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
+                    $this->maincontent .= '><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
                     <td';
                     if ($orderby == 'downloads')            
                         $this->maincontent .= ' class="current-td center"';

@@ -61,9 +61,9 @@ class head_member {
             '.i18n('You are not logged in.').'<br />
             <a href="users/register">'.i18n('Register').'</a> -
             <a href="users/password">'.i18n('Password remember').'</a><br />
-            <input type="text" size="15" maxlength="255" name="nickname" />
-            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" />'.i18n('Automatic').'</label><br />
-            <input type="password" size="15" maxlength="255" name="password" />
+            <input type="text" size="15" maxlength="255" name="nickname" tabindex="1" />
+            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" tabindex="3" />'.i18n('Automatic').'</label><br />
+            <input type="password" size="15" maxlength="255" name="password" tabindex="2" />
             &nbsp;&nbsp;<input class="submit" type="submit" value="'.i18n('Log in').'" />
             </p>
             </form>';

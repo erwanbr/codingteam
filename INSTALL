@@ -93,6 +93,7 @@ for CodingTeam:
 
   INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
+  ('global', 'cache-max-files', '2000', 'The maximum files number for the cache.'),
 
   ('fenrir', 'xmlrpc-host', 'localhost', 'The host to contact the bot.'),
   ('fenrir', 'xmlrpc-port', '8000', 'The port to contact the bot.'),
@@ -106,7 +107,10 @@ for CodingTeam:
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
 
-  ('projects', 'needvalidate', 'true', 'true or false if you want to validate all new projects.'),
+  ('openforge', 'esearch-active', 'true', 'true or false if you want to active external search.'),
+  ('openforge', 'esearch-servers', '', 'A list of external servers, separated by a ";".'),
+
+  ('projects', 'need-validate', 'true', 'true or false if you want to validate all new projects.'),
   ('projects', 'allow-adding', 'true', 'true or false if you want to disable projects adding.'),
   ('projects', 'allow-donation', 'true', 'true or false if you want to disable projects donation.'),
 

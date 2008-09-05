@@ -5,7 +5,8 @@
     <title>{title} - CodingTeam</title>
     {htmlmeta}
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" />
+    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>

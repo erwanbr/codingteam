@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Register an account'),
-                                'feed'         => '',
+                                'feed'        => '',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -192,11 +192,6 @@ class View {
                 $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar, $level, $hash,
                 $this->form_lang))
                 {
-                    // Send mail
-                    $text = i18n('Welcome on CodingTeam, %(nick)s!'."\n".'Remember your password is `%(pass)s`.',
-                                 array('nick' => $this->form_nickname, 'pass' => $this->form_password1));
-                    $mail = sendmail(i18n('CodingTeam registration'), $text, $this->form_mail, $this->ct_db);
-        
                     // Log in and redirect
                     $this->ct_session->login($this->form_nickname, $this->form_password1, 0);
                     global $baseurl;
@@ -233,7 +228,7 @@ class View {
                         '.$page['text'].'
                       <br /><br /><span style="font-style: italic;">'.i18n('Last modification:').' '.i18nDate($page['date'], $this->lang).'</span>
                       </div>
-                      <p style="font-weight: bold;">'.i18n('» I have read and I accept this Term of use.').'</p>';
+                      <p style="font-weight: bold;">'.i18n('» I read and I accept this Term of use.').'</p>';
         }
         elseif ($this->form_step == 1)
         {

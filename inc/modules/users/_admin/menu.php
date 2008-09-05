@@ -38,6 +38,7 @@ class UsersAdminMenu {
           <li><a href="admin">'.i18n('Users').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
               <li><a href="admin/users/tou">'.i18n('Terms of Use').'</a></li>
+              <li><a href="admin/users/manage">'.i18n('Manage').'</a></li>
             </ul>
           </li>';
 

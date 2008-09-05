@@ -64,48 +64,6 @@ class View {
         $this->project_versions = getClass('project.versions', $this->ct_db);
         $this->project_forum = getClass('project.forum', $this->ct_db);
 
-        // Delete a topic
-        if (!empty($this->page[4]) && ( $this->page[4] == 'delete' || $this->page[4] == 'toggleclose' ) && !empty($this->page[5]))
-        {
-            if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    if ($this->page[4] == 'delete')
-                    {
-                        if ($this->page[5] == 'topic')
-                            $this->project_forum->deleteTopic($this->id, $this->page[6]);
-                        elseif ($this->page[5] == 'answer')
-                        {
-                            $this->project_forum->deleteAnswer($this->page[7], $this->page[6]);
-
-                            if (!$this->project_forum->load($this->page[6]))
-                                $this->error->displayError(i18n('Post not found.'), 0);
-
-                            if ($this->id != $this->project_forum->getProjectid())
-                                exit('Error.');
-
-                            $answers = $this->project_forum->getAnswers(); 
-                            $this->project_forum->setAnswers($answers - 1);
-                        }
-
-                        $id = $this->page[6];
-                    }
-                    elseif ($this->page[4] == 'toggleclose')
-                    {
-                        $this->project_forum->toggleClose($this->id, $this->page[5]);
-                        $id = $this->page[5];
-                    }
-
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
-                    exit();
-                }
-                else
-                    exit('Error.');
-            else
-                exit('Error.');
-        }
-
         // Categories
         $this->categories = array('help' => i18n('Help'),
                                   'developement' => i18n('Developement'),
@@ -167,7 +125,12 @@ class View {
                 if (!$this->project_forum->getIs_open())
                     $this->error->displayError(i18n('Topic is closed.'), 0);
 
-                if (!$this->ct_session->isLogged() && $_SESSION['id'] != $this->project_forum->getRegistered_id() || !is_level($_SESSION['id'], 'administrator', $this->ct_db) || !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (!$this->ct_session->isLogged())
+                    exit('Error.');
+
+                if ( !($_SESSION['id'] == $this->project_forum->getRegistered_id()) &&
+                     !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
+                     !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     exit('Error.');
 
                 $this->post_title = $this->project_forum->getTitle();
@@ -200,7 +163,13 @@ class View {
 
                 $this->post_text = $answer['text'];
 
-                if (!$this->ct_session->isLogged() && $_SESSION['id'] != $answer['authorid'] || !is_level($_SESSION['id'], 'administrator', $this->ct_db) || !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (!$this->ct_session->isLogged())
+                    exit('Error.');
+
+                if ( !($_SESSION['id'] == $answer['authorid']) &&
+                     !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
+                     !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db)
+                   )
                     exit('Error.');
 
                 $title = i18n('Edit a reply - Forum - %(name)s', array('name' => $this->name));
@@ -265,7 +234,43 @@ class View {
             if (!is_scalar($value))
                 exit('Error.');
 
-        if (count($_POST) >= 2 && $this->page[4] == 'add')
+        if ($this->page[4] == 'show' && (isset($_POST['delete']) || isset($_POST['deleteanswer']) || isset($_POST['toggleclose'])))
+        {
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    $post_id = $this->ct_db->cleanentry($_POST['postid'], FALSE);
+
+                    if (isset($_POST['delete']))
+                        $this->project_forum->deleteTopic($this->id, $post_id);
+                    elseif (isset($_POST['deleteanswer']))
+                    {
+                        $post_pid = $this->ct_db->cleanentry($_POST['parentpostid'], FALSE);
+
+                        if (!$this->project_forum->load($post_pid))
+                            $this->error->displayError(i18n('Post not found.'), 0);
+
+                        if ($this->id != $this->project_forum->getProjectid())
+                            exit('Error.');
+
+                        $this->project_forum->deleteAnswer($post_id, $post_pid);
+
+                        $answers = $this->project_forum->getAnswers(); 
+                        $this->project_forum->setAnswers($answers - 1);
+                        
+                        $post_id = $post_pid;
+                    }
+                    elseif (isset($_POST['toggleclose']))
+                    {
+                        $this->project_forum->toggleClose($this->id, $post_id);
+                    }
+
+                    global $baseurl;
+                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$post_id);
+                    exit();
+                }
+        }
+        elseif (count($_POST) >= 2 && $this->page[4] == 'add')
         {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
             $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
@@ -638,8 +643,15 @@ class View {
 
             if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= ' - <a href="project/'.$this->dbname.'/forum/delete/topic/'.$this->post_id.'">'.i18n('Delete this topic').'</a>
-                    - <a href="project/'.$this->dbname.'/forum/toggleclose/'.$this->post_id.'">'.i18n('Open/Close this topic').'</a>';
+                    $this->maincontent .= '
+                    <form action="'.getURLbyTags($this->page).'" method="post">
+                      <p>
+                        <input type="hidden" name="postid" value="'.$this->post_id.'" />
+
+                        <input type="submit" name="delete" value="'.i18n('Delete this topic').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this topic?').'\');" />
+                        <input type="submit" name="toggleclose" value="'.i18n('Open/Close this topic').'" />
+                      </p>
+                    </form>';
 
             $this->maincontent .= '</div>
             <h2><a href="project/'.$this->dbname.'/forum/category/'.$this->post_cat.'">'.$this->categories[$this->post_cat].'</a> » <a href="project/'.$this->dbname.'/forum/show/'.$this->post_id.'" style="';
@@ -691,20 +703,27 @@ class View {
                   .show_user_infos($answer['unregistered_nick'], $answer['registered_id'], $this->ct_db, $this->lang).
                   '<br /><br /><em>'.i18n('Posted on %(date)s.', array('date' => i18nDate($answer['datetime'], $this->lang))).'</em>';
 
-                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $this->answer['registered_id'] || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
+                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $answer['registered_id'] || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
                 {
                     $this->maincontent .= '<br />
                     <ul style="margin-top: 10px;">
-                      <li><a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'/'.$answer['id'].'">'.i18n('Edit').'</a></li>';
+                      <li><a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'/'.$answer['id'].'">'.i18n('Edit').'</a></li>
+                    </ul>';
 
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<li><a href="project/'.$this->dbname.'/forum/delete/answer/'.$this->post_id.'/'.$answer['id'].'">'.i18n('Delete').'</a></li>';
+                        $this->maincontent .= '
+                        <form action="'.getURLbyTags($this->page).'" method="post">
+                          <p>
+                            <input type="hidden" name="parentpostid" value="'.$this->post_id.'" />
+                            <input type="hidden" name="postid" value="'.$answer['id'].'" />
 
-                    $this->maincontent .= '</ul>';
+                            <input type="submit" name="deleteanswer" value="'.i18n('Delete').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this answer?').'\');" />
+                          </p>
+                        </form>';
                 }
 
                 $this->maincontent .= '</td>
-                  <td style="padding: 5px;vertical-align: top;overflow: auto;display: block;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>
+                  <td style="padding: 5px;vertical-align: top;max-width: 500px;overflow: auto;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>
                  </tr>            
                 </table>';
             }

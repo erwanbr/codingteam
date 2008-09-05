@@ -116,7 +116,8 @@ class View {
 
     function showAPI()
     {
-        $return = array();
+        global $basedir;
+        global $baseurl;
 
         $available_status = array('planned' => i18n('Planned'),
                                   'development' => i18n('Development'),
@@ -145,31 +146,92 @@ class View {
                 array_push($developers_list, $nick);
         }
 
-        $rfcdate = convertDate($this->date, 'datetime', 'rfc');
-        $epochdate = date('Y-m-d H:i:s', $timestamp);
+        $languages_list = explode(' ', $this->languages);
+        for ($i=0; $i<count($languages_list); $i++)
+            if (empty($languages_list[$i]))
+                unset($languages_list[$i]);
 
-        $textview = getClass('textview');
+        // Create the OpenForge document
+        Header("Content-Type: application/xml; charset=utf-8");
+        $xml = new DOMDocument('1.0', 'utf-8');
+        $openforge = $xml->createElement('openforge');
+        $xml->appendChild($openforge);
 
-        $return['unixname'] = $this->dbname;
-        $return['title'] = $this->name;
+        // Append the forge info
+        $forge = $openforge->appendChild($xml->createElement('forge'));
+        $forge->appendChild($xml->createElement('name', 'CodingTeam'));
+        $forge->appendChild($xml->createElement('url', $baseurl));
+        $forge->appendChild($xml->createElement('version', file_get_contents($basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('apiversion', '0.1'));
+
+        // Append the results sended by the module
+        $project = $xml->createElement('project');
+
+        $project->appendChild($xml->createElement('name', $this->dbname));
+        $project->appendChild($xml->createElement('title', $this->name));
+
         if ($version_stable)
-            $return['state'] = array('attribute' => array('common' => $version_stable[0]['status']),
-                                     'label' => $available_status[$version_stable[0]['status']]);
+        {
+            $state = $xml->createElement('state', $available_status[$version_stable[0]['status']]);
+            $state->setAttribute('common', $version_stable[0]['status']);
+            $project->appendChild($state);
+        }
         elseif ($version_overall)
-            $return['state'] = array('attribute' => array('common' => $version_overall[0]['status']),
-                                     'label' => $available_status[$version_overall[0]['status']]);
-        $return['download'] = $this->downloads;
+        {
+            $state = $xml->createElement('state', $available_status[$version_overall[0]['status']]);
+            $state->setAttribute('common', $version_overall[0]['status']);
+            $project->appendChild($state);
+        }
 
-        $return['administrators'] = array('parent' => $administrators_list);
-        $return['developers'] = array('parent' => $developers_list);
+        $project->appendChild($xml->createElement('downloads', $this->downloads));
 
-        $return['date-rfc'] = $rfcdate;
-        $return['date'] = $this->date;
-        $return['date-epoch'] = $epochdate;
-        
-        $return['description'] = htmlspecialchars($this->text, $this->allow_nl2br);
+        $administrators = $xml->createElement('administrators');
+        foreach ($administrators_list as $admin)
+            $administrators->appendChild($xml->createElement('administrator', $admin));
+        $project->appendChild($administrators);
 
-        return $return;
+        $developers = $xml->createElement('developers');
+        foreach ($developers_list as $admin)
+            $developers->appendChild($xml->createElement('developer', $admin));
+        $project->appendChild($developers);
+
+        $project->appendChild($xml->createElement('date', convertDate($this->date, 'datetime', 'rfc')));
+
+        $project->appendChild($xml->createElement('description', nl2br($this->text)));
+
+
+        $infos = $xml->createElement('info');
+
+        $licenses = $xml->createElement('licenses');
+        $license = $xml->createElement('license', $this->datas_license[$this->license]);
+        $license->setAttribute('common', $this->license);
+        $licenses->appendChild($license);
+        $infos->appendChild($licenses);
+
+        $languages = $xml->createElement('languages');
+        foreach ($languages_list as $lang)
+        {
+            $language = $xml->createElement('language', $this->datas_language[$lang]);
+            $language->setAttribute('common', $lang);
+            $languages->appendChild($language);
+        }
+        $infos->appendChild($languages);
+
+        $project->appendChild($infos);
+
+
+        $urls = $xml->createElement('url');
+        $urls->appendChild($xml->createElement('home', $baseurl.'project/'.$this->dbname));
+        $urls->appendChild($xml->createElement('download', $baseurl.'project/'.$this->dbname.'/download'));
+        $urls->appendChild($xml->createElement('screenshot', $baseurl.'project/'.$this->dbname.'/screenshots'));
+        $project->appendChild($urls);
+
+
+        $openforge->appendChild($project);
+
+        // Show the result
+        $xml->formatOutput = TRUE;
+        echo $xml->saveXML();
     }
 
     function showFeed()

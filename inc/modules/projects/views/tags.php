@@ -246,13 +246,13 @@ class View {
                         $logourl = $logo;
 
                     $this->maincontent .= '<tr>
-                    <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                    <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
                     <td';
                     if ($orderby == 'name')            
-                        $this->maincontent .= ' class="current-td" style="width: 33%;"';
+                        $this->maincontent .= ' class="current-td"';
                     else
-                        $this->maincontent .= ' style="background: #f0f0f0;width: 33%;"';
+                        $this->maincontent .= ' style="background: #f0f0f0;"';
                     $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.map_str($name, 20).'</strong></a></td>
                     <td';
                     if ($orderby == 'date')            
@@ -265,7 +265,7 @@ class View {
                         $this->maincontent .= ' class="current-td center"';
                     else
                         $this->maincontent .= ' style="background: #f0f0f0;" class="center"';
-                    $this->maincontent .= '><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
+                    $this->maincontent .= '><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
                     <td';
                     if ($orderby == 'downloads')            
                         $this->maincontent .= ' class="current-td center"';

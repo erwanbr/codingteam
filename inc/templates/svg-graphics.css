@@ -7,15 +7,89 @@
 .refleft
 {
     fill: #000000;
+    font-family: "Inconsolata", "DejaVu Serif sans", Verdana, sans-serif;
+    font-size: 12px;
+}
+
+.reftext
+{
+    fill: #586070;
+    font-family: "Inconsolata", "DejaVu Serif sans", Verdana, sans-serif;
+    font-size: 11px;
+}
+
+.bubbletextblue
+{
+    fill: none;
+    font-family: "Inconsolata", "DejaVu Serif sans", Verdana, sans-serif;
+    font-size: 15px;
+    text-anchor: end;
+}
+
+.bubbletextred
+{
+    fill: none;
+    font-family: "Inconsolata", "DejaVu Serif sans", Verdana, sans-serif;
+    font-size: 15px;
+    text-anchor: end;
+}
+
+.bluebar {
+    fill: "#6C84C0";
+    fill-opacity: "0.6";
+}
+
+.gbar:hover .bluebar
+{
+    fill: #2A3F73;
+}
+
+.gbar:hover .redbar
+{
+    fill: #C70705;
+}
+
+.gbar:hover #bubble
+{
+    fill: white;
+    stroke: grey;
+}
+
+.gbar:hover .bubbletextblue
+{
+    fill: #2A3F73;
+}
+
+.gbar:hover .bubbletextred
+{
+    fill: #C70705;
+}
+
+.gbar:hover .reftext
+{
+    fill: #000000;
+}
+
+
+/*
+.refline
+{
+    stroke:#596171;
+    stroke-width:2px;
+}
+
+.refleft
+{
+    fill: #000000;
     font-family: "DejaVu sans", Verdana, sans-serif;
     font-size: 11px;
 }
 
 .reftext
 {
-    fill: #586070;
+    fill: #8e8e8e;
     font-family: "DejaVu sans", Verdana, sans-serif;
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .bubbletext
@@ -42,3 +116,10 @@
 {
     fill: black;
 }
+
+.gbar:hover .reftext
+{
+    fill: #586070;
+    background-color: #000;
+}
+*/

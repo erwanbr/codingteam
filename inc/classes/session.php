@@ -22,7 +22,7 @@
  * @file
  * This file contains the Session class
  *
- * Init session, (auto) log-in, log-out and test status
+ * Init session, (auto) log-in, log-out and status-testing.
  */
 
 
@@ -39,13 +39,23 @@ class Session
         $this->error = $error;
     }
 
+
+    /**
+     * Init
+     *
+     * Create the session for this user.
+     * @param $ip
+     *   The IP address of this user.
+     */
     function init($ip)
     {
         // Construct session
         session_start();
         $_SESSION['ip'] = $ip;
+
         if (empty($_SESSION['alea']))
             $_SESSION['alea'] = rand(42, 1337);
+
         if (empty($_SESSION['captcha']))
             $_SESSION['captcha'] = generateUniqueID(FALSE);
 
@@ -54,6 +64,12 @@ class Session
             $this->autologin();
     }
 
+
+    /**
+     * Log out
+     *
+     * Log out a registered user and destroy his session.
+     */
     function logout()
     {
         // Destroy current session and cookie if exist
@@ -62,11 +78,18 @@ class Session
         if (isset($_COOKIE['ctcookieautoc']))
             $this->unsetcookie('ctcookieautoc');
 
+        // Go at the home page
         global $baseurl;
         Header('Location: '.$baseurl);
         exit();
     }
-    
+
+
+    /**
+     * Auto-login
+     *
+     * Log in a registered user with the cookie.
+     */
     function autologin()
     {
         if (isset($_COOKIE['ctcookieautoc']))
@@ -117,13 +140,33 @@ class Session
             }
         }
     }
-    
+
+
+    /**
+     * Unset cookie
+     *
+     * Delete a cookie.
+     * @param $cookie
+     *   The cookie to be deleted.
+     */
     function unsetcookie($cookie)
     {
         // Delete wrong cookie
         setcookie($cookie, '', 0, '/', '', 0);
     }
-    
+
+
+    /**
+     * Log in
+     *
+     * Log in a registered user with nickname and password.
+     * @param $nick
+     *   The nickname.
+     * @param $pass
+     *   The password.
+     * @param $autoconnect
+     *   TRUE if you want a cookie to be written.
+     */
     function login($nick, $pass, $autoconnect=0)
     {
         $hash = sha1($pass);
@@ -155,7 +198,15 @@ class Session
         else
             $this->error->displayError(i18n('Authentification error! Please verify your nickname (case-sensitive).'), 0);
     }
-    
+
+
+    /**
+     * Is logged?
+     *
+     * Return TRUE if a user is currently logged.
+     * @return
+     *   A boolean.
+     */
     function isLogged()
     {
         //Check if the user is logged

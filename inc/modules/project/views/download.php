@@ -165,7 +165,33 @@ class View {
                     if (!is_scalar($value))
                         exit('Error.');
 
-                if (count($_POST) >= 4 && isset($_POST['edit']))
+                if (isset($_POST['delete']))
+                {
+                    $downid = $this->ct_db->cleanentry($_POST['downid'], TRUE);
+
+                    $down = $this->project_downloads->load($downid);
+                    if (!$down)
+                        $this->error->displayError(i18n('Download not found.'), 0);
+
+                    if ($this->project_downloads->getProjectid() != $this->id)
+                        $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
+
+                    global $basedir;
+                    $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+        
+                    if (file_exists($file) && is_file($file))
+                        unlink($file);
+
+                    $new = $this->project->getDownloads() - $this->project_downloads->getDownloads();
+                    $this->project->setDownloads($new);
+
+                    $this->project_downloads->deleteDownload();
+
+                    global $baseurl;
+                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/download');
+                    exit();
+                }
+                elseif (count($_POST) >= 4 && isset($_POST['edit']))
                 {
                     $this->form_filename = $this->ct_db->cleanentry($_POST['filename'], TRUE);
                     $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
@@ -349,24 +375,6 @@ class View {
                     if ($this->projectid != $this->id)
                         $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
 
-                    if (!empty($this->page[6]) && $this->page[6] == 'delete')
-                    {
-                        global $basedir;
-                        $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
-        
-                        if (file_exists($file) && is_file($file))
-                            unlink($file);
-
-                        $new = $this->project->getDownloads() - $this->project_downloads->getDownloads();
-                        $this->project->setDownloads($new);
-
-                        $this->project_downloads->deleteDownload();
-
-                        global $baseurl;
-                        Header('Location: '.$baseurl.'project/'.$this->dbname.'/download');
-                        exit();
-                    }
-
                     $name = htmlspecialchars($this->project_downloads->getName());
                     $text = htmlspecialchars($this->project_downloads->getText());
                     $version = htmlspecialchars($this->project_downloads->getVersion());
@@ -412,8 +420,14 @@ class View {
                         <input style="width: 200px;" class="submit" type="submit" value="'.i18n('Edit this file').'" /></p></form></div>
                             
                         <div class="adminbox"><h3>'.i18n('Delete %(name)s', array('name' => $name)).'</h3>
-                        '.i18n('You can delete this download but you will loose downloads number and uploaded files! If you are sure of what you are doing, %(link)s to delete this download.',
-                               array('link' => '<a href="project/'.$this->dbname.'/download/edit/'.$this->page[5].'/delete">'.i18n('click here').'</a>')).'
+                        '.i18n('You can delete this download but you will loose downloads number and uploaded files!').'
+                          <form action="'.getURLbyTags($this->page).'" method="post">
+                            <p>
+                              <input type="hidden" name="downid" value="'.$this->page[5].'" />
+
+                              <input type="submit" name="delete" value="'.i18n('Delete').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this donwload?').'\');" />
+                            </p>
+                          </form>
                         </div>';
                     }
                 }

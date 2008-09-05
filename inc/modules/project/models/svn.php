@@ -37,32 +37,11 @@
  */
 function cmdlaunch($cmd)
 {
-    $output = array();
-    $err = false;
+    ob_start();
+    passthru(escapeshellcmd($cmd));
+    $xml = ob_get_clean();
 
-    $descriptorspec = array(0 => array('pipe', 'r'),
-                            1 => array('pipe', 'w'),
-                            2 => array('pipe', 'w'));
-
-    $resource = proc_open($cmd, $descriptorspec, $pipes);
-    $error = '';
-
-    if (stream_get_contents($pipes[2]) != '')
-    {
-        proc_close($resource);
-        return false;
-    }
-    if (!is_resource($resource))
-    {
-        proc_close($resource);
-        return false;
-    }
-    else
-    {
-        $temp = stream_get_contents($pipes[1]);
-        proc_close($resource);
-        return $temp;
-    }
+    return $xml;
 }
 
 
@@ -173,7 +152,7 @@ class Svn {
         $part = 0;
         $j = 0;
 
-        $cmd = cmdlaunch('svn di -r '.$old.':'.$new.' '.$file);
+        $cmd = cmdlaunch('svn di -r '.$old.':'.$new.' '.$file.'@'.$old);
         $file = explode("\n",$cmd);
 
         foreach($file as $line)

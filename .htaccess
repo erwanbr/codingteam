@@ -12,6 +12,7 @@ RewriteRule ^users/avatar/([0-9a-zA-Z_-]+)$ public/upload/avatars/$1 [L]
 
 RewriteCond %{REQUEST_URI} !^/public/(.*)?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)\.css?$
+RewriteCond %{REQUEST_URI} !^/robots.txt?$
 RewriteRule ^(.*)$ index.php [QSA,L]
 
 php_flag magic_quotes_gpc Off

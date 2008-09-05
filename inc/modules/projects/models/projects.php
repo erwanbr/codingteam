@@ -31,12 +31,7 @@ class Projects {
 
     function getProjectsByWhere($where, $orderby, $page, $limit, $rule, $listby)
     {
-        if (in_array($listby, array('language', 'translation', 'system')))
-        {
-            $req0 = $this->db->like('projects', $where, 'id');
-            $req1 = $this->db->like('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
-        }
-        elseif ($listby == 'all')
+        if ($listby == 'all')
         {
             $req0 = $this->db->select('projects', FALSE, 'id');
             $req1 = $this->db->select('projects', FALSE, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
@@ -52,8 +47,8 @@ class Projects {
 
     function getProjectsByTag($tag, $orderby, $page, $limit, $rule)
     {
-        $req0 = $this->db->like('projects', array('tags' => $tag.' ', 'is_valid' => TRUE), 'id');
-        $req1 = $this->db->like('projects', array('tags' => $tag.' ', 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        $req0 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), 'id');
+        $req1 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
     }
@@ -80,7 +75,7 @@ class Projects {
 
         foreach ($newtags as $key => $value)
         {
-            $number = $this->db->like('projects', array('tags' => $value.' ', 'is_valid' => TRUE), 'tags');
+            $number = $this->db->select('projects', array('tags' => array($value.' ', 'LIKE'), 'is_valid' => TRUE), 'tags');
             $tags_final[$value] = count($number);
         }
 
@@ -220,7 +215,10 @@ class Projects {
     function deleteProject()
     {
         if (isset($this->id))
+        {
             $this->db->delete('projects', array('id' => $this->id));
+            $this->unload();
+        }
     }
 
     function updateField($field, $value)

@@ -156,7 +156,7 @@ class View {
 
                 <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
                 <td style="background: #f0f0f0;" class="center">'.i18nDate($date, $this->lang).'</td>
-                <td style="background: #f0f0f0;" class="center"><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
+                <td style="background: #f0f0f0;" class="center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
                 <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
                 </tr>
                 <tr>

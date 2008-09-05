@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS `projects_admins` (
   `projectid` int(11) NOT NULL,
   `userid` int(11) NOT NULL,
   `role` enum('projectleader','graphicdesigner','developer','translater','packager','contributer') collate utf8_bin NOT NULL,
-  UNIQUE KEY `admin` (`projectid`,`userid`,`role`)
+  UNIQUE KEY `admin` (`projectid`,`userid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
@@ -153,6 +153,21 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_log` (
   `attachement` int(11) NOT NULL default '0',
   `answer` int(11) NOT NULL default '0'
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+--
+-- projects_commits
+--
+
+CREATE TABLE IF NOT EXISTS `projects_commits` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `prev_rev` int(11) NOT NULL,
+  `new_rev` int(11) NOT NULL,
+  `log` text collate utf8_bin NOT NULL,
+  `author` tinytext collate utf8_bin NOT NULL,
+  `datetime` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
 -- projects_doc
@@ -291,7 +306,7 @@ CREATE TABLE IF NOT EXISTS `projects_versions` (
   `version` varchar(15) COLLATE utf8_bin NOT NULL,
   `status` enum('planned','development','testing','alpha','beta','stable','abandonned') COLLATE utf8_bin NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `version` (`projectid`,`version`,`status`)
+  UNIQUE KEY `version` (`projectid`,`version`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;
 
 --
@@ -379,3 +394,6 @@ ALTER TABLE `projects_forum_answers`
 
 ALTER TABLE `projects_jabber`
   ADD CONSTRAINT `constr_projects_projectid9` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_commits`
+  ADD CONSTRAINT `constr_projects_projectid10` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

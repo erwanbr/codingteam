@@ -40,6 +40,21 @@ class User {
 
 
     /**
+     * Get users list
+     *
+     * @return
+     *
+     */
+    function getUsersList($where, $limit)
+    {
+        $req0 = $this->db->select('users', $where, 'id');
+        $req1 = $this->db->select('users', $where, '*', 'ORDER BY date DESC '.$limit);
+
+        return array(count($req0), $req1);
+    }
+
+
+    /**
      * Get users number
      *
      * @return

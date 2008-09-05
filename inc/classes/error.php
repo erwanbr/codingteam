@@ -59,6 +59,19 @@ class ErrorHandler
      */
     function displayError ($error, $status, $http='')
     {
+        // In this file, if an external server (for OpenForge extern search) is not
+        // online, we get an ugly warning, just ignore it (that's not bad, that's just
+        // a work-around: WARNING shouldn't be blocking, but our class make them so).
+        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/search/views/default.php')
+            return FALSE;
+
+        // I don't understand PDO. Sometimes it works, sometimes not. Without any good reason.
+        // But I don't want to annoy end-users with that. And I'm investigating this bug. But I
+        // just don't find another way to "fix" that. It's ugly, yes. You can slap me for that.
+        // Oh, slap me more! I like that!
+        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/db.php')
+            return FALSE;
+
         if (!empty($http))
             Header('HTTP/1.0 '.$http);
 

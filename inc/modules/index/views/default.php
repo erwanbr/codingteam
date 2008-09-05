@@ -36,7 +36,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Index'),
-                                'feed'         => 'projects',
+                                'feed'        => 'projects',
                                 'description' => '',
                                 'keywords'    => ''
                                );
@@ -72,47 +72,28 @@ class View {
         <h4>'.i18n('Latest commits').'</h4>
         <ul>';
 
-        global $basedir;
-        global $baseurl;
-        if (is_file($basedir.'/public/svn/commits.log'))
+        $commits = getClass('projects.commits', $this->ct_db);
+        $commits_list = $commits->getLatests(FALSE, 4);
+        foreach ($commits_list as $commit)
         {
-            $file = fopen($basedir.'/public/svn/commits.log', 'r');
+            $this->project->load($commit['projectid']);
+            $project_name = htmlspecialchars($this->project->getName());
+            $project_dbname = htmlspecialchars($this->project->getDbname());
 
-            while (!feof($file))
-            {
-                $line = fgets($file, 1024);
-                $array = explode('/', $line);
+            $user_name = htmlspecialchars($commit['author']);
 
-                if (!empty($array[0]) && $this->project->load($array[0], 'dbname'))
-                {
-                    $rev = $array[1];
-                    $prev_rev = $array[1] - 1;
+            $this->maincontent .= '<li style="background: #F8F8FF;">
+            <a href="project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'].'">
+            <strong>'.map_str(htmlspecialchars($commit['log']), 35).'</strong></a><br />
 
-                    $cmd = escapeshellcmd('svn log '.$baseurl.'svn/'.$array[0].' -r'.$rev.' --xml');
-                    ob_start();
-                    passthru($cmd);
-                    $xml = ob_get_clean();
+            <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
+            '.i18n('Revision %(rev)d commited by %(author)s on %(project)s',
+                array('rev' => (int)$commit['new_rev'],
+                      'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
+                      'project' => '<strong>'.$project_name.'</strong>'
+                     )).'</span></li>';
 
-                    $simplexml = simplexml_load_string($xml);
-
-                    $project_dbname = htmlspecialchars($this->project->getDbname());
-                    $project_name = htmlspecialchars($this->project->getName());
-
-                    $user_name = htmlspecialchars($simplexml->logentry->author);
-                    $commit_log = htmlspecialchars($simplexml->logentry->msg);
-
-                    $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/svn/diff/'.$prev_rev.'/'.$rev.'"><strong>'.map_str($commit_log, 35).'</strong></a><br />
-                    <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
-                    '.i18n('Revision %(rev)d commited by %(author)s on %(project)s',
-                           array('rev' => (int)$rev,
-                                 'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
-                                 'project' => '<strong>'.$project_name.'</strong>'
-                          )).'</span></li>';
-
-                    $this->project->unload();
-                }
-            }
-            fclose($file);
+            $this->project->unload();
         }
 
         $this->maincontent .= '</ul>

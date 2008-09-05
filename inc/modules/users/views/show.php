@@ -49,41 +49,49 @@ class View {
 
     function showAPI()
     {
-        $return = array();
+        $classadm = getClass('project.admins', $this->ct_db);
+        $classprj = getClass('projects.projects', $this->ct_db);
+        $user_obj = getUser($this->nickname, $this->ct_db, 'nickname');
 
-            $classadm = getClass('project.admins', $this->ct_db);
-            $classprj = getClass('projects.projects', $this->ct_db);
+        global $basedir;
+        global $baseurl;
 
-        $user = getUser($this->nickname, $this->ct_db, 'nickname');
-        if ($user)
+        // Create the OpenForge document
+        Header("Content-Type: application/xml; charset=utf-8");
+        $xml = new DOMDocument('1.0', 'utf-8');
+        $openforge = $xml->createElement('openforge');
+        $xml->appendChild($openforge);
+
+        // Append the forge info
+        $forge = $openforge->appendChild($xml->createElement('forge'));
+        $forge->appendChild($xml->createElement('name', 'CodingTeam'));
+        $forge->appendChild($xml->createElement('url', $baseurl));
+        $forge->appendChild($xml->createElement('version', file_get_contents($basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('apiversion', '0.1'));
+
+        // Append the results sended by the module
+        $user = $xml->createElement('user');
+
+        $user->appendChild($xml->createElement('nickname', $user_obj->getNickname()));
+        $user->appendChild($xml->createElement('firstname', $user_obj->getName()));
+        $user->appendChild($xml->createElement('lastname', $user_obj->getSurname()));
+
+        $user->appendChild($xml->createElement('date', convertDate($user_obj->getDate(), 'datetime', 'rfc')));
+
+        $projects = $xml->createElement('projects');
+        foreach (array('projects', 'projects_admins') as $type)
         {
-            $nick = htmlspecialchars($user->getNickname());
-            $name = htmlspecialchars($user->getName());
-            $surname = htmlspecialchars($user->getSurname());
-            $date = $user->getDate();
-
-            $rfcdate = convertDate($date, 'datetime', 'rfc');
-            $epochdate = date('Y-m-d H:i:s', $timestamp);
-
-            $return['nickname'] = $nick;
-            $return['firstname'] = $name;
-            $return['lastname'] = $surname;
-
-            $return['date-rfc'] = $rfcdate;
-            $return['date'] = $date;
-            $return['date-epoch'] = $epochdate;
-
-            $projects = array();
-            foreach (array('projects', 'projects_admins') as $type)
-            {
-                $projects_ = $classadm->getAdmins($user->getId(), 'user', $type);
-                foreach ($projects_ as $project)
-                    array_push($projects, $project['dbname']); 
-            }
-            $return['projects'] = array('parent' => $projects);
+            $projects_ = $classadm->getAdmins($user_obj->getId(), 'user', $type);
+            foreach ($projects_ as $prj)
+                $projects->appendChild($xml->createElement('project', $prj['dbname'])); 
         }
+        $user->appendChild($projects);
 
-        return $return;
+        $openforge->appendChild($user);
+
+        // Show the result
+        $xml->formatOutput = TRUE;
+        echo $xml->saveXML();
     }
 
     function showFeed()
@@ -110,7 +118,6 @@ class View {
               <li><a href="search/?keyword='.$nick.'&as=author&in=projects-doc">'.i18n('Show documentation from this user').'</a></li>
               <li><a href="search/?keyword='.$nick.'&as=author&in=projects-forum">'.i18n('Show messages from this user').'</a></li>
               <li><a href="search/?keyword='.$nick.'&as=author&in=projects-news">'.i18n('Show news from this user').'</a></li>
-              <li><a href="search/?keyword='.$nick.'&as=author&in=notepad">'.i18n('Show paste from this user').'</a></li>
             </ul>
             <h2 style="clear: left;">'.i18n('Projects').'</h2>
             <table style="width: 100%;">
@@ -165,7 +172,7 @@ class View {
 
                     <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
                     <td style="background: #f0f0f0;" class="center">'.i18nDate($date[0], $this->lang).'</td>
-                    <td style="background: #f0f0f0;" class="center"><strong>'.(int)($popularity / $overall * 100).'%</strong></td>
+                    <td style="background: #f0f0f0;" class="center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
                     <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
                     </tr>
                     <tr>

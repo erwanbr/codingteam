@@ -87,38 +87,39 @@ class View {
         global $baseurl;
 
         // Get a timeline
-        $timeline = $this->project_timeline->getTimeline($this->id, TRUE);
+        $timeline = $this->project_timeline->getTimeline($this->id);
 
         $feed_array['title'] = i18n('%(name)s timeline', array('name' => $this->name));
         $feed_array['link'] = 'project/'.$this->dbname.'/timeline';
         $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
+        $feed_array['threads'] = array();
 
         foreach ($timeline as $date_)
         {
             $date = $date_[0];
 
             $i = 0;
-            $a = 0;
             foreach ($date_ as $item)
             {
                 if (isset($item['title']) && $i > 0)
-                {
-                    $feed_array['threads'][$a]['title'] = htmlspecialchars($item['title']);
-                    $feed_array['threads'][$a]['pubDate'] = $date.' '.$item['time'];
-                    $feed_array['threads'][$a]['guid'] = htmlspecialchars($item['link']);
-                    $feed_array['threads'][$a]['link'] = htmlspecialchars($item['link']);
-                    $feed_array['threads'][$a]['dc:creator'] = htmlspecialchars($item['author']);
-                    $feed_array['threads'][$a]['description'] = htmlspecialchars($item['text']);
-
-                    $a ++;
-                }
+                    array_push($feed_array['threads'], array('title' => htmlspecialchars($item['title']),
+                                                             'pubDate' => $date.' '.$item['time'],
+                                                             'guid' => htmlspecialchars($item['link']),
+                                                             'link' => htmlspecialchars($item['link']),
+                                                             'dc:creator' => htmlspecialchars($item['author']),
+                                                             'description' => htmlspecialchars($item['text'])
+                                                            ));
 
                 $i ++;
             }
-
-            $this->maincontent .= '</ul>';
         }
 
+        // Only 5 newer
+        $final_feed_array = array();
+        for ($i=0; $i<5; $i++)
+            array_push($final_feed_array, $feed_array['threads'][$i]);
+
+        $feed_array['threads'] = $final_feed_array;
         return $feed_array;
     }
 
@@ -140,7 +141,8 @@ class View {
         $types = array('download' => i18n('downloads'),
                        'bugs'     => i18n('bugs'),
                        'news'     => i18n('news'),
-                       'doc'      => i18n('documentation')
+                       'doc'      => i18n('documentation'),
+                       'browse'   => i18n('source code')
                       );
 
         // Get a timeline

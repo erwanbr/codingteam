@@ -57,6 +57,10 @@ function i18n($str, $args=array())
             elseif (is_string($value))
                 $type = 's';
 
+            // Authorize errors
+            if (!strstr($str, '%('.$key.')d') && $type == 'd')
+                $type = 's';
+
             // Replace
             $str = str_replace('%('.$key.')'.$type, $value, $str);
         }

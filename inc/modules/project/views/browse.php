@@ -40,6 +40,7 @@ class View {
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
 
+        $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->logo = htmlspecialchars($this->project->getLogo());
@@ -57,11 +58,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => '',
-                                'feed'        => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array();
 
         foreach($this->page as $folder)
             if (mb_strlen($folder) != 0)
@@ -76,6 +73,28 @@ class View {
 
     function showFeed()
     {
+        global $baseurl;
+        $feed_array['title'] = i18n('%(name)s commits', array('name' => $this->name));
+        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/browse/log';
+        $feed_array['description'] = i18n('Latest commits for %(name)s.', array('name' => $this->name));
+
+        $commits = getClass('projects.commits', $this->ct_db);
+        $list = $commits->getLatests($this->id);
+
+        if (!empty($list))
+        {
+            for ($i=0; $i<count($list); $i++)
+            {
+                $feed_array['threads'][$i]['title'] = 'r'.$list[$i]['new_rev'];
+                $feed_array['threads'][$i]['pubDate'] = $list[$i]['datetime'];
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
+                $feed_array['threads'][$i]['dc:creator'] = htmlspecialchars($list[$i]['author']);
+                $feed_array['threads'][$i]['description'] = htmlspecialchars($list[$i]['log']);
+            }
+        }
+
+        return $feed_array;
     }
 
     function treatForms()
@@ -164,6 +183,7 @@ class View {
 
             case 'log':
                 $this->metatags['title'] = i18n('Log - Browse the code - %(name)s', array('name' => $this->name));
+                $this->metatags['feed'] = 'project/'.$this->dbname.'/browse';
                 $base ++;
                 $this->maincontent .= $this->view->log($base, $this, $ar_rep[$this->dbname]);
                 break;

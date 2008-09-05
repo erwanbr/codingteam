@@ -75,6 +75,8 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
+
+        $this->project_versions = getClass('project.versions', $this->ct_db);
     }
 
     function showFeed()
@@ -87,46 +89,39 @@ class View {
 
     function showPage()
     {
+        $versions = $this->project_versions->getVersions($this->id);
         $this->maincontent .= '<h1>'.i18n('Statistics').'</h1>
         
-        <h2>'.i18n('Tracker activity').'</h2>
+        <h2>'.i18n('Tracker').'</h2>
 
-        <div class="statistic">
-          <div style="position: absolute;margin-left: 500px;">
-            <p>
-              <strong>'.i18n('Summary of bugs reported and still open bugs.').'</strong>
-            </p>
-          </div>
+       <object data="svg/project/'.$this->dbname.'/bugs" width="450" height="270" type="image/svg+xml" class="chart"></object>
+       <p>'.i18n('This chart show reported bugs and open bugs for each version registered by the project.').'</p>
+       <ul>
+         <li><a href="svg/project/'.$this->dbname.'/bugs"><strong>'.i18n('View and download the SVG').'</strong></a></li>
+         <li><a href="project/'.$this->dbname.'/roadmap">'.i18n('Go to the Roadmap').'</a></li>
+       </ul>
 
-          <p class="export"><a href="svg/project/'.$this->dbname.'/bugs">
-             <span style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
-             '.i18n('Export this XML/SVG').'</span></a>
+        <p style="clear: left;height: 20px;">&nbsp;</p>
 
-             <a href="inc/templates/svg-graphics.css">
-             <span style="background-image: url(\'public/images/icons/actions/go-bottom.png\');" class="button">
-             '.i18n('Get the stylesheet').'</span></a>
-          </p>
+        <h2>'.i18n('Contributors').'</h2>
 
-          <object data="svg/project/'.$this->dbname.'/bugs" width="450" height="250" type="image/svg+xml"></object>
-        </div>';
+       <object data="svg/project/'.$this->dbname.'/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
+       <p>'.i18n('A list of contributors with the number of commits they did.').'</p>
+       <ul>
+         <li><a href="svg/project/'.$this->dbname.'/contributors"><strong>'.i18n('View and download the SVG').'</strong></a></li>
+         <li><a href="project/'.$this->dbname.'/browse">'.i18n('Go to code browsing').'</a></li>
+       </ul>
 
+        <p style="clear: left;height: 20px;">&nbsp;</p>
 
+        <h2>'.i18n('History').'</h2>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+       <object data="svg/project/'.$this->dbname.'/history" width="450" height="270" type="image/svg+xml" class="chart"></object>
+       <p>'.i18n('The list of months, with the evolution of commits number.').'</p>
+       <ul>
+         <li><a href="svg/project/'.$this->dbname.'/history"><strong>'.i18n('View and download the SVG').'</strong></a></li>
+         <li><a href="project/'.$this->dbname.'/browse">'.i18n('Go to code browsing').'</a></li>
+       </ul>';
 
         return $this->maincontent;
     }

@@ -9,8 +9,8 @@ Project site:
  * http://codingteam.codingteam.net
 
 SVN Browse:
- * http://svn.codingteam.net/code/codingteam
- * http://www.codingteam.net/project/codingteam/svn
+ * http://svn.codingteam.net/svn/codingteam
+ * http://www.codingteam.net/project/codingteam/browse
 
 Depends:
  * apache                           http://www.apache.org (>= 2)

@@ -291,7 +291,7 @@ class View {
             {
                 if ($this->action == 'add')
                 {
-                    $projectneedvalidate = $this->config->get('projects', 'needvalidate');
+                    $projectneedvalidate = $this->config->get('projects', 'need-validate');
                 
                     if ($projectneedvalidate)
                     {
