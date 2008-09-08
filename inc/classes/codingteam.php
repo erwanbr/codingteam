@@ -86,15 +86,13 @@ class CodingTeam
             Header ('Location: '.$baseurl.'index');
             exit();
         }
-
+ 
         // List all available language
         $langlist = array();
         $langdir = opendir($basedir.'/i18n/');
         while ($cdl = readdir($langdir))
             if (mb_substr($cdl, 0, 1) != '.')
-            {
-                $langlist[mb_substr($cdl, 0, 2)] = $cdl;
-            }
+                array_push($langlist, $cdl);
 
         // Get the language of the client and select it
         // This choice can be changed by user configuration
@@ -106,19 +104,27 @@ class CodingTeam
             $choice = mb_substr($value, 0, 2); 
 
             // Check if the language is in the list 
-            if (array_key_exists($choice, $langlist))
+            if (in_array($choice, $langlist))
             {
-                $lang = $langlist[$choice];
+                $lang = $choice;
                 break;
             }
 
         }
         // No language found, use english (default)
         if (empty($lang))
-            $lang = 'en_GB';
+            $lang = 'en';
+
+        // Get the locale for this language
+        $locale = getClass('locale');
+        $countries = $locale->getCountries($lang);
+
+        foreach ($countries as $country)
+            if ($lcall = $locale->isSupported($lang.'_'.$country))
+                $visitor_locale = $lcall;
 
         // Change locale
-        setlocale(LC_ALL, $lang.'.UTF-8');
+        setlocale(LC_ALL, $visitor_locale);
 
         // Start Gettext support
         bindtextdomain('codingteam', $basedir.'/i18n');
@@ -156,22 +162,33 @@ class CodingTeam
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
         if (!empty($_SESSION['lang']))
-            if (array_key_exists($_SESSION['lang'], $langlist))
-                $lang = $langlist[$_SESSION['lang']];
+            if (in_array($_SESSION['lang'], $langlist))
+                $lang = $_SESSION['lang'];
             else
-                $lang = 'en_GB';
+                $lang = 'en';
+
+        // Again, get the locale for this language
+        $locale = getClass('locale');
+        $countries = $locale->getCountries($lang);
+
+        foreach ($countries as $country)
+            if ($lcall = $locale->isSupported($lang.'_'.$country))
+                $visitor_locale = $lcall;
 
         // Change locale another time (registered users can force it)
-        setlocale(LC_ALL, $lang.'.UTF-8');
+        setlocale(LC_ALL, $visitor_locale);
 
         // Send Language and Type headers
-        Header('Content-Language: '.$lang);
+        Header('Content-Language: '.$visitor_locale);
         Header('Content-Type: text/html; charset=UTF-8');
+
+        // Append english (default language) in $langlist
+        array_push($langlist, 'en');
 
         // Class: Template
         require($basedir.'/inc/classes/template.php');
         $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                $baseurl, $langlist, $lang, $error);
+                                $baseurl, $langlist, $visitor_locale, $error);
     }
 }
 ?>

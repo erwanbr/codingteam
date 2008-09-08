@@ -58,7 +58,6 @@ class View {
         $this->jabberid = $this->user->getJid();
         $this->website = $this->user->getUrl();
         $this->lang = $this->user->getLang();
-        $this->notif = $this->user->getNotif();
 
         $this->config = getClass('config', $this->ct_db);
     }
@@ -85,11 +84,6 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-            $this->form_notif = $this->ct_db->cleanentry($_POST['notif'], TRUE);
-
-            // Check if notif is correct
-            if (!in_array($this->form_notif, array('jabber', 'mail', 'none')))
-                exit('Error.');
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
@@ -161,7 +155,6 @@ class View {
                 $this->user->setJid($this->form_jabberid);
                 $this->user->setUrl($this->form_website);
                 $this->user->setLang($this->form_lang);
-                $this->user->setNotif($this->form_notif);
                 
                 if ($this->form_avatar != '!nochange!')
                     $this->user->setAvatar($this->form_avatar);
@@ -198,7 +191,7 @@ class View {
         </p></div>
         <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'.i18n('Contact information').'</h3><p>
         <strong>'.i18n('Mail:').'</strong><br />
-        <input type="text" style="width:232px;" name="mail" class="required-input" value="';
+        <input type="text" style="width:250px;" name="mail" class="required-input" value="';
         if (!empty($this->mail))
             $this->maincontent .= htmlspecialchars($this->mail);
         elseif (!empty($this->form_mail))
@@ -218,36 +211,17 @@ class View {
         elseif (!empty($this->form_website))
             $this->maincontent .= htmlspecialchars($this->form_website);
         $this->maincontent .= '" />
-            <br /><br /><strong>'.i18n('Notification:').'</strong><br />
-            <select name="notif" style="width:250px;">';
-
-        $notifs = array('jabber' => i18n('Send via Jabber'),
-                        'mail' => i18n('Send via mail'),
-                        'none' => i18n('Do not send')
-                       );
-
-        if (!empty($this->form_notif))
-            $_notif = $this->form_notif;
-        elseif (!empty($this->notif))
-            $_notif = $this->notif;
-
-        foreach ($notifs as $key => $value)
-            $this->maincontent .= '<option value='.$key.' '.( ($key == $_notif) ?
-                                  'selected="selected"' :
-                                  '' ).'>'.$value.'</option>';
-
-        $this->maincontent .= '</select>
             </p></div>
             <div style="position: relative;width: 250px;"><h3>'.i18n('Personnal information').'</h3><p>
             <strong>'.i18n('Name:').'</strong><br />
-                <input type="text" style="width:225px;" name="name" class="required-input" value="';
+                <input type="text" style="width:245px;" name="name" class="required-input" value="';
         if (!empty($this->name))
             $this->maincontent .= htmlspecialchars($this->name);
         elseif (!empty($this->form_name))
             $this->maincontent .= htmlspecialchars($this->form_name);
         $this->maincontent .= '" />
             <br /><br /><strong>'.i18n('Surname:').'</strong><br />
-            <input type="text" style="width:225px;" name="surname" class="required-input" value="';
+            <input type="text" style="width:245px;" name="surname" class="required-input" value="';
         if (!empty($this->surname))
             $this->maincontent .= htmlspecialchars($this->surname);
         elseif (!empty($this->form_surname))

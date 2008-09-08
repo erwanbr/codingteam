@@ -97,11 +97,6 @@ class View {
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-            $this->form_notif = $this->ct_db->cleanentry($_POST['notif'], TRUE);
-
-            // Check if notif is correct
-            if (!in_array($this->form_notif, array('jabber', 'mail', 'none')))
-                exit('Error.');
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
@@ -245,7 +240,7 @@ class View {
                 </p></div>
                 <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'.i18n('Contact information').'</h3><p>
                 <strong>'.i18n('Mail:').'</strong><br />
-                <input type="text" style="width:232px;" name="mail" class="required-input" value="';
+                <input type="text" style="width:250px;" name="mail" class="required-input" value="';
             if (!empty($this->form_mail))
                 $this->maincontent .= htmlspecialchars($this->form_mail);
             $this->maincontent .= '" />
@@ -259,20 +254,6 @@ class View {
             if (!empty($this->form_website))
                 $this->maincontent .= htmlspecialchars($this->form_website);
             $this->maincontent .= '" />
-            <br /><br /><strong>'.i18n('Notification:').'</strong><br />
-            <select name="notif" style="width:250px;">';
-
-            $notifs = array('jabber' => i18n('Send via Jabber'),
-                            'mail' => i18n('Send via mail'),
-                            'none' => i18n('Do not send')
-                           );
-
-            foreach ($notifs as $key => $value)
-                $this->maincontent .= '<option value='.$key.' '.( ($key == $this->form_notif) ?
-                                      'selected="selected"' :
-                                      '' ).'>'.$value.'</option>';
-
-            $this->maincontent .= '</select>
             </p></div>
             <div style="position: relative;width: 250px;"><h3>'.i18n('Account information').'</h3><p><strong>'.i18n('Nickname:').'</strong><br />
                 <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="';
@@ -307,7 +288,7 @@ class View {
                 </p></div>';
         }
 
-        $this->maincontent .= '<p><br /><br /><input class="submit" style="width:200px;" type="submit" value="'.i18n('Register a new account').'" /></p></form>';
+        $this->maincontent .= '<p><input class="submit" style="width:200px;" type="submit" value="'.i18n('Register a new account').'" /></p></form>';
       
         return $this->maincontent;
     }

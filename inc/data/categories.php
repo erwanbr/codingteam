@@ -18,6 +18,13 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the list of all authorized categories on the forge
+ *
+ * Feel free to edit this list.
+ */
+
 $categories['calculation'] = i18n('Calculation');
 $categories['calculation-clustering'] = i18n('Clustering');
 $categories['calculation-mathematic'] = i18n('Mathematic');

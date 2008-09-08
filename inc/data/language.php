@@ -18,6 +18,14 @@
 #
 # ***** END LICENSE BLOCK *****
 
+/**
+ * @file
+ * This file contains the list of all authorized languages on the forge
+ *
+ * Please consider before editing this list that a language listed here
+ * is assumed to be translatable with GeSHi.
+ */
+
 $language['abap'] = 'ABAP';
 $language['actionscript'] = 'ActionScript';
 $language['ada'] = 'Ada';

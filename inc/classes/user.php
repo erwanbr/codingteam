@@ -91,8 +91,6 @@ class User {
      *   Unique hash of the user.
      * @param $lang
      *   Speaking-language of the user.
-     * @param $notif
-     *   'jabber', 'mail' or 'none' for notification
      * @return
      *   The identifier of the new member.
      */
@@ -110,8 +108,7 @@ class User {
                                                 'avatar' => $avatar,
                                                 'level' => $level,
                                                 'keyid' => $hash,
-                                                'lang' => $lang,
-                                                'notif' => $notif
+                                                'lang' => $lang
                                                ));
     }
 
@@ -147,7 +144,6 @@ class User {
                 $this->avatar = $user['avatar'];
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
-                $this->notif = $user['notif'];
 
                 $this->password = $user['password'];
                 $this->keyid = $user['keyid'];
@@ -326,18 +322,6 @@ class User {
     {
         $this->updateField('keyid', $keyid);
         $this->keyid = $keyid;
-    }
-
-    function getNotif()
-    {
-        if ($this->loaded)
-            return $this->notif;
-    }
-
-    function setNotif($notif)
-    {
-        $this->updateField('notif', $notif);
-        $this->notif = $notif;
     }
 }
 ?>

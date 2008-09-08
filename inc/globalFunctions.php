@@ -272,7 +272,7 @@ function getStaticPage($db, $page)
  */
 function i18nDate($date, $lang)
 {
-    if ($lang == 'fr_FR')
+    if (mb_substr($lang, 0, 2) == 'fr')
     {
         $d = array();
         $d['day'] = mb_substr($date, 8, 2);

@@ -21,11 +21,11 @@
 
 echo 'Starting creation of the mo binary.'
 
-echo -n 'Language [en_GB]:'
+echo -n 'Language [fr]:'
 read -e GETTEXTLANG
 
 if [ ! $GETTEXTLANG ] ; then
-  GETTEXTLANG='en_GB'
+  GETTEXTLANG='fr'
 fi
 
 if [ -d "../../i18n/$GETTEXTLANG" ] ; then

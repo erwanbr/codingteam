@@ -24,7 +24,7 @@
  *
  * You can add, delete or edit all these licenses. Feel fre to edit this
  * list if you want to edit the license's panel on your forge.
- * If you are searching for free (as in freedom) licenses, you can see
+ * If you are searching for free (as in freedom) licenses, you can look
  * this page: http://en.wikipedia.org/wiki/Comparison_of_free_software_licences
  */
 
