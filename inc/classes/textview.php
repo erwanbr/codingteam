@@ -73,7 +73,7 @@ class Textview {
                   </script>
                   <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 98%;\">".$this->value."</textarea>
-                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>'));
+                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, span, div, sub, sup, table, thead, tr, th, tfoot, tbody, td</em>'));
 
         return $view;
     }
@@ -132,7 +132,7 @@ class Textview {
                 global $textview_number_of_code_in_this_page;
                 $textview_number_of_code_in_this_page ++;
                 $hash = $textview_number_of_code_in_this_page;
-
+/*
                 $code_ = explode("\n", $_code);
                 $code = '<table style="width: 100%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;overflow: auto;display: block;">';
                 $i = 1;
@@ -148,6 +148,25 @@ class Textview {
                     $i ++;
                 }
                 $code .= '</table>';
+*/
+
+                $code_ = explode("\n", $_code);
+                $code_future = '';
+                $code = '<table style="width: 100%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
+                $i = 1;
+                foreach ($code_ as $line)
+                {
+                    if ($i & 1)
+                        $color = '#F0FFFF';
+                    else
+                        $color = '#FFF0F5';
+
+                    $code .= '<tr id="c'.$hash.'-line-'.$i.'"><td style="width: 100%;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#c'.$hash.'-line-'.$i.'">'.$i.'</a></td></tr>';
+                    $code_future .= '<tr><td style="padding-left: 10px;background: '.$color.';"><pre>'.$line.'</pre></td></tr>';
+
+                    $i ++;
+                }
+                $code .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
 
                 return $code;
             }
@@ -159,8 +178,8 @@ class Textview {
 
         // Removing markups if not in list.
         $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li',
-                              'h3', 'h4', 'p', 'br', 'strong', 'em', 'pre', 'span', 'div', 'sub', 'sup',
-                              'table', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td');
+                              'h3', 'h4', 'p', 'br', 'hr', 'strong', 'em', 'pre', 'span', 'div',
+                              'sub', 'sup', 'table', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td');
 
         // Edit all markups that are not in the allowed list
         preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);

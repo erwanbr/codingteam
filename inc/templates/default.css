@@ -58,8 +58,8 @@ td a:link, td a:visited {
   color: #436EEE;
 }
 
-td td pre, td td a {
-  font-size: 1.05em;
+td pre, td a {
+  font-size: 1.00em;
 }
 
 .current-td {
