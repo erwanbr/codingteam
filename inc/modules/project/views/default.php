@@ -248,58 +248,102 @@ class View {
             if (!is_scalar($value))
                 exit('Error.');
 
-        if (isset($_POST['nickname']) && isset($_POST['role']))
-        {
-            $projectid = $this->id;
-            $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-            $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
-            
-            if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
-                exit('Error.');
-
-            $newadmin = getUser($usernick, $this->ct_db, 'nickname');
-            if (!$newadmin)
-                $this->form_error = i18n('This member was not found!');
-            else
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $id, $this->ct_db))
             {
-                $userid = $newadmin->getId();
-                if ($userid == $this->userid)
-                    $this->form_error = i18n('You cannot add the project initiator as administrator!');
-            }
-
-            if (!$this->form_error)
-            {
-                $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
-                
-                $svnadmin = getClass('project.svnadmin', $this->dbname);
-                if ($svnadmin)
+                if (isset($_POST['delete-admin']))
                 {
-                    $svnadmin->deleteUser($newadmin->getNickname());
-                    $svnadmin->addUser($newadmin->getNickname(), $newadmin->getPassword());
+                    $admin = $this->ct_db->cleanentry($_POST['delete-admin'], TRUE);
+
+                    // Get exadmin
+                    if (!ereg("^[0-9A-Za-z_-]+$", $admin))
+                        exit('Error.');
+
+                    $exadmin = getUser($admin, $this->ct_db, 'nickname');
+                    $userid = $exadmin->getId();
+
+                    $project_admins = getClass('project.admins', $this->ct_db);
+
+                    // Remove administrator rights
+                    $project_admins->removeAdmin($this->id, $userid);
+                
+                    $svnadmin = getClass('project.svnadmin', $this->dbname);
+                    if ($svnadmin)
+                        $svnadmin->deleteUser($exadmin->getNickname());
+
+                }
+                if (isset($_POST['nickname']) && isset($_POST['role']))
+                {
+                    $projectid = $this->id;
+                    $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                    $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
+            
+                    if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
+                        exit('Error.');
+
+                    $newadmin = getUser($usernick, $this->ct_db, 'nickname');
+                    if (!$newadmin)
+                        $this->form_error = i18n('This member was not found!');
+                    else
+                    {
+                        $userid = $newadmin->getId();
+                        if ($userid == $this->userid)
+                            $this->form_error = i18n('You cannot add the project initiator as administrator!');
+                    }
+
+                    if (!$this->form_error)
+                    {
+                        $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
+
+                        $svnadmin = getClass('project.svnadmin', $this->dbname);
+                        if ($svnadmin)
+                        {
+                            $svnadmin->deleteUser($newadmin->getNickname());
+                            $svnadmin->addUser($newadmin->getNickname(), $newadmin->getPassword());
+                        }
+                    }
+                }
+                elseif (isset($_POST['version-currentname']))
+                {
+                    $latest_version = $this->ct_db->cleanentry($_POST['version-currentname'], TRUE);
+                    $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
+                    $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
+
+                    if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
+                        exit('Error.');
+
+                    if (!ereg("^[0-9A-Za-z._-]+$", $version))
+                        $this->form_error = i18n('No special characters in version number!');
+
+                    if (!$this->form_error)
+                    {
+                        if (isset($_POST['delete']))
+                            $this->project_versions->deleteVersion($this->id, $version);
+                        else
+                            $this->project_versions->editVersion($this->id, $latest_version, $version, $status);
+                    }
+                }
+                elseif (isset($_POST['version']) && isset($_POST['status']))
+                {
+                    $projectid = $this->id;
+                    $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
+                    $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
+            
+                    if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
+                        exit('Error.');
+
+                    if (!ereg("^[0-9A-Za-z._-]+$", $version))
+                        $this->form_error = i18n('No special characters in version number!');
+
+                    if (!$this->form_error)
+                    {
+                        $this->project_versions->addVersion($projectid, $version, $status);
+                        $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
+                    }
                 }
             }
-        }
-        elseif (isset($_POST['version']) && isset($_POST['status']))
-        {
-            $projectid = $this->id;
-            $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
-            $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
-            
-            if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
-                exit('Error.');
-
-            if (!ereg("^[0-9A-Za-z._-]+$", $version))
-                $this->form_error = i18n('No special characters in version number!');
-
-            if (!$this->form_error)
-            {
-                $this->project_versions->addVersion($projectid, $version, $status);
-                $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
-
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/download/'.$version);
-            }
-        }
+            else
+                $this->error->displayError(i18n("This project isn't yours."), 0);
 
         deleteCacheVersion('/project/'.$this->dbname);
     }
@@ -366,8 +410,12 @@ class View {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">
-                    <a href="project/'.$this->dbname.'/deleteadmin/'.$nick.'"><img src="public/images/icons/actions/edit-delete.png" alt="delete" /></a>
-                    </td>';
+                    <form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-admin" value="'.$nick.'" />
+                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;" />
+                      </p>
+                    </form></td>';
 
             $this->maincontent .= '</tr>';
 
@@ -483,15 +531,15 @@ class View {
                         'abandonned' => 'EEE8AA'
                        );
 
-        /*
-        $this->maincontent .= '</ul><h2>'.i18n('Versions').'</h2>
+        
+        $this->maincontent .= '</ul>
         <div class="center">';
 
         $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
         $lastdev = $this->project_versions->getLastVersion($this->id, 'development');
         if ($laststable)
             $this->maincontent .= i18n('Latest stable version: %(version)s', array('version' =>
-            '<a href="project/'.$this->dbname.'/versions/'.$laststable[0]['version'].'"><strong>'.$laststable[0]['version'].'</strong></a>'));
+            '<a href="project/'.$this->dbname.'/bugs/version/'.$laststable[0]['version'].'/forceclosed"><strong>'.$laststable[0]['version'].'</strong></a>'));
 
         if ($laststable && $lastdev)
             $this->maincontent .= ' - ';
@@ -500,29 +548,10 @@ class View {
 
         if ($lastdev)
             $this->maincontent .= i18n('Latest development version: %(version)s', array('version' =>
-            '<a href="project/'.$this->dbname.'/versions/'.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>'));
+            '<a href="project/'.$this->dbname.'/bugs/version/'.$lastdev[0]['version'].'/forceclosed"><strong>'.$lastdev[0]['version'].'</strong></a>'));
 
         $this->maincontent .= '</div>';
-        
-        if ($this->project_versions->getLastVersion($this->id))
-        {
-            $this->maincontent .= '<table style="padding-left: 10px;padding-top: 5px;width: 100%;">';
 
-            $versions = $this->project_versions->getVersions($this->id);
-
-            for ($i=1; $i<=sizeof($versions); $i++)
-            {
-                $bg = $colors[$versions[$i - 1]['status']];
-            
-                $this->maincontent .= '<tr>
-                <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
-                <td style="width: 78%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/versions/'.$versions[$i - 1]['version'].'"><strong>'.$versions[$i - 1]['version'].'</strong></a></td>
-                <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.$available_status[$versions[$i - 1]['status']].'</td>
-                </tr>';
-            }
-            $this->maincontent .= '</table>';
-        }
-        */
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -531,6 +560,39 @@ class View {
 
                 if (is_string($this->form_error))
                     $this->maincontent .= '<em>'.$this->form_error.'</em>';
+
+                if ($this->project_versions->getLastVersion($this->id))
+                {
+                    $this->maincontent .= '<h3>'.i18n('Versions').'</h3>';
+
+                    $versions = $this->project_versions->getVersions($this->id);
+
+                    for ($i=1; $i<=sizeof($versions); $i++)
+                    {
+                        $bg = $colors[$versions[$i - 1]['status']];
+            
+                        $this->maincontent .= '
+                        <form action="'.getURLbyTags($this->page).'" method="post"><p>
+                          <input type="hidden" name="version-currentname" value="'.($versions[$i - 1]['version']).'" />
+                          <input type="text" name="version" value="'.$versions[$i - 1]['version'].'"  maxlength="15" />
+                          &nbsp;&nbsp;&nbsp;
+                          <select name="status" style="width: 150px;">';
+
+                        foreach ($available_status as $key => $value)
+                            $this->maincontent .= '<option value="'.$key.'"'.(
+                            ($key == $versions[$i - 1]['status']) ? ' selected="selected"' : ''
+                            ).'>'.$value.'</option>';
+
+                        $this->maincontent .= '</select>
+                          &nbsp;&nbsp;&nbsp;
+                          <input type="submit" value="'.i18n('Edit').'" style="font-weight: bold;" class="submit"/>
+                          <input type="submit" value="'.i18n('Delete').'" name="delete" class="submit"
+                          onclick="javascript: return confirm(\''.i18n('Do you really want to delete this version?\n'.
+                          'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
+                          'some of your content will be broken.').'\');"/>
+                        </p></form>';
+                    }
+                }
 
                 $this->maincontent .= '<h3>'.i18n('Add a version').'</h3>
 

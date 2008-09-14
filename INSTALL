@@ -88,16 +88,13 @@ Here a little explanations of the possibles values:
 
 Now, you are ready to import the SQL shema in your database with codingteam.sql!
 
-When the shema is imported, you should follow this end step to add a minimal config
-for CodingTeam:
+When the shema is imported, you should follow this end step to add a minimal
+configuration for CodingTeam:
 
   INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
   ('global', 'cache-max-files', '2000', 'The maximum files number for the cache.'),
-
-  ('fenrir', 'xmlrpc-host', 'localhost', 'The host to contact the bot.'),
-  ('fenrir', 'xmlrpc-port', '8000', 'The port to contact the bot.'),
-  ('fenrir', 'xmlrpc-password', 'abcd', 'The password of the bot to fight spam.'),
+  ('global', 'slogan', 'Create. Participate. Evolve. Free Software.', 'The slogan of your forge.'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
@@ -116,10 +113,10 @@ for CodingTeam:
 
   ('users', 'allow-registration', 'true', 'true or false if you want to disable users registration.');
 
-By default, omnipresence-jid and omnipresence-url are already sets because it's the
-only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve the
-avatar of a member via his Jabber account and some great features like that. You
-could install your own Omnipresence and use it instead of the JabberFR ones.
+By default, omnipresence-jid and omnipresence-url are already sets because it's
+the only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve
+the avatar of a member via his Jabber account and some great features like that.
+You could install your own Omnipresence and use it instead of the JabberFR ones.
 See: http://www.codingteam.net/project/omnipresence
 
 Now, you have to configure MUCKl (the web-based client for Jabber chatrooms).

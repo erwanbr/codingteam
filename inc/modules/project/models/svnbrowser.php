@@ -327,8 +327,10 @@ class Svnbrowser {
             else
             {
                 $_code = $geshi->parse_code();
+
                 $code_ = explode("\n", $_code);
-                $return .= '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 20px;">';
+                $code_future = '';
+                $return .= '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
                 $i = 1;
                 foreach ($code_ as $line)
                 {
@@ -337,15 +339,12 @@ class Svnbrowser {
                     else
                         $color = '#FFF0F5';
 
-                    $return .= '<tr id="line-'.$i.'">
-                      <td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;">
-                        <a href="'.$parents->UrlToSvn.$parents->UrlPastSvn.'#line-'.$i.'">'.$i.'</a></td>
-                      <td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td>
-                    </tr>';
+                    $return .= '<tr id="line-'.$i.'"><td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$parents->UrlToSvn.$parents->UrlPastSvn.'#line-'.$i.'">'.$i.'</a></td></tr>';
+                    $code_future .= '<tr><td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td></tr>';
 
                     $i ++;
                 }
-                $return .= '</table>';
+                $return .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
             }
         }
 

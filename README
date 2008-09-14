@@ -1,12 +1,9 @@
 CodingTeam
 A free (as in freedom) forge in PHP with a lot of collaborative work tools.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, version 3 only.
-
 Project site:
  * http://codingteam.codingteam.net
+ * http://www.codingteam.net/project/codingteam
 
 SVN Browse:
  * http://svn.codingteam.net/svn/codingteam
@@ -14,7 +11,7 @@ SVN Browse:
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
- * php                              http://www.php.net (>= 5, compiled with: pdo, gettext, simplexml)
+ * php                              http://www.php.net (>= 5)
  * php-cli                          http://www.php.net/features.commandline
  * subversion                       http://subversion.tigris.org
 
@@ -23,7 +20,7 @@ All Jabber features are tested and work good with ejabberd.
 
 Database layer:
  * Tested with MySQL (>= 5)
- * May work with Postgresql (please report any bugs: this is experimental, we need testers)
+ * Could work with Postgresql (please report any bugs: this is experimental)
 
 If you want to regenerate the documentation, you need Doxygen.
 
@@ -31,29 +28,46 @@ If you want to regenerate the documentation, you need Doxygen.
    LEGAL NOTES
  *****************************
 
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, version 3 only.
+
+Authors and contributors can be found in AUTHORS and THANKS.
+The complete text of the GNU Affero General Public License version 3 is in the
+COPYING file.
+
+Also, this software include some files and libraries, modified or not:
+
+                                      ----                                      
+
 Using icons from these themes:
+
  * Human Gnome  (Oct 28 2006)       http://www.gnome-look.org/content/show.php?content=47925
  License: GNU General Public License, version 3
- Description: Tangoish theme with bright orange colours
+ Description: Tangoish theme with bright orange colours.
+
+                                      ----                                      
 
 Using these libraries:
+
+ * class.jabber.php 0.4.2           http://cjphp.netflint.net
+ License: GNU General Public License, version 2 or higher
+ Description: The PHP XMPP Library.
+
  * diff.class.php                   http://www.holomind.de/phpnet/diff.src.php
  License: GNU General Public License, version 2 or higher
- Description: Diff implemented in pure php, written from scratch (modified by pastebin) and
-              modified by us for decent code rendering.
+ Description: Diff implemented in pure php, written from scratch, modified by
+              pastebin, and by us for decent code rendering.
 
  * GeSHi 1.0.7.20                   http://qbnz.com/highlighter
  License: GNU General Public License, version 2 or higher
- Description: With our useful patches in order to full respect XHTML 1.0 Strict
+ Description: With our useful patches in order to full respect XHTML 1.0 Strict.
 
  * MUCkl 0.4.3                      http://www.muckl.org
  License: GNU General Public License, version 2 or higher
- Description: MUCkl is a web based groupchat application, we updated the distributed version
-              of JSJaC to get MUCkl working under Firefox 3 (thanks to Stefan Strigler).
-
- * XML-RPC for PHP 2.2.1            http://phpxmlrpc.sourceforge.net/
- License: BSD License
- Description: A PHP implementation of the XML-RPC web RPC protocol.
+ Description: MUCkl is a web based groupchat application, we updated the
+              distributed version of JSJaC to get MUCkl working under Firefox 3
+              (thanks to Stefan Strigler) and made some little changes.
 
  *****************************
    TRANSLATION

@@ -134,28 +134,6 @@ class View {
             }
 
             $_code = $this->paste->getCode();
-/*            
-            $code_ = explode("\n", $_code);
-            $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 20px;">';
-            $i = 1;
-            foreach ($code_ as $line)
-            {
-                if ($i & 1)
-                    $color = '#F0FFFF';
-                else
-                    $color = '#FFF0F5';
-
-                $code .= '<tr id="line-'.$i.'">
-                <td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;">
-                        <a href="'.getURLByTags($this->page).'#line-'.$i.'">'.$i.'</a></td>
-                <td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td>
-                </tr>';
-
-                $i ++;
-            }
-            $code .= '</table>';
-*/
-
 
             $code_ = explode("\n", $_code);
             $code_future = '';
@@ -174,10 +152,6 @@ class View {
                 $i ++;
             }
             $code .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
-
-
-
-
 
             global $basedir;
             require($basedir.'/inc/data/language.php');

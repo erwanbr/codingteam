@@ -55,7 +55,7 @@ class Admins {
             exit('Error.');
         }
 
-        return $this->ct_db->select($table, $array, '*');
+        return $this->ct_db->select($table, $array, '*', 'ORDER BY role');
     }
 }
 ?>

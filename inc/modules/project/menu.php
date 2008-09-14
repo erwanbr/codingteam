@@ -75,23 +75,23 @@ class ProjectMenu {
 
         $this->pagemenu .= '<ul id="rootmenu">
                             <li '.( (!isset($this->page[3])) ?
-                           'class="current"><a href="project/'.$this->dbname.'"><img src="public/images/icons/places/user-desktop.png" style="float: left;padding-right: 5px;" />' :
+                           'class="current"><a href="project/'.$this->dbname.'"><img src="public/images/icons/places/user-desktop.png" style="float: left;padding-right: 5px;" alt="menu" />' :
                            '><a href="project/'.$this->dbname.'">' ).i18n('Project').'</a></li>';
 
         if ($this->views['timeline'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'timeline') ?
-                               'class="current"><a href="project/'.$this->dbname.'/timeline"><img src="public/images/icons/stock/form/stock_form-time-field.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/timeline"><img src="public/images/icons/stock/form/stock_form-time-field.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/timeline">' ).i18n('Timeline').'</a></li>';
 
         if ($this->views['download'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'download') ?
-                               'class="current"><a href="project/'.$this->dbname.'/download"><img src="public/images/icons/actions/go-bottom.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/download"><img src="public/images/icons/actions/go-bottom.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/download">' ).i18n('Download').'</a></li>';
 
         global $baseurl;
         if ($this->views['browse'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'browse') ?
-                               'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
                                     <li><a href="svn/'.$this->dbname.'">'.i18n('Repository').'</a></li>
@@ -101,7 +101,7 @@ class ProjectMenu {
 
         if ($this->views['bugs'] == 'TRUE')
             $this->pagemenu .= '<li '.( (in_array($this->page[3], array('bugs', 'roadmap', 'todo'))) ?
-                               'class="current"><a href="project/'.$this->dbname.'/bugs"><img src="public/images/icons/categories/preferences-system.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/bugs"><img src="public/images/icons/categories/preferences-system.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/bugs">' ).i18n('Tracker').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                    <ul class="submenu">
                                     '.( ($this->views['roadmap'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/roadmap">'.i18n('Roadmap').'</a></li>' : '' ).'
@@ -113,7 +113,7 @@ class ProjectMenu {
 
         if ($this->views['doc'] == 'TRUE')
             $this->pagemenu .= '<li '.( (in_array($this->page[3], array('doc', 'screenshots', 'news'))) ?
-                               'class="current"><a href="project/'.$this->dbname.'/doc"><img src="public/images/icons/apps/accessories-dictionary.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/doc"><img src="public/images/icons/apps/accessories-dictionary.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/doc">' ).i18n('Documentation').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
                                     '.( ($this->views['screenshots'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/screenshots">'.i18n('Screenshots').'</a></li>' : '' ).'
@@ -124,7 +124,7 @@ class ProjectMenu {
 
         if ($this->views['forum'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'forum') ?
-                               'class="current"><a href="project/'.$this->dbname.'/forum"><img src="public/images/icons/actions/mail-reply-all.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/forum"><img src="public/images/icons/actions/mail-reply-all.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/forum">' ).i18n('Forum').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
                                     <li><a href="project/'.$this->dbname.'/forum/category/help">'.i18n('Help').'</a></li>
@@ -137,12 +137,12 @@ class ProjectMenu {
 
         if ($this->views['jabber'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'jabber') ?
-                               'class="current"><a href="project/'.$this->dbname.'/jabber"><img src="public/images/icons/apps/im-jabber.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/jabber"><img src="public/images/icons/apps/im-jabber.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/jabber">' ).i18n('Chat rooms').'</a></li>';
 
         if ($this->views['statistics'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'statistics') ?
-                               'class="current"><a href="project/'.$this->dbname.'/statistics"><img src="public/images/icons/stock/chart/stock_chart-toggle-axes-title.png" style="float: left;padding-right: 5px;" />' :
+                               'class="current"><a href="project/'.$this->dbname.'/statistics"><img src="public/images/icons/stock/chart/stock_chart-toggle-axes-title.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/statistics">' ).i18n('Statistics').'</a></li>';
 
         $this->pagemenu .= '</ul>

@@ -60,8 +60,8 @@ class ErrorHandler
     function displayError ($error, $status, $http='')
     {
         // In this file, if an external server (for OpenForge extern search) is not
-        // online, we get an ugly warning, just ignore it (that's not bad, that's just
-        // a work-around: WARNING shouldn't be blocking, but our class make them so).
+        // online, we get an ugly warning, just ignore it (that's not so bad, that's
+        // just a work-around: WARNING shouldn't be blocking, but our class make them so).
         if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/search/views/default.php')
             return FALSE;
 

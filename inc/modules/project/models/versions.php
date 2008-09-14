@@ -34,9 +34,14 @@ class Versions {
                                                               ));
     }
 
-    function editVersion($projectid, $version, $status)
+    function deleteVersion($projectid, $version)
     {
-        return $this->ct_db->update('projects_versions', array($version => $status), array('projectid' => $projectid));
+        return $this->ct_db->delete('projects_versions', array('projectid' => $projectid, 'version' => $version));
+    }
+
+    function editVersion($projectid, $old, $version, $status)
+    {
+        return $this->ct_db->update('projects_versions', array('version' => $version, 'status' => $status), array('projectid' => $projectid, 'version' => $old));
     }
 
     function versionExist($projectid, $version)
@@ -56,7 +61,7 @@ class Versions {
         else
             $array = array('projectid' => $projectid);
 
-        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY id DESC LIMIT 1');
+        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY ABS(version),version ASC LIMIT 1');
         
         if (count($return) == 0)
             return FALSE;
@@ -66,7 +71,7 @@ class Versions {
 
     function getVersions($projectid)
     {
-        return $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY id DESC');
+        return $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY ABS(version),version ASC');
     }
 }
 ?>

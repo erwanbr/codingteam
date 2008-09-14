@@ -67,6 +67,9 @@ class Template {
         // Cache maximum
         $this->cache_max_files = (int)$cfg->get('global', 'cache-max-files');
 
+        // Slogan
+        $this->slogan = $cfg->get('global', 'slogan');
+
         // Prepare
         switch ($this->page[1])
         {
@@ -101,7 +104,7 @@ class Template {
      */
     function parseAPI ()
     {
-        // Find the module who can generate the request
+        // Find the module that can generate the request
         if ($this->page[2] == 'user') 
             $mod = $this->basedir.'/inc/modules/users/views/show.php';
         elseif ($this->page[2] == 'project') 
@@ -117,7 +120,7 @@ class Template {
             require($mod);
             $view_api = new View($this->ct_session, $this->ct_db, $this->page,
                                  $this->error, $this->langlist, $this->lang);
-            $openforge_array = $view_api->showAPI();
+            $view_api->showAPI();
         }
         else
             exit('CodingTeam OpenForge API');
@@ -407,7 +410,7 @@ class Template {
 
         // If a > 0 the page cannot be stored in the cache
         $a = 0;
-        $nocache_keywords = array('register', 'logout', 'deleteadmin', 'password', 'delete', 'admin',
+        $nocache_keywords = array('register', 'logout', 'password', 'delete', 'admin',
                                   'new', 'add', 'edit', 'answer', 'search', 'join', 'vote');
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
@@ -632,7 +635,7 @@ class Template {
         $temp['tpl:logosimages'] = 'public/images/logos/';
 
         // Set global values
-        $temp['slogan'] = i18n('Create. Participate. Evolve. Free Software.');
+        $temp['slogan'] = $this->slogan;
         $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s', array('version' => '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>'));
         $temp['link_about'] = i18n('About');
         $temp['link_tou'] = i18n('Terms of Use');

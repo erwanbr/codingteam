@@ -10,7 +10,6 @@
   <views>
     <view name="bugs" active="TRUE"/>
     <view name="default" active="TRUE"/>
-    <view name="deleteadmin" active="TRUE"/>
     <view name="doc" active="TRUE"/>
     <view name="download" active="TRUE"/>
     <view name="forum" active="TRUE"/>
