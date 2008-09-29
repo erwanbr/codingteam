@@ -58,6 +58,9 @@ class View {
 
             if ($this->page[4] == 'approval')
             {
+                if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/projects/validate' != $_SERVER['HTTP_REFERER'])
+                    exit('Error.');
+
                 $this->projects->updateField('is_valid', TRUE);
 
                 $this->svnadmin = getClass('project.svnadmin', strtolower($dbname));

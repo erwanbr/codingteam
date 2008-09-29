@@ -100,9 +100,19 @@ class View {
                     if (!is_scalar($value))
                         exit('Error.');
 
-                if (count($_POST) >= 3)
+                if (isset($_POST['delete-screenshot']))
                 {
-                    
+                    $screenshot = $this->ct_db->cleanentry($_POST['delete-screenshot'], TRUE);
+
+                    if ($this->ct_session->isLogged())
+                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                        {
+                            $this->project_screenshots->deleteScreenshot($this->id, $screenshot, $this->dbname);
+                            deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
+                        }
+                }
+                elseif (count($_POST) >= 3)
+                {
                     $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
                     $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
 
@@ -168,15 +178,8 @@ class View {
 
     function showPage()
     {
-        if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $this->project_screenshots->deleteScreenshot($this->id, $this->page[5], $this->dbname);
-                    deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
-                }
-
         $versions = $this->project_versions->getVersions($this->id);
+
         $available_status = array('planned' => i18n('Planned'),
                                   'development' => i18n('Development'),
                                   'testing' => i18n('Testing'),
@@ -190,14 +193,15 @@ class View {
 
         if (count($versions) >= 1)
         {
-            $i = 0;
-            while($i < count($versions))
+            $i = count($versions);
+            while($i >= 0)
             {
                 $screenshots = $this->project_screenshots->getScreenshotsByVersion($this->id, $versions[$i]['version']);
             
                 if (count($screenshots) >= 1)
                 {
-                    $this->maincontent .= '<h2 style="clear: left;">'.htmlspecialchars($versions[$i]['version']).'</h2>';
+                    $this->maincontent .= '<p style="clear: left;height: 10px;">&nbsp;</p>
+                    <h2>'.htmlspecialchars($versions[$i]['version']).'</h2>';
             
                     for ($j=0; $j<count($screenshots); $j++)
                     {
@@ -212,18 +216,24 @@ class View {
                         else
                             $url = $image;
 
-                        $this->maincontent .= '<div style="float: left;margin: 5px;padding: 5px;border: 1px #8e8e8e solid;border-bottom: 2px #8e8e8e solid;width: 150px;">
-                        <a href="'.$url.'"><img src="'.$url.'" alt="'.$name.'" style="width: 120px;height: 120px;display: block;margin: auto;" /></a><br />
+                        $this->maincontent .= '<div style="float: left;margin: 5px;padding: 5px;border: 1px #8e8e8e solid;border-bottom: 2px #8e8e8e solid;width: 180px;">
+                        <a href="'.$url.'"><img src="'.$url.'" alt="'.$name.'" style="width: 160px;height: 120px;display: block;margin: auto;" /></a><br />
                         <strong>'.$name.'</strong>';
 
                         if ($this->ct_session->isLogged())
                             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                                $this->maincontent .= '<a href="project/'.$this->dbname.'/screenshots/delete/'.$screenshots[$j]['id'].'"><img src="public/images/icons/actions/edit-delete.png" alt="delete" style="float: right;" /></a>';
+                                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-screenshot" value="'.$screenshots[$j]['id'].'" />
+                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this screenshot?').'\');" />
+                      </p>
+                    </form>';
 
                         $this->maincontent .= '</div>';
                     }
                 }
-                 $i ++;
+                 $i --;
             }
 
         }

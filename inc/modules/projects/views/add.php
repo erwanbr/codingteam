@@ -238,7 +238,7 @@ class View {
                 if (!is_dir($content_dir))
                     mkdir($content_dir, 0755);
 
-                if (file_exists($content_dir.$filename))
+                if (is_file($content_dir.$filename))
                     unlink($content_dir.$filename);
 
                 if(!move_uploaded_file($tmp_file, $content_dir.$filename))

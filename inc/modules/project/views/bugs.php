@@ -74,6 +74,9 @@ class View {
             if (!$bug)
                 $this->error->displayError(i18n('No bug report found for this id number.'), 0);
 
+            if ($this->id != $this->project_bugs->getProjectid())
+                exit('Error.');
+
             $title = i18n('Show #%(bugid)d - Bug tracking - %(name)s',
                           array('bugid' => $this->bugid,
                                 'name' => $this->name
@@ -1364,7 +1367,7 @@ class View {
                     $version = htmlspecialchars($versions[$i]['version']);
             
                     $this->maincontent .= '<tr>
-                    <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
+                    <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
                     <td style="width: 15%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><strong>'.$version.'</strong></td>
                     <td style="width: 63%;border-bottom: 1px #8e8e8e dotted;background: #fff;">
                     <a href="project/'.$this->dbname.'/bugs/version/'.$version.'">'.i18n('view only active bugs').'</a> -

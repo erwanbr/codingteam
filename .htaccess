@@ -2,15 +2,24 @@ Options +FollowSymlinks
 RewriteEngine on
 Options -Indexes
 
-RewriteCond %{HTTP_HOST} ^([^.]+)\.([^.]+)?$
-RewriteRule ^(.*) http://www.%2/project/%1 [R=301,L]
+# Additional rules (written for CodingTeam.net but usable for you)
+# If you want to add them, you have to configure them.
+#
+#  * Automatic subdomains rewriting for projects
+# RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
+# RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
+# RewriteRule ^(.*) http://www.codingteam.net/project/%1 [R=301,L]
+#
+#  * Force www
+# RewriteCond %{HTTP_HOST} ^codingteam\.net?$
+# RewriteRule ^(.*) http://www.codingteam.net/$1 [QSA,L,R=301]
 
 RewriteBase /
 
 RewriteRule ^project/([0-9a-z_-]+)/upload/(.*)$ public/upload/projects/$1/$2 [L]
 RewriteRule ^users/avatar/([0-9a-zA-Z_-]+)$ public/upload/avatars/$1 [L]
 
-RewriteCond %{REQUEST_URI} !^/public/(.*)?$
+RewriteCond %{REQUEST_URI} !^/public/(images|muclogs|upload).*?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)\.css?$
 RewriteCond %{REQUEST_URI} !^/robots.txt?$
 RewriteRule ^(.*)$ index.php [QSA,L]

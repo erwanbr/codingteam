@@ -50,6 +50,9 @@ class View {
         // Enable or disable a module
         if (isset($this->page[4]) && $this->page[4] == 'enmod' && !empty($this->page[5]))
         {
+            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+                exit('Error.');
+
             $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
@@ -77,6 +80,9 @@ class View {
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'dismod' && !empty($this->page[5]))
         {
+            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+                exit('Error.');
+
             if (in_array($this->page[5], array('users', 'index', 'projects', 'project')))
                 $this->error->displayError(i18n('This module cannot be disabled.'), 0);
 
@@ -99,6 +105,9 @@ class View {
         // Enable or disable views
         if (isset($this->page[4]) && $this->page[4] == 'enview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
+            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+                exit('Error.');
+
             $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
@@ -120,6 +129,9 @@ class View {
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'disview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
+            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+                exit('Error.');
+
             if ($this->page[6] == 'default')
                 $this->error->displayError(i18n('This view cannot be disabled.'), 0);
 

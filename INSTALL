@@ -6,11 +6,44 @@ listed in the README file.
    1. Apache configuration
  *****************************
 
-You have to set up a VirtualHost for CodingTeam like this:
+You have to set up a VirtualHost for CodingTeam like this example:
+  NameVirtualHost *:80
 
-  <VirtualHost yourdomain>
+  <VirtualHost *:80>
+    ServerName www.example.org
+
     DocumentRoot "/path/to/codingteam"
+    <Directory /path/to/codingteam>
+      AllowOverride All
+    </Directory>
+
+    <Directory /path/to/codingteam/public>
+      php_flag engine off
+      AllowOverride None
+      Options -Indexes
+    </Directory>
+
+    <Directory /path/to/codingteam/public/muclogs>
+      Options +Indexes
+    </Directory>
+
+    ErrorLog /var/log/apache2/error.log
+    LogLevel warn
+
+    CustomLog /var/log/apache2/access.log combined
+    ServerSignature On
+  </VirtualHost>
+
+Now, you have to set up another VirtualHost for SVN repositories like this one:
+
+  <VirtualHost *:80>
+    ServerName svn.example.org
     include /path/to/codingteam/public/svn/_apache/*
+
+    ErrorLog /var/log/apache2/error.log
+    LogLevel warn
+
+    CustomLog /var/log/apache2/access.log combined
   </VirtualHost>
 
 This means that the configuration for subversion repositories will be loaded
@@ -23,7 +56,7 @@ automatically at each reboot of the HTTPD server (see the section 4).
 First of all, directories inc/modules must be writable by CodingTeam (in order
 to enable and disable modules and views). This is not mandatory but this is
 required to configure the modules directly from CodingTeam.
-Basically, you can do a :
+Basically, you can do a:
 
   $ chown www-data:root -R inc/modules/ && chmod 777 -R  inc/modules/
 
@@ -50,18 +83,10 @@ Just recursively set the owner www-data:root on this directory.
     → public/svn/_apache
     → public/svn/_authz
 
-You *must* (security reason) create public/svn/.htaccess with this content:
-
-  Deny from all
-
 If you want, you can create a folder for the logs of all Jabber rooms. This
 folder must be readable by Apache, but not writable.
 
-  public/muclogs 
-
-You should create public/muclogs/.htaccess with this content:
-
-  Options +Indexes
+  public/muclogs
 
  *****************************
    3. CodingTeam configuration
@@ -85,6 +110,7 @@ Here a little explanations of the possibles values:
   db->database:            The name of the database 
   db->username:            The name of the user
   db->password:            The password of the user
+  vh->subdomainsvn:        Subdomain for SVNs (second VirtualHost example)
 
 Now, you are ready to import the SQL shema in your database with codingteam.sql!
 
@@ -98,8 +124,8 @@ configuration for CodingTeam:
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
-  ('jabber', 'server', 'domain', 'The domain of the jabber server.'),
-  ('jabber', 'muc', 'conference.domain', 'The Jabber ID of the conference component.'),
+  ('jabber', 'server', 'domain.net', 'The domain of the jabber server.'),
+  ('jabber', 'muc', 'conference.domain.net', 'The Jabber ID of the conference component.'),
   ('jabber', 'username', 'username', 'The username of the bot.'),
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
@@ -135,6 +161,8 @@ Additionaly, you need to enable 3 Apache modules:
  - proxy
  - proxy_connect
  - proxy_http
+
+You can now start Apache and discover your new forge. :)
 
  *****************************
    4. CodingTeam maintenance

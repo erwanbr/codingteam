@@ -55,7 +55,12 @@ class Admins {
             exit('Error.');
         }
 
-        return $this->ct_db->select($table, $array, '*', 'ORDER BY role');
+        if ($table == 'projects_admins')
+            $sql = 'ORDER BY role';
+        else
+            $sql = '';
+
+        return $this->ct_db->select($table, $array, '*', $sql);
     }
 }
 ?>

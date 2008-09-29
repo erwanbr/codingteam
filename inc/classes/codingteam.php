@@ -37,7 +37,7 @@ require(dirname(__FILE__).'/../globalFunctions.php');
  */
 class CodingTeam
 {
-    protected $db_type, $db_path, $db_hostname, $db_database, $db_username, $db_password;
+    protected $db_type, $db_path, $db_hostname, $db_database, $db_username, $db_password, $vh_subdomainsvn;
     public $basedir, $ct_get_uri, $baseurl;
 
     function __construct($basedir)
@@ -59,6 +59,10 @@ class CodingTeam
         $this->db_database = $xml->db->database;
         $this->db_username = $xml->db->username;
         $this->db_password = $xml->db->password;
+        $this->vh_subdomainsvn = $xml->vh->subdomainsvn;
+
+        global $vh_subdomainsvn;
+        $vh_subdomainsvn = $this->vh_subdomainsvn;
 
         // Change the protocol if using HTTPS
         if ($_SERVER['HTTPS'] == 'on')

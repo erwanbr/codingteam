@@ -577,7 +577,7 @@ class View {
                             $version = htmlspecialchars($versions[$i]['version']);
             
                             $this->maincontent .= '<tr>
-                            <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';">&nbsp;</td>
+                            <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
                             <td style="width: 78%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
                             <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.i18n('%(n)s file(s) released',
                                                                                                               array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>

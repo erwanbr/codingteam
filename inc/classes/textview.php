@@ -132,23 +132,6 @@ class Textview {
                 global $textview_number_of_code_in_this_page;
                 $textview_number_of_code_in_this_page ++;
                 $hash = $textview_number_of_code_in_this_page;
-/*
-                $code_ = explode("\n", $_code);
-                $code = '<table style="width: 100%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;overflow: auto;display: block;">';
-                $i = 1;
-                foreach ($code_ as $line)
-                {
-                    if ($i & 1)
-                        $color = '#F0FFFF';
-                    else
-                        $color = '#FFF0F5';
-
-                    $code .= '<tr id="'.$hash.'-line-'.$i.'"><td style="width: 1%;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#'.$hash.'-line-'.$i.'">'.$i.'</a></td><td style="padding-left: 10px;background: '.$color.';"><pre>'.$line.'</pre></td></tr>';
-
-                    $i ++;
-                }
-                $code .= '</table>';
-*/
 
                 $code_ = explode("\n", $_code);
                 $code_future = '';
@@ -208,7 +191,7 @@ class Textview {
         $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
         $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
 
-        // Add automatic line breaks and uggly correct known errors
+        // Add automatic line breaks and correct uggly known errors
         if ($allow_nl2br)
         {
             $txt = nl2br($txt);

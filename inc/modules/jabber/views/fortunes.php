@@ -68,18 +68,6 @@ class View {
             global $baseurl;
             Header('Location: '.$baseurl.'jabber/fortunes/show/'.$this->page[4]);
         }
-        // Delete a fortune
-        elseif ($this->page[3] == 'delete' && is_numeric($this->page[4]))
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $this->fortunes->remove($this->page[4]);
-
-                    deleteCacheVersion('/jabber/fortunes', TRUE);
-
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'jabber/fortunes');
-                }
     }
 
     function showFeed()
@@ -125,6 +113,22 @@ class View {
         foreach ($_POST as $key => $value)
             if (!is_scalar($value))
                 exit('Error.');
+
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            {
+                if (isset($_POST['delete-fortune']))
+                {
+                    $fid = $this->ct_db->cleanentry($_POST['delete-fortune'], FALSE);
+
+                    $this->fortunes->remove($fid);
+
+                    deleteCacheVersion('/jabber/fortunes', TRUE);
+
+                    global $baseurl;
+                    Header('Location: '.$baseurl.'jabber/fortunes');
+                }
+            }
 
         if ((count($_POST) == 1 || count($_POST) == 4) && !empty($_POST['text']))
         {
@@ -228,7 +232,13 @@ class View {
 
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$fortune['id'].'">'.i18n('Delete this fortune').'</a></li></ul>';
+                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-fortune" value="'.$fortune['id'].'" />
+                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this fortune?').'\');" />
+                      </p>
+                    </form>';
 
                 $this->maincontent .= '</div>'; 
 
@@ -293,7 +303,13 @@ class View {
 
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<ul style="margin-top: 5px;"><li><a href="jabber/fortunes/delete/'.$this->fortunes->getId().'">'.i18n('Delete this fortune').'</a></li></ul>';
+                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-fortune" value="'.$this->fortunes->getId().'" />
+                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this fortune?').'\');" />
+                      </p>
+                    </form>';
 
                 $this->maincontent .= '</div>'; 
 

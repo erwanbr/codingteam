@@ -28,7 +28,7 @@ class Svnadmin {
         $this->basedir = $basedir;
 
         $this->command_svn = 'svnadmin create';
-        $this->apache_conf = "<Location /svn/".$this->project.">
+        $this->apache_conf = "<Location /".$this->project.">
   DAV svn
   DavDepthInfinity on
   SVNPath ".$basedir."/public/svn/".$this->project."

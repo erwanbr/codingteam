@@ -102,6 +102,9 @@ class View {
             if (!$this->project_forum->load($this->page[5]))
                 $this->error->displayError(i18n('Post not found.'), 0);
 
+            if ($this->project_forum->getProjectid() != $this->id)
+                exit('Error.');
+
             $this->post_title = htmlspecialchars($this->project_forum->getTitle());
             $this->post_id = $this->project_forum->getId();
             $this->post_unregistered_nick = $this->project_forum->getUnregistered_nick();
@@ -131,6 +134,9 @@ class View {
                 if ( !($_SESSION['id'] == $this->project_forum->getRegistered_id()) &&
                      !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
                      !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    exit('Error.');
+
+                if ($this->project_forum->getProjectid() != $this->id)
                     exit('Error.');
 
                 $this->post_title = $this->project_forum->getTitle();

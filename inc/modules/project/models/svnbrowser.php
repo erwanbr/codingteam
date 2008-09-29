@@ -48,17 +48,20 @@ class Svnbrowser {
                              'xsd' => 'mimetypes/text-x-generic-template.png',
                              'cfg' => 'mimetypes/text-x-generic-template.png',
                              'htaccess' => 'mimetypes/text-x-generic-template.png',
+                             'htpasswd' => 'mimetypes/text-x-generic-template.png',
                              'js' => 'mimetypes/text-x-generic-template.png',
                              'mp3' => 'mimetypes/audio-x-generic.png',
                              'ogg' => 'mimetypes/audio-x-generic.png',
                              'wav' => 'mimetypes/audio-x-generic.png',
+                             'flac' => 'mimetypes/audio-x-generic.png',
                              'tar' => 'mimetypes/package-x-generic.png',
                              'gz' => 'mimetypes/package-x-generic.png',
                              'rar' => 'mimetypes/package-x-generic.png',
                              'zip' => 'mimetypes/package-x-generic.png',
                              'bz2' => 'mimetypes/package-x-generic.png',
                              'crt' => 'mimetypes/application-certificate.png',
-                             'ssl' => 'mimetypes/application-certificate.png'
+                             'ssl' => 'mimetypes/application-certificate.png',
+                             'pub' => 'mimetypes/application-certificate.png'
                             );
 
     }
@@ -92,7 +95,7 @@ class Svnbrowser {
     function getRepositories()
     {
         global $basedir;
-        global $baseurl;
+        global $vh_subdomainsvn;
 
         $svnlist = array();
         $dir = $basedir.'/public/svn/';
@@ -100,7 +103,7 @@ class Svnbrowser {
 
         while ($repository = readdir($svndir))
             if ($repository != '.' && $repository != '..' && $repository != '.htaccess' && $repository != '.svn')
-                $svnlist[$repository] = $baseurl.'svn/'.$repository;
+                $svnlist[$repository] = $vh_subdomainsvn.$repository;
 
         return $svnlist;
     }

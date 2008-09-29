@@ -515,32 +515,45 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
     // Delete cached page for all available langs
     $langdir = opendir($basedir.'/i18n/');
     while ($cdl = readdir($langdir))
-        if (mb_substr($cdl, 0, 1) != '.')
+        if ($cdl != '..')
         {
-            // Delete cached page for all type (xhtml, rss and atom)
-            foreach (array('xhtml', 'rss', 'atom') as $type)
+            if ($cdl == '.')
+                $cdl = 'en';
+
+            // Get the lang
+            $locale = getClass('locale');
+            $countries = $locale->getCountries($cdl);
+
+            // Delete all cached files for a locale
+            foreach ($countries as $country)
             {
-                $file = $basedir.'/public/cache/'.$type.'/'.$cdl.str_replace('/', '-', $pagetag);
-                if (is_file($file))
-                    unlink($file);
+                $lang = $cdl.'_'.$country.'.UTF-8';
 
-                // For some browsers and users who loves / at the end of URLs
-                if (is_file($file.'-'))
-                    unlink($file.'-');
-
-                if ($recursive)
+                // Delete cached page for all type (xhtml, rss and atom)
+                foreach (array('xhtml', 'rss', 'atom') as $type)
                 {
-                    // Delete cached page that name starts with pagetag
-                    $recdir = opendir($basedir.'/public/cache/'.$type);
-                    while ($rec = readdir($recdir))
-                        if (mb_substr($rec, 0, 1) != '.')
-                        {
-                            $strduo = $cdl.str_replace('/', '-', $pagetag);
-                            if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
+                    $file = $basedir.'/public/cache/'.$type.'/'.$lang.str_replace('/', '-', $pagetag);
+                    if (is_file($file))
+                        unlink($file);
+
+                    // For some browsers and users who loves / at the end of URLs
+                    if (is_file($file.'-'))
+                        unlink($file.'-');
+
+                    if ($recursive)
+                    {
+                        // Delete cached page that name starts with pagetag
+                        $recdir = opendir($basedir.'/public/cache/'.$type);
+                        while ($rec = readdir($recdir))
+                            if (mb_substr($rec, 0, 1) != '.')
                             {
-                                unlink($basedir.'/public/cache/'.$type.'/'.$rec);
+                                $strduo = $cdl.str_replace('/', '-', $pagetag);
+                                if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
+                                {
+                                    unlink($basedir.'/public/cache/'.$type.'/'.$rec);
+                                }
                             }
-                        }
+                    }
                 }
             }
         }
@@ -563,6 +576,27 @@ function format_size($size)
 
     return round($size, 0).' '.$sizes[$i];
 } 
+
+
+/**
+ * Crypt a mail/jabber id (fight SPAM)
+ *
+ * 
+ * @param $mail
+ *   The mail to crypt
+ */
+function cryptmail($mail)
+{
+    $cryptedmail = "";
+    $len = strlen($mail);
+
+    for ($x=0; $x<$len; $x++)
+    {
+        $ord = ord(substr($mail, $x, 1));
+        $cryptedmail .= "&#$ord;";
+    }
+    return $cryptedmail;
+}
 
 
 /**
@@ -634,10 +668,10 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         {
             $return .= '
             <div style="background: #f0f0f0;width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
-            <a href="mailto:'.htmlspecialchars($user->getEmail()).'" title="'.i18n('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'.i18n('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
+            <a href="mailto:'.cryptmail(htmlspecialchars($user->getEmail())).'" title="'.i18n('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'.i18n('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
 
             if (!empty($jabberid))
-                $return .= '<a href="xmpp:'.$jabberid.'" title="'.i18n('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'.i18n('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
+                $return .= '<a href="xmpp:'.cryptmail($jabberid).'" title="'.i18n('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'.i18n('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
 
             if (!empty($website))
                 $return .= '<a href="'.$website.'" title="'.i18n('View the website of the user').'"><img src="public/images/icons/apps/web-browser.png" alt="'.i18n('View the website of the user').'" style="margin-right: 5px;" /></a>';

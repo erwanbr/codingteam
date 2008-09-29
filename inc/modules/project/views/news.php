@@ -82,6 +82,9 @@ class View {
 
                     if ($this->project_news->load(array($arr[0], $arr[1])))
                     {
+                        if ($this->project_news->getProjectid() != $this->id)
+                            exit('Error.');
+
                         $this->news_id = $this->project_news->getId();
                         $this->news_link = htmlspecialchars($this->project_news->getLink());
                         $this->news_title = htmlspecialchars($this->project_news->getTitle());
@@ -103,6 +106,9 @@ class View {
 
             if ($this->project_news->load(array($arr[0], $arr[1])))
             {
+                if ($this->project_news->getProjectid() != $this->id)
+                    exit('Error.');
+
                 $this->news_id = $this->project_news->getId();
                 $this->news_link = htmlspecialchars($this->project_news->getLink());
                 $this->news_title = htmlspecialchars($this->project_news->getTitle());
@@ -144,19 +150,6 @@ class View {
                                 'description' => '',
                                 'keywords'    => ''
                                );
-
-        // Delete a news
-        if (isset($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5]))
-        { 
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $this->project_news->delete();
-                }
-
-            global $baseurl;
-            Header('Location: '.$baseurl.'project/'.$this->dbname.'/news');
-        }
     }
 
     function showFeed()
@@ -187,12 +180,22 @@ class View {
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
         }
-
-        return $feed_array;
+        return $feed_array; exit();
     }
 
     function treatForms()
     {
+        if (isset($_POST['delete-post']))
+        {
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
+                    $this->project_news->delete();
+                }
+
+            global $baseurl;
+            Header('Location: '.$baseurl.'project/'.$this->dbname.'/news');
+        }
         if (count($_POST) >= 2)
         {
             if ($this->ct_session->isLogged())
@@ -213,18 +216,6 @@ class View {
                         $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                         $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
-                        $search = array('@[éèêë]@i',
-                                        '@[àâä]@i',
-                                        '@[îï]@i',
-                                        '@[ûùü]@i',
-                                        '@[ôö]@i',
-                                        '@[ç]@i',
-                                        '@[ ]@i',
-                                        '@[^a-zA-Z0-9_]@'
-                                       );
-                        $replace = array('e', 'a', 'i', 'u', 'o', 'c', '_', '');
-                        $link = strtolower(preg_replace($search, $replace, mb_strtoupper($this->form_title)));
-
                         if (isset($_POST['edit']))
                         {
                             $this->project_news->setTitle($this->form_title);
@@ -232,9 +223,22 @@ class View {
                             $this->project_news->setAllownl2br($allow_nl2br);
                         
                             $lastid = $this->project_news->getId();
+                            $link = $this->news_link;
                         }
                         else
                         {
+                            $search = array('@[éèêë]@i',
+                                            '@[àâä]@i',
+                                            '@[îï]@i',
+                                            '@[ûùü]@i',
+                                            '@[ôö]@i',
+                                            '@[ç]@i',
+                                            '@[ ]@i',
+                                            '@[^a-zA-Z0-9_]@'
+                                           );
+                            $replace = array('e', 'a', 'i', 'u', 'o', 'c', '_', '');
+                            $link = strtolower(preg_replace($search, $replace, mb_strtoupper($this->form_title)));
+
                             $lastid = $this->project_news->addNews($this->id, array('link' => $link,
                                                                                     'title' => $this->form_title,
                                                                                     'text' => $this->form_text,
@@ -309,6 +313,18 @@ class View {
                     <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
                     </p>
                     </form>';
+                    
+                    if ($this->page[4] == 'edit')
+                        $this->maincontent .= '<div class="adminbox">
+                        '.i18n('If you really want to delete this post, click on the button below.').'
+                        <form action="'.getURLbyTags($this->page).'" method="post">
+                          <p style="padding:0;margin:0;">
+                            <input type="hidden" name="delete-post" value="valid" />
+                            <input type="submit" value="'.i18n('Delete this post').'"
+                            onclick="javascript: return confirm(\''.i18n('Do you really want to delete this post?').'\');" />
+                          </p>
+                        </form>
+                        </div>';
                 }
             }
 
@@ -328,8 +344,7 @@ class View {
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/delete/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Delete').'</a> -
-                    <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit').'</a> - ';
+                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit').'</a> - ';
 
             $this->maincontent .= i18n('Written by %(nick)s on %(date)s',
                                        array('nick' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
@@ -371,7 +386,12 @@ class View {
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.$textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'</div>';
+                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.
+                $textview->prepare(map_str($news_list[1][$i]['text'], 100), $news_list[1][$i]['allow_nl2br']).'</div>
+                <div class="center" style="font-style: italic;">'.
+                i18n('Published %(date)s - %(nb)d hits.', array('date' => i18nDate($news_list[1][$i]['datetime'], $this->lang),
+                                                               'nb' => $news_list[1][$i]['nbseen'])).'
+                <a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.i18n('Read more...').'</a></div>';
             }
 
             $this->maincontent .= '<table style="width: 100%;"><tfoot>

@@ -46,8 +46,8 @@ class News {
     function getNews($projectid, $limit)
     {
         $req0 = $this->ct_db->select('projects_news', array('projectid' => $projectid), 'id');
-        $req1 = $this->ct_db->select('projects_news', array('projectid' => $projectid), '*', 'ORDER BY id DESC '.$limit);
-        
+        $req1 = $this->ct_db->select('projects_news', array('projectid' => $projectid), '*', 'ORDER BY ABS(id) DESC '.$limit);
+
         return array(count($req0), $req1);
     }
 
@@ -103,13 +103,13 @@ class News {
         $this->id = $id;
     }
 
-    function getProjectd()
+    function getProjectid()
     {
         if ($this->loaded)
             return $this->projectid;
     }
 
-    function setProjectd($projectid)
+    function setProjectid($projectid)
     {
         $this->updateField('projectid', $projectid);
         $this->projectid = $projectid;

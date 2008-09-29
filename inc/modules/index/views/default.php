@@ -83,7 +83,7 @@ class View {
             $user_name = htmlspecialchars($commit['author']);
 
             $this->maincontent .= '<li style="background: #F8F8FF;">
-            <a href="project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'].'">
+            <a href="project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'].'" title="'.htmlspecialchars($commit['log']).'">
             <strong>'.map_str(htmlspecialchars($commit['log']), 35).'</strong></a><br />
 
             <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">

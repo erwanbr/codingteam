@@ -69,12 +69,12 @@ class View {
         {
             $tags = $projects->getTagsArray();
 
-            $max_size = 7.0;
-            $min_size = 1.0;
+            $max_size = 5.0;
+            $min_size = 0.99;
        
             $max_qty = max(array_values($tags));
             $min_qty = min(array_values($tags));
-       
+
             $spread = $max_qty - $min_qty;
             if ($spread == 0)
                 $spread = 1;
@@ -83,8 +83,8 @@ class View {
            
             foreach ($tags as $key => $value)
             {
-                $size = round($min_size + (($value - $min_qty) * $step));
-                $this->maincontent .= '<a href="projects/tags/'.$key.'" style="font-size: '.$size.'em;" title="'.$value.'">'.$key.'</a> ';
+                $size = str_replace(',', '.', ($min_size + (($value - $min_qty) * $step)));
+                $this->maincontent .= '<a href="projects/tags/'.$key.'" style="font-size: '.$size.'em;" title="'.$value.'">'.$key.'-'.$size.'</a> ';
             }
         }
         else

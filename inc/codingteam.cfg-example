@@ -1,10 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <codingteam>
     <db>
-        <type></type>
-        <hostname></hostname>
+        <type>mysql</type>
+        <hostname>localhost</hostname>
         <database></database>
         <username></username>
         <password></password>
     </db>
+    <vh>
+        <subdomainsvn>http://svn.example.org/</subdomainsvn>
+    </vh>
 </codingteam>
