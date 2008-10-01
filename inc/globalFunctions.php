@@ -514,46 +514,36 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
 
     // Delete cached page for all available langs
     $langdir = opendir($basedir.'/i18n/');
-    while ($cdl = readdir($langdir))
-        if ($cdl != '..')
+    while ($lang = readdir($langdir))
+        if ($lang != '..')
         {
-            if ($cdl == '.')
-                $cdl = 'en';
+            if ($lang == '.')
+                $lang = 'en';
 
-            // Get the lang
-            $locale = getClass('locale');
-            $countries = $locale->getCountries($cdl);
-
-            // Delete all cached files for a locale
-            foreach ($countries as $country)
+            // Delete cached page for all type (xhtml, rss and atom)
+            foreach (array('xhtml', 'rss', 'atom') as $type)
             {
-                $lang = $cdl.'_'.$country.'.UTF-8';
+                $file = $basedir.'/public/cache/'.$type.'/'.$lang.str_replace('/', '-', $pagetag);
+                if (is_file($file))
+                    unlink($file);
 
-                // Delete cached page for all type (xhtml, rss and atom)
-                foreach (array('xhtml', 'rss', 'atom') as $type)
+                // For some browsers and users who loves / at the end of URLs
+                if (is_file($file.'-'))
+                    unlink($file.'-');
+
+                if ($recursive)
                 {
-                    $file = $basedir.'/public/cache/'.$type.'/'.$lang.str_replace('/', '-', $pagetag);
-                    if (is_file($file))
-                        unlink($file);
-
-                    // For some browsers and users who loves / at the end of URLs
-                    if (is_file($file.'-'))
-                        unlink($file.'-');
-
-                    if ($recursive)
-                    {
-                        // Delete cached page that name starts with pagetag
-                        $recdir = opendir($basedir.'/public/cache/'.$type);
-                        while ($rec = readdir($recdir))
-                            if (mb_substr($rec, 0, 1) != '.')
+                    // Delete cached page that name starts with pagetag
+                    $recdir = opendir($basedir.'/public/cache/'.$type);
+                    while ($rec = readdir($recdir))
+                        if (mb_substr($rec, 0, 1) != '.')
+                        {
+                            $strduo = $cdl.str_replace('/', '-', $pagetag);
+                            if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
                             {
-                                $strduo = $cdl.str_replace('/', '-', $pagetag);
-                                if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
-                                {
-                                    unlink($basedir.'/public/cache/'.$type.'/'.$rec);
-                                }
+                                unlink($basedir.'/public/cache/'.$type.'/'.$rec);
                             }
-                    }
+                        }
                 }
             }
         }

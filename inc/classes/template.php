@@ -23,7 +23,7 @@
  * This file contains the Template class
  *
  * Parse request of the user.
- * Can output XHTML, RSS or XML (for the OpenForge API).
+ * This can output XHTML, RSS, ATOM, SVG or XML/OpenForge.
  */
 
 
@@ -145,7 +145,7 @@ class Template {
         $this->page = $newpage;
 
         // Cache Atom feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/atom/'.$this->lang.'-'.str_replace('/', '-', getURLbyTags($this->page));
+        $cachenamefile = $this->basedir.'/public/cache/atom/'.mb_substr($this->lang, 0, 2).'-'.str_replace('/', '-', getURLbyTags($this->page));
 
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile) )
         {
@@ -285,7 +285,7 @@ class Template {
         $this->page = $newpage;
 
         // Cache RSS feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/rss/'.$this->lang.'-'.str_replace('/', '-', getURLbyTags($this->page));
+        $cachenamefile = $this->basedir.'/public/cache/rss/'.mb_substr($this->lang, 0, 2).'-'.str_replace('/', '-', getURLbyTags($this->page));
         if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
         {
             // Find the requested module view
@@ -425,7 +425,7 @@ class Template {
             $time = 604800;
 
             // Set the name of the file stored in cache
-            $file = $this->basedir.'/public/cache/xhtml/'.$this->lang.str_replace('/', '-', getURLbyTags($this->page));
+            $file = $this->basedir.'/public/cache/xhtml/'.mb_substr($this->lang, 0, 2).str_replace('/', '-', getURLbyTags($this->page));
 
             // If the page is already stored in the cache
             if (is_file($file))
