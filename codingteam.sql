@@ -266,7 +266,6 @@ CREATE TABLE IF NOT EXISTS `projects_news` (
   `allow_nl2br` tinyint(1) NOT NULL,
   `authorid` int(11) NOT NULL,
   `datetime` datetime NOT NULL,
-  `nbseen` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
 ) ENGINE = InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
@@ -338,7 +337,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `jid` tinytext collate utf8_bin NOT NULL,
   `url` tinytext collate utf8_bin NOT NULL,
   `avatar` tinytext collate utf8_bin NOT NULL,
-  `level` enum('administrator','member','banned') collate utf8_bin NOT NULL,
+  `level` enum('administrator','member','banned','deleted') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),

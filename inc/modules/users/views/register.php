@@ -84,7 +84,7 @@ class View {
             if (!$this->form_error)
                 $this->form_step = 1;
         }
-        elseif (count($_POST) == 11)
+        elseif (count($_POST) == 10)
         {
             $this->form_step = 1;        
             

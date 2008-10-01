@@ -118,8 +118,8 @@ class Session
             {
                 if ($user->getId() == $cookiea)
                 {
-                    if ($user->getLevel() == 'banned')
-                        $this->error->displayError(i18n('Banned member cannot log in.'), 0);
+                    if (in_array($user->getLevel(), array('banned', 'deleted')))
+                        $this->error->displayError(i18n('Banned or deleted member cannot log in.'), 0);
                     else
                     {
                         $_SESSION['id'] = $user->getId();
@@ -176,8 +176,8 @@ class Session
         {
             if ($user->getPassword() == $hash)
             {
-                if ($user->getLevel() == 'banned')
-                    $this->error->displayError(i18n('Banned member cannot log in.'), 0);
+                if (in_array($user->getLevel(), array('banned', 'deleted')))
+                    $this->error->displayError(i18n('Banned or deleted member cannot log in.'), 0);
                 else
                 {
                     $_SESSION['id'] = $user->getId();
@@ -217,7 +217,12 @@ class Session
             $user = getUser($_SESSION['keyid'], $this->ct_db, 'keyid');
             if ($user)
                 if ($user->getId() == $_SESSION['id'] && $user->getLang() == $_SESSION['lang'])
-                    return TRUE;
+                {
+                    if (in_array($user->getLevel(), array('banned', 'deleted')))
+                        return FALSE;
+                    else
+                        return TRUE;
+                }
                 else
                     return FALSE;
             else

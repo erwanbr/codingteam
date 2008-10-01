@@ -342,8 +342,6 @@ class View {
                     }
                 }
             }
-            else
-                $this->error->displayError(i18n("This project isn't yours."), 0);
 
         deleteCacheVersion('/project/'.$this->dbname);
     }

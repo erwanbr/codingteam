@@ -330,7 +330,8 @@ class View {
 
         if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
-            $this->maincontent .= '<h2>'.$this->news_title.'</h2>';
+            $this->maincontent .= '<div class="project-news-sum"><h2>'.$this->news_title.'</h2>
+            <div class="content">';
 
             global $basedir;
             require_once($basedir.'/inc/classes/textview.php');    
@@ -339,17 +340,18 @@ class View {
             $user = getUser($this->news_authorid, $this->ct_db);
             $nick = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= $textview->prepare($this->news_text, $this->allow_nl2br).
-            '<div style="text-align: right;margin-top: 10px;border-top: 1px #ccc solid;margin-bottom: 10px;color: #8e8e8e;font-style: italic;">';
+            $this->maincontent .= $textview->prepare($this->news_text, $this->allow_nl2br).'<p class="infos">';
+
+            $this->maincontent .= i18n('Published by %(author)s, on %(date)s.',
+                                       array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
+                                             'date' => i18nDate($this->news_datetime, $this->lang)
+                                      ));
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit').'</a> - ';
+                    $this->maincontent .= ' <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit this post').'</a>';
 
-            $this->maincontent .= i18n('Written by %(nick)s on %(date)s',
-                                       array('nick' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
-                                             'date' => i18nDate($this->news_datetime, $this->lang)
-                                      )).' - <strong>'.i18n('%(n)d seens', array('n' => $this->news_nbseen)).'</strong></div>';
+            $this->maincontent .= '</p></div></div>';
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
@@ -377,7 +379,8 @@ class View {
 
             for ($i=0; $i<count($news_list[1]); $i++)
             {
-                $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.htmlspecialchars($news_list[1][$i]['title']).'</a></h2>';
+                $this->maincontent .= '<div class="project-news-sum">
+                <h2><a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.htmlspecialchars($news_list[1][$i]['title']).'</a></h2>';
 
                 global $basedir;
                 require_once($basedir.'/inc/classes/textview.php');    
@@ -386,12 +389,12 @@ class View {
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $this->maincontent .= '<div style="border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-left: 15px;margin-bottom: 10px;">'.
-                $textview->prepare(map_str($news_list[1][$i]['text'], 100), $news_list[1][$i]['allow_nl2br']).'</div>
-                <div class="center" style="font-style: italic;">'.
-                i18n('Published %(date)s - %(nb)d hits.', array('date' => i18nDate($news_list[1][$i]['datetime'], $this->lang),
-                                                               'nb' => $news_list[1][$i]['nbseen'])).'
-                <a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.i18n('Read more...').'</a></div>';
+                $this->maincontent .= '<div class="content">'.
+                $textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'
+                <p class="infos">'.
+                i18n('Published by %(author)s, on %(date)s.', array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
+                                                                    'date' => i18nDate($news_list[1][$i]['datetime'], $this->lang))).'
+                </p></div></div>';
             }
 
             $this->maincontent .= '<table style="width: 100%;"><tfoot>

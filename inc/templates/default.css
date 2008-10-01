@@ -5,37 +5,41 @@
   margin: 0;
   font-family: "DejaVu sans", Verdana, sans-serif;
   font-size: 1.0em;
-  background: transparent;
+  background-color: transparent;
 }
 
 body {
-  background: #f0f0f0;
+  background-color: #f0f0f0;
   color: #000000;
   font-size: 11px;
 }
 
 a:link, a:visited {
   color: #4F94CD;
-  background: transparent;
+  background-color: transparent;
   text-decoration: none;
 }	
 
 a:hover {
   color: #8e8e8e;
-  background: transparent;
+  background-color: transparent;
   text-decoration: underline;
 }
 
 input, textarea, select {
-  background: #fff;
+  background-color: #fff;
   color: #005D99;
   border: 1px #CDCDCD solid;
   padding: 1px 2px;
   margin-top: 5px;
 }
 
+input:focus, textarea:focus {
+  border: 1px #4F94CD solid;
+}
+
 .required-input {
-  background: #FFEFD5;
+  background-color: #FFEFD5;
   color: #000;
 }
 
@@ -46,7 +50,7 @@ textarea, pre, pre span {
 
 .submit {
   color: #000;
-  background: #f0f0f0;
+  background-color: #f0f0f0;
 }
 
 td {
@@ -63,7 +67,7 @@ td pre, td a {
 }
 
 .current-td {
-  background: #E0EEE0;
+  background-color: #E0EEE0;
 }
 
 .center {
@@ -71,14 +75,14 @@ td pre, td a {
 }
 
 thead tr th {
-  background: #E6E6FA;
+  background-color: #E6E6FA;
   font-weight: bold;
   padding: 5px;
   text-align: left;
 }
 
 .current-th {
-  background: #DCDCDC;
+  background-color: #DCDCDC;
 }
 
 th img {
@@ -88,7 +92,7 @@ th img {
 tfoot tr td {
   border-bottom: 1px #8e8e8e solid;
   padding: 5px;
-  background: #F8F8FF;
+  background-color: #F8F8FF;
 }
 
 hr {
@@ -156,7 +160,7 @@ select .caption {
   border-left: 1px #8e8e8e solid;
   padding-left: 5px;
   padding-top: 5px;
-  background: #FFFAFA;
+  background-color: #FFFAFA;
   width: 20.0em;
 }
 
@@ -195,7 +199,7 @@ select .caption {
   padding: 2px 10px 2px 10px;
   margin-right: 4px;
 
-  background: #f3f3f3;  
+  background-color: #f3f3f3;  
   font-weight: bold;
   border: 1px solid #ccc;
   text-decoration: none;
@@ -203,17 +207,17 @@ select .caption {
 }
   
 #header #navlist li a:hover {
-  background: #FFFFE0;
+  background-color: #FFFFE0;
 }
   
 #header #navlist  a#current {
   border-bottom: 1px solid #fff;
-  background: #fff;
+  background-color: #fff;
   color: #000;
 }
 
 #informationbox {
-  background: #FFFFE0;
+  background-color: #FFFFE0;
   width: 80%;
   height: 2.7em;
   line-height: 2.7em;
@@ -262,7 +266,7 @@ select .caption {
   border-left: 1px #ccc solid;
   border-top: 1px #ccc solid;
   border-right: 1px #ccc solid;
-  background: #f3f3f3;
+  background-color: #f3f3f3;
   border-bottom: 2px #f3f3f3 solid;
 }
 
@@ -295,7 +299,7 @@ select .caption {
   color: #000;
   text-decoration: none;
 
-  background: #f3f3f3;
+  background-color: #f3f3f3;
   -moz-opacity: .95;
 }
 
@@ -320,7 +324,7 @@ select .caption {
 }
 
 #rootmenu .submenu li, #rootmenu .subsubmenu li {
-  background: transparent;
+  background-color: transparent;
   font-weight: normal;
   font-size: 0.85em;
   float: none;
@@ -356,7 +360,7 @@ select .caption {
   margin-bottom: 10px;
   font-size: 1.4em;
   color: #8B795E;
-  background: #F0F8FF;
+  background-color: #F0F8FF;
   padding: 5px 5px 5px 10px;
   border-bottom: 1px #708090 dotted;
 }
@@ -427,7 +431,7 @@ select .caption {
 }
 
 .adminbox {
-  background: #FAF0E6;
+  background-color: #FAF0E6;
   margin: 10px;
   padding: 5px 5px 10px 10px;
   border-left: 1px #8e8e8e dotted;
@@ -475,7 +479,7 @@ blockquote {
   border-left: 4px solid #99cc00;
   border-top: 1px solid #ccc;
   border-bottom: 1px solid #ccc;
-  background: #F8F8FF;
+  background-color: #F8F8FF;
   background-image: url('../../public/images/blockquote.png');
   background-position: right top;
   background-repeat: no-repeat;
@@ -553,7 +557,7 @@ acronym:hover {
 }
 
 .diffnew {
-  background: #00FF7F;
+  background-color: #00FF7F;
   color: #008B45;
   font-weight: bold;
 }
@@ -564,7 +568,7 @@ acronym:hover {
 }
 
 #content .timeline li:hover {
-  background: #f3f3f3;
+  background-color: #f3f3f3;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
 }
@@ -574,7 +578,7 @@ acronym:hover {
   line-height: 1.5em;
   height: 1.5em;
   font-size: 1.4em;
-  background: #f3f3f3;
+  background-color: #f3f3f3;
   border-bottom: 1px #ccc dashed;
   margin-bottom: 15px;
 }
@@ -644,6 +648,44 @@ acronym:hover {
 #content ul, #content ol, #content p {
   margin-top: 5px;
   margin-bottom: 5px;
+}
+
+#content .project-news-sum {
+  background-color: #f4f4f4;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  margin: 10px;
+  padding: 10px;
+}
+
+#content .project-news-sum:hover {
+  background-color: #f0f0f0;
+}
+
+#content .project-news-sum h2 {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 10px;
+  background-color: transparent;
+}
+
+#content .project-news-sum h2 a {
+  display: block;
+}
+
+#content .project-news-sum h2 a:hover {
+  text-decoration: none;
+}
+
+#content .project-news-sum .content {
+  padding: 5px 5px 0px 10px;
+  border-left: 5px #ccc solid;
+}
+
+#content .project-news-sum .infos {
+  border-top: 1px #ccc solid;
+  padding: 3px 0 0 0;
+  margin-top: 10px;
 }
 
 

@@ -59,12 +59,29 @@ class View {
             $this->form_new_level = $this->ct_db->cleanentry($_POST['level'], TRUE);
             $this->form_user_id = $this->ct_db->cleanentry($_POST['user-id'], TRUE);
 
-            if (!in_array($this->form_new_level, array('administrator', 'member', 'banned')))
-                exit('Error.');
+            if (in_array($this->form_new_level, array('administrator', 'member', 'banned', 'deleted')))
+            {
+                $user = getUser($this->form_user_id, $this->ct_db);
+                if ($user)
+                {
+                    if ($this->form_new_level == 'deleted')
+                    {
+                        $user->setSurname('');
+                        $user->setName('');
+                        $user->setDate('');
+                        $user->setEmail('');
+                        $user->setJid('');
+                        $user->setUrl('');
+                        $user->setAvatar('!deleted!');
+                        $user->setKeyid(0);
+                        $user->setLang('en');
+                    }
 
-            $user = getUser($this->form_user_id, $this->ct_db);
-            if ($user)
-                $user->setLevel($this->form_new_level);
+                    $user->setLevel($this->form_new_level);
+                }
+            }
+            else
+                exit('Error.');
         }
     }
 
@@ -155,21 +172,29 @@ class View {
                 </a>
               </td>
               <td style="background-color: '.$color.';" class="center">'.i18nDate($user['date'], $this->lang).'</td>
-              <td style="background-color: '.$color.';">
+              ';
+
+            if ($user['level'] == 'deleted')
+                $this->maincontent .= '<td style="background-color: '.$color.';" class="center">
+                <strong>'.i18n('dead account').'</strong>';
+            else
+                $this->maincontent .= '<td style="background-color: '.$color.';">
                 <form action="'.getURLbyTags($this->page).'" method="post">
                   <p style="padding: 0px;margin: 0px;">
                     <input type="hidden" name="user-id" value="'.$user['id'].'" />
 
                     <select name="level" style="width: 150px;">
-                      <option value="administrator" '.( ($user['level'] == 'administrator') ? 'selected="selected"' : '').'>'.i18n('Administrator').'</option>
+                      <option value="administrator" '.( ($user['level'] == 'administrator') ? 'selected="selected"' : '').'  onclick="javascript:alert(\''.i18n('An administrator can do everything. Do not forget that.').'\');">'.i18n('Administrator').'</option>
                       <option value="member" '.( ($user['level'] == 'member') ? 'selected="selected"' : '').'>'.i18n('Member').'</option>
                       <option value="banned" '.( ($user['level'] == 'banned') ? 'selected="selected"' : '').'>'.i18n('Banned').'</option>
+                      <option value="deleted" '.( ($user['level'] == 'deleted') ? 'selected="selected"' : '').' onclick="javascript:alert(\''.i18n('You are about deleting an user. This action is unrecoverable and the profile will be deleted.').'\');">'.i18n('Deleted').'</option>
                     </select>
 
                     <input type="submit" value="'.i18n('Change').'" />
                   </p>
-                </form>
-              </td>
+                </form>';
+                
+            $this->maincontent .= '</td>
             </tr>';
 
             $i ++;
