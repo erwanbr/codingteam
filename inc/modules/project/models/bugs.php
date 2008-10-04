@@ -47,6 +47,11 @@ class Bugs {
         return $this->ct_db->select('projects_bugs_answers', array('id' => $id), '*', 'LIMIT 1');
     }
 
+    function deleteAnswerById($id)
+    {
+        return $this->ct_db->delete('projects_bugs_answers', array('id' => $id));
+    }
+
     function addBug($projectid, $array)
     {
         return $this->ct_db->insert('projects_bugs', array('projectid' => $projectid,
@@ -124,6 +129,12 @@ class Bugs {
             else
                 return FALSE;
         }
+    }
+
+    function delete()
+    {
+        if (isset($this->id))
+            $this->ct_db->delete('projects_bugs', array('id' => $this->id));
     }
 
     function getAnswers()

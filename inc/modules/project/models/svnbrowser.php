@@ -95,7 +95,8 @@ class Svnbrowser {
     function getRepositories()
     {
         global $basedir;
-        global $vh_subdomainsvn;
+        global $svn_subdomain;
+        global $svn_location;
 
         $svnlist = array();
         $dir = $basedir.'/public/svn/';
@@ -103,7 +104,7 @@ class Svnbrowser {
 
         while ($repository = readdir($svndir))
             if ($repository != '.' && $repository != '..' && $repository != '.htaccess' && $repository != '.svn')
-                $svnlist[$repository] = $vh_subdomainsvn.$repository;
+                $svnlist[$repository] = $svn_subdomain.$svn_location.$repository;
 
         return $svnlist;
     }

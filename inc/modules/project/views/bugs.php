@@ -390,6 +390,29 @@ class View {
                 else
                     exit('Error.');
             }
+            elseif (isset($_POST['delete']) || isset($_POST['delete-answer']))
+            {
+                if ($this->ct_session->isLogged())
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    {
+                        if (isset($_POST['delete-answer']))
+                        {
+                            $answerid = $this->ct_db->cleanentry($_POST['delete-answer'], TRUE);
+                            $this->project_bugs->deleteAnswerById($answerid);
+
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                        }
+                        else
+                        {
+                            $this->project_bugs->delete();
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+
+                            global $baseurl;
+                            Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs');
+                        }
+                    }            
+            }
             elseif (count($_POST) == 5 && !isset($_POST['name']) && !isset($_POST['text']))
             {
                 if ($this->ct_session->isLogged())
@@ -718,7 +741,7 @@ class View {
 
                 </td>
                 <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'.i18n('Attachements:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">';
+                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;font-size: 0.80em;vertical-align: top;">';
 
                 if ($this->ct_session->isLogged())
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" enctype="multipart/form-data" method="post">
@@ -852,6 +875,13 @@ class View {
                     </p>';
 
                     $this->maincontent .= '</form>
+                    <h3>'.i18n('Delete this bug report').'</h3>
+                    <form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete" value="" />
+                        <input type="submit" class="submit" value="'.i18n('Delete').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this bug report?').'\');" />
+                      </p>
+                    </form>
                     </div>';
                 }
 
@@ -896,8 +926,20 @@ class View {
                          '.i18n('Elapsed time:<br />%(days)d days (%(hours)d hours)',
                                 array('days' => $diff_days,
                                       'hours' => $diff_hours
-                               )).'</td>
-                        <td style="padding-left: 5px;width: 75%;color: #505050;background: #ffffff;vertical-align: top;">
+                               ));
+
+                    if ($this->ct_session->isLogged())
+                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                            $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                                                    <p style="padding:0;margin:0;">
+                                                      <input type="hidden" name="delete-answer" value="'.$answers_list[$i]['id'].'" />
+                                                      <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+                                                       onclick="javascript: return confirm(\''.i18n('Do you really want to delete this answer?').'\');" />
+                                                    </p>
+                                                  </form>';
+
+                    $this->maincontent .= '</td>
+                        <td style="padding-left: 5px;width: 75%;color: #505050;background: #ffffff;vertical-align: top;color: #000;">
                           '.$textview->prepare($answers_list[$i]['text'], $answers_list[$i]['allow_nl2br']).'
                         </td>
                       </tr>

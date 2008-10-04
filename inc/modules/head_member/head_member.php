@@ -89,7 +89,7 @@ class head_member {
                 $logourl = 'users/avatar/'.$nickname;
 
             echo '<img src="'.$logourl.'" alt="avatar" />
-            <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a><br />
+            <a href="users/show/'.$nickname.'"><strong>'.map_str($nickname, 16).'</strong></a><br />
             <ul>
                 <li><a href="users/edit/'.$nickname.'">'.i18n('Edit profile').'</a></li>
                 <li><a href="users/logout">'.i18n('Log out').'</a></li>

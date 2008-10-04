@@ -14,10 +14,11 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
-                <xs:element name='vh'>
+                <xs:element name='svn'>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name='subdomainsvn' type='xs:string'/>
+                            <xs:element name='subdomain' type='xs:string'/>
+                            <xs:element name='location' type='xs:string'/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

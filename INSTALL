@@ -110,7 +110,8 @@ Here a little explanations of the possibles values:
   db->database:            The name of the database 
   db->username:            The name of the user
   db->password:            The password of the user
-  vh->subdomainsvn:        Subdomain for SVNs (second VirtualHost example)
+  svn->subdomain:          Subdomain for SVNs (second VirtualHost example)
+  svn->location:           Text between subdomain and project name (default: /)
 
 Now, you are ready to import the SQL shema in your database with codingteam.sql!
 

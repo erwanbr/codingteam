@@ -7,7 +7,8 @@
         <username></username>
         <password></password>
     </db>
-    <vh>
-        <subdomainsvn>http://svn.example.org/</subdomainsvn>
-    </vh>
+    <svn>
+        <subdomain>http://svn.example.org</subdomain>
+        <location>/</location>
+    </svn>
 </codingteam>

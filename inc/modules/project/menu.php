@@ -74,9 +74,15 @@ class ProjectMenu {
             $this->pagemenu .= '<div style="height: 26px;">&nbsp;</div>';
 
         $this->pagemenu .= '<ul id="rootmenu">
-                            <li '.( (!isset($this->page[3])) ?
+                            <li '.( (!isset($this->page[3]) || in_array($this->page[3], array('screenshots', 'statistics'))) ?
                            'class="current"><a href="project/'.$this->dbname.'"><img src="public/images/icons/places/user-desktop.png" style="float: left;padding-right: 5px;" alt="menu" />' :
-                           '><a href="project/'.$this->dbname.'">' ).i18n('Project').'</a></li>';
+                           '><a href="project/'.$this->dbname.'">' ).i18n('Project').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
+                              <ul class="submenu">
+                                '.( (!empty($this->website)) ? '<li><a href="'.$this->website.'">'.i18n('Website').'</a></li>' : '' ).'
+                                '.( ($this->views['screenshots'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/screenshots">'.i18n('Screenshots').'</a></li>' : '' ).'
+                                '.( ($this->views['statistics'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/statistics">'.i18n('Statistics').'</a></li>' : '' ).'
+                              </ul>
+                            </li>';
 
         if ($this->views['timeline'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'timeline') ?
@@ -89,13 +95,14 @@ class ProjectMenu {
                                '><a href="project/'.$this->dbname.'/download">' ).i18n('Download').'</a></li>';
 
         global $baseurl;
-        global $vh_subdomainsvn;
+        global $svn_subdomain;
+        global $svn_location;
         if ($this->views['browse'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'browse') ?
                                'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
-                                    <li><a href="'.$vh_subdomainsvn.$this->dbname.'">'.i18n('Repository').'</a></li>
+                                    <li><a href="'.$svn_subdomain.$svn_location.$this->dbname.'">'.i18n('Repository').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/browse"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';
@@ -113,14 +120,9 @@ class ProjectMenu {
                                 </li>';
 
         if ($this->views['doc'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (in_array($this->page[3], array('doc', 'screenshots'))) ?
+            $this->pagemenu .= '<li '.( ($this->page[3] == 'doc') ?
                                'class="current"><a href="project/'.$this->dbname.'/doc"><img src="public/images/icons/apps/accessories-dictionary.png" alt="menu" style="float: left;padding-right: 5px;" />' :
-                               '><a href="project/'.$this->dbname.'/doc">' ).i18n('Documentation').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-                                  <ul class="submenu">
-                                    '.( ($this->views['screenshots'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/screenshots">'.i18n('Screenshots').'</a></li>' : '' ).'
-                                    <li><a href="project/'.$this->dbname.'/doc"><strong>'.i18n('View the documentation').'</strong></a></li>
-                                  </ul>
-                                </li>';
+                               '><a href="project/'.$this->dbname.'/doc">' ).i18n('Documentation').'</a></li>';
 
         if ($this->views['news'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'news') ?
@@ -144,11 +146,6 @@ class ProjectMenu {
             $this->pagemenu .= '<li '.( ($this->page[3] == 'jabber') ?
                                'class="current"><a href="project/'.$this->dbname.'/jabber"><img src="public/images/icons/apps/im-jabber.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/jabber">' ).i18n('Chat rooms').'</a></li>';
-
-        if ($this->views['statistics'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[3] == 'statistics') ?
-                               'class="current"><a href="project/'.$this->dbname.'/statistics"><img src="public/images/icons/stock/chart/stock_chart-toggle-axes-title.png" alt="menu" style="float: left;padding-right: 5px;" />' :
-                               '><a href="project/'.$this->dbname.'/statistics">' ).i18n('Statistics').'</a></li>';
 
         $this->pagemenu .= '</ul>
         <div style="margin-bottom: 3.0em;">&nbsp;</div>';

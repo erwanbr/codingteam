@@ -200,7 +200,7 @@ class View {
             
                 if (count($screenshots) >= 1)
                 {
-                    $this->maincontent .= '<p style="clear: left;height: 10px;">&nbsp;</p>
+                    $this->maincontent .= '<p style="clear: left;height: 5px;">&nbsp;</p>
                     <h2>'.htmlspecialchars($versions[$i]['version']).'</h2>';
             
                     for ($j=0; $j<count($screenshots); $j++)

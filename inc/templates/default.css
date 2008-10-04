@@ -474,7 +474,7 @@ select .caption {
 }
 
 blockquote {
-  margin: 5px 0px 5px 20px;
+  margin: 5px 0px -5px 20px;
   padding: 5px 0px 5px 10px;
   border-left: 4px solid #99cc00;
   border-top: 1px solid #ccc;
@@ -651,7 +651,7 @@ acronym:hover {
 }
 
 #content .project-news-sum {
-  background-color: #f4f4f4;
+  background-color: #F5FFFA;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
   margin: 10px;
@@ -659,7 +659,7 @@ acronym:hover {
 }
 
 #content .project-news-sum:hover {
-  background-color: #f0f0f0;
+  background-color: #f4f4f4;
 }
 
 #content .project-news-sum h2 {

@@ -659,7 +659,7 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         else
         {
             if (!empty($jabberid))
-                $return .= '<br /><span style="color: #8e8e8e;font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, -3).'.txt"></script></span>';
+                $return .= '<br /><span style="color: #8e8e8e;font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, 2).'.txt"></script></span>';
 
             if ($details)
                 $return .= '<br /><br />'.htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname()).'

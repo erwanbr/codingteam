@@ -69,7 +69,6 @@ class News {
                 $this->allow_nl2br = $req[0]['allow_nl2br'];
                 $this->authorid = $req[0]['authorid'];
                 $this->datetime = $req[0]['datetime'];
-                $this->nbseen = $req[0]['nbseen'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -185,18 +184,6 @@ class News {
     {
         $this->updateField('datetime', $datetime);
         $this->datetime = $datetime;
-    }
-
-    function getNbseen()
-    {
-        if ($this->loaded)
-            return $this->nbseen;
-    }
-
-    function setNbseen($nbseen)
-    {
-        $this->updateField('nbseen', $nbseen);
-        $this->nbseen = $nbseen;
     }
 }
 ?>
