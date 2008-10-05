@@ -63,6 +63,7 @@ class View {
             $this->project_paypalid = htmlspecialchars($this->project->getPaypal());
             $this->project_tags = htmlspecialchars($this->project->getTags());
             $this->project_text = htmlspecialchars($this->project->getText());
+            $this->project_allow_nl2br = $this->project->getAllownl2br();
             $this->project_paypalcur = $this->project->getCurrency();
             $this->project_license = $this->project->getLicense();
             $this->project_category = $this->project->getCategory();
@@ -128,9 +129,9 @@ class View {
             $projects = getClass('projects.projects', $this->ct_db);
 
             if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
+                $this->form_allow_nl2br = TRUE;
             else
-                $allow_nl2br = FALSE;
+                $this->form_allow_nl2br = FALSE;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))
@@ -320,7 +321,7 @@ class View {
                                                 'category' => $this->form_category,
                                                 'license' => $this->form_license,
                                                 'text' => $this->form_text,
-                                                'allow_nl2br' => $allow_nl2br,
+                                                'allow_nl2br' => $this->form_allow_nl2br,
                                                 'oneline' => $this->form_oneline,
                                                 'date' => date('Y-m-d H:i:s'),
                                                 'userid' => $_SESSION['id'],
@@ -352,17 +353,13 @@ class View {
                     $this->project->setCategory($this->form_category);
                     $this->project->setLicense($this->form_license);
                     $this->project->setText($this->form_text);
-                    $this->project->setAllownl2br($allow_nl2br);
+                    $this->project->setAllownl2br($this->form_allow_nl2br);
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
 
                     deleteCacheVersion('/projects/browse');
-                    deleteCacheVersion('/projects/tags');
-                    $tagslist = explode(' ', $this->form_tags);
-                    foreach ($tagslist as $tag)
-                        deleteCacheVersion('/projects/tags/'.$tag);
-
+                    deleteCacheVersion('/projects/tags', TRUE);
                     deleteCacheVersion('/project/'.$this->form_dbname);
 
                     global $baseurl;
@@ -594,12 +591,19 @@ class View {
             $this->maincontent .= '<h3>'.i18n('Describe your project').'<span style="color: red;">&nbsp;*</span></h3>
             <p style="margin: 15px;">';
 
-            if (!empty($this->form_text))
-                $this->maincontent .= $textview->loadView(htmlspecialchars($this->form_text));
-            elseif (!empty($this->project_text))
-                $this->maincontent .= $textview->loadView($this->project_text);
+            if (isset($this->form_allow_nl2br))
+                $check = $this->form_allow_nl2br;
+            elseif (isset($this->project_allow_nl2br))
+                $check = $this->project_allow_nl2br;
             else
-                $this->maincontent .= $textview->loadView('');
+                $check = TRUE;
+
+            if (!empty($this->form_text))
+                $this->maincontent .= $textview->loadView(htmlspecialchars($this->form_text), $check);
+            elseif (!empty($this->project_text))
+                $this->maincontent .= $textview->loadView($this->project_text, $check);
+            else
+                $this->maincontent .= $textview->loadView('', $check);
  
             $this->maincontent .= '</p><p><input type="submit" class="submit" value="'.$this->title.'" /></p></form>';
 

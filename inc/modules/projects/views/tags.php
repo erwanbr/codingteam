@@ -84,7 +84,7 @@ class View {
             foreach ($tags as $key => $value)
             {
                 $size = str_replace(',', '.', ($min_size + (($value - $min_qty) * $step)));
-                $this->maincontent .= '<a href="projects/tags/'.$key.'" style="font-size: '.$size.'em;" title="'.$value.'">'.$key.'-'.$size.'</a> ';
+                $this->maincontent .= '<a href="projects/tags/'.$key.'" style="font-size: '.$size.'em;" title="'.$value.'">'.$key.'</a> ';
             }
         }
         else

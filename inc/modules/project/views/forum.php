@@ -141,6 +141,7 @@ class View {
 
                 $this->post_title = $this->project_forum->getTitle();
                 $this->post_text = $this->project_forum->getText();
+                $this->allow_nl2br = $this->project_forum->getAllownl2br();
                 $this->post_cat = $this->project_forum->getCategory();
 
                 $title = i18n('Edit a topic - Forum - %(name)s', array('name' => $this->name));
@@ -168,6 +169,7 @@ class View {
                     $this->error->displayError(i18n('Reply not found.'), 0);
 
                 $this->post_text = $answer['text'];
+                $this->allow_nl2br = (bool)$answer['allow_nl2br'];
 
                 if (!$this->ct_session->isLogged())
                     exit('Error.');
@@ -289,9 +291,9 @@ class View {
                 $this->form_error = i18n('Please write a title and a text.');
 
             if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
+                $this->form_allow_nl2br = TRUE;
             else
-                $allow_nl2br = FALSE;
+                $this->form_allow_nl2br = FALSE;
 
             if ($this->ct_session->isLogged())
             {
@@ -324,7 +326,7 @@ class View {
                 $id = $this->project_forum->addTopic($this->id, array('category' => $this->form_cat,
                                                                       'title' => $this->form_title,
                                                                       'text' => $this->form_text,
-                                                                      'allow_nl2br' => $allow_nl2br,
+                                                                      'allow_nl2br' => $this->form_allow_nl2br,
                                                                       'unregistered_nick' => $unregistered_nick,
                                                                       'registered_id' => $registered_id,
                                                                       'author_ip' => $_SESSION['ip'],
@@ -344,7 +346,7 @@ class View {
                 $this->project_forum->setTitle($this->form_title);
                 $this->project_forum->setText($this->form_text);
                 $this->project_forum->setCategory($this->form_cat);
-                $this->project_forum->setAllownl2br($allow_nl2br);
+                $this->project_forum->setAllownl2br($this->form_allow_nl2br);
 
                 deleteCacheVersion('/project/'.$this->dbname.'/forum');
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
@@ -363,9 +365,9 @@ class View {
                 $this->form_error = i18n('Please write a text.');
 
             if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
+                $this->form_allow_nl2br = TRUE;
             else
-                $allow_nl2br = FALSE;
+                $this->form_allow_nl2br = FALSE;
 
             if ($this->ct_session->isLogged())
             {
@@ -393,7 +395,6 @@ class View {
                 $registered_id = '';
             }
 
-
             if (!$this->form_error && $this->action == 'add')
             {
                 $date = date('Y-m-d H:i:s');
@@ -416,7 +417,7 @@ class View {
                     $link = '';
 
                 $id = $this->project_forum->addAnswer($this->page[5], array('text' => $this->form_text,
-                                                                            'allow_nl2br' => $allow_nl2br,
+                                                                            'allow_nl2br' => $this->form_allow_nl2br,
                                                                             'unregistered_nick' => $unregistered_nick,
                                                                             'registered_id' => $registered_id,
                                                                             'author_ip' => $_SESSION['ip'],
@@ -453,7 +454,7 @@ class View {
                     $link = '';
 
                 $this->project_forum->editAnswer($this->page[6], array('text' => $this->form_text,
-                                                                       'allow_nl2br' => $allow_nl2br
+                                                                       'allow_nl2br' => $this->form_allow_nl2br
                                                                       ));
 
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
@@ -826,8 +827,15 @@ class View {
                 else
                     $this->maincontent .= '<option value="'.$catkey.'">'.$catvalue.'</option>';
 
+            if (isset($this->form_allow_nl2br))
+                $check = $this->form_allow_nl2br;
+            elseif (isset($this->allow_nl2br))
+                $check = $this->allow_nl2br;
+            else
+                $check = TRUE;
+
             $this->maincontent .= '</select><br /><br />
-            <strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value).'</p>';
+            <strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value, $check).'</p>';
 
             if (!$this->ct_session->isLogged())
             {
@@ -873,7 +881,14 @@ class View {
             else
                 $value = '';
 
-            $this->maincontent .= '<strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value).'</p>';
+            if (isset($this->form_allow_nl2br))
+                $check = $this->form_allow_nl2br;
+            elseif (isset($this->allow_nl2br))
+                $check = $this->allow_nl2br;
+            else
+                $check = TRUE;
+
+            $this->maincontent .= '<strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value, $check).'</p>';
 
             if (!$this->ct_session->isLogged())
             {

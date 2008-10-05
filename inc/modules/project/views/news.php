@@ -89,6 +89,7 @@ class View {
                         $this->news_link = htmlspecialchars($this->project_news->getLink());
                         $this->news_title = htmlspecialchars($this->project_news->getTitle());
                         $this->news_text = htmlspecialchars($this->project_news->getText());
+                        $this->allow_nl2br = $this->project_news->getAllownl2br();
                     }
                     else
                         $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
@@ -116,10 +117,6 @@ class View {
                 $this->allow_nl2br = $this->project_news->getAllownl2br();
                 $this->news_authorid = $this->project_news->getAuthorid();
                 $this->news_datetime = $this->project_news->getDatetime();
-
-                $this->news_nbseen = $this->project_news->getNbseen();
-                $this->project_news->setNbseen($this->news_nbseen + 1);
-                $this->news_nbseen = $this->project_news->getNbseen();
             }
             else
                 $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
@@ -209,9 +206,9 @@ class View {
                     if (isset($_POST['title']) && isset($_POST['text']))
                     {
                         if (isset($_POST['allow_nl2br']))
-                            $allow_nl2br = TRUE;
+                            $this->form_allow_nl2br = TRUE;
                         else
-                            $allow_nl2br = FALSE;
+                            $this->form_allow_nl2br = FALSE;
 
                         $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                         $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
@@ -220,7 +217,7 @@ class View {
                         {
                             $this->project_news->setTitle($this->form_title);
                             $this->project_news->setText($this->form_text);
-                            $this->project_news->setAllownl2br($allow_nl2br);
+                            $this->project_news->setAllownl2br($this->form_allow_nl2br);
                         
                             $lastid = $this->project_news->getId();
                             $link = $this->news_link;
@@ -242,7 +239,7 @@ class View {
                             $lastid = $this->project_news->addNews($this->id, array('link' => $link,
                                                                                     'title' => $this->form_title,
                                                                                     'text' => $this->form_text,
-                                                                                    'allow_nl2br' => $allow_nl2br,
+                                                                                    'allow_nl2br' => $this->form_allow_nl2br,
                                                                                     'authorid' => $_SESSION['id'],
                                                                                     'datetime' => date('Y-m-d H:i:s')));
                         }
@@ -308,7 +305,14 @@ class View {
                     else
                         $value = '';
 
-                    $this->maincontent .= $textview->loadView($value).
+                    if (isset($this->form_allow_nl2br))
+                        $check = $this->form_allow_nl2br;
+                    elseif (isset($this->allow_nl2br))
+                        $check = $this->allow_nl2br;
+                    else
+                        $check = TRUE;
+
+                    $this->maincontent .= $textview->loadView($value, $check).
                     '<br /><br />
                     <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
                     </p>

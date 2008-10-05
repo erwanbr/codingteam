@@ -273,12 +273,6 @@ class View {
 
         if (isset($_POST['text']))
         {
-            if (!$this->ct_session->isLogged())
-                exit('Error.');
-
-            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
-                exit('Error.');
-
             if ($this->ct_session->isLogged())
             {
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -298,9 +292,9 @@ class View {
                 $this->form_rule = TRUE;
 
             if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
+                $this->form_allow_nl2br = TRUE;
             else
-                $allow_nl2br = FALSE;
+                $this->form_allow_nl2br = FALSE;
 
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
             $this->form_log = $this->ct_db->cleanentry($_POST['log'], TRUE);
@@ -331,17 +325,16 @@ class View {
                 $registered_id = '';
             }
 
-            if ($this->form_text != $this->page_content && !$this->form_error)
+            if (!$this->form_error)
             {
                 if (isset($_POST['previsualise']))
                     $this->form_previsualise = $this->form_text;
                 else
                 {
-
                     $this->project_doc->addPage($this->id, array('link' => $this->page_name,
                                                                  'text' => $this->form_text,
                                                                  'log' => $this->form_log,
-                                                                 'allow_nl2br' => $allow_nl2br,
+                                                                 'allow_nl2br' => $this->form_allow_nl2br,
                                                                  'is_public' => $this->form_rule,
                                                                  'datetime' => date('Y-m-d H:i:s'),
                                                                  'unregistered_nick' => $unregistered_nick,
@@ -369,10 +362,12 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
             if (!empty($this->page_content))
-                if ($this->project_doc->getAllownl2br())
-                    $allow = TRUE;
+                if (isset($this->form_allow_nl2br))
+                    $allow = $this->form_allow_nl2br;
                 else
-                    $allow = FALSE;
+                    $allow = $this->project_doc->getAllownl2br();
+            else
+                $allow = TRUE;
 
             $this->maincontent .= '<h2>Edit '.$this->page_name.'</h2>
             <form action="'.getURLbyTags($this->page).'" method="post" id="form">';
@@ -382,12 +377,7 @@ class View {
 
             if (is_string($this->form_previsualise))
             {
-                if (isset($_POST['allow_nl2br']))
-                    $allow_nl2br = TRUE;
-                else
-                    $allow_nl2br = FALSE;
-
-                $output = $textview->prepare($this->form_previsualise, $allow_nl2br, $this->dbname);
+                $output = $textview->prepare($this->form_previsualise, $this->form_allow_nl2br, $this->dbname);
                 $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$output['content'].'</div>';
             }
 

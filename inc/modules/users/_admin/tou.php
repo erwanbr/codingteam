@@ -52,9 +52,9 @@ class View {
             global $basedir;
 
             if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
+                $this->form_allow_nl2br = TRUE;
             else
-                $allow_nl2br = FALSE;
+                $this->form_allow_nl2br = FALSE;
 
             // Others variables
             $user = getUser($_SESSION['id'], $this->ct_db);
@@ -84,7 +84,7 @@ class View {
                 else
                 {
                     $texts = getClass('texts', $this->ct_db);
-                    $texts->update('tou', $this->form_title, $this->form_text, $allow_nl2br, $this->form_nickname, $this->form_date);
+                    $texts->update('tou', $this->form_title, $this->form_text, $this->form_allow_nl2br, $this->form_nickname, $this->form_date);
     
                     $this->form_finalize = i18n('<strong>%(title)s</strong> has been updated.', array('title' => $this->form_title));
                 }
@@ -102,7 +102,7 @@ class View {
         $txtval = $texts->get('tou');
 
         if (is_string($this->form_previsualise))
-            $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->prepare($this->form_previsualise).'</div>';
+            $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->prepare($this->form_previsualise, $this->form_allow_nl2br).'</div>';
 
         if (is_string($this->form_finalize))
             $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';
@@ -134,8 +134,15 @@ class View {
             $value = htmlspecialchars($txtval['text']);
         else
             $value = '';
-        
-        $this->maincontent .= $textview->loadView($value).
+
+        if (isset($this->form_allow_nl2br))
+            $check = $this->form_allow_nl2br;
+        elseif (isset($txtval['allow_nl2br']))
+            $check = $txtval['allow_nl2br'];
+        else
+            $check = TRUE;
+
+        $this->maincontent .= $textview->loadView($value, $check).
         '<br /><br />
           <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Previsualise').'" />
           <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />

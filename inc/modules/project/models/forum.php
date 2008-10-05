@@ -54,9 +54,9 @@ class Forum {
 
     function loadAnswer($postid)
     {
-        $req = $this->ct_db->select('projects_forum_answers', array('id' => $postid), 'text, registered_id', $sql);
+        $req = $this->ct_db->select('projects_forum_answers', array('id' => $postid), 'text, allow_nl2br, registered_id', $sql);
 
-        return array('text' => $req[0]['text'], 'authorid' => $req[0]['registered_id']);
+        return $req[0]; //array('text' => $req[0]['text'], 'allow_nl2br' => $req[0]['allow_nl2br'], 'authorid' => $req[0]['registered_id']);
     }
 
     function deleteAnswer($id, $postid)
