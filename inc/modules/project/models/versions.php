@@ -39,9 +39,9 @@ class Versions {
         return $this->ct_db->delete('projects_versions', array('projectid' => $projectid, 'version' => $version));
     }
 
-    function editVersion($projectid, $old, $version, $status)
+    function editVersion($projectid, $version, $status)
     {
-        return $this->ct_db->update('projects_versions', array('version' => $version, 'status' => $status), array('projectid' => $projectid, 'version' => $old));
+        return $this->ct_db->update('projects_versions', array('status' => $status), array('projectid' => $projectid, 'version' => $version));
     }
 
     function versionExist($projectid, $version)

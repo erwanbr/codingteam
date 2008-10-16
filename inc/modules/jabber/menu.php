@@ -44,11 +44,11 @@ class JabberMenu {
         if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')
             $this->pagemenu .= '<ul id="rootmenu">
             <li '.( ($this->page[2] == 'default') ?
-            'class="current"><a href="jabber/default/nbuser:desc"><img src="public/images/icons/apps/im-jabber.png" style="float: left;padding-right: 5px;" />' :
+            'class="current"><a href="jabber/default/nbuser:desc"><img src="public/images/icons/apps/im-jabber.png" alt="im" style="float: left;padding-right: 5px;" />' :
             '><a href="jabber/default/nbuser:desc">' ).i18n('Chat rooms list').'</a></li>
 
             <li '.( ($this->page[2] == 'fortunes') ?
-            'class="current"><a href="jabber/fortunes"><img src="public/images/icons/stock/image/stock_draw-callouts.png" style="float: left;padding-right: 5px;" />' :
+            'class="current"><a href="jabber/fortunes"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="draw" style="float: left;padding-right: 5px;" />' :
             '><a href="jabber/fortunes">' ).i18n('Fortunes').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
               <li><a href="jabber/fortunes">'.i18n('Latest fortunes').'</a></li>

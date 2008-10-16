@@ -22,7 +22,7 @@ class Projects {
     private $db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms, $languages, $translations,
     $category, $license, $text, $allow_nl2br, $oneline, $date, $userid, $validity, $paypal, $currency, $downloads,
-    $versions, $popularity;
+    $popularity;
 
     function __construct($db)
     {
@@ -141,7 +141,6 @@ class Projects {
                                        'mail_paypal' => $req[$i]['mail_paypal'],
                                        'cur_paypal' => $req[$i]['cur_paypal'],
                                        'downloads' => $req[$i]['downloads'],
-                                       'versions' => $req[$i]['versions'],
                                        'popularity' => $req[$i]['popularity']
                                       );
             $i++;
@@ -168,7 +167,7 @@ class Projects {
         unset($this->id, $this->name, $this->dbname, $this->website, $this->logo, $this->tags, $platforms,
               $this->languages, $this->translations, $this->category, $this->license, $this->text, $this->allow_nl2br,
               $this->oneline, $this->date, $this->userid, $this->validity, $this->paypal, $this->currency,
-              $this->downloads, $this->versions, $this->popularity);
+              $this->downloads, $this->popularity);
     }
 
     function load($project_id, $loadby='id')
@@ -201,7 +200,6 @@ class Projects {
                 $this->paypal = $req[0]['mail_paypal'];
                 $this->currency = $req[0]['cur_paypal'];
                 $this->downloads = $req[0]['downloads'];
-                $this->versions = $req[0]['versions'];
                 $this->popularity = $req[0]['popularity'];
 
                 $this->loaded = TRUE;
@@ -470,18 +468,6 @@ class Projects {
     {
         $this->updateField('downloads', $downloads);
         $this->downloads = $downloads;
-    }
-
-    function getVersions()
-    {
-        if ($this->loaded)
-            return $this->versions;
-    }
-
-    function setVersions($versions)
-    {
-        $this->updateField('versions', $versions);
-        $this->versions = $versions;
     }
 
     function getPopularity()

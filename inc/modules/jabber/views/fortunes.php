@@ -219,9 +219,9 @@ class View {
             {
                 $this->maincontent .= '<div class="fortune">
                 <div class="vote">
-                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/bad"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
+                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/bad" rel="nofollow"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
                   '.$fortune['vote'].'
-                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/good"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
+                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/good" rel="nofollow"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
                 </div>
 
                 <h1><a href="jabber/fortunes/show/'.$fortune['id'].'">'.i18n('Show this fortune').'</a></h1>
@@ -290,9 +290,9 @@ class View {
 
                 $this->maincontent .= '<div class="fortune">
                 <div class="vote">
-                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/bad"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
+                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/bad" rel="nofollow"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
                   '.$this->fortunes->getVote().'
-                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/good"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
+                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/good" rel="nofollow"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
                 </div>
 
                 <h1><a href="jabber/fortunes/show/'.$this->fortunes->getId().'">'.i18n('Permanent link').'</a></h1>

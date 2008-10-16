@@ -57,8 +57,8 @@ class DrawSVGChart {
         }
 
         // Set the width of the chart
-        if ($datas_number * 50 > 400)
-            $width = $datas_number * 50;
+        if ($datas_number * 55 > 400)
+            $width = $datas_number * 55;
         else
             $width = 400;
 
@@ -439,7 +439,7 @@ class DrawSVGChart {
         $this->xml_elements['global_g'] = $global_g;
 
         $path = $this->xml_object->createElement('path');
-        $path->setAttribute('d', 'M 38,233 h 352');
+        $path->setAttribute('d', 'M 38,233 h '.$width);
         $path->setAttribute('stroke', '#2F4F77');
         $path->setAttribute('stroke-width', '2px');
         $path->setAttribute('pointer-events', 'none');

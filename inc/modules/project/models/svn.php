@@ -220,7 +220,14 @@ class Svn {
         if ($cmd === false)
             return false;
 
-        $xml_rep = new SimpleXMLElement($cmd);
+        try
+        {
+            $xml_rep = new SimpleXMLElement($cmd);
+        }
+        catch(Exception $e)
+        {
+            exit('repository-not-available');
+        }
 
         if (!@isset($xml_rep->entry))
             return false;

@@ -69,7 +69,6 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `mail_paypal` tinytext collate utf8_bin NOT NULL,
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',
-  `versions` int(11) NOT NULL default '0',
   `popularity` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)

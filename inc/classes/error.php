@@ -38,11 +38,6 @@ class ErrorHandler
         $this->lang = $lang;
         $this->baseurl = $baseurl;
         $this->basedir = $basedir;
-        
-        if ($this->debug == 'TRUE')
-            $this->debug = TRUE;
-        else
-            $this->debug = FALSE;
     }
 
 
@@ -63,6 +58,11 @@ class ErrorHandler
         // online, we get an ugly warning, just ignore it (that's not so bad, that's
         // just a work-around: WARNING shouldn't be blocking, but our class make them so).
         if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/search/views/default.php')
+            return FALSE;
+
+        // Same work to prevent ugly errors when subversion isn't callable
+        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/project/models/svn.php' &&
+            mb_substr($error[1], 0, 125) == "SimpleXMLElement::__construct() [<a href='http://www.php.net/simplexmlelement.--construct'>simplexmlelement.--construct</a>]:")
             return FALSE;
 
         // I don't understand PDO. Sometimes it works, sometimes not. Without any good reason.

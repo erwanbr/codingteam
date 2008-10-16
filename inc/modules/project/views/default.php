@@ -305,22 +305,18 @@ class View {
                 }
                 elseif (isset($_POST['version-currentname']))
                 {
-                    $latest_version = $this->ct_db->cleanentry($_POST['version-currentname'], TRUE);
-                    $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
+                    $version = $this->ct_db->cleanentry($_POST['version-currentname'], TRUE);
                     $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
 
                     if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
                         exit('Error.');
 
-                    if (!ereg("^[0-9A-Za-z._-]+$", $version))
-                        $this->form_error = i18n('No special characters in version number!');
-
-                    if (!$this->form_error)
+                    if (!$this->form_error && $this->project_versions->versionExist($this->id, $version))
                     {
                         if (isset($_POST['delete']))
                             $this->project_versions->deleteVersion($this->id, $version);
                         else
-                            $this->project_versions->editVersion($this->id, $latest_version, $version, $status);
+                            $this->project_versions->editVersion($this->id, $version, $status);
                     }
                 }
                 elseif (isset($_POST['version']) && isset($_POST['status']))
@@ -336,10 +332,7 @@ class View {
                         $this->form_error = i18n('No special characters in version number!');
 
                     if (!$this->form_error)
-                    {
                         $this->project_versions->addVersion($projectid, $version, $status);
-                        $this->project->setVersions(count($this->project_versions->getVersions($projectid)));
-                    }
                 }
             }
 
@@ -570,9 +563,10 @@ class View {
                         $bg = $colors[$versions[$i - 1]['status']];
             
                         $this->maincontent .= '
-                        <form action="'.getURLbyTags($this->page).'" method="post"><p>
-                          <input type="hidden" name="version-currentname" value="'.($versions[$i - 1]['version']).'" />
-                          <input type="text" name="version" value="'.$versions[$i - 1]['version'].'"  maxlength="15" />
+                        <form action="'.getURLbyTags($this->page).'" method="post">
+                          <p style="width: 150px;float: left;padding-top: 8px;font-weight: bold;">'.($versions[$i - 1]['version']).'</p>
+                          <p>
+                          <input type="hidden" name="version-currentname" value="'.$versions[$i - 1]['version'].'" />
                           &nbsp;&nbsp;&nbsp;
                           <select name="status" style="width: 150px;">';
 
