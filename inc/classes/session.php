@@ -119,7 +119,10 @@ class Session
                 if ($user->getId() == $cookiea)
                 {
                     if (in_array($user->getLevel(), array('banned', 'deleted')))
+                    {
+                        $this->unsetcookie('ctcookieautoc');
                         $this->error->displayError(i18n('Banned or deleted member cannot log in.'), 0);
+                    }
                     else
                     {
                         $_SESSION['id'] = $user->getId();
