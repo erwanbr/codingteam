@@ -99,7 +99,7 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
             else
-                $this->error->displayError(i18n("The configuration file for this modules doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
 
         // Enable or disable views
@@ -152,7 +152,7 @@ class View {
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
-                $this->error->displayError(i18n("The configuration file for this modules doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
     }
 
