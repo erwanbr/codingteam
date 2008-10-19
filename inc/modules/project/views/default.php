@@ -456,12 +456,12 @@ class View {
         $this->maincontent .= '</li>
         
         <li>'.i18n('Targeted system(s): ');
-        $system_list = explode(' ', $this->targetsystem);
-        
-        if (empty($system_list[0]))
+        if (!strstr($this->targetsystem, ' '))
             $this->maincontent .= '<a href="projects/browse/system/all"><strong>'.i18n('Platform independant').'</strong></a>';
         else
         {
+            $system_list = explode(' ', $this->targetsystem);
+
             for($i=0; $i<sizeof($system_list); $i++)
                 if (!empty($system_list[$i]))
                 {
