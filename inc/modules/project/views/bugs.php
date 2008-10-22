@@ -641,7 +641,7 @@ class View {
                 <td style="padding-left: 10px;background: #f0f0f0;height: 30px;font-weight: bold;color: #505050;" colspan="4">'.i18n('Bug report #%(bugid)d', array('bugid' => $this->bugid)).'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Name:').'</td>
+                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Title:').'</td>
                 <td style="padding-left: 5px;width: 80%;color: #505050;background: #ffffff;" colspan="3"><a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.$name.'</a></td>
               </tr>
               <tr>

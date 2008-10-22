@@ -121,7 +121,7 @@ class Session
                     if (in_array($user->getLevel(), array('banned', 'deleted')))
                     {
                         $this->unsetcookie('ctcookieautoc');
-                        $this->error->displayError(i18n('Banned or deleted member cannot log in.'), 0);
+                        $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
                     }
                     else
                     {
@@ -180,7 +180,7 @@ class Session
             if ($user->getPassword() == $hash)
             {
                 if (in_array($user->getLevel(), array('banned', 'deleted')))
-                    $this->error->displayError(i18n('Banned or deleted member cannot log in.'), 0);
+                    $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
                 else
                 {
                     $_SESSION['id'] = $user->getId();

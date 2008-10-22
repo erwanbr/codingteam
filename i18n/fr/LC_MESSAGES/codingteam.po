@@ -1,8 +1,6 @@
 # French translations for CodingTeam package.
-# Copyright (C) 2008 CodingTeam
 # This file is distributed under the same license as the CodingTeam package.
-# xbright <erwan@codingteam.net>, 2008.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
@@ -343,7 +341,7 @@ msgstr "Merci de confirmer votre mot de passe."
 
 #: ../../inc/modules/users/views/register.php:116
 msgid "Nickname, passwords, mail, name and surname fields are required to proceed the account creation."
-msgstr "Les champs seudonyme, mots de passe, mail, prénom et nom sont requis pour procéder à l'enregistrement du compte."
+msgstr "Les champs pseudonyme, mots de passe, mail, prénom et nom sont requis pour procéder à l'enregistrement du compte."
 
 #: ../../inc/modules/users/views/register.php:121
 msgid "This nickname is owned by someone else."
@@ -468,7 +466,6 @@ msgstr "Informations personnelles"
 
 #: ../../inc/modules/users/views/register.php:269
 #: ../../inc/modules/users/views/edit.php:216
-#: ../../inc/modules/project/views/bugs.php:644
 #: ../../inc/modules/projects/views/add.php:386
 msgid "Name:"
 msgstr "Prénom :"
@@ -518,7 +515,7 @@ msgstr "Liste des salons"
 
 #: ../../inc/modules/jabber/views/default.php:93
 msgid "This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account."
-msgstr "Ceci est la liste de tous les salons de discussions de tous les projets hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de comte Jabber."
+msgstr "Ceci est la liste de tous les salons de discussions de tous les projets hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de compte Jabber."
 
 #: ../../inc/modules/jabber/views/default.php:102
 #: ../../inc/modules/project/views/jabber.php:157
@@ -982,7 +979,7 @@ msgstr "type changé pour %(type)s"
 
 #: ../../inc/modules/project/models/timeline.php:124
 msgid "priority changed to %(priority)s"
-msgstr "priorité changé pour %(priority)s"
+msgstr "priorité changée pour %(priority)s"
 
 #: ../../inc/modules/project/models/timeline.php:128
 msgid "status changed to %(status)s"
@@ -990,7 +987,7 @@ msgstr "statut changé pour %(status)s"
 
 #: ../../inc/modules/project/models/timeline.php:132
 msgid "version changed to %(version)s"
-msgstr "verison changé pour %(version)s"
+msgstr "version changée pour %(version)s"
 
 #: ../../inc/modules/project/models/timeline.php:140
 msgid "assign to %(nick)s"
@@ -1116,7 +1113,7 @@ msgstr "Vous n'êtes pas un admin de ce projet."
 #: ../../inc/modules/project/views/news.php:74
 #: ../../inc/modules/project/views/news.php:102
 msgid "You have to be logged."
-msgstr "Vous devez être connecté."
+msgstr "Vous devez être connectés."
 
 #: ../../inc/modules/project/views/news.php:95
 #: ../../inc/modules/project/views/news.php:122
@@ -1173,7 +1170,7 @@ msgstr "Titre de l'entrée :"
 
 #: ../../inc/modules/project/views/news.php:323
 msgid "If you really want to delete this post, click on the button below."
-msgstr "Si vous voulez vraiement supprimer cette entrée, cliquez sur le bouton ci-dessous."
+msgstr "Si vous voulez vraiment supprimer cette entrée, cliquez sur le bouton ci-dessous."
 
 #: ../../inc/modules/project/views/news.php:327
 msgid "Delete this post"
@@ -1240,7 +1237,7 @@ msgstr "Type changé pour %(type)s"
 #: ../../inc/modules/project/views/bugs.php:199
 #: ../../inc/modules/project/views/bugs.php:695
 msgid "Priority changed to %(priority)s"
-msgstr "Priorité changé pour %(priority)s"
+msgstr "Priorité changée pour %(priority)s"
 
 #: ../../inc/modules/project/views/bugs.php:202
 #: ../../inc/modules/project/views/bugs.php:698
@@ -1250,7 +1247,7 @@ msgstr "Statut changé pour %(status)s"
 #: ../../inc/modules/project/views/bugs.php:205
 #: ../../inc/modules/project/views/bugs.php:701
 msgid "Version changed to %(version)s"
-msgstr "Version changé pour %(version)s"
+msgstr "Version changée pour %(version)s"
 
 #: ../../inc/modules/project/views/bugs.php:212
 #: ../../inc/modules/project/views/bugs.php:708
@@ -1425,7 +1422,7 @@ msgstr "%(date)s - mis à jour par %(nick)s %(modifications)s"
 
 #: ../../inc/modules/project/views/bugs.php:743
 msgid "Attachements:"
-msgstr "Attachements :"
+msgstr "Pièces-jointes :"
 
 #: ../../inc/modules/project/views/bugs.php:749
 msgid "Add a file:"
@@ -1506,6 +1503,7 @@ msgstr "Cette anomalie est fermée."
 msgid "Post to this thread"
 msgstr "Écrire sur ce fil"
 
+#: ../../inc/modules/project/views/bugs.php:644
 #: ../../inc/modules/project/views/bugs.php:977
 #: ../../inc/modules/project/views/bugs.php:1016
 #: ../../inc/modules/project/views/forum.php:803
@@ -1581,7 +1579,7 @@ msgstr "Statut"
 #: ../../inc/modules/project/views/bugs.php:1233
 #: ../../inc/modules/project/views/bugs.php:1328
 msgid "Attachement"
-msgstr "Attachement"
+msgstr "Pièce-jointe"
 
 #: ../../inc/modules/project/views/bugs.php:1240
 #: ../../inc/modules/project/views/bugs.php:1335
@@ -1726,7 +1724,7 @@ msgstr "Fait"
 
 #: ../../inc/modules/project/views/roadmap.php:166
 msgid "%(done)s bug(s) on %(total)s are marked as resolved."
-msgstr "%(done)s anomalie(s) sur %(total)s sont marqués comme résolues."
+msgstr "%(done)s anomalie(s) sur %(total)s sont marquées comme résolues."
 
 #: ../../inc/modules/project/views/default.php:286
 msgid "This member was not found!"
@@ -1747,7 +1745,7 @@ msgstr "API OpenForge"
 
 #: ../../inc/modules/project/views/default.php:362
 msgid "Make a donation"
-msgstr "Faire une donation"
+msgstr "Faire un don"
 
 #: ../../inc/modules/project/views/default.php:368
 msgid "Project administrators"
@@ -1942,7 +1940,7 @@ msgstr "Ajouter une élément à la liste des tâches"
 
 #: ../../inc/modules/project/views/todo.php:270
 msgid "%(done)s task(s) on %(total)s are marked as done."
-msgstr "%(done)s tâches(s) sur %(total)s sont marquées comme faites."
+msgstr "%(done)s tâches(s) sur %(total)s sont marquées comme effectuées."
 
 #: ../../inc/modules/project/views/todo.php:282
 msgid "Add a task"
@@ -2053,7 +2051,7 @@ msgstr "Tout le monde peut éditer cette page"
 
 #: ../../inc/modules/project/views/doc.php:434
 msgid "Only projects admins can edit this page"
-msgstr "Seuelement les administrateurs du projet peuvent éditer cette page"
+msgstr "Seuls les administrateurs du projet peuvent éditer cette page"
 
 #: ../../inc/modules/project/views/doc.php:442
 #: ../../inc/modules/project/views/doc.php:544
@@ -2190,7 +2188,7 @@ msgstr "Téléchargement non trouvé."
 #: ../../inc/modules/project/views/download.php:376
 #: ../../inc/modules/project/views/download.php:435
 msgid "You cannot edit or delete a download that are not yours."
-msgstr "Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le votre."
+msgstr "Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le vôtre."
 
 #: ../../inc/modules/project/views/download.php:201
 #: ../../inc/modules/project/views/download.php:288
@@ -2261,7 +2259,7 @@ msgstr "%(n)s fichier(s) disponible(s)"
 
 #: ../../inc/modules/project/views/download.php:593
 msgid "This project has no version. You could not download it!"
-msgstr "Ce projet n'a pas de versions. Vous ne pouvez pas le télécharger !"
+msgstr "Ce projet n'a pas de version. Vous ne pouvez pas le télécharger !"
 
 #: ../../inc/modules/project/views/download.php:608
 msgid "Add a file to download"
@@ -2707,11 +2705,11 @@ msgstr "Validation"
 #: ../../inc/modules/projects/views/browse.php:94
 #: ../../inc/modules/projects/views/browse.php:104
 msgid "Bad request."
-msgstr "Mauvaise requête."
+msgstr "Requête invalide."
 
 #: ../../inc/modules/projects/views/browse.php:67
 msgid "Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets classé en <strong>%(category)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets classés en <strong>%(category)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:68
 msgid "Browsing projects filed under %(category)s"
@@ -2801,7 +2799,7 @@ msgstr "Nuage de tags"
 
 #: ../../inc/modules/projects/views/tags.php:124
 msgid "Browsing <strong>%(n)d</strong> projects found with tag <strong>%(tag)s</strong>."
-msgstr "Exploration de <strong>%(n)d</strong> projecs trouvés avec le tag <strong>%(tag)s</strong>."
+msgstr "Exploration de <strong>%(n)d</strong> projets trouvés avec le tag <strong>%(tag)s</strong>."
 
 #: ../../inc/modules/projects/views/delete.php:38
 msgid "Delete a project"
@@ -2813,7 +2811,7 @@ msgstr "Vous ne pouvez pas supprimer un projet avant votre enregistrement."
 
 #: ../../inc/modules/projects/views/delete.php:65
 msgid "You cannot delete a project that are not yours."
-msgstr "Vous ne pouvez pas supprimer un projet qui n'est pas le votre."
+msgstr "Vous ne pouvez pas supprimer un projet qui n'est pas le vôtre."
 
 #: ../../inc/modules/projects/views/delete.php:96
 msgid "%(project)s has been deleted!"
@@ -2829,7 +2827,7 @@ msgstr "Voulez-vous <strong>VRAIMENT</strong> supprimer ce projet (et toutes les
 
 #: ../../inc/modules/projects/views/delete.php:125
 msgid "If you know what you are doing, you can delete this project. This action is not cancelable."
-msgstr "Si vous savez ce que vous faites, vous pouvez supprimer ce projet. Cette action n'est pas annulable."
+msgstr "Si vous savez ce que vous faîtes, vous pouvez supprimer ce projet. Cette action n'est pas annulable."
 
 #: ../../inc/modules/projects/views/delete.php:129
 msgid ""
@@ -2839,7 +2837,7 @@ msgid ""
 msgstr ""
 "Voulez-vous vraiment suprimer ce projet ?\\n"
 "Supprimer un projet supprimera toutes les données relatives telles que les fichiers mis en ligne, le code hébergé, les pages de wiki...\\n"
-"Cette action n\\'est pas annuable, donc si vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver dans le futur, vos amis vont vous abandonner et vous serez virés de votre travail."
+"Cette action n\\'est pas annulable, donc si vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver dans le futur, vos amis vont vous abandonner et vous serez virés de votre travail."
 
 #: ../../inc/modules/projects/views/default.php:50
 msgid "Latest projects registered."
@@ -2855,7 +2853,7 @@ msgstr "Vous ne pouvez pas ajouter un projet avant votre enregistrement."
 
 #: ../../inc/modules/projects/views/add.php:53
 msgid "You cannot edit a project that are not yours."
-msgstr "Vous ne pouvez pas éditer un projet qui n'est pas le votre."
+msgstr "Vous ne pouvez pas éditer un projet qui n'est pas le vôtre."
 
 #: ../../inc/modules/projects/views/add.php:82
 #: ../../inc/modules/projects/views/add.php:382
@@ -3007,7 +3005,7 @@ msgstr "Explorer tous les projets"
 
 #: ../../inc/modules/paste/views/new.php:38
 msgid "Paste to the notepad"
-msgstr "Coller sur le bloc notes"
+msgstr "Coller sur le bloc-notes"
 
 #: ../../inc/modules/paste/views/new.php:89
 msgid "You need to choose a title, a language and you have to enter the text to paste."
@@ -3023,7 +3021,7 @@ msgstr "Vous devez choisir un titre, un pseudonyme, un langage et vous devez ent
 #: ../../inc/modules/paste/views/default.php:132
 #: ../../inc/modules/paste/menu.php:39
 msgid "Notepad"
-msgstr "Bloc notes"
+msgstr "Bloc-notes"
 
 #: ../../inc/modules/paste/views/new.php:152
 msgid "Add a new entrie"
@@ -3091,7 +3089,7 @@ msgstr "Afficher"
 
 #: ../../inc/modules/paste/views/default.php:77
 msgid "Latest pastes in the notepad."
-msgstr "Derniers collages dans le bloc note."
+msgstr "Derniers collages dans le bloc-notes."
 
 #: ../../inc/modules/paste/views/default.php:135
 msgid "Not yet."
@@ -3135,7 +3133,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:33
 msgid "Afrikaans"
-msgstr ""
+msgstr "Afrikaans"
 
 #: ../../inc/data/i18n.php:34
 msgid "Akan"
@@ -3143,7 +3141,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:35
 msgid "Amharic"
-msgstr ""
+msgstr "Amharique"
 
 #: ../../inc/data/i18n.php:36
 msgid "Aragonese"
@@ -3151,7 +3149,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:37
 msgid "Arabic"
-msgstr ""
+msgstr "Arabe"
 
 #: ../../inc/data/i18n.php:38
 msgid "Assamese"
@@ -3175,11 +3173,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:43
 msgid "Byelorussian"
-msgstr ""
+msgstr "Biélorusse"
 
 #: ../../inc/data/i18n.php:44
 msgid "Bulgarian"
-msgstr ""
+msgstr "Bulgare"
 
 #: ../../inc/data/i18n.php:45
 msgid "Bihari"
@@ -3195,23 +3193,23 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:48
 msgid "Bengali"
-msgstr ""
+msgstr "Bengalî"
 
 #: ../../inc/data/i18n.php:49
 msgid "Tibetan"
-msgstr ""
+msgstr "Tibétain"
 
 #: ../../inc/data/i18n.php:50
 msgid "Breton"
-msgstr ""
+msgstr "Breton"
 
 #: ../../inc/data/i18n.php:51
 msgid "Bosnian"
-msgstr ""
+msgstr "Bosniaque"
 
 #: ../../inc/data/i18n.php:52
 msgid "Catalan"
-msgstr ""
+msgstr "Catalan"
 
 #: ../../inc/data/i18n.php:53
 msgid "Chechen"
@@ -3231,7 +3229,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:57
 msgid "Czech"
-msgstr ""
+msgstr "Tchèque"
 
 #: ../../inc/data/i18n.php:58
 msgid "Churc"
@@ -3243,15 +3241,15 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:60
 msgid "Welsh"
-msgstr ""
+msgstr "Gallois"
 
 #: ../../inc/data/i18n.php:61
 msgid "Danish"
-msgstr ""
+msgstr "Danois"
 
 #: ../../inc/data/i18n.php:62
 msgid "German"
-msgstr ""
+msgstr "Allemand"
 
 #: ../../inc/data/i18n.php:63
 msgid "Divehi"
@@ -3267,31 +3265,31 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:66
 msgid "Greek"
-msgstr ""
+msgstr "Grec"
 
 #: ../../inc/data/i18n.php:67
 msgid "English"
-msgstr ""
+msgstr "Anglais"
 
 #: ../../inc/data/i18n.php:68
 msgid "Esperanto"
-msgstr ""
+msgstr "Esperanto"
 
 #: ../../inc/data/i18n.php:69
 msgid "Spanish"
-msgstr ""
+msgstr "Espagnol"
 
 #: ../../inc/data/i18n.php:70
 msgid "Estonian"
-msgstr ""
+msgstr "Estonien"
 
 #: ../../inc/data/i18n.php:71
 msgid "Basque"
-msgstr ""
+msgstr "Basque"
 
 #: ../../inc/data/i18n.php:72
 msgid "Persian"
-msgstr ""
+msgstr "Persan"
 
 #: ../../inc/data/i18n.php:73
 msgid "Fulah"
@@ -3299,7 +3297,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:74
 msgid "Finnish"
-msgstr ""
+msgstr "Finnois"
 
 #: ../../inc/data/i18n.php:75
 msgid "Fijian"
@@ -3307,7 +3305,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:76
 msgid "Faroese"
-msgstr ""
+msgstr "Féringien"
 
 #: ../../inc/data/i18n.php:77
 msgid "French"
@@ -3319,7 +3317,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:79
 msgid "Irish"
-msgstr ""
+msgstr "Irlandais"
 
 #: ../../inc/data/i18n.php:80
 msgid "Scots"
@@ -3327,7 +3325,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:81
 msgid "Galician"
-msgstr ""
+msgstr "Galicien"
 
 #: ../../inc/data/i18n.php:82
 msgid "Guarani"
@@ -3335,23 +3333,23 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:83
 msgid "Gujarati"
-msgstr ""
+msgstr "Gujarâtî"
 
 #: ../../inc/data/i18n.php:84
 msgid "Manx"
-msgstr ""
+msgstr "Mannois"
 
 #: ../../inc/data/i18n.php:85
 msgid "Hausa"
-msgstr ""
+msgstr "Haoussa"
 
 #: ../../inc/data/i18n.php:86
-msgid "Hebre"
-msgstr ""
+msgid "Hebrew"
+msgstr "Hébreu"
 
 #: ../../inc/data/i18n.php:87
 msgid "Hindi"
-msgstr ""
+msgstr "Hindî"
 
 #: ../../inc/data/i18n.php:88
 msgid "Hir"
@@ -3359,7 +3357,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:89
 msgid "Croatian"
-msgstr ""
+msgstr "Croate"
 
 #: ../../inc/data/i18n.php:90
 msgid "Haitian"
@@ -3367,11 +3365,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:91
 msgid "Hungarian"
-msgstr ""
+msgstr "Hongrois"
 
 #: ../../inc/data/i18n.php:92
 msgid "Armenian"
-msgstr ""
+msgstr "Arménien"
 
 #: ../../inc/data/i18n.php:93
 msgid "Herero"
@@ -3383,7 +3381,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:95
 msgid "Indonesia"
-msgstr ""
+msgstr "Indonésien"
 
 #: ../../inc/data/i18n.php:96
 msgid "Interlingue"
@@ -3391,7 +3389,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:97
 msgid "Igbo"
-msgstr ""
+msgstr "Igbo"
 
 #: ../../inc/data/i18n.php:98
 msgid "Sichua"
@@ -3407,11 +3405,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:101
 msgid "Icelandic"
-msgstr ""
+msgstr "Islandais"
 
 #: ../../inc/data/i18n.php:102
 msgid "Italian"
-msgstr ""
+msgstr "Italien"
 
 #: ../../inc/data/i18n.php:103
 msgid "Inuktitut"
@@ -3419,19 +3417,19 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:104
 msgid "Japanese"
-msgstr ""
+msgstr "Japonais"
 
 #: ../../inc/data/i18n.php:105
 msgid "Javanese"
-msgstr ""
+msgstr "Javanais"
 
 #: ../../inc/data/i18n.php:106
 msgid "Georgian"
-msgstr ""
+msgstr "Géorgien"
 
 #: ../../inc/data/i18n.php:107
 msgid "Kongo"
-msgstr ""
+msgstr "Kikongo"
 
 #: ../../inc/data/i18n.php:108
 msgid "Kikuyu"
@@ -3443,7 +3441,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:110
 msgid "Kazakh"
-msgstr ""
+msgstr "Kazakh"
 
 #: ../../inc/data/i18n.php:111
 msgid "Kalaallisut"
@@ -3451,15 +3449,15 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:112
 msgid "Khmer"
-msgstr ""
+msgstr "Khmer"
 
 #: ../../inc/data/i18n.php:113
 msgid "Kannada"
-msgstr ""
+msgstr "Kannara"
 
 #: ../../inc/data/i18n.php:114
 msgid "Korean"
-msgstr ""
+msgstr "Coréen"
 
 #: ../../inc/data/i18n.php:115
 msgid "Kanuri"
@@ -3471,7 +3469,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:117
 msgid "Kurdish"
-msgstr ""
+msgstr "Kurde"
 
 #: ../../inc/data/i18n.php:118
 msgid "Komi"
@@ -3487,7 +3485,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:121
 msgid "Latin"
-msgstr ""
+msgstr "Latin"
 
 #: ../../inc/data/i18n.php:122
 msgid "Letzeburgesch"
@@ -3507,11 +3505,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:126
 msgid "Lao"
-msgstr ""
+msgstr "Lao"
 
 #: ../../inc/data/i18n.php:127
 msgid "Lithuanian"
-msgstr ""
+msgstr "Lituanien"
 
 #: ../../inc/data/i18n.php:128
 msgid "Luba-Katanga"
@@ -3519,11 +3517,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:129
 msgid "Latvian"
-msgstr ""
+msgstr "Letton"
 
 #: ../../inc/data/i18n.php:130
 msgid "Malagasy"
-msgstr ""
+msgstr "Malgache"
 
 #: ../../inc/data/i18n.php:131
 msgid "Marshallese"
@@ -3535,15 +3533,15 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:133
 msgid "Macedonian"
-msgstr ""
+msgstr "Macédonien"
 
 #: ../../inc/data/i18n.php:134
 msgid "Malayalam"
-msgstr ""
+msgstr "Malayalam"
 
 #: ../../inc/data/i18n.php:135
 msgid "Mongolian"
-msgstr ""
+msgstr "Mongol"
 
 #: ../../inc/data/i18n.php:136
 msgid "Moldavian"
@@ -3551,7 +3549,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:137
 msgid "Marathi"
-msgstr ""
+msgstr "Marâthî"
 
 #: ../../inc/data/i18n.php:138
 msgid "Malay"
@@ -3559,7 +3557,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:139
 msgid "Maltese"
-msgstr ""
+msgstr "Maltais"
 
 #: ../../inc/data/i18n.php:140
 msgid "Burmese"
@@ -3581,7 +3579,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:144
 msgid "Nepali"
-msgstr ""
+msgstr "Népalais"
 
 #: ../../inc/data/i18n.php:145
 msgid "Ndonga"
@@ -3589,11 +3587,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:146
 msgid "Dutch"
-msgstr ""
+msgstr "Néerlandais"
 
 #: ../../inc/data/i18n.php:148
 msgid "Norwegian"
-msgstr ""
+msgstr "Norvégien"
 
 #: ../../inc/data/i18n.php:150
 msgid "Navajo"
@@ -3617,7 +3615,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:155
 msgid "Oriya"
-msgstr ""
+msgstr "Oriya"
 
 #: ../../inc/data/i18n.php:156
 msgid "Ossetian"
@@ -3625,7 +3623,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:157
 msgid "Panjabi"
-msgstr ""
+msgstr "Panjâbî"
 
 #: ../../inc/data/i18n.php:158
 msgid "Pali"
@@ -3633,19 +3631,19 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:159
 msgid "Polish"
-msgstr ""
+msgstr "Polonais"
 
 #: ../../inc/data/i18n.php:160
 msgid "Pashto"
-msgstr ""
+msgstr "Pachto"
 
 #: ../../inc/data/i18n.php:161
 msgid "Portuguese"
-msgstr ""
+msgstr "Portugais"
 
 #: ../../inc/data/i18n.php:162
 msgid "Quechua"
-msgstr ""
+msgstr "Quechua"
 
 #: ../../inc/data/i18n.php:163
 msgid "Rhaeto-Romance"
@@ -3657,11 +3655,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:165
 msgid "Romanian"
-msgstr ""
+msgstr "Roumain"
 
 #: ../../inc/data/i18n.php:166
 msgid "Russian"
-msgstr ""
+msgstr "Russe"
 
 #: ../../inc/data/i18n.php:167
 msgid "Kinyarwanda"
@@ -3689,15 +3687,15 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:173
 msgid "Sinhala"
-msgstr ""
+msgstr "Cingalais"
 
 #: ../../inc/data/i18n.php:174
 msgid "Slovak"
-msgstr ""
+msgstr "Slovaque"
 
 #: ../../inc/data/i18n.php:175
 msgid "Slovenian"
-msgstr ""
+msgstr "Slovène"
 
 #: ../../inc/data/i18n.php:176
 msgid "Samoan"
@@ -3709,15 +3707,15 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:178
 msgid "Somali"
-msgstr ""
+msgstr "Somali"
 
 #: ../../inc/data/i18n.php:179
 msgid "Albanian"
-msgstr ""
+msgstr "Albanais"
 
 #: ../../inc/data/i18n.php:180
 msgid "Serbian"
-msgstr ""
+msgstr "Serbe"
 
 #: ../../inc/data/i18n.php:181
 msgid "Swati"
@@ -3729,23 +3727,23 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:183
 msgid "Sundanese"
-msgstr ""
+msgstr "Sundanais"
 
 #: ../../inc/data/i18n.php:184
 msgid "Swedish"
-msgstr ""
+msgstr "Suédois"
 
 #: ../../inc/data/i18n.php:185
 msgid "Swahili"
-msgstr ""
+msgstr "Swahili"
 
 #: ../../inc/data/i18n.php:186
 msgid "Tamil"
-msgstr ""
+msgstr "Tamoul"
 
 #: ../../inc/data/i18n.php:187
 msgid "Telugu"
-msgstr ""
+msgstr "Télougou"
 
 #: ../../inc/data/i18n.php:188
 msgid "Tajik"
@@ -3753,7 +3751,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:189
 msgid "Thai"
-msgstr ""
+msgstr "Thaï"
 
 #: ../../inc/data/i18n.php:190
 msgid "Tigrinya"
@@ -3761,11 +3759,11 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:191
 msgid "Turkmen"
-msgstr ""
+msgstr "Turkmène"
 
 #: ../../inc/data/i18n.php:192
 msgid "Tagalog"
-msgstr ""
+msgstr "Tagalog"
 
 #: ../../inc/data/i18n.php:193
 msgid "Tswana"
@@ -3777,7 +3775,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:195
 msgid "Turkish"
-msgstr ""
+msgstr "Turc"
 
 #: ../../inc/data/i18n.php:196
 msgid "Tsonga"
@@ -3797,19 +3795,19 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:200
 msgid "Uighur"
-msgstr ""
+msgstr "Ouïghour"
 
 #: ../../inc/data/i18n.php:201
 msgid "Ukrainian"
-msgstr ""
+msgstr "Ukrainien"
 
 #: ../../inc/data/i18n.php:202
 msgid "Urdu"
-msgstr ""
+msgstr "Ourdou"
 
 #: ../../inc/data/i18n.php:203
 msgid "Uzbek"
-msgstr ""
+msgstr "Ouzbek"
 
 #: ../../inc/data/i18n.php:204
 msgid "Venda"
@@ -3817,7 +3815,7 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:205
 msgid "Vietnamese"
-msgstr ""
+msgstr "Vietnamien"
 
 #: ../../inc/data/i18n.php:206
 msgid "Volapük"
@@ -3829,31 +3827,31 @@ msgstr ""
 
 #: ../../inc/data/i18n.php:208
 msgid "Wolof"
-msgstr ""
+msgstr "Wolof"
 
 #: ../../inc/data/i18n.php:209
 msgid "Xhosa"
-msgstr ""
+msgstr "Xhosa"
 
 #: ../../inc/data/i18n.php:210
-msgid "Yiddis"
-msgstr ""
+msgid "Yiddish"
+msgstr "Yiddish"
 
 #: ../../inc/data/i18n.php:211
 msgid "Yoruba"
-msgstr ""
+msgstr "Yoruba"
 
 #: ../../inc/data/i18n.php:212
 msgid "Zhuang"
-msgstr ""
+msgstr "Zhuang"
 
 #: ../../inc/data/i18n.php:213
 msgid "Chinese"
-msgstr ""
+msgstr "Chinois"
 
 #: ../../inc/data/i18n.php:214
 msgid "Zulu"
-msgstr ""
+msgstr "Zoulou"
 
 #: ../../inc/data/categories.php:28
 msgid "Calculation"
@@ -3913,7 +3911,7 @@ msgstr "Tir à la première personne"
 
 #: ../../inc/data/categories.php:45
 msgid "Multi-User Dungeons"
-msgstr ""
+msgstr "Donjons multijoueurs"
 
 #: ../../inc/data/categories.php:46
 msgid "Real time strategy"
@@ -3921,7 +3919,7 @@ msgstr "Stratégie en temps réel"
 
 #: ../../inc/data/categories.php:47
 msgid "Role-Playing"
-msgstr "Rôle"
+msgstr "Jeu de rôle"
 
 #: ../../inc/data/categories.php:49
 msgid "Hardware"
@@ -4194,7 +4192,7 @@ msgstr "Insérer le code spécifié :"
 
 #: ../../inc/classes/textview.php:74
 msgid "Allow automatic line breaks"
-msgstr "Autoriser les retours à la ligne automatiques"
+msgstr "Autoriser les retours automatiques à la ligne"
 
 #: ../../inc/classes/textview.php:76
 msgid "Need help?"
@@ -4212,7 +4210,7 @@ msgstr "Pas assez de valeurs pour procéder !"
 
 #: ../../inc/classes/session.php:124
 #: ../../inc/classes/session.php:183
-msgid "Banned or deleted member cannot log in."
+msgid "Banned or deleted members cannot log in."
 msgstr "Les membres bannis ou supprimés ne peuvent se connecter."
 
 #: ../../inc/classes/session.php:199
@@ -4246,4 +4244,3 @@ msgstr "Contacter cet utilisateur par Jabber"
 #: ../../inc/globalFunctions.php:678
 msgid "View the website of the user"
 msgstr "Voir le site web de cet utilisateur"
-
