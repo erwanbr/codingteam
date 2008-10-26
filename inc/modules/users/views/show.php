@@ -154,66 +154,69 @@ class View {
 
                             $classprj->load($id);
 
-                            $name = htmlspecialchars($classprj->getName());
-                            $dbname = htmlspecialchars($classprj->getDbname());
-                            $logo = htmlspecialchars($classprj->getLogo());
-                            $text = htmlspecialchars($classprj->getOneline());
-                            $website = htmlspecialchars($classprj->getWebsite());
-                            $date = explode(' ', $classprj->getDate());
-                            $popularity = $classprj->getPopularity();
-                            $downloads = $classprj->getDownloads();
-                            $category = $classprj->getCategory();
-
-                            $file = 'public/upload/projects/'.$dbname.'/'.$logo;
-        
-                            if ($logo == '!none!')
-                                $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                            elseif (file_exists($basedir.'/'.$file))
-                                $logourl = 'project/'.$dbname.'/upload/'.$logo;
-                            else
-                                $logourl = $logo;
-
-                            $this->maincontent .= '<tr>
-                            <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
-
-                            <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
-                            <td style="background: #f0f0f0;" class="center">'.i18nDate($date[0], $this->lang).'</td>
-                            <td style="background: #f0f0f0;" class="center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
-                            <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
-                            </tr>
-                            <tr>
-                            <td colspan="3">
-                             '.$text.'&nbsp;
-                            </td>
-                            <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
-                            $this->maincontent .= '</tr>
-                            <tr>
-                            <td colspan="4">
-                            <ul><li>'.i18n('Filed in: ');
-                            $catarray = explode('-', $category);
-                            for ($j=0; $j<count($catarray); $j++)
+                            if ($classprj->getValidity())
                             {
-                                if ($j == 0)
-                                    $cat = $catarray[$j];
+                                $name = htmlspecialchars($classprj->getName());
+                                $dbname = htmlspecialchars($classprj->getDbname());
+                                $logo = htmlspecialchars($classprj->getLogo());
+                                $text = htmlspecialchars($classprj->getOneline());
+                                $website = htmlspecialchars($classprj->getWebsite());
+                                $date = explode(' ', $classprj->getDate());
+                                $popularity = $classprj->getPopularity();
+                                $downloads = $classprj->getDownloads();
+                                $category = $classprj->getCategory();
+
+                                $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+        
+                                if ($logo == '!none!')
+                                    $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                                elseif (file_exists($basedir.'/'.$file))
+                                    $logourl = 'project/'.$dbname.'/upload/'.$logo;
                                 else
-                                    $cat = $catarray[0].'-'.$catarray[$j];
+                                    $logourl = $logo;
 
-                                $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-                                if ($category == $catarray[0].'-'.$catarray[$j + 1])
-                                    $this->maincontent .= ' » ';
+                                $this->maincontent .= '<tr>
+                                <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+
+                                <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
+                                <td style="background: #f0f0f0;" class="center">'.i18nDate($date[0], $this->lang).'</td>
+                                <td style="background: #f0f0f0;" class="center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
+                                <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
+                                </tr>
+                                <tr>
+                                <td colspan="3">
+                                 '.$text.'&nbsp;
+                                </td>
+                                <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
+                                $this->maincontent .= '</tr>
+                                <tr>
+                                <td colspan="4">
+                                <ul><li>'.i18n('Filed in: ');
+                                $catarray = explode('-', $category);
+                                for ($j=0; $j<count($catarray); $j++)
+                                {
+                                    if ($j == 0)
+                                        $cat = $catarray[$j];
+                                    else
+                                        $cat = $catarray[0].'-'.$catarray[$j];
+
+                                    $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
+                                    if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                                        $this->maincontent .= ' » ';
+                                }
+                                $this->maincontent .= '</li></ul></td>';
+
+                                if (!empty($website))
+                                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
+                                else
+                                    $this->maincontent .= '<td>&nbsp;</td>';
+
+                                $this->maincontent .= '</tr>
+                                <tr><td style="height: 15px;">&nbsp;</td></tr>';
                             }
-                            $this->maincontent .= '</li></ul></td>';
 
-                            if (!empty($website))
-                                $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
-                            else
-                                $this->maincontent .= '<td>&nbsp;</td>';
-
-                            $this->maincontent .= '</tr>
-                            <tr><td style="height: 15px;">&nbsp;</td></tr>';
-
-                                $classprj->unload();
-                    }
+                            $classprj->unload();
+                        }
                 }
 
                 $this->maincontent .= '

@@ -1,11 +1,10 @@
 # French translations for CodingTeam package.
 # This file is distributed under the same license as the CodingTeam package.
-
 msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-10-19 16:22+0400\n"
+"POT-Creation-Date: 2008-10-26 19:35+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -54,8 +53,12 @@ msgid "Banned"
 msgstr "Bannis"
 
 #: ../../inc/modules/users/_admin/manage.php:190
-msgid "You are about deleting an user. This action is unrecoverable and the profile will be deleted."
-msgstr "Vous êtes en train de supprimer un utilisateur. Cette action est irrémédiable et le profil sera supprimé."
+msgid ""
+"You are about deleting an user. This action is unrecoverable and the profile "
+"will be deleted."
+msgstr ""
+"Vous êtes en train de supprimer un utilisateur. Cette action est "
+"irrémédiable et le profil sera supprimé."
 
 #: ../../inc/modules/users/_admin/manage.php:190
 msgid "Deleted"
@@ -73,8 +76,7 @@ msgstr "Utilisateurs"
 
 #: ../../inc/modules/users/_admin/menu.php:40
 #: ../../inc/modules/users/_admin/tou.php:126
-#: ../../inc/modules/index/views/tou.php:38
-#: ../../inc/classes/template.php:641
+#: ../../inc/modules/index/views/tou.php:38 ../../inc/classes/template.php:641
 msgid "Terms of Use"
 msgstr "Conditions d'Utilisations"
 
@@ -216,8 +218,7 @@ msgid "Filed in: "
 msgstr "Catégorisé dans : "
 
 #: ../../inc/modules/users/views/show.php:208
-#: ../../inc/modules/project/menu.php:71
-#: ../../inc/modules/project/menu.php:81
+#: ../../inc/modules/project/menu.php:71 ../../inc/modules/project/menu.php:81
 #: ../../inc/modules/projects/_admin/validate.php:92
 #: ../../inc/modules/projects/views/browse.php:390
 #: ../../inc/modules/projects/views/tags.php:305
@@ -235,14 +236,17 @@ msgstr "Récupérer le mot de passe"
 
 #: ../../inc/modules/users/views/password.php:46
 msgid "You cannot recover your password when you are logged."
-msgstr "Vous ne pouvez pas retrouver votre mot de passe lorsque vous êtes connectés."
+msgstr ""
+"Vous ne pouvez pas retrouver votre mot de passe lorsque vous êtes connectés."
 
 #: ../../inc/modules/users/views/password.php:71
 msgid ""
-"This is your personnal key (42 characters) for the second step of password recovering:\n"
+"This is your personnal key (42 characters) for the second step of password "
+"recovering:\n"
 "%(key)s"
 msgstr ""
-"Ceci est votre clef personnelle (42 caractères) pour la deuxième étape de la récupération de mot de passe :\n"
+"Ceci est votre clef personnelle (42 caractères) pour la deuxième étape de la "
+"récupération de mot de passe :\n"
 "%(key)s"
 
 #: ../../inc/modules/users/views/password.php:72
@@ -269,44 +273,50 @@ msgstr "La longueur de la clef est mauvaise !"
 msgid "Please confirm your password!"
 msgstr "Merci de confirmer votre mot de passe !"
 
-#: ../../inc/modules/users/views/password.php:130
+#: ../../inc/modules/users/views/password.php:135
 msgid "No user found with this key."
 msgstr "Aucun utilisateur trouvé avec cette clef."
 
-#: ../../inc/modules/users/views/password.php:143
+#: ../../inc/modules/users/views/password.php:148
 msgid "Step 1: Verify your email"
 msgstr "Étape 1 : Vérifier votre email"
 
-#: ../../inc/modules/users/views/password.php:144
-msgid "Write the email adress of your account. You will soon receive a key for the step 2."
-msgstr "Écrivez l'adresse email de votre compte. Vous recevrez bientôt une clef pour l'étape 2."
+#: ../../inc/modules/users/views/password.php:149
+msgid ""
+"Write the email adress of your account. You will soon receive a key for the "
+"step 2."
+msgstr ""
+"Écrivez l'adresse email de votre compte. Vous recevrez bientôt une clef pour "
+"l'étape 2."
 
-#: ../../inc/modules/users/views/password.php:146
+#: ../../inc/modules/users/views/password.php:151
 msgid "Email: "
 msgstr "Email : "
 
-#: ../../inc/modules/users/views/password.php:147
-#: ../../inc/modules/users/views/password.php:158
+#: ../../inc/modules/users/views/password.php:152
+#: ../../inc/modules/users/views/password.php:163
 msgid "Go!"
 msgstr "Lancer !"
 
-#: ../../inc/modules/users/views/password.php:151
+#: ../../inc/modules/users/views/password.php:156
 msgid "Step 2: Create a new password"
 msgstr "Étape 2 : Créer un nouveau mot de passe"
 
-#: ../../inc/modules/users/views/password.php:152
+#: ../../inc/modules/users/views/password.php:157
 msgid "Write the key you just receive by mail and set your new password."
-msgstr "Écrivez la clef que vous venez de recevoir par mail et sélectionnez votre nouveau mot de passe."
+msgstr ""
+"Écrivez la clef que vous venez de recevoir par mail et sélectionnez votre "
+"nouveau mot de passe."
 
-#: ../../inc/modules/users/views/password.php:154
+#: ../../inc/modules/users/views/password.php:159
 msgid "Key: "
 msgstr "Clef : "
 
-#: ../../inc/modules/users/views/password.php:155
+#: ../../inc/modules/users/views/password.php:160
 msgid "New password: "
 msgstr "Nouveau mot de passe : "
 
-#: ../../inc/modules/users/views/password.php:156
+#: ../../inc/modules/users/views/password.php:161
 msgid "Password confirm: "
 msgstr "Confirmation du mot de passe : "
 
@@ -316,7 +326,9 @@ msgstr "Enregistrer un compte"
 
 #: ../../inc/modules/users/views/register.php:46
 msgid "You cannot register a new account as a registered user."
-msgstr "Vous ne pouvez pas enregistrer un nouveau compte en tant qu'utilisateur enregistré."
+msgstr ""
+"Vous ne pouvez pas enregistrer un nouveau compte en tant qu'utilisateur "
+"enregistré."
 
 #: ../../inc/modules/users/views/register.php:51
 msgid "Users registration has been temporarily disabled."
@@ -332,16 +344,24 @@ msgid "Please verify the captcha."
 msgstr "Merci de vérifier le captcha."
 
 #: ../../inc/modules/users/views/register.php:107
-msgid "No special characters in nickname (Authorized characters are 0-9, A-Z and a-z, - and _)."
-msgstr "Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont 0-9, A-Z et a-z, - et _)."
+msgid ""
+"No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
+"z, - and _)."
+msgstr ""
+"Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont "
+"0-9, A-Z et a-z, - et _)."
 
 #: ../../inc/modules/users/views/register.php:111
 msgid "Please confirm your password."
 msgstr "Merci de confirmer votre mot de passe."
 
 #: ../../inc/modules/users/views/register.php:116
-msgid "Nickname, passwords, mail, name and surname fields are required to proceed the account creation."
-msgstr "Les champs pseudonyme, mots de passe, mail, prénom et nom sont requis pour procéder à l'enregistrement du compte."
+msgid ""
+"Nickname, passwords, mail, name and surname fields are required to proceed "
+"the account creation."
+msgstr ""
+"Les champs pseudonyme, mots de passe, mail, prénom et nom sont requis pour "
+"procéder à l'enregistrement du compte."
 
 #: ../../inc/modules/users/views/register.php:121
 msgid "This nickname is owned by someone else."
@@ -380,7 +400,7 @@ msgstr "Type de fichier non acceptable."
 msgid "Error when trying to upload file."
 msgstr "Erreur lors de la tentative de mise en ligne du fichier."
 
-#: ../../inc/modules/users/views/register.php:212
+#: ../../inc/modules/users/views/register.php:216
 #: ../../inc/modules/jabber/views/fortunes.php:337
 #: ../../inc/modules/project/views/doc.php:405
 #: ../../inc/modules/project/views/forum.php:845
@@ -389,59 +409,62 @@ msgstr "Erreur lors de la tentative de mise en ligne du fichier."
 msgid "Captcha security:"
 msgstr "Sécurité par captcha :"
 
-#: ../../inc/modules/users/views/register.php:213
+#: ../../inc/modules/users/views/register.php:217
 #: ../../inc/modules/jabber/views/fortunes.php:338
 #: ../../inc/modules/project/views/doc.php:406
 #: ../../inc/modules/project/views/forum.php:846
 #: ../../inc/modules/project/views/forum.php:899
 #: ../../inc/modules/paste/views/new.php:223
-msgid "In order to check you are not a robot, please answer to that simple question:"
-msgstr "Dans le but de vérifier que vous n'êtes pas un robot, merci de répondre à cette simple question :"
+msgid ""
+"In order to check you are not a robot, please answer to that simple question:"
+msgstr ""
+"Dans le but de vérifier que vous n'êtes pas un robot, merci de répondre à "
+"cette simple question :"
 
-#: ../../inc/modules/users/views/register.php:224
+#: ../../inc/modules/users/views/register.php:228
 msgid "Last modification:"
 msgstr "Dernière modification :"
 
-#: ../../inc/modules/users/views/register.php:226
+#: ../../inc/modules/users/views/register.php:230
 msgid "» I read and I accept this Term of use."
 msgstr "» J'ai lu et j'accepte ces Conditions d'utilisation."
 
-#: ../../inc/modules/users/views/register.php:231
+#: ../../inc/modules/users/views/register.php:235
 #: ../../inc/modules/users/views/edit.php:181
 msgid "Avatar"
 msgstr "Avatar"
 
-#: ../../inc/modules/users/views/register.php:233
+#: ../../inc/modules/users/views/register.php:237
 #: ../../inc/modules/users/views/edit.php:183
 msgid "Register to %(jid)s."
 msgstr "Enregistrez-vous à %(jid)s."
 
-#: ../../inc/modules/users/views/register.php:241
+#: ../../inc/modules/users/views/register.php:245
 #: ../../inc/modules/users/views/edit.php:192
 msgid "Contact information"
 msgstr "Informations de contact"
 
-#: ../../inc/modules/users/views/register.php:242
+#: ../../inc/modules/users/views/register.php:246
 #: ../../inc/modules/users/views/edit.php:193
 msgid "Mail:"
 msgstr "Mail :"
 
-#: ../../inc/modules/users/views/register.php:247
+#: ../../inc/modules/users/views/register.php:251
 #: ../../inc/modules/users/views/edit.php:200
 msgid "Jabber ID:"
 msgstr "Jabber ID :"
 
-#: ../../inc/modules/users/views/register.php:252
+#: ../../inc/modules/users/views/register.php:256
 #: ../../inc/modules/users/views/edit.php:207
 #: ../../inc/modules/projects/views/add.php:407
 msgid "Website:"
 msgstr "Site web :"
 
-#: ../../inc/modules/users/views/register.php:258
+#: ../../inc/modules/users/views/register.php:262
 msgid "Account information"
 msgstr "Informations sur le compte"
 
-#: ../../inc/modules/users/views/register.php:258
+#: ../../inc/modules/users/views/register.php:262
 #: ../../inc/modules/jabber/views/fortunes.php:342
 #: ../../inc/modules/project/views/doc.php:410
 #: ../../inc/modules/project/views/jabber.php:135
@@ -451,36 +474,35 @@ msgstr "Informations sur le compte"
 msgid "Nickname:"
 msgstr "Pseudonyme :"
 
-#: ../../inc/modules/users/views/register.php:263
+#: ../../inc/modules/users/views/register.php:267
 msgid "Password:"
 msgstr "Mot de passe :"
 
-#: ../../inc/modules/users/views/register.php:265
+#: ../../inc/modules/users/views/register.php:269
 msgid "Retype your password:"
 msgstr "Retappez votre mot de passe :"
 
-#: ../../inc/modules/users/views/register.php:268
+#: ../../inc/modules/users/views/register.php:272
 #: ../../inc/modules/users/views/edit.php:215
 msgid "Personnal information"
 msgstr "Informations personnelles"
 
-#: ../../inc/modules/users/views/register.php:269
+#: ../../inc/modules/users/views/register.php:273
 #: ../../inc/modules/users/views/edit.php:216
-#: ../../inc/modules/projects/views/add.php:386
 msgid "Name:"
 msgstr "Prénom :"
 
-#: ../../inc/modules/users/views/register.php:274
+#: ../../inc/modules/users/views/register.php:278
 #: ../../inc/modules/users/views/edit.php:223
 msgid "Surname:"
 msgstr "Nom :"
 
-#: ../../inc/modules/users/views/register.php:279
+#: ../../inc/modules/users/views/register.php:283
 #: ../../inc/modules/users/views/edit.php:230
 msgid "Prefered language:"
 msgstr "Langue préférée :"
 
-#: ../../inc/modules/users/views/register.php:291
+#: ../../inc/modules/users/views/register.php:295
 msgid "Register a new account"
 msgstr "Enregistrer un nouveau compte"
 
@@ -497,8 +519,12 @@ msgid "This is not your account!"
 msgstr "Ce n'est pas votre compte !"
 
 #: ../../inc/modules/users/views/edit.php:94
-msgid "Mail, name and surname fields are required to proceed the account modification."
-msgstr "Les champs mail, prénom et nom sont requis pour procéder à la modification du compte."
+msgid ""
+"Mail, name and surname fields are required to proceed the account "
+"modification."
+msgstr ""
+"Les champs mail, prénom et nom sont requis pour procéder à la modification "
+"du compte."
 
 #: ../../inc/modules/users/views/edit.php:246
 msgid "Edit your account"
@@ -514,8 +540,13 @@ msgid "Chat rooms list"
 msgstr "Liste des salons"
 
 #: ../../inc/modules/jabber/views/default.php:93
-msgid "This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account."
-msgstr "Ceci est la liste de tous les salons de discussions de tous les projets hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de compte Jabber."
+msgid ""
+"This is the list of all the Jabber rooms of every projects hosted on the "
+"forge. You can join them even if you don't have a Jabber account."
+msgstr ""
+"Ceci est la liste de tous les salons de discussions de tous les projets "
+"hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de "
+"compte Jabber."
 
 #: ../../inc/modules/jabber/views/default.php:102
 #: ../../inc/modules/project/views/jabber.php:157
@@ -569,8 +600,12 @@ msgstr "Dernières fortunes."
 #: ../../inc/modules/project/views/forum.php:309
 #: ../../inc/modules/project/views/forum.php:383
 #: ../../inc/modules/paste/views/new.php:95
-msgid "No special characters in nickname (Authorized characters are 0-9, A-Z and a-z)."
-msgstr "Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont 0-9, A-Z et a-z)."
+msgid ""
+"No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
+"z)."
+msgstr ""
+"Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont "
+"0-9, A-Z et a-z)."
 
 #: ../../inc/modules/jabber/views/fortunes.php:181
 msgid "Add a new fortune"
@@ -948,8 +983,7 @@ msgid "Blocker"
 msgstr "Bloquant"
 
 #: ../../inc/modules/project/models/timeline.php:102
-#: ../../inc/modules/project/views/bugs.php:145
-#: ../../inc/classes/error.php:84
+#: ../../inc/modules/project/views/bugs.php:145 ../../inc/classes/error.php:84
 msgid "Critical"
 msgstr "Critique"
 
@@ -1067,8 +1101,12 @@ msgid "Tracker"
 msgstr "Gestionnaire"
 
 #: ../../inc/modules/project/views/statistics.php:98
-msgid "This chart show reported bugs and open bugs for each version registered by the project."
-msgstr "Ce graphique montre les anomalies rapportées et les anomalies ouvertes pour chaque version enregistrée par le projet."
+msgid ""
+"This chart show reported bugs and open bugs for each version registered by "
+"the project."
+msgstr ""
+"Ce graphique montre les anomalies rapportées et les anomalies ouvertes pour "
+"chaque version enregistrée par le projet."
 
 #: ../../inc/modules/project/views/statistics.php:100
 #: ../../inc/modules/project/views/statistics.php:111
@@ -1117,16 +1155,11 @@ msgstr "Vous devez être connectés."
 
 #: ../../inc/modules/project/views/news.php:95
 #: ../../inc/modules/project/views/news.php:122
-#: ../../inc/classes/template.php:159
-#: ../../inc/classes/template.php:176
-#: ../../inc/classes/template.php:179
-#: ../../inc/classes/template.php:298
-#: ../../inc/classes/template.php:315
-#: ../../inc/classes/template.php:318
-#: ../../inc/classes/template.php:540
-#: ../../inc/classes/template.php:570
-#: ../../inc/classes/template.php:593
-#: ../../inc/classes/template.php:608
+#: ../../inc/classes/template.php:159 ../../inc/classes/template.php:176
+#: ../../inc/classes/template.php:179 ../../inc/classes/template.php:298
+#: ../../inc/classes/template.php:315 ../../inc/classes/template.php:318
+#: ../../inc/classes/template.php:540 ../../inc/classes/template.php:570
+#: ../../inc/classes/template.php:593 ../../inc/classes/template.php:608
 msgid "404 Document not found."
 msgstr "404 Document non trouvé."
 
@@ -1170,7 +1203,9 @@ msgstr "Titre de l'entrée :"
 
 #: ../../inc/modules/project/views/news.php:323
 msgid "If you really want to delete this post, click on the button below."
-msgstr "Si vous voulez vraiment supprimer cette entrée, cliquez sur le bouton ci-dessous."
+msgstr ""
+"Si vous voulez vraiment supprimer cette entrée, cliquez sur le bouton ci-"
+"dessous."
 
 #: ../../inc/modules/project/views/news.php:327
 msgid "Delete this post"
@@ -1368,6 +1403,13 @@ msgstr "Pas encore assigné !"
 msgid "Bug report #%(bugid)d"
 msgstr "Rapport d'anomalie #%(bugid)d"
 
+#: ../../inc/modules/project/views/bugs.php:644
+#: ../../inc/modules/project/views/bugs.php:977
+#: ../../inc/modules/project/views/bugs.php:1016
+#: ../../inc/modules/project/views/forum.php:803
+msgid "Title:"
+msgstr "Titre :"
+
 #: ../../inc/modules/project/views/bugs.php:648
 msgid "Date added:"
 msgstr "Date d'ajout :"
@@ -1378,7 +1420,7 @@ msgstr "Temps passé :"
 
 #: ../../inc/modules/project/views/bugs.php:652
 msgid "%(days)d days (%(hours)d hours)"
-msgstr "%(days)d jours (%hours)d heures)"
+msgstr "%(days)d jours (%(hours)d heures)"
 
 #: ../../inc/modules/project/views/bugs.php:655
 #: ../../inc/modules/project/views/bugs.php:811
@@ -1503,13 +1545,6 @@ msgstr "Cette anomalie est fermée."
 msgid "Post to this thread"
 msgstr "Écrire sur ce fil"
 
-#: ../../inc/modules/project/views/bugs.php:644
-#: ../../inc/modules/project/views/bugs.php:977
-#: ../../inc/modules/project/views/bugs.php:1016
-#: ../../inc/modules/project/views/forum.php:803
-msgid "Title:"
-msgstr "Titre :"
-
 #: ../../inc/modules/project/views/bugs.php:985
 #: ../../inc/modules/project/views/forum.php:838
 #: ../../inc/modules/project/views/forum.php:891
@@ -1539,7 +1574,9 @@ msgstr "Rapporter cette anomalie !"
 
 #: ../../inc/modules/project/views/bugs.php:1049
 msgid "This project has no version. You could not report a bug on it!"
-msgstr "Ce projet n'a pas de version. Vous ne pouvez donc pas rapporter un bug sur celui-ci !"
+msgstr ""
+"Ce projet n'a pas de version. Vous ne pouvez donc pas rapporter un bug sur "
+"celui-ci !"
 
 #: ../../inc/modules/project/views/bugs.php:1101
 #: ../../inc/modules/project/views/bugs.php:1294
@@ -1645,7 +1682,9 @@ msgstr "Voulez-vous vraiment supprimer cette copie d\\'écran ?"
 
 #: ../../inc/modules/project/views/screenshots.php:241
 msgid "This project has no version. You could not browse screenshots!"
-msgstr "Ce projet n'a pas de version. Vous ne pouvez pas explorer les copies d'écran !"
+msgstr ""
+"Ce projet n'a pas de version. Vous ne pouvez pas explorer les copies "
+"d'écran !"
 
 #: ../../inc/modules/project/views/screenshots.php:255
 msgid "Add a screenshot"
@@ -1732,7 +1771,8 @@ msgstr "Ce membre n'a pas été trouvé !"
 
 #: ../../inc/modules/project/views/default.php:291
 msgid "You cannot add the project initiator as administrator!"
-msgstr "Vous ne pouvez pas ajouter l'initiateur du projet comme administrateur !"
+msgstr ""
+"Vous ne pouvez pas ajouter l'initiateur du projet comme administrateur !"
 
 #: ../../inc/modules/project/views/default.php:332
 msgid "No special characters in version number!"
@@ -1869,11 +1909,13 @@ msgstr "Versions"
 
 #: ../../inc/modules/project/views/default.php:582
 msgid ""
-"Do you really want to delete this version?\\n"
-"In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, some of your content will be broken."
+"Do you really want to delete this version?\\nIn CodingTeam, a lot of content "
+"depends on a version, so, if you delete a linked version, some of your "
+"content will be broken."
 msgstr ""
-"Voulez-vous vraiment supprimer cette version ?\\n"
-"Dans CodingTeam, beaucoup de contenu dépend de la version, donc, si vous supprimez une version relative, une partie de votre contenu sera cassé."
+"Voulez-vous vraiment supprimer cette version ?\\nDans CodingTeam, beaucoup "
+"de contenu dépend de la version, donc, si vous supprimez une version "
+"relative, une partie de votre contenu sera cassé."
 
 #: ../../inc/modules/project/views/default.php:589
 msgid "Add a version"
@@ -1971,7 +2013,9 @@ msgstr "cliquez ici"
 
 #: ../../inc/modules/project/views/todo.php:360
 msgid "If you are sure of what you are doing, %(link)s to delete this task."
-msgstr "Si vous êtes certains de ce que vous êtes en train de faire, %(link)s pour supprimer cette tâche."
+msgstr ""
+"Si vous êtes certains de ce que vous êtes en train de faire, %(link)s pour "
+"supprimer cette tâche."
 
 #: ../../inc/modules/project/views/todo.php:372
 msgid "Task"
@@ -2001,12 +2045,16 @@ msgstr "%(title)s - Différences - Documentation - %(name)s"
 #: ../../inc/modules/project/views/doc.php:172
 msgid ""
 "This page doesn't exit yet.<br /><br />\n"
-"                To make a link you have to use the !CamelCase style, for example: HomePage.<br />\n"
-"                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>[wiki=!PageName link name]</em>)!"
+"                To make a link you have to use the !CamelCase style, for "
+"example: HomePage.<br />\n"
+"                You can also make a [wiki=HomePage link to a !CamelCase "
+"page] (by using <em>[wiki=!PageName link name]</em>)!"
 msgstr ""
 "Cette page n'existe pas encore.<br /><br />\n"
-"                Pour faire un lien vous devez utiliser le style !CamelCase, par exemple: HomePage.<br />\n"
-"                Vous pouvez aussi faire un [wiki=HomePage lien vers une page !CamelCase] (en utilisant <em>[wiki=!PageName nom du lien]</em>)!"
+"                Pour faire un lien vous devez utiliser le style !CamelCase, "
+"par exemple: HomePage.<br />\n"
+"                Vous pouvez aussi faire un [wiki=HomePage lien vers une "
+"page !CamelCase] (en utilisant <em>[wiki=!PageName nom du lien]</em>)!"
 
 #: ../../inc/modules/project/views/doc.php:178
 msgid "%(title)s - Documentation - %(name)s"
@@ -2083,8 +2131,12 @@ msgid "Page menu"
 msgstr "Menu de la page"
 
 #: ../../inc/modules/project/views/doc.php:581
-msgid "Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s."
-msgstr "Attention : La page que vous êtes en train de lire n'est pas la dernière révision. Pour voir la dernière version, %(link)s."
+msgid ""
+"Warning: The page you are currently viewing is not the last revision. To "
+"view the current version, %(link)s."
+msgstr ""
+"Attention : La page que vous êtes en train de lire n'est pas la dernière "
+"révision. Pour voir la dernière version, %(link)s."
 
 #: ../../inc/modules/project/views/doc.php:594
 msgid "This page feed: %(rss)s or %(atom)s."
@@ -2188,7 +2240,9 @@ msgstr "Téléchargement non trouvé."
 #: ../../inc/modules/project/views/download.php:376
 #: ../../inc/modules/project/views/download.php:435
 msgid "You cannot edit or delete a download that are not yours."
-msgstr "Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le vôtre."
+msgstr ""
+"Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le "
+"vôtre."
 
 #: ../../inc/modules/project/views/download.php:201
 #: ../../inc/modules/project/views/download.php:288
@@ -2226,8 +2280,12 @@ msgid "Delete %(name)s"
 msgstr "Supprimer %(name)s"
 
 #: ../../inc/modules/project/views/download.php:423
-msgid "You can delete this download but you will loose downloads number and uploaded files!"
-msgstr "Vous pouvez supprimer ce téléchargement mais vous allez perdre le nombre de téléchargements et les fichiers mis en ligne."
+msgid ""
+"You can delete this download but you will loose downloads number and "
+"uploaded files!"
+msgstr ""
+"Vous pouvez supprimer ce téléchargement mais vous allez perdre le nombre de "
+"téléchargements et les fichiers mis en ligne."
 
 #: ../../inc/modules/project/views/download.php:428
 msgid "Do you really want to delete this donwload?"
@@ -2235,7 +2293,9 @@ msgstr "Voulez-vous vraiment supprimer ce téléchargement ?"
 
 #: ../../inc/modules/project/views/download.php:437
 msgid "You cannot edit or delete a download before your registration."
-msgstr "Vous ne pouvez pas éditer ou supprimer un téléchargement avant votre enregistrement."
+msgstr ""
+"Vous ne pouvez pas éditer ou supprimer un téléchargement avant votre "
+"enregistrement."
 
 #: ../../inc/modules/project/views/download.php:444
 msgid "← Return to the downloads page."
@@ -2479,7 +2539,8 @@ msgstr "Pas de document."
 
 #: ../../inc/modules/index/views/default.php:65
 msgid "Registered projects: %(projects)s - Registered users: %(users)s"
-msgstr "Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
+msgstr ""
+"Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
 
 #: ../../inc/modules/index/views/default.php:72
 msgid "Latest commits"
@@ -2526,7 +2587,9 @@ msgstr "Gestionnaire de fichiers"
 
 #: ../../inc/modules/admin/_admin/filemanager.php:83
 msgid "This feature allows you to manage files uploaded and stored in cache."
-msgstr "Cette fonctionnalité vous permet de gérer les fichiers mis en ligne et stockés en cache."
+msgstr ""
+"Cette fonctionnalité vous permet de gérer les fichiers mis en ligne et "
+"stockés en cache."
 
 #: ../../inc/modules/admin/_admin/filemanager.php:126
 msgid "Options"
@@ -2562,10 +2625,13 @@ msgstr "Modules - Admin - Administration"
 
 #: ../../inc/modules/admin/_admin/modules.php:79
 #: ../../inc/modules/admin/_admin/modules.php:102
-#: ../../inc/modules/admin/_admin/modules.php:155
 #: ../../inc/modules/admin/_admin/modules.php:128
-msgid "The configuration file for this module doesn't exists or is not writable."
-msgstr "Le fichier de configuration pour ce module n'existe pas ou n'est pas modifiable."
+#: ../../inc/modules/admin/_admin/modules.php:155
+msgid ""
+"The configuration file for this module doesn't exists or is not writable."
+msgstr ""
+"Le fichier de configuration pour ce module n'existe pas ou n'est pas "
+"modifiable."
 
 #: ../../inc/modules/admin/_admin/modules.php:87
 msgid "This module cannot be disabled."
@@ -2708,40 +2774,58 @@ msgid "Bad request."
 msgstr "Requête invalide."
 
 #: ../../inc/modules/projects/views/browse.php:67
-msgid "Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets classés en <strong>%(category)s</strong>."
+msgid ""
+"Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>."
+msgstr ""
+"Exploration de <strong>%d</strong> projets classés en <strong>%(category)s</"
+"strong>."
 
 #: ../../inc/modules/projects/views/browse.php:68
 msgid "Browsing projects filed under %(category)s"
 msgstr "Exploration de de projets classés en %(category)s"
 
 #: ../../inc/modules/projects/views/browse.php:77
-msgid "Browsing <strong>%d</strong> projects published under <strong>%(license)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets publiés sous <strong>%(license)s</strong>."
+msgid ""
+"Browsing <strong>%d</strong> projects published under <strong>%(license)s</"
+"strong>."
+msgstr ""
+"Exploration de <strong>%d</strong> projets publiés sous <strong>%(license)s</"
+"strong>."
 
 #: ../../inc/modules/projects/views/browse.php:78
 msgid "Browsing projects published under %(license)s"
 msgstr "Exploration de projets publiés sous %(license)s"
 
 #: ../../inc/modules/projects/views/browse.php:87
-msgid "Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets programmés avec <strong>%(language)s</strong>."
+msgid ""
+"Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</"
+"strong>."
+msgstr ""
+"Exploration de <strong>%d</strong> projets programmés avec <strong>%"
+"(language)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:88
 msgid "Browsing projects programmed with %(language)s"
 msgstr "Exploration de programmés avec %(language)s"
 
 #: ../../inc/modules/projects/views/browse.php:97
-msgid "Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets disponibles en <strong>%(i18n)s</strong>."
+msgid ""
+"Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>."
+msgstr ""
+"Exploration de <strong>%d</strong> projets disponibles en <strong>%(i18n)s</"
+"strong>."
 
 #: ../../inc/modules/projects/views/browse.php:98
 msgid "Browsing projects available in %(i18n)s"
 msgstr "Exploration de projets disponibles en %(i18n)s"
 
 #: ../../inc/modules/projects/views/browse.php:107
-msgid "Browsing <strong>%d</strong> projects available under <strong>%(platform)s</strong>."
-msgstr "Exploration de <strong>%d</strong> projets disponibles sous <strong>%(platform)s</strong>."
+msgid ""
+"Browsing <strong>%d</strong> projects available under <strong>%(platform)s</"
+"strong>."
+msgstr ""
+"Exploration de <strong>%d</strong> projets disponibles sous <strong>%"
+"(platform)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:108
 msgid "Browsing projects available under %(platform)s"
@@ -2798,8 +2882,12 @@ msgid "Tags cloud"
 msgstr "Nuage de tags"
 
 #: ../../inc/modules/projects/views/tags.php:124
-msgid "Browsing <strong>%(n)d</strong> projects found with tag <strong>%(tag)s</strong>."
-msgstr "Exploration de <strong>%(n)d</strong> projets trouvés avec le tag <strong>%(tag)s</strong>."
+msgid ""
+"Browsing <strong>%(n)d</strong> projects found with tag <strong>%(tag)s</"
+"strong>."
+msgstr ""
+"Exploration de <strong>%(n)d</strong> projets trouvés avec le tag <strong>%"
+"(tag)s</strong>."
 
 #: ../../inc/modules/projects/views/delete.php:38
 msgid "Delete a project"
@@ -2822,22 +2910,35 @@ msgid "Delete %(project)s!"
 msgstr "Supprimer %(project)s !"
 
 #: ../../inc/modules/projects/views/delete.php:124
-msgid "Do you <strong>REALLY</strong> want to delete this project (and all related datas) ?"
-msgstr "Voulez-vous <strong>VRAIMENT</strong> supprimer ce projet (et toutes les données relatives) ?"
+msgid ""
+"Do you <strong>REALLY</strong> want to delete this project (and all related "
+"datas) ?"
+msgstr ""
+"Voulez-vous <strong>VRAIMENT</strong> supprimer ce projet (et toutes les "
+"données relatives) ?"
 
 #: ../../inc/modules/projects/views/delete.php:125
-msgid "If you know what you are doing, you can delete this project. This action is not cancelable."
-msgstr "Si vous savez ce que vous faîtes, vous pouvez supprimer ce projet. Cette action n'est pas annulable."
+msgid ""
+"If you know what you are doing, you can delete this project. This action is "
+"not cancelable."
+msgstr ""
+"Si vous savez ce que vous faîtes, vous pouvez supprimer ce projet. Cette "
+"action n'est pas annulable."
 
 #: ../../inc/modules/projects/views/delete.php:129
 msgid ""
-"Do you really want to delete this project?\\n"
-"Deleting a project will delete all relative datas like uploaded files, hosted code, wiki pages...\\n"
-"This action is not cancelable, so if you choose to delete this project, you will can not recover it in the future, your friends will leave you alone and you gonna be kicked out from your work."
+"Do you really want to delete this project?\\nDeleting a project will delete "
+"all relative datas like uploaded files, hosted code, wiki pages...\\nThis "
+"action is not cancelable, so if you choose to delete this project, you will "
+"can not recover it in the future, your friends will leave you alone and you "
+"gonna be kicked out from your work."
 msgstr ""
-"Voulez-vous vraiment suprimer ce projet ?\\n"
-"Supprimer un projet supprimera toutes les données relatives telles que les fichiers mis en ligne, le code hébergé, les pages de wiki...\\n"
-"Cette action n\\'est pas annulable, donc si vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver dans le futur, vos amis vont vous abandonner et vous serez virés de votre travail."
+"Voulez-vous vraiment suprimer ce projet ?\\nSupprimer un projet supprimera "
+"toutes les données relatives telles que les fichiers mis en ligne, le code "
+"hébergé, les pages de wiki...\\nCette action n\\'est pas annulable, donc si "
+"vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver "
+"dans le futur, vos amis vont vous abandonner et vous serez virés de votre "
+"travail."
 
 #: ../../inc/modules/projects/views/default.php:50
 msgid "Latest projects registered."
@@ -2857,8 +2958,7 @@ msgstr "Vous ne pouvez pas éditer un projet qui n'est pas le vôtre."
 
 #: ../../inc/modules/projects/views/add.php:82
 #: ../../inc/modules/projects/views/add.php:382
-#: ../../inc/modules/projects/menu.php:111
-#: ../../inc/classes/template.php:755
+#: ../../inc/modules/projects/menu.php:111 ../../inc/classes/template.php:755
 msgid "Add a project"
 msgstr "Ajouter un projet"
 
@@ -2879,8 +2979,12 @@ msgid "You should write the URL name of your project."
 msgstr "Vous devez écrire le nom URL de votre projet."
 
 #: ../../inc/modules/projects/views/add.php:144
-msgid "No special characters in URL name (Authorized characters are 0-9, a-z and _-)."
-msgstr "Pas de caractères spéciaux dans le nom URL (Les caractères autorisés sont 0-9, a-z et _-)."
+msgid ""
+"No special characters in URL name (Authorized characters are 0-9, a-z and "
+"_-)."
+msgstr ""
+"Pas de caractères spéciaux dans le nom URL (Les caractères autorisés sont 0-"
+"9, a-z et _-)."
 
 #: ../../inc/modules/projects/views/add.php:146
 msgid "This project already exists."
@@ -2925,6 +3029,10 @@ msgstr "Votre projet a été ajouté à CodingTeam !"
 #: ../../inc/modules/projects/views/add.php:384
 msgid "Basic informations"
 msgstr "Informations basiques"
+
+#: ../../inc/modules/projects/views/add.php:386
+msgid "Project name:"
+msgstr "Nom du projet :"
 
 #: ../../inc/modules/projects/views/add.php:393
 msgid "URL name (%(regex)s):"
@@ -3008,12 +3116,20 @@ msgid "Paste to the notepad"
 msgstr "Coller sur le bloc-notes"
 
 #: ../../inc/modules/paste/views/new.php:89
-msgid "You need to choose a title, a language and you have to enter the text to paste."
-msgstr "Vous devez choisir un titre, un langage et vous devez entrer un texte pour pouvoir le coller."
+msgid ""
+"You need to choose a title, a language and you have to enter the text to "
+"paste."
+msgstr ""
+"Vous devez choisir un titre, un langage et vous devez entrer un texte pour "
+"pouvoir le coller."
 
 #: ../../inc/modules/paste/views/new.php:105
-msgid "You need to choose a title, a nickname, a language and you have to enter the text to paste."
-msgstr "Vous devez choisir un titre, un pseudonyme, un langage et vous devez entrer un texte pour pouvoir le coller."
+msgid ""
+"You need to choose a title, a nickname, a language and you have to enter the "
+"text to paste."
+msgstr ""
+"Vous devez choisir un titre, un pseudonyme, un langage et vous devez entrer "
+"un texte pour pouvoir le coller."
 
 #: ../../inc/modules/paste/views/new.php:151
 #: ../../inc/modules/paste/views/default.php:38
@@ -3567,13 +3683,11 @@ msgstr ""
 msgid "Nauru"
 msgstr ""
 
-#: ../../inc/data/i18n.php:142
-#: ../../inc/data/i18n.php:147
+#: ../../inc/data/i18n.php:142 ../../inc/data/i18n.php:147
 msgid "Norwegia"
 msgstr ""
 
-#: ../../inc/data/i18n.php:143
-#: ../../inc/data/i18n.php:149
+#: ../../inc/data/i18n.php:143 ../../inc/data/i18n.php:149
 msgid "Ndebele"
 msgstr ""
 
@@ -3981,8 +4095,7 @@ msgstr "Mail et carnet d'adresses"
 msgid "Monitoring"
 msgstr "Surveillance"
 
-#: ../../inc/data/categories.php:67
-#: ../../inc/data/categories.php:103
+#: ../../inc/data/categories.php:67 ../../inc/data/categories.php:103
 msgid "Utilities"
 msgstr "Utilitaires"
 
@@ -4164,19 +4277,29 @@ msgstr "Contacter votre admin serveur."
 
 #: ../../inc/classes/error.php:174
 msgid "It is the first thing to do when you see a bug on your forge."
-msgstr "C'est la première chose à faire lorsque vous voyez une anomalie sur votre forge."
+msgstr ""
+"C'est la première chose à faire lorsque vous voyez une anomalie sur votre "
+"forge."
 
 #: ../../inc/classes/error.php:175
 msgid "Report this bug to upstream"
 msgstr "Rapporter l'anomalie en amont"
 
 #: ../../inc/classes/error.php:176
-msgid "You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s."
-msgstr "Vous pouvez envoyer toutes les données de cette page au gestionnaire d'anomalies de CodingTeam à cette page : %(url)s."
+msgid ""
+"You can send all datas on this page to the CodingTeam bug tracker at this "
+"page: %(url)s."
+msgstr ""
+"Vous pouvez envoyer toutes les données de cette page au gestionnaire "
+"d'anomalies de CodingTeam à cette page : %(url)s."
 
 #: ../../inc/classes/error.php:178
-msgid "Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team."
-msgstr "Soyez attentifs de ne pas transmettre de données privées ! Aussi, soyez sûrs que cette anomalie ne concerne que l'équipe de développement de CodingTeam."
+msgid ""
+"Be careful not to transmit private data! Also, be sure that this bug "
+"concerns only the CodingTeam development team."
+msgstr ""
+"Soyez attentifs de ne pas transmettre de données privées ! Aussi, soyez sûrs "
+"que cette anomalie ne concerne que l'équipe de développement de CodingTeam."
 
 #: ../../inc/classes/template.php:561
 msgid "This feature has been disabled by an administrator."
@@ -4202,24 +4325,26 @@ msgstr "Besoin d'aide ?"
 msgid "Authorized (X)HTML tags: %(markups)s."
 msgstr "Balises (X)HTML autorisées : %(markups)s."
 
-#: ../../inc/classes/svg.php:96
-#: ../../inc/classes/svg.php:113
+#: ../../inc/classes/svg.php:96 ../../inc/classes/svg.php:113
 #: ../../inc/classes/svg.php:130
 msgid "Not enough values to proceed!"
 msgstr "Pas assez de valeurs pour procéder !"
 
-#: ../../inc/classes/session.php:124
-#: ../../inc/classes/session.php:183
+#: ../../inc/classes/session.php:124 ../../inc/classes/session.php:183
 msgid "Banned or deleted members cannot log in."
 msgstr "Les membres bannis ou supprimés ne peuvent se connecter."
 
-#: ../../inc/classes/session.php:199
+#: ../../inc/classes/session.php:237
 msgid "Authentification error! Please verify your password (case-sensitive)."
-msgstr "Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à la casse)."
+msgstr ""
+"Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à "
+"la casse)."
 
-#: ../../inc/classes/session.php:202
+#: ../../inc/classes/session.php:240
 msgid "Authentification error! Please verify your nickname (case-sensitive)."
-msgstr "Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à la casse)."
+msgstr ""
+"Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à "
+"la casse)."
 
 #: ../../inc/globalFunctions.php:626
 msgid "Anonymous user"

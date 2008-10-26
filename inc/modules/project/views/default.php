@@ -299,7 +299,7 @@ class View {
                         if ($svnadmin)
                         {
                             $svnadmin->deleteUser($newadmin->getNickname());
-                            $svnadmin->addUser($newadmin->getNickname(), $newadmin->getPassword());
+                            $svnadmin->addUser($newadmin->getNickname(), $newadmin->getApache_password());
                         }
                     }
                 }

@@ -148,7 +148,7 @@ class View {
                 $this->form_error = i18n('Unauthorized.');
 
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
-            $this->form_tags = $this->ct_db->cleanentry($_POST['tags'], TRUE);
+            $this->form_tags = $this->ct_db->cleanentry($_POST['tags'], TRUE).' ';
 
             if ($this->donation)
             {
@@ -304,7 +304,7 @@ class View {
                         $user = getUser($_SESSION['id'], $this->ct_db);
                         $this->svnadmin = getClass('project.svnadmin', strtolower($this->form_dbname));
                         if ($this->svnadmin->createRepository())
-                            $this->svnadmin->addUser($user->getNickname(), $user->getPassword());
+                            $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
     
                         $this->form_info = i18n('Your project have been added to CodingTeam!');
                         $project_validity = TRUE;
@@ -383,7 +383,7 @@ class View {
             <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
             <h3>'.i18n('Basic informations').'</h3>
             <p style="margin: 15px;">
-            <strong>'.i18n('Name:').'<span style="color: red;">&nbsp;*</span></strong><br />
+            <strong>'.i18n('Project name:').'<span style="color: red;">&nbsp;*</span></strong><br />
             <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="';
             if (!empty($this->form_name))
                 $this->maincontent .= htmlspecialchars($this->form_name);
@@ -529,6 +529,7 @@ class View {
             <strong>'.i18n('Translations:').'<span style="color: red;">&nbsp;*</span></strong><br />
                 <select name="translations[]" style="width: 350px;height: 100px;" multiple="multiple">';
 
+            asort($this->datas_i18n);
             foreach ($this->datas_i18n as $key => $value)
             {
                 $this->maincontent .= '<option value="'.$key.'" ';

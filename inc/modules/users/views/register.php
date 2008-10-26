@@ -174,6 +174,10 @@ class View {
              while(getUser($hash, $this->ct_db, 'keyid'))
                  $hash = generateUniqueID();
 
+            // Generate Apache password for SVN repositories
+            exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($this->form_nickname).' '.escapeshellarg($this->form_password1)), $output);
+            $line = explode(':', $output[0]);
+
             if (!$this->form_error)
             {
                 $user = getClass('user', $this->ct_db);
@@ -183,7 +187,7 @@ class View {
                 else
                     $level = 'member';    
 
-                if ($user->addUser($this->form_nickname, $this->form_password1, $this->form_surname, $this->form_name,
+                if ($user->addUser($this->form_nickname, $this->form_password1, $line[1], $this->form_surname, $this->form_name,
                 $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar, $level, $hash,
                 $this->form_lang))
                 {

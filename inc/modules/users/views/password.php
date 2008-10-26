@@ -98,6 +98,11 @@ class View {
 
                 if ($user)
                 {
+                    exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($user->getNickname()).' '.escapeshellarg($password0)), $output);
+                    $line = explode(':', $output[0]);
+
+                    $user->setApache_password($line[1]);
+
                     foreach (array('projects', 'projects_admins') as $type)
                     {
                         $projects = $classadm->getAdmins($user->getId(), 'user', $type);
@@ -114,13 +119,13 @@ class View {
 
                             $classsvnadm = getClass('project.svnadmin', $dbname); 
                             $classsvnadm->deleteUser($user->getNickname());
-                            $classsvnadm->addUser($user->getNickname(), sha1($password0));
+                            $classsvnadm->addUser($user->getNickname(), $line[1]);
 
                             $classprj->unload();
                         }
                     }
 
-                    $user->updateField('password', sha1($password0));
+                    $user->setPassword(md5($password0));
                     
                     $this->ct_session->login($user->getNickname(), $password0, 0);
                     global $baseurl;

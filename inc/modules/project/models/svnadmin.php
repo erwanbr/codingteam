@@ -75,43 +75,44 @@ class Svnadmin {
 
     function addUser($svnuser, $svnpass, $sha=TRUE)
     {
-        if ($sha)
-            $pass = base64_encode(pack('H*', $svnpass));
-        else
-            $pass = $svnpass;
-
-        $file = fopen($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd', 'a');
-        fwrite($file, $svnuser.':{SHA}'.$pass."\n");
-        fclose($file);
+        if (is_dir($this->basedir.'/public/svn/'.$this->project))
+        {
+            $file = fopen($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd', 'a');
+            fwrite($file, $svnuser.':'.$svnpass."\n");
+            fclose($file);
         
-        return TRUE;
+            return TRUE;
+        }
     }
 
     function deleteUser($svnuser)
     {
-        $file = fopen($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd', 'r');
-        $access = array();
-        
-        while (!feof($file))
+        if (is_dir($this->basedir.'/public/svn/'.$this->project))
         {
-            $line = fgets($file, 1024);
-            $auth = explode(':{SHA}', $line);
-            if (isset($auth[0]) && isset($auth[1]))
-                array_push($access, $auth);
-        }
-        fclose($file);
+            $file = fopen($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd', 'r');
+            $access = array();
         
-        unlink($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd');
-        foreach ($access as $key => $value)
-        {
-            $user = $value[0];
-            $pass = $value[1];
+            while (!feof($file))
+            {
+                $line = fgets($file, 1024);
+                $auth = explode(':', $line);
+                if (isset($auth[0]) && isset($auth[1]))
+                    array_push($access, $auth);
+            }
+            fclose($file);
+        
+            unlink($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd');
+            foreach ($access as $key => $value)
+            {
+                $user = $value[0];
+                $pass = $value[1];
             
-            if ($user != $svnuser)
-                $this->addUser($user, $pass, FALSE);
-        }
+                if ($user != $svnuser)
+                    $this->addUser($user, $pass, FALSE);
+            }
         
-        return TRUE;
+            return TRUE;
+        }
     }
 }
 ?>

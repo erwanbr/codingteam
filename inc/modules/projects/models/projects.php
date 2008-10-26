@@ -29,18 +29,10 @@ class Projects {
         $this->db = $db;
     }
 
-    function getProjectsByWhere($where, $orderby, $page, $limit, $rule, $listby)
+    function getProjectsByWhere($where, $orderby, $limit, $rule)
     {
-        if ($listby == 'all')
-        {
-            $req0 = $this->db->select('projects', FALSE, 'id');
-            $req1 = $this->db->select('projects', FALSE, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
-        }
-        else
-        {
-            $req0 = $this->db->select('projects', $where, 'id');
-            $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
-        }
+        $req0 = $this->db->select('projects', $where, 'id');
+        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
         
         return array(count($req0), $req1);
     }

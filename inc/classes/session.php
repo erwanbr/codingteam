@@ -172,7 +172,7 @@ class Session
      */
     function login($nick, $pass, $autoconnect=0)
     {
-        $hash = sha1($pass);
+        $hash = md5($pass);
 
         $user = getUser($nick, $this->ct_db, 'nickname');
         if ($user)
@@ -186,6 +186,44 @@ class Session
                     $_SESSION['id'] = $user->getId();
                     $_SESSION['keyid'] = $user->getKeyid();
                     $_SESSION['lang'] = $user->getLang();
+
+                    // If Apache password is not set, set it
+                    //   Tthis is usefull for just-upgraded CodingTeam (0.42 → 0.9)
+                    //   So, this code have to be deleted in the next version
+                    $apache_password = $user->getApache_password();
+                    if (empty($apache_password))
+                    {
+                        // Generate password
+                        exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($user->getNickname()).' '.escapeshellarg($pass)), $output);
+                        $line = explode(':', $output[0]);
+                        $user->setApache_password($line[1]);
+
+                        // Update repositories password
+                        $classadm = getClass('project.admins', $this->ct_db);
+                        $classprj = getClass('projects.projects', $this->ct_db);
+
+                        foreach (array('projects', 'projects_admins') as $type)
+                        {
+                            $projects = $classadm->getAdmins($user->getId(), 'user', $type);
+
+                            foreach ($projects as $project)
+                            {
+                                if (isset($project['projectid']))
+                                    $id = $project['projectid'];
+                                else
+                                    $id = $project['id'];
+
+                                $classprj->load($id);
+                                $dbname = $classprj->getDbname(); 
+
+                                $classsvnadm = getClass('project.svnadmin', $dbname); 
+                                $classsvnadm->deleteUser($user->getNickname());
+                                $classsvnadm->addUser($user->getNickname(), $line[1]);
+
+                                $classprj->unload();
+                            }
+                        }
+                    }
 
                     if (!$autoconnect)
                         if (!isset($_COOKIE['ctcookieautoc']))

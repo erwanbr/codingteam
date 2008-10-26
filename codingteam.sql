@@ -346,7 +346,8 @@ CREATE TABLE IF NOT EXISTS `texts` (
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL auto_increment,
   `nickname` varchar(30) collate utf8_bin NOT NULL,
-  `password` varchar(40) collate utf8_bin NOT NULL,
+  `password` varchar(32) collate utf8_bin NOT NULL,
+  `apache_password` varchar(37) collate utf8_bin NOT NULL,
   `surname` tinytext collate utf8_bin NOT NULL,
   `name` tinytext collate utf8_bin NOT NULL,
   `date` datetime NOT NULL,
@@ -359,8 +360,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `lang` varchar(2) collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
-  UNIQUE KEY `uninc1` (`keyid`),
-  UNIQUE KEY `uninc2` (`email`(255))
+  UNIQUE KEY `uninc1` (`keyid`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --

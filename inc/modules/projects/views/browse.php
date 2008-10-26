@@ -189,12 +189,14 @@ class View {
 
             list($orderby, $rule) = explode(':', $order);
 
-            if (in_array($this->listby, array('language', 'translation', 'system')))
+            if ($this->listby == 'all')
+                $where = array('is_valid' => TRUE);
+            elseif (in_array($this->listby, array('language', 'translation', 'system')))
                 $where = array($field => array($this->keyword, 'LIKE'), 'is_valid' => TRUE);
             else
                 $where = array($field => $this->keyword, 'is_valid' => TRUE);
 
-            $projects_list = $projects->getProjectsByWhere($where, $orderby, $page, 'LIMIT '.$start.','.$max, strtoupper($rule), $this->listby);
+            $projects_list = $projects->getProjectsByWhere($where, $orderby, 'LIMIT '.$start.','.$max, strtoupper($rule));
 
             if ($this->listby != 'all')
                 $link = '/'.$this->listby.'/'.$this->keyword.'/';

@@ -31,7 +31,7 @@
  */
 class User {
     protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $avatar, $level, $lang;
-    private $password, $keyid, $db;
+    private $password, $apache_password, $keyid, $db;
 
     function __construct($db)
     {
@@ -73,6 +73,8 @@ class User {
      *   Nickname of the user.
      * @param $password
      *   Password of the user.
+     * @param $apache_password
+     *   Apache-style password for the user.
      * @param $surname
      *   Surname of the user.
      * @param $name
@@ -94,11 +96,12 @@ class User {
      * @return
      *   The identifier of the new member.
      */
-    function addUser($nickname, $password, $surname, $name, $mail, $jabberid, $website, $avatar,
-                     $level, $hash, $lang)
+    function addUser($nickname, $password, $apache_password, $surname, $name,
+                     $mail, $jabberid, $website, $avatar, $level, $hash, $lang)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
-                                                'password' => sha1($password),
+                                                'password' => md5($password),
+                                                'apache_password' => $apache_password,
                                                 'surname' => $surname,
                                                 'name' => $name,
                                                 'date' => date('Y-m-d H:i:s'),
@@ -146,6 +149,7 @@ class User {
                 $this->lang = $user['lang'];
 
                 $this->password = $user['password'];
+                $this->apache_password = $user['apache_password'];
                 $this->keyid = $user['keyid'];
 
                 $this->loaded = TRUE;
@@ -310,6 +314,18 @@ class User {
     {
         $this->updateField('password', $password);
         $this->password = $password;
+    }
+
+    function getApache_password()
+    {
+        if ($this->loaded)
+            return $this->apache_password;
+    }
+
+    function setApache_password($apache_password)
+    {
+        $this->updateField('apache_password', $apache_password);
+        $this->apache_password = $apache_password;
     }
 
     function getKeyid()
