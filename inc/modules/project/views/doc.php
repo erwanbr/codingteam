@@ -438,7 +438,7 @@ class View {
 
             $this->maincontent .= '
             <p><br /><br />
-            <input name="previsualise" type="submit" class="submit" value="'.i18n('Previsualise').'" />
+            <input name="previsualise" type="submit" class="submit" value="'.i18n('Preview').'" />
             <input type="submit" class="submit" value="'.i18n('Edit this page').'" style="font-weight: bold;" />
             </p>
             </form>';

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-10-26 19:35+0400\n"
+"POT-Creation-Date: 2008-10-28 18:14+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -23,7 +23,7 @@ msgstr "Gestion - Utilisateurs - Administration"
 #: ../../inc/modules/project/views/bugs.php:1205
 #: ../../inc/modules/project/views/forum.php:577
 #: ../../inc/modules/project/views/forum.php:772
-#: ../../inc/modules/projects/views/browse.php:285
+#: ../../inc/modules/projects/views/browse.php:287
 #: ../../inc/modules/projects/views/tags.php:199
 msgid "%(start)d → %(max)d of %(total)d"
 msgstr "%(start)d → %(max)d de %(total)d"
@@ -54,8 +54,8 @@ msgstr "Bannis"
 
 #: ../../inc/modules/users/_admin/manage.php:190
 msgid ""
-"You are about deleting an user. This action is unrecoverable and the profile "
-"will be deleted."
+"You are about to delete an user. This action is unrecoverable and the "
+"profile will be deleted."
 msgstr ""
 "Vous êtes en train de supprimer un utilisateur. Cette action est "
 "irrémédiable et le profil sera supprimé."
@@ -117,7 +117,7 @@ msgstr "Contenu :"
 #: ../../inc/modules/project/views/doc.php:441
 #: ../../inc/modules/index/_admin/about.php:149
 #: ../../inc/modules/index/_admin/default.php:148
-msgid "Previsualise"
+msgid "Preview"
 msgstr "Prévisualiser"
 
 #: ../../inc/modules/users/_admin/tou.php:148
@@ -155,7 +155,7 @@ msgstr "Afficher les actualités de cet utilisateur"
 #: ../../inc/modules/search/views/default.php:51
 #: ../../inc/modules/head_search/head_search.php:31
 #: ../../inc/modules/projects/_admin/menu.php:38
-#: ../../inc/modules/projects/views/browse.php:207
+#: ../../inc/modules/projects/views/browse.php:209
 #: ../../inc/modules/projects/views/default.php:38
 #: ../../inc/modules/projects/views/default.php:48
 #: ../../inc/modules/projects/views/default.php:86
@@ -166,7 +166,7 @@ msgstr "Projets"
 #: ../../inc/modules/users/views/show.php:130
 #: ../../inc/modules/index/views/default.php:147
 #: ../../inc/modules/index/views/default.php:175
-#: ../../inc/modules/projects/views/browse.php:218
+#: ../../inc/modules/projects/views/browse.php:220
 #: ../../inc/modules/projects/views/tags.php:137
 #: ../../inc/modules/projects/views/default.php:111
 msgid "Project name"
@@ -174,14 +174,14 @@ msgstr "Nom du projet"
 
 #: ../../inc/modules/users/views/show.php:131
 #: ../../inc/modules/index/views/default.php:176
-#: ../../inc/modules/projects/views/browse.php:225
+#: ../../inc/modules/projects/views/browse.php:227
 #: ../../inc/modules/projects/views/tags.php:144
 #: ../../inc/modules/projects/views/default.php:112
 msgid "Registered"
 msgstr "Enregistré"
 
 #: ../../inc/modules/users/views/show.php:132
-#: ../../inc/modules/projects/views/browse.php:232
+#: ../../inc/modules/projects/views/browse.php:234
 #: ../../inc/modules/projects/views/tags.php:151
 #: ../../inc/modules/projects/views/default.php:113
 msgid "Popularity"
@@ -191,17 +191,17 @@ msgstr "Popularité"
 #: ../../inc/modules/project/views/download.php:450
 #: ../../inc/modules/project/views/download.php:515
 #: ../../inc/modules/index/views/default.php:148
-#: ../../inc/modules/projects/views/browse.php:239
+#: ../../inc/modules/projects/views/browse.php:241
 #: ../../inc/modules/projects/views/tags.php:158
 #: ../../inc/modules/projects/views/default.php:114
 msgid "Downloads"
 msgstr "Téléchargements"
 
-#: ../../inc/modules/users/views/show.php:188
+#: ../../inc/modules/users/views/show.php:190
 #: ../../inc/modules/project/views/download.php:443
 #: ../../inc/modules/project/views/download.php:495
 #: ../../inc/modules/project/menu.php:95
-#: ../../inc/modules/projects/views/browse.php:365
+#: ../../inc/modules/projects/views/browse.php:367
 #: ../../inc/modules/projects/views/tags.php:280
 #: ../../inc/modules/projects/views/default.php:166
 #: ../../inc/modules/paste/views/show.php:77
@@ -210,23 +210,23 @@ msgstr "Téléchargements"
 msgid "Download"
 msgstr "Téléchargement"
 
-#: ../../inc/modules/users/views/show.php:192
-#: ../../inc/modules/projects/views/browse.php:370
+#: ../../inc/modules/users/views/show.php:194
+#: ../../inc/modules/projects/views/browse.php:372
 #: ../../inc/modules/projects/views/tags.php:285
 #: ../../inc/modules/projects/views/default.php:170
 msgid "Filed in: "
 msgstr "Catégorisé dans : "
 
-#: ../../inc/modules/users/views/show.php:208
+#: ../../inc/modules/users/views/show.php:210
 #: ../../inc/modules/project/menu.php:71 ../../inc/modules/project/menu.php:81
-#: ../../inc/modules/projects/_admin/validate.php:92
-#: ../../inc/modules/projects/views/browse.php:390
+#: ../../inc/modules/projects/_admin/validate.php:93
+#: ../../inc/modules/projects/views/browse.php:392
 #: ../../inc/modules/projects/views/tags.php:305
 #: ../../inc/modules/projects/views/default.php:186
 msgid "Website"
 msgstr "Site web"
 
-#: ../../inc/modules/users/views/show.php:225
+#: ../../inc/modules/users/views/show.php:228
 msgid "User not found."
 msgstr "Utilisateur non trouvé."
 
@@ -283,7 +283,7 @@ msgstr "Étape 1 : Vérifier votre email"
 
 #: ../../inc/modules/users/views/password.php:149
 msgid ""
-"Write the email adress of your account. You will soon receive a key for the "
+"Write the email address of your account. You will soon receive a key for the "
 "step 2."
 msgstr ""
 "Écrivez l'adresse email de votre compte. Vous recevrez bientôt une clef pour "
@@ -305,7 +305,7 @@ msgstr "Étape 2 : Créer un nouveau mot de passe"
 #: ../../inc/modules/users/views/password.php:157
 msgid "Write the key you just receive by mail and set your new password."
 msgstr ""
-"Écrivez la clef que vous venez de recevoir par mail et sélectionnez votre "
+"Écrivez la clef que vous venez de recevoir par mail et définissez votre "
 "nouveau mot de passe."
 
 #: ../../inc/modules/users/views/password.php:159
@@ -331,7 +331,7 @@ msgstr ""
 "enregistré."
 
 #: ../../inc/modules/users/views/register.php:51
-msgid "Users registration has been temporarily disabled."
+msgid "User registration has been temporarily disabled."
 msgstr "L'enregistrement d'utilisateurs a été temporairement désactivé."
 
 #: ../../inc/modules/users/views/register.php:82
@@ -874,7 +874,7 @@ msgstr "Révision"
 #: ../../inc/modules/project/models/svnbrowser.php:242
 #: ../../inc/modules/project/models/svnbrowser.php:520
 #: ../../inc/modules/project/views/doc.php:460
-#: ../../inc/modules/projects/_admin/validate.php:94
+#: ../../inc/modules/projects/_admin/validate.php:95
 msgid "Date"
 msgstr "Date"
 
@@ -1041,11 +1041,11 @@ msgstr "collage"
 
 #: ../../inc/modules/project/models/timeline.php:152
 msgid "attached a %(type)s"
-msgstr "attaché un %(type)s"
+msgstr "a attaché un %(type)s"
 
 #: ../../inc/modules/project/models/timeline.php:156
 msgid "added an answer"
-msgstr "ajouté une réponse"
+msgstr "a ajouté une réponse"
 
 #: ../../inc/modules/project/models/timeline.php:158
 msgid "Changes on #%(bugid)d"
@@ -1229,7 +1229,7 @@ msgid "Show #%(bugid)d - Bug tracking - %(name)s"
 msgstr "Afficher #%(bugid)d - Gestion d'anomalies - %(name)s"
 
 #: ../../inc/modules/project/views/bugs.php:88
-msgid "You need to log in before report a bug."
+msgid "You need to log in before reporting a bug."
 msgstr "Vous devez vous connecter avant de rapporter une anomalie."
 
 #: ../../inc/modules/project/views/bugs.php:90
@@ -1292,12 +1292,12 @@ msgstr "Assigné à %(nick)s"
 #: ../../inc/modules/project/views/bugs.php:224
 #: ../../inc/modules/project/views/bugs.php:720
 msgid "Attached a %(type)s"
-msgstr "Attaché un %(type)s"
+msgstr "A attaché un %(type)s"
 
 #: ../../inc/modules/project/views/bugs.php:228
 #: ../../inc/modules/project/views/bugs.php:724
 msgid "Added an answer"
-msgstr "Ajouté une réponse"
+msgstr "A ajouté une réponse"
 
 #: ../../inc/modules/project/views/bugs.php:230
 msgid "Change %(date)s by %(nick)s"
@@ -1317,7 +1317,7 @@ msgstr "Gestion d'anomalies"
 #: ../../inc/modules/project/views/default.php:507
 #: ../../inc/modules/project/views/todo.php:207
 #: ../../inc/modules/project/views/download.php:354
-#: ../../inc/modules/projects/views/browse.php:313
+#: ../../inc/modules/projects/views/browse.php:315
 #: ../../inc/modules/projects/views/tags.php:228
 #: ../../inc/modules/projects/views/default.php:136
 msgid "Planned"
@@ -1329,7 +1329,7 @@ msgstr "Plannifiée"
 #: ../../inc/modules/project/views/default.php:508
 #: ../../inc/modules/project/views/todo.php:208
 #: ../../inc/modules/project/views/download.php:355
-#: ../../inc/modules/projects/views/browse.php:314
+#: ../../inc/modules/projects/views/browse.php:316
 #: ../../inc/modules/projects/views/tags.php:229
 #: ../../inc/modules/projects/views/default.php:137
 msgid "Development"
@@ -1341,7 +1341,7 @@ msgstr "Développement"
 #: ../../inc/modules/project/views/default.php:509
 #: ../../inc/modules/project/views/todo.php:209
 #: ../../inc/modules/project/views/download.php:356
-#: ../../inc/modules/projects/views/browse.php:315
+#: ../../inc/modules/projects/views/browse.php:317
 #: ../../inc/modules/projects/views/tags.php:230
 #: ../../inc/modules/projects/views/default.php:138
 msgid "Testing"
@@ -1353,7 +1353,7 @@ msgstr "En test"
 #: ../../inc/modules/project/views/default.php:510
 #: ../../inc/modules/project/views/todo.php:210
 #: ../../inc/modules/project/views/download.php:357
-#: ../../inc/modules/projects/views/browse.php:316
+#: ../../inc/modules/projects/views/browse.php:318
 #: ../../inc/modules/projects/views/tags.php:231
 #: ../../inc/modules/projects/views/default.php:139
 msgid "Alpha"
@@ -1365,7 +1365,7 @@ msgstr "Alpha"
 #: ../../inc/modules/project/views/default.php:511
 #: ../../inc/modules/project/views/todo.php:211
 #: ../../inc/modules/project/views/download.php:358
-#: ../../inc/modules/projects/views/browse.php:317
+#: ../../inc/modules/projects/views/browse.php:319
 #: ../../inc/modules/projects/views/tags.php:232
 #: ../../inc/modules/projects/views/default.php:140
 msgid "Beta"
@@ -1377,7 +1377,7 @@ msgstr "Bêta"
 #: ../../inc/modules/project/views/default.php:512
 #: ../../inc/modules/project/views/todo.php:212
 #: ../../inc/modules/project/views/download.php:359
-#: ../../inc/modules/projects/views/browse.php:318
+#: ../../inc/modules/projects/views/browse.php:320
 #: ../../inc/modules/projects/views/tags.php:233
 #: ../../inc/modules/projects/views/default.php:141
 msgid "Stable"
@@ -1389,7 +1389,7 @@ msgstr "Stable"
 #: ../../inc/modules/project/views/default.php:513
 #: ../../inc/modules/project/views/todo.php:213
 #: ../../inc/modules/project/views/download.php:360
-#: ../../inc/modules/projects/views/browse.php:319
+#: ../../inc/modules/projects/views/browse.php:321
 #: ../../inc/modules/projects/views/tags.php:234
 #: ../../inc/modules/projects/views/default.php:142
 msgid "Abandonned"
@@ -1510,7 +1510,7 @@ msgstr "Version :"
 
 #: ../../inc/modules/project/views/bugs.php:878
 msgid "Delete this bug report"
-msgstr "Supprimer ce rapport de bug"
+msgstr "Supprimer ce rapport d'anomalie"
 
 #: ../../inc/modules/project/views/bugs.php:882
 #: ../../inc/modules/project/views/default.php:504
@@ -1519,7 +1519,7 @@ msgstr "Supprimer ce rapport de bug"
 #: ../../inc/modules/project/views/download.php:428
 #: ../../inc/modules/project/views/forum.php:727
 #: ../../inc/modules/admin/_admin/filemanager.php:189
-#: ../../inc/modules/projects/_admin/validate.php:115
+#: ../../inc/modules/projects/_admin/validate.php:116
 #: ../../inc/modules/projects/views/delete.php:128
 msgid "Delete"
 msgstr "Supprimer"
@@ -1598,7 +1598,7 @@ msgstr "ID"
 #: ../../inc/modules/project/views/download.php:513
 #: ../../inc/modules/admin/_admin/modules.php:185
 #: ../../inc/modules/admin/_admin/modules.php:233
-#: ../../inc/modules/projects/_admin/validate.php:91
+#: ../../inc/modules/projects/_admin/validate.php:92
 msgid "Name"
 msgstr "Nom"
 
@@ -1624,7 +1624,7 @@ msgid "Resolved and closed"
 msgstr "Résolu et fermé"
 
 #: ../../inc/modules/project/views/bugs.php:1296
-msgid "You must register before report bugs."
+msgid "You must register before reporting bugs."
 msgstr "Vous devez vous enregistrer avant de rapporter des anomalies."
 
 #: ../../inc/modules/project/views/bugs.php:1298
@@ -1664,7 +1664,7 @@ msgstr "Vous devez choisir l'URL du fichier."
 #: ../../inc/modules/project/views/screenshots.php:151
 #: ../../inc/modules/project/views/download.php:236
 #: ../../inc/modules/project/views/download.php:319
-msgid "This file already exist!"
+msgid "This file already exists!"
 msgstr "Ce fichier existe déjà !"
 
 #: ../../inc/modules/project/views/screenshots.php:172
@@ -1856,7 +1856,7 @@ msgstr "Système(s) visé(s) : "
 
 #: ../../inc/modules/project/views/default.php:460
 #: ../../inc/modules/projects/views/browse.php:55
-#: ../../inc/modules/projects/views/browse.php:457
+#: ../../inc/modules/projects/views/browse.php:459
 #: ../../inc/modules/projects/views/add.php:490
 #: ../../inc/modules/projects/menu.php:84
 msgid "Platform independant"
@@ -1864,7 +1864,7 @@ msgstr "Indépendant de la plateforme"
 
 #: ../../inc/modules/project/views/default.php:483
 #: ../../inc/modules/projects/views/browse.php:54
-#: ../../inc/modules/projects/views/browse.php:456
+#: ../../inc/modules/projects/views/browse.php:458
 #: ../../inc/modules/projects/views/add.php:512
 #: ../../inc/modules/projects/menu.php:83
 msgid "Others"
@@ -2471,7 +2471,7 @@ msgid "Edit a topic"
 msgstr "Éditer un sujet"
 
 #: ../../inc/modules/project/views/forum.php:814
-#: ../../inc/modules/projects/views/add.php:548
+#: ../../inc/modules/projects/views/add.php:549
 msgid "Category:"
 msgstr "Catégorie :"
 
@@ -2741,23 +2741,23 @@ msgstr "Déconnexion"
 msgid "Validation - Projects - Administration"
 msgstr "Validation - Projets - Administration"
 
-#: ../../inc/modules/projects/_admin/validate.php:86
+#: ../../inc/modules/projects/_admin/validate.php:87
 msgid "No projects found."
 msgstr "Pas de projets trouvés."
 
-#: ../../inc/modules/projects/_admin/validate.php:93
+#: ../../inc/modules/projects/_admin/validate.php:94
 msgid "Initiator"
 msgstr "Initiateur"
 
-#: ../../inc/modules/projects/_admin/validate.php:109
+#: ../../inc/modules/projects/_admin/validate.php:110
 msgid "Go to the website"
 msgstr "Aller au site web"
 
-#: ../../inc/modules/projects/_admin/validate.php:116
+#: ../../inc/modules/projects/_admin/validate.php:117
 msgid "View and edit"
 msgstr "Voir et éditer"
 
-#: ../../inc/modules/projects/_admin/validate.php:117
+#: ../../inc/modules/projects/_admin/validate.php:118
 msgid "Validate"
 msgstr "Valider"
 
@@ -2832,7 +2832,7 @@ msgid "Browsing projects available under %(platform)s"
 msgstr "Exploration de projets disponibles sous %(platform)s"
 
 #: ../../inc/modules/projects/views/browse.php:118
-#: ../../inc/modules/projects/views/browse.php:430
+#: ../../inc/modules/projects/views/browse.php:432
 msgid "Projects map"
 msgstr "Carte des projets"
 
@@ -2845,28 +2845,28 @@ msgstr "Exploration de <strong>%s</strong> projets."
 msgid "Browsing projects"
 msgstr "Exploration des projets"
 
-#: ../../inc/modules/projects/views/browse.php:432
+#: ../../inc/modules/projects/views/browse.php:434
 #: ../../inc/modules/projects/menu.php:56
 msgid "Category"
 msgstr "Catégorie"
 
-#: ../../inc/modules/projects/views/browse.php:450
+#: ../../inc/modules/projects/views/browse.php:452
 #: ../../inc/modules/projects/menu.php:77
 msgid "System"
 msgstr "Système"
 
-#: ../../inc/modules/projects/views/browse.php:466
+#: ../../inc/modules/projects/views/browse.php:468
 #: ../../inc/modules/projects/menu.php:93
 msgid "License"
 msgstr "Licence"
 
-#: ../../inc/modules/projects/views/browse.php:477
+#: ../../inc/modules/projects/views/browse.php:479
 #: ../../inc/modules/projects/menu.php:95
 #: ../../inc/modules/paste/views/default.php:145
 msgid "Language"
 msgstr "Langage"
 
-#: ../../inc/modules/projects/views/browse.php:488
+#: ../../inc/modules/projects/views/browse.php:490
 #: ../../inc/modules/projects/menu.php:97
 msgid "Translation"
 msgstr "Traduction"
@@ -3095,17 +3095,17 @@ msgstr "Langage(s) :"
 msgid "Translations:"
 msgstr "Traductions :"
 
-#: ../../inc/modules/projects/views/add.php:546
+#: ../../inc/modules/projects/views/add.php:547
 msgid "Final informations"
 msgstr "Informations finales"
 
-#: ../../inc/modules/projects/views/add.php:571
+#: ../../inc/modules/projects/views/add.php:572
 msgid "License:"
 msgstr "Licence :"
 
-#: ../../inc/modules/projects/views/add.php:591
+#: ../../inc/modules/projects/views/add.php:592
 msgid "Describe your project"
-msgstr "Dévrivez votre projet"
+msgstr "Décrivez votre projet"
 
 #: ../../inc/modules/projects/menu.php:53
 msgid "Browse all projects"
@@ -4045,7 +4045,7 @@ msgstr "Pilote"
 
 #: ../../inc/data/categories.php:51
 msgid "Mainframe"
-msgstr ""
+msgstr "Ordinateur central"
 
 #: ../../inc/data/categories.php:53
 msgid "Image and graphics"

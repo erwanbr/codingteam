@@ -85,7 +85,7 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
             if (!$this->ct_session->isLogged())
-                $this->error->displayError(i18n('You need to log in before report a bug.'), 0);
+                $this->error->displayError(i18n('You need to log in before reporting a bug.'), 0);
 
             $title = i18n('Report a bug - Bug tracking - %(name)s', array('name' => $this->name));
         }
@@ -1293,7 +1293,7 @@ class View {
             if ($this->ct_session->isLogged())
                 $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>';
             else
-                $this->maincontent .= '<em>'.i18n('You must register before report bugs.').'</em>';
+                $this->maincontent .= '<em>'.i18n('You must register before reporting bugs.').'</em>';
 
             $this->maincontent .= '<h2>'.i18n('Latest bugs filed').'</h2>
 

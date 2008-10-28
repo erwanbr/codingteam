@@ -233,7 +233,7 @@ class View {
                             mkdir($content_dir, 0755);
 
                         if (file_exists($content_dir.$filename))
-                            $this->form_error = i18n('This file already exist!');
+                            $this->form_error = i18n('This file already exists!');
                 
                         if (!$this->form_error)
                         {
@@ -316,7 +316,7 @@ class View {
                             mkdir($content_dir, 0755);
 
                         if (file_exists($content_dir.$filename))
-                            $this->form_error = i18n('This file already exist!');
+                            $this->form_error = i18n('This file already exists!');
                 
                         if (!$this->form_error)
                         {

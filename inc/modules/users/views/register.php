@@ -48,7 +48,7 @@ class View {
         $this->config = getClass('config', $this->ct_db);
 
         if (!$this->config->get('users', 'allow-registration'))
-            $this->error->displayError(i18n('Users registration has been temporarily disabled.'), 0);
+            $this->error->displayError(i18n('User registration has been temporarily disabled.'), 0);
     }
 
     function showFeed()

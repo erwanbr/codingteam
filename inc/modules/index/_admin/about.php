@@ -146,7 +146,7 @@ class View {
 
         $this->maincontent .= $textview->loadView($value, $check).
         '<br /><br />
-        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Previsualise').'" />
+        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Preview').'" />
               <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
               </p>
               </form>';

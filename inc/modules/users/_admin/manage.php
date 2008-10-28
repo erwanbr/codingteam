@@ -187,7 +187,7 @@ class View {
                       <option value="administrator" '.( ($user['level'] == 'administrator') ? 'selected="selected"' : '').'  onclick="javascript:alert(\''.i18n('An administrator can do everything. Do not forget that.').'\');">'.i18n('Administrator').'</option>
                       <option value="member" '.( ($user['level'] == 'member') ? 'selected="selected"' : '').'>'.i18n('Member').'</option>
                       <option value="banned" '.( ($user['level'] == 'banned') ? 'selected="selected"' : '').'>'.i18n('Banned').'</option>
-                      <option value="deleted" '.( ($user['level'] == 'deleted') ? 'selected="selected"' : '').' onclick="javascript:alert(\''.i18n('You are about deleting an user. This action is unrecoverable and the profile will be deleted.').'\');">'.i18n('Deleted').'</option>
+                      <option value="deleted" '.( ($user['level'] == 'deleted') ? 'selected="selected"' : '').' onclick="javascript:alert(\''.i18n('You are about to delete an user. This action is unrecoverable and the profile will be deleted.').'\');">'.i18n('Deleted').'</option>
                     </select>
 
                     <input type="submit" value="'.i18n('Change').'" />

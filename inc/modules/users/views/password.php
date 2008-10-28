@@ -146,7 +146,7 @@ class View {
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
 
         $this->maincontent .= '<h3>'.i18n('Step 1: Verify your email').'</h3>
-            <p>'.i18n('Write the email adress of your account. You will soon receive a key for the step 2.').'</p>
+            <p>'.i18n('Write the email address of your account. You will soon receive a key for the step 2.').'</p>
             <form action="'.getURLbyTags($this->page).'" method="post">
             <strong>'.i18n('Email: ').'</strong><br />&nbsp;<input type="text" name="mail" />
             <p><input class="submit" type="submit" value="'.i18n('Go!').'" /></p></form>
