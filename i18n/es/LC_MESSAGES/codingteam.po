@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-10-28 18:14+0400\n"
+"POT-Creation-Date: 2008-10-30 01:50+0400\n"
 "PO-Revision-Date: 2008-10-22 22:30+0300\n"
 "Last-Translator: Thomas Julien <terr1enrun@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -69,8 +69,8 @@ msgid "Change"
 msgstr "Cambiar"
 
 #: ../../inc/modules/users/_admin/menu.php:38
-#: ../../inc/modules/search/views/default.php:56
-#: ../../inc/modules/head_search/head_search.php:36
+#: ../../inc/modules/search/views/default.php:57
+#: ../../inc/modules/head_search/head_search.php:37
 msgid "Users"
 msgstr "Usuarios"
 
@@ -151,7 +151,11 @@ msgstr "Mostrar mensajes de este usuario"
 msgid "Show news from this user"
 msgstr "Mostrar las noticias de este usuario"
 
-#: ../../inc/modules/users/views/show.php:127
+#: ../../inc/modules/users/views/show.php:126
+msgid "Show notepad entries from this user"
+msgstr ""
+
+#: ../../inc/modules/users/views/show.php:128
 #: ../../inc/modules/search/views/default.php:51
 #: ../../inc/modules/head_search/head_search.php:31
 #: ../../inc/modules/projects/_admin/menu.php:38
@@ -163,7 +167,7 @@ msgstr "Mostrar las noticias de este usuario"
 msgid "Projects"
 msgstr "Proyectos"
 
-#: ../../inc/modules/users/views/show.php:130
+#: ../../inc/modules/users/views/show.php:131
 #: ../../inc/modules/index/views/default.php:147
 #: ../../inc/modules/index/views/default.php:175
 #: ../../inc/modules/projects/views/browse.php:220
@@ -172,7 +176,7 @@ msgstr "Proyectos"
 msgid "Project name"
 msgstr "Nombre del proyecto"
 
-#: ../../inc/modules/users/views/show.php:131
+#: ../../inc/modules/users/views/show.php:132
 #: ../../inc/modules/index/views/default.php:176
 #: ../../inc/modules/projects/views/browse.php:227
 #: ../../inc/modules/projects/views/tags.php:144
@@ -180,14 +184,14 @@ msgstr "Nombre del proyecto"
 msgid "Registered"
 msgstr "Registrado"
 
-#: ../../inc/modules/users/views/show.php:132
+#: ../../inc/modules/users/views/show.php:133
 #: ../../inc/modules/projects/views/browse.php:234
 #: ../../inc/modules/projects/views/tags.php:151
 #: ../../inc/modules/projects/views/default.php:113
 msgid "Popularity"
 msgstr "Popularity"
 
-#: ../../inc/modules/users/views/show.php:133
+#: ../../inc/modules/users/views/show.php:134
 #: ../../inc/modules/project/views/download.php:450
 #: ../../inc/modules/project/views/download.php:515
 #: ../../inc/modules/index/views/default.php:148
@@ -197,7 +201,7 @@ msgstr "Popularity"
 msgid "Downloads"
 msgstr "Descargas"
 
-#: ../../inc/modules/users/views/show.php:190
+#: ../../inc/modules/users/views/show.php:191
 #: ../../inc/modules/project/views/download.php:443
 #: ../../inc/modules/project/views/download.php:495
 #: ../../inc/modules/project/menu.php:95
@@ -210,14 +214,14 @@ msgstr "Descargas"
 msgid "Download"
 msgstr "Descargar"
 
-#: ../../inc/modules/users/views/show.php:194
+#: ../../inc/modules/users/views/show.php:195
 #: ../../inc/modules/projects/views/browse.php:372
 #: ../../inc/modules/projects/views/tags.php:285
 #: ../../inc/modules/projects/views/default.php:170
 msgid "Filed in: "
 msgstr "Guardado en:"
 
-#: ../../inc/modules/users/views/show.php:210
+#: ../../inc/modules/users/views/show.php:211
 #: ../../inc/modules/project/menu.php:71 ../../inc/modules/project/menu.php:81
 #: ../../inc/modules/projects/_admin/validate.php:93
 #: ../../inc/modules/projects/views/browse.php:392
@@ -226,7 +230,7 @@ msgstr "Guardado en:"
 msgid "Website"
 msgstr "Sitio Web"
 
-#: ../../inc/modules/users/views/show.php:228
+#: ../../inc/modules/users/views/show.php:229
 msgid "User not found."
 msgstr "Usuario no encontrado."
 
@@ -705,8 +709,8 @@ msgid "Top"
 msgstr "Mejor"
 
 #: ../../inc/modules/search/views/default.php:38
-#: ../../inc/modules/search/views/default.php:360
-#: ../../inc/modules/head_search/head_search.php:68
+#: ../../inc/modules/search/views/default.php:369
+#: ../../inc/modules/head_search/head_search.php:69
 msgid "Search"
 msgstr "Búsqueda"
 
@@ -759,52 +763,62 @@ msgstr "Foro"
 msgid "News"
 msgstr "Noticias"
 
-#: ../../inc/modules/search/views/default.php:293
+#: ../../inc/modules/search/views/default.php:56
+#: ../../inc/modules/head_search/head_search.php:36
+#: ../../inc/modules/paste/views/new.php:151
+#: ../../inc/modules/paste/views/default.php:38
+#: ../../inc/modules/paste/views/default.php:75
+#: ../../inc/modules/paste/views/default.php:132
+#: ../../inc/modules/paste/menu.php:39
+msgid "Notepad"
+msgstr "Bloc de notas"
+
+#: ../../inc/modules/search/views/default.php:302
 msgid "Search in CodingTeam"
 msgstr "Buscar en CodingTeam"
 
-#: ../../inc/modules/search/views/default.php:294
+#: ../../inc/modules/search/views/default.php:303
 msgid "Edit criterias"
 msgstr "Modificar criterios"
 
-#: ../../inc/modules/search/views/default.php:298
+#: ../../inc/modules/search/views/default.php:307
 msgid "Search for:"
 msgstr "Buscar:"
 
-#: ../../inc/modules/search/views/default.php:302
+#: ../../inc/modules/search/views/default.php:311
 msgid "As:"
 msgstr "Como:"
 
-#: ../../inc/modules/search/views/default.php:317
+#: ../../inc/modules/search/views/default.php:326
 msgid "In:"
 msgstr "En:"
 
-#: ../../inc/modules/search/views/default.php:341
+#: ../../inc/modules/search/views/default.php:350
 msgid "Show by project:"
 msgstr "Mostrar por proyecto:"
 
-#: ../../inc/modules/search/views/default.php:343
+#: ../../inc/modules/search/views/default.php:352
 msgid "version: "
 msgstr "versión:"
 
-#: ../../inc/modules/search/views/default.php:347
+#: ../../inc/modules/search/views/default.php:356
 msgid "Results number:"
 msgstr "Resultados número:"
 
-#: ../../inc/modules/search/views/default.php:364
+#: ../../inc/modules/search/views/default.php:373
 msgid "Results"
 msgstr "Resultados"
 
-#: ../../inc/modules/search/views/default.php:486
-#: ../../inc/modules/search/views/default.php:598
+#: ../../inc/modules/search/views/default.php:509
+#: ../../inc/modules/search/views/default.php:621
 msgid "No results."
 msgstr "No hay resultados."
 
-#: ../../inc/modules/search/views/default.php:501
+#: ../../inc/modules/search/views/default.php:524
 msgid "External results"
 msgstr "Exteriores resultados"
 
-#: ../../inc/modules/search/views/default.php:525
+#: ../../inc/modules/search/views/default.php:548
 msgid "Results from <strong>%(server)s</strong>:"
 msgstr "Los resultados de <strong>%(server)s</strong> :"
 
@@ -1516,7 +1530,7 @@ msgstr "Suprimir este informe de error"
 #: ../../inc/modules/project/views/forum.php:727
 #: ../../inc/modules/admin/_admin/filemanager.php:189
 #: ../../inc/modules/projects/_admin/validate.php:116
-#: ../../inc/modules/projects/views/delete.php:128
+#: ../../inc/modules/projects/views/delete.php:130
 msgid "Delete"
 msgstr "Borrar"
 
@@ -2891,15 +2905,15 @@ msgstr "No puede eliminar un proyecto antes de su registro."
 msgid "You cannot delete a project that are not yours."
 msgstr "No puede eliminar un proyecto que no son los suyos."
 
-#: ../../inc/modules/projects/views/delete.php:96
+#: ../../inc/modules/projects/views/delete.php:98
 msgid "%(project)s has been deleted!"
 msgstr "%(project)s se ha suprimido!"
 
-#: ../../inc/modules/projects/views/delete.php:123
+#: ../../inc/modules/projects/views/delete.php:125
 msgid "Delete %(project)s!"
 msgstr "Borrar %(project)s !"
 
-#: ../../inc/modules/projects/views/delete.php:124
+#: ../../inc/modules/projects/views/delete.php:126
 msgid ""
 "Do you <strong>REALLY</strong> want to delete this project (and all related "
 "datas) ?"
@@ -2907,7 +2921,7 @@ msgstr ""
 "¿Usted <strong>REALMENTE</strong> desea eliminar este proyecto (y todos los "
 "datos)?"
 
-#: ../../inc/modules/projects/views/delete.php:125
+#: ../../inc/modules/projects/views/delete.php:127
 msgid ""
 "If you know what you are doing, you can delete this project. This action is "
 "not cancelable."
@@ -2915,7 +2929,7 @@ msgstr ""
 "Si usted sabe lo que está haciendo, puede eliminar este proyecto. Esta "
 "acción no es cancelable."
 
-#: ../../inc/modules/projects/views/delete.php:129
+#: ../../inc/modules/projects/views/delete.php:131
 msgid ""
 "Do you really want to delete this project?\\nDeleting a project will delete "
 "all relative datas like uploaded files, hosted code, wiki pages...\\nThis "
@@ -3118,14 +3132,6 @@ msgid ""
 msgstr ""
 "Debes elegir un título, un alias, un idioma y tienes que entrar en el texto "
 "para pegar."
-
-#: ../../inc/modules/paste/views/new.php:151
-#: ../../inc/modules/paste/views/default.php:38
-#: ../../inc/modules/paste/views/default.php:75
-#: ../../inc/modules/paste/views/default.php:132
-#: ../../inc/modules/paste/menu.php:39
-msgid "Notepad"
-msgstr "Bloc de notas"
 
 #: ../../inc/modules/paste/views/new.php:152
 msgid "Add a new entrie"

@@ -65,6 +65,8 @@ class View {
             
                 $listkeys = $this->config->update($group, $field, $value);
             }
+
+            deleteCacheVersion('-', TRUE);
         }
     }
 

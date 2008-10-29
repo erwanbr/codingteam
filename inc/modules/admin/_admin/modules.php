@@ -73,6 +73,7 @@ class View {
                     $rs->execute();
                 }
 
+                deleteCacheVersion('-'.$this->page[5], TRUE);
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
             else
@@ -96,6 +97,7 @@ class View {
 
                 file_put_contents($file, $module_xml->asXML());
 
+                deleteCacheVersion('-'.$this->page[5], TRUE);
                 Header('Location: '.$baseurl.'admin/admin/modules');
             }
             else
@@ -122,6 +124,7 @@ class View {
                 }
                 file_put_contents($file, $view_xml->asXML());
 
+                deleteCacheVersion('-'.$this->page[5], TRUE);
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
@@ -149,6 +152,7 @@ class View {
                 }
                 file_put_contents($file, $view_xml->asXML());
 
+                deleteCacheVersion('-'.$this->page[5], TRUE);
                 Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else

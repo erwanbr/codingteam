@@ -515,7 +515,7 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
     // Delete cached page for all available langs
     $langdir = opendir($basedir.'/i18n/');
     while ($lang = readdir($langdir))
-        if ($lang != '..')
+        if ($lang != '..' && $lang != '.svn')
         {
             if ($lang == '.')
                 $lang = 'en';
@@ -538,7 +538,7 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
                     while ($rec = readdir($recdir))
                         if (mb_substr($rec, 0, 1) != '.')
                         {
-                            $strduo = $cdl.str_replace('/', '-', $pagetag);
+                            $strduo = $lang.str_replace('/', '-', $pagetag);
                             if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
                             {
                                 unlink($basedir.'/public/cache/'.$type.'/'.$rec);

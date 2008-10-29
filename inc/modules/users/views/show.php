@@ -123,6 +123,7 @@ class View {
                   <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-doc">'.i18n('Show documentation from this user').'</a></li>
                   <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-forum">'.i18n('Show messages from this user').'</a></li>
                   <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-news">'.i18n('Show news from this user').'</a></li>
+                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=notepad">'.i18n('Show notepad entries from this user').'</a></li>
                 </ul>
                 <h2 style="clear: left;">'.i18n('Projects').'</h2>
                 <table style="width: 100%;">

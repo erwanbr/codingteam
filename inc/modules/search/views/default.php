@@ -53,6 +53,7 @@ class View {
                                 'projects-doc' => i18n('Documentation'),
                                 'projects-forum' => i18n('Forum'),
                                 'projects-news' => i18n('News'),
+                                'notepad' => i18n('Notepad'),
                                 'users' => i18n('Users')
                                 );
 
@@ -121,6 +122,14 @@ class View {
                                           'content' => 'text',
                                           'db-table' => 'projects_news'
                                           );
+
+        $dbrules['notepad'] = array('name' => 'title',
+                                    'author' => 'registered_id',
+                                    'author_' => 'unregistered_nick',
+                                    'date' => 'date',
+                                    'content' => 'source',
+                                    'db-table' => 'notepad'
+                                   );
 
         $dbrules['users'] = array('name' => array('nickname', 'name', 'surname'),
                                   'author' => array('nickname', 'name', 'surname'),
@@ -457,6 +466,20 @@ class View {
                           </td>
                           <td style="background-color: '.$color.';">
                             '.map_str(htmlspecialchars($result['text']), 120).'
+                          </td>
+                        </tr>';
+                        break;
+
+                    case 'notepad':
+                        $this->maincontent .= '
+                        <tr>
+                          <td style="width: 20%;background-image: url(\'public/images/icons/actions/edit-paste.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
+                            <a href="paste/show/'.$result['id'].'" style="display: block;">
+                              '.map_str(htmlspecialchars($result['title']), 32).'
+                            </a>
+                          </td>
+                          <td style="background-color: '.$color.';">
+                            '.map_str(htmlspecialchars($result['source']), 120).'
                           </td>
                         </tr>';
                         break;

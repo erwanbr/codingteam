@@ -75,7 +75,7 @@ class View {
 
     function treatForms()
     {
-        // Delete thoe project
+        // Delete the project
         if (isset($_POST['delete-project']) && $_POST['delete-project'] === 'valid')
         {
             if (isset($_SESSION['token']) && isset($_SESSION['token_time']) &&
@@ -91,6 +91,8 @@ class View {
 
                 global $basedir;
                 exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
+
+                deleteCacheVersion('/project/'.$this->dbname, TRUE);
 
                 $this->project->deleteProject();
                 $this->form_info = i18n('%(project)s has been deleted!', array('project' => $this->name));

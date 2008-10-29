@@ -358,7 +358,7 @@ class View {
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
 
-                    deleteCacheVersion('/projects/browse');
+                    deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags', TRUE);
                     deleteCacheVersion('/project/'.$this->form_dbname);
 

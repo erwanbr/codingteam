@@ -33,6 +33,7 @@ class head_search {
                                 'projects-doc' => i18n('Documentation'),
                                 'projects-forum' => i18n('Forum'),
                                 'projects-news' => i18n('News'),
+                                'notepad' => i18n('Notepad'),
                                 'users' => i18n('Users')
                                 );
     }
