@@ -113,7 +113,6 @@ class ProjectMenu {
                                '><a href="project/'.$this->dbname.'/bugs">' ).i18n('Tracker').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                    <ul class="submenu">
                                     '.( ($this->views['roadmap'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/roadmap">'.i18n('Roadmap').'</a></li>' : '' ).'
-                                    '.( ($this->views['todo'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/todo">'.i18n('Todo list').'</a></li>' : '' ).'
                                     <li><a href="project/'.$this->dbname.'/bugs">'.i18n('Bugs list').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/bugs/add"><strong>'.i18n('Report a bug').'</strong></a></li>
                                   </ul>

@@ -163,30 +163,30 @@ class View {
         $i = 0;
         while ($file = readdir($handle))
         {
-            if (!in_array($file, array('.', '..', '.svn', 'svn', 'images', 'www-website', 'muclogs', 'functions.js', 'csshover.htc')))
+            if (!in_array($file, array('.', '..', '.svn', 'svn', 'images', 'muclogs', 'functions.js')))
             {
 
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $color = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $color = 'background_table_first';
 
                 if (is_dir($basedir.'/public'.$request.$file))
                 {
                     $this->maincontent .= '<tr>
-                    <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
-                    <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
-                    <td style="background:'.$color.';" class="center">-</td>
-                    <td style="background:'.$color.';" class="current-td center">-</td>
+                    <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
+                    <td class="'.$color.'"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
+                    <td class="'.$color.' center">-</td>
+                    <td class="'.$color.' center current-td">-</td>
                     </tr>';
                 }
                 else
                 {
                     $this->maincontent .= '<tr>
-                    <td style="background:'.$color.';width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
-                    <td style="background:'.$color.';"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
-                    <td style="background:'.$color.';" class="center">'.format_size(filesize($basedir.'/public'.$request.$file)).'</td>
-                    <td style="background:'.$color.';" class="current-td center"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'.i18n('Delete').'</a></td>
+                    <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
+                    <td class="'.$color.'"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
+                    <td class="'.$color.' center">'.format_size(filesize($basedir.'/public'.$request.$file)).'</td>
+                    <td class="'.$color.' center current-td"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'.i18n('Delete').'</a></td>
                     </tr>';
                 }
 

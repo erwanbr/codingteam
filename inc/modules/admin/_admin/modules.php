@@ -180,7 +180,7 @@ class View {
 
                 $this->maincontent .= '<h1>'.i18n('Modules').'</h1>
                 <h2>'.htmlspecialchars($name['name']).'</h2>
-                <p style="border-bottom: 1px #ccc solid;margin-bottom: 10px;padding-bottom: 5px;">
+                <p style="margin-bottom: 10px;padding-bottom: 5px;" class="border_bottom">
                   <em>'.htmlspecialchars($module_xml->description).'</em>
                 </p>
                 <table style="margin-bottom: 20px;width: 100%;">
@@ -207,14 +207,14 @@ class View {
                     }
 
                     if ($i & 1)
-                        $bg = '#fff';
+                        $bg = 'background_table_second';
                     else
-                        $bg = '#f0f0f0';
+                        $bg = 'background_table_first';
 
                     $this->maincontent .= '<tr>
                     <td style="width: 15px;background: '.$color.';">&nbsp;</td>
-                    <td style="background: '.$bg.';"><strong>'.htmlspecialchars($view['name']).'</strong></td>
-                    <td style="background: '.$bg.';" class="center">'.( ($view['name'] == 'default') ? '-' : $link ).'</td>
+                    <td class="'.$bg.'"><strong>'.htmlspecialchars($view['name']).'</strong></td>
+                    <td class="'.$bg.' center">'.( ($view['name'] == 'default') ? '-' : $link ).'</td>
                     </tr>';
 
                     $i ++;
@@ -268,15 +268,15 @@ class View {
                     }
 
                     if ($i & 1)
-                        $bg = '#fff';
+                        $bg = 'background_table_second';
                     else
-                        $bg = '#f0f0f0';
+                        $bg = 'background_table_first';
 
                     $this->maincontent .= '<tr>
                     <td style="width: 5px;background: '.$color.';">&nbsp;</td>
-                    <td style="background: '.$bg.';"><a href="admin/admin/modules/confmod/'.$module.'"><strong>'.htmlspecialchars($name['name']).'</strong></a></td>
-                    <td style="background: '.$bg.';"><em>'.htmlspecialchars($module_xml->description).'</em></td>
-                    <td style="background: '.$bg.';" class="center">'.( (in_array($module, array('users', 'index', 'projects', 'project'))) ? '-' : $link ).'</td>
+                    <td class="'.$bg.'"><a href="admin/admin/modules/confmod/'.$module.'"><strong>'.htmlspecialchars($name['name']).'</strong></a></td>
+                    <td class="'.$bg.'"><em>'.htmlspecialchars($module_xml->description).'</em></td>
+                    <td class="'.$bg.' center">'.( (in_array($module, array('users', 'index', 'projects', 'project'))) ? '-' : $link ).'</td>
                     </tr>';
 
                     $i ++;

@@ -59,10 +59,11 @@ class View {
                 $result = $date_src - $date_post;
                 $days = (int)$result / (60 * 60 * 24);
             
-                if ($list[$i]['time'] == 'd' AND $days > 1)
+                if ( ($list[$i]['time'] == 'd' AND $days > 1) OR ($list[$i]['time'] == 'm' AND $days > 30) )
+                {
                     $this->paste->removePaste($list[$i]['id']);
-                elseif ($list[$i]['time'] == 'm' AND $days > 30)
-                    $this->paste->removePaste($list[$i]['id']);
+                    deleteCacheVersion('/paste/show/'.$list[$i]['id']);
+                }
 
                 $i ++;
             }
@@ -150,25 +151,25 @@ class View {
             while ($i < count($list))
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $class = 'background_table_second';
                 else
-                    $color = '#ffffff';
+                    $class = 'background_table_first';
                 
-                $this->maincontent .= '<tr><td style="width: 50%;background: '.$color.';"><a href="paste/show/'.$list[$i]['id'].'"><strong>
+                $this->maincontent .= '<tr><td style="width: 50%;" class="'.$class.'"><a href="paste/show/'.$list[$i]['id'].'"><strong>
                         '.map_str(htmlspecialchars($list[$i]['title']), 45).'</strong></a></td>';
                         
                 if (!empty($list[$i]['unregistered_nick']))
-                    $this->maincontent .= '<td style="width: 25%;background: '.$color.';">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
+                    $this->maincontent .= '<td style="width: 25%;" class="'.$class.'">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
                 else
                 {
                     $user = getUser($list[$i]['registered_id'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
-                    $this->maincontent .= '<td style="width: 25%;background: '.$color.';"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
+                    $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
                 }
 
                 global $basedir;
                 require($basedir.'/inc/data/language.php');
-                $this->maincontent .= '<td style="width: 25%;background: '.$color.';"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
+                $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
                 $i ++;
             }
             $this->maincontent .= '</tbody>

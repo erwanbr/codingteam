@@ -451,7 +451,7 @@ class View {
                 $this->maincontent .= '<label><input type="radio" name="logo" value="no" checked="checked" /><em>'.i18n('No logo').'</em></label><br />';
 
             $this->maincontent .= '</p>
-                <div style="margin-left: 40px;border-left: 1px #8e8e8e dotted;padding-left: 10px;">
+                <div style="margin-left: 40px;padding-left: 10px;" class="border_left_dotted">
                 <label><input type="radio" name="logo" value="url"';
                 if ($selected == 'url')
                     $this->maincontent .= 'checked="checked"';                
@@ -493,7 +493,7 @@ class View {
                         $this->maincontent .= 'checked="checked"';
                     $this->maincontent .= '/>&nbsp;'.i18n('or:').'</label>
             </p>
-                    <div style="margin-left: 40px;border-left: 1px #8e8e8e dotted;padding-left: 10px;margin-bottom: 15px;">
+                    <div style="margin-left: 40px;padding-left: 10px;margin-bottom: 15px;" class="border_left_dotted">
                     <label><input type="checkbox" name="platform-desc[]" value="posix"';
                     if (is_array($selected) && in_array('posix', $selected))
                         $this->maincontent .= 'checked="checked"';

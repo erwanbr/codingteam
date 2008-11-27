@@ -49,7 +49,7 @@ function cmdlaunch($cmd)
 /**
  * Svn class
  */
-class Svn {
+class Subversion {
 
 
     /**

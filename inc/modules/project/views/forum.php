@@ -487,14 +487,14 @@ class View {
             foreach ($this->categories as $key => $value)
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $class = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $class = 'background_table_first';
 
                 $this->maincontent .= '<tr>
-                <td style="background: '.$color.';"><a href="project/'.$this->dbname.'/forum/category/'.$key.'">'.$value.'</a></td>
-                <td class="center" style="font-weight: bold;background: '.$color.';">'.$this->project_forum->countTopics($key, $this->id).'</td>
-                <td class="center" style="font-weight: bold;background: '.$color.';">'.$this->project_forum->countMessages($key, $this->id).'</td>
+                <td class="'.$class.'"><a href="project/'.$this->dbname.'/forum/category/'.$key.'">'.$value.'</a></td>
+                <td class="center '.$class.'" style="font-weight: bold;">'.$this->project_forum->countTopics($key, $this->id).'</td>
+                <td class="center '.$class.'" style="font-weight: bold;">'.$this->project_forum->countMessages($key, $this->id).'</td>
                 </tr>';
 
                 $i ++;
@@ -587,9 +587,9 @@ class View {
             foreach ($topics as $topic)
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $class = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $class = 'background_table_first';
 
                 if (!empty($topic['unregistered_nick']))
                     $nick = htmlspecialchars($topic['unregistered_nick']);
@@ -601,7 +601,7 @@ class View {
                 }
 
                 $this->maincontent .= '<tr>
-                <td style="background: '.$color.';"><a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">';
+                <td class="'.$class.'"><a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">';
 
                 if (!$topic['is_open'])
                     $this->maincontent .= '<span style="text-decoration: line-through;font-weight: bold;">'.map_str(htmlspecialchars($topic['title']), 50).'</span>';
@@ -609,7 +609,7 @@ class View {
                     $this->maincontent .= '<strong>'.map_str(htmlspecialchars($topic['title']), 60).'</strong>';
 
                 $this->maincontent .= '</a><br />
-                <span style="color: #8e8e8e;font-style: italic;">'.i18nDate($topic['datetime'], $this->lang);
+                <span class="text_normal" style="font-style: italic;">'.i18nDate($topic['datetime'], $this->lang);
 
                 $max = 10;
                 $total = $topic['answers'];
@@ -628,8 +628,8 @@ class View {
                 }
 
                 $this->maincontent .= '</span></td>
-                <td class="center" style="background: '.$color.';">'.$nick.'</td>
-                <td class="center" style="font-weight: bold;background: '.$color.';">'.$topic['answers'].'</td>
+                <td class="center '.$class.'">'.$nick.'</td>
+                <td class="center '.$class.'" style="font-weight: bold;">'.$topic['answers'].'</td>
                 </tr>';
 
                 $i ++;
@@ -670,9 +670,9 @@ class View {
 
             if (isset($this->page[6]) && $this->page[6] == 1 || !isset($this->page[6]))
             {
-                $this->maincontent .= '<table style="width: 100%;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">
+                $this->maincontent .= '<table style="width: 100%;" class="border_bottom border_left">
                  <tr>
-                  <td style="width: 20%;background: #fefefe;border-right: 1px #8a8 solid;vertical-align: top;">'
+                  <td style="width: 20%;vertical-align: top;" class="background_minor border_right">'
                   .show_user_infos($this->post_unregistered_nick, $this->post_registered_id, $this->ct_db, $this->lang).
                   '<br /><br /><em>'.i18n('Posted on %(date)s.', array('date' => i18nDate($this->project_forum->getDatetime(), $this->lang))).'</em>';
 
@@ -704,9 +704,9 @@ class View {
             foreach ($answers[1] as $answer)
             {
                 $this->maincontent .= '
-                <table style="margin-top: 20px;width: 100%;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;" id="answer'.$answer['id'].'">
+                <table style="margin-top: 20px;width: 100%;" class="border_bottom border_left" id="answer'.$answer['id'].'">
                  <tr>
-                  <td style="width: 20%;background: #fefefe;border-right: 1px #8a8 solid;vertical-align: top;">'
+                  <td style="width: 20%;vertical-align: top;" class="background_minor border_right">'
                   .show_user_infos($answer['unregistered_nick'], $answer['registered_id'], $this->ct_db, $this->lang).
                   '<br /><br /><em>'.i18n('Posted on %(date)s.', array('date' => i18nDate($answer['datetime'], $this->lang))).'</em>';
 
@@ -841,7 +841,7 @@ class View {
             {
                 $captcha = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
                 <strong>'.i18n('Captcha security:').'</strong><br />
                 '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -894,7 +894,7 @@ class View {
             {
                 $captcha = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
                 <strong>'.i18n('Captcha security:').'</strong><br />
                 '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

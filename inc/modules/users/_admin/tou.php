@@ -102,7 +102,7 @@ class View {
         $txtval = $texts->get('tou');
 
         if (is_string($this->form_previsualise))
-            $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$textview->prepare($this->form_previsualise, $this->form_allow_nl2br).'</div>';
+            $this->maincontent .= '<div style="margin: 5px;padding: 5px;"  class="border_top border_bottom border_left border_right">'.$textview->prepare($this->form_previsualise, $this->form_allow_nl2br).'</div>';
 
         if (is_string($this->form_finalize))
             $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';

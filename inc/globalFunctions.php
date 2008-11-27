@@ -356,7 +356,7 @@ function convertDate($date, $in, $out)
  */
 function map_str($str, $char)
 {
-    if (strlen($str) > $char)
+    if (mb_strlen($str) > $char)
         return mb_substr($str, 0, $char).'...';
     else
         return mb_substr($str, 0, $char);
@@ -622,8 +622,8 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         $length = 32;
 
     if (!empty($unregistered_nick))
-        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: '.$length.'px;height: '.$length.'px;" />
-        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span style="color: #8e8e8e;font-style: italic;">'.i18n('Anonymous user').'</span>';
+        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'"  class="border_left border_right border_top border_bottom" style="float: left;padding: 1px;margin-right: 5px;width: '.$length.'px;height: '.$length.'px;" />
+        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span class="text_normal" style="font-style: italic;">'.i18n('Anonymous user').'</span>';
     else
     {
         $user = getUser($registered_id, $ct_db);
@@ -649,26 +649,26 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         else
             $logourl = $baseavatar;
 
-        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" style="float: left;padding: 1px;margin-right: 5px;border: 1px #8e8e8e solid;width: '.$length.'px;height: '.$length.'px;" />
+        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" class="border_left border_right border_top border_bottom" style="float: left;padding: 1px;margin-right: 5px;width: '.$length.'px;height: '.$length.'px;" />
         <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a>';
 
         if ($user->getLevel() == 'deleted')
         {
-            $return .= '<br /><span style="color: #8e8e8e;font-style: italic;">'.i18n('Deleted user').'</span>';
+            $return .= '<br /><span class="text_normal" style="font-style: italic;">'.i18n('Deleted user').'</span>';
         }
         else
         {
             if (!empty($jabberid))
-                $return .= '<br /><span style="color: #8e8e8e;font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, 2).'.txt"></script></span>';
+                $return .= '<br /><span class="text_normal" style="font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, 2).'.txt"></script></span>';
 
             if ($details)
                 $return .= '<br /><br />'.htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname()).'
-                <br /><span style="color: #8e8e8e;">'.i18n('Registered on %(date)s.', array('date' => i18nDate($user->getDate(), $lang))).'</span>';
+                <br /><span class="text_normal">'.i18n('Registered on %(date)s.', array('date' => i18nDate($user->getDate(), $lang))).'</span>';
 
             if ($toolbar)
             {
                 $return .= '
-                <div style="background: #f0f0f0;width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
+                <div class="background_important" style="width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
                 <a href="mailto:'.cryptmail(htmlspecialchars($user->getEmail())).'" title="'.i18n('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'.i18n('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
 
                 if (!empty($jabberid))

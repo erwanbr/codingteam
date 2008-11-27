@@ -39,8 +39,6 @@ class JabberMenu {
         $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => i18n('Jabber'), 'position' => 2);
 
         // Page menu
-        $this->pagemenu = '';
-
         if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')
             $this->pagemenu .= '<ul id="rootmenu">
             <li '.( ($this->page[2] == 'default') ?

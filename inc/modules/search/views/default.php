@@ -304,11 +304,11 @@ class View {
         <form action="'.getURLbyTags($this->page).'/" method="get">
         <table style="width: 72%;">
          <tr>
-          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'.i18n('Search for:').'</strong></td>
+          <td style="width: 25%;" class="border_right"><strong>'.i18n('Search for:').'</strong></td>
           <td style="padding-left: 10px;"><input type="text" name="keyword" style="width: 95%" value="'.((!empty($this->keyword)) ? htmlspecialchars($this->keyword) : '').'" /></td>
          </tr>
          <tr>
-          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'.i18n('As:').'</strong></td>
+          <td style="width: 25%;vertical-align: top;" class="border_right"><strong>'.i18n('As:').'</strong></td>
           <td style="padding-left: 10px;">';
 
         foreach ($this->as_array as $key => $value)
@@ -323,7 +323,7 @@ class View {
 
         $this->maincontent .= '</td>
          <tr>
-          <td style="width: 25%;vertical-align: top;border-right: 1px #ccc solid;"><strong>'.i18n('In:').'</strong></td>
+          <td style="width: 25%;vertical-align: top;" class="border_right"><strong>'.i18n('In:').'</strong></td>
           <td style="padding-left: 10px;">
             <select name="in" style="width: 95%;">';
 
@@ -347,14 +347,14 @@ class View {
           </td>
          </tr>
          <tr>
-          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'.i18n('Show by project:').'</strong></td>
+          <td style="width: 25%;" class="border_right"><strong>'.i18n('Show by project:').'</strong></td>
           <td style="padding-left: 10px;"><input type="text" name="project" style="width: 50%;" value="'.((!empty($this->project)) ? htmlspecialchars($this->project) : '').'" />
           <strong>'.i18n('version: ').'</strong><input type="text" name="version" style="width: 20%;" value="'.((!empty($this->version)) ? htmlspecialchars($this->version) : '').'" /></td>
          </tr>
 
          <tr>
-          <td style="width: 25%;border-right: 1px #ccc solid;"><strong>'.i18n('Results number:').'</strong></td>
-          <td style="padding-left: 10px;padding-bottom: 10px;border-bottom: 1px #ccc solid;"><select name="max">
+          <td style="width: 25%;" class="border_right"><strong>'.i18n('Results number:').'</strong></td>
+          <td style="padding-left: 10px;padding-bottom: 10px;" class="border_bottom""><select name="max">
             <option value="20" '.( (isset($_GET['max']) && $_GET['max'] == 20) ? ' selected="selected"' : '').'>20</option>
             <option value="40" '.( (isset($_GET['max']) && $_GET['max'] == 40) ? ' selected="selected"' : '').'>40</option>
             <option value="60" '.( (isset($_GET['max']) && $_GET['max'] == 60) ? ' selected="selected"' : '').'>60</option>
@@ -386,9 +386,9 @@ class View {
             foreach ($this->search_results as $result)
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $color = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $color = 'background_table_first';
 
                 if (isset($result['projectid']))
                 {
@@ -407,7 +407,7 @@ class View {
                               '.htmlspecialchars($result['name']).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['oneline']), 120).'
                           </td>
                         </tr>';
@@ -421,7 +421,7 @@ class View {
                               '.map_str(htmlspecialchars($result['name']), 42).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['text']), 120).'
                           </td>
                         </tr>';
@@ -436,7 +436,7 @@ class View {
                               '.map_str(htmlspecialchars($result['link']), 20).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['log']), 120).'
                           </td>
                         </tr>';
@@ -450,7 +450,7 @@ class View {
                               '.map_str(htmlspecialchars($result['title']), 42).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['text']), 120).'
                           </td>
                         </tr>';
@@ -464,7 +464,7 @@ class View {
                               '.map_str(htmlspecialchars($result['title']), 42).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['text']), 120).'
                           </td>
                         </tr>';
@@ -478,7 +478,7 @@ class View {
                               '.map_str(htmlspecialchars($result['title']), 32).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.map_str(htmlspecialchars($result['source']), 120).'
                           </td>
                         </tr>';
@@ -492,7 +492,7 @@ class View {
                               '.htmlspecialchars($result['nickname']).'
                             </a>
                           </td>
-                          <td style="background-color: '.$color.';">
+                          <td class="'.$color.'">
                             '.htmlspecialchars($result['name']).' '.htmlspecialchars($result['surname']).'
                           </td>
                         </tr>';
@@ -543,7 +543,7 @@ class View {
                     {
                         $this->maincontent .= '
                         <tr>
-                          <td colspan="2" style="background-color: #f4f4f4;">
+                          <td colspan="2" class="background_title">
                             <ul>
                               <li>'.i18n('Results from <strong>%(server)s</strong>:', array('server' => $server)).'</li>
                             </ul>

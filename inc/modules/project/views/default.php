@@ -351,7 +351,7 @@ class View {
         else
             $logourl = $this->logo;
 
-        $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;border-left: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;background: #FFFAFA;width: 40%;">
+        $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;width: 40%;" class="background_minor border_bottom border_left">
         <a href="api/project/'.$this->dbname.'">
         <span style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'.i18n('OpenForge API').'</span></a>';
 
@@ -362,22 +362,22 @@ class View {
             <span style="background-image: url(\'public/images/icons/mimetypes/application-certificate.png\');" class="button">'.i18n('Make a donation').'</span></a>';
 
         $admins = $this->project_admins->getAdmins($this->id, 'project');
-        $css = ( (sizeof($admins) > 0) ? 'border-bottom: 1px #8e8e8e dotted;' : '' );
+        $css = ( (sizeof($admins) > 0) ? 'border_bottom_dotted' : '' );
 
         $this->maincontent .= '<hr />
         <strong>'.i18n('Project administrators').'</strong>
 
         <table style="padding-left: 10px;width: 100%;">
-        <tr><td style="'.$css.'width: 65%;background: #FFFAFA;"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>';
+        <tr><td style="width: 65%;" class="background_minor '.$css.'"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>';
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                $this->maincontent .= '<td style="'.$css.'width: 25%;background: #FFFAFA;">'.i18n('Project leader').'</td>
-                <td style="'.$css.'width: 10%;background: #FFFAFA;">&nbsp;</td>';
+                $this->maincontent .= '<td style="width: 25%;" class="background_minor '.$css.'">'.i18n('Project leader').'</td>
+                <td style="width: 10%;" class="background_minor '.$css.'">&nbsp;</td>';
             else
-                $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">'.i18n('Project leader').'</td>';
+                $this->maincontent .= '<td class="background_minor '.$css.'">'.i18n('Project leader').'</td>';
         else
-            $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">'.i18n('Project leader').'</td>';
+            $this->maincontent .= '<td class="background_minor '.$css.'">'.i18n('Project leader').'</td>';
 
         $this->maincontent .= '</tr>';
 
@@ -393,14 +393,14 @@ class View {
             $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
             $nick = htmlspecialchars($onenewadmin->getNickname());
 
-            $css = ( (sizeof($admins) > $i) ? 'border-bottom: 1px #8e8e8e dotted;' : '' );
+            $css = ( (sizeof($admins) > $i) ? 'border_bottom_dotted' : '' );
 
-            $this->maincontent .= '<tr><td style="'.$css.'background: #FFFAFA;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-            <td style="'.$css.'background: #FFFAFA;">'.$working[$admins[$i - 1]['role']].'</td>';
+            $this->maincontent .= '<tr><td class="background_minor '.$css.'"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
+            <td class="background_minor '.$css.'">'.$working[$admins[$i - 1]['role']].'</td>';
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<td style="'.$css.'background: #FFFAFA;">
+                    $this->maincontent .= '<td class="background_minor '.$css.'">
                     <form action="'.getURLbyTags($this->page).'" method="post">
                       <p style="padding:0;margin:0;">
                         <input type="hidden" name="delete-admin" value="'.$nick.'" />

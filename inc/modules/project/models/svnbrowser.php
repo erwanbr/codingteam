@@ -137,7 +137,7 @@ class Svnbrowser {
     function getCommitInformations($UrlToSvn, $path, $info, $log, $rev, $revisions)
     {
         // Current commit informations
-        $return = '<table style="width: 50%;border: 1px #8e8e8e solid;margin-left: 10px;margin-bottom: 15px;">
+        $return = '<table style="width: 55%;margin-left: 10px;margin-bottom: 15px;" class="border_left border_right border_top border_bottom">
         <thead>
           <tr>
             <th colspan="2"><span style="float: right;"><a href="'.$UrlToSvn.'/log'.$path.'">'.i18n('Revision log').'</a></span>
@@ -145,20 +145,20 @@ class Svnbrowser {
           </tr>
         </thead>
         <tbody>
-          <tr style="background-color : #EBf0f0">
-            <td style="width: 20%;">'.i18n('Revision:').'</td>
+          <tr class="background_table_first">
+            <td style="width: 23%;">'.i18n('Revision:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? 0 : $log['revision'].' <a href="'.$UrlToSvn.'/diff/'.($log['revision'] - 1).'/'.$info['revision'].$path.'">'.i18n('(differences)').'</a>').'</td>
           </tr>
-          <tr>
-            <td style="width: 20%;">'.i18n('Author:').'</td>
+          <tr class="background_table_second">
+            <td style="width: 23%;">'.i18n('Author:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? '-' : '<a href="users/show/'.htmlspecialchars($log['author']).'">'.htmlspecialchars($log['author']).'</a>' ).'</td>
           </tr>
-          <tr style="background-color : #EBf0f0">
-            <td style="width: 20%;">'.i18n('Log message:').'</td>
+          <tr class="background_table_first">
+            <td style="width: 23%;">'.i18n('Log message:').'</td>
             <td>'.( ($rev == 0 && $rev != 'HEAD') ? '-' : nl2br(htmlspecialchars($log['msg'])) ).'</td>
           </tr>
-          <tr>
-            <td style="width: 20%;">'.i18n('Change revision:').'</td>
+          <tr class="background_table_second">
+            <td style="width: 23%;">'.i18n('Change revision:').'</td>
             <td>';
 
         $i = 0;
@@ -184,14 +184,14 @@ class Svnbrowser {
     function getDiffInformations($revisions)
     {
         // Current diff informations
-        $return = '<table style="width: 30%;border: 1px #8e8e8e solid;margin-left: 10px;margin-top: 10px;margin-bottom: 15px;">
+        $return = '<table style="width: 30%;margin-left: 10px;margin-top: 10px;margin-bottom: 15px;" class="border_left border_right border_top border_bottom">
         <thead>
           <tr>
             <th colspan="2">'.i18n('Information on the differences').'</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="background-color : #EBf0f0">
+          <tr class="background_important">
             <td>';
 
         $i = 0;
@@ -267,9 +267,9 @@ class Svnbrowser {
                 $ext = mb_substr($file['name'], strrpos($file['name'], '.') + 1, strlen($file['name']));
 
                 if ($i % 2 == 0)
-                    $return .= '<tr style="background-color : #EBf0f0">';
+                    $return .= '<tr class="background_table_second">';
                 else
-                    $return .= '<tr>';
+                    $return .= '<tr class="background_table_first">';
 
                 // Icon
                 if ($file['type'] == 'dir')
@@ -307,11 +307,11 @@ class Svnbrowser {
         global $basedir;
         require($basedir.'/inc/libs/geshi.php');
 
-        $file = svn::viewfile($svnUrl.$this->GetFolders($base, $parents->page), $rev);
-        $info = svn::info($svnUrl.$this->GetFolders($base, $parents->page), $rev);
-        $log = svn::log($svnUrl, $rev);
+        $file = Subversion::viewfile($svnUrl.$this->GetFolders($base, $parents->page), $rev);
+        $info = Subversion::info($svnUrl.$this->GetFolders($base, $parents->page), $rev);
+        $log = Subversion::log($svnUrl, $rev);
 
-        $bin = svn::is_binary($svnUrl.$this->GetFolders($base, $parents->page), $rev);
+        $bin = Subversion::is_binary($svnUrl.$this->GetFolders($base, $parents->page), $rev);
         $lang = GeSHI::get_language_name_from_extension(mb_substr(mb_strrchr($this->GetFolders($base,$parents->page), '.'), 1));
         $geshi = new GeSHi($file, $lang);
 
@@ -334,17 +334,17 @@ class Svnbrowser {
 
                 $code_ = explode("\n", $_code);
                 $code_future = '';
-                $return .= '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
+                $return .= '<table class="code border_left border_top" style="width: 99%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
                 $i = 1;
                 foreach ($code_ as $line)
                 {
                     if ($i & 1)
-                        $color = '#F0FFFF';
+                        $class = 'background_code_second';
                     else
-                        $color = '#FFF0F5';
+                        $class = 'background_code_first';
 
-                    $return .= '<tr id="line-'.$i.'"><td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.$parents->UrlToSvn.$parents->UrlPastSvn.'#line-'.$i.'">'.$i.'</a></td></tr>';
-                    $code_future .= '<tr><td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td></tr>';
+                    $return .= '<tr id="line-'.$i.'"><td class="background_code_ln border_right" style="padding-right: 5px;min-width: 1.5em;width: 100%;text-align: right;"><a href="'.$parents->UrlToSvn.$parents->UrlPastSvn.'#line-'.$i.'">'.$i.'</a></td></tr>';
+                    $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.'</pre></td></tr>';
 
                     $i ++;
                 }
@@ -358,7 +358,7 @@ class Svnbrowser {
     function diff($base, $old, $new, $svnUrl, $parents)
     {
         $folder = $this->GetFolders($base, $parents->page);
-        $diff = svn::difffile($svnUrl.$folder, $old, $new);
+        $diff = Subversion::difffile($svnUrl.$folder, $old, $new);
 
         // Show the page
         $return .= $this->getDiffInformations(array('old' => $old,'new' => $new));
@@ -413,7 +413,7 @@ class Svnbrowser {
                                 $return .=  '<tr>
                                 <td>'.$LNum_old.'</td>
                                 <td>&nbsp;</td>
-                                <td style="background-color: #FFBBBB;">
+                                <td class="background_diff_del">
                                   <pre>'.$line.'</pre>
                                 </td>';
                                 $LNum_old++;
@@ -458,7 +458,7 @@ class Svnbrowser {
                                 $return .=  '<tr>
                                 <td>&nbsp;</td>
                                 <td>'.$LNum_new.'</td>
-                                <td style="background-color: #BBFFBB;">
+                                <td class="background_diff_add">
                                   <pre>'.$line.'</pre>
                                 </td>';
                                 $LNum_new++;
@@ -494,7 +494,7 @@ class Svnbrowser {
         $return = '';
         $i = 0;
         $folders = $this->GetFolders($base, $parents->page);
-        $list = svn::history($svnUrl.$folders);
+        $list = Subversion::history($svnUrl.$folders);
 
         $temp = explode ('/', $parents->UrlPastSvn);
         unset ($temp[1]);
@@ -526,9 +526,9 @@ class Svnbrowser {
             foreach ($list as $element)
             {
                 if ($i % 2 == 1)
-                    $return .= '<tr style=\'background-color : #EBf0f0\'>';
+                    $return .= '<tr class="background_table_second">';
                 else
-                    $return .= '<tr>';
+                    $return .= '<tr class="background_table_first">';
 
                 if (($element['revision'] - 1) != 0 )
                     $return .= '<td>

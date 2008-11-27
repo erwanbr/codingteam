@@ -607,8 +607,8 @@ class Template {
         else
             $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
-        // Insert the content in the page
-        $temp['view:pagecontent'] = $view_loaded->showPage();
+        // Get the content of the page
+        $pagecontent = $view_loaded->showPage();
 
         // Find all head modules
         $headmodules = array();
@@ -757,6 +757,9 @@ class Template {
             $temp['view:infos'] .= '<li><a href="users/register">'.i18n('Register').'</a></li>';
 
         $temp['view:infos'] .= '</ul>';
+
+        // And, finally, add the page main content
+        $temp['view:pagecontent'] = $pagecontent;
 
         // Edit the template
         foreach ($temp as $key => $value)

@@ -49,6 +49,8 @@ Now, you have to set up another VirtualHost for SVN repositories like this one:
 This means that the configuration for subversion repositories will be loaded
 automatically at each reboot of the HTTPD server (see the section 4).
 
+Also, please be sure that mod_rewrite is activated.
+
  *****************************
    2. Folders owners and rights
  *****************************

@@ -62,6 +62,25 @@ class View {
 
     function treatForms()
     {
+        // Delete if rights
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
+            {
+                // Clean POST values
+                foreach ($_POST as $key => $value)
+                    if (!is_scalar($value))
+                        exit('Error.');
+
+                if (isset($_POST['delete-paste']) && is_numeric($_POST['delete-paste']))
+                {
+                    $this->paste->removePaste($_POST['delete-paste']);
+                    deleteCacheVersion('/paste/show/'.$_POST['delete-paste']);
+
+                    global $baseurl;
+                    Header ('Location: '.$baseurl.'paste');
+                    exit();
+                }
+            }
     }
 
     function showPage()
@@ -70,8 +89,8 @@ class View {
         {
             $id = $this->paste->getId();
 
-            $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;
-                              border-left: 1px #8e8e8e dashed;background: #FFFAFA;">
+            $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;"
+                    class="background_minor border_left">
                     <a href="paste/download/'.$id.'">
                       <span style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
                         '.i18n('Download').'</span></a>
@@ -90,7 +109,12 @@ class View {
 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
-                    $this->maincontent .= '<br /><a href="paste/delete/'.$id.'">'.i18n('Delete this paste').'</a>';
+                    $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-paste" value="'.$id.'" />
+                        <input type="submit" value="'.i18n('Delete this paste').'" />
+                      </p>
+                    </form>';
 
             $this->maincontent .= '</td></tr></table>';
 
@@ -110,16 +134,9 @@ class View {
                 $precedent = $parent_req['id'];
                 while($i < count($req))
                 {
-                    $this->maincontent .= '<div style="background-image: url(\'';
-
-                    if ($req[$i]['id'] != $id)
-                        $this->maincontent .= 'public/images/icons/actions/edit-paste.png';
-                    else
-                        $this->maincontent .= 'public/images/icons/places/folder.png';
-        
-                    $this->maincontent .= '\');
-                      margin-left: 20px;border-left: 1px #8e8e8e dashed;background-position: 5px top;" class="button">
-                      <strong>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
+                    $this->maincontent .= '<div style="background-image: url(\'public/images/icons/actions/edit-paste.png\');
+                      margin-left: 20px;background-position: 5px top;" class="button border_left_dashed">
+                      <strong '.( ($req[$i]['id'] == $id) ? 'class="background_important"' : '' ).'>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
                       <a href="paste/show/'.$req[$i]['id'].'">'.i18n('Show').'</a> -
                       <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'.i18n('Edit').'</a> -
                       <a href="paste/download/'.$req[$i]['id'].'">'.i18n('Download').'</a>';
@@ -137,17 +154,17 @@ class View {
 
             $code_ = explode("\n", $_code);
             $code_future = '';
-            $code = '<table style="width: 99%;border-top: 1px #ccc solid;border-left: 1px #ccc solid;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
+            $code = '<table class="code border_top border_left" style="width: 99%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
             $i = 1;
             foreach ($code_ as $line)
             {
                 if ($i & 1)
-                    $color = '#F0FFFF';
+                    $class = 'background_code_second';
                 else
-                    $color = '#FFF0F5';
+                    $class = 'background_code_first';
 
-                $code .= '<tr id="line-'.$i.'"><td style="width: 2.0em;background: #FAF0E6;border-right: 1px #ccc solid;text-align: right;"><a href="'.getURLByTags($this->page).'#line-'.$i.'">'.$i.'</a></td></tr>';
-                $code_future .= '<tr><td style="padding-left: 10px;background: '.$color.';overflow: auto;"><pre>'.$line.'</pre></td></tr>';
+                $code .= '<tr id="line-'.$i.'"><td class="background_code_ln border_right" style="padding-right: 5px;min-width: 1.5em;width: 100%;text-align: right;"><a href="'.getURLByTags($this->page).'#line-'.$i.'">'.$i.'</a></td></tr>';
+                $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.'</pre></td></tr>';
 
                 $i ++;
             }

@@ -106,13 +106,13 @@ class View {
                 $nick = $user->getNickname();
                 
                 $this->maincontent .= '<tr>
-                <td style="background: #f0f0f0;">'.$name.' ('.$dbname.')</td>
-                <td style="background: #f0f0f0;"><a href="'.$website.'">'.i18n('Go to the website').'</a></td>
-                <td style="background: #f0f0f0;"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-                <td style="background: #f0f0f0;" class="center">'.i18nDate($list[$i]['date'], $this->lang).'</td>
+                <td class="background_important">'.$name.' ('.$dbname.')</td>
+                <td class="background_important"><a href="'.$website.'">'.i18n('Go to the website').'</a></td>
+                <td class="background_important"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
+                <td class="background_important center">'.i18nDate($list[$i]['date'], $this->lang).'</td>
                 </tr>
                 <tr>
-                <td style="border-bottom:4px #8e8e8e solid;text-align: right"" colspan="4">
+                <td style="text-align: right;" class="border_bottom_big" colspan="4">
                     <a href="projects/delete/'.$list[$i]['dbname'].'">'.i18n('Delete').'</a> -
                     <a href="projects/add/'.$list[$i]['dbname'].'">'.i18n('View and edit').'</a> -
                     <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'.i18n('Validate').'</strong></a>

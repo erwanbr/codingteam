@@ -26,6 +26,129 @@ a:hover {
   text-decoration: underline;
 }
 
+#informationbox p, #header p, #footer p {
+  padding-top: 0;
+}
+
+p {
+  padding-top: 5px;
+}
+
+.feed {
+  display: block;
+  text-align: right;
+  color: #2F4F4F;
+  margin-bottom: 5px;
+  margin-right: 5px;
+
+  background-repeat: no-repeat;
+  background-position: center right;
+  padding-right: 14px;
+}
+
+.feed img {
+  margin-left: 5px;
+  float: right;
+}
+
+
+/* COLORS */
+.background_title {
+  background-color: #f4f4f4;
+}
+
+.background_important {
+  background-color: #f0f0f0;
+}
+
+.background_normal {
+  background-color: #F8F8FF;
+}
+
+.background_minor {
+  background-color: #FFFAFA;
+}
+
+.background_table_first {
+  background-color: #fff;
+}
+
+.background_table_second {
+  background-color: #f0f0f0;
+}
+
+.background_code_ln {
+  background-color: #FAF0E6;
+}
+
+.background_code_first {
+  background-color: #F0FFFF;
+}
+
+.background_code_second {
+  background-color: #fff;
+}
+
+.background_diff_add {
+  background-color: #BBFFBB;
+}
+
+.background_diff_del {
+  background-color: #FFBBBB;
+}
+
+.border_top {
+  border-top: 1px #ccc solid;
+}
+
+.border_top_light {
+  border-top: 1px #f0f0f0 solid;
+}
+
+.border_bottom {
+  border-bottom: 1px #ccc solid;
+}
+
+.border_bottom_big {
+  border-bottom: 3px #ccc solid;
+}
+
+.border_bottom_dotted {
+  border-bottom: 1px #ccc dotted;
+}
+
+.border_left {
+  border-left: 1px #ccc solid;
+}
+
+.border_left_dashed {
+  border-left: 1px #ccc dashed;
+}
+
+.border_left_dotted {
+  border-left: 1px #ccc dotted;
+}
+
+.border_right {
+  border-right: 1px #ccc solid;
+}
+
+.text_title {
+  color: #505050;
+  font-weight: bold;
+}
+
+.text_important, a.text_important {
+  color: #000;
+  font-weight: bold;
+}
+
+.text_normal {
+  color: #8e8e8e;
+}
+
+
+/* GLOBAL */
 input, textarea, select {
   background-color: #fff;
   color: #005D99;
@@ -38,89 +161,11 @@ input:focus, textarea:focus {
   border: 1px #4F94CD solid;
 }
 
-.required-input {
-  background-color: #FFEFD5;
-  color: #000;
-}
-
-textarea, pre, pre span {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 1.0em;
-}
-
 .submit {
   color: #000;
   background-color: #f0f0f0;
 }
 
-td {
-  padding: 2px;
-  overflow: hidden;
-}
-
-td a:link, td a:visited {
-  color: #436EEE;
-}
-
-td pre, td a {
-  font-size: 1.00em;
-}
-
-.current-td {
-  background-color: #E0EEE0;
-}
-
-.center {
-  text-align: center;
-}
-
-thead tr th {
-  background-color: #E6E6FA;
-  font-weight: bold;
-  padding: 5px;
-  text-align: left;
-}
-
-.current-th {
-  background-color: #DCDCDC;
-}
-
-th img {
-  float: left;
-}
-
-tfoot tr td {
-  border-bottom: 1px #8e8e8e solid;
-  padding: 5px;
-  background-color: #F8F8FF;
-}
-
-hr {
-  background-color: #8e8e8e;
-  height: 1px;
-  width: 90%;
-  margin: 10px auto 10px auto;
-}
-
-sub, sup {
-  font-size: 0.80em;
-}
-
-p {
-  padding-top: 5px;
-}
-
-#informationbox p, #header p, #footer p {
-  padding-top: 0;
-}
-
-select .caption {
-  text-align: center;
-  font-weight: bold;
-  color: #000;
-}
-
-/* GLOBAL */
 #container {
   padding: 5px;
   margin-bottom: 5px;
@@ -191,8 +236,6 @@ select .caption {
 }
 
 #header #navlist li a {
-/*  font-size: 0.98em;
-  line-height: 14px; */
   font-size: 1.0em;
   line-height: 1.49em;
 
@@ -298,7 +341,7 @@ select .caption {
   display: block;
   color: #000;
   text-decoration: none;
-
+  font-size: 1.1em;
   background-color: #f3f3f3;
   -moz-opacity: .95;
 }
@@ -317,6 +360,7 @@ select .caption {
 }
 
 #rootmenu .subsubmenu {
+  font-size: 1.2em;
   border-left: 5px #C1FFC1 solid;
   margin-left: 140px;
   top: 0;
@@ -382,24 +426,90 @@ select .caption {
   color: #8e8e8e;
 }
 
-.feed {
-  display: block;
-  text-align: right;
-  color: #2F4F4F;
-  margin-bottom: 5px;
-  margin-right: 5px;
-
-  background-repeat: no-repeat;
-  background-position: center right;
-  padding-right: 14px;
+#content .required-input {
+  background-color: #FFEFD5;
+  color: #000;
 }
 
-.feed img {
+#content textarea {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 1.0em;
+}
+
+#content table caption {
+  background-color: #CDC1C5;
+  font-weight: bold;
+  color: #fff;
+  padding: 5px 10px 5px 10px;
+  margin: 0px 2px 0px 2px;
+}
+
+#content thead tr th {
+  background-color: #E6E6FA;
+  font-weight: bold;
+  padding: 5px;
+  text-align: left;
+}
+
+#content .current-th {
+  background-color: #DCDCDC;
+}
+
+#content th img {
+  float: left;
+}
+
+#content tfoot tr td {
+  border-bottom: 1px #8e8e8e solid;
+  padding: 5px;
+  background-color: #F8F8FF;
+}
+
+#content td {
+  padding: 2px;
+  overflow: hidden;
+}
+
+#content td a:link, td a:visited {
+  color: #436EEE;
+}
+
+#content .current-td {
+  background-color: #E0EEE0;
+}
+
+#content td a {
+  font-size: 1.00em;
+}
+
+#content table.code td pre, table.code td pre span {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 1.0em;
+  white-space: pre;
+  overflow: auto;
+}
+
+#content table.code {
+  border-collapse: collapse;
   margin-left: 5px;
-  float: right;
 }
 
-.button {
+#content .center {
+  text-align: center;
+}
+
+#content hr {
+  background-color: #8e8e8e;
+  height: 1px;
+  width: 90%;
+  margin: 10px auto 10px auto;
+}
+
+#content sub, sup {
+  font-size: 0.80em;
+}
+
+#content .button {
   margin-top: 5px;
   padding-left: 25px;
   padding-top: 1px;
@@ -430,7 +540,7 @@ select .caption {
   border-bottom: 1px #8e8e8e dotted;
 }
 
-.adminbox {
+#content .adminbox {
   background-color: #FAF0E6;
   margin: 10px;
   padding: 5px 5px 10px 10px;
@@ -438,7 +548,7 @@ select .caption {
   border-bottom: 1px #8e8e8e dotted;
 }
 
-.box {
+#content .box {
   width: 80%;
   margin-bottom: 15px;
   margin-left: auto;
@@ -446,34 +556,17 @@ select .caption {
   padding: 10px;
 }
 
-.error {
+#content .error {
   border: 1px #FF7F24 solid;
   background-color: #FFE7BA;
 }
 
-.info {
+#content .info {
   border: 1px #9ACD32 solid;
   background-color: #FAFAD2;
 }
 
-.code {
-  margin-top: 20px;
-  padding: 5px 0px 5px 1.5em;
-  border-left: 4px solid #ffcc00;
-  border-top: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
-  overflow: auto;
-  display: block;
-  font-size: 1.0em;
-}
-
-.code ol li {
-  list-style-image: none;
-  margin: 0;
-  padding: 0;
-}
-
-blockquote {
+#content blockquote {
   margin: 5px 0px -5px 20px;
   padding: 5px 0px 5px 10px;
   border-left: 4px solid #99cc00;
@@ -485,22 +578,22 @@ blockquote {
   background-repeat: no-repeat;
 }
 
-acronym {
+#content acronym {
   border-bottom: 1px dotted #ccc;
   cursor: help;
 }
 
-acronym:hover {
+#content acronym:hover {
   border-bottom: 1px dotted #8e8e8e;
   color: #527bad;
 }
 
-.error- {
+#content .error- {
   margin-top: 20px;
   margin-left: 20px;
 }
 
-.error-1, .error-2, .error-3 {
+#content .error-1, .error-2, .error-3 {
   padding-left: 10px;
   padding: 5px;
   margin-top: 5px;
@@ -512,7 +605,7 @@ acronym:hover {
   font-family: "DejaVu Sans Mono", monospace;
 }
 
-.error-0 {
+#content .error-0 {
   padding-left: 10px;
   padding: 5px;
   margin-top: 5px;
@@ -539,14 +632,14 @@ acronym:hover {
   border-bottom: 1px #f0f0f0 dashed;
 }
 
-.javascriptbutton {
+#content .javascriptbutton {
   padding: 5px 0px 5px 3px;
   width: 16px;
   height: 16px;
   cursor: pointer;
 }
 
-.javascriptbutton:hover {
+#content .javascriptbutton:hover {
   -moz-opacity: .5;
 }
 
@@ -556,7 +649,7 @@ acronym:hover {
   display: none;
 }
 
-.diffnew {
+#content .diffnew {
   background-color: #00FF7F;
   color: #008B45;
   font-weight: bold;
@@ -659,7 +752,7 @@ acronym:hover {
 }
 
 #content .project-news-sum:hover {
-  background-color: #f4f4f4;
+  background-color: #F8F8FF;
 }
 
 #content .project-news-sum h2 {
@@ -686,6 +779,46 @@ acronym:hover {
   border-top: 1px #ccc solid;
   padding: 3px 0 0 0;
   margin-top: 10px;
+}
+
+#content .legends {
+  padding-left: 10px;
+  padding-top: 5px;
+  margin-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#content .legends_box {
+  width: 10px;
+  border: 1px #8e8e8e solid;
+}
+
+#content .progressbar {
+  float: left;
+  height: 30px;
+  border-bottom: 1px #8e8e8e solid;
+  border-top: 1px #8e8e8e solid;
+}
+
+#content .progressbar_left {
+  border-left: 1px #8e8e8e solid;
+}
+
+#content .progressbar_right {
+  border-right: 1px #8e8e8e solid;
+}
+
+#content .wiki-menu {
+  float: right;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+  border-bottom: 1px #8e8e8e dashed;
+  border-left: 1px #8e8e8e dashed;
+  background: #FFFAFA;
+  width: 19%;
 }
 
 

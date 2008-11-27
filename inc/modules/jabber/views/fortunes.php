@@ -333,7 +333,7 @@ class View {
             {
                 $captcha = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
                 <strong>'.i18n('Captcha security:').'</strong><br />
                 '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

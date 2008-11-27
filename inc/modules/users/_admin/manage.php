@@ -158,12 +158,12 @@ class View {
         foreach ($users_list[1] as $user)
         {
             if ($i & 1)
-                $color = '#f4f4f4';
+                $color = 'background_table_second';
             else
-                $color = '#fff';
+                $color = 'background_table_first';
 
             $this->maincontent .= '<tr>
-              <td style="background-color: '.$color.';">
+              <td class="'.$color.'">
                 <a href="users/edit/'.htmlspecialchars($user['nickname']).'">
                   <img src="public/images/icons/actions/gtk-edit.png" alt="'.i18n('edit account').'" style="float: left;padding-right: 5px;" />
                 </a>
@@ -171,14 +171,14 @@ class View {
                   <strong>'.htmlspecialchars($user['nickname']).'</strong>
                 </a>
               </td>
-              <td style="background-color: '.$color.';" class="center">'.i18nDate($user['date'], $this->lang).'</td>
+              <td class="'.$color.' center">'.i18nDate($user['date'], $this->lang).'</td>
               ';
 
             if ($user['level'] == 'deleted')
-                $this->maincontent .= '<td style="background-color: '.$color.';" class="center">
+                $this->maincontent .= '<td class="'.$color.' center">
                 <strong>'.i18n('dead account').'</strong>';
             else
-                $this->maincontent .= '<td style="background-color: '.$color.';">
+                $this->maincontent .= '<td class="'.$color.'">
                 <form action="'.getURLbyTags($this->page).'" method="post">
                   <p style="padding: 0px;margin: 0px;">
                     <input type="hidden" name="user-id" value="'.$user['id'].'" />

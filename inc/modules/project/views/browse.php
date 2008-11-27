@@ -68,7 +68,7 @@ class View {
         $this->UrlPastSvn = mb_substr($this->URI, stripos($this->URI, '/browse') + 7, strlen($this->URI));
 
         $this->view = getClass('project.svnbrowser');
-        $this->svnsurf = getClass('project.svn');
+        $this->svnsurf = getClass('subversion');
     }
 
     function showFeed()
@@ -198,7 +198,7 @@ class View {
                 }
                 else
                     $rev = 'HEAD';
-                $info = svn::info($ar_rep[$this->dbname].$this->view->GetFolders($base, $this->page), $rev);
+                $info = Subversion::info($ar_rep[$this->dbname].$this->view->GetFolders($base, $this->page), $rev);
 
                 if ($info['kind'] == 'dir')
                     $this->maincontent .= $this->view->explore($base, $rev,$ar_rep[$this->dbname], $this);

@@ -20,7 +20,6 @@
     <view name="statistics" active="TRUE"/>
     <view name="browse" active="TRUE"/>
     <view name="timeline" active="TRUE"/>
-    <view name="todo" active="FALSE"/>
   </views>
 
   <behavior module-position="1" view-position="3"/>

@@ -216,7 +216,7 @@ class View {
                         else
                             $url = $image;
 
-                        $this->maincontent .= '<div style="float: left;margin: 5px;padding: 5px;border: 1px #8e8e8e solid;border-bottom: 2px #8e8e8e solid;width: 180px;">
+                        $this->maincontent .= '<div style="float: left;margin: 5px;padding: 5px;width: 180px;" class="border_left border_right border_top border_bottom border_bottom_big">
                         <a href="'.$url.'"><img src="'.$url.'" alt="'.$name.'" style="width: 160px;height: 120px;display: block;margin: auto;" /></a><br />
                         <strong>'.$name.'</strong>';
 
@@ -269,7 +269,7 @@ class View {
                         <input style="width: 200px;margin-top: 10px;" class="submit" type="submit" value="'.i18n('Add this picture').'" /></p>
                         <p style="position: relative;margin-left: 250px;">
                         <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="border-left: 1px #8e8e8e dotted;display: block;padding: 5px;margin-left: 10px;">
+                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
                         <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
                         <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
                         <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />

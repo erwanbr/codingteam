@@ -166,10 +166,10 @@ class View {
                     $this->maincontent .= '<li>
                     <em>'.$item['time'].'</em>
                     '.i18n('%(title)s by %(nick)s in %(type)s',
-                           array('title' => '<a href="'.htmlspecialchars($item['link']).'" style="font-weight: bold;color: #000;">'.htmlspecialchars($item['title']).'</a>',
+                           array('title' => '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>',
                                  'nick' => $nick,
                                  'type' => '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>'
-                          )).'<br /><span style="color: #8e8e8e;font-style: italic;">'.htmlspecialchars($item['text']).'</span>
+                          )).'<br /><span style="font-style: italic;" class="text_normal">'.htmlspecialchars($item['text']).'</span>
                     </li>';
                 }
 

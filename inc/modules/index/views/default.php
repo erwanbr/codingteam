@@ -82,11 +82,11 @@ class View {
 
             $user_name = htmlspecialchars($commit['author']);
 
-            $this->maincontent .= '<li style="background: #F8F8FF;">
+            $this->maincontent .= '<li class="background_normal">
             <a href="project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'].'" title="'.htmlspecialchars($commit['log']).'">
             <strong>'.map_str(htmlspecialchars($commit['log']), 35).'</strong></a><br />
 
-            <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
+            <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
             '.i18n('Revision %(rev)d commited by %(author)s on %(project)s',
                 array('rev' => (int)$commit['new_rev'],
                       'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
@@ -115,8 +115,8 @@ class View {
             $user = getUser($list[$i]['authorid'], $this->ct_db);
             $user_name = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= '<li style="background: #F8F8FF;"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 70).'</strong></a><br />
-            <span style="font-style: italic;color: #8e8e8e;font-size: 0.8em;">
+            $this->maincontent .= '<li class="background_normal"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'" title="'.htmlspecialchars($list[$i]['title']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 73).'</strong></a><br />
+            <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
             '.i18n('Written by %(author)s on %(date)s',
                    array('author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
                          'date' => i18nDate($list[$i]['datetime'], $this->lang)

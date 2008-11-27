@@ -378,7 +378,7 @@ class View {
             if (is_string($this->form_previsualise))
             {
                 $output = $textview->prepare($this->form_previsualise, $this->form_allow_nl2br, $this->dbname);
-                $this->maincontent .= '<div style="margin: 5px;padding: 5px;border: 1px #8e8e8e solid;">'.$output['content'].'</div>';
+                $this->maincontent .= '<div style="margin: 5px;padding: 5px;" class="border_top border_bottom border_left border_right">'.$output['content'].'</div>';
             }
 
             if (!empty($this->form_text))
@@ -401,7 +401,7 @@ class View {
             {
                 $captcha = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
                 <strong>'.i18n('Captcha security:').'</strong><br />
                 '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
                 <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -417,7 +417,7 @@ class View {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
-                    $this->maincontent .= '<div style="margin: 20px;width: 280px;border-left: 1px #ccc solid;padding-left: 15px;">
+                    $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
                     <strong>'.i18n('Select the rule for this page:').'</strong><br />
                     <select name="rule">
                     <option value="true"';
@@ -478,10 +478,15 @@ class View {
                     $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
                 }
 
+                if ($i & 1)
+                    $class = 'background_table_second';
+                else
+                    $class = 'background_table_first';
+
                 $this->maincontent .= '<tr>
                 <td class="current-td center"><a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.$date[0].'</a></td>
-                <td style="background: #f0f0f0;" class="center">'.$nickname.'</td>
-                <td style="background: #f0f0f0;">';
+                <td class="'.$class.' center">'.$nickname.'</td>
+                <td class="'.$class.'">';
 
                 if ($i != (count($log) - 1))
                     $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.i18n('Differences').'</a> - ';
@@ -539,7 +544,7 @@ class View {
             $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
 
             $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
-            <div style="float: right;padding-left: 5px;margin-left: 5px;margin-bottom: 5px;padding-right: 5px;border-bottom: 1px #8e8e8e dashed;border-left: 1px #8e8e8e dashed;background: #FFFAFA;width: 19%;">
+            <div class="wiki-menu">
             <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
               <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'.i18n('Edit this page').'</span></a>
 
@@ -577,7 +582,7 @@ class View {
             <div style="min-height: 100px;">';
 
             if (!$this->project_doc->isLatest())
-                $this->maincontent .= '<div style="background: #f0f0f0;border: 1px #8e8e8e solid;width: 60%;margin: 10px;padding: 10px;">
+                $this->maincontent .= '<div class="border_left border_right border_top border_bottom background_important" style="width: 60%;margin: 10px;padding: 10px;">
                 '.i18n('Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s.', 
                        array('link' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.i18n('click here').'</a>')).'
                 </div>';
@@ -589,7 +594,7 @@ class View {
                 <textarea cols="100" rows="20" style="margin-top: 20px;width: 98%;">'.htmlspecialchars($this->project_doc->getText()).'</textarea>';
 
             $this->maincontent .= '</div>
-            <div style="margin-top: 10px;border-top: 1px #ccc solid;">&nbsp;</div>
+            <div style="margin-top: 10px;" class="border_top">&nbsp;</div>
             <div class="feed" style="background-image: url(\'public/images/feed.png\');margin-bottom: 10px;">
             '.i18n('This page feed: %(rss)s or %(atom)s.',
                    array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('RSS').'</a>',

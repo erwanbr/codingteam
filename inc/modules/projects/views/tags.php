@@ -252,25 +252,25 @@ class View {
                     if ($orderby == 'name')            
                         $this->maincontent .= ' class="current-td"';
                     else
-                        $this->maincontent .= ' style="background: #f0f0f0;"';
+                        $this->maincontent .= ' class="background_table_second"';
                     $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.map_str($name, 20).'</strong></a></td>
                     <td';
                     if ($orderby == 'date')            
                         $this->maincontent .= ' class="current-td center"';
                     else
-                        $this->maincontent .=' style="background: #f0f0f0;" class="center"';
+                        $this->maincontent .=' class="background_table_second center"';
                     $this->maincontent .= '>'.i18nDate($date, $this->lang).'</td>
                     <td';
                     if ($orderby == 'popularity')            
                         $this->maincontent .= ' class="current-td center"';
                     else
-                        $this->maincontent .= ' style="background: #f0f0f0;" class="center"';
+                        $this->maincontent .= ' class="background_table_second center"';
                     $this->maincontent .= '><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
                     <td';
                     if ($orderby == 'downloads')            
                         $this->maincontent .= ' class="current-td center"';
                     else
-                        $this->maincontent .=' style="background: #f0f0f0;" class="center"';
+                        $this->maincontent .=' class="background_table_second center"';
                     $this->maincontent .= '><strong>'.$downloads.'</strong></td>
                     </tr>
                     <tr>

@@ -410,7 +410,7 @@ class View {
                         $this->maincontent .= '</select></p>
                         <p style="position: relative;margin-left: 250px;">
                         <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="border-left: 1px #8e8e8e dotted;display: block;padding: 5px;margin-left: 10px;">
+                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
                         <label><input type="radio" name="file" value="nochange" checked="checked" /><strong>&nbsp;'.("Don't change").'</strong></label><br />
                         <label><input type="radio" name="file" value="upload" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
                         <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
@@ -466,12 +466,12 @@ class View {
                         $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
 
                     if ($j & 1)
-                        $color = '#fff';
+                        $class = 'background_table_second';
                     else
-                        $color = '#f0f0f0';
+                        $class = 'background_table_first';
     
                     $this->maincontent .= '<tr>
-                    <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+                    <td class="'.$class.'"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
 
                      if ($this->ct_session->isLogged())
                          if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -479,10 +479,10 @@ class View {
 
                     $this->maincontent .= '<br />
                     <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
-                    <td class="center" style="background: '.$color.';">'.(
+                    <td class="center '.$class.'">'.(
                     (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
                     ).'</td>
-                    <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
+                    <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
                     </tr>';
                 }
             }
@@ -527,12 +527,12 @@ class View {
                                 $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
 
                             if ($j & 1)
-                                $color = '#fff';
+                                $class = 'background_table_second';
                             else
-                                $color = '#f0f0f0';
+                                $class = 'background_table_first';
     
                             $this->maincontent .= '<tr>
-                            <td style="background: '.$color.';"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+                            <td class="'.$class.'"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
 
                             if ($this->ct_session->isLogged())
                                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -540,10 +540,10 @@ class View {
 
                             $this->maincontent .= '<br />
                             <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
-                            <td class="center" style="background: '.$color.';">'.(
+                            <td class="center '.$class.'">'.(
                             (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
                             ).'</td>
-                            <td class="center" style="background: '.$color.';">'.$downloads[$j]['downloads'].'</td>
+                            <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
                             </tr>';
                         }
 
@@ -577,10 +577,10 @@ class View {
                             $version = htmlspecialchars($versions[$i]['version']);
             
                             $this->maincontent .= '<tr>
-                            <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
-                            <td style="width: 78%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
-                            <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.i18n('%(n)s file(s) released',
-                                                                                                              array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>
+                            <td style="width: 2%;background: #'.$bg.';" class="border_bottom_dotted" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
+                            <td style="width: 78%;" class="border_bottom_dotted"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
+                            <td style="width: 20%;" class="border_bottom_dotted">'.i18n('%(n)s file(s) released',
+                                                                                        array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>
                             </tr>';
                         }
 
@@ -622,7 +622,7 @@ class View {
                         $this->maincontent .= '</select></p>
                         <p style="position: relative;margin-left: 250px;">
                         <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="border-left: 1px #8e8e8e dotted;display: block;padding: 5px;margin-left: 10px;">
+                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
                         <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
                         <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
                         <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />

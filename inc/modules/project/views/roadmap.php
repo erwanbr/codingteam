@@ -115,12 +115,12 @@ class View {
                                );
 
         $this->maincontent .= '
-        <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 10px;width: 65%;margin-left: auto;margin-right: auto;">
+        <table class="legends">
           <tr>';
 
-        foreach ($colors as $state => $color)
-            $this->maincontent .= '<td style="width: 0.7em;border: 1px #8e8e8e solid;background: #'.$color.';">&nbsp;</td>
-                                   <td style="background: #fff;padding-right: 20px;">'.$states[$state].'</td>';
+        foreach (array_reverse($colors) as $state => $color)
+            $this->maincontent .= '<td style="background: #'.$color.';" class="legends_box">&nbsp;</td>
+                                   <td style="padding-right: 30px;">'.$states[$state].'</td>';
 
         $this->maincontent .= '</tr>
         </table>';
@@ -151,16 +151,14 @@ class View {
 
                 $this->maincontent .= '
                 <div style="float: left;">
-                  <div style="float: left;background: #'.$colors['done'].';width: '.(int)( $done_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-left: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['working'].';width: '.(int)( $working_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['todo'].';width: '.(int)( $todo_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;">&nbsp;</div>
-                  <div style="float: left;background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 7 ).'px;height: 30px;border-top: 1px #8e8e8e solid;border-bottom: 1px #8e8e8e solid;border-right: 1px #8e8e8e solid;">&nbsp;</div>
+                  <div class="progressbar progressbar_left" style="background: #'.$colors['done'].';width: '.(int)( $done_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar" style="background: #'.$colors['working'].';width: '.(int)( $working_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar" style="background: #'.$colors['todo'].';width: '.(int)( $todo_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar progressbar_right" style="background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 7 ).'px;">&nbsp;</div>
                 </div>
 
-
-
                 <div style="margin-top: 17px;">
-                  <span style="padding-left: 20px;">'.(int)$done_bugs_percent.'%</span>
+                  <span style="padding-left: 20px;font-weight: bold;">'.(int)$done_bugs_percent.'%</span>
                 </div>
 
                 <div style="padding-top: 30px;margin-bottom: 30px;">'.i18n('%(done)s bug(s) on %(total)s are marked as resolved.',

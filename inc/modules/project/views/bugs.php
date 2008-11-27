@@ -636,48 +636,48 @@ class View {
             $diff_days = (int)($diff / (60 * 60 * 24));
 
             $this->maincontent .= '
-            <table style="border: 1px solid #c0c0c0;margin-top: 20px;width: 100%;">
+            <table style="margin-top: 20px;width: 100%;" class="border_top border_bottom border_left border_right">
               <tr>
-                <td style="padding-left: 10px;background: #f0f0f0;height: 30px;font-weight: bold;color: #505050;" colspan="4">'.i18n('Bug report #%(bugid)d', array('bugid' => $this->bugid)).'</td>
+                <td style="padding-left: 10px;height: 30px;" class="background_important text_title" colspan="4">'.i18n('Bug report #%(bugid)d', array('bugid' => $this->bugid)).'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Title:').'</td>
-                <td style="padding-left: 5px;width: 80%;color: #505050;background: #ffffff;" colspan="3"><a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.$name.'</a></td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Title:').'</td>
+                <td style="padding-left: 5px;width: 80%;" colspan="3"><a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'">'.$name.'</a></td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Date added:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.i18nDate($datetime, $this->lang).'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Date added:').'</td>
+                <td style="padding-left: 5px;width: 30%;">'.i18nDate($datetime, $this->lang).'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Elapsed time:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.i18n('%(days)d days (%(hours)d hours)', array('days' => $diff_days, 'hours' => $diff_hours)).'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Elapsed time:').'</td>
+                <td style="padding-left: 5px;width: 30%;">'.i18n('%(days)d days (%(hours)d hours)', array('days' => $diff_days, 'hours' => $diff_hours)).'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Type:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$this->type[$bugtype].'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Type:').'</td>
+                <td style="padding-left: 5px;width: 30%;">'.$this->type[$bugtype].'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Priority:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;font-weight: bold;color: #'.$colors[$bugpriority].';">'.$this->priority[$bugpriority].'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Priority:').'</td>
+                <td style="padding-left: 5px;width: 30%;font-weight: bold;color: #'.$colors[$bugpriority].';">'.$this->priority[$bugpriority].'</td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Status:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;font-weight: bold;">'.$this->status[$bugstatus].'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Status:').'</td>
+                <td style="padding-left: 5px;width: 30%;font-weight: bold;">'.$this->status[$bugstatus].'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Affected version:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;"><a href="project/'.$this->dbname.'/download/'.$version.'">'.$version.'</a></td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Affected version:').'</td>
+                <td style="padding-left: 5px;width: 30%;"><a href="project/'.$this->dbname.'/bugs/version/'.$version.'/forceclosed">'.$version.'</a></td>
               </tr>
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Reported by:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$author_nick.'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Reported by:').'</td>
+                <td style="padding-left: 5px;width: 30%;">'.$author_nick.'</td>
 
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;">'.i18n('Assigned to:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;">'.$assigned_nick.'</td>
+                <td style="padding-left: 5px;width: 20%;" class="background_title text_title">'.i18n('Assigned to:').'</td>
+                <td style="padding-left: 5px;width: 30%;">'.$assigned_nick.'</td>
               </tr>
 
               <tr>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'.i18n('History:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;padding-top: 8px;font-size: 0.80em;vertical-align: top;">
+                <td style="padding-left: 5px;width: 20%;vertical-align: top;" class="background_title text_title">'.i18n('History:').'</td>
+                <td style="padding-left: 5px;width: 30%;padding-top: 8px;font-size: 0.80em;vertical-align: top;" class="border_top_light">
                 <ul>
-                  <li style="border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(date)s - create by %(nick)s', array('date' => '<em>'.i18nDate($datetime, $this->lang).'</em>', 'nick' => $author_nick)).'</span></li>';
+                  <li style="padding-left: 5px;" class="border_left"><span style="font-size: 1.0em;" class="text_normal">'.i18n('%(date)s - create by %(nick)s', array('date' => '<em>'.i18nDate($datetime, $this->lang).'</em>', 'nick' => $author_nick)).'</span></li>';
 
                 $log_list = $this->project_bugs->getLog();
                 $i = 0;
@@ -723,11 +723,11 @@ class View {
                     if ($log_list[$i]['answer'] != 0)
                         $editlist .= '<br />'.i18n('Added an answer');
 
-                    $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;"><span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(date)s - update by %(nick)s %(modifications)s',
-                                                                                                                                                                             array('date' => '<em>'.i18nDate($date, $this->lang).'</em>',
-                                                                                                                                                                                   'nick' => '<a href="users/show/'.$nick_.'">'.$nick_.'</a>',
-                                                                                                                                                                                   'modifications' => $editlist
-                                                                                                                                                                            )).'</span></li>';
+                    $this->maincontent .= '<li style="margin-top: 10px;padding-left: 5px;" class="border_left"><span style="font-size: 1.0em;" class="text_normal">'.i18n('%(date)s - update by %(nick)s %(modifications)s',
+                                                                                                                                                                          array('date' => '<em>'.i18nDate($date, $this->lang).'</em>',
+                                                                                                                                                                                'nick' => '<a href="users/show/'.$nick_.'">'.$nick_.'</a>',
+                                                                                                                                                                                'modifications' => $editlist
+                                                                                                                                                                          )).'</span></li>';
                     $i ++;
                 }
 
@@ -740,8 +740,8 @@ class View {
                       )).'</div>
 
                 </td>
-                <td style="padding-left: 5px;width: 20%;font-weight: bold;color: #505050;background: #f4f4f4;vertical-align: top;">'.i18n('Attachements:').'</td>
-                <td style="padding-left: 5px;width: 30%;color: #505050;background: #ffffff;border-top: 1px #f0f0f0 solid;font-size: 0.80em;vertical-align: top;">';
+                <td style="padding-left: 5px;width: 20%;vertical-align: top;" class="background_title text_title">'.i18n('Attachements:').'</td>
+                <td style="padding-left: 5px;width: 30%;font-size: 0.80em;vertical-align: top;" class="border_top_light">';
 
                 if ($this->ct_session->isLogged())
                     $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" enctype="multipart/form-data" method="post">
@@ -753,12 +753,14 @@ class View {
                     </form>
 
                     <form action="'.getURLbyTags($this->page).'" method="post">
-                     <p style="margin-top: 5px;padding-bottom: 10px;border-bottom: 1px #ccc solid;">
+                     <p style="margin-top: 5px;padding-bottom: 10px;" class="border_bottom">
                      <strong>'.i18n('Add a paste:').'</strong><br />
                      '.i18n('Enter the paste id: ').'<input type="text" name="pasteid" style="margin-right: 10px;width: 40px;" />
                      <input type="submit" class="submit" value="'.i18n('Ok').'" />
                      </p>
                     </form>';
+
+                $this->maincontent .= '<ul>';
 
                 $attachements_list = $this->project_bugs->getAttachements();
                 $i = 0;
@@ -782,16 +784,17 @@ class View {
                         $attachement = '<a href="project/'.$this->dbname.'/upload/bugs/'.$file.'">'.map_str($file, 20).'</a>';
                     }
 
-                    $this->maincontent .= '<li style="margin-top: 10px;border-left: 1px #ccc solid;padding-left: 5px;">
-                    <span style="color: #8e8e8e;font-size: 1.0em;">'.i18n('%(attach)s by %(nick)s', array('attach' => $attachement, 'nick' => $nick)).'<br />'.i18n('Added on %(date)s', array('date' => '<em>'.$date.'</em>')).'</span>';
+                    $this->maincontent .= '<li style="margin-top: 10px;padding-left: 5px;" class="border_left">
+                    <span style="font-size: 1.0em;" class="text_normal">'.i18n('%(attach)s by %(nick)s', array('attach' => $attachement, 'nick' => $nick)).'<br />'.i18n('Added on %(date)s', array('date' => '<em>'.$date.'</em>')).'</span></li>';
                     $i ++;
                 }
 
-                $this->maincontent .='</td>
+                $this->maincontent .='</ul>
+                </td>
               </tr>
 
               <tr>
-                <td colspan="4" style="border-top: 1px #f0f0f0 solid;">
+                <td colspan="4" class="border_top_light">
                   '.$textview->prepare($text, $this->project_bugs->getAllownl2br()).'
                 </td>              
               </tr>
@@ -913,14 +916,14 @@ class View {
                     $diff_days = (int)($diff / (60 * 60 * 24));
 
                     $this->maincontent .= '
-                    <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;" id="a'.$id.'">
+                    <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right" id="a'.$id.'">
                       <tr>
-                        <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;color: #505050;" colspan="2">
+                        <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important" colspan="2">
                           <a href="project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$id.'"><strong>'.htmlspecialchars($answers_list[$i]['name']).'</strong></a> - <em>'.i18nDate($answers_list[$i]['datetime'], $this->lang).'</em>
                         </td>
                       </tr>
                       <tr>
-                        <td style="padding-left: 5px;width: 25%;color: #505050;border-right: 1px #c0c0c0 solid;vertical-align: top;">
+                        <td style="padding-left: 5px;width: 25%;vertical-align: top;" class="border_right">
                          '.show_user_infos('', $answers_list[$i]['authorid'], $this->ct_db, $this->lang).'
                          <br /><br />
                          '.i18n('Elapsed time:<br />%(days)d days (%(hours)d hours)',
@@ -939,7 +942,7 @@ class View {
                                                   </form>';
 
                     $this->maincontent .= '</td>
-                        <td style="padding-left: 5px;width: 75%;color: #505050;background: #ffffff;vertical-align: top;color: #000;">
+                        <td style="padding-left: 5px;width: 75%;vertical-align: top;">
                           '.$textview->prepare($answers_list[$i]['text'], $answers_list[$i]['allow_nl2br']).'
                         </td>
                       </tr>
@@ -953,9 +956,9 @@ class View {
             {
                 if (in_array($bugstatus, array('resolved', 'rejected')))
                     $this->maincontent .= '
-                    <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;">
+                    <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
                       <tr>
-                        <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;font-weight: bold;color: #505050;" colspan="2">
+                        <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
                           <strong>'.i18n('This bug is closed.').'</strong>
                         </td>
                       </tr>
@@ -963,14 +966,14 @@ class View {
                 else
                 {
                     $this->maincontent .= '
-                    <table style="border: 1px solid #c0c0c0;width: 100%;margin-top: 20px;">
+                    <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
                       <tr>
-                        <td style="padding-left: 10px;background: #f0f0f0;width: 100%;height: 30px;font-weight: bold;color: #505050;" colspan="2">
+                        <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
                           <strong>'.i18n('Post to this thread').'</strong>
                         </td>
                       </tr>
                       <tr>
-                        <td style="padding-left: 5px;width: 100%;color: #505050;background: #ffffff;vertical-align: top;">
+                        <td style="padding-left: 5px;width: 100%;vertical-align: top;">
                         <form action="'.getURLbyTags($this->page).'" method="post" id="form">
                         <p>
                         <input type="hidden" name="answer" value="TRUE" />
@@ -1099,7 +1102,13 @@ class View {
             $bugs_list = $this->project_bugs->getBugsByVersion($this->id, $this->version, $sql);
 
             $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>
-            <h2>'.i18n('Bugs in version %(version)s', array('version' => $this->version.' ')).'</h2>
+            <h2>
+            <span style="font-size: 0.60em;float: right;line-height: 3.5em;">
+            '.( ($showclosed) ? '<a href="project/'.$this->dbname.'/bugs/version/'.htmlspecialchars($this->version).'">'.i18n('view only active bugs').'</a>' :
+                                '<a href="project/'.$this->dbname.'/bugs/version/'.htmlspecialchars($this->version).'/forceclosed">'.i18n('view all bugs (including closed)').'</a>' ).'
+            </span>
+            '.i18n('Bugs in version %(version)s', array('version' => $this->version)).'
+            </h2>
 
             <table style="width: 100%;">
             <thead><tr>
@@ -1156,7 +1165,6 @@ class View {
                 $this->maincontent .= '/status:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
                 '.i18n('Status').'</th>
             </tr></thead>
-            <tbody>
             <tfoot>
             <tr>
             <td colspan="3">';
@@ -1208,20 +1216,21 @@ class View {
                                                         'total' => $totalbugs
                                                  )).'</td>
             </tr>
-            </tfoot>';
+            </tfoot>
+            <tbody>';
 
             for ($i=0; $i<count($bugs_list); $i++)
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $class = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $class = 'background_table_first';
 
                 $id = $bugs_list[$i]['id'];
 
                 $this->maincontent .= '<tr>
-                <td style="background: '.$color.';" class="center" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
-                <td  style="background: '.$color.';padding: 5px;">';
+                <td class="center '.$class.'" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
+                <td style="padding: 5px;" class="'.$class.'">';
 
                 // Show a little icon if it's a feature request
                 if ($bugs_list[$i]['type'] == 'featurerequest')
@@ -1246,14 +1255,14 @@ class View {
                 $this->maincontent .= '<a href="project/'.$this->dbname.'/bugs/show/'.$id.'" style="display: block;">';
 
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
-                    $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
+                    $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 75).'</span>';
                 else
                     $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 75);
 
                 $this->maincontent .= '</a>
                 </td>
-                <td style="background: '.$color.';color: #'.$colors[$bugs_list[$i]['priority']].';" class="center" >'.$this->priority[$bugs_list[$i]['priority']].'</td>
-                <td style="background: '.$color.';';
+                <td style="color: #'.$colors[$bugs_list[$i]['priority']].';" class="center '.$class.'">'.$this->priority[$bugs_list[$i]['priority']].'</td>
+                <td style="';
 
                 // Colors
                 switch ($bugs_list[$i]['status'])
@@ -1279,7 +1288,7 @@ class View {
                     break;
                 }
 
-                $this->maincontent .= '</td>" class="center">'.$this->status[$bugs_list[$i]['status']].'</td>
+                $this->maincontent .= '" class="center '.$class.'">'.$this->status[$bugs_list[$i]['status']].'</td>
                 </tr>';
             }
 
@@ -1297,7 +1306,7 @@ class View {
 
             $this->maincontent .= '<h2>'.i18n('Latest bugs filed').'</h2>
 
-            <table style="width: 100%;border-bottom: 1px #8e8e8e solid;margin-bottom: 5px;">
+            <table style="width: 100%;margin-bottom: 5px;" class="border_bottom">
             <thead><tr>
               <th style="width: 5%;">'.i18n('ID').'</th>
               <th>'.i18n('Name').'</th>
@@ -1308,15 +1317,15 @@ class View {
             for ($i=0; $i<count($bugs_list); $i++)
             {
                 if ($i & 1)
-                    $color = '#f0f0f0';
+                    $class = 'background_table_second';
                 else
-                    $color = '#fff';
+                    $class = 'background_table_first';
 
                 $id = $bugs_list[$i]['id'];
 
                 $this->maincontent .= '<tr>
-                <td style="background: '.$color.';" class="center" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
-                <td  style="background: '.$color.';padding: 5px;">';
+                <td class="center '.$class.'" style="font-weight: bold;"><a href="project/'.$this->dbname.'/bugs/show/'.$id.'">#'.$id.'</a></td>
+                <td class="'.$class.'" style="padding: 5px;">';
 
                 // Show a little icon if it's a feature request
                 if ($bugs_list[$i]['type'] == 'featurerequest')
@@ -1341,14 +1350,14 @@ class View {
                 $this->maincontent .= '<a href="project/'.$this->dbname.'/bugs/show/'.$id.'" style="display: block;">';
 
                 if (in_array($bugs_list[$i]['status'], array('resolved', 'rejected')))
-                    $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 30).'</span>';
+                    $this->maincontent .= '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bugs_list[$i]['name']), 75).'</span>';
                 else
                     $this->maincontent .= map_str(htmlspecialchars($bugs_list[$i]['name']), 75);
 
                 $this->maincontent .= '</a>
                 </td>
-                <td style="background: '.$color.';color: #'.$colors[$bugs_list[$i]['priority']].';" class="center" >'.$this->priority[$bugs_list[$i]['priority']].'</td>
-                <td style="background: '.$color.';';
+                <td style="color: #'.$colors[$bugs_list[$i]['priority']].';" class="center '.$class.'">'.$this->priority[$bugs_list[$i]['priority']].'</td>
+                <td style="';
 
                 // Colors
                 switch ($bugs_list[$i]['status'])
@@ -1374,7 +1383,7 @@ class View {
                     break;
                 }
 
-                $this->maincontent .= '" class="center">'.$this->status[$bugs_list[$i]['status']].'</td>
+                $this->maincontent .= '" class="center '.$class.'">'.$this->status[$bugs_list[$i]['status']].'</td>
                 </tr>';
             }
 
@@ -1409,13 +1418,13 @@ class View {
                     $version = htmlspecialchars($versions[$i]['version']);
             
                     $this->maincontent .= '<tr>
-                    <td style="width: 2%;border-bottom: 1px #8e8e8e dotted;background: #'.$bg.';" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
-                    <td style="width: 15%;border-bottom: 1px #8e8e8e dotted;background: #fff;"><strong>'.$version.'</strong></td>
-                    <td style="width: 63%;border-bottom: 1px #8e8e8e dotted;background: #fff;">
+                    <td class="border_bottom_dotted" style="width: 2%;background: #'.$bg.';" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
+                    <td class="border_bottom_dotted" style="width: 15%;"><strong>'.$version.'</strong></td>
+                    <td class="border_bottom_dotted" style="width: 63%;">
                     <a href="project/'.$this->dbname.'/bugs/version/'.$version.'">'.i18n('view only active bugs').'</a> -
                     <a href="project/'.$this->dbname.'/bugs/version/'.$version.'/forceclosed">'.i18n('view all bugs (including closed)').'</a>
                     </td>
-                    <td style="width: 20%;border-bottom: 1px #8e8e8e dotted;background: #fff;">'.i18n('%(n)s bug(s) reported', array('n' => '<strong>'.$this->project_bugs->countReports($this->id, $version).'</strong>')).'</td>
+                    <td class="border_bottom_dotted" style="width: 20%;">'.i18n('%(n)s bug(s) reported', array('n' => '<strong>'.$this->project_bugs->countReports($this->id, $version).'</strong>')).'</td>
                     </tr>';
                 }
                 $i ++;

@@ -156,16 +156,16 @@ class ErrorHandler
             $datas = ob_get_clean();
 
             $temp['text'] = '<table style="width: 100%;">
-                             <tr><td>'.i18n('Bug status:').'</td>
-                                 <td><strong>'.$erstat.'</strong></td></tr>
-                             <tr><td style="background: #f0f0f0;">'.i18n('Affects:').'</td>
-                                 <td style="background: #f0f0f0;"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td></tr>
-                             <tr><td>'.i18n('CodingTeam version:').'</td>
-                                 <td><strong>'.file_get_contents($this->basedir.'/VERSION').'</strong></td></tr>
-                             <tr><td style="width: 150px;background: #f0f0f0;">'.i18n('Server identification:').'</td>
-                                 <td style="background: #f0f0f0;">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td></tr>
-                             <tr><td>'.i18n('Date/time:').'</td>
-                                 <td>'.date('Y-m-d H:i:s').'</td></tr>
+                             <tr><td class="background_table_first">'.i18n('Bug status:').'</td>
+                                 <td class="background_table_first"><strong>'.$erstat.'</strong></td></tr>
+                             <tr><td class="background_table_second">'.i18n('Affects:').'</td>
+                                 <td class="background_table_second"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td></tr>
+                             <tr><td class="background_table_first">'.i18n('CodingTeam version:').'</td>
+                                 <td class="background_table_first"><strong>'.file_get_contents($this->basedir.'/VERSION').'</strong></td></tr>
+                             <tr><td class="background_table_second" style="width: 150px;">'.i18n('Server identification:').'</td>
+                                 <td class="background_table_second">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td></tr>
+                             <tr><td class="background_table_first">'.i18n('Date/time:').'</td>
+                                 <td class="background_table_first">'.date('Y-m-d H:i:s').'</td></tr>
                           </table>
                           <p>&nbsp;</p>
                           <p>'.i18n('What to do if you can reproduce this bug.').'</p>

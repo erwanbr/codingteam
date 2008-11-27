@@ -166,9 +166,9 @@ class View {
         foreach ($disco as $room)
         {
             if ($i & 1)
-                $color = '#f0f0f0';
+                $color = 'background_table_second';
             else
-                $color = '#fff';
+                $color = 'background_table_first';
 
             $prj = getClass('projects.projects', $this->ct_db);
             $prj->load($room['projectid']);
@@ -179,30 +179,30 @@ class View {
             if ($orderby == 'jid')            
                 $this->maincontent .= ' class="current-td"';
             else
-                $this->maincontent .= ' style="background: '.$color.';"';
+                $this->maincontent .= ' class="'.$color.'"';
                 
             $this->maincontent .= '><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
             <td';
             if ($orderby == 'desc')            
                 $this->maincontent .= ' class="current-td"';
             else
-                $this->maincontent .= ' style="background: '.$color.';"';
+                $this->maincontent .= ' class="'.$color.'"';
                 
             $this->maincontent .= '>'.htmlspecialchars($room['desc']).'</td>
             <td';
             if ($orderby == 'nbuser')            
                 $this->maincontent .= ' class="current-td center"';
             else
-                $this->maincontent .= ' class="center" style="background: '.$color.';"';
+                $this->maincontent .= ' class="center '.$color.'"';
             $this->maincontent .= '>'.$room['nbuser'].'</td>';
 
-            $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+            $this->maincontent .= '<td class="center '.$color.'"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
             global $basedir;
             if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                $this->maincontent .= '<td class="center" style="background: '.$color.';"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                $this->maincontent .= '<td class="center '.$color.'"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
             else
-                $this->maincontent .= '<td class="center" style="background: '.$color.';">&nbsp;</td>';
+                $this->maincontent .= '<td class="center '.$color.'">&nbsp;</td>';
 
             $this->maincontent .= '</tr>';
 

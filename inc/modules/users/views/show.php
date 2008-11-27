@@ -179,10 +179,10 @@ class View {
                                 $this->maincontent .= '<tr>
                                 <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
 
-                                <td style="background: #f0f0f0;"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
-                                <td style="background: #f0f0f0;" class="center">'.i18nDate($date[0], $this->lang).'</td>
-                                <td style="background: #f0f0f0;" class="center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
-                                <td style="background: #f0f0f0;" class="center"><strong>'.$downloads.'</strong></td>
+                                <td class="background_table_second"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
+                                <td class="background_table_second center">'.i18nDate($date[0], $this->lang).'</td>
+                                <td class="background_table_second center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
+                                <td class="background_table_second center"><strong>'.$downloads.'</strong></td>
                                 </tr>
                                 <tr>
                                 <td colspan="3">

@@ -31,16 +31,26 @@ class Projects {
 
     function getProjectsByWhere($where, $orderby, $limit, $rule)
     {
+        if (!in_array($orderby, array('popularity', 'downloads')))
+            $order = 'LOWER('.$orderby.')';
+        else
+            $order = $orderby;
+
         $req0 = $this->db->select('projects', $where, 'id');
-        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY '.$order.' '.$rule.' '.$limit);
         
         return array(count($req0), $req1);
     }
 
     function getProjectsByTag($tag, $orderby, $page, $limit, $rule)
     {
+        if (!in_array($orderby, array('popularity', 'downloads')))
+            $order = 'LOWER('.$orderby.')';
+        else
+            $order = $orderby;
+
         $req0 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), 'id');
-        $req1 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), '*', 'ORDER BY LOWER('.$orderby.') '.$rule.' '.$limit);
+        $req1 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), '*', 'ORDER BY '.$order.' '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
     }
