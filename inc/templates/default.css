@@ -821,6 +821,24 @@ input:focus, textarea:focus {
   width: 19%;
 }
 
+#content .reportbug {
+  float: right;
+  margin: 2px 5px 2px 2px;
+  background-color: #FFF8DC;
+}
+
+#content .reportbug a:link, #content .reportbug a:visited {
+  display: block;
+  padding: 5px;
+  border: 2px #ccc solid;
+}
+
+#content .reportbug a:hover {
+  border: 2px #8e8e8e solid;
+  color: #696969;
+  text-decoration: none;
+}
+
 
 /* FOOTER */
 #footer {

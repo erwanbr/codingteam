@@ -440,6 +440,9 @@ class View {
         <li>'.i18n('Overall downloads number: ').'<strong>'.$this->downloads.'</strong></li>
         </ul>
         <h2>'.i18n('Technical specifications').'</h2>
+        <div class="reportbug">
+          <a href="project/'.$this->dbname.'/bugs/add">'.i18n('Report a bug').'</a>
+        </div>
         <ul>
         <li>'.i18n('Language(s): ');
         $language_list = explode(' ', $this->languages);
