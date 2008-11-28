@@ -133,7 +133,7 @@ class View {
             
                     case 'upload':
                         global $basedir;
-                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
+                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/screenshots/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -209,10 +209,10 @@ class View {
                         $image = htmlspecialchars($screenshots[$j]['image']);
 
                         global $basedir, $baseurl;
-                        $file = 'public/upload/projects/'.$this->dbname.'/'.$image;
+                        $file = 'public/upload/projects/'.$this->dbname.'/screenshots/'.$image;
         
                         if (file_exists($basedir.'/'.$file))
-                            $url = 'project/'.$this->dbname.'/upload/'.$image;
+                            $url = 'project/'.$this->dbname.'/upload/screenshots/'.$image;
                         else
                             $url = $image;
 

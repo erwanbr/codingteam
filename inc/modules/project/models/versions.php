@@ -61,8 +61,8 @@ class Versions {
         else
             $array = array('projectid' => $projectid);
 
-        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY ABS(version),version ASC LIMIT 1');
-        
+        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY ABS(version) DESC, version DESC LIMIT 1');
+
         if (count($return) == 0)
             return FALSE;
         else
@@ -71,7 +71,7 @@ class Versions {
 
     function getVersions($projectid)
     {
-        return $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY ABS(version),version ASC');
+        return $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY ABS(version) ASC, version ASC');
     }
 }
 ?>

@@ -402,7 +402,7 @@ class View {
 
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                         }
-                        else
+                        elseif (isset($_POST['delete']))
                         {
                             $this->project_bugs->delete();
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
@@ -1297,7 +1297,7 @@ class View {
         }
         elseif (empty($this->page[4]))
         {
-            $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY LOWER(id) DESC LIMIT 5');
+            $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
 
             if ($this->ct_session->isLogged())
                 $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>';

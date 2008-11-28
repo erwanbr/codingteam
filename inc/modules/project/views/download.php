@@ -96,7 +96,7 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'file' && !empty($this->page[5]))
         {
             global $basedir;
-            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.urldecode($this->page[5]);
+            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/'.urldecode($this->page[5]);
 
             if ($this->project_downloads->downloadFile($this->id, urldecode($this->page[5])))
             {
@@ -301,7 +301,7 @@ class View {
             
                     case 'upload':
                         global $basedir;
-                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
+                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -458,7 +458,7 @@ class View {
                 for ($j=0; $j<count($downloads); $j++)
                 {
                     global $basedir;
-                    $file = 'public/upload/projects/'.$this->dbname.'/'.$downloads[$j]['file'];
+                    $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
         
                     if (file_exists($basedir.'/'.$file))
                         $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($downloads[$j]['file']));
@@ -519,7 +519,7 @@ class View {
                         for ($j=0; $j<count($downloads); $j++)
                         {
                             global $basedir;
-                            $file = 'public/upload/projects/'.$this->dbname.'/'.$downloads[$j]['file'];
+                            $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
         
                             if (file_exists($basedir.'/'.$file))
                                 $url = 'project/'.$this->dbname.'/download/file/'.htmlspecialchars($downloads[$j]['file']);

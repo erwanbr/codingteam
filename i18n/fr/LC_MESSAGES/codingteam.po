@@ -1241,11 +1241,11 @@ msgstr "Afficher #%(bugid)d - Gestion d'anomalies - %(name)s"
 
 #: ../../inc/modules/project/views/bugs.php:88
 msgid "You need to log in before reporting a bug."
-msgstr "Vous devez vous connecter avant de rapporter une anomalie."
+msgstr "Vous devez vous connecter avant de signaler une anomalie."
 
 #: ../../inc/modules/project/views/bugs.php:90
 msgid "Report a bug - Bug tracking - %(name)s"
-msgstr "Rapporter une anomalie - Gestion d'anomalies - %(name)s"
+msgstr "Signaler une anomalie - Gestion d'anomalies - %(name)s"
 
 #: ../../inc/modules/project/views/bugs.php:94
 msgid "Bug tracking - %(name)s"
@@ -1316,7 +1316,7 @@ msgstr "Changement %(date)s par %(nick)s"
 
 #: ../../inc/modules/project/views/bugs.php:526
 msgid "All fields are required to report a bug!"
-msgstr "Tous les champs sont requis pour rapporter une anomalie !"
+msgstr "Tous les champs sont requis pour signaler une anomalie !"
 
 #: ../../inc/modules/project/views/bugs.php:562
 msgid "Bug tracking"
@@ -1529,7 +1529,7 @@ msgstr "Supprimer"
 
 #: ../../inc/modules/project/views/bugs.php:885
 msgid "Do you really want to delete this bug report?"
-msgstr "Voulez-vous vraiment supprimer ce rapport d'anomalie ?"
+msgstr "Voulez-vous vraiment supprimer ce rapport d\\'anomalie ?"
 
 #: ../../inc/modules/project/views/bugs.php:929
 msgid "Elapsed time:<br />%(days)d days (%(hours)d hours)"
@@ -1562,7 +1562,7 @@ msgstr "Envoyer !"
 #: ../../inc/modules/project/views/default.php:444
 #: ../../inc/modules/project/menu.php:117
 msgid "Report a bug"
-msgstr "Rapporter une anomalie"
+msgstr "Signaler une anomalie"
 
 #: ../../inc/modules/project/views/bugs.php:1035
 msgid "Report type:"
@@ -1574,18 +1574,18 @@ msgstr "Décrivez l'anomalie :"
 
 #: ../../inc/modules/project/views/bugs.php:1048
 msgid "Report this bug!"
-msgstr "Rapporter cette anomalie !"
+msgstr "Signaler cette anomalie !"
 
 #: ../../inc/modules/project/views/bugs.php:1052
 msgid "This project has no version. You could not report a bug on it!"
 msgstr ""
-"Ce projet n'a pas de version. Vous ne pouvez donc pas rapporter un bug sur "
+"Ce projet n'a pas de version. Vous ne pouvez donc pas signaler un bug sur "
 "celui-ci !"
 
 #: ../../inc/modules/project/views/bugs.php:1104
 #: ../../inc/modules/project/views/bugs.php:1303
 msgid "» Click here to report a bug on this project."
-msgstr "» Cliquez ici pour rapporter une anomalie sur ce projet."
+msgstr "» Cliquez ici pour signaler une anomalie sur ce projet."
 
 #: ../../inc/modules/project/views/bugs.php:1107
 #: ../../inc/modules/project/views/bugs.php:1424
@@ -1638,7 +1638,7 @@ msgstr "Résolu et fermé"
 
 #: ../../inc/modules/project/views/bugs.php:1305
 msgid "You must register before reporting bugs."
-msgstr "Vous devez vous enregistrer avant de rapporter des anomalies."
+msgstr "Vous devez vous enregistrer avant de signaler des anomalies."
 
 #: ../../inc/modules/project/views/bugs.php:1307
 msgid "Latest bugs filed"
@@ -4211,7 +4211,7 @@ msgstr ""
 
 #: ../../inc/classes/error.php:175
 msgid "Report this bug to upstream"
-msgstr "Rapporter l'anomalie en amont"
+msgstr "Signaler l'anomalie en amont"
 
 #: ../../inc/classes/error.php:176
 msgid ""
