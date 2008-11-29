@@ -183,7 +183,7 @@ class View {
             $feed_array['link'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
             $feed_array['description'] = i18n('Complete log for this bug report.');
 
-            $log_list = $this->project_bugs->getLog();
+            $log_list = $this->project_bugs->getLog('DESC');
             $i = 0;
             while($i < count($log_list))
             {
@@ -191,7 +191,7 @@ class View {
                 $user = getUser($log_list[$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $editlist = i18n('Bug properties has been changed by an administrator.');
+                $editlist = i18n('Bug properties has been changed.');
                 if ($log_list[$i]['type'] != '!nochange!')
                     $editlist .= '<br />'.i18n('Type changed to %(type)s', array('type' => '<strong>'.$this->type[$log_list[$i]['type']].'</strong>'));
 
@@ -216,7 +216,7 @@ class View {
                 {
                     $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
 
-                    if (!empty($attach['file']))
+                    if (!empty($attach[0]['file']))
                         $type = i18n('file');
                     else
                         $type = i18n('paste');
@@ -411,7 +411,30 @@ class View {
                             global $baseurl;
                             Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs');
                         }
-                    }            
+                    }  
+            }
+            elseif (isset($_POST['delete-attachement-paste']) || isset($_POST['delete-attachement-file']))
+            {
+                if ($this->ct_session->isLogged())
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    {
+
+                        if (isset($_POST['delete-attachement-paste']))
+                            $id = $_POST['delete-attachement-paste'];
+                        elseif (isset($_POST['delete-attachement-file']))
+                        {
+                            $id = $_POST['delete-attachement-file'];
+
+                            // Delete the file
+                            global $basedir;
+                            $return = $this->project_bugs->getAttachementById($id);
+                            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/bugs/'.$return[0]['file'];
+                            if (file_exists($file) && is_file($file))
+                                unlink($file);
+                        }
+
+                        $this->project_bugs->deleteAttachements($id);
+                    }
             }
             elseif (count($_POST) == 5 && !isset($_POST['name']) && !isset($_POST['text']))
             {
@@ -712,7 +735,7 @@ class View {
                     {
                         $attach = $this->project_bugs->getAttachementById($log_list[$i]['attachement']);
 
-                        if (!empty($attach['file']))
+                        if (!empty($attach[0]['file']))
                             $type = i18n('file');
                         else
                             $type = i18n('paste');
@@ -760,7 +783,7 @@ class View {
                      </p>
                     </form>';
 
-                $this->maincontent .= '<ul>';
+                $this->maincontent .= '<table class="bugs-attachements">';
 
                 $attachements_list = $this->project_bugs->getAttachements();
                 $i = 0;
@@ -776,20 +799,40 @@ class View {
                         $class_paste->load_by_id($attachements_list[$i]['paste']);
                         $title = $class_paste->getTitle();
 
-                        $attachement = '<a href="paste/show/'.$attachements_list[$i]['paste'].'">'.map_str(htmlspecialchars($title), 20).'</a>';
+                        $attachement = '<a href="paste/show/'.$attachements_list[$i]['paste'].'" title="'.htmlspecialchars($title).'">'.map_str(htmlspecialchars($title), 20).'</a>';
                     }
                     else
                     {
                         $file = htmlspecialchars($attachements_list[$i]['file']);
-                        $attachement = '<a href="project/'.$this->dbname.'/upload/bugs/'.$file.'">'.map_str($file, 20).'</a>';
+                        $attachement = '<a href="project/'.$this->dbname.'/upload/bugs/'.$file.'" title="'.$file.'">'.map_str($file, 20).'</a>';
                     }
 
-                    $this->maincontent .= '<li style="margin-top: 10px;padding-left: 5px;" class="border_left">
-                    <span style="font-size: 1.0em;" class="text_normal">'.i18n('%(attach)s by %(nick)s', array('attach' => $attachement, 'nick' => $nick)).'<br />'.i18n('Added on %(date)s', array('date' => '<em>'.$date.'</em>')).'</span></li>';
+                    if ($i & 1)
+                        $class = 'background_table_second';
+                    else
+                        $class = 'background_table_first';
+
+                    $this->maincontent .= '<tr>
+                      <td class="logo '.$class.'"><img src="public/images/icons/'.(($attachements_list[$i]['type'] == 'paste') ? 'actions/edit-paste.png' : 'places/file.png').'" alt="attachement" /></td>
+                      <td class="'.$class.'">'.i18n('%(attach)s by %(nick)s', array('attach' => $attachement, 'nick' => $nick)).'<br />'.i18n('Added on %(date)s', array('date' => '<em>'.$date.'</em>')).'</td>';
+
+                    if ($this->ct_session->isLogged())
+                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                            $this->maincontent .= '<td class="delete '.$class.'">
+                    <form action="'.getURLbyTags($this->page).'" method="post">
+                      <p style="padding:0;margin:0;">
+                        <input type="hidden" name="delete-attachement-'.$attachements_list[$i]['type'].'" value="'.$attachements_list[$i]['id'].'" />
+                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin: 0;float: right;"
+                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this attachement?').'\');" />
+                      </p>
+                    </form>
+                    </td>';
+
+                    $this->maincontent .= '</tr>';
                     $i ++;
                 }
 
-                $this->maincontent .='</ul>
+                $this->maincontent .='</table>
                 </td>
               </tr>
 

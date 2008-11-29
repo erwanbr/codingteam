@@ -492,6 +492,7 @@ input:focus, textarea:focus {
 #content table.code {
   border-collapse: collapse;
   margin-left: 5px;
+  background-color: #fff;
 }
 
 #content .center {
@@ -821,22 +822,48 @@ input:focus, textarea:focus {
   width: 19%;
 }
 
-#content .reportbug {
+#content .toolbuttons {
   float: right;
   margin: 2px 5px 2px 2px;
-  background-color: #FFF8DC;
 }
 
-#content .reportbug a:link, #content .reportbug a:visited {
+#content .toolbuttons a:link, #content .toolbuttons a:visited {
   display: block;
-  padding: 5px;
+  margin-bottom: 5px;
   border: 2px #ccc solid;
+  background-color: #FFF8DC;
+  text-align: center;
+  padding: 5px 5px 5px 18px;
 }
 
-#content .reportbug a:hover {
+#content .toolbuttons a:hover {
   border: 2px #8e8e8e solid;
   color: #696969;
   text-decoration: none;
+}
+
+#content .toolbuttons .tbugs {
+  background-image: url('../../public/images/icons/apps/utilities-system-monitor.png');
+  background-repeat: no-repeat;
+  background-position: center left;
+}
+
+#content .toolbuttons .tforum {
+  background-image: url('../../public/images/icons/actions/mail-forward.png');
+  background-repeat: no-repeat;
+  background-position: center left;
+}
+
+#content table.bugs-attachements {
+  width: 100%;
+}
+
+#content table.bugs-attachements td.logo {
+  width: 18px;
+}
+
+#content table.bugs-attachements td.delete {
+  width: 25px;
 }
 
 

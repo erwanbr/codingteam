@@ -440,8 +440,9 @@ class View {
         <li>'.i18n('Overall downloads number: ').'<strong>'.$this->downloads.'</strong></li>
         </ul>
         <h2>'.i18n('Technical specifications').'</h2>
-        <div class="reportbug">
-          <a href="project/'.$this->dbname.'/bugs/add">'.i18n('Report a bug').'</a>
+        <div class="toolbuttons">
+          <a href="project/'.$this->dbname.'/bugs/add" class="tbugs">'.i18n('Report a bug').'</a>
+          <a href="project/'.$this->dbname.'/forum/add" class="tforum">'.i18n('Post a new topic').'</a>
         </div>
         <ul>
         <li>'.i18n('Language(s): ');

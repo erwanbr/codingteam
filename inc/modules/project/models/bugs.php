@@ -159,10 +159,16 @@ class Bugs {
         return $this->ct_db->insert('projects_bugs_attachements', $array);
     }
 
-    function getLog()
+    function deleteAttachements($id)
+    {
+        $this->ct_db->delete('projects_bugs_attachements', array('id' => $id, 'bugid' => $this->id));
+        $this->ct_db->delete('projects_bugs_log', array('bugid' => $this->id, 'attachement' => $id));
+    }
+
+    function getLog($rule='ASC')
     {
         if ($this->loaded)
-            return $this->ct_db->select('projects_bugs_log', array('bugid' => $this->id), '*', 'ORDER BY datetime ASC');
+            return $this->ct_db->select('projects_bugs_log', array('bugid' => $this->id), '*', 'ORDER BY datetime '.$rule);
     }
 
     function addLog($array)

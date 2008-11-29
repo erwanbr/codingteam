@@ -144,7 +144,7 @@ class Timeline {
             {
                 $attach = $bugs->getAttachementById($bug['attachement']);
 
-                if (!empty($attach['file']))
+                if (!empty($attach[0]['file']))
                     $type = i18n('file');
                 else
                     $type = i18n('paste');

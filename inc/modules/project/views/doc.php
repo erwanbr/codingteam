@@ -247,12 +247,12 @@ class View {
                 }
 
                 $feed_array['threads'][$i]['title'] = i18n('%(name)s - %(date)s',
-                                                           array('name' => $this->page_name,
+                                                           array('name' => htmlspecialchars($log[$i]['link']),
                                                                  'date' => i18nDate($log[$i]['datetime'], $this->lang)
                                                           ));
                 $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
                 $feed_array['threads'][$i]['dc:creator'] = $nickname;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($log[$i]['log']);
             }

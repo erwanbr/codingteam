@@ -314,7 +314,7 @@ class DrawSVGChart {
 
                 $link = $this->xml_object->createElement('a', mb_substr(htmlspecialchars($onlykeys_datas[$element]), 0, 7));
                 $link->setAttribute('xlink:href', str_replace('{data}', htmlspecialchars($onlykeys_datas[$element]), $this->link));
-                $link->setAttribute('target', '_blank');
+                $link->setAttribute('target', '_main');
                 $text->appendChild($link);
             }
             else

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-11-28 02:40+0400\n"
+"POT-Creation-Date: 2008-11-29 18:24+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -20,7 +20,7 @@ msgstr "Gestion - Utilisateurs - Administration"
 #: ../../inc/modules/users/_admin/manage.php:148
 #: ../../inc/modules/jabber/views/fortunes.php:276
 #: ../../inc/modules/project/views/news.php:438
-#: ../../inc/modules/project/views/bugs.php:1213
+#: ../../inc/modules/project/views/bugs.php:1256
 #: ../../inc/modules/project/views/forum.php:577
 #: ../../inc/modules/project/views/forum.php:772
 #: ../../inc/modules/projects/views/browse.php:287
@@ -618,8 +618,8 @@ msgstr "Ajouter une nouvelle fortune"
 #: ../../inc/modules/jabber/views/fortunes.php:212
 #: ../../inc/modules/project/models/svnbrowser.php:511
 #: ../../inc/modules/project/views/news.php:364
-#: ../../inc/modules/project/views/bugs.php:738
-#: ../../inc/modules/project/views/bugs.php:1394
+#: ../../inc/modules/project/views/bugs.php:761
+#: ../../inc/modules/project/views/bugs.php:1437
 #: ../../inc/modules/project/views/doc.php:453
 #: ../../inc/modules/project/views/doc.php:600
 #: ../../inc/modules/project/views/doc.php:607
@@ -635,8 +635,8 @@ msgstr "RSS"
 #: ../../inc/modules/jabber/views/fortunes.php:213
 #: ../../inc/modules/project/models/svnbrowser.php:512
 #: ../../inc/modules/project/views/news.php:365
-#: ../../inc/modules/project/views/bugs.php:739
-#: ../../inc/modules/project/views/bugs.php:1395
+#: ../../inc/modules/project/views/bugs.php:762
+#: ../../inc/modules/project/views/bugs.php:1438
 #: ../../inc/modules/project/views/doc.php:454
 #: ../../inc/modules/project/views/doc.php:601
 #: ../../inc/modules/project/views/doc.php:608
@@ -652,8 +652,8 @@ msgstr "Atom"
 #: ../../inc/modules/jabber/views/fortunes.php:212
 #: ../../inc/modules/project/models/svnbrowser.php:510
 #: ../../inc/modules/project/views/news.php:363
-#: ../../inc/modules/project/views/bugs.php:737
-#: ../../inc/modules/project/views/bugs.php:1393
+#: ../../inc/modules/project/views/bugs.php:760
+#: ../../inc/modules/project/views/bugs.php:1436
 #: ../../inc/modules/project/views/doc.php:452
 #: ../../inc/modules/project/views/timeline.php:135
 #: ../../inc/modules/project/views/download.php:498
@@ -942,15 +942,15 @@ msgstr "Rapport d'anomalie"
 
 #: ../../inc/modules/project/models/timeline.php:90
 #: ../../inc/modules/project/views/bugs.php:133
-#: ../../inc/modules/project/views/bugs.php:1237
-#: ../../inc/modules/project/views/bugs.php:1332
+#: ../../inc/modules/project/views/bugs.php:1280
+#: ../../inc/modules/project/views/bugs.php:1375
 msgid "Feature request"
 msgstr "Demande de fonctionnalité"
 
 #: ../../inc/modules/project/models/timeline.php:92
 #: ../../inc/modules/project/views/bugs.php:135
-#: ../../inc/modules/project/views/bugs.php:1246
-#: ../../inc/modules/project/views/bugs.php:1341
+#: ../../inc/modules/project/views/bugs.php:1289
+#: ../../inc/modules/project/views/bugs.php:1384
 msgid "Unconfirmed"
 msgstr "Non confirmé"
 
@@ -1038,17 +1038,17 @@ msgstr "version changée pour %(version)s"
 
 #: ../../inc/modules/project/models/timeline.php:140
 msgid "assign to %(nick)s"
-msgstr "assigné à %(nick)s"
+msgstr "assignée à %(nick)s"
 
 #: ../../inc/modules/project/models/timeline.php:148
 #: ../../inc/modules/project/views/bugs.php:220
-#: ../../inc/modules/project/views/bugs.php:716
+#: ../../inc/modules/project/views/bugs.php:739
 msgid "file"
 msgstr "fichier"
 
 #: ../../inc/modules/project/models/timeline.php:150
 #: ../../inc/modules/project/views/bugs.php:222
-#: ../../inc/modules/project/views/bugs.php:718
+#: ../../inc/modules/project/views/bugs.php:741
 msgid "paste"
 msgstr "collage"
 
@@ -1116,7 +1116,7 @@ msgid ""
 "This chart show reported bugs and open bugs for each version registered by "
 "the project."
 msgstr ""
-"Ce graphique montre les anomalies rapportées et les anomalies ouvertes pour "
+"Ce graphique montre les anomalies signalées et les anomalies ouvertes pour "
 "chaque version enregistrée par le projet."
 
 #: ../../inc/modules/project/views/statistics.php:100
@@ -1272,41 +1272,41 @@ msgid "Complete log for this bug report."
 msgstr "Historique complet pour ce rapport d'anomalie."
 
 #: ../../inc/modules/project/views/bugs.php:194
-msgid "Bug properties has been changed by an administrator."
-msgstr "Les propriétés de l'anomalie ont été changées par un administrateur."
+msgid "Bug properties has been changed."
+msgstr "Les propriétés de l'anomalie ont été changées."
 
 #: ../../inc/modules/project/views/bugs.php:196
-#: ../../inc/modules/project/views/bugs.php:692
+#: ../../inc/modules/project/views/bugs.php:715
 msgid "Type changed to %(type)s"
 msgstr "Type changé pour %(type)s"
 
 #: ../../inc/modules/project/views/bugs.php:199
-#: ../../inc/modules/project/views/bugs.php:695
+#: ../../inc/modules/project/views/bugs.php:718
 msgid "Priority changed to %(priority)s"
 msgstr "Priorité changée pour %(priority)s"
 
 #: ../../inc/modules/project/views/bugs.php:202
-#: ../../inc/modules/project/views/bugs.php:698
+#: ../../inc/modules/project/views/bugs.php:721
 msgid "Status changed to %(status)s"
 msgstr "Statut changé pour %(status)s"
 
 #: ../../inc/modules/project/views/bugs.php:205
-#: ../../inc/modules/project/views/bugs.php:701
+#: ../../inc/modules/project/views/bugs.php:724
 msgid "Version changed to %(version)s"
 msgstr "Version changée pour %(version)s"
 
 #: ../../inc/modules/project/views/bugs.php:212
-#: ../../inc/modules/project/views/bugs.php:708
+#: ../../inc/modules/project/views/bugs.php:731
 msgid "Assign to %(nick)s"
-msgstr "Assigné à %(nick)s"
+msgstr "Assignée à %(nick)s"
 
 #: ../../inc/modules/project/views/bugs.php:224
-#: ../../inc/modules/project/views/bugs.php:720
+#: ../../inc/modules/project/views/bugs.php:743
 msgid "Attached a %(type)s"
 msgstr "A attaché un %(type)s"
 
 #: ../../inc/modules/project/views/bugs.php:228
-#: ../../inc/modules/project/views/bugs.php:724
+#: ../../inc/modules/project/views/bugs.php:747
 msgid "Added an answer"
 msgstr "A ajouté une réponse"
 
@@ -1314,18 +1314,18 @@ msgstr "A ajouté une réponse"
 msgid "Change %(date)s by %(nick)s"
 msgstr "Changement %(date)s par %(nick)s"
 
-#: ../../inc/modules/project/views/bugs.php:526
+#: ../../inc/modules/project/views/bugs.php:549
 msgid "All fields are required to report a bug!"
 msgstr "Tous les champs sont requis pour signaler une anomalie !"
 
-#: ../../inc/modules/project/views/bugs.php:562
+#: ../../inc/modules/project/views/bugs.php:585
 msgid "Bug tracking"
 msgstr "Gestion d'anomalies"
 
-#: ../../inc/modules/project/views/bugs.php:564
+#: ../../inc/modules/project/views/bugs.php:587
 #: ../../inc/modules/project/views/screenshots.php:183
 #: ../../inc/modules/project/views/default.php:122
-#: ../../inc/modules/project/views/default.php:510
+#: ../../inc/modules/project/views/default.php:511
 #: ../../inc/modules/project/views/download.php:354
 #: ../../inc/modules/projects/views/browse.php:315
 #: ../../inc/modules/projects/views/tags.php:228
@@ -1333,10 +1333,10 @@ msgstr "Gestion d'anomalies"
 msgid "Planned"
 msgstr "Plannifiée"
 
-#: ../../inc/modules/project/views/bugs.php:565
+#: ../../inc/modules/project/views/bugs.php:588
 #: ../../inc/modules/project/views/screenshots.php:184
 #: ../../inc/modules/project/views/default.php:123
-#: ../../inc/modules/project/views/default.php:511
+#: ../../inc/modules/project/views/default.php:512
 #: ../../inc/modules/project/views/download.php:355
 #: ../../inc/modules/projects/views/browse.php:316
 #: ../../inc/modules/projects/views/tags.php:229
@@ -1344,10 +1344,10 @@ msgstr "Plannifiée"
 msgid "Development"
 msgstr "Développement"
 
-#: ../../inc/modules/project/views/bugs.php:566
+#: ../../inc/modules/project/views/bugs.php:589
 #: ../../inc/modules/project/views/screenshots.php:185
 #: ../../inc/modules/project/views/default.php:124
-#: ../../inc/modules/project/views/default.php:512
+#: ../../inc/modules/project/views/default.php:513
 #: ../../inc/modules/project/views/download.php:356
 #: ../../inc/modules/projects/views/browse.php:317
 #: ../../inc/modules/projects/views/tags.php:230
@@ -1355,10 +1355,10 @@ msgstr "Développement"
 msgid "Testing"
 msgstr "En test"
 
-#: ../../inc/modules/project/views/bugs.php:567
+#: ../../inc/modules/project/views/bugs.php:590
 #: ../../inc/modules/project/views/screenshots.php:186
 #: ../../inc/modules/project/views/default.php:125
-#: ../../inc/modules/project/views/default.php:513
+#: ../../inc/modules/project/views/default.php:514
 #: ../../inc/modules/project/views/download.php:357
 #: ../../inc/modules/projects/views/browse.php:318
 #: ../../inc/modules/projects/views/tags.php:231
@@ -1366,10 +1366,10 @@ msgstr "En test"
 msgid "Alpha"
 msgstr "Alpha"
 
-#: ../../inc/modules/project/views/bugs.php:568
+#: ../../inc/modules/project/views/bugs.php:591
 #: ../../inc/modules/project/views/screenshots.php:187
 #: ../../inc/modules/project/views/default.php:126
-#: ../../inc/modules/project/views/default.php:514
+#: ../../inc/modules/project/views/default.php:515
 #: ../../inc/modules/project/views/download.php:358
 #: ../../inc/modules/projects/views/browse.php:319
 #: ../../inc/modules/projects/views/tags.php:232
@@ -1377,10 +1377,10 @@ msgstr "Alpha"
 msgid "Beta"
 msgstr "Bêta"
 
-#: ../../inc/modules/project/views/bugs.php:569
+#: ../../inc/modules/project/views/bugs.php:592
 #: ../../inc/modules/project/views/screenshots.php:188
 #: ../../inc/modules/project/views/default.php:127
-#: ../../inc/modules/project/views/default.php:515
+#: ../../inc/modules/project/views/default.php:516
 #: ../../inc/modules/project/views/download.php:359
 #: ../../inc/modules/projects/views/browse.php:320
 #: ../../inc/modules/projects/views/tags.php:233
@@ -1388,10 +1388,10 @@ msgstr "Bêta"
 msgid "Stable"
 msgstr "Stable"
 
-#: ../../inc/modules/project/views/bugs.php:570
+#: ../../inc/modules/project/views/bugs.php:593
 #: ../../inc/modules/project/views/screenshots.php:189
 #: ../../inc/modules/project/views/default.php:128
-#: ../../inc/modules/project/views/default.php:516
+#: ../../inc/modules/project/views/default.php:517
 #: ../../inc/modules/project/views/download.php:360
 #: ../../inc/modules/projects/views/browse.php:321
 #: ../../inc/modules/projects/views/tags.php:234
@@ -1399,126 +1399,131 @@ msgstr "Stable"
 msgid "Abandonned"
 msgstr "Abandonné"
 
-#: ../../inc/modules/project/views/bugs.php:602
+#: ../../inc/modules/project/views/bugs.php:625
 msgid "Not assigned yet!"
-msgstr "Pas encore assigné !"
+msgstr "Pas encore assignée !"
 
-#: ../../inc/modules/project/views/bugs.php:641
+#: ../../inc/modules/project/views/bugs.php:664
 msgid "Bug report #%(bugid)d"
 msgstr "Rapport d'anomalie #%(bugid)d"
 
-#: ../../inc/modules/project/views/bugs.php:644
-#: ../../inc/modules/project/views/bugs.php:980
-#: ../../inc/modules/project/views/bugs.php:1019
+#: ../../inc/modules/project/views/bugs.php:667
+#: ../../inc/modules/project/views/bugs.php:1023
+#: ../../inc/modules/project/views/bugs.php:1062
 #: ../../inc/modules/project/views/forum.php:803
 msgid "Title:"
 msgstr "Titre :"
 
-#: ../../inc/modules/project/views/bugs.php:648
+#: ../../inc/modules/project/views/bugs.php:671
 msgid "Date added:"
 msgstr "Date d'ajout :"
 
-#: ../../inc/modules/project/views/bugs.php:651
+#: ../../inc/modules/project/views/bugs.php:674
 msgid "Elapsed time:"
 msgstr "Temps passé :"
 
-#: ../../inc/modules/project/views/bugs.php:652
+#: ../../inc/modules/project/views/bugs.php:675
 msgid "%(days)d days (%(hours)d hours)"
 msgstr "%(days)d jours (%(hours)d heures)"
 
-#: ../../inc/modules/project/views/bugs.php:655
-#: ../../inc/modules/project/views/bugs.php:814
+#: ../../inc/modules/project/views/bugs.php:678
+#: ../../inc/modules/project/views/bugs.php:857
 msgid "Type:"
 msgstr "Type :"
 
-#: ../../inc/modules/project/views/bugs.php:658
-#: ../../inc/modules/project/views/bugs.php:825
+#: ../../inc/modules/project/views/bugs.php:681
+#: ../../inc/modules/project/views/bugs.php:868
 msgid "Priority:"
 msgstr "Priorité :"
 
-#: ../../inc/modules/project/views/bugs.php:662
-#: ../../inc/modules/project/views/bugs.php:840
+#: ../../inc/modules/project/views/bugs.php:685
+#: ../../inc/modules/project/views/bugs.php:883
 msgid "Status:"
 msgstr "Statut :"
 
-#: ../../inc/modules/project/views/bugs.php:665
-#: ../../inc/modules/project/views/bugs.php:1025
+#: ../../inc/modules/project/views/bugs.php:688
+#: ../../inc/modules/project/views/bugs.php:1068
 msgid "Affected version:"
 msgstr "Version affectée :"
 
-#: ../../inc/modules/project/views/bugs.php:669
+#: ../../inc/modules/project/views/bugs.php:692
 msgid "Reported by:"
-msgstr "Rapportée par :"
+msgstr "Signalée par :"
 
-#: ../../inc/modules/project/views/bugs.php:672
+#: ../../inc/modules/project/views/bugs.php:695
 msgid "Assigned to:"
-msgstr "Assigné à :"
+msgstr "Assignée à :"
 
-#: ../../inc/modules/project/views/bugs.php:677
+#: ../../inc/modules/project/views/bugs.php:700
 msgid "History:"
 msgstr "Historique :"
 
-#: ../../inc/modules/project/views/bugs.php:680
+#: ../../inc/modules/project/views/bugs.php:703
 msgid "%(date)s - create by %(nick)s"
 msgstr "%(date)s - créé par %(nick)s"
 
-#: ../../inc/modules/project/views/bugs.php:726
+#: ../../inc/modules/project/views/bugs.php:749
 msgid "%(date)s - update by %(nick)s %(modifications)s"
 msgstr "%(date)s - mis à jour par %(nick)s %(modifications)s"
 
-#: ../../inc/modules/project/views/bugs.php:743
+#: ../../inc/modules/project/views/bugs.php:766
 msgid "Attachements:"
 msgstr "Pièces-jointes :"
 
-#: ../../inc/modules/project/views/bugs.php:749
+#: ../../inc/modules/project/views/bugs.php:772
 msgid "Add a file:"
 msgstr "Ajouter un fichier :"
 
-#: ../../inc/modules/project/views/bugs.php:751
-#: ../../inc/modules/project/views/bugs.php:759
+#: ../../inc/modules/project/views/bugs.php:774
+#: ../../inc/modules/project/views/bugs.php:782
 msgid "Ok"
 msgstr "Ok"
 
-#: ../../inc/modules/project/views/bugs.php:757
+#: ../../inc/modules/project/views/bugs.php:780
 msgid "Add a paste:"
 msgstr "Ajouter un collage :"
 
-#: ../../inc/modules/project/views/bugs.php:758
+#: ../../inc/modules/project/views/bugs.php:781
 msgid "Enter the paste id: "
 msgstr "Entrez l'id du collage : "
 
-#: ../../inc/modules/project/views/bugs.php:788
+#: ../../inc/modules/project/views/bugs.php:817
 msgid "%(attach)s by %(nick)s"
 msgstr "%(attach)s par %(nick)s"
 
-#: ../../inc/modules/project/views/bugs.php:788
+#: ../../inc/modules/project/views/bugs.php:817
 #: ../../inc/modules/paste/views/show.php:108
 msgid "Added on %(date)s"
 msgstr "Ajouté le %(date)s"
 
-#: ../../inc/modules/project/views/bugs.php:807
+#
+#: ../../inc/modules/project/views/bugs.php:826
+msgid "Do you really want to delete this attachement?"
+msgstr "Voulez-vous vraiment supprimer cette pièce-jointe ?"
+
+#: ../../inc/modules/project/views/bugs.php:850
 msgid "Edit this report informations"
 msgstr "Éditer les informations de ce rapport"
 
-#: ../../inc/modules/project/views/bugs.php:836
+#: ../../inc/modules/project/views/bugs.php:879
 msgid "Edit this report"
 msgstr "Éditer ce rapport"
 
-#: ../../inc/modules/project/views/bugs.php:851
+#: ../../inc/modules/project/views/bugs.php:894
 msgid "Assign to:"
 msgstr "Assigner à :"
 
-#: ../../inc/modules/project/views/bugs.php:868
+#: ../../inc/modules/project/views/bugs.php:911
 msgid "Version:"
 msgstr "Version :"
 
-#: ../../inc/modules/project/views/bugs.php:881
+#: ../../inc/modules/project/views/bugs.php:924
 msgid "Delete this bug report"
 msgstr "Supprimer ce rapport d'anomalie"
 
-#: ../../inc/modules/project/views/bugs.php:885
-#: ../../inc/modules/project/views/default.php:507
-#: ../../inc/modules/project/views/default.php:584
+#: ../../inc/modules/project/views/bugs.php:928
+#: ../../inc/modules/project/views/default.php:508
+#: ../../inc/modules/project/views/default.php:585
 #: ../../inc/modules/project/views/download.php:428
 #: ../../inc/modules/project/views/forum.php:727
 #: ../../inc/modules/admin/_admin/filemanager.php:189
@@ -1527,87 +1532,87 @@ msgstr "Supprimer ce rapport d'anomalie"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: ../../inc/modules/project/views/bugs.php:885
+#: ../../inc/modules/project/views/bugs.php:928
 msgid "Do you really want to delete this bug report?"
 msgstr "Voulez-vous vraiment supprimer ce rapport d\\'anomalie ?"
 
-#: ../../inc/modules/project/views/bugs.php:929
+#: ../../inc/modules/project/views/bugs.php:972
 msgid "Elapsed time:<br />%(days)d days (%(hours)d hours)"
 msgstr "Temps passé :<br />%(days)d jours (%(hours)d heures)"
 
-#: ../../inc/modules/project/views/bugs.php:940
+#: ../../inc/modules/project/views/bugs.php:983
 #: ../../inc/modules/project/views/forum.php:727
 msgid "Do you really want to delete this answer?"
 msgstr "Voulez-vous vraiment supprimer cette réponse ?"
 
-#: ../../inc/modules/project/views/bugs.php:962
+#: ../../inc/modules/project/views/bugs.php:1005
 msgid "This bug is closed."
 msgstr "Cette anomalie est fermée."
 
-#: ../../inc/modules/project/views/bugs.php:972
+#: ../../inc/modules/project/views/bugs.php:1015
 msgid "Post to this thread"
 msgstr "Écrire sur ce fil"
 
-#: ../../inc/modules/project/views/bugs.php:988
+#: ../../inc/modules/project/views/bugs.php:1031
 #: ../../inc/modules/project/views/forum.php:838
 #: ../../inc/modules/project/views/forum.php:891
 msgid "Message:"
 msgstr "Message :"
 
-#: ../../inc/modules/project/views/bugs.php:997
+#: ../../inc/modules/project/views/bugs.php:1040
 msgid "Send!"
 msgstr "Envoyer !"
 
-#: ../../inc/modules/project/views/bugs.php:1012
+#: ../../inc/modules/project/views/bugs.php:1055
 #: ../../inc/modules/project/views/default.php:444
 #: ../../inc/modules/project/menu.php:117
 msgid "Report a bug"
 msgstr "Signaler une anomalie"
 
-#: ../../inc/modules/project/views/bugs.php:1035
+#: ../../inc/modules/project/views/bugs.php:1078
 msgid "Report type:"
 msgstr "Type de rapport :"
 
-#: ../../inc/modules/project/views/bugs.php:1041
+#: ../../inc/modules/project/views/bugs.php:1084
 msgid "Describe the bug:"
 msgstr "Décrivez l'anomalie :"
 
-#: ../../inc/modules/project/views/bugs.php:1048
+#: ../../inc/modules/project/views/bugs.php:1091
 msgid "Report this bug!"
 msgstr "Signaler cette anomalie !"
 
-#: ../../inc/modules/project/views/bugs.php:1052
+#: ../../inc/modules/project/views/bugs.php:1095
 msgid "This project has no version. You could not report a bug on it!"
 msgstr ""
 "Ce projet n'a pas de version. Vous ne pouvez donc pas signaler un bug sur "
 "celui-ci !"
 
-#: ../../inc/modules/project/views/bugs.php:1104
-#: ../../inc/modules/project/views/bugs.php:1303
+#: ../../inc/modules/project/views/bugs.php:1147
+#: ../../inc/modules/project/views/bugs.php:1346
 msgid "» Click here to report a bug on this project."
 msgstr "» Cliquez ici pour signaler une anomalie sur ce projet."
 
-#: ../../inc/modules/project/views/bugs.php:1107
-#: ../../inc/modules/project/views/bugs.php:1424
+#: ../../inc/modules/project/views/bugs.php:1150
+#: ../../inc/modules/project/views/bugs.php:1467
 msgid "view only active bugs"
 msgstr "voir seulement les anomalies actives"
 
-#: ../../inc/modules/project/views/bugs.php:1108
-#: ../../inc/modules/project/views/bugs.php:1425
+#: ../../inc/modules/project/views/bugs.php:1151
+#: ../../inc/modules/project/views/bugs.php:1468
 msgid "view all bugs (including closed)"
 msgstr "voir toutes les anomalies (même fermées)"
 
-#: ../../inc/modules/project/views/bugs.php:1110
+#: ../../inc/modules/project/views/bugs.php:1153
 msgid "Bugs in version %(version)s"
 msgstr "Anomalies dans la version %(version)s"
 
-#: ../../inc/modules/project/views/bugs.php:1127
-#: ../../inc/modules/project/views/bugs.php:1311
+#: ../../inc/modules/project/views/bugs.php:1170
+#: ../../inc/modules/project/views/bugs.php:1354
 msgid "ID"
 msgstr "ID"
 
-#: ../../inc/modules/project/views/bugs.php:1140
-#: ../../inc/modules/project/views/bugs.php:1312
+#: ../../inc/modules/project/views/bugs.php:1183
+#: ../../inc/modules/project/views/bugs.php:1355
 #: ../../inc/modules/project/views/download.php:448
 #: ../../inc/modules/project/views/download.php:513
 #: ../../inc/modules/admin/_admin/modules.php:189
@@ -1616,41 +1621,41 @@ msgstr "ID"
 msgid "Name"
 msgstr "Nom"
 
-#: ../../inc/modules/project/views/bugs.php:1153
-#: ../../inc/modules/project/views/bugs.php:1313
+#: ../../inc/modules/project/views/bugs.php:1196
+#: ../../inc/modules/project/views/bugs.php:1356
 msgid "Priority"
 msgstr "Priorité"
 
-#: ../../inc/modules/project/views/bugs.php:1166
-#: ../../inc/modules/project/views/bugs.php:1314
+#: ../../inc/modules/project/views/bugs.php:1209
+#: ../../inc/modules/project/views/bugs.php:1357
 msgid "Status"
 msgstr "Statut"
 
-#: ../../inc/modules/project/views/bugs.php:1242
-#: ../../inc/modules/project/views/bugs.php:1337
+#: ../../inc/modules/project/views/bugs.php:1285
+#: ../../inc/modules/project/views/bugs.php:1380
 msgid "Attachement"
 msgstr "Pièce-jointe"
 
-#: ../../inc/modules/project/views/bugs.php:1249
-#: ../../inc/modules/project/views/bugs.php:1344
+#: ../../inc/modules/project/views/bugs.php:1292
+#: ../../inc/modules/project/views/bugs.php:1387
 msgid "Resolved and closed"
 msgstr "Résolu et fermé"
 
-#: ../../inc/modules/project/views/bugs.php:1305
+#: ../../inc/modules/project/views/bugs.php:1348
 msgid "You must register before reporting bugs."
 msgstr "Vous devez vous enregistrer avant de signaler des anomalies."
 
-#: ../../inc/modules/project/views/bugs.php:1307
+#: ../../inc/modules/project/views/bugs.php:1350
 msgid "Latest bugs filed"
 msgstr "Dernières anomalies classées"
 
-#: ../../inc/modules/project/views/bugs.php:1398
+#: ../../inc/modules/project/views/bugs.php:1441
 msgid "Show by version"
 msgstr "Afficher par version"
 
-#: ../../inc/modules/project/views/bugs.php:1427
+#: ../../inc/modules/project/views/bugs.php:1470
 msgid "%(n)s bug(s) reported"
-msgstr "%(n)s anomalie(s) rapportées"
+msgstr "%(n)s anomalie(s) signalées"
 
 #: ../../inc/modules/project/views/screenshots.php:78
 msgid "Screenshots - %(name)s"
@@ -1700,7 +1705,7 @@ msgid "Name: "
 msgstr "Nom : "
 
 #: ../../inc/modules/project/views/screenshots.php:259
-#: ../../inc/modules/project/views/default.php:595
+#: ../../inc/modules/project/views/default.php:596
 #: ../../inc/modules/project/views/download.php:396
 #: ../../inc/modules/project/views/download.php:613
 msgid "Version: "
@@ -1843,19 +1848,26 @@ msgstr "Nombre de téléchargements global : "
 msgid "Technical specifications"
 msgstr "Spécifications techniques"
 
-#: ../../inc/modules/project/views/default.php:447
+#: ../../inc/modules/project/views/default.php:445
+#: ../../inc/modules/project/views/forum.php:471
+#: ../../inc/modules/project/views/forum.php:789
+#: ../../inc/modules/project/menu.php:140
+msgid "Post a new topic"
+msgstr "Poster un nouveau sujet"
+
+#: ../../inc/modules/project/views/default.php:448
 msgid "Language(s): "
 msgstr "Langage(s) : "
 
-#: ../../inc/modules/project/views/default.php:454
+#: ../../inc/modules/project/views/default.php:455
 msgid "Available translation(s): "
 msgstr "Traduction(s) disponible(s) : "
 
-#: ../../inc/modules/project/views/default.php:461
+#: ../../inc/modules/project/views/default.php:462
 msgid "Targeted system(s): "
 msgstr "Système(s) visé(s) : "
 
-#: ../../inc/modules/project/views/default.php:463
+#: ../../inc/modules/project/views/default.php:464
 #: ../../inc/modules/projects/views/browse.php:55
 #: ../../inc/modules/projects/views/browse.php:459
 #: ../../inc/modules/projects/views/add.php:490
@@ -1863,7 +1875,7 @@ msgstr "Système(s) visé(s) : "
 msgid "Platform independant"
 msgstr "Indépendant de la plateforme"
 
-#: ../../inc/modules/project/views/default.php:486
+#: ../../inc/modules/project/views/default.php:487
 #: ../../inc/modules/projects/views/browse.php:54
 #: ../../inc/modules/projects/views/browse.php:458
 #: ../../inc/modules/projects/views/add.php:512
@@ -1871,16 +1883,16 @@ msgstr "Indépendant de la plateforme"
 msgid "Others"
 msgstr "Autres"
 
-#: ../../inc/modules/project/views/default.php:495
+#: ../../inc/modules/project/views/default.php:496
 msgid "Tag(s): "
 msgstr "Tag(s) : "
 
-#: ../../inc/modules/project/views/default.php:505
+#: ../../inc/modules/project/views/default.php:506
 msgid "Project administration:"
 msgstr "Administration du projet :"
 
-#: ../../inc/modules/project/views/default.php:506
-#: ../../inc/modules/project/views/default.php:583
+#: ../../inc/modules/project/views/default.php:507
+#: ../../inc/modules/project/views/default.php:584
 #: ../../inc/modules/project/views/download.php:478
 #: ../../inc/modules/project/views/download.php:539
 #: ../../inc/modules/project/views/forum.php:682
@@ -1891,23 +1903,23 @@ msgstr "Administration du projet :"
 msgid "Edit"
 msgstr "Éditer"
 
-#: ../../inc/modules/project/views/default.php:535
+#: ../../inc/modules/project/views/default.php:536
 msgid "Latest stable version: %(version)s"
 msgstr "Dernière version stable : %(version)s"
 
-#: ../../inc/modules/project/views/default.php:541
+#: ../../inc/modules/project/views/default.php:542
 msgid "No versions found!"
 msgstr "Pas de versions trouvées !"
 
-#: ../../inc/modules/project/views/default.php:544
+#: ../../inc/modules/project/views/default.php:545
 msgid "Latest development version: %(version)s"
 msgstr "Dernière version de développement : %(version)s"
 
-#: ../../inc/modules/project/views/default.php:560
+#: ../../inc/modules/project/views/default.php:561
 msgid "Versions"
 msgstr "Versions"
 
-#: ../../inc/modules/project/views/default.php:585
+#: ../../inc/modules/project/views/default.php:586
 msgid ""
 "Do you really want to delete this version?\\nIn CodingTeam, a lot of content "
 "depends on a version, so, if you delete a linked version, some of your "
@@ -1917,35 +1929,35 @@ msgstr ""
 "de contenu dépend de la version, donc, si vous supprimez une version "
 "relative, une partie de votre contenu sera cassé."
 
-#: ../../inc/modules/project/views/default.php:592
+#: ../../inc/modules/project/views/default.php:593
 msgid "Add a version"
 msgstr "Ajouter une version"
 
-#: ../../inc/modules/project/views/default.php:596
+#: ../../inc/modules/project/views/default.php:597
 msgid "Status: "
 msgstr "Statut : "
 
-#: ../../inc/modules/project/views/default.php:602
+#: ../../inc/modules/project/views/default.php:603
 msgid "Add this version"
 msgstr "Ajouter cette version"
 
-#: ../../inc/modules/project/views/default.php:604
+#: ../../inc/modules/project/views/default.php:605
 msgid "Add an administrator"
 msgstr "Ajouter un administrateur"
 
-#: ../../inc/modules/project/views/default.php:607
+#: ../../inc/modules/project/views/default.php:608
 msgid "Nickname: "
 msgstr "Pseudonyme : "
 
-#: ../../inc/modules/project/views/default.php:608
+#: ../../inc/modules/project/views/default.php:609
 msgid "Role: "
 msgstr "Rôle : "
 
-#: ../../inc/modules/project/views/default.php:614
+#: ../../inc/modules/project/views/default.php:615
 msgid "Add this admin"
 msgstr "Ajouter cet admin"
 
-#: ../../inc/modules/project/views/default.php:618
+#: ../../inc/modules/project/views/default.php:619
 msgid "Description of the project"
 msgstr "Description du projet"
 
@@ -2344,12 +2356,6 @@ msgstr "Merci d'écrire un titre et un texte."
 #: ../../inc/modules/project/views/forum.php:365
 msgid "Please write a text."
 msgstr "Merci d'écrire un texte."
-
-#: ../../inc/modules/project/views/forum.php:471
-#: ../../inc/modules/project/views/forum.php:789
-#: ../../inc/modules/project/menu.php:140
-msgid "Post a new topic"
-msgstr "Poster un nouveau sujet."
 
 #: ../../inc/modules/project/views/forum.php:475
 #: ../../inc/modules/projects/views/default.php:87
