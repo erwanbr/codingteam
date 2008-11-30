@@ -188,8 +188,8 @@ class Session
                     $_SESSION['lang'] = $user->getLang();
 
                     // If Apache password is not set, set it
-                    //   Tthis is usefull for just-upgraded CodingTeam (0.42 → 0.9)
-                    //   So, this code have to be deleted in the next version
+                    // This is usefull for just-upgraded CodingTeam (0.42 → 0.9)
+                    // So, this code have to be deleted in the next version
                     $apache_password = $user->getApache_password();
                     if (empty($apache_password))
                     {

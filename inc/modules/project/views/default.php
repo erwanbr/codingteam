@@ -293,13 +293,19 @@ class View {
 
                     if (!$this->form_error)
                     {
+                        $apache_password = $newadmin->getApache_password();
+
+                        // As inc/classes/session.php:190, will be deleted
+                        if (empty($apache_password))
+                            exit('Error: user-need-login.');
+
                         $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
 
                         $svnadmin = getClass('project.svnadmin', $this->dbname);
                         if ($svnadmin)
                         {
                             $svnadmin->deleteUser($newadmin->getNickname());
-                            $svnadmin->addUser($newadmin->getNickname(), $newadmin->getApache_password());
+                            $svnadmin->addUser($newadmin->getNickname(), $apache_password);
                         }
                     }
                 }

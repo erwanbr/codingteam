@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-11-29 18:24+0400\n"
+"POT-Creation-Date: 2008-11-30 05:00+0400\n"
 "PO-Revision-Date: 2008-10-22 22:30+0300\n"
 "Last-Translator: Thomas Julien <terr1enrun@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -1322,7 +1322,7 @@ msgstr "De seguimiento de fallos"
 #: ../../inc/modules/project/views/bugs.php:587
 #: ../../inc/modules/project/views/screenshots.php:183
 #: ../../inc/modules/project/views/default.php:122
-#: ../../inc/modules/project/views/default.php:511
+#: ../../inc/modules/project/views/default.php:517
 #: ../../inc/modules/project/views/download.php:354
 #: ../../inc/modules/projects/views/browse.php:315
 #: ../../inc/modules/projects/views/tags.php:228
@@ -1333,7 +1333,7 @@ msgstr "De Planificación"
 #: ../../inc/modules/project/views/bugs.php:588
 #: ../../inc/modules/project/views/screenshots.php:184
 #: ../../inc/modules/project/views/default.php:123
-#: ../../inc/modules/project/views/default.php:512
+#: ../../inc/modules/project/views/default.php:518
 #: ../../inc/modules/project/views/download.php:355
 #: ../../inc/modules/projects/views/browse.php:316
 #: ../../inc/modules/projects/views/tags.php:229
@@ -1344,7 +1344,7 @@ msgstr "Desarrollo"
 #: ../../inc/modules/project/views/bugs.php:589
 #: ../../inc/modules/project/views/screenshots.php:185
 #: ../../inc/modules/project/views/default.php:124
-#: ../../inc/modules/project/views/default.php:513
+#: ../../inc/modules/project/views/default.php:519
 #: ../../inc/modules/project/views/download.php:356
 #: ../../inc/modules/projects/views/browse.php:317
 #: ../../inc/modules/projects/views/tags.php:230
@@ -1355,7 +1355,7 @@ msgstr "Pruebas"
 #: ../../inc/modules/project/views/bugs.php:590
 #: ../../inc/modules/project/views/screenshots.php:186
 #: ../../inc/modules/project/views/default.php:125
-#: ../../inc/modules/project/views/default.php:514
+#: ../../inc/modules/project/views/default.php:520
 #: ../../inc/modules/project/views/download.php:357
 #: ../../inc/modules/projects/views/browse.php:318
 #: ../../inc/modules/projects/views/tags.php:231
@@ -1366,7 +1366,7 @@ msgstr "Alfa"
 #: ../../inc/modules/project/views/bugs.php:591
 #: ../../inc/modules/project/views/screenshots.php:187
 #: ../../inc/modules/project/views/default.php:126
-#: ../../inc/modules/project/views/default.php:515
+#: ../../inc/modules/project/views/default.php:521
 #: ../../inc/modules/project/views/download.php:358
 #: ../../inc/modules/projects/views/browse.php:319
 #: ../../inc/modules/projects/views/tags.php:232
@@ -1377,7 +1377,7 @@ msgstr "Beta"
 #: ../../inc/modules/project/views/bugs.php:592
 #: ../../inc/modules/project/views/screenshots.php:188
 #: ../../inc/modules/project/views/default.php:127
-#: ../../inc/modules/project/views/default.php:516
+#: ../../inc/modules/project/views/default.php:522
 #: ../../inc/modules/project/views/download.php:359
 #: ../../inc/modules/projects/views/browse.php:320
 #: ../../inc/modules/projects/views/tags.php:233
@@ -1388,7 +1388,7 @@ msgstr "Estable"
 #: ../../inc/modules/project/views/bugs.php:593
 #: ../../inc/modules/project/views/screenshots.php:189
 #: ../../inc/modules/project/views/default.php:128
-#: ../../inc/modules/project/views/default.php:517
+#: ../../inc/modules/project/views/default.php:523
 #: ../../inc/modules/project/views/download.php:360
 #: ../../inc/modules/projects/views/browse.php:321
 #: ../../inc/modules/projects/views/tags.php:234
@@ -1519,8 +1519,8 @@ msgid "Delete this bug report"
 msgstr "Suprimir este informe de error"
 
 #: ../../inc/modules/project/views/bugs.php:928
-#: ../../inc/modules/project/views/default.php:508
-#: ../../inc/modules/project/views/default.php:585
+#: ../../inc/modules/project/views/default.php:514
+#: ../../inc/modules/project/views/default.php:591
 #: ../../inc/modules/project/views/download.php:428
 #: ../../inc/modules/project/views/forum.php:727
 #: ../../inc/modules/admin/_admin/filemanager.php:189
@@ -1561,7 +1561,7 @@ msgid "Send!"
 msgstr "Enviar!"
 
 #: ../../inc/modules/project/views/bugs.php:1055
-#: ../../inc/modules/project/views/default.php:444
+#: ../../inc/modules/project/views/default.php:450
 #: ../../inc/modules/project/menu.php:117
 msgid "Report a bug"
 msgstr "Report a bug"
@@ -1643,7 +1643,8 @@ msgid "You must register before reporting bugs."
 msgstr "Usted debe registrarse antes de informar de los errores."
 
 #: ../../inc/modules/project/views/bugs.php:1350
-msgid "Latest bugs filed"
+#, fuzzy
+msgid "Latest bugs"
 msgstr "Presentada Ultimas bugs"
 
 #: ../../inc/modules/project/views/bugs.php:1441
@@ -1702,7 +1703,7 @@ msgid "Name: "
 msgstr "Nombre:"
 
 #: ../../inc/modules/project/views/screenshots.php:259
-#: ../../inc/modules/project/views/default.php:596
+#: ../../inc/modules/project/views/default.php:602
 #: ../../inc/modules/project/views/download.php:396
 #: ../../inc/modules/project/views/download.php:613
 msgid "Version: "
@@ -1776,94 +1777,94 @@ msgstr "Este miembro no fue encontrada!"
 msgid "You cannot add the project initiator as administrator!"
 msgstr "No se puede añadir el iniciador del proyecto como administrador!"
 
-#: ../../inc/modules/project/views/default.php:332
+#: ../../inc/modules/project/views/default.php:338
 msgid "No special characters in version number!"
 msgstr "No caracteres especiales en el número de versión!"
 
-#: ../../inc/modules/project/views/default.php:356
+#: ../../inc/modules/project/views/default.php:362
 #: ../../inc/globalFunctions.php:680
 msgid "OpenForge API"
 msgstr "API OpenForge"
 
-#: ../../inc/modules/project/views/default.php:362
+#: ../../inc/modules/project/views/default.php:368
 msgid "Make a donation"
 msgstr "Haga una donación"
 
-#: ../../inc/modules/project/views/default.php:368
+#: ../../inc/modules/project/views/default.php:374
 msgid "Project administrators"
 msgstr "Administradores de proyectos"
 
-#: ../../inc/modules/project/views/default.php:375
-#: ../../inc/modules/project/views/default.php:378
-#: ../../inc/modules/project/views/default.php:380
+#: ../../inc/modules/project/views/default.php:381
 #: ../../inc/modules/project/views/default.php:384
+#: ../../inc/modules/project/views/default.php:386
+#: ../../inc/modules/project/views/default.php:390
 msgid "Project leader"
 msgstr "Jefe de proyecto"
 
-#: ../../inc/modules/project/views/default.php:385
+#: ../../inc/modules/project/views/default.php:391
 msgid "Graphic designer"
 msgstr "Diseñador gráfico"
 
-#: ../../inc/modules/project/views/default.php:386
+#: ../../inc/modules/project/views/default.php:392
 msgid "Developer"
 msgstr "Desarrolladores"
 
-#: ../../inc/modules/project/views/default.php:387
+#: ../../inc/modules/project/views/default.php:393
 msgid "Translater"
 msgstr "Traductor"
 
-#: ../../inc/modules/project/views/default.php:388
+#: ../../inc/modules/project/views/default.php:394
 msgid "Packager"
 msgstr "Envasador"
 
-#: ../../inc/modules/project/views/default.php:389
+#: ../../inc/modules/project/views/default.php:395
 msgid "Contributer"
 msgstr "Contribuyente"
 
-#: ../../inc/modules/project/views/default.php:421
+#: ../../inc/modules/project/views/default.php:427
 msgid "Project initiator: "
 msgstr "Iniciador del proyecto:"
 
-#: ../../inc/modules/project/views/default.php:422
+#: ../../inc/modules/project/views/default.php:428
 msgid "Added: "
 msgstr "Añadido:"
 
-#: ../../inc/modules/project/views/default.php:423
+#: ../../inc/modules/project/views/default.php:429
 msgid "Category: "
 msgstr "Categoría:"
 
-#: ../../inc/modules/project/views/default.php:439
+#: ../../inc/modules/project/views/default.php:445
 msgid "License: "
 msgstr "Licencia:"
 
-#: ../../inc/modules/project/views/default.php:440
+#: ../../inc/modules/project/views/default.php:446
 msgid "Overall downloads number: "
 msgstr "En general el número descargas:"
 
-#: ../../inc/modules/project/views/default.php:442
+#: ../../inc/modules/project/views/default.php:448
 msgid "Technical specifications"
 msgstr "Especificaciones técnicas"
 
-#: ../../inc/modules/project/views/default.php:445
+#: ../../inc/modules/project/views/default.php:451
 #: ../../inc/modules/project/views/forum.php:471
 #: ../../inc/modules/project/views/forum.php:789
 #: ../../inc/modules/project/menu.php:140
 msgid "Post a new topic"
 msgstr "Publicar un nuevo tema"
 
-#: ../../inc/modules/project/views/default.php:448
+#: ../../inc/modules/project/views/default.php:454
 msgid "Language(s): "
 msgstr "Idioma(s) : "
 
-#: ../../inc/modules/project/views/default.php:455
+#: ../../inc/modules/project/views/default.php:461
 msgid "Available translation(s): "
 msgstr "Traducción disponible(s):"
 
-#: ../../inc/modules/project/views/default.php:462
+#: ../../inc/modules/project/views/default.php:468
 msgid "Targeted system(s): "
 msgstr "Dirigida sistema (s):"
 
-#: ../../inc/modules/project/views/default.php:464
+#: ../../inc/modules/project/views/default.php:470
 #: ../../inc/modules/projects/views/browse.php:55
 #: ../../inc/modules/projects/views/browse.php:459
 #: ../../inc/modules/projects/views/add.php:490
@@ -1871,7 +1872,7 @@ msgstr "Dirigida sistema (s):"
 msgid "Platform independant"
 msgstr "Independiente de la plataforma"
 
-#: ../../inc/modules/project/views/default.php:487
+#: ../../inc/modules/project/views/default.php:493
 #: ../../inc/modules/projects/views/browse.php:54
 #: ../../inc/modules/projects/views/browse.php:458
 #: ../../inc/modules/projects/views/add.php:512
@@ -1879,16 +1880,16 @@ msgstr "Independiente de la plataforma"
 msgid "Others"
 msgstr "Otros"
 
-#: ../../inc/modules/project/views/default.php:496
+#: ../../inc/modules/project/views/default.php:502
 msgid "Tag(s): "
 msgstr "Tag(s):"
 
-#: ../../inc/modules/project/views/default.php:506
+#: ../../inc/modules/project/views/default.php:512
 msgid "Project administration:"
 msgstr "La administración del proyecto:"
 
-#: ../../inc/modules/project/views/default.php:507
-#: ../../inc/modules/project/views/default.php:584
+#: ../../inc/modules/project/views/default.php:513
+#: ../../inc/modules/project/views/default.php:590
 #: ../../inc/modules/project/views/download.php:478
 #: ../../inc/modules/project/views/download.php:539
 #: ../../inc/modules/project/views/forum.php:682
@@ -1899,23 +1900,23 @@ msgstr "La administración del proyecto:"
 msgid "Edit"
 msgstr "Editar"
 
-#: ../../inc/modules/project/views/default.php:536
+#: ../../inc/modules/project/views/default.php:542
 msgid "Latest stable version: %(version)s"
 msgstr "Última versión estable: %(version)s"
 
-#: ../../inc/modules/project/views/default.php:542
+#: ../../inc/modules/project/views/default.php:548
 msgid "No versions found!"
 msgstr "No encontrado versiones!"
 
-#: ../../inc/modules/project/views/default.php:545
+#: ../../inc/modules/project/views/default.php:551
 msgid "Latest development version: %(version)s"
 msgstr "Última versión en desarrollo: %(version)s"
 
-#: ../../inc/modules/project/views/default.php:561
+#: ../../inc/modules/project/views/default.php:567
 msgid "Versions"
 msgstr "Versiones"
 
-#: ../../inc/modules/project/views/default.php:586
+#: ../../inc/modules/project/views/default.php:592
 msgid ""
 "Do you really want to delete this version?\\nIn CodingTeam, a lot of content "
 "depends on a version, so, if you delete a linked version, some of your "
@@ -1925,35 +1926,35 @@ msgstr ""
 "de contenido depende de una versión, por lo que, si elimina una versión "
 "vinculadas, algunas de su contenido se habrá roto."
 
-#: ../../inc/modules/project/views/default.php:593
+#: ../../inc/modules/project/views/default.php:599
 msgid "Add a version"
 msgstr "Añadir una versión"
 
-#: ../../inc/modules/project/views/default.php:597
+#: ../../inc/modules/project/views/default.php:603
 msgid "Status: "
 msgstr "Estado:"
 
-#: ../../inc/modules/project/views/default.php:603
+#: ../../inc/modules/project/views/default.php:609
 msgid "Add this version"
 msgstr "Añadir esta versión"
 
-#: ../../inc/modules/project/views/default.php:605
+#: ../../inc/modules/project/views/default.php:611
 msgid "Add an administrator"
 msgstr "Agregar un administrador"
 
-#: ../../inc/modules/project/views/default.php:608
+#: ../../inc/modules/project/views/default.php:614
 msgid "Nickname: "
 msgstr "Apodo:"
 
-#: ../../inc/modules/project/views/default.php:609
+#: ../../inc/modules/project/views/default.php:615
 msgid "Role: "
 msgstr "Función:"
 
-#: ../../inc/modules/project/views/default.php:615
+#: ../../inc/modules/project/views/default.php:621
 msgid "Add this admin"
 msgstr "Agregar este admin"
 
-#: ../../inc/modules/project/views/default.php:619
+#: ../../inc/modules/project/views/default.php:625
 msgid "Description of the project"
 msgstr "Descripción del proyecto"
 

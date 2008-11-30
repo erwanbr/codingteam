@@ -1347,7 +1347,7 @@ class View {
             else
                 $this->maincontent .= '<em>'.i18n('You must register before reporting bugs.').'</em>';
 
-            $this->maincontent .= '<h2>'.i18n('Latest bugs filed').'</h2>
+            $this->maincontent .= '<h2>'.i18n('Latest bugs').'</h2>
 
             <table style="width: 100%;margin-bottom: 5px;" class="border_bottom">
             <thead><tr>
