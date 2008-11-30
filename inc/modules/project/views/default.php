@@ -249,7 +249,7 @@ class View {
                 exit('Error.');
 
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
                 if (isset($_POST['delete-admin']))
                 {

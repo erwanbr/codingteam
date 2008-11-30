@@ -61,8 +61,12 @@ class ErrorHandler
             return FALSE;
 
         // Same work to prevent ugly errors when subversion isn't callable
-        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/project/models/svn.php' &&
+        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/subversion.php' &&
             mb_substr($error[1], 0, 125) == "SimpleXMLElement::__construct() [<a href='http://www.php.net/simplexmlelement.--construct'>simplexmlelement.--construct</a>]:")
+            return FALSE;
+
+        // Always, same work to prevent ugly errors when documenters are bad guys
+        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/textview.php')
             return FALSE;
 
         // I don't understand PDO. Sometimes it works, sometimes not. Without any good reason.

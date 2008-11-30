@@ -271,7 +271,7 @@ class Textview {
             {
                 global $menu, $i;
 
-                if (mb_substr($arg[0], 0, 4) == '<h4>')
+                if (mb_substr($arg[0], 0, 4) == '<h4>' && array_key_exists(count($menu) - 1, $menu))
                     $id = array_push($menu[count($menu) - 1][1], $arg[1]);
                 else
                     $id = array_push($menu, array($arg[1] , array()));

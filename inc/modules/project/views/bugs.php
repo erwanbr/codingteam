@@ -285,7 +285,7 @@ class View {
                     $filename = strtolower($_FILES['upload']['name']);
 
                     if (!is_dir($content_dir))
-                        mkdir($content_dir, 0755);
+                        mkdir($content_dir, 0755, TRUE);
 
                     if (file_exists($content_dir.$filename))
                         unlink($content_dir.$filename);

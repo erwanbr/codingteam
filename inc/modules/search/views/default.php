@@ -183,6 +183,10 @@ class View {
             }
         }
 
+        // Don't show not yet validated projects
+        if ($this->in == 'projects')
+            $sql .= 'AND is_valid = '.TRUE.' ';
+
         // Show newer before
         $sql .= 'ORDER BY '.$rules['date'].' DESC';
 

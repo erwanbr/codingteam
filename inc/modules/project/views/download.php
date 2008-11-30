@@ -230,7 +230,7 @@ class View {
                         $filename = strtolower($_FILES['file_upload']['name']);
 
                         if (!is_dir($content_dir))
-                            mkdir($content_dir, 0755);
+                            mkdir($content_dir, 0755, TRUE);
 
                         if (file_exists($content_dir.$filename))
                             $this->form_error = i18n('This file already exists!');
@@ -313,7 +313,7 @@ class View {
                         $filename = strtolower($_FILES['file_upload']['name']);
 
                         if (!is_dir($content_dir))
-                            mkdir($content_dir, 0755);
+                            mkdir($content_dir, 0755, TRUE);
 
                         if (file_exists($content_dir.$filename))
                             $this->form_error = i18n('This file already exists!');
