@@ -87,6 +87,7 @@ class View {
                     $texts->update('tou', $this->form_title, $this->form_text, $this->form_allow_nl2br, $this->form_nickname, $this->form_date);
     
                     $this->form_finalize = i18n('<strong>%(title)s</strong> has been updated.', array('title' => $this->form_title));
+                    deleteCacheVersion('/index/tou');
                 }
             }
         }

@@ -85,6 +85,8 @@ class Jabber {
                 $this->ct_db->update('projects_jabber', array('desc' => $desc, 'nbuser' => $nb), array('jid' => $room['jid']));
             }
             $jab->Disconnect();
+
+            deleteCacheVersion('/jabber', TRUE);
         }
 
         $req = $this->ct_db->select('projects_jabber', FALSE, '*', $sql);

@@ -90,36 +90,40 @@ class View {
         $timeline = $this->project_timeline->getTimeline($this->id);
 
         $feed_array['title'] = i18n('%(name)s timeline', array('name' => $this->name));
-        $feed_array['link'] = 'project/'.$this->dbname.'/timeline';
+        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/timeline';
         $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
         $feed_array['threads'] = array();
 
-        foreach ($timeline as $date_)
+        $i = 0;
+        krsort($timeline);
+        foreach ($timeline as $date)
         {
-            $date = $date_[0];
+            $this->maincontent .= '<h2>'.i18nDate($date[0], $this->lang).'</h2>
+            <ul class="timeline">'; 
 
-            $i = 0;
-            foreach ($date_ as $item)
+            $date_entries = $timeline[$date[0]];
+            krsort($date_entries[1], SORT_NUMERIC);
+
+            foreach ($date_entries[1] as $timestamp_entries)
             {
-                if (isset($item['title']) && $i > 0)
-                    array_push($feed_array['threads'], array('title' => htmlspecialchars($item['title']),
-                                                             'pubDate' => $date.' '.$item['time'],
-                                                             'guid' => htmlspecialchars($item['link']),
-                                                             'link' => htmlspecialchars($item['link']),
-                                                             'dc:creator' => htmlspecialchars($item['author']),
-                                                             'description' => htmlspecialchars($item['text'])
-                                                            ));
+                foreach ($timestamp_entries as $item)
+                {
+                    $i ++;
 
-                $i ++;
+                    if ($i <= 5)
+                        array_push($feed_array['threads'], array('title' => htmlspecialchars($item['title']),
+                                                                 'pubDate' => $date[0].' '.$item['time'],
+                                                                 'guid' => $date[0].' '.$item['time'].'//'.htmlspecialchars($item['link']),
+                                                                 'link' => htmlspecialchars($item['link']),
+                                                                 'dc:creator' => htmlspecialchars($item['author']),
+                                                                 'description' => htmlspecialchars($item['text'])
+                                                                ));
+                    else
+                        break;
+                }
             }
         }
 
-        // Only 5 newer
-        $final_feed_array = array();
-        for ($i=0; $i<5; $i++)
-            array_push($final_feed_array, $feed_array['threads'][$i]);
-
-        $feed_array['threads'] = $final_feed_array;
         return $feed_array;
     }
 
@@ -147,16 +151,18 @@ class View {
 
         // Get a timeline
         $timeline = $this->project_timeline->getTimeline($this->id);
-
+        krsort($timeline);
         foreach ($timeline as $date)
         {
             $this->maincontent .= '<h2>'.i18nDate($date[0], $this->lang).'</h2>
             <ul class="timeline">'; 
 
-            $i = 0;
-            foreach ($date as $item)
+            $date_entries = $timeline[$date[0]];
+            krsort($date_entries[1], SORT_NUMERIC);
+
+            foreach ($date_entries[1] as $timestamp_entries)
             {
-                if (isset($item['title']) && $i > 0)
+                foreach ($timestamp_entries as $item)
                 {
                     if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
                         $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
@@ -172,11 +178,7 @@ class View {
                           )).'<br /><span style="font-style: italic;" class="text_normal">'.htmlspecialchars($item['text']).'</span>
                     </li>';
                 }
-
-                $i ++;
             }
-
-            $this->maincontent .= '</ul>';
         }
 
         return $this->maincontent;

@@ -201,7 +201,7 @@ class View {
         if (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s forum', array('name' => $this->name));
-            $feed_array['link'] = 'project/'.$this->dbname.'/forum';
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/forum';
             $feed_array['description'] = i18n('Latest forum messages for %(name)s.', array('name' => $this->name));
 
             $messages_list = $this->project_forum->getLatestMessages($this->id);
@@ -272,6 +272,9 @@ class View {
                     {
                         $this->project_forum->toggleClose($this->id, $post_id);
                     }
+
+                    deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->post_cat);
+                    deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$post_id);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$post_id);

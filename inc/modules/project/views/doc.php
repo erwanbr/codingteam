@@ -200,7 +200,7 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
             $feed_array['title'] = i18n('%(name)s log', array('name' => $this->page_name));
-            $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/doc/log/'.$this->page_name;
             $feed_array['description'] = i18n('Revision history for %(name)s.', array('name' => $this->page_name));
 
             $log = $this->project_doc->getPageLog();
@@ -231,7 +231,7 @@ class View {
         elseif (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s documentation', array('name' => $this->name));
-            $feed_array['link'] = 'project/'.$this->dbname.'/doc/log/';
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/doc/log/';
             $feed_array['description'] = i18n('Recent modifications to the documentation of %(name)s.', array('name' => $this->name));
 
             $log = $this->project_doc->getLatest($this->id);

@@ -129,7 +129,7 @@ class View {
         if (!isset($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s download', array('name' => $this->name));
-            $feed_array['link'] = 'project/'.$this->dbname.'/download';
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/download';
             $feed_array['description'] = i18n('Latest downloads for %(name)s.', array('name' => $this->name));
 
             $download_list = $this->project_downloads->getLatestDownloads($this->id);
@@ -177,7 +177,7 @@ class View {
                         $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
 
                     global $basedir;
-                    $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+                    $file = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
         
                     if (file_exists($file) && is_file($file))
                         unlink($file);
@@ -189,6 +189,7 @@ class View {
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/download');
+                    deleteCacheVersion('/project/'.$this->dbname.'/download', TRUE);
                     exit();
                 }
                 elseif (count($_POST) >= 4 && isset($_POST['edit']))

@@ -114,7 +114,7 @@ class View {
         <a href="jabber/default/nbuser:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
         <a href="jabber/default/nbuser:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
         '.i18n('Occupants').'</th>
-        <th style="width: 42px;" colspan="2">&nbsp;</th>
+        <th style="width: 1%;" colspan="2">&nbsp;</th>
         </tr></thead>
         <tfoot>
         <tr>

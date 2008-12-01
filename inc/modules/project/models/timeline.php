@@ -61,8 +61,12 @@ class Timeline {
                     $text = (string)$item->content;
 
                     $global_date = explode(' ', $date);
+                    // Array for date
                     if (!isset($timeline[$global_date[0]]))
                         $timeline[$global_date[0]] = array($global_date[0]);
+                    // Array for datas
+                    if (!isset($timeline[$global_date[0]][1]))
+                         $timeline[$global_date[0]][1] = array();
 
                     if ($type == 'doc')
                     {
@@ -70,13 +74,18 @@ class Timeline {
                         $title = $title_[0];
                     }
 
-                    array_push($timeline[$global_date[0]], array('title'  => $title,
-                                                                 'time'   => $global_date[1],
-                                                                 'link'   => $link,
-                                                                 'author' => $author,
-                                                                 'text'   => map_str($text, 50),
-                                                                 'type'   => $type
-                                                                ));
+                    $timestamp = convertDate($date, 'datetime', 'timestamp');
+
+                    if (!isset($timeline[$global_date[0]][1][$timestamp]))
+                        $timeline[$global_date[0]][1][$timestamp] = array();
+
+                    array_push($timeline[$global_date[0]][1][$timestamp], array('title'  => $title,
+                                                                                'time'   => $global_date[1],
+                                                                                'link'   => $link,
+                                                                                'author' => $author,
+                                                                                'text'   => map_str($text, 50),
+                                                                                'type'   => $type
+                                                                               ));
                 }
             }
         }
@@ -109,8 +118,12 @@ class Timeline {
         foreach ($bugs_log as $bug)
         {
             $global_date = explode(' ', $bug['datetime']);
+            // Array for date
             if (!isset($timeline[$global_date[0]]))
                 $timeline[$global_date[0]] = array($global_date[0]);
+            // Array for datas
+            if (!isset($timeline[$global_date[0]][1]))
+                $timeline[$global_date[0]][1] = array();
 
             $user = getUser($bug['authorid'], $this->ct_db);
             $author = htmlspecialchars($user->getNickname());
@@ -155,25 +168,20 @@ class Timeline {
             if ($bug['answer'] != 0)
                 $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('added an answer');
 
-            array_push($timeline[$global_date[0]], array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
-                                                         'time'   => $global_date[1],
-                                                         'link'   => 'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
-                                                         'author' => $author,
-                                                         'text'   => map_str($editlist, 50),
-                                                         'type'   => 'bugs'
-                                                         ));
+            $timestamp = convertDate($bug['datetime'], 'datetime', 'timestamp');
+
+            if (!isset($timeline[$global_date[0]][1][$timestamp]))
+                $timeline[$global_date[0]][1][$timestamp] = array();
+
+            array_push($timeline[$global_date[0]][1][$timestamp], array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
+                                                                        'time'   => $global_date[1],
+                                                                        'link'   => $baseurl.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
+                                                                        'author' => $author,
+                                                                        'text'   => map_str($editlist, 50),
+                                                                        'type'   => 'bugs'
+                                                                       ));
         }
 
-        // Sort by date
-        function sort_timeline_by_date($a, $b)
-        {
-            if ($a[0] == $b[0])
-                return 0;
-
-            return ($a[0] < $b[0]) ? 1 : -1;
-        }
-
-        usort($timeline, 'sort_timeline_by_date');
         return $timeline;
     }
 }

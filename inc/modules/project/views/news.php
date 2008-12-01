@@ -188,6 +188,7 @@ class View {
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
                     $this->project_news->delete();
+                    deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
                 }
 
             global $baseurl;
@@ -221,6 +222,8 @@ class View {
                         
                             $lastid = $this->project_news->getId();
                             $link = $this->news_link;
+
+                            deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
                         }
                         else
                         {
@@ -245,8 +248,7 @@ class View {
                         }
 
                         deleteCacheVersion('/index');
-                        deleteCacheVersion('/project/'.$this->dbname.'/news');
-                        deleteCacheVersion('/project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
+                        deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
                         deleteCacheVersion('/project/'.$this->dbname.'/timeline');
     
                         global $baseurl;

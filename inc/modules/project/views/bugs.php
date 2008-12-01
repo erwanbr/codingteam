@@ -157,7 +157,7 @@ class View {
         if (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s bugs', array('name' => $this->name));
-            $feed_array['link'] = 'project/'.$this->dbname.'/bugs/';
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/bugs/';
             $feed_array['description'] = i18n('Latest bugs for %(name)s.', array('name' => $this->name));
 
             $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
@@ -180,7 +180,7 @@ class View {
         else
         {
             $feed_array['title'] = i18n('Bug #'.$this->bugid);
-            $feed_array['link'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
             $feed_array['description'] = i18n('Complete log for this bug report.');
 
             $log_list = $this->project_bugs->getLog('DESC');
@@ -328,7 +328,7 @@ class View {
                 $this->project_bugs->addLog($logentry);
 
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
-                deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                 global $baseurl;
                 Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -381,7 +381,7 @@ class View {
                         $this->project_bugs->addLog($logentry);
 
                         deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
-                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                         global $baseurl;
                         Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
@@ -520,11 +520,9 @@ class View {
 
                             $this->project_bugs->addLog($logentry);
 
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$new_version, TRUE);
-                            deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$previous_version, TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
-                            deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                            deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                             global $baseurl;
                             Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
@@ -570,7 +568,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/bugs');
                     deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$this->form_version, TRUE);
                     deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
-                    deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$lastid);
@@ -1144,8 +1142,12 @@ class View {
 
             $bugs_list = $this->project_bugs->getBugsByVersion($this->id, $this->version, $sql);
 
-            $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>
-            <h2>
+            if ($this->ct_session->isLogged())
+                $this->maincontent .= '<p><a href="project/'.$this->dbname.'/bugs/add">'.i18n('» Click here to report a bug on this project.').'</a></p>';
+            else
+                $this->maincontent .= '<em>'.i18n('You must register before reporting bugs.').'</em>';
+
+            $this->maincontent .= '<h2>
             <span style="font-size: 0.60em;float: right;line-height: 3.5em;">
             '.( ($showclosed) ? '<a href="project/'.$this->dbname.'/bugs/version/'.htmlspecialchars($this->version).'">'.i18n('view only active bugs').'</a>' :
                                 '<a href="project/'.$this->dbname.'/bugs/version/'.htmlspecialchars($this->version).'/forceclosed">'.i18n('view all bugs (including closed)').'</a>' ).'

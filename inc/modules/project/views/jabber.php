@@ -104,6 +104,7 @@ class View {
                         exit('Error.');
 
                     $this->project_jabber->addRoom($this->id, array('jid' => $this->form_jid));
+                    deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
                     global $baseurl;
                     Header('Location: '.$baseurl.'project/'.$this->dbname.'/jabber');
                 }
@@ -115,7 +116,10 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                {
                     $this->project_jabber->deleteRoom($this->id, $this->page[5], $this->dbname);
+                    deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
+                }
 
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
@@ -157,7 +161,7 @@ class View {
             <th style="width: 15%;">'.i18n('Room name').'</th>
             <th>'.i18n('Description').'</th>
             <th style="width: 10%;" class="current-th center">'.i18n('Occupants').'</th>
-            <th style="width: 42px;" colspan="2">&nbsp;</th>
+            <th style="width: 1%;" colspan="2">&nbsp;</th>
             </tr></thead>
             <tbody>';
 
