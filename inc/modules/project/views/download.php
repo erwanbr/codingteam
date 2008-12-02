@@ -553,45 +553,46 @@ class View {
                     }
                 }
 
-                if ($this->project_downloads->countFiles($this->id) >= 1)
-                {
-                    $this->maincontent .= '<h2>'.i18n('All downloadable versions').'</h2>
-                    <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
-    
-                    $colors = array('planned' => 'AFEEEE',
-                                    'development' => 'E0FFFF',
-                                    'testing' => 'FAEBD7',
-                                    'alpha' => 'EEE9BF',
-                                    'beta' => 'FFFACD',
-                                    'stable' => 'C1FFC1',
-                                    'abandonned' => 'EEE8AA'
-                                   );
-
-                    $i = 0;
-                    while($i < count($versions))
-                    {
-                        $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $versions[$i]['version']);
-            
-                        if (count($downloads) >= 1)
-                        {
-                            $bg = $colors[$versions[$i]['status']];
-                            $version = htmlspecialchars($versions[$i]['version']);
-            
-                            $this->maincontent .= '<tr>
-                            <td style="width: 2%;background: #'.$bg.';" class="border_bottom_dotted" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
-                            <td style="width: 78%;" class="border_bottom_dotted"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
-                            <td style="width: 20%;" class="border_bottom_dotted">'.i18n('%(n)s file(s) released',
-                                                                                        array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>
-                            </tr>';
-                        }
-
-                        $i ++;
-                    }
-                    $this->maincontent .= '</table>';
-                }
             }
             else
                 $this->maincontent .= '<em>'.i18n('This project has no version. You could not download it!').'</em>';
+        }
+
+        if ($this->project_downloads->countFiles($this->id) >= 1)
+        {
+            $this->maincontent .= '<h2>'.i18n('All downloadable versions').'</h2>
+            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
+    
+            $colors = array('planned' => 'AFEEEE',
+                            'development' => 'E0FFFF',
+                            'testing' => 'FAEBD7',
+                            'alpha' => 'EEE9BF',
+                            'beta' => 'FFFACD',
+                            'stable' => 'C1FFC1',
+                            'abandonned' => 'EEE8AA'
+                           );
+
+            $i = 0;
+            while($i < count($versions))
+            {
+                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $versions[$i]['version']);
+            
+                if (count($downloads) >= 1)
+                {
+                    $bg = $colors[$versions[$i]['status']];
+                    $version = htmlspecialchars($versions[$i]['version']);
+            
+                    $this->maincontent .= '<tr>
+                    <td style="width: 2%;background: #'.$bg.';" class="border_bottom_dotted" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
+                    <td style="width: 78%;" class="border_bottom_dotted"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
+                    <td style="width: 20%;" class="border_bottom_dotted">'.i18n('%(n)s file(s) released',
+                                                                                        array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>
+                    </tr>';
+                }
+
+                $i ++;
+            }
+            $this->maincontent .= '</table>';
         }
 
         if ($this->ct_session->isLogged() && $this->page[4] != 'edit')

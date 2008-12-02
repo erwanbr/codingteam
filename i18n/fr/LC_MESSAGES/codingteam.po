@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-12-01 22:23+0400\n"
+"POT-Creation-Date: 2008-12-03 01:04+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -935,132 +935,132 @@ msgstr "Message"
 msgid "Differences"
 msgstr "Différences"
 
-#: ../../inc/modules/project/models/timeline.php:98
+#: ../../inc/modules/project/models/timeline.php:101
 #: ../../inc/modules/project/views/bugs.php:132
 msgid "Bug report"
 msgstr "Rapport d'anomalie"
 
-#: ../../inc/modules/project/models/timeline.php:99
+#: ../../inc/modules/project/models/timeline.php:102
 #: ../../inc/modules/project/views/bugs.php:133
 #: ../../inc/modules/project/views/bugs.php:1282
 #: ../../inc/modules/project/views/bugs.php:1377
 msgid "Feature request"
 msgstr "Demande de fonctionnalité"
 
-#: ../../inc/modules/project/models/timeline.php:101
+#: ../../inc/modules/project/models/timeline.php:104
 #: ../../inc/modules/project/views/bugs.php:135
 #: ../../inc/modules/project/views/bugs.php:1291
 #: ../../inc/modules/project/views/bugs.php:1386
 msgid "Unconfirmed"
 msgstr "Non confirmé"
 
-#: ../../inc/modules/project/models/timeline.php:102
+#: ../../inc/modules/project/models/timeline.php:105
 #: ../../inc/modules/project/views/bugs.php:136
 msgid "Confirmed"
 msgstr "Confirmé"
 
-#: ../../inc/modules/project/models/timeline.php:103
+#: ../../inc/modules/project/models/timeline.php:106
 #: ../../inc/modules/project/views/bugs.php:137
 #: ../../inc/modules/project/views/roadmap.php:105
 msgid "Working"
 msgstr "Travail en cours"
 
-#: ../../inc/modules/project/models/timeline.php:104
+#: ../../inc/modules/project/models/timeline.php:107
 #: ../../inc/modules/project/views/bugs.php:138
 msgid "Need informations"
 msgstr "Besoin d'informations"
 
-#: ../../inc/modules/project/models/timeline.php:105
+#: ../../inc/modules/project/models/timeline.php:108
 #: ../../inc/modules/project/views/bugs.php:139
 msgid "Need contributors"
 msgstr "Besoin de contributeurs"
 
-#: ../../inc/modules/project/models/timeline.php:106
+#: ../../inc/modules/project/models/timeline.php:109
 #: ../../inc/modules/project/views/bugs.php:140
 msgid "Need tests"
 msgstr "Besoin de tests"
 
-#: ../../inc/modules/project/models/timeline.php:107
+#: ../../inc/modules/project/models/timeline.php:110
 #: ../../inc/modules/project/views/bugs.php:141
 msgid "Resolved"
 msgstr "Résolu"
 
-#: ../../inc/modules/project/models/timeline.php:108
+#: ../../inc/modules/project/models/timeline.php:111
 #: ../../inc/modules/project/views/bugs.php:142
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: ../../inc/modules/project/models/timeline.php:110
+#: ../../inc/modules/project/models/timeline.php:113
 #: ../../inc/modules/project/views/bugs.php:144
 msgid "Blocker"
 msgstr "Bloquant"
 
-#: ../../inc/modules/project/models/timeline.php:111
+#: ../../inc/modules/project/models/timeline.php:114
 #: ../../inc/modules/project/views/bugs.php:145 ../../inc/classes/error.php:88
 msgid "Critical"
 msgstr "Critique"
 
-#: ../../inc/modules/project/models/timeline.php:112
+#: ../../inc/modules/project/models/timeline.php:115
 #: ../../inc/modules/project/views/bugs.php:146
 msgid "Major"
 msgstr "Majeur"
 
-#: ../../inc/modules/project/models/timeline.php:113
+#: ../../inc/modules/project/models/timeline.php:116
 #: ../../inc/modules/project/views/bugs.php:147
 msgid "Normal"
 msgstr "Normal"
 
-#: ../../inc/modules/project/models/timeline.php:114
+#: ../../inc/modules/project/models/timeline.php:117
 #: ../../inc/modules/project/views/bugs.php:148
 msgid "Minor"
 msgstr "Mineur"
 
-#: ../../inc/modules/project/models/timeline.php:115
+#: ../../inc/modules/project/models/timeline.php:118
 #: ../../inc/modules/project/views/bugs.php:149
 msgid "Trivial"
 msgstr "Trivial"
 
-#: ../../inc/modules/project/models/timeline.php:133
+#: ../../inc/modules/project/models/timeline.php:136
 msgid "type changed to %(type)s"
 msgstr "type changé pour %(type)s"
 
-#: ../../inc/modules/project/models/timeline.php:137
+#: ../../inc/modules/project/models/timeline.php:140
 msgid "priority changed to %(priority)s"
 msgstr "priorité changée pour %(priority)s"
 
-#: ../../inc/modules/project/models/timeline.php:141
+#: ../../inc/modules/project/models/timeline.php:144
 msgid "status changed to %(status)s"
 msgstr "statut changé pour %(status)s"
 
-#: ../../inc/modules/project/models/timeline.php:145
+#: ../../inc/modules/project/models/timeline.php:148
 msgid "version changed to %(version)s"
 msgstr "version changée pour %(version)s"
 
-#: ../../inc/modules/project/models/timeline.php:153
+#: ../../inc/modules/project/models/timeline.php:156
 msgid "assign to %(nick)s"
 msgstr "assignée à %(nick)s"
 
-#: ../../inc/modules/project/models/timeline.php:161
+#: ../../inc/modules/project/models/timeline.php:164
 #: ../../inc/modules/project/views/bugs.php:220
 #: ../../inc/modules/project/views/bugs.php:737
 msgid "file"
 msgstr "fichier"
 
-#: ../../inc/modules/project/models/timeline.php:163
+#: ../../inc/modules/project/models/timeline.php:166
 #: ../../inc/modules/project/views/bugs.php:222
 #: ../../inc/modules/project/views/bugs.php:739
 msgid "paste"
 msgstr "collage"
 
-#: ../../inc/modules/project/models/timeline.php:165
+#: ../../inc/modules/project/models/timeline.php:168
 msgid "attached a %(type)s"
 msgstr "a attaché un %(type)s"
 
-#: ../../inc/modules/project/models/timeline.php:169
+#: ../../inc/modules/project/models/timeline.php:172
 msgid "added an answer"
 msgstr "a ajouté une réponse"
 
-#: ../../inc/modules/project/models/timeline.php:176
+#: ../../inc/modules/project/models/timeline.php:179
 msgid "Changes on #%(bugid)d"
 msgstr "Changements sur #%(bugid)d"
 
@@ -1708,7 +1708,7 @@ msgstr "Nom : "
 #: ../../inc/modules/project/views/screenshots.php:259
 #: ../../inc/modules/project/views/default.php:602
 #: ../../inc/modules/project/views/download.php:397
-#: ../../inc/modules/project/views/download.php:614
+#: ../../inc/modules/project/views/download.php:615
 msgid "Version: "
 msgstr "Version : "
 
@@ -1718,34 +1718,34 @@ msgstr "Ajouter cette image"
 
 #: ../../inc/modules/project/views/screenshots.php:271
 #: ../../inc/modules/project/views/download.php:413
-#: ../../inc/modules/project/views/download.php:625
+#: ../../inc/modules/project/views/download.php:626
 msgid "File"
 msgstr "Fichier"
 
-#: ../../inc/modules/project/views/browse.php:77
+#: ../../inc/modules/project/views/browse.php:82
 msgid "%(name)s commits"
 msgstr "%(name)s commits"
 
-#: ../../inc/modules/project/views/browse.php:79
+#: ../../inc/modules/project/views/browse.php:84
 msgid "Latest commits for %(name)s."
 msgstr "Derniers commits pour %(name)s."
 
-#: ../../inc/modules/project/views/browse.php:156
+#: ../../inc/modules/project/views/browse.php:161
 #: ../../inc/modules/project/menu.php:106
 msgid "Browse the code"
 msgstr "Explorer le code"
 
-#: ../../inc/modules/project/views/browse.php:163
+#: ../../inc/modules/project/views/browse.php:168
 msgid "Differences - Browse the code - %(name)s"
 msgstr "Différences - Explorer le code - %(name)s"
 
-#: ../../inc/modules/project/views/browse.php:185
+#: ../../inc/modules/project/views/browse.php:190
 msgid "Log - Browse the code - %(name)s"
 msgstr "Historique - Explorer le code - %(name)s"
 
-#: ../../inc/modules/project/views/browse.php:192
+#: ../../inc/modules/project/views/browse.php:197
 msgid "Explore - Browse the code - %(name)s"
-msgstr "Exploration - Explorer lecode - %(name)s"
+msgstr "Exploration - Explorer le code - %(name)s"
 
 #: ../../inc/modules/project/views/roadmap.php:78
 msgid "Roadmap - %(name)s"
@@ -2211,12 +2211,12 @@ msgid "Edit %(name)s"
 msgstr "Éditer %(name)s"
 
 #: ../../inc/modules/project/views/download.php:395
-#: ../../inc/modules/project/views/download.php:612
+#: ../../inc/modules/project/views/download.php:613
 msgid "Download name: "
 msgstr "Nom du téléchargement : "
 
 #: ../../inc/modules/project/views/download.php:396
-#: ../../inc/modules/project/views/download.php:613
+#: ../../inc/modules/project/views/download.php:614
 msgid "Small description of the download: "
 msgstr "Courte description du téléchargement : "
 
@@ -2259,22 +2259,22 @@ msgid "Last stable : %(version)s"
 msgstr "Dernière stable : %(version)s"
 
 #: ../../inc/modules/project/views/download.php:558
-msgid "All downloadable versions"
-msgstr "Toutes les versions téléchargeables"
-
-#: ../../inc/modules/project/views/download.php:583
-msgid "%(n)s file(s) released"
-msgstr "%(n)s fichier(s) disponible(s)"
-
-#: ../../inc/modules/project/views/download.php:594
 msgid "This project has no version. You could not download it!"
 msgstr "Ce projet n'a pas de version. Vous ne pouvez pas le télécharger !"
 
-#: ../../inc/modules/project/views/download.php:609
+#: ../../inc/modules/project/views/download.php:563
+msgid "All downloadable versions"
+msgstr "Toutes les versions téléchargeables"
+
+#: ../../inc/modules/project/views/download.php:588
+msgid "%(n)s file(s) released"
+msgstr "%(n)s fichier(s) disponible(s)"
+
+#: ../../inc/modules/project/views/download.php:610
 msgid "Add a file to download"
 msgstr "Ajouter un fichier à télécharger"
 
-#: ../../inc/modules/project/views/download.php:632
+#: ../../inc/modules/project/views/download.php:633
 msgid "Add this file"
 msgstr "Ajouter ce fichier"
 

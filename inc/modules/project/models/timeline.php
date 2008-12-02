@@ -37,15 +37,18 @@ class Timeline {
             exit('Error.');
 
         global $baseurl;
+        global $basedir;
 
         $timeline = array();
 
         $feeds = array('atom/project/'.$dbname.'/download' => 'download',
                        'atom/project/'.$dbname.'/bugs'     => 'bugs',
                        'atom/project/'.$dbname.'/news'     => 'news',
-                       'atom/project/'.$dbname.'/doc'      => 'doc',
-                       'atom/project/'.$dbname.'/browse'   => 'browse'
+                       'atom/project/'.$dbname.'/doc'      => 'doc'
                       );
+
+        if (is_dir($basedir.'/public/svn/'.$dbname))
+            $feeds['atom/project/'.$dbname.'/browse'] = 'browse';
 
         // Fetch all feeds
         foreach ($feeds as $feed => $type)
