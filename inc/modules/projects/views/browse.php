@@ -246,17 +246,17 @@ class View {
 
             $i = 0;
 
+            if ($this->listby != 'all' && !empty($this->keyword))
+                $link = '/'.$this->listby.'/'.$this->keyword;
+            else
+                $link = '';
+
             if($projects_list[0] > $max)
             {
                 while($i < ($projects_list[0] / $max))
                 {
                     if($i != $page)
                     {
-                        if (!empty($this->keyword))
-                            $link = '/'.$this->listby.'/'.$this->keyword;
-                        else
-                            $link = '';
-
                         $this->maincontent .= '&nbsp;<a href="projects/browse'.$link;
                         if ($order != 'date:asc')
                             $this->maincontent .= '/'.$order;
