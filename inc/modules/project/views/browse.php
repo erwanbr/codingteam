@@ -60,6 +60,11 @@ class View {
         // Meta tags
         $this->metatags = array();
 
+        // Die if no repository
+        global $basedir;
+        if (!is_dir($basedir.'/public/svn/'.$this->dbname))
+            exit('repository-not-available');
+
         foreach($this->page as $folder)
             if (mb_strlen($folder) != 0)
                 $this->URI .= '/'.$folder;
