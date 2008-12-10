@@ -83,7 +83,7 @@ class View {
 
         $rooms_list = $this->jabber->getRooms();
         $nb_rooms = count($rooms_list);
-        $sql = 'ORDER BY LOWER(`'.$orderby.'`) '.strtoupper($rule).', jid ASC LIMIT '.$start.','.$max;
+        $sql = 'ORDER BY '.( ($orderby != 'nbuser') ? 'LOWER(`'.$orderby.'`)' : $orderby).' '.strtoupper($rule).', jid ASC LIMIT '.$start.','.$max;
 
         $disco = $this->jabber->updateDisco($rooms_list, $sql);
         $cfg = getClass('config', $this->ct_db);
