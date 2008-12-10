@@ -220,7 +220,11 @@ class View {
             
             case 'upload':
                 global $basedir;
-                $content_dir = $basedir.'/public/upload/projects/'.strtolower($this->form_dbname).'/';
+                if (empty($this->form_dbname) && !empty($this->project_dbname))
+                    $dbn = $this->project_dbname;
+                else
+                    $dbn = $this->form_dbname;
+                $content_dir = $basedir.'/public/upload/projects/'.strtolower($dbn).'/';
                 $tmp_file = $_FILES['logo-upload']['tmp_name'];
 
                 if(!is_uploaded_file($tmp_file))
