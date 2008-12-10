@@ -138,9 +138,9 @@ class View {
                 $this->form_error = i18n('You should write the name of your project.');
 
             $this->form_dbname = $this->ct_db->cleanentry($_POST['dbname'], TRUE);
-            if (empty($this->form_dbname))
+            if (empty($this->form_dbname) && $this->action == 'add')
                 $this->form_error = i18n('You should write the URL name of your project.');
-            if (!ereg("^[0-9a-z_-]+$", $this->form_dbname))
+            if (!ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
                 $this->form_error = i18n('No special characters in URL name (Authorized characters are 0-9, a-z and _-).');
             if ($this->action == 'add' && $projects->ProjectExist($this->form_dbname, 'dbname'))
                 $this->form_error = i18n('This project already exists.');
@@ -342,7 +342,6 @@ class View {
                 else
                 {
                     $this->project->setName($this->form_name);
-                    $this->project->setDbname($this->form_dbname);
                     $this->project->setWebsite($this->form_website);
                     if ($this->form_logo_ != 'savesettings')
                         $this->project->setLogo($this->form_logo_);
@@ -396,7 +395,7 @@ class View {
                 $this->maincontent .= htmlspecialchars($this->form_dbname);
             elseif (isset($this->project_name))
                 $this->maincontent .= $this->project_dbname;
-            $this->maincontent .= '" /><br /><br />
+            $this->maincontent .= '" '.( ($this->action != 'add') ? 'disabled="disabled"' : '' ).' /><br /><br />
             <strong>'.i18n('One line description:').'<span style="color: red;">&nbsp;*</span></strong><br />
                 <input type="text" name="oneline" style="width: 350px;margin-bottom: 15px;" value="';
             if (!empty($this->form_oneline))

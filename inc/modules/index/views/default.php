@@ -160,7 +160,7 @@ class View {
                 $projectdbname = htmlspecialchars($projects_list[$i]['dbname']);
                 $projectname = htmlspecialchars($projects_list[$i]['name']);
                 $this->maincontent .= '<tr>
-                <td><a href="project/'.$projectdbname.'/download">'.$projectname.'</a></td>
+                <td><a href="project/'.$projectdbname.'">'.$projectname.'</a></td>
                 <td class="center"><strong>'.$projects_list[$i]['downloads'].'</strong></td>
                 </tr>';
             }
