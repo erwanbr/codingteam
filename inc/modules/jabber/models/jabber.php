@@ -64,23 +64,12 @@ class Jabber {
                 if (!$packet_info = $jab->SendIq($jid, 'get', 'info1', 'http://jabber.org/protocol/disco#info'))
                     break;
 
-                $fields = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field'];
-                if (is_array($fields))
-                {
-                    foreach($fields as $field)
-                    {
-                        if ($field['@']['var'] == 'muc#roominfo_description')
-                            $desc = $field['#']['value']['0']['#'];
+                $desc = '';
+                $nb = 0;
 
-                        if ($field['@']['var'] == 'muc#roominfo_occupants')
-                            $nb = $field['#']['value']['0']['#'];
-                    }
-                }
-                else
-                {
-                    $nb = 0;
-                    $desc = '';
-                }
+                // This could change with the Jabber server you are using.
+                $desc = $packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name'];
+                $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#'];
 
                 $this->ct_db->update('projects_jabber', array('desc' => $desc, 'nbuser' => $nb), array('jid' => $room['jid']));
             }
