@@ -373,9 +373,6 @@ ALTER TABLE `projects_news`
 ALTER TABLE `projects_bugs`
   ADD CONSTRAINT `constr_projects_projectid5` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
 
-ALTER TABLE `projects_todo`
-  ADD CONSTRAINT `constr_projects_projectid6` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
-
 ALTER TABLE `projects_bugs_log`
   ADD CONSTRAINT `constr_projects_bugs_bugid` FOREIGN KEY (bugid) REFERENCES projects_bugs(id) ON DELETE CASCADE;
 
