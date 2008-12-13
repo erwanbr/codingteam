@@ -37,7 +37,7 @@ class View {
         // List project by tags if tag specified
         if (!empty($this->page[3]))
         {
-            $this->listby = htmlspecialchars($this->page[3]);
+            $this->listby = htmlspecialchars(urldecode($this->page[3]));
             $title = i18n('Projects with tag %(tag)s', array('tag' => $this->listby));
         }
         else
@@ -84,7 +84,7 @@ class View {
             foreach ($tags as $key => $value)
             {
                 $size = str_replace(',', '.', ($min_size + (($value - $min_qty) * $step)));
-                $this->maincontent .= '<a href="projects/tags/'.$key.'" style="font-size: '.$size.'em;" title="'.$value.'">'.$key.'</a> ';
+                $this->maincontent .= '<a href="projects/tags/'.htmlspecialchars($key).'" style="font-size: '.$size.'em;" title="'.$value.'">'.htmlspecialchars($key).'</a> ';
             }
         }
         else
