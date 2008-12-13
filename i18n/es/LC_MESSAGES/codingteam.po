@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-12-03 01:04+0400\n"
+"POT-Creation-Date: 2008-12-13 15:24+0400\n"
 "PO-Revision-Date: 2008-10-22 22:30+0300\n"
 "Last-Translator: Thomas Julien <terr1enrun@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -382,13 +382,13 @@ msgstr "Usted debe crear una de Jabber ID para su avatar."
 #: ../../inc/modules/project/views/screenshots.php:140
 #: ../../inc/modules/project/views/download.php:226
 #: ../../inc/modules/project/views/download.php:309
-#: ../../inc/modules/projects/views/add.php:227
+#: ../../inc/modules/projects/views/add.php:231
 msgid "File not found."
 msgstr "No se encuentra el archivo."
 
 #: ../../inc/modules/users/views/register.php:158
 #: ../../inc/modules/users/views/edit.php:138
-#: ../../inc/modules/projects/views/add.php:235
+#: ../../inc/modules/projects/views/add.php:239
 msgid "Filetype not acceptable."
 msgstr "Filetype no es aceptable."
 
@@ -397,7 +397,7 @@ msgstr "Filetype no es aceptable."
 #: ../../inc/modules/project/views/screenshots.php:156
 #: ../../inc/modules/project/views/download.php:242
 #: ../../inc/modules/project/views/download.php:325
-#: ../../inc/modules/projects/views/add.php:246
+#: ../../inc/modules/projects/views/add.php:250
 msgid "Error when trying to upload file."
 msgstr "Error al intentar cargar el archivo."
 
@@ -457,7 +457,7 @@ msgstr "Jabber ID :"
 
 #: ../../inc/modules/users/views/register.php:256
 #: ../../inc/modules/users/views/edit.php:207
-#: ../../inc/modules/projects/views/add.php:407
+#: ../../inc/modules/projects/views/add.php:410
 msgid "Website:"
 msgstr "Sitio web:"
 
@@ -1179,10 +1179,6 @@ msgstr "Editar %(title)s - "
 msgid " - "
 msgstr " - "
 
-#: ../../inc/modules/project/views/news.php:127
-msgid "Latest"
-msgstr "Últimas"
-
 #: ../../inc/modules/project/views/news.php:142
 msgid "%(title)s News - %(name)s"
 msgstr "%(title)s Noticias - %(name)s"
@@ -1868,7 +1864,7 @@ msgstr "Dirigida sistema (s):"
 #: ../../inc/modules/project/views/default.php:470
 #: ../../inc/modules/projects/views/browse.php:55
 #: ../../inc/modules/projects/views/browse.php:459
-#: ../../inc/modules/projects/views/add.php:490
+#: ../../inc/modules/projects/views/add.php:493
 #: ../../inc/modules/projects/menu.php:84
 msgid "Platform independant"
 msgstr "Independiente de la plataforma"
@@ -1876,7 +1872,7 @@ msgstr "Independiente de la plataforma"
 #: ../../inc/modules/project/views/default.php:493
 #: ../../inc/modules/projects/views/browse.php:54
 #: ../../inc/modules/projects/views/browse.php:458
-#: ../../inc/modules/projects/views/add.php:512
+#: ../../inc/modules/projects/views/add.php:515
 #: ../../inc/modules/projects/menu.php:83
 msgid "Others"
 msgstr "Otros"
@@ -2407,7 +2403,7 @@ msgid "Edit a topic"
 msgstr "Editar un tema"
 
 #: ../../inc/modules/project/views/forum.php:817
-#: ../../inc/modules/projects/views/add.php:549
+#: ../../inc/modules/projects/views/add.php:552
 msgid "Category:"
 msgstr "Categoría:"
 
@@ -2892,7 +2888,7 @@ msgid "You cannot edit a project that are not yours."
 msgstr "No se puede editar un proyecto que no son los suyos."
 
 #: ../../inc/modules/projects/views/add.php:82
-#: ../../inc/modules/projects/views/add.php:382
+#: ../../inc/modules/projects/views/add.php:385
 #: ../../inc/modules/projects/menu.php:111 ../../inc/classes/template.php:755
 msgid "Add a project"
 msgstr "Añadir un proyecto"
@@ -2949,96 +2945,96 @@ msgstr "Usted debe elegir los idiomas disponibles para su proyecto."
 msgid "You should choose the URL of the logo for your project."
 msgstr "Usted debe elegir la dirección URL del logotipo para su proyecto."
 
-#: ../../inc/modules/projects/views/add.php:279
+#: ../../inc/modules/projects/views/add.php:283
 msgid "You should choose the available platforms for your project."
 msgstr "Usted debe elegir las plataformas disponibles para su proyecto."
 
-#: ../../inc/modules/projects/views/add.php:299
+#: ../../inc/modules/projects/views/add.php:303
 msgid "Your project have been added to the queue and have to be validated!"
 msgstr "Su proyecto se han añadido a la cola y tienen que ser validados!"
 
-#: ../../inc/modules/projects/views/add.php:309
+#: ../../inc/modules/projects/views/add.php:313
 msgid "Your project have been added to CodingTeam!"
 msgstr "Su proyecto se han añadido a CodingTeam!"
 
-#: ../../inc/modules/projects/views/add.php:384
+#: ../../inc/modules/projects/views/add.php:387
 msgid "Basic informations"
 msgstr "Información básica"
 
-#: ../../inc/modules/projects/views/add.php:386
+#: ../../inc/modules/projects/views/add.php:389
 msgid "Project name:"
 msgstr "Nombre del proyecto :"
 
-#: ../../inc/modules/projects/views/add.php:393
+#: ../../inc/modules/projects/views/add.php:396
 msgid "URL name (%(regex)s):"
 msgstr "URL nombre (%(regex)s) :"
 
-#: ../../inc/modules/projects/views/add.php:400
+#: ../../inc/modules/projects/views/add.php:403
 msgid "One line description:"
 msgstr "Una línea de descripción:"
 
-#: ../../inc/modules/projects/views/add.php:417
+#: ../../inc/modules/projects/views/add.php:420
 msgid "Paypal ID for donation:"
 msgstr "Paypal ID de la donación:"
 
-#: ../../inc/modules/projects/views/add.php:425
+#: ../../inc/modules/projects/views/add.php:428
 msgid "Paypal currency:"
 msgstr "Paypal moneda:"
 
-#: ../../inc/modules/projects/views/add.php:445
+#: ../../inc/modules/projects/views/add.php:448
 msgid "Logo:"
 msgstr "Logo:"
 
-#: ../../inc/modules/projects/views/add.php:448
+#: ../../inc/modules/projects/views/add.php:451
 msgid "Do not change the current logo"
 msgstr "No cambiar el actual logotipo"
 
-#: ../../inc/modules/projects/views/add.php:449
-#: ../../inc/modules/projects/views/add.php:451
+#: ../../inc/modules/projects/views/add.php:452
+#: ../../inc/modules/projects/views/add.php:454
 msgid "No logo"
 msgstr "No logo"
 
-#: ../../inc/modules/projects/views/add.php:458
+#: ../../inc/modules/projects/views/add.php:461
 msgid "By URL:"
 msgstr "En URL:"
 
-#: ../../inc/modules/projects/views/add.php:463
+#: ../../inc/modules/projects/views/add.php:466
 msgid "By upload:"
 msgstr "Al subir:"
 
-#: ../../inc/modules/projects/views/add.php:466
+#: ../../inc/modules/projects/views/add.php:469
 msgid "Technical informations"
 msgstr "Informaciones técnicas"
 
-#: ../../inc/modules/projects/views/add.php:468
+#: ../../inc/modules/projects/views/add.php:471
 msgid "Tags (separated by a space):"
 msgstr "Tags (separados por un espacio):"
 
-#: ../../inc/modules/projects/views/add.php:475
+#: ../../inc/modules/projects/views/add.php:478
 msgid "Platform(s):"
 msgstr "Plataforma (s):"
 
-#: ../../inc/modules/projects/views/add.php:494
+#: ../../inc/modules/projects/views/add.php:497
 msgid "or:"
 msgstr "o:"
 
-#: ../../inc/modules/projects/views/add.php:514
+#: ../../inc/modules/projects/views/add.php:517
 msgid "Language(s):"
 msgstr "Idioma(s):"
 
-#: ../../inc/modules/projects/views/add.php:529
+#: ../../inc/modules/projects/views/add.php:532
 msgid "Translations:"
 msgstr "Traducciones:"
 
-#: ../../inc/modules/projects/views/add.php:547
+#: ../../inc/modules/projects/views/add.php:550
 msgid "Final informations"
 msgstr "Final de la información"
 
-#: ../../inc/modules/projects/views/add.php:572
+#: ../../inc/modules/projects/views/add.php:575
 msgid "License:"
 msgstr "Licencia:"
 
-#: ../../inc/modules/projects/views/add.php:592
+#: ../../inc/modules/projects/views/add.php:595
 msgid "Describe your project"
 msgstr "Describa su proyecto"
 
@@ -4293,3 +4289,6 @@ msgstr "Póngase en contacto con este usuario de Jabber"
 #: ../../inc/globalFunctions.php:678
 msgid "View the website of the user"
 msgstr "Ver el sitio web del usuario"
+
+#~ msgid "Latest"
+#~ msgstr "Últimas"

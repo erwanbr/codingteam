@@ -124,7 +124,7 @@ class View {
             $title = i18n(htmlspecialchars($this->news_title).' - ');
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
-            $title = i18n('Latest');
+            $title = '';
         else
             exit('Error.');
 
