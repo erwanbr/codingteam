@@ -160,7 +160,7 @@ class View {
             $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/bugs/';
             $feed_array['description'] = i18n('Latest bugs for %(name)s.', array('name' => $this->name));
 
-            $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
+            $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 10');
             $i = 0;
             foreach ($bugs_list as $bug)
             {

@@ -84,7 +84,7 @@ class View {
         $feed_array['description'] = i18n('Latest commits for %(name)s.', array('name' => $this->name));
 
         $commits = getClass('projects.commits', $this->ct_db);
-        $list = $commits->getLatests($this->id);
+        $list = $commits->getLatests($this->id, 10);
 
         if (!empty($list))
         {

@@ -29,7 +29,7 @@ class Bugs {
 
     function timelineGetLog($projectid)
     {
-        return $this->ct_db->select('projects_bugs_log', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT 5');
+        return $this->ct_db->select('projects_bugs_log', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT 10');
     }
 
     function bugHasAttachement($id)

@@ -30,7 +30,7 @@ class Doc {
 
     function getLatest($projectid)
     {
-        return $this->ct_db->select('projects_doc', array('projectid' => $projectid), '*', 'ORDER BY id DESC LIMIT 5');
+        return $this->ct_db->select('projects_doc', array('projectid' => $projectid), '*', 'ORDER BY id DESC LIMIT 10');
     }
 
     function addPage($projectid, $array)

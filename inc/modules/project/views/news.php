@@ -156,7 +156,7 @@ class View {
         $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
         $feed_array['description'] = i18n('Latest news for %(name)s.', array('name' => $this->name));
 
-        $list = $this->project_news->getNews($this->id, 'LIMIT 5');
+        $list = $this->project_news->getNews($this->id, 'LIMIT 10');
 
         if (!empty($list[1]))
         {
