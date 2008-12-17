@@ -37,10 +37,11 @@ require(dirname(__FILE__).'/../globalFunctions.php');
  */
 class CodingTeam
 {
-    protected $db_type, $db_path, $db_hostname, $db_database, $db_username, $db_password, $svn_subdomain, $svn_location;
+    protected $db_type, $db_path, $db_hostname, $db_database, $db_username,
+              $db_password, $svn_subdomain, $svn_location, $start_time;
     public $basedir, $ct_get_uri, $baseurl;
 
-    function __construct($basedir)
+    function __construct($basedir, $start_time)
     {
         // Check if the configuration file exist
         if (!file_exists($basedir.'/inc/codingteam.cfg'))
@@ -68,7 +69,7 @@ class CodingTeam
         $svn_location = $this->svn_location;
 
         // Change the protocol if using HTTPS
-        if ($_SERVER['HTTPS'] == 'on')
+        if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
             $url_prefix = 'https';
         else
             $url_prefix = 'http';
@@ -195,7 +196,7 @@ class CodingTeam
         // Class: Template
         require($basedir.'/inc/classes/template.php');
         $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                $baseurl, $langlist, $visitor_locale, $error);
+                                $baseurl, $langlist, $visitor_locale, $error, $start_time);
     }
 }
 ?>

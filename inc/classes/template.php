@@ -31,9 +31,9 @@
  * Template class
  */
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error;
+    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error, $start_time;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error, $start_time)
     {
         $this->tpl = $tpl;
         $this->ct_session = $ct_session;
@@ -43,6 +43,7 @@ class Template {
         $this->langlist = $langlist;
         $this->lang = $lang;
         $this->error = $error;
+        $this->start_time = $start_time;
 
         // Remove empty data
         $page = explode('/', $page);
@@ -758,8 +759,12 @@ class Template {
 
         $temp['view:infos'] .= '</ul>';
 
-        // And, finally, add the page main content
+        // Add the page main content
         $temp['view:pagecontent'] = $pagecontent;
+
+        // Finally, stop the execution time here
+        $sec = round(microtime(true) - $this->start_time, 6);
+        $temp['execution_time'] = i18n('Executed in %(sec)d seconds.', array('sec' => $sec));
 
         // Edit the template
         foreach ($temp as $key => $value)

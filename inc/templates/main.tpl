@@ -61,5 +61,7 @@
 
     </div>
 
+    <span id="exec">{execution_time}</span>
+
   </body>
 </html>

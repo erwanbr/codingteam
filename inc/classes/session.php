@@ -59,8 +59,17 @@ class Session
         if (empty($_SESSION['captcha']))
             $_SESSION['captcha'] = generateUniqueID(FALSE);
 
+        // Fight session hijacking with a token
+        $token = md5($_SERVER['HTTP_USER_AGENT'].$ip.$_SESSION['alea']);
+
+        if (isset($_SESSION['token']))   
+            if ($_SESSION['token'] != $token)
+                $this->logout();
+        else
+            $_SESSION['token'] = $securetoken;
+
         // Auto log in registered user if the cookie exist
-        if(isset($_COOKIE['ctcookieautoc']))
+        if(isset($_COOKIE['ctcookieautoc']) && !$this->isLogged())
             $this->autologin();
     }
 
@@ -128,6 +137,9 @@ class Session
                         $_SESSION['id'] = $user->getId();
                         $_SESSION['keyid'] = $user->getKeyid();
                         $_SESSION['lang'] = $user->getLang();
+
+                        // Fight session hijacking by regenerating the session id
+                        session_regenerate_id(TRUE);
                     }
                 }
                 else
@@ -186,6 +198,9 @@ class Session
                     $_SESSION['id'] = $user->getId();
                     $_SESSION['keyid'] = $user->getKeyid();
                     $_SESSION['lang'] = $user->getLang();
+
+                    // Fight session hijacking by regenerating the session id
+                    session_regenerate_id(TRUE);
 
                     // If Apache password is not set, set it
                     // This is usefull for just-upgraded CodingTeam (0.42 → 0.9)
@@ -260,7 +275,10 @@ class Session
                 if ($user->getId() == $_SESSION['id'] && $user->getLang() == $_SESSION['lang'])
                 {
                     if (in_array($user->getLevel(), array('banned', 'deleted')))
-                        return FALSE;
+                    {
+                        $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
+                        $this->logout();
+                    }
                     else
                         return TRUE;
                 }

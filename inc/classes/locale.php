@@ -22,9 +22,10 @@
  * @file
  * This file contains the Locale class
  *
- * Confront ISO 639-1 languages code to the system /usr/share/i18n/SUPPORTED in order to get a
- * valid list of countries speaking that language. Also, get informations about the usability
- * of a locale with /etc/locale.gen
+ * Confront ISO 639-1 languages code to the system /usr/share/i18n/SUPPORTED in
+ * order to get a reliable list of countries speaking that language. Also, get
+ * informations about the usability of a locale with /etc/locale.gen.
+ * Systems that doesn't use these files are also supported.
  */
 
 
@@ -32,6 +33,17 @@
  * Locale class
  */
 class Locale {
+
+
+    function __construct()
+    {
+        $this->score = -2;
+
+        if (file_exists('/usr/share/i18n/SUPPORTED'))
+            $this->score ++;
+        if (file_exists('/etc/locale.gen'))
+            $this->score ++;
+    }
 
 
     /**
@@ -45,9 +57,25 @@ class Locale {
      */
     function getCountries($lang)
     {
-        $valid_locales = file_get_contents('/usr/share/i18n/SUPPORTED');
-        preg_match_all('!'.$lang.'_([A-Z]+).UTF-8 UTF-8!', $valid_locales, $countries);
-        return $countries[1];
+        $regex = '!^'.$lang.'_([A-Z]+)$!';
+        $locales_dir = '/usr/share/i18n/locales/';
+        $countries = array();
+
+        if (is_dir($locales_dir))
+        {
+            $valid_locales = glob($locales_dir.'*_*');
+
+            foreach ($valid_locales as $locale)
+            {
+                $locale_kaboum = explode('/', $locale);
+                $locale_clean = $locale_kaboum[count($locale_kaboum) - 1];
+
+                if (preg_match($regex, $locale_clean, $country))
+                    array_push($countries, $country[1]);
+            }
+        }
+
+        return $countries;
     }
 
 
@@ -63,10 +91,19 @@ class Locale {
      */
     function isSupported($locale)
     {
-        $supported_locales = file('/etc/locale.gen');
-        foreach($supported_locales as $supported_locale)
-            if ($supported_locale[0] != '#' && mb_substr($supported_locale, 0, 17) == $locale.'.UTF-8 UTF-8')
-                return $locale.'.UTF-8';
+        // CodingTeam is running on a system that ask the administrator to
+        // active each locale he wants to use (like Debian), so we test if
+        // this locale is usable.
+        if ($this->score != 0)
+        {
+            $supported_locales = file('/etc/locale.gen');
+            foreach($supported_locales as $supported_locale)
+                if ($supported_locale[0] != '#' && mb_substr($supported_locale, 0, 17) == $locale.'.UTF-8 UTF-8')
+                    return $locale.'.UTF-8';
+        }
+        // CodingTeam runs on a system that active all locales by default.
+        else
+            return $locale.'.UTF-8';
     }
 }
 ?>

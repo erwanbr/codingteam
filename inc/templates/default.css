@@ -890,3 +890,11 @@ input:focus, textarea:focus {
   float: right;
   margin-right: 55px;
 }
+
+
+#exec {
+  text-align: center;
+  display: block;
+  font-size: 0.95em;
+  color: #8e8e8e;
+}
