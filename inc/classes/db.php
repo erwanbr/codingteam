@@ -37,16 +37,18 @@ class Database
     function __construct($type, $hostname, $database, $username, $password, $error=FALSE)
     {
         $this->error = $error;
+        $this->time = 0;
 
         // Trying to connect to the database
         try
         {
-            $pdoconf = array( PDO::ATTR_PERSISTENT => true );
+            //$pdoconf = array( PDO::ATTR_PERSISTENT => true );
 
             switch ($type)
             {
                 case 'mysql':
-                    $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                    //$this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                    $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password);
                 break;
 
                 case 'pgsql':
@@ -87,6 +89,8 @@ class Database
         // Trying to select data
         try
         {
+            // Start execution time
+            $time = microtime(true);
 
             // Handle requests in more than one table
             if (strstr($_table, ', '))
@@ -126,7 +130,10 @@ class Database
             $rs = $this->dbclass->prepare($sqlline);
 
             if($rs->execute($paramArray))
+            {
+                $this->time += microtime(true) - $time;
                 return $rs->fetchAll(PDO::FETCH_ASSOC);
+            }
 
             $err = $rs->errorInfo();
             if ($error)
@@ -157,6 +164,9 @@ class Database
         // Trying to insert data
         try
         {
+            // Start execution time
+            $time = microtime(true);
+
             $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
             for ($i=0; $i < count($data); $i++)
             {
@@ -168,7 +178,10 @@ class Database
             $rs = $this->dbclass->prepare($query);
 
             if($rs->execute(array_values($data)))
+            {
+                $this->time += microtime(true) - $time;
                 return $this->dbclass->lastInsertId();
+            }
             else
             {
                 $err = $rs->errorInfo();
@@ -202,6 +215,9 @@ class Database
         // Trying to update data
         try
         {
+            // Start execution time
+            $time = microtime(true);
+
             $sql_query = "UPDATE `".$table."` SET ";
 
             $new_values = array();
@@ -231,7 +247,10 @@ class Database
             $rs = $this->dbclass->prepare($sql_query);
 
             if($rs->execute(array_values($data)))
+            {
+                $this->time += microtime(true) - $time;
                 return TRUE;
+            }
         }
         catch (PDOException $e)
         {
@@ -255,6 +274,9 @@ class Database
         // Trying to delete data
         try
         {
+            // Start execution time
+            $time = microtime(true);
+
             $sql1 = 'DELETE FROM `'.$table.'` WHERE ';
             $sql2 = array();
             $paramArray = array();
@@ -269,7 +291,10 @@ class Database
 
             $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
             if($rs->execute($paramArray))
+            {
+                $this->time += microtime(true) - $time;
                 return TRUE;
+            }
             
             $err = $rs->errorInfo();
             if ($error)
@@ -306,6 +331,19 @@ class Database
             $postval = preg_replace('(\x0d)', "\x0a", $postval);
         }
         return $postval;
+    }
+
+
+    /**
+     * Get execution time
+     *
+     * Get the aproximatical time of SQL execution.
+     * @return
+     *   The time.
+     */
+    function getExecutionTime()
+    {
+        return round($this->time, 2);
     }
 }
 ?>

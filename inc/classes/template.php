@@ -763,8 +763,9 @@ class Template {
         $temp['view:pagecontent'] = $pagecontent;
 
         // Finally, stop the execution time here
-        $sec = round(microtime(true) - $this->start_time, 6);
-        $temp['execution_time'] = i18n('Executed in %(sec)d seconds.', array('sec' => $sec));
+        $sec = round(microtime(true) - $this->start_time, 2);
+        $sqlsec = $this->ct_db->getExecutionTime();
+        $temp['execution_time'] = i18n('Executed in %(sec)d seconds (%(sqlsec)d for SQL).', array('sec' => $sec, 'sqlsec' => $sqlsec));
 
         // Edit the template
         foreach ($temp as $key => $value)

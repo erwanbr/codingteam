@@ -86,6 +86,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
     // Delete cache for subversion browser
     deleteCacheVersion('/project/'.$project.'/browse', TRUE);
+    deleteCacheVersion('/project/'.$project.'/timeline', TRUE);
     deleteCacheVersion('/index');
 }
 ?>

@@ -104,23 +104,28 @@ class CodingTeam
 
         // Get the language of the client and select it
         // This choice can be changed by user configuration
-        $accept_language = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
-
-        foreach ($accept_language as $value) 
+        if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']))
         {
-            // Get the language code
-            $choice = mb_substr($value, 0, 2); 
+            $accept_language = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
 
-            // Check if the language is in the list 
-            if (in_array($choice, $langlist))
+            foreach ($accept_language as $value) 
             {
-                $lang = $choice;
-                break;
-            }
+                // Get the language code
+                $choice = mb_substr($value, 0, 2); 
 
+                // Check if the language is in the list 
+                if (in_array($choice, $langlist))
+                {
+                    $lang = $choice;
+                    break;
+                }
+
+            }
+            // No language found, use english (default)
+            if (empty($lang))
+                $lang = 'en';
         }
-        // No language found, use english (default)
-        if (empty($lang))
+        else
             $lang = 'en';
 
         // Get the locale for this language
