@@ -68,7 +68,7 @@ class View {
                                                                                    )).'</div>
         <hr />
 
-        <div style="width: 38%;float: right;">
+        <div style="width: 38%;float: right;margin-top: -0.9em;">
         <h4>'.i18n('Latest commits').'</h4>
         <ul>';
 

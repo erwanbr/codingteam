@@ -15,8 +15,9 @@ Depends:
  * php-cli                          http://www.php.net/features.commandline
  * subversion                       http://subversion.tigris.org
 
-CodingTeam can also uses a Jabber server. See: http://www.jabber.org/servers
-All Jabber features are tested and work good with ejabberd.
+CodingTeam can also uses a Jabber server.
+See: http://xmpp.org/software/servers.shtml
+All Jabber features are tested and work good with ejabberd2.
 
 Database layer:
  * Tested with MySQL (>= 5)
@@ -42,7 +43,8 @@ Also, this software include some files and libraries, modified or not:
 
 Using icons from these themes:
 
- * Human Gnome  (Oct 28 2006)       http://www.gnome-look.org/content/show.php?content=47925
+ * Human Gnome  (Oct 28 2006)
+ Website: http://www.gnome-look.org/content/show.php?content=47925
  License: GNU General Public License, version 3
  Description: Tangoish theme with bright orange colours.
 
@@ -50,20 +52,24 @@ Using icons from these themes:
 
 Using these libraries:
 
- * class.jabber.php 0.4.2           http://cjphp.netflint.net
+ * class.jabber.php 0.4.2
+ Website: http://cjphp.netflint.net
  License: GNU General Public License, version 2 or higher
  Description: The PHP XMPP Library.
 
- * diff.class.php                   http://www.holomind.de/phpnet/diff.src.php
+ * diff.class.php
+ Website: http://www.holomind.de/phpnet/diff.src.php
  License: GNU General Public License, version 2 or higher
  Description: Diff implemented in pure php, written from scratch, modified by
               pastebin, and by us for decent code rendering.
 
- * GeSHi 1.0.7.20                   http://qbnz.com/highlighter
+ * GeSHi 1.0.7.20
+ Website: http://qbnz.com/highlighter
  License: GNU General Public License, version 2 or higher
  Description: GeSHi is a generic syntax highlighter.
 
- * MUCkl 0.4.3                      http://www.muckl.org
+ * MUCkl 0.4.3
+ Website: http://www.muckl.org
  License: GNU General Public License, version 2 or higher
  Description: MUCkl is a web based groupchat application, we updated the
               distributed version of JSJaC to get MUCkl working under Firefox 3
