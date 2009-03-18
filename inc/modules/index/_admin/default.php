@@ -49,8 +49,6 @@ class View {
     {
         if (count($_POST))
         {
-            global $basedir;
-
             if (isset($_POST['allow_nl2br']))
                 $this->form_allow_nl2br = TRUE;
             else
@@ -95,8 +93,6 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-
         $textview = getClass('textview');
         $texts = getClass('texts', $this->ct_db);
 

@@ -61,8 +61,7 @@ class View {
         $this->metatags = array();
 
         // Die if no repository
-        global $basedir;
-        if (!is_dir($basedir.'/public/svn/'.$this->dbname))
+        if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname))
             exit('repository-not-available');
 
         foreach($this->page as $folder)
@@ -78,9 +77,8 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
         $feed_array['title'] = i18n('%(name)s commits', array('name' => $this->name));
-        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/browse/log';
+        $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/browse/log';
         $feed_array['description'] = i18n('Latest commits for %(name)s.', array('name' => $this->name));
 
         $commits = getClass('projects.commits', $this->ct_db);
@@ -92,8 +90,8 @@ class View {
             {
                 $feed_array['threads'][$i]['title'] = 'r'.$list[$i]['new_rev'];
                 $feed_array['threads'][$i]['pubDate'] = $list[$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
                 $feed_array['threads'][$i]['dc:creator'] = htmlspecialchars($list[$i]['author']);
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($list[$i]['log']);
             }
@@ -109,7 +107,6 @@ class View {
             $temp = mb_substr($this->UrlPastSvn, 1);
             $mode = mb_substr($this->UrlPastSvn, 1, stripos($temp, '/'));
 
-            global $baseurl;
             switch ($mode)
             {
                 case 'diff':
@@ -123,7 +120,7 @@ class View {
 
                     $path = implode('/',$temp);
 
-                    $header = 'Location: '.$baseurl.mb_substr($this->UrlToSvn, 1, strlen($this->UrlToSvn)).'/diff/';
+                    $header = 'Location: '.CT_BASEURL.mb_substr($this->UrlToSvn, 1, strlen($this->UrlToSvn)).'/diff/';
 
                     if (!($_POST['old'] == '' || $_POST['old'] == 'PREV'))
                         $header .= $_POST['old'].'/';

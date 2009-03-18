@@ -65,16 +65,14 @@ class View {
 
             deleteCacheVersion('/jabber/fortunes', TRUE);
 
-            global $baseurl;
-            Header('Location: '.$baseurl.'jabber/fortunes/show/'.$this->page[4]);
+            Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.$this->page[4]);
         }
     }
 
     function showFeed()
     {
-        global $baseurl;
         $feed_array['title'] = i18n('Fortunes');
-        $feed_array['link'] = $baseurl.'jabber/fortunes';
+        $feed_array['link'] = CT_BASEURL.'jabber/fortunes';
         $feed_array['description'] = i18n('Latest fortunes.');
 
         $list = $this->fortunes->getLatestFortunes(0, 5);
@@ -94,8 +92,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = $list[1][$i]['id'];
                 $feed_array['threads'][$i]['pubDate'] = $list[1][$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'jabber/fortunes/show/'.$list[1][$i]['id'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'jabber/fortunes/show/'.$list[1][$i]['id'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'jabber/fortunes/show/'.$list[1][$i]['id'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'jabber/fortunes/show/'.$list[1][$i]['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
                 $feed_array['threads'][$i]['description'] = $this->fortunes->pretty_fortune($list[1][$i]['text']);
             }
@@ -125,8 +123,7 @@ class View {
 
                     deleteCacheVersion('/jabber/fortunes', TRUE);
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'jabber/fortunes');
+                    Header('Location: '.CT_BASEURL.'jabber/fortunes');
                 }
             }
 
@@ -169,8 +166,7 @@ class View {
 
                 deleteCacheVersion('/jabber/fortunes', TRUE);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'jabber/fortunes/show/'.$fortune_id);
+                Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.$fortune_id);
             }
         }
     }

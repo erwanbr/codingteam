@@ -142,8 +142,7 @@ class View {
                     break;
         
                 default:
-                    global $basedir;
-                    $content_dir = $basedir.'/public/upload/avatars/';
+                    $content_dir = CT_BASEDIR.'/public/upload/avatars/';
                     $tmp_file = $_FILES['userfile']['tmp_name'];
 
                     if(!is_uploaded_file($tmp_file))
@@ -193,8 +192,7 @@ class View {
                 {
                     // Log in and redirect
                     $this->ct_session->login($this->form_nickname, $this->form_password1, 0);
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'index');
+                    Header('Location: '.CT_BASEURL.'index');
                 }
             }
         }
@@ -202,7 +200,6 @@ class View {
 
     function showPage()
     {
-        global $basedir;
         $captcha = generateCaptcha();
 
         if (is_string($this->form_error))
@@ -282,7 +279,7 @@ class View {
             $this->maincontent .= '" />
                 <br /><br /><strong>'.i18n('Prefered language:').'</strong><br />
                 <select style="width:250px;" name="lang">';
-            require($basedir.'/inc/data/i18n.php');
+            require(CT_BASEDIR.'/inc/data/i18n.php');
             foreach ($this->langlist as $key => $value)
                 if ($value == $this->form_lang)
                     $this->maincontent .= '<option value="'.$value.'" selected="selected">'.$i18n[$value].'</option>';

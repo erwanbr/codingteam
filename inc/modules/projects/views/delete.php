@@ -89,8 +89,7 @@ class View {
                 $svnadmin = getClass('project.svnadmin', $this->dbname);
                 $svnadmin->deleteRepository();
 
-                global $basedir;
-                exec('rm -rf '.$basedir.'/public/upload/projects/'.$this->dbname);
+                exec('rm -rf '.CT_BASEDIR.'/public/upload/projects/'.$this->dbname);
 
                 deleteCacheVersion('/project/'.$this->dbname, TRUE);
 

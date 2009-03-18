@@ -184,12 +184,11 @@ class Paste {
         if ($this->loaded)
         {
             // Colorize the code
-            global $basedir;
-            require($basedir.'/inc/data/language.php');
+            require(CT_BASEDIR.'/inc/data/language.php');
             if(array_key_exists($this->language, $language))
             {
-                require($basedir.'/inc/libs/geshi.php');
-                if (file_exists($basedir.'/inc/libs/geshi/'.$this->language.'.php'))
+                require(CT_BASEDIR.'/inc/libs/geshi.php');
+                if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$this->language.'.php'))
                 {
                     $geshi = new GeSHi($this->source, $this->language);
                     $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);

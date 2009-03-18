@@ -52,8 +52,7 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-        require($basedir.'/inc/data/categories.php');
+        require(CT_BASEDIR.'/inc/data/categories.php');
 
         $page = getStaticPage($this->ct_db, 'default');
         $this->project = getClass('projects.projects', $this->ct_db);

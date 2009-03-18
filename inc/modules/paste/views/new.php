@@ -114,8 +114,7 @@ class View {
             if (!$this->form_error)
             {
                 // Colorize the code
-                global $basedir;
-                require($basedir.'/inc/data/language.php');
+                require(CT_BASEDIR.'/inc/data/language.php');
                 if(!array_key_exists($this->form_language, $language))
                     exit('Error.');
 
@@ -140,8 +139,7 @@ class View {
                 if ($pid != 0)
                     deleteCacheVersion('/paste/show/'.$pid);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'paste/show/'.$id);
+                Header('Location: '.CT_BASEURL.'paste/show/'.$id);
             }
         }
     }
@@ -151,7 +149,6 @@ class View {
         $this->maincontent .= '<h1 style="margin-bottom: 20px;">'.i18n('Notepad').'</h1>
         <h2>'.i18n('Add a new entrie').'</h2>';
 
-        global $basedir;
         $captcha = generateCaptcha();
 
         if (is_string($this->form_error))
@@ -255,7 +252,7 @@ class View {
         $this->maincontent .= '<strong>'.i18n('Language:').'</strong><br />
         <select name="language" style="width:205px;">';
     
-        require($basedir.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/language.php');
         foreach ($language as $key => $value)
             if ($key == 'text' AND empty($this->form_language) AND empty($pid_form_language))
                 $this->maincontent .= '<option value="'.$key.'" selected="selected">'.$value.'</option>';

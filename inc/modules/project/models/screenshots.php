@@ -40,8 +40,7 @@ class Screenshots {
         $req = $this->ct_db->select('projects_screenshots', array('projectid' => $projectid, 'id' => $id), 'image');
         if (count($req) == 1)
         {
-            global $basedir;
-            $file = $basedir.'/public/upload/projects/'.$dbname.'/'.$req[0]['image'];
+            $file = CT_BASEDIR.'/public/upload/projects/'.$dbname.'/'.$req[0]['image'];
             if (file_exists($file) && is_file($file))
                 unlink($file);
 

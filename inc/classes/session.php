@@ -88,8 +88,7 @@ class Session
             $this->unsetcookie('ctcookieautoc');
 
         // Go at the home page
-        global $baseurl;
-        Header('Location: '.$baseurl);
+        Header('Location: '.CT_BASEURL);
         exit();
     }
 

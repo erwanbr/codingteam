@@ -94,17 +94,13 @@ class Svnbrowser {
 
     function getRepositories()
     {
-        global $basedir;
-        global $svn_subdomain;
-        global $svn_location;
-
         $svnlist = array();
-        $dir = $basedir.'/public/svn/';
+        $dir = CT_BASEDIR.'/public/svn/';
         $svndir = opendir($dir);
 
         while ($repository = readdir($svndir))
             if ($repository != '.' && $repository != '..' && $repository != '.htaccess' && $repository != '.svn')
-                $svnlist[$repository] = $svn_subdomain.$svn_location.$repository;
+                $svnlist[$repository] = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$repository;
 
         return $svnlist;
     }
@@ -304,8 +300,7 @@ class Svnbrowser {
 
     function view($base, $rev, $svnUrl, $parents)
     {
-        global $basedir;
-        require($basedir.'/inc/libs/geshi.php');
+        require(CT_BASEDIR.'/inc/libs/geshi.php');
 
         $file = Subversion::viewfile($svnUrl.$this->GetFolders($base, $parents->page), $rev);
         $info = Subversion::info($svnUrl.$this->GetFolders($base, $parents->page), $rev);

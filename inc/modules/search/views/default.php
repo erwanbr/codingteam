@@ -230,9 +230,6 @@ class View {
 
     function showAPI()
     {
-        global $basedir;
-        global $baseurl;
-
         // Create the OpenForge document
         Header("Content-Type: application/xml; charset=utf-8");
         $xml = new DOMDocument('1.0', 'utf-8');
@@ -242,8 +239,8 @@ class View {
         // Append the forge info
         $forge = $openforge->appendChild($xml->createElement('forge'));
         $forge->appendChild($xml->createElement('name', 'CodingTeam'));
-        $forge->appendChild($xml->createElement('url', $baseurl));
-        $forge->appendChild($xml->createElement('version', file_get_contents($basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('url', CT_BASEURL));
+        $forge->appendChild($xml->createElement('version', file_get_contents(CT_BASEDIR.'/VERSION')));
         $forge->appendChild($xml->createElement('apiversion', '0.1'));
 
         // Append the results sended by the module
@@ -262,7 +259,7 @@ class View {
                 $usr->setAttribute('nickname', $user['nickname']);
                 $usr->setAttribute('firstname', $user['name']);
                 $usr->setAttribute('lastname', $user['surname']);
-                $usr->setAttribute('url', $baseurl.'users/show/'.$user['nickname']);
+                $usr->setAttribute('url', CT_BASEURL.'users/show/'.$user['nickname']);
 
                 $users->appendChild($usr);
             }
@@ -282,7 +279,7 @@ class View {
 
                 $prj->setAttribute('name', $project['dbname']);
                 $prj->setAttribute('title', $project['name']);
-                $prj->setAttribute('url', $baseurl.'project/'.$project['dbname']);
+                $prj->setAttribute('url', CT_BASEURL.'project/'.$project['dbname']);
 
                 $projects->appendChild($prj);
             }

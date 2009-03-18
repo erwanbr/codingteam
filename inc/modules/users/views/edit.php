@@ -97,8 +97,7 @@ class View {
             if (!in_array($_POST['avatar'], array('jabber', 'upload', 'no', 'nochange')))
                 exit('Error.');
 
-            global $basedir;
-            $content_dir = $basedir.'/public/upload/avatars/';
+            $content_dir = CT_BASEDIR.'/public/upload/avatars/';
     
             switch ($_POST['avatar'])
             {
@@ -161,15 +160,13 @@ class View {
 
                 deleteCacheVersion('/users/show/'.$this->nickname);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'users/show/'.$this->nickname);
+                Header('Location: '.CT_BASEURL.'users/show/'.$this->nickname);
             }
         }
     }
 
     function showPage()
     {
-        global $basedir;
         $captcha = generateCaptcha();
 
         if (is_string($this->form_error))
@@ -234,7 +231,7 @@ class View {
         elseif (!empty($this->form_lang))
             $lg = $this->form_lang;
 
-        require($basedir.'/inc/data/i18n.php');
+        require(CT_BASEDIR.'/inc/data/i18n.php');
         foreach ($this->langlist as $key => $value)
             if (mb_substr($value, 0, 2) == $lg)
                 $this->maincontent .= '<option value="'.$value.'" selected="selected">'.$i18n[$value].'</option>';

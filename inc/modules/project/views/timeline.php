@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -84,13 +83,11 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
-
         // Get a timeline
         $timeline = $this->project_timeline->getTimeline($this->id);
 
         $feed_array['title'] = i18n('%(name)s timeline', array('name' => $this->name));
-        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/timeline';
+        $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/timeline';
         $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
         $feed_array['threads'] = array();
 

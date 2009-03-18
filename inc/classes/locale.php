@@ -98,7 +98,9 @@ class Locale {
         {
             $supported_locales = file('/etc/locale.gen');
             foreach($supported_locales as $supported_locale)
-                if ($supported_locale[0] != '#' && mb_substr($supported_locale, 0, 17) == $locale.'.UTF-8 UTF-8')
+                if ($supported_locale[0] != '#' &&
+                    mb_substr($supported_locale, 0, 17) ==
+                    $locale.'.UTF-8 UTF-8')
                     return $locale.'.UTF-8';
         }
         // CodingTeam runs on a system that active all locales by default.

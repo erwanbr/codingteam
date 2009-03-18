@@ -36,9 +36,6 @@ class Timeline {
         else
             exit('Error.');
 
-        global $baseurl;
-        global $basedir;
-
         $timeline = array();
 
         $feeds = array('atom/project/'.$dbname.'/download' => 'download',
@@ -47,13 +44,13 @@ class Timeline {
                        'atom/project/'.$dbname.'/doc'      => 'doc'
                       );
 
-        if (is_dir($basedir.'/public/svn/'.$dbname))
+        if (is_dir(CT_BASEDIR.'/public/svn/'.$dbname))
             $feeds['atom/project/'.$dbname.'/browse'] = 'browse';
 
         // Fetch all feeds
         foreach ($feeds as $feed => $type)
         {
-            if ($file = simplexml_load_file($baseurl.$feed))
+            if ($file = simplexml_load_file(CT_BASEURL.$feed))
             {
                 foreach ($file->entry as $item)
                 {
@@ -178,7 +175,7 @@ class Timeline {
 
             array_push($timeline[$global_date[0]][1][$timestamp], array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
                                                                         'time'   => $global_date[1],
-                                                                        'link'   => $baseurl.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
+                                                                        'link'   => CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
                                                                         'author' => $author,
                                                                         'text'   => map_str($editlist, 50),
                                                                         'type'   => 'bugs'

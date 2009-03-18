@@ -44,9 +44,8 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
         $rss_array['title'] = i18n('Projects');
-        $rss_array['link'] = $baseurl.'projects';
+        $rss_array['link'] = CT_BASEURL.'projects';
         $rss_array['description'] = i18n('Latest projects registered.');
 
         $projects = getClass('projects.projects', $this->ct_db);
@@ -64,8 +63,8 @@ class View {
 
                 $rss_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['name']);
                 $rss_array['threads'][$i]['pubDate'] = $list[$i]['date'];
-                $rss_array['threads'][$i]['guid'] = $baseurl.'project/'.$list[$i]['dbname'];
-                $rss_array['threads'][$i]['link'] = $baseurl.'project/'.$list[$i]['dbname'];
+                $rss_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$list[$i]['dbname'];
+                $rss_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$list[$i]['dbname'];
                 $rss_array['threads'][$i]['dc:creator'] = $nick;
                 $rss_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
@@ -80,8 +79,7 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-        require_once($basedir.'/inc/data/categories.php');
+        require_once(CT_BASEDIR.'/inc/data/categories.php');
         $subcategories = $categories;
         $this->maincontent .= '<h1>'.i18n('Projects').'</h1>
         <h2>'.i18n('Categories').'</h2><ul>';
@@ -146,7 +144,7 @@ class View {
         
                 if ($logo == '!none!')
                     $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                elseif (file_exists($basedir.'/'.$file))
+                elseif (file_exists(CT_BASEDIR.'/'.$file))
                     $logourl = 'project/'.$dbname.'/upload/'.$logo;
                 else
                     $logourl = $logo;

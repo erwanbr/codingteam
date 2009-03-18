@@ -76,8 +76,7 @@ class View {
                     $this->paste->removePaste($_POST['delete-paste']);
                     deleteCacheVersion('/paste/show/'.$_POST['delete-paste']);
 
-                    global $baseurl;
-                    Header ('Location: '.$baseurl.'paste');
+                    Header ('Location: '.CT_BASEURL.'paste');
                     exit();
                 }
             }
@@ -170,8 +169,7 @@ class View {
             }
             $code .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
 
-            global $basedir;
-            require($basedir.'/inc/data/language.php');
+            require(CT_BASEDIR.'/inc/data/language.php');
             $this->maincontent .= $code;
         }
         else

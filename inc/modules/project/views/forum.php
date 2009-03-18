@@ -36,9 +36,8 @@ class View {
         
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -196,12 +195,10 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
-
         if (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s forum', array('name' => $this->name));
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/forum';
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/forum';
             $feed_array['description'] = i18n('Latest forum messages for %(name)s.', array('name' => $this->name));
 
             $messages_list = $this->project_forum->getLatestMessages($this->id);
@@ -220,8 +217,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($message['title']);
                 $feed_array['threads'][$i]['pubDate'] = $message['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/forum/show/'.$message['id'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/forum/show/'.$message['id'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$message['id'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$message['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nickname;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($message['text']);
 
@@ -276,8 +273,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->post_cat);
                     deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$post_id);
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$post_id);
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$post_id);
                     exit();
                 }
         }
@@ -339,8 +335,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/forum');
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$id);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$id);
             }
             elseif (!$this->form_error && $this->action == 'edit')
             {
@@ -356,8 +351,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$previous_cat);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
             }
         }
         elseif (count($_POST) >= 1 && $this->page[4] == 'answer')
@@ -434,8 +428,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->project_forum->getCategory());
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$id);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$id);
             }
             elseif (!$this->form_error && $this->action == 'edit')
             {
@@ -462,8 +455,7 @@ class View {
 
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$this->page[6]);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$this->page[6]);
             }
         }
     }

@@ -36,9 +36,8 @@ class View {
         
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -195,12 +194,10 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
-
         if (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
             $feed_array['title'] = i18n('%(name)s log', array('name' => $this->page_name));
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/doc/log/'.$this->page_name;
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/doc/log/'.$this->page_name;
             $feed_array['description'] = i18n('Revision history for %(name)s.', array('name' => $this->page_name));
 
             $log = $this->project_doc->getPageLog();
@@ -220,8 +217,8 @@ class View {
                                                                  'date' => i18nDate($log[$i]['datetime'], $this->lang)
                                                           ));
                 $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
                 $feed_array['threads'][$i]['dc:creator'] = $nickname;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($log[$i]['log']);
             }
@@ -231,7 +228,7 @@ class View {
         elseif (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s documentation', array('name' => $this->name));
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/doc/log/';
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/doc/log/';
             $feed_array['description'] = i18n('Recent modifications to the documentation of %(name)s.', array('name' => $this->name));
 
             $log = $this->project_doc->getLatest($this->id);
@@ -251,8 +248,8 @@ class View {
                                                                  'date' => i18nDate($log[$i]['datetime'], $this->lang)
                                                           ));
                 $feed_array['threads'][$i]['pubDate'] = $log[$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/doc/'.htmlspecialchars($log[$i]['link']).':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp');
                 $feed_array['threads'][$i]['dc:creator'] = $nickname;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($log[$i]['log']);
             }
@@ -347,8 +344,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/doc');
                     deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/doc/'.$this->page_name);
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/doc/'.$this->page_name);
                 }
             }
         }
@@ -522,8 +518,7 @@ class View {
             $second_date = $this->project_doc->getDatetime();
 
             // Request diff lib
-            global $basedir;
-            require($basedir.'/inc/libs/diff.class.php');
+            require(CT_BASEDIR.'/inc/libs/diff.class.php');
             $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
 
             $this->maincontent = '<h1>'.i18n('Documentation').'</h1>

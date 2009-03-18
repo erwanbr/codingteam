@@ -128,8 +128,7 @@ class View {
                     $user->setPassword(md5($password0));
                     
                     $this->ct_session->login($user->getNickname(), $password0, 0);
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'index');
+                    Header('Location: '.CT_BASEURL.'index');
                 }
                 else
                     $this->form_error = i18n('No user found with this key.');

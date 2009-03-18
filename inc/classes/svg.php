@@ -28,15 +28,13 @@
  * SVG class
  */
 class SVG {
-    private $database, $basedir, $baseurl, $page, $xmloutput;
+    private $database, $page, $xmloutput;
 
-    function __construct ($database, $basedir, $baseurl, $page)
+    function __construct ($database, $page)
     {
         // Initialization
         $this->database = $database;
-        $this->basedir = $basedir;
         $this->page = $page;
-        $this->baseurl = $baseurl;
 
         $drawsvgchart = getClass('drawsvgchart');
 
@@ -58,7 +56,8 @@ class SVG {
             // Bugs
             if ($page[4] == 'bugs')
             {
-                $project_versions = getClass('project.versions', $this->database);
+                $project_versions = getClass('project.versions',
+                                             $this->database);
                 $project_bugs = getClass('project.bugs', $this->database);
 
                 $versions = $project_versions->getVersions($this->id);
@@ -70,12 +69,19 @@ class SVG {
                     $version = $version['version'];
                     $bugs = $project_bugs->countReports($this->id, $version);
 
-                    $buga = $project_bugs->countReportsByStatus($this->id, 'unconfirmed', $version);
-                    $bugb = $project_bugs->countReportsByStatus($this->id, 'confirmed', $version);
-                    $bugc = $project_bugs->countReportsByStatus($this->id, 'working', $version);
-                    $bugd = $project_bugs->countReportsByStatus($this->id, 'needinformations', $version);
-                    $buge = $project_bugs->countReportsByStatus($this->id, 'needcontributors', $version);
-                    $bugf = $project_bugs->countReportsByStatus($this->id, 'needtests', $version);
+                    $buga = $project_bugs->countReportsByStatus(
+                                     $this->id, 'unconfirmed', $version);
+                    $bugb = $project_bugs->countReportsByStatus(
+                                     $this->id, 'confirmed', $version);
+                    $bugc = $project_bugs->countReportsByStatus(
+                                     $this->id, 'working', $version);
+                    $bugd = $project_bugs->countReportsByStatus(
+                                     $this->id, 'needinformations', $version);
+                    $buge = $project_bugs->countReportsByStatus(
+                                     $this->id, 'needcontributors', $version);
+                    $bugf = $project_bugs->countReportsByStatus(
+                                     $this->id, 'needtests', $version);
+
                     $bugs_open = $buga + $bugb + $bugc + $bugd + $buge + $bugf;
 
                     $bugs_array[0][$version] = $bugs;
@@ -84,8 +90,13 @@ class SVG {
 
                 $legend = array(array('#5276A9', 'reported bugs'),
                                 array('#CD3333', 'open bugs'));
-                $link = $this->baseurl.'project/'.htmlspecialchars($this->dbname).'/bugs/version/{data}/forceclosed';
-                $svgchart = $drawsvgchart->createChart($bugs_array, $legend, $link);
+
+                $link = CT_BASEURL.'project/'.
+                        htmlspecialchars($this->dbname).
+                        '/bugs/version/{data}/forceclosed';
+
+                $svgchart = $drawsvgchart->createChart($bugs_array, $legend,
+                                                       $link);
 
                 if (!$drawsvgchart->has_errors())
                 {
@@ -101,8 +112,9 @@ class SVG {
                 $datas = $commits->getProjectContributors($this->id);
 
                 $legend = array('#5276A9', 'commits');
-                $link = $this->baseurl.'users/show/{data}';
-                $svgchart = $drawsvgchart->createChart($datas, array($legend), $link);
+                $link = CT_BASEURL.'users/show/{data}';
+                $svgchart = $drawsvgchart->createChart($datas, array($legend),
+                                                       $link);
 
                 if (!$drawsvgchart->has_errors())
                 {
@@ -119,7 +131,8 @@ class SVG {
 
                 $legend = array('#CD3333', 'commits');
                 $link = FALSE;
-                $svgchart = $drawsvgchart->createChart($datas, array($legend), $link, TRUE);
+                $svgchart = $drawsvgchart->createChart($datas, array($legend),
+                                                       $link, TRUE);
 
                 if (!$drawsvgchart->has_errors())
                 {

@@ -19,14 +19,13 @@
 # ***** END LICENSE BLOCK *****
 
 class head_member {
-    private $ct_session, $ct_db, $page, $url;
+    private $ct_session, $ct_db, $page;
 
-    function __construct($ct_session, $ct_db, $page, $url)
+    function __construct($ct_session, $ct_db, $page)
     {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->page = $page;
-        $this->url = $url;
         
         $this->config = getClass('config', $this->ct_db);
     }
@@ -35,7 +34,8 @@ class head_member {
     {
         if (isset($_POST['nickname']) && isset($_POST['password']))
         {
-            if (!is_scalar($_POST['nickname']) && !is_scalar($_POST['password']))
+            if (!is_scalar($_POST['nickname']) &&
+                !is_scalar($_POST['password']))
                 exit('Error.');
         
             if (!$this->ct_session->isLogged())
@@ -61,10 +61,15 @@ class head_member {
             '.i18n('You are not logged in.').'<br />
             <a href="users/register">'.i18n('Register').'</a> -
             <a href="users/password">'.i18n('Password remember').'</a><br />
-            <input type="text" size="15" maxlength="255" name="nickname" tabindex="1" />
-            &nbsp;&nbsp;<label><input type="checkbox" name="auto" checked="checked" tabindex="3" />'.i18n('Automatic').'</label><br />
-            <input type="password" size="15" maxlength="255" name="password" tabindex="2" />
-            &nbsp;&nbsp;<input class="submit" type="submit" value="'.i18n('Log in').'" />
+            <input type="text" size="15" maxlength="255" name="nickname" '.
+            'tabindex="1" />
+            &nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
+            'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>
+            <br />
+            <input type="password" size="15" maxlength="255" name="password" '.
+            'tabindex="2" />
+            &nbsp;&nbsp;<input class="submit" type="submit" value="'.
+            i18n('Log in').'" />
             </p>
             </form>';
         else
@@ -74,24 +79,25 @@ class head_member {
             $avatar = htmlspecialchars($user->getAvatar());
             $jid = md5(htmlspecialchars($user->getJid()));
 
-            global $basedir;
-            global $baseurl;
-            $omnipresence_url = $this->config->get('jabber', 'omnipresence-url');
+            $omnipresence = $this->config->get('jabber', 'omnipresence-url');
             
             $file = 'public/upload/avatars/'.$nickname;
-            $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
+            $none = 'public/images/icons/stock/generic/stock_person_big.png';
         
             if ($avatar == '!jabber!')
-                $logourl = $omnipresence_url.'avatar.php?hash='.$jid.'&amp;default='.$baseurl.$baseavatar;
+                $logourl = $omnipresence.'avatar.php?hash='.$jid.
+                           '&amp;default='.CT_BASEURL.$none;
             elseif ($avatar == '!no!')
-                $logourl = $baseavatar;
-            elseif (file_exists($basedir.'/'.$file))
+                $logourl = $none;
+            elseif (file_exists(CT_BASEDIR.'/'.$file))
                 $logourl = 'users/avatar/'.$nickname;
 
             echo '<img src="'.$logourl.'" alt="avatar" />
-            <a href="users/show/'.$nickname.'"><strong>'.map_str($nickname, 16).'</strong></a><br />
+            <a href="users/show/'.$nickname.'"><strong>'.
+            map_str($nickname, 16).'</strong></a><br />
             <ul>
-                <li><a href="users/edit/'.$nickname.'">'.i18n('Edit profile').'</a></li>
+                <li><a href="users/edit/'.$nickname.'">'.i18n('Edit profile').
+                '</a></li>
                 <li><a href="users/logout">'.i18n('Log out').'</a></li>
             </ul>';
         }

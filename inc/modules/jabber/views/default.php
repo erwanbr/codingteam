@@ -64,10 +64,7 @@ class View {
         }
 
         if (!in_array($orderby, array('jid', 'desc', 'nbuser')))
-        {
-            global $baseurl;
-            Header('Location: '.$baseurl.'jabber/default/nbuser:desc');
-        }
+            Header('Location: '.CT_BASEURL.'jabber/default/nbuser:desc');
 
         if (!in_array($rule, array('desc', 'asc')))
             exit('Error.');
@@ -198,8 +195,7 @@ class View {
 
             $this->maincontent .= '<td class="center '.$color.'"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
-            global $basedir;
-            if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
+            if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
                 $this->maincontent .= '<td class="center '.$color.'"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
             else
                 $this->maincontent .= '<td class="center '.$color.'">&nbsp;</td>';

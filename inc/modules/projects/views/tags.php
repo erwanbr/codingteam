@@ -233,14 +233,13 @@ class View {
                                               'stable' => i18n('Stable'),
                                               'abandonned' => i18n('Abandonned')
                                              );
-    
-                    global $basedir;
-                    require($basedir.'/inc/data/categories.php');
+
+                    require(CT_BASEDIR.'/inc/data/categories.php');
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
             
                     if ($logo == '!none!')
                         $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                    elseif (file_exists($basedir.'/'.$file))
+                    elseif (file_exists(CT_BASEDIR.'/'.$file))
                         $logourl = 'project/'.$dbname.'/upload/'.$logo;
                     else
                         $logourl = $logo;

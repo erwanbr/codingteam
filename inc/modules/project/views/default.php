@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -86,11 +85,10 @@ class View {
         $this->project_versions = getClass('project.versions', $this->ct_db);
 
         // Load global datas
-        global $basedir;
-        require($basedir.'/inc/data/language.php');
-        require($basedir.'/inc/data/i18n.php');
-        require($basedir.'/inc/data/categories.php');
-        require($basedir.'/inc/data/licenses.php');
+        require(CT_BASEDIR.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/i18n.php');
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        require(CT_BASEDIR.'/inc/data/licenses.php');
         $this->datas_language = $language;
         $this->datas_i18n = $i18n;
         $this->datas_category = $categories;
@@ -116,9 +114,6 @@ class View {
 
     function showAPI()
     {
-        global $basedir;
-        global $baseurl;
-
         $available_status = array('planned' => i18n('Planned'),
                                   'development' => i18n('Development'),
                                   'testing' => i18n('Testing'),
@@ -160,8 +155,8 @@ class View {
         // Append the forge info
         $forge = $openforge->appendChild($xml->createElement('forge'));
         $forge->appendChild($xml->createElement('name', 'CodingTeam'));
-        $forge->appendChild($xml->createElement('url', $baseurl));
-        $forge->appendChild($xml->createElement('version', file_get_contents($basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('url', CT_BASEURL));
+        $forge->appendChild($xml->createElement('version', file_get_contents(CT_BASEDIR.'/VERSION')));
         $forge->appendChild($xml->createElement('apiversion', '0.1'));
 
         // Append the results sended by the module
@@ -221,9 +216,9 @@ class View {
 
 
         $urls = $xml->createElement('url');
-        $urls->appendChild($xml->createElement('home', $baseurl.'project/'.$this->dbname));
-        $urls->appendChild($xml->createElement('download', $baseurl.'project/'.$this->dbname.'/download'));
-        $urls->appendChild($xml->createElement('screenshot', $baseurl.'project/'.$this->dbname.'/screenshots'));
+        $urls->appendChild($xml->createElement('home', CT_BASEURL.'project/'.$this->dbname));
+        $urls->appendChild($xml->createElement('download', CT_BASEURL.'project/'.$this->dbname.'/download'));
+        $urls->appendChild($xml->createElement('screenshot', CT_BASEURL.'project/'.$this->dbname.'/screenshots'));
         $project->appendChild($urls);
 
 
@@ -347,12 +342,11 @@ class View {
 
     function showPage()
     {
-        global $basedir;
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')
             $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-        elseif (file_exists($basedir.'/'.$file))
+        elseif (file_exists(CT_BASEDIR.'/'.$file))
             $logourl = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
             $logourl = $this->logo;

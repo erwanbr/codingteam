@@ -53,9 +53,6 @@ class View {
         $classprj = getClass('projects.projects', $this->ct_db);
         $user_obj = getUser($this->nickname, $this->ct_db, 'nickname');
 
-        global $basedir;
-        global $baseurl;
-
         // Create the OpenForge document
         Header("Content-Type: application/xml; charset=utf-8");
         $xml = new DOMDocument('1.0', 'utf-8');
@@ -65,8 +62,8 @@ class View {
         // Append the forge info
         $forge = $openforge->appendChild($xml->createElement('forge'));
         $forge->appendChild($xml->createElement('name', 'CodingTeam'));
-        $forge->appendChild($xml->createElement('url', $baseurl));
-        $forge->appendChild($xml->createElement('version', file_get_contents($basedir.'/VERSION')));
+        $forge->appendChild($xml->createElement('url', CT_BASEURL));
+        $forge->appendChild($xml->createElement('version', file_get_contents(CT_BASEDIR.'/VERSION')));
         $forge->appendChild($xml->createElement('apiversion', '0.1'));
 
         // Append the results sended by the module
@@ -104,8 +101,7 @@ class View {
 
     function showPage()
     {
-        global $basedir;
-        require_once($basedir.'/inc/data/categories.php');
+        require_once(CT_BASEDIR.'/inc/data/categories.php');
         $user = getUser($this->nickname, $this->ct_db, 'nickname');
         if ($user)
         {
@@ -171,7 +167,7 @@ class View {
         
                                 if ($logo == '!none!')
                                     $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                                elseif (file_exists($basedir.'/'.$file))
+                                elseif (file_exists(CT_BASEDIR.'/'.$file))
                                     $logourl = 'project/'.$dbname.'/upload/'.$logo;
                                 else
                                     $logourl = $logo;

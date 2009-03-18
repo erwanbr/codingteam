@@ -29,10 +29,12 @@
  * DrawSVGChart class
  */
 class DrawSVGChart {
-    private $datas, $legend, $link, $xml_object, $svg, $xml_elements, $evolution;
+    private $datas, $legend, $link, $xml_object, $svg,
+            $xml_elements, $evolution;
     public $has_errors;
 
-    function createChart($datas=array(), $legend=array(), $link, $evolution=FALSE)
+    function createChart($datas=array(), $legend=array(), $link,
+                         $evolution=FALSE)
     {
         $this->has_errors = FALSE;
 
@@ -84,13 +86,11 @@ class DrawSVGChart {
         if ($this->has_errors)
             return TRUE;
 
-        global $baseurl;
-
         $this->xml_object = new DOMDocument('1.0', 'utf-8');
 
         // Add the stylesheet
         $style = $this->xml_object->createProcessingInstruction("xml-stylesheet",
-                                                                "type='text/css' href='".$baseurl."inc/templates/svg-graphics.css'");
+                 "type='text/css' href='".CT_BASEURL."inc/templates/svg-graphics.css'");
         $this->xml_object->appendChild($style);
 
         // Create the root SVG element

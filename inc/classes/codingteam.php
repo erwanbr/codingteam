@@ -37,36 +37,29 @@ require(dirname(__FILE__).'/../globalFunctions.php');
  */
 class CodingTeam
 {
-    protected $db_type, $db_path, $db_hostname, $db_database, $db_username,
-              $db_password, $svn_subdomain, $svn_location, $start_time;
-    public $basedir, $ct_get_uri, $baseurl;
 
     function __construct($basedir, $start_time)
     {
+        // Store $basedir in a constant
+        define('CT_BASEDIR', $basedir);
+
         // Check if the configuration file exist
-        if (!file_exists($basedir.'/inc/codingteam.cfg'))
+        if (!file_exists(CT_BASEDIR.'/inc/codingteam.cfg'))
             die ('There are no configuration file. CodingTeam cannot start.');
 
         // Check if the configuration file is well formed
         $xml = new DomDocument();
-        $xml->load($basedir.'/inc/codingteam.cfg');
-        if (!$xml->schemaValidate($basedir.'/inc/codingteam-conf.xsd'))
-            die ('The configuration file is not well formed. CodingTeam cannot start.');
+        $xml->load(CT_BASEDIR.'/inc/codingteam.cfg');
+        if (!$xml->schemaValidate(CT_BASEDIR.'/inc/codingteam-conf.xsd'))
+            die ('The configuration file is not well formed. '.
+                 'CodingTeam cannot start.');
 
         // Import configuration
-        $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
-        $this->db_type = $xml->db->type;
-        $this->db_hostname = $xml->db->hostname;
-        $this->db_database = $xml->db->database;
-        $this->db_username = $xml->db->username;
-        $this->db_password = $xml->db->password;
-        $this->svn_subdomain = $xml->svn->subdomain;
-        $this->svn_location = $xml->svn->location;
+        $xml = simplexml_load_file(CT_BASEDIR.'/inc/codingteam.cfg');
 
-        global $svn_subdomain;
-        global $svn_location;
-        $svn_subdomain = $this->svn_subdomain;
-        $svn_location = $this->svn_location;
+        // Define constants for Subversion
+        define('CT_SVN_SUBDOMAIN', $xml->svn->subdomain);
+        define('CT_SVN_LOCATION', $xml->svn->location);
 
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
@@ -75,12 +68,11 @@ class CodingTeam
             $url_prefix = 'http';
 
         // Set the base URL of CodingTeam
-        global $baseurl;
-        $baseurl = $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/';
+        define('CT_BASEURL', $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/');
 
         // Request URI datas
-        $this->ct_get_uri = $_SERVER['REQUEST_URI'];
-        $pagetag = explode('/', $this->ct_get_uri);
+        $ct_get_uri = $_SERVER['REQUEST_URI'];
+        $pagetag = explode('/', $ct_get_uri);
 
         // Remove empty data
         foreach ($pagetag as $key => $value)
@@ -91,13 +83,13 @@ class CodingTeam
         if (count($pagetag) == 0)
         {
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'index');
+            Header ('Location: '.CT_BASEURL.'index');
             exit();
         }
  
         // List all available language
         $langlist = array();
-        $langdir = opendir($basedir.'/i18n/');
+        $langdir = opendir(CT_BASEDIR.'/i18n/');
         while ($cdl = readdir($langdir))
             if (mb_substr($cdl, 0, 1) != '.')
                 array_push($langlist, $cdl);
@@ -140,14 +132,14 @@ class CodingTeam
         setlocale(LC_ALL, $visitor_locale);
 
         // Start Gettext support
-        bindtextdomain('codingteam', $basedir.'/i18n');
+        bindtextdomain('codingteam', CT_BASEDIR.'/i18n');
         textdomain('codingteam');
         bind_textdomain_codeset('codingteam', 'UTF-8');
 
         // Error class
-        require ($basedir.'/inc/classes/error.php');
+        require (CT_BASEDIR.'/inc/classes/error.php');
         global $error;
-        $error = new ErrorHandler($lang, $baseurl, $basedir);
+        $error = new ErrorHandler($lang);
 
         // Handler function
         function ecatch ($errno, $errstr, $errfile, $errline, $errcontext)
@@ -156,7 +148,8 @@ class CodingTeam
 
             // Handle all errors but E_NOTICE and E_USER_NOTICE
             if ($errno != 8 && $errno != 1024)
-                $error->displayError(array($errno, $errstr, $errfile, $errline, $errcontext), 3);
+                $error->displayError(array($errno, $errstr, $errfile,
+                                           $errline, $errcontext), 3);
 
             return $errno;
         }
@@ -165,15 +158,17 @@ class CodingTeam
         set_error_handler('ecatch', E_ALL);
 
         // Class: Database layer
-        require($basedir.'/inc/classes/db.php');
-        $ct_db = new Database($this->db_type, $this->db_hostname, $this->db_database, $this->db_username,
-                              $this->db_password, $error);
+        require(CT_BASEDIR.'/inc/classes/db.php');
+        $ct_db = new Database($xml->db->type, $xml->db->hostname,
+                              $xml->db->database, $xml->db->username,
+                              $xml->db->password, $error);
 
         // Class: Session
-        require($basedir.'/inc/classes/session.php');
+        require(CT_BASEDIR.'/inc/classes/session.php');
         $ct_session = new Session($ct_db, $error);
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
+        // Get the SESSION.lang if the user force a lang
         if (!empty($_SESSION['lang']))
             if (in_array($_SESSION['lang'], $langlist))
                 $lang = $_SESSION['lang'];
@@ -199,9 +194,10 @@ class CodingTeam
         array_push($langlist, 'en');
 
         // Class: Template
-        require($basedir.'/inc/classes/template.php');
-        $ct_view = new Template($basedir.'/inc/templates/main.tpl', $this->ct_get_uri, $ct_session, $ct_db, $basedir,
-                                $baseurl, $langlist, $visitor_locale, $error, $start_time);
+        require(CT_BASEDIR.'/inc/classes/template.php');
+        $ct_view = new Template(CT_BASEDIR.'/inc/templates/main.tpl',
+                                $ct_get_uri, $ct_session, $ct_db, $langlist,
+                                $visitor_locale, $error, $start_time);
     }
 }
 ?>

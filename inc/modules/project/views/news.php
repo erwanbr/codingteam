@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -151,9 +150,8 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
         $feed_array['title'] = i18n('%(name)s news', array('name' => $this->name));
-        $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/news';
+        $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/news';
         $feed_array['description'] = i18n('Latest news for %(name)s.', array('name' => $this->name));
 
         $list = $this->project_news->getNews($this->id, 'LIMIT 10');
@@ -162,8 +160,7 @@ class View {
         {
             for ($i=0; $i<count($list[1]); $i++)
             {
-                global $basedir;
-                require_once($basedir.'/inc/classes/textview.php');    
+                require_once(CT_BASEDIR.'/inc/classes/textview.php');    
                 $textview = new Textview();
                 $text = $textview->prepare($list[1][$i]['text']);
 
@@ -171,8 +168,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($list[1][$i]['title']);
                 $feed_array['threads'][$i]['pubDate'] = $list[1][$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/news/show/'.$list[1][$i]['id'].'-'.htmlspecialchars($list[1][$i]['link']);
                 $feed_array['threads'][$i]['dc:creator'] = htmlspecialchars($user->getNickname());
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($text);
             }
@@ -191,8 +188,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
                 }
 
-            global $baseurl;
-            Header('Location: '.$baseurl.'project/'.$this->dbname.'/news');
+            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news');
         }
         if (count($_POST) >= 2)
         {
@@ -250,9 +246,8 @@ class View {
                         deleteCacheVersion('/index');
                         deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
                         deleteCacheVersion('/project/'.$this->dbname.'/timeline');
-    
-                        global $baseurl;
-                        Header('Location: '.$baseurl.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
+
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
                     }
                 }
                 else
@@ -273,8 +268,7 @@ class View {
 
                 if (!empty($this->page[4]) && $this->page[4] == 'add' || $this->page[4] == 'edit')
                 {
-                    global $basedir;
-                    require_once($basedir.'/inc/classes/textview.php');    
+                    require_once(CT_BASEDIR.'/inc/classes/textview.php');    
                     $textview = new TextView();
 
                     if ($this->page[4] == 'edit')
@@ -339,8 +333,7 @@ class View {
             $this->maincontent .= '<div class="project-news-sum"><h2>'.$this->news_title.'</h2>
             <div class="content">';
 
-            global $basedir;
-            require_once($basedir.'/inc/classes/textview.php');    
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');    
             $textview = new Textview();
 
             $user = getUser($this->news_authorid, $this->ct_db);
@@ -388,8 +381,7 @@ class View {
                 $this->maincontent .= '<div class="project-news-sum">
                 <h2><a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.htmlspecialchars($news_list[1][$i]['title']).'</a></h2>';
 
-                global $basedir;
-                require_once($basedir.'/inc/classes/textview.php');    
+                require_once(CT_BASEDIR.'/inc/classes/textview.php');    
                 $textview = new Textview();
 
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);

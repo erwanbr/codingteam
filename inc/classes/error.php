@@ -31,13 +31,11 @@
  */
 class ErrorHandler
 {
-    public $lang, $baseurl, $basedir;
+    public $lang;
 
-    function __construct ($lang, $baseurl, $basedir)
+    function __construct ($lang)
     {
         $this->lang = $lang;
-        $this->baseurl = $baseurl;
-        $this->basedir = $basedir;
     }
 
 
@@ -54,26 +52,34 @@ class ErrorHandler
      */
     function displayError ($error, $status, $http='')
     {
-        // In this file, if an external server (for OpenForge extern search) is not
-        // online, we get an ugly warning, just ignore it (that's not so bad, that's
-        // just a work-around: WARNING shouldn't be blocking, but our class make them so).
-        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/modules/search/views/default.php')
+        /* In this file, if an external server (for OpenForge extern search)
+         * is not online, we get an ugly warning, just ignore it (that's not
+         * so bad, that's just a work-around: WARNING shouldn't be blocking,
+         * but our class make them so).
+         */
+        if ($error[0] == 2 && $error[2] == CT_BASEDIR.
+            '/inc/modules/search/views/default.php')
             return FALSE;
 
         // Same work to prevent ugly errors when subversion isn't callable
-        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/subversion.php' &&
-            mb_substr($error[1], 0, 125) == "SimpleXMLElement::__construct() [<a href='http://www.php.net/simplexmlelement.--construct'>simplexmlelement.--construct</a>]:")
+        if ($error[0] == 2 && $error[2] == CT_BASEDIR.
+            '/inc/classes/subversion.php' && mb_substr($error[1], 0, 125) ==
+            "SimpleXMLElement::__construct() [<a href='http://www.php.net/".
+            "simplexmlelement.--construct'>simplexmlelement.--construct</a>]:")
             return FALSE;
 
-        // Always, same work to prevent ugly errors when documenters are bad guys
-        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/textview.php')
+        // Same work to prevent ugly errors when documenters are bad boys
+        if ($error[0] == 2 && $error[2] == CT_BASEDIR.
+            '/inc/classes/textview.php')
             return FALSE;
 
-        // I don't understand PDO. Sometimes it works, sometimes not. Without any good reason.
-        // But I don't want to annoy end-users with that. And I'm investigating this bug. But I
-        // just don't find another way to "fix" that. It's ugly, yes. You can slap me for that.
-        // Oh, slap me more! I like that!
-        if ($error[0] == 2 && $error[2] == $this->basedir.'/inc/classes/db.php')
+        /* I don't understand PDO. Sometimes it works, sometimes not. Without
+         * any good reason. But I don't want to annoy end-users with that.
+         * And I'm investigating this bug. But I just don't find another way
+         * to "fix" that. It's ugly, yes. You can slap me for that.
+         * Oh, slap me more! I like that!
+         */
+        if ($error[0] == 2 && $error[2] == CT_BASEDIR.'/inc/classes/db.php')
             return FALSE;
 
         if (!empty($http))
@@ -115,7 +121,7 @@ class ErrorHandler
 
         // Globals
         $temp['tpl:lang'] = $this->lang;
-        $temp['tpl:baseurl'] = $this->baseurl;
+        $temp['tpl:baseurl'] = CT_BASEURL;
         $temp['tpl:cssdir'] = 'inc/templates/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
         $temp['erstat'] = $status;
@@ -143,16 +149,19 @@ class ErrorHandler
                 default:
                     $errmsg = 'E_UNKNOWN';
             }
-        
-            $temp['error'] = i18n('An error occured.').'<br />'.$error[1].' ('.$error[0].' - '.$errmsg.')<br />'.i18n('In: %(file)s at line %(line)d', array('file' => $error[2],
-                                                                                                                                                             'line' => $error[3]
-                                                                                                                                                            ));
+
+            $temp['error'] = i18n('An error occured.').'<br />'.$error[1].
+                             ' ('.$error[0].' - '.$errmsg.')<br />'.
+                             i18n('In: %(file)s at line %(line)d',
+                                  array('file' => $error[2],
+                                        'line' => $error[3]));
         }
         else
             $temp['error'] = $error;
 
         if ($status == 0)
-            $temp['text'] = '<a href="'.$baseurl.'">'.i18n('Go to the index').'</a>';
+            $temp['text'] = '<a href="'.CT_BASEURL.'">'.i18n('Go to the index').
+                            '</a>';
         else
         {
             ob_start();
@@ -165,7 +174,7 @@ class ErrorHandler
                              <tr><td class="background_table_second">'.i18n('Affects:').'</td>
                                  <td class="background_table_second"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td></tr>
                              <tr><td class="background_table_first">'.i18n('CodingTeam version:').'</td>
-                                 <td class="background_table_first"><strong>'.file_get_contents($this->basedir.'/VERSION').'</strong></td></tr>
+                                 <td class="background_table_first"><strong>'.file_get_contents(CT_BASEDIR.'/VERSION').'</strong></td></tr>
                              <tr><td class="background_table_second" style="width: 150px;">'.i18n('Server identification:').'</td>
                                  <td class="background_table_second">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td></tr>
                              <tr><td class="background_table_first">'.i18n('Date/time:').'</td>

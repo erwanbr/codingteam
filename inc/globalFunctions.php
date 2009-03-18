@@ -104,7 +104,8 @@ function generateCaptcha()
 function generateUniqueID($ascii=TRUE)
 {
     if ($ascii)
-        $hash_str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+        $hash_str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTU".
+                    "VWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
     else
         $hash_str = 'abcdefghijkmnopqrstuvwxyz023456789';
 
@@ -159,15 +160,14 @@ function getURLbyTags($tag=FALSE)
  */
 function getUser($id, $db, $loadby=FALSE)
 {
-    global $basedir;
-    require_once($basedir.'/inc/classes/user.php');    
+    require_once(CT_BASEDIR.'/inc/classes/user.php');    
     $user = new User($db);
 
     if (!$loadby)
         $ldu = $user->load($id, 'id');
     else
         $ldu = $user->load($id, $loadby);
-    
+
     if ($ldu)
         return $user;
     else
@@ -195,11 +195,9 @@ function getClass($class, $arg=FALSE)
     else
         $base = TRUE;
 
-    global $basedir;
-
     // This class is from the core of CodingTeam
     if ($base)
-        $file = $basedir.'/inc/classes/'.$class.'.php';
+        $file = CT_BASEDIR.'/inc/classes/'.$class.'.php';
 
     // This class is a model of a module
     else
@@ -207,7 +205,7 @@ function getClass($class, $arg=FALSE)
         $grep = explode('.', $class);
         $module = $grep[0];
         $class = $grep[1];
-        $file = $basedir.'/inc/modules/'.$module.'/models/'.$class.'.php';
+        $file = CT_BASEDIR.'/inc/modules/'.$module.'/models/'.$class.'.php';
     }
 
     if (!file_exists($file))
@@ -217,10 +215,12 @@ function getClass($class, $arg=FALSE)
         require_once($file);
         $classname = ucfirst($class);
         if ($arg)
+            // Create a new instance with args
             $object = new $classname($arg);
         else
+            // Create a new instance
             $object = new $classname();
-        
+
         return $object;
     }
 }
@@ -247,13 +247,14 @@ function getStaticPage($db, $page)
     {
         $textview = getClass('textview');
 
-        return array( 'title' => htmlspecialchars($txtval['title']),
-                      'text' => $textview->prepare($txtval['text'], $txtval['allow_nl2br']),
-                      'date' => $txtval['date'],
-                      'author' => $txtval['author']
+        return array('title' => htmlspecialchars($txtval['title']),
+                     'text' => $textview->prepare($txtval['text'],
+                                                  $txtval['allow_nl2br']),
+                     'date' => $txtval['date'],
+                     'author' => $txtval['author']
                     );
     }
-    
+
     return FALSE;
 }
 
@@ -320,7 +321,8 @@ function convertDate($date, $in, $out)
             $_val = explode(' ', $date);
             $_date = explode('-', $_val[0]);
             $_time = explode(':', $_val[1]);
-            return mktime($_time[0], $_time[1], $_time[2], $_date[1], $_date[2], $_date[0]);
+            return mktime($_time[0], $_time[1], $_time[2],
+                          $_date[1], $_date[2], $_date[0]);
         }
     }
     // Input date is a timestamp
@@ -331,7 +333,8 @@ function convertDate($date, $in, $out)
         {
             $date_ = date('Y-m-d\TH:i:s', $date);
             $matches = array();
-            if (preg_match('/^([\-+])(\d{2})(\d{2})$/', date('O', $date), $matches))
+            if (preg_match('/^([\-+])(\d{2})(\d{2})$/', date('O', $date),
+                $matches))
                 $date_ .= $matches[1].$matches[2].':'.$matches[3];
             else
                 $date_ .= 'Z';
@@ -357,7 +360,7 @@ function convertDate($date, $in, $out)
 function map_str($str, $char)
 {
     if (mb_strlen($str) > $char)
-        return mb_substr($str, 0, $char).'...';
+        return mb_substr($str, 0, $char).'…';
     else
         return mb_substr($str, 0, $char);
 }
@@ -510,10 +513,8 @@ function is_affiliation($user_id, $project_id, $db)
  */
 function deleteCacheVersion($pagetag, $recursive=FALSE)
 {
-    global $basedir;
-
     // Delete cached page for all available langs
-    $langdir = opendir($basedir.'/i18n/');
+    $langdir = opendir(CT_BASEDIR.'/i18n/');
     while ($lang = readdir($langdir))
         if ($lang != '..' && $lang != '.svn')
         {
@@ -523,7 +524,8 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
             // Delete cached page for all type (xhtml, rss and atom)
             foreach (array('xhtml', 'rss', 'atom') as $type)
             {
-                $file = $basedir.'/public/cache/'.$type.'/'.$lang.str_replace('/', '-', $pagetag);
+                $file = CT_BASEDIR.'/public/cache/'.$type.'/'.
+                        $lang.str_replace('/', '-', $pagetag);
                 if (is_file($file))
                     unlink($file);
 
@@ -534,14 +536,16 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
                 if ($recursive)
                 {
                     // Delete cached page that name starts with pagetag
-                    $recdir = opendir($basedir.'/public/cache/'.$type);
+                    $recdir = opendir(CT_BASEDIR.'/public/cache/'.$type);
                     while ($rec = readdir($recdir))
                         if (mb_substr($rec, 0, 1) != '.')
                         {
                             $strduo = $lang.str_replace('/', '-', $pagetag);
-                            if (mb_substr($rec, 0, mb_strlen($strduo)) == $strduo && $rec != $strduo)
+                            $sub = mb_substr($rec, 0, mb_strlen($strduo));
+                            if ($sub == $strduo && $rec != $strduo)
                             {
-                                unlink($basedir.'/public/cache/'.$type.'/'.$rec);
+                                unlink(CT_BASEDIR.'/public/cache/'.
+                                       $type.'/'.$rec);
                             }
                         }
                 }
@@ -592,7 +596,7 @@ function cryptmail($mail)
 /**
  * Show user infos
  *
- * Show the nickname and the avatar of an user and can show a contact toolbar too. 
+ * Show the nickname and the avatar of an user and show a contact toolbar too. 
  *
  * @param $unregistered_nick
  *   The nickname of the user if not registered.
@@ -609,7 +613,8 @@ function cryptmail($mail)
  * @return
  *   A piece of XHTML code that presents an user.
  */
-function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $toolbar=TRUE, $details=FALSE)
+function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang,
+                         $toolbar=TRUE, $details=FALSE)
 {
     $return = '';
     $config = getClass('config', $ct_db);
@@ -622,8 +627,15 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         $length = 32;
 
     if (!empty($unregistered_nick))
-        $return .= '<img src="'.$baseavatar.'" alt="'.htmlspecialchars($unregistered_nick).'"  class="border_left border_right border_top border_bottom" style="float: left;padding: 1px;margin-right: 5px;width: '.$length.'px;height: '.$length.'px;" />
-        <strong>'.htmlspecialchars($unregistered_nick).'</strong><br /><span class="text_normal" style="font-style: italic;">'.i18n('Anonymous user').'</span>';
+        $return .= '<img src="'.$baseavatar.'" alt="'.
+                   htmlspecialchars($unregistered_nick).'" '.
+                   'class="border_left border_right border_top border_bottom"'.
+                   ' style="float: left;padding: 1px;margin-right: 5px;width:'.
+                   $length.'px;height: '.$length.'px;" />'.
+                   '<strong>'.htmlspecialchars($unregistered_nick).'</strong>'.
+                   '<br /><span class="text_normal" '.
+                   'style="font-style: italic;">'.i18n('Anonymous user').
+                   '</span>';
     else
     {
         $user = getUser($registered_id, $ct_db);
@@ -632,53 +644,87 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang, $too
         $jabberid = htmlspecialchars($user->getJid());
         $website = htmlspecialchars($user->getUrl());
 
-        global $basedir;
-        global $baseurl;
         $omnipresence_url = $config->get('jabber', 'omnipresence-url');
             
         $file = 'public/upload/avatars/'.$nickname;
         
         if ($avatar == '!jabber!')
-            $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).'&amp;default='.$baseurl.$baseavatar;
+            $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
+                       '&amp;default='.CT_BASEURL.$baseavatar;
         elseif ($avatar == '!no!')
             $logourl = $baseavatar;
         elseif ($avatar == '!deleted!')
             $logourl = $deleavatar;
-        elseif (is_file($basedir.'/'.$file))
+        elseif (is_file(CT_BASEDIR.'/'.$file))
             $logourl = 'users/avatar/'.$nickname;
         else
             $logourl = $baseavatar;
 
-        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" class="border_left border_right border_top border_bottom" style="float: left;padding: 1px;margin-right: 5px;width: '.$length.'px;height: '.$length.'px;" />
-        <a href="users/show/'.$nickname.'"><strong>'.$nickname.'</strong></a>';
+        $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" '.
+                   'class="border_left border_right border_top border_bottom"'.
+                   ' style="float: left;padding: 1px;margin-right: 5px;width:'.
+                   $length.'px;height: '.$length.'px;" />'.
+                   '<a href="users/show/'.$nickname.'"><strong>'.
+                   $nickname.'</strong></a>';
 
         if ($user->getLevel() == 'deleted')
         {
-            $return .= '<br /><span class="text_normal" style="font-style: italic;">'.i18n('Deleted user').'</span>';
+            $return .= '<br /><span class="text_normal" style="font-style: '.
+                       ' italic;">'.i18n('Deleted user').'</span>';
         }
         else
         {
             if (!empty($jabberid))
-                $return .= '<br /><span class="text_normal" style="font-style: italic;"><script type="text/javascript" src="'.$omnipresence_url.md5($jabberid).'/text_js-'.mb_substr($lang, 0, 2).'.txt"></script></span>';
+                $return .= '<br /><span class="text_normal" '.
+                           'style="font-style: italic;"><script '.
+                           'type="text/javascript" src="'.
+                           $omnipresence_url.md5($jabberid).'/text_js-'.
+                           mb_substr($lang, 0, 2).'.txt"></script></span>';
 
             if ($details)
-                $return .= '<br /><br />'.htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname()).'
-                <br /><span class="text_normal">'.i18n('Registered on %(date)s.', array('date' => i18nDate($user->getDate(), $lang))).'</span>';
+                $return .= '<br /><br />'.htmlspecialchars($user->getName()).
+                           ' '.htmlspecialchars($user->getSurname()).
+                           '<br /><span class="text_normal">'.
+                           i18n('Registered on %(date)s.',
+                           array('date' => i18nDate($user->getDate(), $lang))).
+                           '</span>';
 
             if ($toolbar)
             {
-                $return .= '
-                <div class="background_important" style="width: 100%;padding: 5px;display: block;clear: left;margin-top: 15px;">
-                <a href="mailto:'.cryptmail(htmlspecialchars($user->getEmail())).'" title="'.i18n('Send a mail to this user').'"><img src="public/images/icons/actions/mail-forward.png" alt="'.i18n('Send a mail to this user').'" style="margin-right: 5px;" /></a>';
+                $return .= '<div class="background_important" '.
+                           'style="width: 100%;padding: 5px;display: block;'.
+                           'clear: left;margin-top: 15px;">'.
+                           '<a href="mailto:'.
+                           cryptmail(htmlspecialchars($user->getEmail())).
+                           '" title="'.i18n('Send a mail to this user').
+                           '"><img src="'.
+                           'public/images/icons/actions/mail-forward.png" '.
+                           'alt="'.i18n('Send a mail to this user').'" '.
+                           'style="margin-right: 5px;" /></a>';
 
                 if (!empty($jabberid))
-                    $return .= '<a href="xmpp:'.cryptmail($jabberid).'" title="'.i18n('Contact this user by Jabber').'"><img src="public/images/icons/apps/im-jabber.png" alt="'.i18n('Contact this user by Jabber').'" style="margin-right: 5px;" /></a>';
+                    $return .= '<a href="xmpp:'.cryptmail($jabberid).'" '.
+                               'title="'.i18n('Contact this user by Jabber').
+                               '"><img src="'.
+                               'public/images/icons/apps/im-jabber.png" '.
+                               'alt="'.i18n('Contact this user by Jabber').
+                               '" style="margin-right: 5px;" /></a>';
 
                 if (!empty($website))
-                    $return .= '<a href="'.$website.'" title="'.i18n('View the website of the user').'"><img src="public/images/icons/apps/web-browser.png" alt="'.i18n('View the website of the user').'" style="margin-right: 5px;" /></a>';
+                    $return .= '<a href="'.$website.'" title="'.
+                               i18n('View the website of the user').
+                               '"><img src="'.
+                               'public/images/icons/apps/web-browser.png" '.
+                               'alt="'.i18n('View the website of the user').
+                               '" style="margin-right: 5px;" /></a>';
                 
-                $return .= '<a href="api/user/'.$nickname.'" title="'.i18n('OpenForge API').'"><img src="public/images/icons/mimetypes/x-office-address-book.png" alt="'.i18n('OpenForge API').'" style="margin-left: 10px;" /></a>
-                </div>';
+                $return .= '<a href="api/user/'.$nickname.'" '.
+                           'title="'.i18n('OpenForge API').
+                           '"><img src="public/images/icons/mimetypes/x-'.
+                           'office-address-book.png" alt="'.
+                           i18n('OpenForge API').'" style="margin-left: '.
+                           '10px;" /></a>'.
+                           '</div>';
             }
         }
     }

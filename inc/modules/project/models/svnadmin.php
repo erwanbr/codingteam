@@ -24,19 +24,17 @@ class Svnadmin {
     function __construct($project)
     {
         $this->project = $project;
-        global $basedir;
-        $this->basedir = $basedir;
+        $this->basedir = CT_BASEDIR;
 
         $this->command_svn = 'svnadmin create';
 
-        global $svn_location;
-        $this->apache_conf = "<Location ".$svn_location.$this->project.">
+        $this->apache_conf = "<Location ".CT_SVN_LOCATION.$this->project.">
   DAV svn
   DavDepthInfinity on
-  SVNPath ".$basedir."/public/svn/".$this->project."
+  SVNPath ".CT_BASEDIR."/public/svn/".$this->project."
   AuthType Basic
   AuthName 'Subversion'
-  AuthUserFile ".$basedir."/public/svn/_authz/".$this->project.".passwd
+  AuthUserFile ".CT_BASEDIR."/public/svn/_authz/".$this->project.".passwd
   <LimitExcept GET PROPFIND OPTIONS REPORT>
     Require valid-user
   </LimitExcept>

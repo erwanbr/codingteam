@@ -58,8 +58,7 @@ class View {
 
             if ($this->page[4] == 'approval')
             {
-                global $baseurl;
-                if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/projects/validate' != $_SERVER['HTTP_REFERER'])
+                if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/projects/validate' != $_SERVER['HTTP_REFERER'])
                     exit('Error.');
 
                 $this->projects->updateField('is_valid', TRUE);
@@ -68,9 +67,8 @@ class View {
                 if ($this->svnadmin->createRepository())
                     $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
             }
-            
-            global $baseurl;
-            Header('Location: '.$baseurl.'admin/projects/validate');
+
+            Header('Location: '.CT_BASEURL.'admin/projects/validate');
         }
     }
 

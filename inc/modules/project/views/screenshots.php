@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -132,8 +131,7 @@ class View {
                         break;
             
                     case 'upload':
-                        global $basedir;
-                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/screenshots/';
+                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/screenshots/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -208,10 +206,9 @@ class View {
                         $name = htmlspecialchars($screenshots[$j]['name']);
                         $image = htmlspecialchars($screenshots[$j]['image']);
 
-                        global $basedir, $baseurl;
                         $file = 'public/upload/projects/'.$this->dbname.'/screenshots/'.$image;
         
-                        if (file_exists($basedir.'/'.$file))
+                        if (file_exists(CT_BASEDIR.'/'.$file))
                             $url = 'project/'.$this->dbname.'/upload/screenshots/'.$image;
                         else
                             $url = $image;

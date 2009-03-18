@@ -42,8 +42,7 @@ class Jabber {
             set_time_limit(0);
 
             $cfg->update('jabber', 'disco-timestamp', time());
-            global $basedir;
-            require_once($basedir.'/inc/libs/class.jabber.php');
+            require_once(CT_BASEDIR.'/inc/libs/class.jabber.php');
 
             $mucserver = $cfg->get('jabber', 'muc');
 

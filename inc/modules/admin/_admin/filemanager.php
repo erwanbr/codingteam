@@ -61,14 +61,12 @@ class View {
                 $i ++;
             }
 
-            global $basedir;
-            $file = $basedir.'/public'.$request;
+            $file = CT_BASEDIR.'/public'.$request;
 
             if (is_file($file) && is_writable($file))
                 unlink($file);
 
-            global $baseurl;
-            Header('Location: '.$baseurl.'admin/admin/filemanager'.$request_);
+            Header('Location: '.CT_BASEURL.'admin/admin/filemanager'.$request_);
             exit();
         }
     }
@@ -127,10 +125,9 @@ class View {
         </tr></thead>
         <tbody>';
 
-        global $basedir;
         if (!isset($this->page[4]))
         {
-            $dir = $basedir.'/public';
+            $dir = CT_BASEDIR.'/public';
             $request = '/';
         }
         else
@@ -145,7 +142,7 @@ class View {
                 $i ++;
             }
 
-            $dir = $basedir.'/public'.$request;
+            $dir = CT_BASEDIR.'/public'.$request;
         }
 
         if (!is_dir($dir))
@@ -171,7 +168,7 @@ class View {
                 else
                     $color = 'background_table_first';
 
-                if (is_dir($basedir.'/public'.$request.$file))
+                if (is_dir(CT_BASEDIR.'/public'.$request.$file))
                 {
                     $this->maincontent .= '<tr>
                     <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
@@ -185,7 +182,7 @@ class View {
                     $this->maincontent .= '<tr>
                     <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
                     <td class="'.$color.'"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
-                    <td class="'.$color.' center">'.format_size(filesize($basedir.'/public'.$request.$file)).'</td>
+                    <td class="'.$color.' center">'.format_size(filesize(CT_BASEDIR.'/public'.$request.$file)).'</td>
                     <td class="'.$color.' center current-td"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'.i18n('Delete').'</a></td>
                     </tr>';
                 }

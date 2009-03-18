@@ -48,7 +48,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $xml = new DomDocument();
     $xml->load($basedir.'/inc/codingteam.cfg');
     if (!$xml->schemaValidate($basedir.'/inc/codingteam-conf.xsd'))
-        die ('The configuration file is not well formed. CodingTeam cannot start.');
+        exit('POST-COMMIT HOOK FAILED');
 
     // Import configuration
     $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');

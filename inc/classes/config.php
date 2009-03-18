@@ -51,14 +51,16 @@ class Config {
      */
     function update($group, $field, $value)
     {
-        $idn = count($this->db->select('config', array('group' => $group, 'field' => $field)));
+        $idn = count($this->db->select('config', array('group' => $group,
+                                                       'field' => $field)));
         if ($idn == 0)
             $insert = $this->db->insert('config', array('group' => $group,
                                                         'field' => $field,
                                                         'value' => $value));
         else
             $insert = $this->db->update('config', array('value' => $value)
-                                                , array('group' => $group, 'field' => $field));
+                                                , array('group' => $group,
+                                                        'field' => $field));
     }
 
 
@@ -77,8 +79,9 @@ class Config {
         foreach ($req as $group)
         {
             $group = $group['group'];
+            $keys = $this->db->select('config', array('group' => $group), '*');
 
-            array_push($return, array('group' => $group, 'keys' => $this->db->select('config', array('group' => $group), '*')));
+            array_push($return, array('group' => $group, 'keys' => $keys));
         }
 
         return $return;
@@ -98,7 +101,8 @@ class Config {
      */
     function get($group, $field)
     {
-        $req = $this->db->select('config', array('group' => $group, 'field' => $field), 'value');
+        $req = $this->db->select('config', array('group' => $group,
+                                                 'field' => $field), 'value');
         if (count($req) == 1) 
             $return = $req[0]['value'];
         else

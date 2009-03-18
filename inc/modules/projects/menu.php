@@ -56,8 +56,7 @@ class ProjectsMenu {
               <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'.i18n('Category').'</a>
                 <ul class="subsubmenu">';
 
-            global $basedir;
-            require($basedir.'/inc/data/categories.php');
+            require(CT_BASEDIR.'/inc/data/categories.php');
 
             asort ($categories);
             foreach ($categories as $key => $value)

@@ -26,10 +26,12 @@
  * Parse texts for CodingTeam.
  */
 
-// The following two lines are ugly, yes.
-// But, it's the more "sexy" way to do what I want to do:
-// allow users to click a line number for each code posted
-// on a page and avoid conflicts.
+
+/* The following two lines are ugly, yes.
+ * But, it's the more "sexy" way to do what I want to do:
+ * allow users to click a line number for each code posted
+ * on a page and avoid conflicts.
+ */
 global $textview_number_of_code_in_this_page;
 $textview_number_of_code_in_this_page = 0;
 
@@ -59,8 +61,7 @@ class Textview {
         $this->id = 'text';
 
         // Include programming languages list
-        global $basedir;
-        require($basedir.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/language.php');
 
         // Require functions.js
         // If Javascript is disabled, this functions are not shown to the user
@@ -108,9 +109,8 @@ class Textview {
              */
             function code_parse($code)
             {
-                global $basedir;
-                require($basedir.'/inc/data/language.php');
-                require_once($basedir.'/inc/libs/geshi.php');
+                require(CT_BASEDIR.'/inc/data/language.php');
+                require_once(CT_BASEDIR.'/inc/libs/geshi.php');
 
                 if (!empty($code[2]))
                 {
@@ -118,7 +118,7 @@ class Textview {
                     $txt = $code[2];
         
                     // Colorize the code
-                    if(array_key_exists($lang, $language) && file_exists($basedir.'/inc/libs/geshi/'.$lang.'.php'))
+                    if(array_key_exists($lang, $language) && file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$lang.'.php'))
                         $geshi = new GeSHi($txt, $lang);
                     else
                         $geshi = new GeSHi($code[1], 'text');

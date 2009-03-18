@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -105,8 +104,7 @@ class View {
 
                     $this->project_jabber->addRoom($this->id, array('jid' => $this->form_jid));
                     deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/jabber');
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/jabber');
                 }
             }
     }
@@ -182,8 +180,7 @@ class View {
 
                     $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
 
-                    global $basedir;
-                    if (is_dir($basedir.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
+                    if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
                         $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
                     else
                         $this->maincontent .= '<td class="center">&nbsp;</td>';

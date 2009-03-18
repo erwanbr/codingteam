@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -152,12 +151,10 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
-
         if (empty($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s bugs', array('name' => $this->name));
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/bugs/';
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/';
             $feed_array['description'] = i18n('Latest bugs for %(name)s.', array('name' => $this->name));
 
             $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 10');
@@ -169,8 +166,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($bug['name']);
                 $feed_array['threads'][$i]['pubDate'] = $bug['datetime'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($bug['text']);
                 
@@ -180,7 +177,7 @@ class View {
         else
         {
             $feed_array['title'] = i18n('Bug #'.$this->bugid);
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
             $feed_array['description'] = i18n('Complete log for this bug report.');
 
             $log_list = $this->project_bugs->getLog('DESC');
@@ -233,7 +230,7 @@ class View {
                                                           ));
                 $feed_array['threads'][$i]['pubDate'] = $date;
                 $feed_array['threads'][$i]['guid'] = $date.'-log';
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($editlist);
 
@@ -272,8 +269,7 @@ class View {
                 }
                 else
                 {
-                    global $basedir;
-                    $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/bugs/';
+                    $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/bugs/';
                     $tmp_file = $_FILES['upload']['tmp_name'];
 
                     if(!is_uploaded_file($tmp_file))
@@ -330,8 +326,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
-                global $baseurl;
-                Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
             }
             if (isset($_POST['answer']) && $_POST['answer'] == 'TRUE')
             {
@@ -383,8 +378,7 @@ class View {
                         deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                         deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
-                        global $baseurl;
-                        Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
                     }
                 }
                 else
@@ -408,8 +402,7 @@ class View {
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/timeline');
 
-                            global $baseurl;
-                            Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs');
+                            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
                         }
                     }  
             }
@@ -426,9 +419,8 @@ class View {
                             $id = $_POST['delete-attachement-file'];
 
                             // Delete the file
-                            global $basedir;
                             $return = $this->project_bugs->getAttachementById($id);
-                            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/bugs/'.$return[0]['file'];
+                            $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/bugs/'.$return[0]['file'];
                             if (file_exists($file) && is_file($file))
                                 unlink($file);
                         }
@@ -524,8 +516,7 @@ class View {
                             deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
-                            global $baseurl;
-                            Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                         }
                     }
                     else
@@ -570,8 +561,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
                     deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/bugs/show/'.$lastid);
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$lastid);
                     exit();
                 }
             }

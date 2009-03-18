@@ -19,14 +19,13 @@
 # ***** END LICENSE BLOCK *****
 
 class head_search {
-    private $ct_session, $ct_db, $page, $url;
+    private $ct_session, $ct_db, $page;
 
-    function __construct($ct_session, $ct_db, $page, $url)
+    function __construct($ct_session, $ct_db, $page)
     {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->page = $page;
-        $this->url = $url;
 
         $this->in_array = array('projects' => i18n('Projects'),
                                 'projects-bugs' => i18n('Bugs'),
@@ -49,10 +48,12 @@ class head_search {
           <p style="float: left;padding-right: 3px;">';
 
         if ($this->page[1] == 'project' && isset($this->page[2]))
-            echo '<input type="hidden" name="project" value="'.htmlspecialchars($this->page[2]).'" />';
+            echo '<input type="hidden" name="project" value="'.
+                 htmlspecialchars($this->page[2]).'" />';
 
-        echo '<input type="text" size="15" maxlength="255" name="keyword" style="width: 200px;" />
-              <select name="in" style="width: 140px;">';
+        echo '<input type="text" size="15" maxlength="255" name="keyword" '.
+             'style="width: 200px;" />
+             <select name="in" style="width: 140px;">';
 
         foreach ($this->in_array as $key => $value)
         {

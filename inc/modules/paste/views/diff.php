@@ -77,8 +77,7 @@ class View {
         $second_text = $this->paste->getSource();
 
         // Request diff lib
-        global $basedir;
-        require($basedir.'/inc/libs/diff.class.php');
+        require(CT_BASEDIR.'/inc/libs/diff.class.php');
         $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
 
         $this->maincontent .= '<h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>

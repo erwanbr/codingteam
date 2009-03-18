@@ -36,9 +36,8 @@ class View {
 
         if (empty($this->page[2]))
         {
-            global $baseurl;
             Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.$baseurl.'projects');
+            Header ('Location: '.CT_BASEURL.'projects');
             exit(); 
         }
 
@@ -95,8 +94,7 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'file' && !empty($this->page[5]))
         {
-            global $basedir;
-            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/'.urldecode($this->page[5]);
+            $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.urldecode($this->page[5]);
 
             if ($this->project_downloads->downloadFile($this->id, urldecode($this->page[5])))
             {
@@ -124,12 +122,10 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
-
         if (!isset($this->page[4]))
         {
             $feed_array['title'] = i18n('%(name)s download', array('name' => $this->name));
-            $feed_array['link'] = $baseurl.'project/'.$this->dbname.'/download';
+            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/download';
             $feed_array['description'] = i18n('Latest downloads for %(name)s.', array('name' => $this->name));
 
             $download_list = $this->project_downloads->getLatestDownloads($this->id);
@@ -139,8 +135,8 @@ class View {
             {
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($downfile['name']);
                 $feed_array['threads'][$i]['pubDate'] = $downfile['date'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'project/'.$this->dbname.'/download/'.$downfile['version'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'project/'.$this->dbname.'/download/'.$downfile['version'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
                 $feed_array['threads'][$i]['dc:creator'] = $this->name;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($downfile['text']);
 
@@ -176,8 +172,7 @@ class View {
                     if ($this->project_downloads->getProjectid() != $this->id)
                         $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
 
-                    global $basedir;
-                    $file = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
+                    $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
         
                     if (file_exists($file) && is_file($file))
                         unlink($file);
@@ -187,8 +182,7 @@ class View {
 
                     $this->project_downloads->deleteDownload();
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->dbname.'/download');
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/download');
                     deleteCacheVersion('/project/'.$this->dbname.'/download', TRUE);
                     exit();
                 }
@@ -218,8 +212,7 @@ class View {
                         break;
             
                     case 'upload':
-                        global $basedir;
-                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/';
+                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -257,8 +250,7 @@ class View {
 
                         if ($this->form_file_)
                         {
-                            global $basedir;
-                            $file = $basedir.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+                            $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
         
                             if (file_exists($file) && is_file($file))
                                 unlink($file);
@@ -301,8 +293,7 @@ class View {
                         break;
             
                     case 'upload':
-                        global $basedir;
-                        $content_dir = $basedir.'/public/upload/projects/'.$this->dbname.'/releases/';
+                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -458,10 +449,9 @@ class View {
             {
                 for ($j=0; $j<count($downloads); $j++)
                 {
-                    global $basedir;
                     $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
         
-                    if (file_exists($basedir.'/'.$file))
+                    if (file_exists(CT_BASEDIR.'/'.$file))
                         $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($downloads[$j]['file']));
                     else
                         $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
@@ -481,7 +471,7 @@ class View {
                     $this->maincontent .= '<br />
                     <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
                     <td class="center '.$class.'">'.(
-                    (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
+                    (file_exists(CT_BASEDIR.'/'.$file)) ? format_size(filesize(CT_BASEDIR.'/'.$file)) : '-'
                     ).'</td>
                     <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
                     </tr>';
@@ -519,10 +509,9 @@ class View {
 
                         for ($j=0; $j<count($downloads); $j++)
                         {
-                            global $basedir;
                             $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
         
-                            if (file_exists($basedir.'/'.$file))
+                            if (file_exists(CT_BASEDIR.'/'.$file))
                                 $url = 'project/'.$this->dbname.'/download/file/'.htmlspecialchars($downloads[$j]['file']);
                             else
                                 $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
@@ -542,7 +531,7 @@ class View {
                             $this->maincontent .= '<br />
                             <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
                             <td class="center '.$class.'">'.(
-                            (file_exists($basedir.'/'.$file)) ? format_size(filesize($basedir.'/'.$file)) : '-'
+                            (file_exists(CT_BASEDIR.'/'.$file)) ? format_size(filesize(CT_BASEDIR.'/'.$file)) : '-'
                             ).'</td>
                             <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
                             </tr>';

@@ -91,11 +91,10 @@ class View {
                                );
 
         // Load global datas
-        global $basedir;
-        require($basedir.'/inc/data/language.php');
-        require($basedir.'/inc/data/i18n.php');
-        require($basedir.'/inc/data/categories.php');
-        require($basedir.'/inc/data/licenses.php');
+        require(CT_BASEDIR.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/i18n.php');
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        require(CT_BASEDIR.'/inc/data/licenses.php');
         $this->datas_language = $language;
         $this->datas_i18n = $i18n;
         $this->datas_category = $categories;
@@ -219,12 +218,11 @@ class View {
                 break;
             
             case 'upload':
-                global $basedir;
                 if (empty($this->form_dbname) && !empty($this->project_dbname))
                     $dbn = $this->project_dbname;
                 else
                     $dbn = $this->form_dbname;
-                $content_dir = $basedir.'/public/upload/projects/'.strtolower($dbn).'/';
+                $content_dir = CT_BASEDIR.'/public/upload/projects/'.strtolower($dbn).'/';
                 $tmp_file = $_FILES['logo-upload']['tmp_name'];
 
                 if(!is_uploaded_file($tmp_file))
@@ -365,8 +363,7 @@ class View {
                     deleteCacheVersion('/projects/tags', TRUE);
                     deleteCacheVersion('/project/'.$this->form_dbname);
 
-                    global $baseurl;
-                    Header('Location: '.$baseurl.'project/'.$this->project->getDbname());
+                    Header('Location: '.CT_BASEURL.'project/'.$this->project->getDbname());
                 }
             }
         }
@@ -381,7 +378,6 @@ class View {
             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
         else
         {
-            global $baseurl;
             $this->maincontent .= '<h1>'.i18n('Add a project').'</h1>
             <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
             <h3>'.i18n('Basic informations').'</h3>
@@ -394,7 +390,7 @@ class View {
                 $this->maincontent .= $this->project_name;
             $this->maincontent .= '" /><br />
             <strong>'.i18n('URL name (%(regex)s):', array('regex' => '<em>0-9a-z_-</em>')).'<span style="color: red;">&nbsp;*</span></strong><br />
-                '.$baseurl.'project/&nbsp;&nbsp;<input type="text" name="dbname" maxlength="30" value="';
+                '.CT_BASEURL.'project/&nbsp;&nbsp;<input type="text" name="dbname" maxlength="30" value="';
             if (!empty($this->form_dbname))
                 $this->maincontent .= htmlspecialchars($this->form_dbname);
             elseif (isset($this->project_name))

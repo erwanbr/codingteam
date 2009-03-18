@@ -31,15 +31,15 @@
  * Template class
  */
 class Template {
-    private $tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error, $start_time;
+    private $tpl, $page, $ct_session, $ct_db, $langlist, $lang,
+            $error, $start_time;
 
-    function __construct ($tpl, $page, $ct_session, $ct_db, $basedir, $baseurl, $langlist, $lang, $error, $start_time)
+    function __construct ($tpl, $page, $ct_session, $ct_db, $langlist,
+                          $lang, $error, $start_time)
     {
         $this->tpl = $tpl;
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
-        $this->basedir = $basedir;
-        $this->baseurl = $baseurl;
         $this->langlist = $langlist;
         $this->lang = $lang;
         $this->error = $error;
@@ -51,8 +51,10 @@ class Template {
             if (!empty($value) || $value == 0)
                 $this->page[$key] = $value;
 
-        // Popularity contest
-        // Each projects have a popularity score and this score is resetted each months.
+        /* Popularity contest.
+         * Each projects have a popularity score and this score is resetted
+         * each months.
+         */
         $cfg = getClass('config', $this->ct_db);
         $timestamp = $cfg->get('projects', 'popularity-timestamp');
         if (!$timestamp || ( $timestamp + (86400 * 30) ) < time())
@@ -87,8 +89,8 @@ class Template {
             break;
 
         case 'svg':
-            require($this->basedir.'/inc/classes/svg.php');
-            new SVG($this->ct_db, $this->basedir, $this->baseurl, $this->page);
+            require(CT_BASEDIR.'/inc/classes/svg.php');
+            new SVG($this->ct_db, $this->page);
             break;
 
         default:
@@ -107,11 +109,11 @@ class Template {
     {
         // Find the module that can generate the request
         if ($this->page[2] == 'user') 
-            $mod = $this->basedir.'/inc/modules/users/views/show.php';
+            $mod = CT_BASEDIR.'/inc/modules/users/views/show.php';
         elseif ($this->page[2] == 'project') 
-            $mod = $this->basedir.'/inc/modules/project/views/default.php';
+            $mod = CT_BASEDIR.'/inc/modules/project/views/default.php';
         elseif ($this->page[2] == 'search') 
-            $mod = $this->basedir.'/inc/modules/search/views/default.php';
+            $mod = CT_BASEDIR.'/inc/modules/search/views/default.php';
         else
             exit('CodingTeam OpenForge API');
 
@@ -146,38 +148,50 @@ class Template {
         $this->page = $newpage;
 
         // Cache Atom feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/atom/'.mb_substr($this->lang, 0, 2).'-'.str_replace('/', '-', getURLbyTags($this->page));
+        $cachenamefile = CT_BASEDIR.'/public/cache/atom/'.
+                         mb_substr($this->lang, 0, 2).'-'.
+                         str_replace('/', '-', getURLbyTags($this->page));
 
-        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile) )
+        if ( (file_exists($cachenamefile) && 
+              filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) ||
+             !file_exists($cachenamefile) )
         {
             // Find the requested module view
             if ($this->page[1] == 'project')
                 if (empty($this->page[3]))
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/default.php';
                 else
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'),
+                                           0, '404 Not Found');
             else
                 if (empty($this->page[2]))
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/default.php';
                 else
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/'.$this->page[2].'.php';
 
             // Load the module
             if (is_file($mod))
             {
                 require($mod);
-                $view_atom = new View($this->ct_session, $this->ct_db, $this->page,
-                                     $this->error, $this->langlist, $this->lang);
+                $view_atom = new View($this->ct_session, $this->ct_db,
+                                      $this->page, $this->error,
+                                      $this->langlist, $this->lang);
 
                 $atom_array = $view_atom->showFeed();
             
                 if (!is_array($atom_array))
-                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'),
+                                               0, '404 Not Found');
             }
             else
-                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'),
+                                           0, '404 Not Found');
 
             // Create the Atom document
             Header("Content-Type: application/atom+xml; charset=utf-8");
@@ -188,15 +202,19 @@ class Template {
             $atom->setAttribute('xml:lang', mb_substr($this->lang, 0, 2));
             $xml->appendChild($atom);
 
-            global $baseurl;
-            $atom->appendChild($xml->createElement('id', $baseurl.'atom/'.getURLByTags($this->page)));
-            $atom->appendChild($xml->createElement('title', $atom_array['title']));
-            $atom->appendChild($xml->createElement('tagline', $atom_array['description']));
-            $atom->appendChild($xml->createElement('updated', convertDate(time(), 'timestamp', 'rfc.3339')));
+            $atom->appendChild($xml->createElement('id', CT_BASEURL.'atom/'.
+                                                  getURLByTags($this->page)));
+            $atom->appendChild($xml->createElement('title',
+                                                  $atom_array['title']));
+            $atom->appendChild($xml->createElement('tagline',
+                                                  $atom_array['description']));
+            $atom->appendChild($xml->createElement('updated',
+                               convertDate(time(), 'timestamp', 'rfc.3339')));
 
             $link = $xml->createElement('link');
             $link->setAttribute('rel', 'self');
-            $link->setAttribute('href', $baseurl.'atom/'.getURLByTags($this->page));
+            $link->setAttribute('href', CT_BASEURL.'atom/'.
+                                        getURLByTags($this->page));
             $link->setAttribute('type', 'application/atom+xml');
             $atom->appendChild($link);
 
@@ -206,22 +224,29 @@ class Template {
                 foreach ($atom_array['threads'] as $thread)
                 {
                     $item = $xml->createElement('entry');
-                    $item->appendChild($xml->createElement('title', $thread['title']));
+                    $item->appendChild($xml->createElement('title', 
+                                                           $thread['title']));
 
-                    $time = convertDate($thread['pubDate'], 'datetime', 'timestamp');
-                    $item->appendChild($xml->createElement('published', convertDate($time, 'timestamp', 'rfc.3339')));
+                    $time = convertDate($thread['pubDate'],
+                                        'datetime', 'timestamp');
+                    $tim = convertDate($time, 'timestamp', 'rfc.3339');
+                    $item->appendChild($xml->createElement('published', $tim));
 
-                    $item->appendChild($xml->createElement('id', $thread['guid']));
+                    $item->appendChild($xml->createElement('id',
+                                                           $thread['guid']));
                     $link = $xml->createElement('link');
                     $link->setAttribute('href', $thread['link']);
                     $item->appendChild($link);
 
                     $author = $xml->createElement('author');
-                    $author->appendChild($xml->createElement('name', $thread['dc:creator']));
-                    $author->appendChild($xml->createElement('uri', $baseurl.'users/show/'.$thread['dc:creator']));
+                    $author->appendChild($xml->createElement('name',
+                             $thread['dc:creator']));
+                    $author->appendChild($xml->createElement('uri',
+                             CT_BASEURL.'users/show/'.$thread['dc:creator']));
                     $item->appendChild($author);
 
-                    $link = $xml->createElement('content', $thread['description']);
+                    $link = $xml->createElement('content',
+                                                $thread['description']);
                     $link->setAttribute('type', 'html');
                     $item->appendChild($link);
 
@@ -234,7 +259,7 @@ class Template {
             $tpl_show = $xml->saveXML();
 
             // Maximum files in cache
-            $cachedir_ = $this->basedir.'/public/cache/atom/';
+            $cachedir_ = CT_BASEDIR.'/public/cache/atom/';
             $cachedir = opendir($cachedir_);
 
             $counter = 0;
@@ -286,37 +311,49 @@ class Template {
         $this->page = $newpage;
 
         // Cache RSS feed for 7 days max.
-        $cachenamefile = $this->basedir.'/public/cache/rss/'.mb_substr($this->lang, 0, 2).'-'.str_replace('/', '-', getURLbyTags($this->page));
-        if ( (file_exists($cachenamefile) && filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) || !file_exists($cachenamefile))
+        $cachenamefile = CT_BASEDIR.'/public/cache/rss/'.
+                         mb_substr($this->lang, 0, 2).'-'.
+                         str_replace('/', '-', getURLbyTags($this->page));
+        if ( (file_exists($cachenamefile) &&
+              filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) ||
+             !file_exists($cachenamefile))
         {
             // Find the requested module view
             if ($this->page[1] == 'project')
                 if (empty($this->page[3]))
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/default.php';
                 else
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[3].'.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/'.$this->page[3].'.php';
             elseif ($this->page[1] == 'admin')
-                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'),
+                                           0, '404 Not Found');
             else
                 if (empty($this->page[2]))
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/default.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/default.php';
                 else
-                    $mod = $this->basedir.'/inc/modules/'.$this->page[1].'/views/'.$this->page[2].'.php';
+                    $mod = CT_BASEDIR.'/inc/modules/'.$this->page[1].
+                           '/views/'.$this->page[2].'.php';
 
             // Load the module
             if (is_file($mod))
             {
                 require($mod);
-                $view_rss = new View($this->ct_session, $this->ct_db, $this->page,
-                                     $this->error, $this->langlist, $this->lang);
+                $view_rss = new View($this->ct_session, $this->ct_db,
+                                     $this->page, $this->error,
+                                     $this->langlist, $this->lang);
 
                 $rss_array = $view_rss->showFeed();
             
                 if (!is_array($rss_array))
-                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'),
+                                               0, '404 Not Found');
             }
             else
-                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'),
+                                           0, '404 Not Found');
 
             // Create the RSS document
             Header("Content-Type: application/rss+xml; charset=utf-8");
@@ -331,10 +368,14 @@ class Template {
             $rss->appendChild($channel);
 
             // Add informations on the feed
-            $channel->appendChild($xml->createElement('title', $rss_array['title']));
-            $channel->appendChild($xml->createElement('link', $rss_array['link']));
-            $channel->appendChild($xml->createElement('description', $rss_array['description']));
-            $channel->appendChild($xml->createElement('language', mb_substr($this->lang, 0, 2)));
+            $channel->appendChild($xml->createElement('title',
+                                        $rss_array['title']));
+            $channel->appendChild($xml->createElement('link',
+                                        $rss_array['link']));
+            $channel->appendChild($xml->createElement('description',
+                                        $rss_array['description']));
+            $channel->appendChild($xml->createElement('language',
+                                        mb_substr($this->lang, 0, 2)));
 
             // Add latest items to the feed
             if (is_array($rss_array['threads']))
@@ -343,12 +384,18 @@ class Template {
                 {
                     $item = $xml->createElement('item');
 
-                    $item->appendChild($xml->createElement('title', $thread['title']));
-                    $item->appendChild($xml->createElement('pubDate', convertDate($thread['pubDate'], 'datetime', 'rfc')));
-                    $item->appendChild($xml->createElement('guid', $thread['guid']));
-                    $item->appendChild($xml->createElement('link', $thread['link']));
-                    $item->appendChild($xml->createElement('dc:creator', $thread['dc:creator']));
-                    $item->appendChild($xml->createElement('description', $thread['description']));
+                    $item->appendChild($xml->createElement('title',
+                                             $thread['title']));
+                    $item->appendChild($xml->createElement('pubDate',
+                         convertDate($thread['pubDate'], 'datetime', 'rfc')));
+                    $item->appendChild($xml->createElement('guid',
+                                             $thread['guid']));
+                    $item->appendChild($xml->createElement('link',
+                                             $thread['link']));
+                    $item->appendChild($xml->createElement('dc:creator',
+                                             $thread['dc:creator']));
+                    $item->appendChild($xml->createElement('description',
+                                             $thread['description']));
 
                     $channel->appendChild($item);
                 }
@@ -359,7 +406,7 @@ class Template {
             $tpl_show = $xml->saveXML();
 
             // Maximum files in cache
-            $cachedir_ = $this->basedir.'/public/cache/rss/';
+            $cachedir_ = CT_BASEDIR.'/public/cache/rss/';
             $cachedir = opendir($cachedir_);
 
             $counter = 0;
@@ -396,7 +443,8 @@ class Template {
     /**
      * Parse XHTML
      *
-     * Print the XHTML output and save it in the cache for 7 days if user is not logged.
+     * Print the XHTML output and save it in the cache for 7 days if user is
+     * not logged.
      */
     function parseXHTML ()
     {
@@ -411,8 +459,9 @@ class Template {
 
         // If a > 0 the page cannot be stored in the cache
         $a = 0;
-        $nocache_keywords = array('register', 'logout', 'password', 'delete', 'admin',
-                                  'new', 'add', 'edit', 'answer', 'search', 'join', 'vote');
+        $nocache_keywords = array('register', 'logout', 'password', 'delete',
+                                  'admin', 'new', 'add', 'edit', 'answer',
+                                  'search', 'join', 'vote');
         foreach ($nocache_keywords as $key)
             if (in_array($key, $this->page))
                 $a ++;
@@ -426,7 +475,9 @@ class Template {
             $time = 604800;
 
             // Set the name of the file stored in cache
-            $file = $this->basedir.'/public/cache/xhtml/'.mb_substr($this->lang, 0, 2).str_replace('/', '-', getURLbyTags($this->page));
+            $file = CT_BASEDIR.'/public/cache/xhtml/'.
+                    mb_substr($this->lang, 0, 2).str_replace('/', '-',
+                    getURLbyTags($this->page));
 
             // If the page is already stored in the cache
             if (is_file($file))
@@ -444,7 +495,8 @@ class Template {
             }
 
             // Rewrite the page in cache if expired or not exists
-            if ( ( is_file($file) && filemtime($file) < ( time() - $time ) ) || !is_file($file) )
+            if ( ( is_file($file) && filemtime($file) < ( time() - $time ) ) ||
+                 !is_file($file) )
             {
                 $view = $this->loadView();
 
@@ -455,7 +507,7 @@ class Template {
                     $additional = '';
 
                 // Maximum files in cache
-                $cachedir_ = $this->basedir.'/public/cache/xhtml/';
+                $cachedir_ = CT_BASEDIR.'/public/cache/xhtml/';
                 $cachedir = opendir($cachedir_);
 
                 $counter = 0;
@@ -472,7 +524,8 @@ class Template {
                 closedir($cachedir);
                 ksort($cache_files);
 
-                // If we need to delete the oldest file before save our new one
+                // If we need to delete the oldest file before save our new
+                // one.
                 if ((count($cache_files) - 1) > $this->cache_max_files)
                     unlink(reset($cache_files));
 
@@ -487,7 +540,8 @@ class Template {
                 $content = '';
 
                 // Check if the first line contains meta information
-                if (mb_substr(htmlspecialchars($cachefile[0]), 0, 7) == 'expire=')
+                $satanized = htmlspecialchars($cachefile[0]);
+                if (mb_substr($satanized, 0, 7) == 'expire=')
                     $start = 1;
                 else
                     $start = 0;
@@ -504,7 +558,7 @@ class Template {
         }
 
         // Show the page
-        echo str_replace('{tpl:baseurl}', $this->baseurl, $content);
+        echo str_replace('{tpl:baseurl}', CT_BASEURL, $content);
     }
 
 
@@ -521,24 +575,25 @@ class Template {
         $time_expire = 604800;
 
         // Load module
-        $xmlfile = $this->basedir.'/inc/modules/'.$this->page[1].'/infos.xml';
+        $xmlfile = CT_BASEDIR.'/inc/modules/'.$this->page[1].'/infos.xml';
 
         if (is_file($xmlfile))
         {
             // Start SimpleXML for parsing module informations
-            $module_xml = simplexml_load_file($xmlfile);
-            $is_active = $module_xml['active'];
+            $modxml = simplexml_load_file($xmlfile);
+            $is_active = $modxml['active'];
 
             // If module is active
-            if ($is_active == 'TRUE' && isset($module_xml->views))
+            if ($is_active == 'TRUE' && isset($modxml->views))
             {
                 // Get position of module and view in the URL
-                $behavior_module = (int)($module_xml->behavior['module-position']);
-                $behavior_view = (int)($module_xml->behavior['view-position']);
+                $behavior_module = (int)($modxml->behavior['module-position']);
+                $behavior_view = (int)($modxml->behavior['view-position']);
 
                 // Set the module
                 if (!isset($this->page[$behavior_module]))
-                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                    $this->error->displayError(i18n('404 Document not found.'),
+                                               0, '404 Not Found');
                 else
                     $module = $this->page[$behavior_module];
 
@@ -549,7 +604,7 @@ class Template {
                     $wished_view = $this->page[$behavior_view];
 
                 // Fetch all views
-                foreach ($module_xml->views->view as $view)
+                foreach ($modxml->views->view as $view)
                 {
                     // If this the requested view
                     if ($view['name'] == $wished_view)
@@ -559,7 +614,8 @@ class Template {
                         // Exit if view is disabled
                         $is_active = $view['active']; 
                         if ($is_active == 'FALSE')
-                            $this->error->displayError(i18n('This feature has been disabled by an administrator.'), 0);
+                            $this->error->displayError(i18n('This feature has'.
+                                   ' been disabled by an administrator.'), 0);
 
                         // Use another expire time if set
                         if (!empty($view['expire']))
@@ -568,7 +624,8 @@ class Template {
                 }
             }
             else
-                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+                $this->error->displayError(i18n('404 Document not found.'),
+                                           0, '404 Not Found');
 
             // This is not admin module
             $is_this_admin = FALSE;
@@ -591,22 +648,25 @@ class Template {
             $is_this_admin = TRUE;
         }
         else
-            $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+            $this->error->displayError(i18n('404 Document not found.'),
+                                       0, '404 Not Found');
 
         // Load the module
-        $mod = $this->basedir.'/inc/modules/'.$module.'/'.$moduleview.'.php';
+        $mod = CT_BASEDIR.'/inc/modules/'.$module.'/'.$moduleview.'.php';
 
         if (is_file($mod))
         {
             require($mod);
-            $view_loaded = new View($this->ct_session, $this->ct_db, $this->page,
-                                    $this->error, $this->langlist, $this->lang);
+            $view_loaded = new View($this->ct_session, $this->ct_db,
+                                    $this->page, $this->error, $this->langlist,
+                                    $this->lang);
 
             // Do treatment for POST datas
             $view_loaded->treatForms();
         }
         else
-            $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+            $this->error->displayError(i18n('404 Document not found.'),
+                                       0, '404 Not Found');
 
         // Get the content of the page
         $pagecontent = $view_loaded->showPage();
@@ -614,7 +674,7 @@ class Template {
         // Find all head modules
         $headmodules = array();
         $head = array();
-        $dir = $this->basedir.'/inc/modules/';
+        $dir = CT_BASEDIR.'/inc/modules/';
         $headmodulesdir = opendir($dir);
         while ($mod = readdir($headmodulesdir))
             if (substr($mod, 0, 5) == 'head_')
@@ -623,11 +683,15 @@ class Template {
         // Load all head modules
         for($i=0; $i<count($headmodules); $i++)
         {
-            require($this->basedir.'/inc/modules/'.$headmodules[$i].'/'.$headmodules[$i].'.php');
-            $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session, $this->ct_db, $this->page, $this->baseurl);
+            require(CT_BASEDIR.'/inc/modules/'.$headmodules[$i].'/'.
+                    $headmodules[$i].'.php');
+
+            $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session,
+                                                           $this->ct_db,
+                                                           $this->page);
             $head[$headmodules[$i]]->treatForms();
         }
-        
+
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
         $temp['tpl:lang'] = mb_substr($this->lang, 0, 2);
@@ -637,7 +701,11 @@ class Template {
 
         // Set global values
         $temp['slogan'] = $this->slogan;
-        $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s', array('version' => '<strong>'.file_get_contents($this->basedir.'/VERSION').'</strong>'));
+
+        $v = file_get_contents(CT_BASEDIR.'/VERSION');
+        $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s',
+                             array('version' => '<strong>'.$v.'</strong>'));
+
         $temp['link_about'] = i18n('About');
         $temp['link_tou'] = i18n('Terms of Use');
         $temp['link_admin'] = i18n('Administration');
@@ -645,10 +713,10 @@ class Template {
         // Generate the menu
         $tabs = array();
         $modlist = array();
-        $modulesdir = opendir($this->basedir.'/inc/modules/');
+        $modulesdir = opendir(CT_BASEDIR.'/inc/modules/');
         while ($module_ = readdir($modulesdir))
         {
-            $xmlfile = $this->basedir.'/inc/modules/'.$module_.'/infos.xml';
+            $xmlfile = CT_BASEDIR.'/inc/modules/'.$module_.'/infos.xml';
 
             if (is_file($xmlfile))
             {
@@ -657,9 +725,13 @@ class Template {
 
                 if ($is_active == 'TRUE')
                 {
-                    require_once($this->basedir.'/inc/modules/'.$module_.'/menu.php');
+                    require_once(CT_BASEDIR.'/inc/modules/'.
+                                 $module_.'/menu.php');
+
                     $classname = ucfirst($module_).'Menu';
-                    $modmenu = new $classname($this->ct_db, $this->lang, $this->ct_session, $this->page, $module_xml->views->view);
+                    $modmenu = new $classname($this->ct_db, $this->lang,
+                                              $this->ct_session, $this->page,
+                                              $modxml->views->view);
                     $mmenu = $modmenu->getNotepadMenu();
 
                     if ($module_ == $module)
@@ -688,10 +760,16 @@ class Template {
         // Show the tabs
         foreach ($tabs_ as $tab)
         {
-            if ($tab['module'] == $this->page[1] || ($tab['module'] == 'projects' && $this->page[1] == 'project') || ($tab['module'] == 'index' && $this->page[1] != 'project' && !in_array($this->page[1], $modlist)))
-                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).'" id="current">'.htmlspecialchars($tab['title']).'</a></li>';
+            if ($tab['module'] == $this->page[1] ||
+               ($tab['module'] == 'projects' && $this->page[1] == 'project') ||
+               ($tab['module'] == 'index' && $this->page[1] != 'project' &&
+                !in_array($this->page[1], $modlist)))
+                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
+                           '" id="current">'.htmlspecialchars($tab['title']).
+                           '</a></li>';
             else
-                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).'">'.htmlspecialchars($tab['title']).'</a></li>';
+                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
+                           '">'.htmlspecialchars($tab['title']).'</a></li>';
         }
         $temp['tpl:notepadmenu'] = $npmenu;
 
@@ -722,13 +800,17 @@ class Template {
 
             case 'feed':
                 if (!empty($value))
-                    $meta .= '<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="rss/'.$value.'" />'."\n".
-                         '    <link rel="alternate" type="application/atom+xml" title="Atom 1.0" href="atom/'.$value.'" />'."\n";
+                    $meta .= '<link rel="alternate" type="application/rss+xml"'.
+                             ' title="RSS 2.0" href="rss/'.$value.'" />'."\n".
+                             '    <link rel="alternate" '.
+                             'type="application/atom+xml" title="Atom 1.0" '.
+                             'href="atom/'.$value.'" />'."\n";
                 break;
 
             default:
                 if (!empty($value))
-                    $meta .= '<meta name="'.$key.'" content="'.$value.'" />'."\n";
+                    $meta .= '    <meta name="'.$key.'" content="'.$value.
+                             '" />'."\n";
                 break;
             }
         }
@@ -737,9 +819,10 @@ class Template {
         // Load the menu if administration interface
         if ($is_this_admin)
         {
-            require_once($this->basedir.'/inc/modules/admin/menu.php');
+            require_once(CT_BASEDIR.'/inc/modules/admin/menu.php');
             $classname = 'AdminMenu';
-            $menu = new $classname($this->ct_db, $this->lang, $this->ct_session, $this->page);
+            $menu = new $classname($this->ct_db, $this->lang,
+                                   $this->ct_session, $this->page);
         }
 
         // Get page menu
@@ -753,9 +836,11 @@ class Template {
         $temp['view:infos'] = '<ul>';
 
         if ($this->ct_session->isLogged())
-            $temp['view:infos'] .= '<li><a href="projects/add">'.i18n('Add a project').'</a></li>';
+            $temp['view:infos'] .= '<li><a href="projects/add">'.
+                                   i18n('Add a project').'</a></li>';
         else
-            $temp['view:infos'] .= '<li><a href="users/register">'.i18n('Register').'</a></li>';
+            $temp['view:infos'] .= '<li><a href="users/register">'.
+                                   i18n('Register').'</a></li>';
 
         $temp['view:infos'] .= '</ul>';
 
@@ -765,7 +850,10 @@ class Template {
         // Finally, stop the execution time here
         $sec = round(microtime(true) - $this->start_time, 2);
         $sqlsec = $this->ct_db->getExecutionTime();
-        $temp['execution_time'] = i18n('Executed in %(sec)d seconds (%(sqlsec)d for SQL).', array('sec' => $sec, 'sqlsec' => $sqlsec));
+        $temp['execution_time'] = i18n('Executed in %(sec)d seconds '.
+                                       '(%(sqlsec)d for SQL).',
+                                       array('sec' => $sec,
+                                             'sqlsec' => $sqlsec));
 
         // Edit the template
         foreach ($temp as $key => $value)

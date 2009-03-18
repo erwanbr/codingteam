@@ -41,11 +41,10 @@ class View {
             $this->keyword = htmlspecialchars($this->page[4]); 
         }
 
-        global $basedir;
-        require($basedir.'/inc/data/language.php');
-        require($basedir.'/inc/data/i18n.php');
-        require($basedir.'/inc/data/categories.php');
-        require($basedir.'/inc/data/licenses.php');
+        require(CT_BASEDIR.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/i18n.php');
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        require(CT_BASEDIR.'/inc/data/licenses.php');
         $this->categories = $categories;
 
         $platformslist = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
@@ -321,13 +320,12 @@ class View {
                                               'abandonned' => i18n('Abandonned')
                                              );
 
-                    global $basedir;
-                    require($basedir.'/inc/data/categories.php');
+                    require(CT_BASEDIR.'/inc/data/categories.php');
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
             
                     if ($logo == '!none!')
                         $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                    elseif (file_exists($basedir.'/'.$file))
+                    elseif (file_exists(CT_BASEDIR.'/'.$file))
                         $logourl = 'project/'.$dbname.'/upload/'.$logo;
                     else
                         $logourl = $logo;
@@ -428,12 +426,11 @@ class View {
         }
         elseif ($this->page[3] == 'map')
         {
-            global $basedir;
             $this->maincontent .= '<h1>'.i18n('Projects map').'</h1>
             
             <h2 id="category">'.i18n('Category').'</h2>
             <ul>';
-            require($basedir.'/inc/data/categories.php');
+            require(CT_BASEDIR.'/inc/data/categories.php');
             asort ($categories);
 
             foreach ($categories as $key => $value)
@@ -467,7 +464,7 @@ class View {
             <div style="clear: left;height: 5px;">&nbsp;</div>
             <h2 id="license">'.i18n('License').'</h2>
             <ul>';
-            require($basedir.'/inc/data/licenses.php');
+            require(CT_BASEDIR.'/inc/data/licenses.php');
             asort ($licenses);
 
             foreach ($licenses as $key => $value)
@@ -478,7 +475,7 @@ class View {
             <div style="clear: left;height: 5px;">&nbsp;</div>
             <h2 id="language">'.i18n('Language').'</h2>
             <ul>';
-            require($basedir.'/inc/data/language.php');
+            require(CT_BASEDIR.'/inc/data/language.php');
             asort ($language);
 
             foreach ($language as $key => $value)
@@ -489,7 +486,7 @@ class View {
             <div style="clear: left;height: 5px;">&nbsp;</div>
             <h2 id="translation">'.i18n('Translation').'</h2>
             <ul>';
-            require($basedir.'/inc/data/i18n.php');
+            require(CT_BASEDIR.'/inc/data/i18n.php');
             asort ($i18n);
 
             foreach ($i18n as $key => $value)

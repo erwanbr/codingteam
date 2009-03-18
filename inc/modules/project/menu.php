@@ -94,15 +94,12 @@ class ProjectMenu {
                                'class="current"><a href="project/'.$this->dbname.'/download"><img src="public/images/icons/actions/go-bottom.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/download">' ).i18n('Download').'</a></li>';
 
-        global $baseurl;
-        global $svn_subdomain;
-        global $svn_location;
         if ($this->views['browse'] == 'TRUE')
             $this->pagemenu .= '<li '.( ($this->page[3] == 'browse') ?
                                'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
-                                    <li><a href="'.$svn_subdomain.$svn_location.$this->dbname.'">'.i18n('Repository').'</a></li>
+                                    <li><a href="'.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$this->dbname.'">'.i18n('Repository').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/browse"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';

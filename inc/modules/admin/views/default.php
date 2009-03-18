@@ -51,8 +51,6 @@ class View {
 
     function showPage()
     {
-        global $basedir, $baseurl;
-
         $this->maincontent = '<h1>'.i18n('Administration').'</h1>'.
         i18n('Welcome on the CodingTeam administration panel.').
         '<table style="width: 100%;margin-top: 20px;">
@@ -64,17 +62,17 @@ class View {
 
         <tr>
         <td>'.i18n('CodingTeam version').'</td>
-        <td><em>'.file_get_contents($basedir.'/VERSION').'</em></td>
+        <td><em>'.file_get_contents(CT_BASEDIR.'/VERSION').'</em></td>
         </tr>
 
         <tr>
         <td>'.i18n('Base directory').'</td>
-        <td><em>'.$basedir.'</em></td>
+        <td><em>'.CT_BASEDIR.'</em></td>
         </tr>
 
         <tr>
         <td>'.i18n('Base URL').'</td>
-        <td><em>'.$baseurl.'</em></td>
+        <td><em>'.CT_BASEURL.'</em></td>
         </tr>
 
         <tr>

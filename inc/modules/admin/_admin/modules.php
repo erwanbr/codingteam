@@ -44,16 +44,13 @@ class View {
         // Only admins
         verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
 
-        global $basedir;
-        global $baseurl;
-
         // Enable or disable a module
         if (isset($this->page[4]) && $this->page[4] == 'enmod' && !empty($this->page[5]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
-            $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
+            $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
             {
@@ -66,7 +63,7 @@ class View {
                 // Load SQL dependencies
                 if (isset($module_xml->dependencies->sql['import']))
                 {
-                    $sql = file_get_contents($basedir.'/inc/modules/'.$this->page[5].'/'.$module_xml->dependencies->sql['import']);
+                    $sql = file_get_contents(CT_BASEDIR.'/inc/modules/'.$this->page[5].'/'.$module_xml->dependencies->sql['import']);
 
                     // Execute them
                     $rs = $this->ct_db->dbclass->prepare($sql);
@@ -74,20 +71,20 @@ class View {
                 }
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.$baseurl.'admin/admin/modules');
+                Header('Location: '.CT_BASEURL.'admin/admin/modules');
             }
             else
                 $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'dismod' && !empty($this->page[5]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
             if (in_array($this->page[5], array('users', 'index', 'projects', 'project')))
                 $this->error->displayError(i18n('This module cannot be disabled.'), 0);
 
-            $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
+            $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
             {
@@ -98,7 +95,7 @@ class View {
                 file_put_contents($file, $module_xml->asXML());
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.$baseurl.'admin/admin/modules');
+                Header('Location: '.CT_BASEURL.'admin/admin/modules');
             }
             else
                 $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
@@ -107,10 +104,10 @@ class View {
         // Enable or disable views
         if (isset($this->page[4]) && $this->page[4] == 'enview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
-            $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
+            $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
             {
@@ -125,20 +122,20 @@ class View {
                 file_put_contents($file, $view_xml->asXML());
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
+                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
                 $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'disview' && !empty($this->page[5]) && !empty($this->page[6]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && $baseurl.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
             if ($this->page[6] == 'default')
                 $this->error->displayError(i18n('This view cannot be disabled.'), 0);
 
-            $file = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
+            $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($file) && is_writable($file))
             {
@@ -153,7 +150,7 @@ class View {
                 file_put_contents($file, $view_xml->asXML());
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.$baseurl.'admin/admin/modules/confmod/'.$this->page[5]);
+                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5]);
             }
             else
                 $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
@@ -169,8 +166,7 @@ class View {
 
         if (isset($this->page[4]) && $this->page[4] == 'confmod' && !empty($this->page[5]))
         {
-            global $basedir;
-            $xmlfile = $basedir.'/inc/modules/'.$this->page[5].'/infos.xml';
+            $xmlfile = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($xmlfile))
             {
@@ -242,11 +238,10 @@ class View {
              <tbody>';
 
             $i = -1;
-            global $basedir;
-            $modulesdir = opendir($basedir.'/inc/modules/');
+            $modulesdir = opendir(CT_BASEDIR.'/inc/modules/');
             while ($module = readdir($modulesdir))
             {
-                $xmlfile = $basedir.'/inc/modules/'.$module.'/infos.xml';
+                $xmlfile = CT_BASEDIR.'/inc/modules/'.$module.'/infos.xml';
 
                 if (is_file($xmlfile))
                 {

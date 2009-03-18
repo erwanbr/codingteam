@@ -72,9 +72,8 @@ class View {
 
     function showFeed()
     {
-        global $baseurl;
         $feed_array['title'] = i18n('Notepad');
-        $feed_array['link'] = $baseurl.'paste';
+        $feed_array['link'] = CT_BASEURL.'paste';
         $feed_array['description'] = i18n('Latest pastes in the notepad.');
 
         $list = $this->paste->getLastPaste(5);
@@ -84,12 +83,11 @@ class View {
             for ($i=0; $i<count($list); $i++)
             {
                 // Colorize the code
-                global $basedir;
-                require($basedir.'/inc/data/language.php');
+                require(CT_BASEDIR.'/inc/data/language.php');
                 if(array_key_exists($list[$i]['language'], $language))
                 {
-                    require_once($basedir.'/inc/libs/geshi.php');
-                    if (file_exists($basedir.'/inc/libs/geshi/'.$list[$i]['language'].'.php'))
+                    require_once(CT_BASEDIR.'/inc/libs/geshi.php');
+                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$list[$i]['language'].'.php'))
                     {
                         $geshi = new GeSHi($list[$i]['source'], $list[$i]['language']);
                         $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
@@ -113,8 +111,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($list[$i]['title']);
                 $feed_array['threads'][$i]['pubDate'] = $list[$i]['date'];
-                $feed_array['threads'][$i]['guid'] = $baseurl.'paste/show/'.$list[$i]['id'];
-                $feed_array['threads'][$i]['link'] = $baseurl.'paste/show/'.$list[$i]['id'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'paste/show/'.$list[$i]['id'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'paste/show/'.$list[$i]['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($code);
             }
@@ -167,8 +165,7 @@ class View {
                     $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
                 }
 
-                global $basedir;
-                require($basedir.'/inc/data/language.php');
+                require(CT_BASEDIR.'/inc/data/language.php');
                 $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
                 $i ++;
             }
