@@ -32,7 +32,7 @@ class View {
         $this->langlist = $langlist;
         $this->lang = $lang;
         
-        $this->maincontent = '';
+        //$this->maincontent = '';
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Index'),
@@ -50,29 +50,29 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        require(CT_BASEDIR.'/inc/data/categories.php');
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
 
+        // Welcome message
         $page = getStaticPage($this->ct_db, 'default');
         $this->project = getClass('projects.projects', $this->ct_db);
         $users = getClass('user', $this->ct_db);
-
         if ($page)
-            $this->maincontent .= '<h3>'.$page['title'].'</h3>'.$page['text'];
+            $construct['static'] = '<h3>'.$page['title'].'</h3>'.$page['text'];
+        else
+            $construct['static'] = '';
 
-        $this->maincontent .= '<div class="center" style="margin-top: 10px;">'.i18n('Registered projects: %(projects)s - Registered users: %(users)s',
-                                                                                    array('projects' => '<strong>'.$this->project->countProjects().'</strong>',
-                                                                                          'users' => '<strong>'.$users->getUsersNumber().'</strong>'
-                                                                                   )).'</div>
-        <hr />
+        // Statisctics
+        $construct['stats'] = i18n('Registered projects: %(projects)s - Registered users: %(users)s',
+                                   array('projects' => '<strong>'.$this->project->countProjects().'</strong>',
+                                         'users' => '<strong>'.$users->getUsersNumber().'</strong>'));
 
-        <div style="width: 38%;float: right;margin-top: -0.9em;">
-        <h4>'.i18n('Latest commits').'</h4>
-        <ul>';
-
+        // Latest commits 
         $commits = getClass('projects.commits', $this->ct_db);
         $commits_list = $commits->getLatests(FALSE, 4);
+        $commits = array();
         foreach ($commits_list as $commit)
         {
             $this->project->load($commit['projectid']);
@@ -92,19 +92,23 @@ class View {
                       'project' => '<strong>'.$project_name.'</strong>'
                      )).'</span></li>';
 
+            $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'];
+            $_commit['title'] = htmlspecialchars($commit['log']);
+            $_commit['log'] = map_str(htmlspecialchars($commit['log']), 35);
+            $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s on %(project)s',
+                                     array('rev' => (int)$commit['new_rev'],
+                                           'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
+                                           'project' => '<strong>'.$project_name.'</strong>'));
+
+            array_push($commits, $_commit);
             $this->project->unload();
         }
+        $construct['commits'] = $commits;
 
-        $this->maincontent .= '</ul>
-        </div>
-        
-        <div style="width: 60%;">
-        <h4>'.i18n('Projects news').'</h4>
-        <ul>';
-
+        // Latest news
         $news = getClass('project.news', $this->ct_db);
         $list = $news->getGlobalLastNews();
-
+        $_news = array();
         for ($i=0; $i<count($list); $i++)
         {
             $this->project->load($list[$i]['projectid']);
@@ -114,97 +118,69 @@ class View {
             $user = getUser($list[$i]['authorid'], $this->ct_db);
             $user_name = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= '<li class="background_normal"><a href="project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']).'" title="'.htmlspecialchars($list[$i]['title']).'"><strong>'.map_str(htmlspecialchars($list[$i]['title']), 73).'</strong></a><br />
-            <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-            '.i18n('Written by %(author)s on %(date)s',
-                   array('author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
-                         'date' => i18nDate($list[$i]['datetime'], $this->lang)
-                  )).' - <strong>'.$project_name.'</strong></span></li>';
+            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']);
+            $_new['title'] = htmlspecialchars($list[$i]['title']);
+            $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
+            $_new['infos'] = i18n('Written by %(author)s on %(date)s',
+                                  array('author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
+                                        'date' => i18nDate($list[$i]['datetime'], $this->lang)));
+            $_new['project'] = $project_name;
 
+            array_push($_news, $_new);
             $this->project->unload();
         }
+        $construct['news'] = $_news;
 
-        $this->maincontent .= '</ul>
-        </div>
-        <div style="margin-top: 15px;width: 100%;"><h4>'.i18n('Projects categories').'</h4>
-        <ul>';
-
-        asort ($categories);
+        // Categories
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        asort($categories);
+        $_categories = array();
         foreach ($categories as $key => $value)
         {
             $catarray = explode('-', $key);
-            
+
             if (empty($catarray[1]))
-                $this->maincontent .= '<li style="float: left;width: 31%;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
+            {
+                $cat['link'] = 'projects/browse/category/'.$key;
+                $cat['title'] = $value;
+
+                array_push($_categories, $cat);
+            }
         }
+        $construct['categories'] = $_categories;
 
-        $this->maincontent .= '</ul>
-        </div>
-        <div style="float: right;padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'.i18n('Most downloaded projects').'</h4>
-        <table style="width: 100%;">
-        <thead><tr>
-        <th>'.i18n('Project name').'</th>
-        <th style="width: 20%;">'.i18n('Downloads').'</th>
-        </tr></thead>
-        <tfoot>
-        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse/downloads:desc">'.i18n('More »').'</a></td></tr>        
-        </tfoot>
-        <tbody>';
-
+        // Most downloaded projects
         $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'downloads DESC', 5);
+        $downloaded_projects = array();
+        foreach ($projects_list as $project)
+        {
+            $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
+            $prj['name'] = htmlspecialchars($project['name']);
+            $prj['downloads'] = $project['downloads'];
 
-        for ($i=0; $i<=count($projects_list); $i++)
-            if (!empty($projects_list[$i]['dbname']))
-            {
-                $projectdbname = htmlspecialchars($projects_list[$i]['dbname']);
-                $projectname = htmlspecialchars($projects_list[$i]['name']);
-                $this->maincontent .= '<tr>
-                <td><a href="project/'.$projectdbname.'">'.$projectname.'</a></td>
-                <td class="center"><strong>'.$projects_list[$i]['downloads'].'</strong></td>
-                </tr>';
-            }
+            array_push($downloaded_projects, $prj);
+        }
+        $construct['downloaded_projects'] = $downloaded_projects;
 
-        $this->maincontent .= '</tbody>
-        </table>
-        </div>
-        
-        <div style="padding: 15px 5px 5px 5px;clear: left;width: 48%;"><h4>'.i18n('Latest projects').'</h4>
-        <table style="width: 100%;">
-        <thead><tr>
-        <th>'.i18n('Project name').'</th>
-        <th style="width: 20%;">'.i18n('Registered').'</th>
-        </tr></thead>
-        <tfoot>
-        <tr><td colspan="2" style="text-align: right;font-weight: bold;"><a href="projects/browse">'.i18n('More »').'</a></td></tr>        
-        </tfoot>
-        <tbody>';
-
+        // Latest projects
         $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
+        $latest_projects = array();
+        foreach ($projects_list as $project)
+        {
+            $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
+            $prj['name'] = htmlspecialchars($project['name']);
+            $prj['date'] = i18nDate(mb_substr($project['date'], 0, 10), $this->lang);
 
-        for ($i=0; $i<=count($projects_list); $i++)
-            if (!empty($projects_list[$i]['dbname']))
-            {
-                $project = htmlspecialchars($projects_list[$i]['dbname']);
-                $projectname = htmlspecialchars($projects_list[$i]['name']);
-                $this->maincontent .= '<tr>
-                <td><a href="project/'.$project.'">'.$projectname.'</a></td>
-                <td class="center"><strong>'.i18nDate(mb_substr($projects_list[$i]['date'], 0, 10), $this->lang).'</strong></td>
-                </tr>';
-            }
+            array_push($latest_projects, $prj);
+        }
+        $construct['latest_projects'] = $latest_projects;
 
-        $this->maincontent .= '</tbody>
-        </table>
+        // Feed
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+                                  array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
+                                        'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'));
 
-        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-               array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
-                     'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'
-              )).'
-        </div>
-
-        </div>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

@@ -89,13 +89,11 @@ class Template {
             break;
 
         case 'svg':
-            require(CT_BASEDIR.'/inc/classes/svg.php');
-            new SVG($this->ct_db, $this->page);
+            $this->parseSVG();
             break;
 
         default:
             $this->parseXHTML();
-            break;
         }
     }
 
@@ -441,6 +439,18 @@ class Template {
 
 
     /**
+     * Parse SVG
+     *
+     * Print the SVG output.
+     */
+    function parseSVG ()
+    {
+        require(CT_BASEDIR.'/inc/classes/svg.php');
+        new SVG($this->ct_db, $this->page);
+    }
+
+
+    /**
      * Parse XHTML
      *
      * Print the XHTML output and save it in the cache for 7 days if user is
@@ -466,9 +476,7 @@ class Template {
             if (in_array($key, $this->page))
                 $a ++;
 
-        if (isset($_POST['nickname']) && isset($_POST['password']))
-            $a ++;
-
+        // If cache score equals zero and the user is not logged
         if (!$this->ct_session->isLogged($this->ct_db) && $a == 0)
         {
             // Set default expire time to one week (3600 * 24 * 7)
@@ -550,7 +558,6 @@ class Template {
                     $content .= $cachefile[$i];
             }
         }
-        // The user is logged: no cache
         else
         {
             $view = $this->loadView();
@@ -562,14 +569,14 @@ class Template {
     }
 
 
-    /**
+   /**
      * Load view
      *
      * Load view from module or plugin and return it in a view for parseXHTML.
      * @return
      *   An array that contains XHTML string and expire time.
      */
-    function loadView ()
+    function loadView()
     {
         // Set default expire time to one week (3600 * 24 * 7)
         $time_expire = 604800;
@@ -626,9 +633,6 @@ class Template {
             else
                 $this->error->displayError(i18n('404 Document not found.'),
                                            0, '404 Not Found');
-
-            // This is not admin module
-            $is_this_admin = FALSE;
         }
         // If this is the admin module
         elseif ($this->page[1] == 'admin')
@@ -643,20 +647,17 @@ class Template {
                 $module = $this->page[2];
                 $moduleview = '_admin/'.$this->page[3];
             }
-
-            // This is admin module
-            $is_this_admin = TRUE;
         }
         else
             $this->error->displayError(i18n('404 Document not found.'),
                                        0, '404 Not Found');
 
-        // Load the module
-        $mod = CT_BASEDIR.'/inc/modules/'.$module.'/'.$moduleview.'.php';
+        // Load the wished view
+        $view = CT_BASEDIR.'/inc/modules/'.$module.'/'.$moduleview.'.php';
 
-        if (is_file($mod))
+        if (is_file($view))
         {
-            require($mod);
+            require($view);
             $view_loaded = new View($this->ct_session, $this->ct_db,
                                     $this->page, $this->error, $this->langlist,
                                     $this->lang);
@@ -669,9 +670,29 @@ class Template {
                                        0, '404 Not Found');
 
         // Get the content of the page
-        $pagecontent = $view_loaded->showPage();
+        $constructed_view = $view_loaded->constructView();
 
-        // Find all head modules
+        // Include template file
+        $tpl_base = CT_BASEDIR.'/inc/modules/'.$module.'/templates/';
+        $tpl_file = $tpl_base.$constructed_view['__tpl__'];
+
+        // Fills template
+        ob_start();
+
+        array_shift($constructed_view);
+        extract($constructed_view);
+        include($tpl_file);
+
+        $page_content = ob_get_contents();
+        ob_end_clean(); 
+
+        /* Ok. Now, we have generated our view based on the template and the
+         * view class related to the request.
+         * The next work is to integrate this content in the layout template.
+         * Once we do that, our work will be ended.
+         */
+
+        // Find all "head modules"
         $headmodules = array();
         $head = array();
         $dir = CT_BASEDIR.'/inc/modules/';
@@ -698,17 +719,6 @@ class Template {
         $temp['tpl:cssdir'] = 'inc/templates/';
         $temp['tpl:images'] = 'public/images/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
-
-        // Set global values
-        $temp['slogan'] = $this->slogan;
-
-        $v = file_get_contents(CT_BASEDIR.'/VERSION');
-        $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s',
-                             array('version' => '<strong>'.$v.'</strong>'));
-
-        $temp['link_about'] = i18n('About');
-        $temp['link_tou'] = i18n('Terms of Use');
-        $temp['link_admin'] = i18n('Administration');
 
         // Generate the menu
         $tabs = array();
@@ -773,6 +783,17 @@ class Template {
         }
         $temp['tpl:notepadmenu'] = $npmenu;
 
+        // Set global values
+        $temp['slogan'] = $this->slogan;
+
+        $v = file_get_contents(CT_BASEDIR.'/VERSION');
+        $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s',
+                             array('version' => '<strong>'.$v.'</strong>'));
+
+        $temp['link_about'] = i18n('About');
+        $temp['link_tou'] = i18n('Terms of Use');
+        $temp['link_admin'] = i18n('Administration');
+
         // Set global views
         if (array_key_exists('head_member', $head))
         {
@@ -800,8 +821,8 @@ class Template {
 
             case 'feed':
                 if (!empty($value))
-                    $meta .= '<link rel="alternate" type="application/rss+xml"'.
-                             ' title="RSS 2.0" href="rss/'.$value.'" />'."\n".
+                    $meta .= '<link rel="alternate" type="application/rss+xml'.
+                             '" title="RSS 2.0" href="rss/'.$value.'" />'."\n".
                              '    <link rel="alternate" '.
                              'type="application/atom+xml" title="Atom 1.0" '.
                              'href="atom/'.$value.'" />'."\n";
@@ -832,7 +853,7 @@ class Template {
         $basemenu = $menu->getPageMenu();
         $temp['view:pagemenu'] = $basemenu;
 
-        // Add infos links
+       // Add infos links
         $temp['view:infos'] = '<ul>';
 
         if ($this->ct_session->isLogged())
@@ -845,7 +866,7 @@ class Template {
         $temp['view:infos'] .= '</ul>';
 
         // Add the page main content
-        $temp['view:pagecontent'] = $pagecontent;
+        $temp['view:pagecontent'] = $page_content;
 
         // Finally, stop the execution time here
         $sec = round(microtime(true) - $this->start_time, 2);
