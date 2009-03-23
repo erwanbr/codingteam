@@ -17,7 +17,7 @@
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        //$this->maincontent = '';
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Index'),
@@ -56,9 +54,10 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $users = getClass('user', $this->ct_db);
         if ($page)
-            $construct['static'] = '<h3>'.$page['title'].'</h3>'.$page['text'];
+            $construct['static'] = array('title' => $page['title'],
+                                         'content' => $page['text']);
         else
-            $construct['static'] = '';
+            $construct['static'] = FALSE;
 
         // Statisctics
         $construct['stats'] = i18n('Registered projects: %(projects)s - Registered users: %(users)s',

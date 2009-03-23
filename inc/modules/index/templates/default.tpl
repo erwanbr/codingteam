@@ -1,4 +1,7 @@
-    <?=$static;?>
+    <? if ($static): ?>
+      <h3><?=$static['title'];?></h3>
+      <?=$static['content'];?>
+    <? endif; ?>
 
     <div class="center" style="margin-top: 10px;"><?=$stats;?></div>
     <hr />
@@ -58,12 +61,12 @@
           </tr>
         </tfoot>
         <tbody>
-          <?php foreach($downloaded_projects as $project): ?>
-            <tr>
-             <td><a href="<?=$project['link'];?>"><?=$project['name'];?></a></td>
-             <td class="center"><strong><?=$project['downloads'];?></strong></td>
-            </tr>
-          <?php endforeach; ?>
+        <?php foreach($downloaded_projects as $project): ?>
+          <tr>
+           <td><a href="<?=$project['link'];?>"><?=$project['name'];?></a></td>
+           <td class="center"><strong><?=$project['downloads'];?></strong></td>
+          </tr>
+        <?php endforeach; ?>
         </tbody>
       </table>
     </div>
@@ -85,12 +88,12 @@
           </tr>
         </tfoot>
         <tbody>
-          <?php foreach($latest_projects as $project): ?>
-            <tr>
-             <td><a href="<?=$project['link'];?>"><?=$project['name'];?></a></td>
-             <td class="center"><strong><?=$project['date'];?></strong></td>
-            </tr>
-          <?php endforeach; ?>
+        <?php foreach($latest_projects as $project): ?>
+          <tr>
+            <td><a href="<?=$project['link'];?>"><?=$project['name'];?></a></td>
+            <td class="center"><strong><?=$project['date'];?></strong></td>
+          </tr>
+        <?php endforeach; ?>
         </tbody>
       </table>
     </div>

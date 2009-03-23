@@ -17,7 +17,7 @@
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Chat rooms list - Jabber'),
@@ -49,8 +47,12 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
+
+        // Get an ordered Jabber rooms list
         if (!empty($this->page[2]) && $this->page[2] == 'default')
         {
             list($orderby, $rule) = explode(':', $this->page[3]);
@@ -82,53 +84,23 @@ class View {
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
 
-        $this->maincontent .= '<h1>'.i18n('Chat rooms list').'</h1>
-        <p>'.i18n("This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account.").'</p>
-        <table style="width: 100%;margin-top: 15px;">
-        <thead><tr>
-        <th style="width: 15%;"';
-        if ($orderby == 'jid')            
-            $this->maincontent .= ' class="current-th"';
-        $this->maincontent .= '>
-        <a href="jabber/default/jid:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-        <a href="jabber/default/jid:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '.i18n('Room name').'</th>
-        <th';
-        if ($orderby == 'desc')            
-            $this->maincontent .= ' class="current-th"';
-        $this->maincontent .= '>
-        <a href="jabber/default/desc:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-        <a href="jabber/default/desc:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '.i18n('Description').'</th>
-        <th style="width: 10%;"';
-        if ($orderby == 'nbuser')            
-            $this->maincontent .= ' class="current-th"';
-        $this->maincontent .= '>
-        <a href="jabber/default/nbuser:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-        <a href="jabber/default/nbuser:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-        '.i18n('Occupants').'</th>
-        <th style="width: 1%;" colspan="2">&nbsp;</th>
-        </tr></thead>
-        <tfoot>
-        <tr>
-        <td colspan="2">';
-
+        // Pagination
         $i = 0;
-
+        $pagination = '';
         if($nb_rooms > $max)
         {
             while($i < ($nb_rooms / $max))
             {
                 if($i != $page)
                 {
-                    $this->maincontent .= '&nbsp;<a href="jabber/default/'.$orderby.':'.$rule;
+                    $pagination .= '&nbsp;<a href="jabber/default/'.$orderby.':'.$rule;
                     if ($i != 0)
-                        $this->maincontent .= '/'.($i + 1);
-                    $this->maincontent .= '">'.($i + 1).'</a>';
+                        $pagination .= '/'.($i + 1);
+                    $pagination .= '">'.($i + 1).'</a>';
                 }
                 else
                 {
-                    $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                    $pagination .= '&nbsp;<strong>'.($i + 1).'</strong>';
                 }
 
                 $i++;
@@ -144,68 +116,39 @@ class View {
             $write = $start;
         else
             $write = ($start + 1);
-            
-        $this->maincontent .= '&nbsp;</td>
-        <td style="text-align: right;" colspan="3">'.i18n('%(first)d → %(max)d of %(total)d',
-                                                          array('first' => $write,
-                                                                'max' => $total,
-                                                                'total' => $nb_rooms
-                                                         )).'</td>
-        </tr>
-        </tfoot>
-        <tbody>';
 
+        $construct['pagination'] = array('list' => $pagination,
+                                         'infos' => i18n('%(first)d → %(max)d of %(total)d',
+                                                         array('first' => $write,
+                                                               'max' => $total,
+                                                               'total' => $nb_rooms)));
+
+        // Table content
         $i = 0;
+        $rooms_list = array();
         foreach ($disco as $room)
         {
-            if ($i & 1)
-                $color = 'background_table_second';
-            else
-                $color = 'background_table_first';
-
             $prj = getClass('projects.projects', $this->ct_db);
             $prj->load($room['projectid']);
             $projectdbname = htmlspecialchars($prj->getDbname());
 
-            $this->maincontent .= '<tr>
-            <td';
-            if ($orderby == 'jid')            
-                $this->maincontent .= ' class="current-td"';
-            else
-                $this->maincontent .= ' class="'.$color.'"';
-                
-            $this->maincontent .= '><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
-            <td';
-            if ($orderby == 'desc')            
-                $this->maincontent .= ' class="current-td"';
-            else
-                $this->maincontent .= ' class="'.$color.'"';
-                
-            $this->maincontent .= '>'.htmlspecialchars($room['desc']).'</td>
-            <td';
-            if ($orderby == 'nbuser')            
-                $this->maincontent .= ' class="current-td center"';
-            else
-                $this->maincontent .= ' class="center '.$color.'"';
-            $this->maincontent .= '>'.$room['nbuser'].'</td>';
-
-            $this->maincontent .= '<td class="center '.$color.'"><a href="project/'.$projectdbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
+            $rooms_list[$i] = array('jid_link' => 'xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join',
+                                    'jid' => htmlspecialchars($room['jid']),
+                                    'desc' => htmlspecialchars($room['desc']),
+                                    'nbuser' => $room['nbuser'],
+                                    'http_link' => 'project/'.$projectdbname.'/jabber/join/'.$room['jid']);
 
             if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                $this->maincontent .= '<td class="center '.$color.'"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                $rooms_list[$i]['logs'] = 'public/muclogs/'.$room['jid'].'@'.$mucserver;
             else
-                $this->maincontent .= '<td class="center '.$color.'">&nbsp;</td>';
-
-            $this->maincontent .= '</tr>';
+                $rooms_list[$i]['logs'] = FALSE;
 
             $i ++;
         }
+        $construct['rooms'] = $rooms_list;
+        $construct['orderby'] = $orderby;
 
-        $this->maincontent .= '</tbody>
-        </table>';
-
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

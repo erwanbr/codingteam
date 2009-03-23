@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Terms of Use'),
@@ -46,16 +44,19 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'simple.tpl';
+
         $page = getStaticPage($this->ct_db, 'tou');
-
         if ($page)
-            $this->maincontent = '<h1>'.$page['title'].'</h1><br />'.$page['text'];
+            $construct['static'] = array('title' => $page['title'],
+                                         'content' => $page['text']);
         else
-            $this->maincontent = i18n('No document.');
+            $construct['static'] = FALSE;
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
