@@ -3,11 +3,11 @@ A free (as in freedom) forge in PHP with a lot of collaborative work tools.
 
 Project site:
  * http://codingteam.codingteam.net
- * http://www.codingteam.net/project/codingteam
+ * http://codingteam.net/project/codingteam
 
 SVN Browse:
  * http://svn.codingteam.net/codingteam
- * http://www.codingteam.net/project/codingteam/browse
+ * http://codingteam.net/project/codingteam/browse
 
 Depends:
  * apache                           http://www.apache.org (>= 2)

@@ -1,8 +1,6 @@
 <?php
-# ***** BEGIN LICENSE BLOCK *****
-#
 #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007-2008 CodingTeam (See AUTHORS and THANKS for details)
+#    Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as
@@ -15,8 +13,6 @@
 #
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
-#
-# ***** END LICENSE BLOCK *****
 
 class SearchMenu {
     private $db, $lang, $session, $page, $xmlmodule;
