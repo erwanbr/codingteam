@@ -44,7 +44,8 @@ class head_member {
                 $nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
                 $pass = $this->ct_db->cleanentry($_POST['password'], TRUE);
 
-                $this->ct_session->login($nick, $pass, $auto);
+                $this->ct_session->login($nick, $pass, $auto,
+                                         $_SERVER['HTTP_REFERER']);
             }
         }
     }

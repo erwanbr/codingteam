@@ -33,11 +33,12 @@ class View {
         // Meta tags
         $this->metatags = array('title'       => i18n('Fortunes - Jabber'),
                                 'description' => '',
-                                'keywords'    => ''
+                                'keywords'    => '',
+                                'javascript'  => 'public/fortunes-vote.js'
                                );
 
         // Add feed
-        if (empty($this->page[3])|| (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
+        if (empty($this->page[3]) || (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
             $this->metatags['feed'] = 'jabber/fortunes';
 
         // Fortunes class
@@ -164,16 +165,23 @@ class View {
 
                 Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.$fortune_id);
             }
+            else
+            {
+                $this->form_text = $text;
+                $this->form_nickname = $unregistered_nick;
+            }
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1>'.i18n('Fortunes').'</h1>
-        <a href="jabber/fortunes/add">'.i18n('Add a new fortune').'</a>';
+        $construct = array();
 
+        // Get a list of fortunes (latest or greatest)
         if ((empty($this->page[3]) || $this->page[3] == 'top') || (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
         {
+            $construct['__tpl__'] = 'fortunes-list.tpl';
+
             if (isset($this->page[3]) && $this->page[3] != 'top')
             {
                 $page = $this->page[3];
@@ -195,64 +203,53 @@ class View {
                 $start = $page * $max;
 
             if ($this->page[3] == 'top')
+            {
                 $fortunes_list = $this->fortunes->getTopFortunes($start, $max);
+                $construct['feed'] = FALSE;
+            }
             else
             {
                 $fortunes_list = $this->fortunes->getLatestFortunes($start, $max);
-
-                $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-                '.i18n('Feed subscription: %(rss)s or %(atom)s.', array('rss' => '<a href="rss/jabber/fortunes">'.i18n('RSS').'</a>',
-                                                                        'atom' => '<a href="atom/jabber/fortunes">'.i18n('Atom').'</a>')).'</div>';
+                $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+                                          array('rss' => '<a href="rss/jabber/fortunes">'.i18n('RSS').'</a>',
+                                                'atom' => '<a href="atom/jabber/fortunes">'.i18n('Atom').'</a>'));
             }
 
-            $this->maincontent .= '<h2>'.i18n('Browsing %(n)d fortunes', array('n' => $fortunes_list[0])).'</h2>';
+            $construct['nbfortunes'] = $fortunes_list[0];
 
+            // Fortunes
+            $fortunes = array();
             foreach ($fortunes_list[1] as $fortune)
             {
-                $this->maincontent .= '<div class="fortune">
-                <div class="vote">
-                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/bad" rel="nofollow"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
-                  '.$fortune['vote'].'
-                  <a href="jabber/fortunes/vote/'.$fortune['id'].'/good" rel="nofollow"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
-                </div>
+                $fort = array('id' => $fortune['id'],
+                              'score' => $fortune['vote'],
+                              'text' => $this->fortunes->pretty_fortune($fortune['text']));
 
-                <h1><a href="jabber/fortunes/show/'.$fortune['id'].'">'.i18n('Show this fortune').'</a></h1>
-
-                <p>
-                '.$this->fortunes->pretty_fortune($fortune['text']).'
-                </p>';
-
+                $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-                      <p style="padding:0;margin:0;">
-                        <input type="hidden" name="delete-fortune" value="'.$fortune['id'].'" />
-                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
-                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this fortune?').'\');" />
-                      </p>
-                    </form>';
+                        $construct['admin_logged'] = TRUE;
 
-                $this->maincontent .= '</div>'; 
-
+                array_push($fortunes, $fort);
             }
+            $construct['fortunes'] = $fortunes;
 
-            $this->maincontent .= '<table style="width: 100%;"><tfoot>
-            <tr>
-            <td style="width: 80%;">';
+            // Pagination
             $i = 0;
-
+            $plist = '';
             if($fortunes_list[0] > $max)
             {
                 while($i < ($fortunes_list[0] / $max))
                 {
                     if($i != $page)
-                        $this->maincontent .= '&nbsp;<a href="jabber/fortunes/'.( ($this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.($i + 1).'</a>';
+                        $plist .= '&nbsp;<a href="jabber/fortunes/'.( ($this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.($i + 1).'</a>';
                     else
-                        $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                        $plist .= '&nbsp;<strong>'.($i + 1).'</strong>';
 
                     $i++;
                 }
             }
+            $construct['pagination']['list'] = $plist;
 
             if ($i > ($page + 1))
                 $total = $max * ($page + 1);
@@ -263,91 +260,48 @@ class View {
                 $write = $start;
             else
                 $write = ($start + 1);
-            
-            $this->maincontent .= '</td>
-            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
-                                                  array('start' => $write,
-                                                        'max' => $total,
-                                                        'total' => $fortunes_list[0]
-                                                 )).'</td>
-            </tr>
-            </tfoot>
-            </table>';
+
+            $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
+                                                     array('start' => $write,
+                                                           'max' => $total,
+                                                           'total' => $fortunes_list[0]));
         }
+        // Show a fortune
         elseif ($this->page[3] == 'show')
         {
+            $construct['__tpl__'] = 'fortunes-show.tpl';
+
             if (is_numeric($this->page[4]) && $this->fortunes->load($this->page[4]))
             {
-                $this->maincontent .= '<h2>'.i18n('Showing fortune #%(id)d', array('id' => $this->page[4])).'</h2>';
+                $construct['fortune'] = array('id' => $this->fortunes->getId(),
+                                              'score' => $this->fortunes->getVote(),
+                                              'text' => $this->fortunes->pretty_fortune($this->fortunes->getText()));
 
-                $this->maincontent .= '<div class="fortune">
-                <div class="vote">
-                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/bad" rel="nofollow"><img src="public/images/icons/actions/list-remove.png" alt="-" style="width: 8px;" /></a>
-                  '.$this->fortunes->getVote().'
-                  <a href="jabber/fortunes/vote/'.$this->fortunes->getId().'/good" rel="nofollow"><img src="public/images/icons/actions/list-add.png" alt="+" style="width: 8px;" /></a>
-                </div>
-
-                <h1><a href="jabber/fortunes/show/'.$this->fortunes->getId().'">'.i18n('Permanent link').'</a></h1>
-
-                <p>
-                '.$this->fortunes->pretty_fortune($this->fortunes->getText()).'
-                </p>';
-
+                $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-                      <p style="padding:0;margin:0;">
-                        <input type="hidden" name="delete-fortune" value="'.$this->fortunes->getId().'" />
-                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
-                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this fortune?').'\');" />
-                      </p>
-                    </form>';
-
-                $this->maincontent .= '</div>'; 
-
+                        $construct['admin_logged'] = TRUE;
             }
             else
                 exit('Error.');
         }
+        // Add a fortune
         elseif ($this->page[3] == 'add')
         {
-            $this->maincontent .= '<h2>'.i18n('Add a fortune').'</h2>';
+            $construct['__tpl__'] = 'fortunes-add.tpl';
 
-            if (is_string($this->form_error))
-                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+            $construct['form_error'] = $this->form_error;
+            $construct['form_nickname'] = $this->form_nickname;
+            $construct['form_text'] = $this->form_text;
+            $construct['user_logged'] = $this->ct_session->isLogged();
 
-            $this->maincontent .= '<form action="'.getURLByTags($this->page).'" method="post">
-            <p>
-            <strong>'.i18n('Fortune:').'</strong><br />
-            <textarea name="text" cols="100" rows="10" style="width: 98%;"></textarea>';
-
-            if (!$this->ct_session->isLogged())
-            {
-                $captcha = generateCaptcha();
-
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
-                <strong>'.i18n('Captcha security:').'</strong><br />
-                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
-                <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                    <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'.i18n('Nickname:').'</strong><br />
-                <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
-                if (!empty($this->form_nickname))
-                    echo htmlspecialchars($this->form_nickname);
-                $this->maincontent .= '" /></div>';
-            }
-            else
-                $this->maincontent .= '<br /><br />';
-
-            $this->maincontent .= '<input type="submit" class="submit" value="'.i18n('Quote it!').'" />
-            </p>
-            </form>';
+            if (!$construct['user_logged'])
+                $construct['captcha'] = generateCaptcha();
         }
         else
             exit('Error.');
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

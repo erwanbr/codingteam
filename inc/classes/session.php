@@ -176,8 +176,10 @@ class Session
      *   The password.
      * @param $autoconnect
      *   TRUE if you want a cookie to be written.
+     * @param $referer
+     *   The page where the user came from.
      */
-    function login($nick, $pass, $autoconnect=0)
+    function login($nick, $pass, $autoconnect=0, $referer=NULL)
     {
         $hash = md5($pass);
 
@@ -197,50 +199,19 @@ class Session
                     // Fight session hijacking by regenerating the session id
                     session_regenerate_id(TRUE);
 
-                    // If Apache password is not set, set it
-                    // This is usefull for just-upgraded CodingTeam (0.42 → 0.9)
-                    // So, this code have to be deleted in the next version
-                    $apache_password = $user->getApache_password();
-                    if (empty($apache_password))
-                    {
-                        // Generate password
-                        exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($user->getNickname()).' '.escapeshellarg($pass)), $output);
-                        $line = explode(':', $output[0]);
-                        $user->setApache_password($line[1]);
-
-                        // Update repositories password
-                        $classadm = getClass('project.admins', $this->ct_db);
-                        $classprj = getClass('projects.projects', $this->ct_db);
-
-                        foreach (array('projects', 'projects_admins') as $type)
-                        {
-                            $projects = $classadm->getAdmins($user->getId(), 'user', $type);
-
-                            foreach ($projects as $project)
-                            {
-                                if (isset($project['projectid']))
-                                    $id = $project['projectid'];
-                                else
-                                    $id = $project['id'];
-
-                                $classprj->load($id);
-                                $dbname = $classprj->getDbname(); 
-
-                                $classsvnadm = getClass('project.svnadmin', $dbname); 
-                                $classsvnadm->deleteUser($user->getNickname());
-                                $classsvnadm->addUser($user->getNickname(), $line[1]);
-
-                                $classprj->unload();
-                            }
-                        }
-                    }
-
                     if (!$autoconnect)
                         if (!isset($_COOKIE['ctcookieautoc']))
                         {
                             $data = $user->getId().'-'.$user->getKeyid();
                             setcookie('ctcookieautoc', $data, time() + 365 * 24 * 60 * 60, '/');   
                         }
+
+                    // Relocate the user
+                    if (!is_null($referer))
+                    {
+                        Header('Location: '.$referer);
+                        exit();
+                    }
                 }
             }
             else

@@ -560,6 +560,11 @@ class Template {
             $content = $view['content'];
         }
 
+        // Allow login
+        require_once(CT_BASEDIR.'/inc/modules/head_member/head_member.php');
+        $head = new head_member($this->ct_session, $this->ct_db, $this->page);
+        $head->treatForms();
+
         // Show the page
         echo str_replace('{tpl:baseurl}', CT_BASEURL, $content);
     }
@@ -824,11 +829,15 @@ class Template {
                              'href="atom/'.$value.'" />'."\n";
                 break;
 
+            case 'javascript':
+                $meta .= "<script type='text/javascript' ".
+                         "src='".$value."'></script>\n";
+                break;
+
             default:
                 if (!empty($value))
                     $meta .= '    <meta name="'.$key.'" content="'.$value.
                              '" />'."\n";
-                break;
             }
         }
         $temp['htmlmeta'] = $meta;

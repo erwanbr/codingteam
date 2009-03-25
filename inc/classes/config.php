@@ -54,8 +54,8 @@ class Config {
                                                         'field' => $field,
                                                         'value' => $value));
         else
-            $insert = $this->db->update('config', array('value' => $value)
-                                                , array('group' => $group,
+            $insert = $this->db->update('config', array('value' => $value),
+                                                  array('group' => $group,
                                                         'field' => $field));
     }
 
