@@ -159,8 +159,21 @@ class CodingTeam
                               $xml->db->database, $xml->db->username,
                               $xml->db->password, $error);
 
+        // Store the authentification type
+        $auth_type = $xml->authentification->method;
+        define('CT_AUTHENTIFICATION_METHOD', $auth_type);
+
+        // Select an authentification method
+        if ($auth_type == 'sql')
+            require(CT_BASEDIR.'/inc/classes/session.sql.php');
+        elseif ($auth_type == 'openid')
+            require(CT_BASEDIR.'/inc/classes/session.openid.php');
+        elseif ($auth_type == 'xmpp')
+            require(CT_BASEDIR.'/inc/classes/session.xmpp.php');
+        else
+            die ('Authentification method is not supported.');
+
         // Class: Session
-        require(CT_BASEDIR.'/inc/classes/session.php');
         $ct_session = new Session($ct_db, $error);
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 

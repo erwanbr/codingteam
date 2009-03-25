@@ -75,6 +75,11 @@ Using these libraries:
               distributed version of JSJaC to get MUCkl working under Firefox 3
               (thanks to Stefan Strigler) and made some little changes.
 
+ * PHP OpenID 2.1.2
+ Website: http://www.openidenabled.com
+ License: Apache License, version 2.0
+ Description: This is the PHP OpenID library by JanRain, Inc.
+
  *****************************
    TRANSLATION
  *****************************

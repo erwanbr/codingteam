@@ -9,7 +9,7 @@ RewriteBase /
 #
 #  * Automatic subdomains rewriting for projects
 # RewriteCond %{HTTP_HOST} !^www\.codingteam\.net?$
-# RewriteCond %{HTTP_HOST} ^([^.]+)\.codingteam\.net?$
+# RewriteCond %{HTTP_HOST} ^(.*)\.codingteam\.net?$
 # RewriteRule ^(.*) http://www.codingteam.net/project/%1 [R=301,L]
 #
 #  * No www!

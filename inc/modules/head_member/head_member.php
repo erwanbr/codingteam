@@ -28,24 +28,82 @@ class head_member {
 
     function treatForms()
     {
-        if (isset($_POST['nickname']) && isset($_POST['password']))
+        // SQL authentification method (default)
+        if (CT_AUTHENTIFICATION_METHOD == 'sql')
         {
-            if (!is_scalar($_POST['nickname']) &&
-                !is_scalar($_POST['password']))
-                exit('Error.');
-        
-            if (!$this->ct_session->isLogged())
+            if (isset($_POST['nickname']) && isset($_POST['password']))
             {
-                if(!empty($_POST['auto']))
-                    $auto = 0;
-                else
-                    $auto = 1;
+                if (!is_scalar($_POST['nickname']) &&
+                    !is_scalar($_POST['password']))
+                    exit('Error.');
+        
+                if (!$this->ct_session->isLogged())
+                {
+                    if(!empty($_POST['auto']))
+                        $auto = 0;
+                    else
+                        $auto = 1;
                 
-                $nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-                $pass = $this->ct_db->cleanentry($_POST['password'], TRUE);
+                    $nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                    $pass = $this->ct_db->cleanentry($_POST['password'], TRUE);
 
-                $this->ct_session->login($nick, $pass, $auto,
-                                         $_SERVER['HTTP_REFERER']);
+                    $this->ct_session->login($nick, $pass, $auto,
+                                             $_SERVER['HTTP_REFERER']);
+                }
+            }
+        }
+        // OpenID authentification method
+        elseif (CT_AUTHENTIFICATION_METHOD == 'openid')
+        {
+            // First step: get the OpenID URL from the user
+            if (isset($_POST['openid']))
+            {
+                if (!is_scalar($_POST['openid']))
+                    exit('Error.');
+
+                if (!$this->ct_session->isLogged())
+                {
+                    if(!empty($_POST['auto']))
+                        $auto = 0;
+                    else
+                        $auto = 1;
+
+                    $openid = $this->ct_db->cleanentry($_POST['openid'], TRUE);
+
+                    $this->ct_session->login($openid, $auto,
+                                             $_SERVER['HTTP_REFERER']);
+                }
+            }
+
+            // Second step: get the OpenID response from the provider
+            if (array_key_exists('janrain_nonce', $_GET))
+            {
+                $openid = $_GET['openid_identity'];
+                $cleaned_openid = $this->ct_db->cleanentry($openid, TRUE);
+
+                $this->ct_session->confirm_login($cleaned_openid);
+            }
+        }
+        // XMPP authentification method
+        elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
+        {
+            if (isset($_POST['jabberid']))
+            {
+                if (!is_scalar($_POST['jabberid']))
+                    exit('Error.');
+
+                if (!$this->ct_session->isLogged())
+                {
+                    if(!empty($_POST['auto']))
+                        $auto = 0;
+                    else
+                        $auto = 1;
+
+                    $jid = $this->ct_db->cleanentry($_POST['jabberid'], TRUE);
+
+                    $this->ct_session->login($jid, $auto,
+                                             $_SERVER['HTTP_REFERER']);
+                }
             }
         }
     }
@@ -53,22 +111,36 @@ class head_member {
     function getPageContent()
     {
         if (!$this->ct_session->isLogged($this->ct_db))
+        {
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
             <p>
             '.i18n('You are not logged in.').'<br />
             <a href="users/register">'.i18n('Register').'</a> -
-            <a href="users/password">'.i18n('Password remember').'</a><br />
-            <input type="text" size="15" maxlength="255" name="nickname" '.
-            'tabindex="1" />
-            &nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
-            'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>
-            <br />
-            <input type="password" size="15" maxlength="255" name="password" '.
-            'tabindex="2" />
-            &nbsp;&nbsp;<input class="submit" type="submit" value="'.
+            <a href="users/password">'.i18n('Password remember').'</a><br />';
+
+            if (CT_AUTHENTIFICATION_METHOD == 'sql')
+                echo '<input type="text" size="15" maxlength="255" '.
+                'name="nickname" tabindex="1" />
+                &nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
+                'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>
+                <br /><input type="password" size="15" maxlength="255" '.
+                'name="password" tabindex="2" />';
+            elseif (CT_AUTHENTIFICATION_METHOD == 'openid')
+                echo '<input type="text" size="15" maxlength="255" '.
+                'name="openid" tabindex="1" />'.
+                '&nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
+                'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>';
+            elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
+                echo '<input type="text" size="15" maxlength="255" '.
+                'name="jabberid" tabindex="1" />'.
+                '&nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
+                'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>';
+
+            echo '&nbsp;&nbsp;<input class="submit" type="submit" value="'.
             i18n('Log in').'" />
             </p>
             </form>';
+        }
         else
         {
             $user = getUser($_SESSION['id'], $this->ct_db);

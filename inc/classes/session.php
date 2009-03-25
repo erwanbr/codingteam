@@ -16,18 +16,23 @@
 
 /**
  * @file
- * This file contains the Session class
+ * This file contains the BaseSession class
  *
- * Init session, (auto) log-in, log-out and status-testing.
+ * Provide prototypes for init session, (auto) log-in, log-out and
+ * status-testing.
+ * This class have to be extended by another class and doesn't have to be
+ * called.
  */
 
 
 /**
- * Session class
+ * BaseSession class
  */
-class Session
+abstract class BaseSession
 {
-    private $ip, $method;
+    private $ip;
+    protected $ct_db, $error;
+
 
     function __construct($ct_db, $error)
     {
@@ -43,7 +48,7 @@ class Session
      * @param $ip
      *   The IP address of this user.
      */
-    function init($ip)
+    protected function init($ip)
     {
         // Construct session
         session_start();
@@ -75,7 +80,7 @@ class Session
      *
      * Log out a registered user and destroy his session.
      */
-    function logout()
+    protected function logout()
     {
         // Destroy current session and cookie if exist
         session_unset();
@@ -94,7 +99,7 @@ class Session
      *
      * Log in a registered user with the cookie.
      */
-    function autologin()
+    protected function autologin()
     {
         if (isset($_COOKIE['ctcookieautoc']))
         {
@@ -125,7 +130,9 @@ class Session
                     if (in_array($user->getLevel(), array('banned', 'deleted')))
                     {
                         $this->unsetcookie('ctcookieautoc');
-                        $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
+
+                        $er = i18n('Banned or deleted members cannot log in.');
+                        $this->error->displayError($er, 0);
                     }
                     else
                     {
@@ -133,7 +140,7 @@ class Session
                         $_SESSION['keyid'] = $user->getKeyid();
                         $_SESSION['lang'] = $user->getLang();
 
-                        // Fight session hijacking by regenerating the session id
+                        // Fight session hijacking by regenerating the session
                         session_regenerate_id(TRUE);
                     }
                 }
@@ -159,66 +166,10 @@ class Session
      * @param $cookie
      *   The cookie to be deleted.
      */
-    function unsetcookie($cookie)
+    protected function unsetcookie($cookie)
     {
         // Delete wrong cookie
         setcookie($cookie, '', 0, '/', '', 0);
-    }
-
-
-    /**
-     * Log in
-     *
-     * Log in a registered user with nickname and password.
-     * @param $nick
-     *   The nickname.
-     * @param $pass
-     *   The password.
-     * @param $autoconnect
-     *   TRUE if you want a cookie to be written.
-     * @param $referer
-     *   The page where the user came from.
-     */
-    function login($nick, $pass, $autoconnect=0, $referer=NULL)
-    {
-        $hash = md5($pass);
-
-        $user = getUser($nick, $this->ct_db, 'nickname');
-        if ($user)
-        {
-            if ($user->getPassword() == $hash)
-            {
-                if (in_array($user->getLevel(), array('banned', 'deleted')))
-                    $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
-                else
-                {
-                    $_SESSION['id'] = $user->getId();
-                    $_SESSION['keyid'] = $user->getKeyid();
-                    $_SESSION['lang'] = $user->getLang();
-
-                    // Fight session hijacking by regenerating the session id
-                    session_regenerate_id(TRUE);
-
-                    if (!$autoconnect)
-                        if (!isset($_COOKIE['ctcookieautoc']))
-                        {
-                            $data = $user->getId().'-'.$user->getKeyid();
-                            setcookie('ctcookieautoc', $data, time() + 365 * 24 * 60 * 60, '/');   
-                        }
-
-                    // Relocate the user
-                    if (!is_null($referer))
-                    {
-                        Header('Location: '.$referer);
-                        exit();
-                    }
-                }
-            }
-            else
-                $this->error->displayError(i18n('Authentification error! Please verify your password (case-sensitive).'), 0);
-        }
-        else
-            $this->error->displayError(i18n('Authentification error! Please verify your nickname (case-sensitive).'), 0);
     }
 
 
@@ -229,20 +180,23 @@ class Session
      * @return
      *   A boolean.
      */
-    function isLogged()
+    public function isLogged()
     {
         //Check if the user is logged
-        if(empty($_SESSION['id']) || empty($_SESSION['keyid']) || empty($_SESSION['lang']))
+        if(empty($_SESSION['id']) || empty($_SESSION['keyid']) ||
+           empty($_SESSION['lang']))
             return FALSE;
         else
         {
             $user = getUser($_SESSION['keyid'], $this->ct_db, 'keyid');
             if ($user)
-                if ($user->getId() == $_SESSION['id'] && $user->getLang() == $_SESSION['lang'])
+                if ($user->getId() == $_SESSION['id'] &&
+                    $user->getLang() == $_SESSION['lang'])
                 {
                     if (in_array($user->getLevel(), array('banned', 'deleted')))
                     {
-                        $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
+                        $er = i18n('Banned or deleted members cannot log in.');
+                        $this->error->displayError($er, 0);
                         $this->logout();
                     }
                     else
