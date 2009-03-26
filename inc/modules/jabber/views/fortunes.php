@@ -32,24 +32,25 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Fortunes - Jabber'),
-                                'description' => '',
-                                'keywords'    => '',
-                                'javascript'  => 'public/fortunes-vote.js'
-                               );
+                                'javascript'  => 'public/fortunes-vote.js');
 
         // Add feed
-        if (empty($this->page[3]) || (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
+        if (empty($this->page[3]) || (!in_array($this->page[3],
+            array('show', 'add')) && is_numeric($this->page[3])))
             $this->metatags['feed'] = 'jabber/fortunes';
 
         // Fortunes class
         $this->fortunes = getClass('jabber.fortunes', $this->ct_db);
 
         // Vote for a fortune
-        if ($this->page[3] == 'vote' && is_numeric($this->page[4]) && in_array($this->page[5], array('good', 'bad')))
+        if ($this->page[3] == 'vote' && is_numeric($this->page[4]) &&
+            in_array($this->page[5], array('good', 'bad')))
         {
-            if ($this->fortunes->load($this->page[4]) && !isset($_COOKIE['ct-fortune-vote'.$this->page[4]]))
+            if ($this->fortunes->load($this->page[4]) &&
+                !isset($_COOKIE['ct-fortune-vote'.$this->page[4]]))
             {
-                setcookie('ct-fortune-vote'.$this->page[4], $this->page[5], time() + 24 * 60 * 60, '/');  
+                setcookie('ct-fortune-vote'.$this->page[4], $this->page[5],
+                          time() + 24 * 60 * 60, '/');  
                 $votes = $this->fortunes->getVote();
 
                 if ($this->page[5] == 'good')
@@ -58,11 +59,14 @@ class View {
                     $this->fortunes->setVote($votes - 1);
             }
             else
-                $this->error->displayError(i18n('Fortune not found or vote already counted for today.'), 0);
+                $this->error->displayError(i18n('Fortune not found or vote '.
+                                                'already counted for today.'),
+                                                0);
 
             deleteCacheVersion('/jabber/fortunes', TRUE);
 
-            Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.$this->page[4]);
+            Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.
+                                $this->page[4]);
         }
     }
 
@@ -89,10 +93,16 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = $list[1][$i]['id'];
                 $feed_array['threads'][$i]['pubDate'] = $list[1][$i]['datetime'];
-                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'jabber/fortunes/show/'.$list[1][$i]['id'];
-                $feed_array['threads'][$i]['link'] = CT_BASEURL.'jabber/fortunes/show/'.$list[1][$i]['id'];
+                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'jabber/'.
+                                                     'fortunes/show/'.
+                                                     $list[1][$i]['id'];
+                $feed_array['threads'][$i]['link'] = CT_BASEURL.'jabber/'.
+                                                     'fortunes/show/'.
+                                                     $list[1][$i]['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
-                $feed_array['threads'][$i]['description'] = $this->fortunes->pretty_fortune($list[1][$i]['text']);
+
+                $pfort = $this->fortunes->pretty_fortune($list[1][$i]['text']);
+                $feed_array['threads'][$i]['description'] = $pfort;
             }
         }
 
@@ -110,11 +120,13 @@ class View {
                 exit('Error.');
 
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
                 if (isset($_POST['delete-fortune']))
                 {
-                    $fid = $this->ct_db->cleanentry($_POST['delete-fortune'], FALSE);
+                    $fid = $this->ct_db->cleanentry($_POST['delete-fortune'],
+                                                    FALSE);
 
                     $this->fortunes->remove($fid);
 
@@ -135,14 +147,20 @@ class View {
             }
             else
             {
-                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                $nc = $_POST['nickname'];
+                $unregistered_nick = $this->ct_db->cleanentry($nc, TRUE);
+                unset($nc);
 
                 // No special chars in the nickname
                 if (!ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
-                    $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+                    $this->form_error = i18n('No special characters in '.
+                                             'nickname (Authorized characters'.
+                                             ' are 0-9, A-Z and a-z).');
 
                 // Captcha
-                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
+                $sess = $_SESSION['captcha'];
+                $captcha = $this->ct_db->cleanentry($_POST[$sess], TRUE);
+                unset($sess);
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
                 // Check captcha
@@ -157,13 +175,13 @@ class View {
             if (!$this->form_error)
             {
                 $fortune_id = $this->fortunes->add(array('text' => $text,
-                                                         'unregistered_nick' => $unregistered_nick,
-                                                         'registered_id' => $registered_id
-                                                        ));
+                                     'unregistered_nick' => $unregistered_nick,
+                                     'registered_id' => $registered_id));
 
                 deleteCacheVersion('/jabber/fortunes', TRUE);
 
-                Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.$fortune_id);
+                Header('Location: '.CT_BASEURL.'jabber/fortunes/show/'.
+                                  $fortune_id);
             }
             else
             {
@@ -178,7 +196,9 @@ class View {
         $construct = array();
 
         // Get a list of fortunes (latest or greatest)
-        if ((empty($this->page[3]) || $this->page[3] == 'top') || (!in_array($this->page[3], array('show', 'add')) && is_numeric($this->page[3])))
+        if ((empty($this->page[3]) || $this->page[3] == 'top') ||
+            (!in_array($this->page[3], array('show', 'add')) &&
+            is_numeric($this->page[3])))
         {
             $construct['__tpl__'] = 'fortunes-list.tpl';
 
@@ -211,8 +231,10 @@ class View {
             {
                 $fortunes_list = $this->fortunes->getLatestFortunes($start, $max);
                 $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-                                          array('rss' => '<a href="rss/jabber/fortunes">'.i18n('RSS').'</a>',
-                                                'atom' => '<a href="atom/jabber/fortunes">'.i18n('Atom').'</a>'));
+                           array('rss' => '<a href="rss/jabber/fortunes">'.
+                                          i18n('RSS').'</a>',
+                                 'atom' => '<a href="atom/jabber/fortunes">'.
+                                           i18n('Atom').'</a>'));
             }
 
             $construct['nbfortunes'] = $fortunes_list[0];
@@ -227,7 +249,8 @@ class View {
 
                 $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                         $construct['admin_logged'] = TRUE;
 
                 array_push($fortunes, $fort);
@@ -242,7 +265,9 @@ class View {
                 while($i < ($fortunes_list[0] / $max))
                 {
                     if($i != $page)
-                        $plist .= '&nbsp;<a href="jabber/fortunes/'.( ($this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.($i + 1).'</a>';
+                        $plist .= '&nbsp;<a href="jabber/fortunes/'.(
+                        ($this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.
+                        ($i + 1).'</a>';
                     else
                         $plist .= '&nbsp;<strong>'.($i + 1).'</strong>';
 
@@ -263,8 +288,8 @@ class View {
 
             $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                                      array('start' => $write,
-                                                           'max' => $total,
-                                                           'total' => $fortunes_list[0]));
+                                                     'max' => $total,
+                                                     'total' => $fortunes_list[0]));
         }
         // Show a fortune
         elseif ($this->page[3] == 'show')
@@ -273,13 +298,16 @@ class View {
 
             if (is_numeric($this->page[4]) && $this->fortunes->load($this->page[4]))
             {
+                $fort = $this->fortunes->pretty_fortune($this->fortunes->getText());
+
                 $construct['fortune'] = array('id' => $this->fortunes->getId(),
-                                              'score' => $this->fortunes->getVote(),
-                                              'text' => $this->fortunes->pretty_fortune($this->fortunes->getText()));
+                                        'score' => $this->fortunes->getVote(),
+                                        'text' => $fort);
 
                 $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                         $construct['admin_logged'] = TRUE;
             }
             else

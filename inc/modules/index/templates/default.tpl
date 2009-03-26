@@ -28,7 +28,7 @@
         <li class="background_normal"><a href="<?=$new['link'];?>" title="<?=$new['title'];?>">
           <strong><?=$new['news'];?></strong></a><br />
           <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-            <?=$new['infos'];?> - <strong><?=$new['project'];?></strong></span>
+            <?=$new['infos'];?> - <strong><?=$new['project'];?></strong></span></li>
       <?php endforeach; ?>
       </ul>
     </div>

@@ -30,7 +30,8 @@ class Database
 {
     private $type, $hostname, $database, $username, $password, $error;
 
-    function __construct($type, $hostname, $database, $username, $password, $error=FALSE)
+    function __construct($type, $hostname, $database, $username,
+                         $password, $error=FALSE)
     {
         $this->error = $error;
         $this->time = 0;
@@ -43,21 +44,27 @@ class Database
             switch ($type)
             {
                 case 'mysql':
-                    $this->dbclass = new PDO('mysql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                    $this->dbclass = new PDO('mysql:host='.$hostname.
+                                             ';dbname='.$database, $username,
+                                             $password, $pdoconf);
                 break;
 
                 case 'pgsql':
-                    $this->dbclass = new PDO('pgsql:host='.$hostname.';dbname='.$database, $username, $password, $pdoconf);
+                    $this->dbclass = new PDO('pgsql:host='.$hostname.
+                                             ';dbname='.$database, $username,
+                                             $password, $pdoconf);
                 break;
 
                 default:
-                    exit('Error: database type not supported by CodingTeam, aborting.');
+                    exit('Error: database type not supported by CodingTeam.');
             }
         }
         catch (PDOException $e)
         {
             if ($error)
-                $this->error->displayError('The link to the database could not be etablished.<br />'.$e->getMessage(), 2);
+                $this->error->displayError('The link to the database could '.
+                                           'not be etablished. <br />'.
+                                           $e->getMessage(), 2);
         }
     }
 
@@ -69,7 +76,7 @@ class Database
      * @param $table
      *   The table in the database.
      * @param $where
-     *   An array like 'field' => 'value' (can be 'field => array('value', 'LIKE')).
+     *   An array like field=>value (can be 'field'=>array('value', 'LIKE')).
      * @param $what (optional)
      *   The list of wished field's value.
      * @param $optional (optional)
@@ -94,7 +101,8 @@ class Database
                 $table = '';    
 
                 for($i=0; $i<count($table_); $i++)
-                    $table .= '`'.$table_[$i].'`'.(((count($table_) - 1) > $i) ? ', ' : '');
+                    $table .= '`'.$table_[$i].'`'.
+                              (((count($table_) - 1) > $i) ? ', ' : '');
             }
             else
                 $table = '`'.$_table.'`';
@@ -115,13 +123,15 @@ class Database
                     }
                     elseif ($value[1] == 'LIKE')
                     {
-                        $sql2[] = '`'.$key.'` LIKE '.$this->dbclass->quote('%'.$value[0].'%');
+                        $sql2[] = '`'.$key.'` LIKE '.
+                                  $this->dbclass->quote('%'.$value[0].'%');
                         $paramArray[] = $value[0];
                     }
                 }
             }
 
-            $sqlline = $sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',$sql2) : '').' '.$optional;
+            $sqlline = $sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',
+                                                   $sql2) : '').' '.$optional;
             $rs = $this->dbclass->prepare($sqlline);
 
             if($rs->execute($paramArray))
@@ -132,12 +142,15 @@ class Database
 
             $err = $rs->errorInfo();
             if ($error)
-                $this->error->displayError('An error occured.<br />'.$err[2], 1);
+                $this->error->displayError('An error occured.<br />'.
+                                           $err[2], 1);
         }
         catch (PDOException $e)
         {
             if ($error)
-                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+                $this->error->displayError('The request could not be '.
+                                           'finalized.<br />'.$e->getMessage(),
+                                           1);
         }
     }
 
@@ -155,14 +168,18 @@ class Database
      */
     function insert($table, $data)
     {
-        if (!is_array($data)) new exception($data.' must be an array.');
+        if (!is_array($data))
+            exit('Error: datas must be in an array.');
+
         // Trying to insert data
         try
         {
             // Start execution time
             $time = microtime(true);
 
-            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',array_keys($data)).'`) VALUES (';
+            $query = 'INSERT INTO `'.$table.'` (`'.join('`, `',
+                      array_keys($data)).'`) VALUES (';
+
             for ($i=0; $i < count($data); $i++)
             {
                 $query .= '?';
@@ -182,14 +199,17 @@ class Database
                 $err = $rs->errorInfo();
 
                 if ($error)
-                    $this->error->displayError('An error occured.<br />'.$err[2], 1);
+                    $this->error->displayError('An error occured. <br />'.
+                                               $err[2], 1);
             }
 
         }
         catch (PDOException $e)
         {
             if ($error)
-                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+                $this->error->displayError('The request could not be '.
+                                           'finalized.<br />'.$e->getMessage(),
+                                           1);
         }
     }
 
@@ -250,7 +270,9 @@ class Database
         catch (PDOException $e)
         {
             if ($error)
-                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+                $this->error->displayError('The request could not be '.
+                                           'finalized.<br />'.$e->getMessage(),
+                                           1);
         }
     }
 
@@ -284,7 +306,9 @@ class Database
                 }
             }
 
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.join(' AND ',$sql2) : ''));
+            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.
+                                          join(' AND ', $sql2) : ''));
+
             if($rs->execute($paramArray))
             {
                 $this->time += microtime(true) - $time;
@@ -298,7 +322,9 @@ class Database
         catch (PDOException $e)
         {
             if ($error)
-                $this->error->displayError('The request could not be finalized.<br />'.$e->getMessage(), 1);
+                $this->error->displayError('The request could not be '.
+                                           'finalized.<br />'.$e->getMessage(),
+                                           1);
         }
     }
 
@@ -316,7 +342,6 @@ class Database
      */
     function cleanentry($postval, $line)
     {
-        
         if ($line)
             $postval = preg_replace('[\x00-\x1f]', '', $postval);
         else

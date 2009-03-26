@@ -95,7 +95,7 @@ class View {
         else
             $start = $page * $max;
 
-        $user = getClass('user', $this->ct_db);
+        $user = getClass('users.user', $this->ct_db);
         $users_list = $user->getUsersList(FALSE, 'LIMIT '.$start.','.$max);
 
         $this->maincontent .= '<table style="width: 100%;">

@@ -26,7 +26,8 @@
  * User class
  */
 class User {
-    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url, $optional_openid, $avatar, $level, $lang;
+    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url,
+              $optional_openid, $avatar, $level, $lang;
     private $password, $apache_password, $keyid, $db;
 
     function __construct($db)
@@ -44,7 +45,8 @@ class User {
     function getUsersList($where, $limit)
     {
         $req0 = $this->db->select('users', $where, 'id');
-        $req1 = $this->db->select('users', $where, '*', 'ORDER BY date DESC '.$limit);
+        $req1 = $this->db->select('users', $where, '*', 'ORDER BY date DESC '.
+                                                        $limit);
 
         return array(count($req0), $req1);
     }
@@ -99,20 +101,19 @@ class User {
                      $avatar, $level, $hash, $lang)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
-                                                'password' => md5($password),
-                                                'apache_password' => $apache_password,
-                                                'surname' => $surname,
-                                                'name' => $name,
-                                                'date' => date('Y-m-d H:i:s'),
-                                                'email' => $mail,
-                                                'jid' => $jabberid,
-                                                'url' => $website,
-                                                'optional_openid' => $openid,
-                                                'avatar' => $avatar,
-                                                'level' => $level,
-                                                'keyid' => $hash,
-                                                'lang' => $lang
-                                               ));
+                                          'password' => md5($password),
+                                          'apache_password' => $apache_password,
+                                          'surname' => $surname,
+                                          'name' => $name,
+                                          'date' => date('Y-m-d H:i:s'),
+                                          'email' => $mail,
+                                          'jid' => $jabberid,
+                                          'url' => $website,
+                                          'optional_openid' => $openid,
+                                          'avatar' => $avatar,
+                                          'level' => $level,
+                                          'keyid' => $hash,
+                                          'lang' => $lang));
     }
 
 
@@ -132,7 +133,8 @@ class User {
             return TRUE;
         else
         {
-            $req = $this->db->select('users', array($where => $id), '*', 'LIMIT 1');
+            $req = $this->db->select('users', array($where => $id),
+                                     '*', 'LIMIT 1');
             if (count($req) == 1)
             {
                 $user = $req[0];
@@ -170,7 +172,8 @@ class User {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->db->update('users', array($field => $value), array('id' => $this->id));
+            $this->db->update('users', array($field => $value),
+                                       array('id' => $this->id));
     }
 
     function getId()

@@ -29,11 +29,7 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('About'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('About'));
     }
 
     function showFeed()

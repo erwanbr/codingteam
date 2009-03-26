@@ -79,12 +79,14 @@ class Texts {
      * @param $page
      *   The name of the page.
      * @return
-     *   An array with the title, the text, the nl2br rule, the date and the author.
+     *   An array with the title, the text, the nl2br rule, the date and
+     *   the author.
      *   Return FALSE if text not foud.
      */
     function get ($page)
     {
-        $req = $this->db->select('texts', array('page' => $page), 'page, title, text, allow_nl2br, date, author');
+        $req = $this->db->select('texts', array('page' => $page),
+                                 'page, title, text, allow_nl2br, date, author');
         if (count($req) == 1) 
             return array('title' => $req[0]['title'],
                          'text' => $req[0]['text'],

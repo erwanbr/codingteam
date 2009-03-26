@@ -28,15 +28,7 @@
         </div>
     </div>
 
-    <div id="informationbox">
-        <div id="search">
-            {view:head_search}        
-        </div>
-
-        <div id="infos">
-            {view:infos}
-        </div>
-    </div>
+    {tpl:informationbox}
 
     {view:pagemenu}
 
@@ -61,7 +53,7 @@
 
     </div>
 
-    <span id="exec">{execution_time}</span>
+    {execution_time}
 
   </body>
 </html>

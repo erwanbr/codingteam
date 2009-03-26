@@ -22,5 +22,10 @@ if [ -f "codingteam.pot" ] ; then
 fi
 
 find ../../ -name '*.php' | grep -v '../../public' | grep -v '../../inc/libs/' > file_list.txt
+
+for file in `find ../../ -name '*.tpl' | grep -v '../../public' | grep -v '../../inc/libs/'`; do
+  echo $file >> file_list.txt
+done
+
 xgettext -o codingteam.pot -f file_list.txt --from-code=utf-8 --language=PHP --copyright-holder=CodingTeam --keyword=i18n 
 rm file_list.txt

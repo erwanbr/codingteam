@@ -156,7 +156,7 @@ function getURLbyTags($tag=FALSE)
  */
 function getUser($id, $db, $loadby=FALSE)
 {
-    require_once(CT_BASEDIR.'/inc/classes/user.php');    
+    require_once(CT_BASEDIR.'/inc/modules/users/models/user.php');    
     $user = new User($db);
 
     if (!$loadby)
@@ -247,8 +247,7 @@ function getStaticPage($db, $page)
                      'text' => $textview->prepare($txtval['text'],
                                                   $txtval['allow_nl2br']),
                      'date' => $txtval['date'],
-                     'author' => $txtval['author']
-                    );
+                     'author' => $txtval['author']);
     }
 
     return FALSE;

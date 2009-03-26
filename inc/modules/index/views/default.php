@@ -30,10 +30,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'       => i18n('Index'),
-                                'feed'        => 'projects',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+                                'feed'        => 'projects');
     }
 
     function showFeed()
@@ -49,10 +46,11 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
+        $this->project = getClass('projects.projects', $this->ct_db);
+
         // Welcome message
         $page = getStaticPage($this->ct_db, 'default');
-        $this->project = getClass('projects.projects', $this->ct_db);
-        $users = getClass('user', $this->ct_db);
+        $users = getClass('users.user', $this->ct_db);
         if ($page)
             $construct['static'] = array('title' => $page['title'],
                                          'content' => $page['text']);
@@ -60,9 +58,12 @@ class View {
             $construct['static'] = FALSE;
 
         // Statisctics
-        $construct['stats'] = i18n('Registered projects: %(projects)s - Registered users: %(users)s',
-                                   array('projects' => '<strong>'.$this->project->countProjects().'</strong>',
-                                         'users' => '<strong>'.$users->getUsersNumber().'</strong>'));
+        $nbu = $users->getUsersNumber();
+        $nbp = $this->project->countProjects();
+        $construct['stats'] = i18n('Registered projects: %(projects)s - '.
+                                   'Registered users: %(users)s',
+                              array('projects' => '<strong>'.$nbp.'</strong>',
+                                    'users' => '<strong>'.$nbu.'</strong>'));
 
         // Latest commits 
         $commits = getClass('projects.commits', $this->ct_db);
@@ -76,24 +77,20 @@ class View {
 
             $user_name = htmlspecialchars($commit['author']);
 
-            $this->maincontent .= '<li class="background_normal">
-            <a href="project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'].'" title="'.htmlspecialchars($commit['log']).'">
-            <strong>'.map_str(htmlspecialchars($commit['log']), 35).'</strong></a><br />
+            $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.
+                               $commit['prev_rev'].'/'.$commit['new_rev'];
 
-            <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-            '.i18n('Revision %(rev)d commited by %(author)s on %(project)s',
-                array('rev' => (int)$commit['new_rev'],
-                      'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
-                      'project' => '<strong>'.$project_name.'</strong>'
-                     )).'</span></li>';
-
-            $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.$commit['prev_rev'].'/'.$commit['new_rev'];
             $_commit['title'] = htmlspecialchars($commit['log']);
             $_commit['log'] = map_str(htmlspecialchars($commit['log']), 35);
-            $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s on %(project)s',
-                                     array('rev' => (int)$commit['new_rev'],
-                                           'author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
-                                           'project' => '<strong>'.$project_name.'</strong>'));
+
+            $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s'.
+                                     ' on %(project)s',
+                                array('rev' => (int)$commit['new_rev'],
+                                      'author' => '<a href="users/show/'.
+                                                  $user_name.'">'.$user_name.
+                                                  '</a>',
+                                      'project' => '<strong>'.$project_name.
+                                                   '</strong>'));
 
             array_push($commits, $_commit);
             $this->project->unload();
@@ -113,12 +110,18 @@ class View {
             $user = getUser($list[$i]['authorid'], $this->ct_db);
             $user_name = htmlspecialchars($user->getNickname());
 
-            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.$list[$i]['id'].'-'.htmlspecialchars($list[$i]['link']);
+            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.
+                            $list[$i]['id'].'-'.
+                            htmlspecialchars($list[$i]['link']);
+
             $_new['title'] = htmlspecialchars($list[$i]['title']);
             $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
+
             $_new['infos'] = i18n('Written by %(author)s on %(date)s',
-                                  array('author' => '<a href="users/show/'.$user_name.'">'.$user_name.'</a>',
-                                        'date' => i18nDate($list[$i]['datetime'], $this->lang)));
+                             array('author' => '<a href="users/show/'.
+                                             $user_name.'">'.$user_name.'</a>',
+                                   'date' => i18nDate($list[$i]['datetime'],
+                                                      $this->lang)));
             $_new['project'] = $project_name;
 
             array_push($_news, $_new);
@@ -145,7 +148,8 @@ class View {
         $construct['categories'] = $_categories;
 
         // Most downloaded projects
-        $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'downloads DESC', 5);
+        $projects_list = $this->project->listProjects(array('is_valid' => TRUE),
+                                                      'downloads DESC', 5);
         $downloaded_projects = array();
         foreach ($projects_list as $project)
         {
@@ -158,13 +162,15 @@ class View {
         $construct['downloaded_projects'] = $downloaded_projects;
 
         // Latest projects
-        $projects_list = $this->project->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
+        $projects_list = $this->project->listProjects(array('is_valid' => TRUE),
+                                                      'id DESC', 5);
         $latest_projects = array();
         foreach ($projects_list as $project)
         {
             $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
             $prj['name'] = htmlspecialchars($project['name']);
-            $prj['date'] = i18nDate(mb_substr($project['date'], 0, 10), $this->lang);
+            $prj['date'] = i18nDate(mb_substr($project['date'], 0, 10),
+                                    $this->lang);
 
             array_push($latest_projects, $prj);
         }
@@ -172,8 +178,10 @@ class View {
 
         // Feed
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-                                  array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
-                                        'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'));
+                                  array('rss' => '<a href="rss/projects">'.
+                                                 i18n('RSS').'</a>',
+                                        'atom' => '<a href="atom/projects">'.
+                                                  i18n('Atom').'</a>'));
 
         return $construct;
     }

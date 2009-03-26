@@ -32,7 +32,10 @@ class IndexMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'index', 'link' => 'index', 'title' => 'CodingTeam', 'position' => 0);
+        $this->notepadmenu = array('module' => 'index',
+                                   'link' => 'index',
+                                   'title' => 'CodingTeam',
+                                   'position' => 0);
 
         // Page menu
         $this->pagemenu = '';

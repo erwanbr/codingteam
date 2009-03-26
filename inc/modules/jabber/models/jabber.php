@@ -14,6 +14,15 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Jabber class
+ *
+ * Implement XMPP Discovery on a conferece component to get a list of all
+ * chatrooms.
+ */
+
+
 class Jabber {
     private $ct_db;
 
@@ -22,11 +31,31 @@ class Jabber {
         $this->ct_db = $db;
     }
 
+
+    /**
+     * Get rooms
+     *
+     * Get the list of all chatrooms.
+     * @return
+     *   An array.
+     */
     function getRooms()
     {
         return $this->ct_db->select('projects_jabber', FALSE);
     }
 
+
+    /**
+     * Update disco
+     *
+     * Start a XMPP connection to make a disco on the conference component.
+     * @param $authorized_rooms
+     *   The list of rooms to check.
+     * @param $sql
+     *   If you want to put something in the SQL request.
+     * @return
+     *   An array.
+     */
     function updateDisco($authorized_rooms, $sql='')
     {
         $cfg = getClass('config', $this->ct_db);
@@ -56,17 +85,23 @@ class Jabber {
             {
                 $jid = $room['jid'].'@'.$mucserver;
 
-                if (!$packet_info = $jab->SendIq($jid, 'get', 'info1', 'http://jabber.org/protocol/disco#info'))
+                if (!$packet_info = $jab->SendIq($jid, 'get', 'info1',
+                                    'http://jabber.org/protocol/disco#info'))
                     break;
 
                 $desc = '';
                 $nb = 0;
 
                 // This could change with the Jabber server you are using.
-                $desc = $packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name'];
-                $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#'];
+                // It works fine with ejabberd2.
+                $desc = $packet_info['iq']['#']['query']['0']['#']['identity']
+                                    ['0']['@']['name'];
+                $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']
+                                  ['field']['1']['#']['value']['0']['#'];
 
-                $this->ct_db->update('projects_jabber', array('desc' => $desc, 'nbuser' => $nb), array('jid' => $room['jid']));
+                $this->ct_db->update('projects_jabber',
+                                     array('desc' => $desc, 'nbuser' => $nb),
+                                     array('jid' => $room['jid']));
             }
             $jab->Disconnect();
 

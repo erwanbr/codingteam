@@ -175,7 +175,7 @@ class View {
 
             if (!$this->form_error)
             {
-                $user = getClass('user', $this->ct_db);
+                $user = getClass('users.user', $this->ct_db);
                 $numb = $user->getUsersNumber();
                 if ($numb == 0)
                     $level = 'administrator';

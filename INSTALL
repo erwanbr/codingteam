@@ -60,7 +60,7 @@ to enable and disable modules and views). This is not mandatory but this is
 required to configure the modules directly from CodingTeam.
 Basically, you can do a:
 
-  $ chown www-data:root -R inc/modules/ && chmod 777 -R  inc/modules/
+  $ chown www-data:root -R inc/modules/*/menu.php
 
 Now, you have to create some directories in the public/ one.
 All have to be writable by PHP, so, you must do a chmod 770 and set the
@@ -124,6 +124,8 @@ configuration for CodingTeam:
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
   ('global', 'cache-max-files', '2000', 'The maximum files number for the cache.'),
   ('global', 'slogan', 'Create. Participate. Evolve. Free Software.', 'The slogan of your forge.'),
+  ('global', 'show-exectime', 'false', 'true or false if you want to hide execution time.'),
+  ('global', 'show-informationbox', 'true', 'true or false if you want to hide the search bar.'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),

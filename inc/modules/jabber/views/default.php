@@ -29,11 +29,7 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Chat rooms list - Jabber'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Chat rooms list - Jabber'));
 
         // Load the Jabber class
         $this->jabber = getClass('jabber.jabber', $this->ct_db);
@@ -78,7 +74,9 @@ class View {
 
         $rooms_list = $this->jabber->getRooms();
         $nb_rooms = count($rooms_list);
-        $sql = 'ORDER BY '.( ($orderby != 'nbuser') ? 'LOWER(`'.$orderby.'`)' : $orderby).' '.strtoupper($rule).', jid ASC LIMIT '.$start.','.$max;
+        $sql = 'ORDER BY '.( ($orderby != 'nbuser') ? 'LOWER(`'.$orderby.'`)' :
+               $orderby).' '.strtoupper($rule).', jid ASC LIMIT '.
+               $start.','.$max;
 
         $disco = $this->jabber->updateDisco($rooms_list, $sql);
         $cfg = getClass('config', $this->ct_db);
@@ -93,7 +91,8 @@ class View {
             {
                 if($i != $page)
                 {
-                    $pagination .= '&nbsp;<a href="jabber/default/'.$orderby.':'.$rule;
+                    $pagination .= '&nbsp;<a href="jabber/default/'.$orderby.
+                                   ':'.$rule;
                     if ($i != 0)
                         $pagination .= '/'.($i + 1);
                     $pagination .= '">'.($i + 1).'</a>';
@@ -118,10 +117,11 @@ class View {
             $write = ($start + 1);
 
         $construct['pagination'] = array('list' => $pagination,
-                                         'infos' => i18n('%(first)d → %(max)d of %(total)d',
-                                                         array('first' => $write,
-                                                               'max' => $total,
-                                                               'total' => $nb_rooms)));
+                                   'infos' => i18n('%(first)d → %(max)d of '.
+                                                   '%(total)d',
+                                                array('first' => $write,
+                                                       'max' => $total,
+                                                       'total' => $nb_rooms)));
 
         // Table content
         $i = 0;
@@ -132,14 +132,18 @@ class View {
             $prj->load($room['projectid']);
             $projectdbname = htmlspecialchars($prj->getDbname());
 
-            $rooms_list[$i] = array('jid_link' => 'xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join',
+            $rooms_list[$i] = array('jid_link' => 'xmpp:'.
+                                               htmlspecialchars($room['jid']).
+                                               '@'.$mucserver.'?join',
                                     'jid' => htmlspecialchars($room['jid']),
                                     'desc' => htmlspecialchars($room['desc']),
                                     'nbuser' => $room['nbuser'],
-                                    'http_link' => 'project/'.$projectdbname.'/jabber/join/'.$room['jid']);
+                                    'http_link' => 'project/'.$projectdbname.
+                                                   '/jabber/join/'.$room['jid']);
 
-            if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                $rooms_list[$i]['logs'] = 'public/muclogs/'.$room['jid'].'@'.$mucserver;
+            $bd = 'public/muclogs';
+            if (is_dir(CT_BASEDIR.'/'.$bd.'/'.$room['jid'].'@'.$mucserver))
+                $rooms_list[$i]['logs'] = $bd.'/'.$room['jid'].'@'.$mucserver;
             else
                 $rooms_list[$i]['logs'] = FALSE;
 

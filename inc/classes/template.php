@@ -870,16 +870,36 @@ class Template {
 
         $temp['view:infos'] .= '</ul>';
 
+        $cfg = getClass('config', $this->ct_db);
+
+        // Add the informationbox
+        if ($cfg->get('global', 'show-informationbox')) 
+            $temp['tpl:informationbox'] = '<div id="informationbox">'.
+                                          '        <div id="search">'.
+                                          '        '.$temp['view:head_search'].
+                                          '        </div>'.
+                                          '        <div id="infos">'.
+                                          '        '.$temp['view:infos'].
+                                          '        </div>'.
+                                          '    </div>';
+        else
+            $temp['tpl:informationbox'] = '';
+
         // Add the page main content
         $temp['view:pagecontent'] = $page_content;
 
         // Finally, stop the execution time here
         $sec = round(microtime(true) - $this->start_time, 2);
         $sqlsec = $this->ct_db->getExecutionTime();
-        $temp['execution_time'] = i18n('Executed in %(sec)d seconds '.
-                                       '(%(sqlsec)d for SQL).',
-                                       array('sec' => $sec,
-                                             'sqlsec' => $sqlsec));
+        if ($cfg->get('global', 'show-exectime'))
+            $temp['execution_time'] = '<span id="exec">'.
+                                      i18n('Executed in %(sec)d seconds '.
+                                           '(%(sqlsec)d for SQL).',
+                                           array('sec' => $sec,
+                                                 'sqlsec' => $sqlsec)).
+                                                 '</span>';
+        else
+            $temp['execution_time'] = '';
 
         // Edit the template
         foreach ($temp as $key => $value)
