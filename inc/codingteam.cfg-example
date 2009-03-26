@@ -11,4 +11,7 @@
         <subdomain>http://svn.example.org</subdomain>
         <location>/</location>
     </svn>
+    <authentification>
+        <method>sql</method>
+    </authentification>
 </codingteam>

@@ -1,17 +1,17 @@
--- #    This file is a part of CodingTeam. See <http://www.codingteam.net>.
--- #    Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
+-- #  This file is a part of CodingTeam. See <http://www.codingteam.net>.
+-- #  Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
 -- #
--- #    This program is free software: you can redistribute it and/or modify
--- #    it under the terms of the GNU Affero General Public License as
--- #    published by the Free Software Foundation, version 3 only.
+-- #  This program is free software: you can redistribute it and/or modify
+-- #  it under the terms of the GNU Affero General Public License as
+-- #  published by the Free Software Foundation, version 3 only.
 -- #
--- #    This program is distributed in the hope that it will be useful,
--- #    but WITHOUT ANY WARRANTY; without even the implied warranty of
--- #    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--- #    GNU Affero General Public License for more details.
+-- #  This program is distributed in the hope that it will be useful,
+-- #  but WITHOUT ANY WARRANTY; without even the implied warranty of
+-- #  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-- #  GNU Affero General Public License for more details.
 -- #
--- #    You should have received a copy of the GNU Affero General Public License
--- #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+-- #  You should have received a copy of the GNU Affero General Public License
+-- #  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 --
 -- config
@@ -337,6 +337,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` varchar(255) collate utf8_bin NOT NULL,
   `jid` tinytext collate utf8_bin NOT NULL,
   `url` tinytext collate utf8_bin NOT NULL,
+  `optional_openid` tinytext collate utf8_bin NOT NULL,
   `avatar` tinytext collate utf8_bin NOT NULL,
   `level` enum('administrator','member','banned','deleted') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,

@@ -159,16 +159,24 @@ class CodingTeam
                               $xml->db->database, $xml->db->username,
                               $xml->db->password, $error);
 
+        // Get the forge configuration
+        require(CT_BASEDIR.'/inc/classes/config.php');
+        global $ct_dbconfig;
+        $ct_dbconfig = Config::listkeys($ct_db);
+
         // Store the authentification type
         $auth_type = $xml->authentification->method;
         define('CT_AUTHENTIFICATION_METHOD', $auth_type);
 
         // Select an authentification method
         if ($auth_type == 'sql')
+            // Default method: the user need nickname/password to login
             require(CT_BASEDIR.'/inc/classes/session.sql.php');
         elseif ($auth_type == 'openid')
+            // The user need a valid OpenID URL to login
             require(CT_BASEDIR.'/inc/classes/session.openid.php');
         elseif ($auth_type == 'xmpp')
+            // The user need a connected XMPP account to login
             require(CT_BASEDIR.'/inc/classes/session.xmpp.php');
         else
             die ('Authentification method is not supported.');

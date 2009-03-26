@@ -35,6 +35,30 @@ class Config {
 
 
     /**
+     * List keys
+     *
+     * List all the stored configuration keys (this is a static method).
+     * @return
+     *   An array with the keys list.
+     */
+    static public function listkeys($db)
+    {
+        $req = $db->select('config', FALSE, '*', 'GROUP BY `group`');
+        $return = array();
+
+        foreach ($req as $group)
+        {
+            $group = $group['group'];
+            $keys = $db->select('config', array('group' => $group), '*');
+
+            array_push($return, array('group' => $group, 'keys' => $keys));
+        }
+
+        return $return;
+    }
+
+
+    /**
      * Update
      *
      * Update if the key exists or create it.
@@ -45,7 +69,7 @@ class Config {
      * @param $value
      *   The value of the key.
      */
-    function update($group, $field, $value)
+    public function update($group, $field, $value)
     {
         $idn = count($this->db->select('config', array('group' => $group,
                                                        'field' => $field)));
@@ -61,30 +85,6 @@ class Config {
 
 
     /**
-     * List keys
-     *
-     * List all the stored configuration keys.
-     * @return
-     *   An array with the keys list.
-     */
-    function listkeys()
-    {
-        $req = $this->db->select('config', FALSE, '*', 'GROUP BY `group`');
-        $return = array();
-
-        foreach ($req as $group)
-        {
-            $group = $group['group'];
-            $keys = $this->db->select('config', array('group' => $group), '*');
-
-            array_push($return, array('group' => $group, 'keys' => $keys));
-        }
-
-        return $return;
-    }
-
-
-    /**
      * Get
      *
      * Get a configuration key.
@@ -95,32 +95,35 @@ class Config {
      * @return
      *   The value of the key.
      */
-    function get($group, $field)
+    public function get($group, $field)
     {
-        $req = $this->db->select('config', array('group' => $group,
-                                                 'field' => $field), 'value');
-        if (count($req) == 1) 
-            $return = $req[0]['value'];
-        else
-            $return = FALSE;
+        global $ct_dbconfig;
 
-        if ($return)
-        {
-            if (in_array($return, array('true', 'false')))
-            {
-                switch ($return)
-                {
-                case 'true':
-                    return TRUE;
-                    break;
-            
-                case 'false':
-                    return FALSE;
-                }
-            }
-            else
-                return $return;
-        }
+        foreach ($ct_dbconfig as $groups)
+            if ($groups['group'] == $group)
+                foreach ($groups['keys'] as $keys)
+                    if ($keys['field'] == $field)
+                    {
+                        $return = $keys['value'];
+
+                        if ($return)
+                        {
+                            if (in_array($return, array('true', 'false')))
+                            {
+                                switch ($return)
+                                {
+                                case 'true':
+                                    return TRUE;
+                                    break;
+                            
+                                case 'false':
+                                    return FALSE;
+                                }
+                            }
+                            else
+                                return $return;
+                        }
+                    }
 
         return FALSE;
     }

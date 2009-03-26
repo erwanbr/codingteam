@@ -161,6 +161,21 @@ input:focus, textarea:focus {
   border: 1px #4F94CD solid;
 }
 
+input.jabberid, input.openid {
+  background-repeat: no-repeat;
+  background-position: center right;
+  padding-right: 25px;
+  width: 96px;
+}
+
+input.jabberid {
+  background-image: url('../../public/images/logo_xmpp.png');
+}
+
+input.openid {
+  background-image: url('../../public/images/logo_openid.png');
+}
+
 .submit {
   color: #000;
   background-color: #f0f0f0;

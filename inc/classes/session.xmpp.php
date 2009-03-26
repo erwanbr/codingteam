@@ -110,8 +110,10 @@ class Session extends BaseSession
     {
         global $autoconnect;
         global $referer;
+        global $err;
         $autoconnect = $_autoconnect;
         $referer = $_referer;
+        $err = $this->error;
 
         global $user;
         $user = getUser($jabberid, $this->ct_db, 'jid');
@@ -167,10 +169,23 @@ class Session extends BaseSession
                     }
                     else
                     {
+                        global $err;
                         $error = i18n('Authentification rejected.');
                         $http = '401 Unauthorized';
-                        $this->error->displayError($error, 0, $http);
+                        $err->displayError($error, 0, $http);
                     }
+                }
+
+                function Handler_message_error($message)
+                {
+                    // Disconnect from the server
+                    global $auth_jab;
+                    $auth_jab->Disconnect();
+
+                    global $err;
+                    $error = i18n('Authentification rejected.');
+                    $http = '401 Unauthorized';
+                    $err->displayError($error, 0, $http);
                 }
 
                 // Connect to the XMPP network

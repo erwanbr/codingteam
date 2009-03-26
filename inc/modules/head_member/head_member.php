@@ -127,12 +127,12 @@ class head_member {
                 'name="password" tabindex="2" />';
             elseif (CT_AUTHENTIFICATION_METHOD == 'openid')
                 echo '<input type="text" size="15" maxlength="255" '.
-                'name="openid" tabindex="1" />'.
+                'name="openid" class="openid" tabindex="1" />'.
                 '&nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
                 'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>';
             elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
                 echo '<input type="text" size="15" maxlength="255" '.
-                'name="jabberid" tabindex="1" />'.
+                'name="jabberid" class="jabberid" tabindex="1" />'.
                 '&nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
                 'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>';
 

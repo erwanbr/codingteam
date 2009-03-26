@@ -48,6 +48,14 @@ Using icons from these themes:
  License: GNU General Public License, version 3
  Description: Tangoish theme with bright orange colours.
 
+ * public/images/logo_openid.png
+ Website: http://openid.net
+ © Randy Reddig
+
+ * public/images/logo_xmpp.png
+ Website: http://xmpp.org
+ © 1999-2009 XMPP Standards Foundation 
+
                                       ----                                      
 
 Using these libraries:
