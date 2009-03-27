@@ -32,7 +32,10 @@ class JabberMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'jabber', 'link' => 'jabber/default/nbuser:desc', 'title' => i18n('Jabber'), 'position' => 2);
+        $this->notepadmenu = array('module' => 'jabber',
+                                   'link' => 'jabber/default/nbuser:desc',
+                                   'title' => i18n('Jabber'),
+                                   'position' => 2);
 
         // Page menu
         if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')

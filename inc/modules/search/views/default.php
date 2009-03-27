@@ -31,18 +31,13 @@ class View {
         $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Search'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Search'));
 
         // Available criterias
         $this->as_array = array('name' => i18n('Name/Title'),
                                 'author' => i18n('Author'),
                                 'date' => i18n('Date <em>(Y-m-d H:i:s)</em>'),
-                                'content' => i18n('Content')
-                               );
+                                'content' => i18n('Content'));
 
         $this->in_array = array('projects' => i18n('Projects'),
                                 'projects-bugs' => i18n('Bugs'),
@@ -50,8 +45,7 @@ class View {
                                 'projects-forum' => i18n('Forum'),
                                 'projects-news' => i18n('News'),
                                 'notepad' => i18n('Notepad'),
-                                'users' => i18n('Users')
-                                );
+                                'users' => i18n('Users'));
 
         // Retrieve all search criterias
         foreach ($_GET as $key => $value)
@@ -86,53 +80,46 @@ class View {
                                      'author' => 'userid',
                                      'date' => 'date',
                                      'content' => array('oneline', 'text'),
-                                     'db-table' => 'projects'
-                                    );
+                                     'db-table' => 'projects');
 
         $dbrules['projects-bugs'] = array('name' => 'name',
                                           'author' => 'authorid',
                                           'date' => 'datetime',
                                           'content' => 'text',
-                                          'db-table' => 'projects_bugs'
-                                          );
+                                          'db-table' => 'projects_bugs');
 
         $dbrules['projects-doc'] = array('name' => 'link',
                                           'author' => 'registered_id',
                                           'author_' => 'unregistered_nick',
                                           'date' => 'datetime',
                                           'content' => 'text',
-                                          'db-table' => 'projects_doc'
-                                          );
+                                          'db-table' => 'projects_doc');
 
         $dbrules['projects-forum'] = array('name' => 'title',
                                            'author' => 'registered_id',
                                            'author_' => 'unregistered_nick',
                                            'date' => 'datetime',
                                            'content' => 'text',
-                                           'db-table' => 'projects_forum'
-                                          );
+                                           'db-table' => 'projects_forum');
 
         $dbrules['projects-news'] = array('name' => 'title',
                                           'author' => 'authorid',
                                           'date' => 'datetime',
                                           'content' => 'text',
-                                          'db-table' => 'projects_news'
-                                          );
+                                          'db-table' => 'projects_news');
 
         $dbrules['notepad'] = array('name' => 'title',
                                     'author' => 'registered_id',
                                     'author_' => 'unregistered_nick',
                                     'date' => 'date',
                                     'content' => 'source',
-                                    'db-table' => 'notepad'
-                                   );
+                                    'db-table' => 'notepad');
 
         $dbrules['users'] = array('name' => array('nickname', 'name', 'surname'),
-                                  'author' => array('nickname', 'name', 'surname'),
-                                  'date' => 'date',
-                                  'content' => array('nickname', 'name', 'surname'),
-                                  'db-table' => 'users'
-                                 );
+                            'author' => array('nickname', 'name', 'surname'),
+                            'date' => 'date',
+                            'content' => array('nickname', 'name', 'surname'),
+                            'db-table' => 'users');
 
         // Search in database
         $rules = $dbrules[$this->in];
@@ -149,8 +136,10 @@ class View {
                 {
                     if (is_int($this->keyword))
                         $where = array($value => $this->keyword);
-                    elseif (in_array($value.'_', $rules) && $this->as == 'author')
-                        $where = array($value.'_' => array($this->keyword, 'LIKE'));
+                    elseif (in_array($value.'_', $rules) &&
+                            $this->as == 'author')
+                        $where = array($value.'_' => array($this->keyword,
+                                                           'LIKE'));
                     else
                         $where = array($value => array($this->keyword, 'LIKE'));
                 }
@@ -167,13 +156,15 @@ class View {
                     $sql .= 'AND `projectid` = "'.$prjclass->getId().'" ';
             }
 
-            if (!empty($this->version) && !in_array($this->in, array('projects-doc', 'projects-forum', 'projects-news')))
+            if (!empty($this->version) && !in_array($this->in,
+                array('projects-doc', 'projects-forum', 'projects-news')))
             {
                 $prjclass = getClass('projects.projects', $this->ct_db);
                 if ($prjclass->load($this->project, 'dbname'))
                 {
                     $vrnclass = getClass('project.versions', $this->ct_db);
-                    if ($vrnclass->versionExist($prjclass->getId(), $this->version))
+                    if ($vrnclass->versionExist($prjclass->getId(),
+                                                $this->version))
                         $sql .= 'AND `version` = "'.$this->version.'" ';
                 }
             }
@@ -208,11 +199,14 @@ class View {
                                  'surname' => array($this->keyword, 'LIKE')
                                 );
 
-                $this->projects_results = $this->ct_db->select('projects', $p_where, '*', 'LIMIT 0, '.$max, 'OR');
-                $this->users_results = $this->ct_db->select('users', $u_where, '*', 'LIMIT 0, '.$max, 'OR');
+                $this->projects_results = $this->ct_db->select('projects',
+                                        $p_where, '*', 'LIMIT 0, '.$max, 'OR');
+                $this->users_results = $this->ct_db->select('users',
+                                        $u_where, '*', 'LIMIT 0, '.$max, 'OR');
             }
             else
-                $this->search_results = $this->ct_db->select($rules['db-table'], $where, '*', $sql.' LIMIT 0, '.$max, 'OR');
+                $this->search_results = $this->ct_db->select($rules['db-table'],
+                                    $where, '*', $sql.' LIMIT 0, '.$max, 'OR');
         }
 
         // Show the real nickname to user
@@ -232,11 +226,13 @@ class View {
         $openforge = $xml->createElement('openforge');
         $xml->appendChild($openforge);
 
+        $version = file_get_contents(CT_BASEDIR.'/VERSION');
+
         // Append the forge info
         $forge = $openforge->appendChild($xml->createElement('forge'));
         $forge->appendChild($xml->createElement('name', 'CodingTeam'));
         $forge->appendChild($xml->createElement('url', CT_BASEURL));
-        $forge->appendChild($xml->createElement('version', file_get_contents(CT_BASEDIR.'/VERSION')));
+        $forge->appendChild($xml->createElement('version', $version));
         $forge->appendChild($xml->createElement('apiversion', '0.1'));
 
         // Append the results sended by the module
@@ -255,7 +251,8 @@ class View {
                 $usr->setAttribute('nickname', $user['nickname']);
                 $usr->setAttribute('firstname', $user['name']);
                 $usr->setAttribute('lastname', $user['surname']);
-                $usr->setAttribute('url', CT_BASEURL.'users/show/'.$user['nickname']);
+                $usr->setAttribute('url', CT_BASEURL.'users/show/'.
+                                          $user['nickname']);
 
                 $users->appendChild($usr);
             }
@@ -275,7 +272,8 @@ class View {
 
                 $prj->setAttribute('name', $project['dbname']);
                 $prj->setAttribute('title', $project['name']);
-                $prj->setAttribute('url', CT_BASEURL.'project/'.$project['dbname']);
+                $prj->setAttribute('url', CT_BASEURL.'project/'.
+                                          $project['dbname']);
 
                 $projects->appendChild($prj);
             }
@@ -294,99 +292,26 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1>'.i18n('Search in CodingTeam').'</h1>
-        <h2>'.i18n('Edit criterias').'</h2>
-        <form action="'.getURLbyTags($this->page).'/" method="get">
-        <table style="width: 72%;">
-         <tr>
-          <td style="width: 25%;" class="border_right"><strong>'.i18n('Search for:').'</strong></td>
-          <td style="padding-left: 10px;"><input type="text" name="keyword" style="width: 95%" value="'.((!empty($this->keyword)) ? htmlspecialchars($this->keyword) : '').'" /></td>
-         </tr>
-         <tr>
-          <td style="width: 25%;vertical-align: top;" class="border_right"><strong>'.i18n('As:').'</strong></td>
-          <td style="padding-left: 10px;">';
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
 
-        foreach ($this->as_array as $key => $value)
-        {
-            $this->maincontent .= '<label><input type="radio" name="as" value="'.$key.'"';
+        $construct['as_array'] = $this->as_array;
+        $construct['in_array'] = $this->in_array;
+        $construct['as'] = $this->as;
+        $construct['in'] = $this->in;
+        $construct['keyword'] = $this->keyword;
+        $construct['project'] = $this->project;
+        $construct['version'] = $this->version;
 
-            if ($this->as == $key)
-                $this->maincontent .= ' checked="checked"';
-
-            $this->maincontent .= ' />&nbsp;'.$value.'</label><br />';
-        }
-
-        $this->maincontent .= '</td>
-         <tr>
-          <td style="width: 25%;vertical-align: top;" class="border_right"><strong>'.i18n('In:').'</strong></td>
-          <td style="padding-left: 10px;">
-            <select name="in" style="width: 95%;">';
-
-        foreach ($this->in_array as $key => $value)
-        {
-            $this->maincontent .= '<option value="'.$key.'"';
-
-            if ($this->in == $key)
-                $this->maincontent .= ' selected="selected"';
-
-            $this->maincontent .= '>';
-
-            $explode = explode('-', $key);
-            if (isset($explode[1]))
-                $this->maincontent .= '&nbsp;&nbsp;';
-
-            $this->maincontent .= $value.'</option>';
-        }
-
-        $this->maincontent .= '</select>
-          </td>
-         </tr>
-         <tr>
-          <td style="width: 25%;" class="border_right"><strong>'.i18n('Show by project:').'</strong></td>
-          <td style="padding-left: 10px;"><input type="text" name="project" style="width: 50%;" value="'.((!empty($this->project)) ? htmlspecialchars($this->project) : '').'" />
-          <strong>'.i18n('version: ').'</strong><input type="text" name="version" style="width: 20%;" value="'.((!empty($this->version)) ? htmlspecialchars($this->version) : '').'" /></td>
-         </tr>
-
-         <tr>
-          <td style="width: 25%;" class="border_right"><strong>'.i18n('Results number:').'</strong></td>
-          <td style="padding-left: 10px;padding-bottom: 10px;" class="border_bottom""><select name="max">
-            <option value="20" '.( (isset($_GET['max']) && $_GET['max'] == 20) ? ' selected="selected"' : '').'>20</option>
-            <option value="40" '.( (isset($_GET['max']) && $_GET['max'] == 40) ? ' selected="selected"' : '').'>40</option>
-            <option value="60" '.( (isset($_GET['max']) && $_GET['max'] == 60) ? ' selected="selected"' : '').'>60</option>
-            <option value="80" '.( (isset($_GET['max']) && $_GET['max'] == 80) ? ' selected="selected"' : '').'>80</option>
-            <option value="100" '.( (isset($_GET['max']) && $_GET['max'] == 100) ? ' selected="selected"' : '').'>100</option>
-            <option value="120" '.( (isset($_GET['max']) && $_GET['max'] == 120) ? ' selected="selected"' : '').'>120</option>
-          </select></td>
-         </tr>
-
-        </table>
-        <p>
-          <input type="submit" class="submit" value="'.i18n('Search').'" style="margin-top: 30px;width: 150px;" />
-        </p>
-        </form>
-        <p>&nbsp;</p>
-        <h2>'.i18n('Results').'</h2>
-
-        <table style="width: 100%;">
-          <thead>
-            <tr>
-              <th colspan="2">'.$this->in_array[$this->in].'</th>
-            </tr>
-          </thead>
-          <tbody>';
-
+        $results = array();
         if (!empty($this->keyword) && count($this->search_results) > 0)
         {
-            $i = 0;
+            $construct['has_results'] = TRUE;
+
             foreach ($this->search_results as $result)
             {
-                if ($i & 1)
-                    $color = 'background_table_second';
-                else
-                    $color = 'background_table_first';
-
                 if (isset($result['projectid']))
                 {
                     $prjclass = getClass('projects.projects', $this->ct_db);
@@ -397,137 +322,92 @@ class View {
                 switch ($this->in)
                 {
                     case 'projects':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 20%;background-image: url(\'public/images/icons/mimetypes/package-x-generic.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="project/'.htmlspecialchars($result['dbname']).'" style="display: block;">
-                              '.htmlspecialchars($result['name']).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['oneline']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 27,
+                                    'image' => 'public/images/icons/mimetypes/package-x-generic.png',
+                                    'link' => 'project/'.htmlspecialchars($result['dbname']),
+                                    'name' => htmlspecialchars($result['name']),
+                                    'text' => map_str(htmlspecialchars($result['oneline']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'projects-bugs':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 27%;background-image: url(\'public/images/icons/categories/preferences-system.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="project/'.$dbname.'/bugs/show/'.$result['id'].'" style="display: block;">
-                              '.map_str(htmlspecialchars($result['name']), 42).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['text']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 27,
+                                    'image' => 'public/images/icons/categories/preferences-system.png',
+                                    'link' => 'project/'.$dbname.'/bugs/show/'.$result['id'],
+                                    'name' => map_str(htmlspecialchars($result['name']), 42),
+                                    'text' => map_str(htmlspecialchars($result['text']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'projects-doc':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 16%;background-image: url(\'public/images/icons/apps/accessories-dictionary.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="project/'.$dbname.'/doc/'.htmlspecialchars($result['link']).':'.convertDate(
-                            $result['datetime'], 'datetime', 'timestamp').'" style="display: block;">
-                              '.map_str(htmlspecialchars($result['link']), 20).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['log']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 16,
+                                    'image' => 'public/images/icons/apps/accessories-dictionary.png',
+                                    'link' => 'project/'.$dbname.'/doc/'.htmlspecialchars($result['link']).':'.
+                                              convertDate($result['datetime'], 'datetime', 'timestamp'),
+                                    'name' => map_str(htmlspecialchars($result['link']), 20),
+                                    'text' => map_str(htmlspecialchars($result['log']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'projects-forum':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 27%;background-image: url(\'public/images/icons/actions/mail-reply-all.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="project/'.$dbname.'/forum/show/'.$result['id'].'" style="display: block;">
-                              '.map_str(htmlspecialchars($result['title']), 42).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['text']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 27,
+                                    'image' => 'public/images/icons/actions/mail-reply-all.png',
+                                    'link' => 'project/'.$dbname.'/forum/show/'.$result['id'],
+                                    'name' => map_str(htmlspecialchars($result['title']), 42),
+                                    'text' => map_str(htmlspecialchars($result['text']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'projects-news':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 27%;background-image: url(\'public/images/icons/apps/accessories-dictionary.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="project/'.$dbname.'/news/show/'.$result['id'].'-'.$result['link'].'" style="display: block;">
-                              '.map_str(htmlspecialchars($result['title']), 42).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['text']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 27,
+                                    'image' => 'public/images/icons/apps/accessories-dictionary.png',
+                                    'link' => 'project/'.$dbname.'/news/show/'.$result['id'],
+                                    'name' => map_str(htmlspecialchars($result['title']), 42),
+                                    'text' => map_str(htmlspecialchars($result['text']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'notepad':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 20%;background-image: url(\'public/images/icons/actions/edit-paste.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="paste/show/'.$result['id'].'" style="display: block;">
-                              '.map_str(htmlspecialchars($result['title']), 32).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.map_str(htmlspecialchars($result['source']), 120).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 20,
+                                    'image' => 'public/images/icons/actions/edit-paste.png',
+                                    'link' => 'paste/show/'.$result['id'],
+                                    'name' => map_str(htmlspecialchars($result['title']), 32),
+                                    'text' => map_str(htmlspecialchars($result['source']), 120));
+                        array_push($results, $re);
                         break;
 
                     case 'users':
-                        $this->maincontent .= '
-                        <tr>
-                          <td style="width: 20%;background-image: url(\'public/images/icons/stock/generic/stock_people.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                            <a href="users/show/'.htmlspecialchars($result['nickname']).'" style="display: block;">
-                              '.htmlspecialchars($result['nickname']).'
-                            </a>
-                          </td>
-                          <td class="'.$color.'">
-                            '.htmlspecialchars($result['name']).' '.htmlspecialchars($result['surname']).'
-                          </td>
-                        </tr>';
+                        $re = array('width' => 20,
+                                    'image' => 'public/images/icons/stock/generic/stock_people.png',
+                                    'link' => 'users/show/'.htmlspecialchars($result['nickname']),
+                                    'name' => htmlspecialchars($result['nickname']),
+                                    'text' => htmlspecialchars($result['name']).' '.htmlspecialchars($result['surname']));
+                        array_push($results, $re);
                         break;
                 }
-
-                $i ++;
             }
+
+            $construct['results'] = $results;
         }
         else
-        {
-            $this->maincontent .= '
-            <tr>
-              <td colspan="2">&nbsp;'.i18n('No results.').'</td>
-            </tr>';
-        }
+            $construct['has_results'] = FALSE;
 
-        $this->maincontent .= '
-          </tbody>
-        </table>';
 
+        /* External search.
+         * The next code implements external search based on the OpenForge
+         * API version 0.1. You should take a look at http://openforge.info
+         */
+        $construct['external_search'] = FALSE;
         if (!empty($this->keyword))
         {
             // OpenForge - external search
-            $this->config = getClass('config', $this->ct_db);
-            if (in_array($this->in, array('projects', 'users')) && $this->config->get('openforge', 'esearch-active'))
+            $config = getClass('config', $this->ct_db);
+            if (in_array($this->in, array('projects', 'users')) &&
+                $config->get('openforge', 'esearch-active'))
             {
-                $this->maincontent .= '<p>&nbsp;</p>
-                <h2>'.i18n('External results').'</h2>
-                <table style="width: 100%;">
-                  <thead>
-                    <tr>
-                      <th colspan="2">'.$this->in_array[$this->in].'</th>
-                    </tr>
-                  </thead>
-                  <tbody>';
+                $construct['external_search'] = TRUE;
 
-                $servers_list = $this->config->get('openforge', 'esearch-servers');
+                $servers_list = $config->get('openforge', 'esearch-servers');
 
                 if (!empty($servers_list))
                 {
@@ -536,31 +416,28 @@ class View {
                     else
                         $servers = array($servers_list);
 
+                    $construct['external_servers'] = array();
+
                     foreach ($servers as $server)
                     {
-                        $this->maincontent .= '
-                        <tr>
-                          <td colspan="2" class="background_title">
-                            <ul>
-                              <li>'.i18n('Results from <strong>%(server)s</strong>:', array('server' => $server)).'</li>
-                            </ul>
-                          </td>
-                        </tr>';
+                        $array = array('name' => $server);
 
                         // Max
                         if (!isset($_GET['max']))
                             $max = 20;
-                        elseif (in_array($_GET['max'], array(20, 40, 60, 80, 100, 120)))
+                        elseif (in_array($_GET['max'], array(20, 40, 60,
+                                                             80, 100, 120)))
                             $max = $_GET['max'];
                         else
                             $max = 20;
 
                         // Load the XML file for search results
                         error_reporting(0);
-                        $xml = simplexml_load_file($server.'search/'.$this->keyword);
+                        $xml = simplexml_load_file($server.'search/'.
+                                                   $this->keyword);
                         $nb = 0;
 
-                        // Select path
+                        // Search a project
                         if ($this->in == 'projects')
                         {
                             $path = $xml->search->projects->project;
@@ -568,6 +445,7 @@ class View {
                             if (isset($xml->search->projects))
                                 $nb = count($xml->search->projects->children());
                         }
+                        // Search an user
                         else
                         {
                             $path = $xml->search->users->user;
@@ -575,6 +453,8 @@ class View {
                             if (isset($xml->search->users))
                                 $nb = count($xml->search->users->children());
                         }
+
+                        $array['results'] = array();
 
                         $i = 0;
                         if ($nb > 0)
@@ -587,48 +467,30 @@ class View {
                                 $attributes = $element->attributes();
 
                                 if ($this->in == 'projects')
-                                    $this->maincontent .= '
-                                    <tr>
-                                      <td style="width: 20%;background-image: url(\'public/images/icons/mimetypes/package-x-generic.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                                        <a href="'.$attributes->url.'" style="display: block;">
-                                          '.htmlspecialchars($attributes->title).'
-                                        </a>
-                                      </td>
-                                      <td>'.htmlspecialchars($attributes->title).'</td>
-                                    </tr>';
+                                    array_push($array['results'], array(
+                                    'image' => 'public/images/icons/mimetypes/package-x-generic.png',
+                                    'link' => htmlspecialchars($attributes->url),
+                                    'name' => htmlspecialchars($attributes->title),
+                                    'text' => htmlspecialchars($attributes->title)));
                                 else
-                                    $this->maincontent .= '
-                                    <tr>
-                                      <td style="width: 20%;background-image: url(\'public/images/icons/stock/generic/stock_people.png\');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
-                                        <a href="'.$attributes->url.'" style="display: block;">
-                                          '.htmlspecialchars($attributes->nickname).'
-                                        </a>
-                                      </td>
-                                      <td>
-                                        '.htmlspecialchars($attributes->firstname).' '.htmlspecialchars($attributes->lastname).'
-                                      </td>
-                                    </tr>';
+                                    array_push($array['results'], array(
+                                    'image' => 'public/images/icons/stock/generic/stock_people.png',
+                                    'link' => htmlspecialchars($attributes->url),
+                                    'name' => htmlspecialchars($attributes->nickname),
+                                    'text' => htmlspecialchars($attributes->firstname).' '.htmlspecialchars($attributes->lastname)));
 
                                 $i ++;
                             }
                         }
-                        else
-                            $this->maincontent .= '
-                            <tr>
-                              <td colspan="2">&nbsp;'.i18n('No results.').'</td>
-                            </tr>';
+
+                        $array['nb'] = $nb;
+                        array_push($construct['external_servers'], $array);
                     }
                 }
-
-                $this->maincontent .= '
-                  </tbody>
-                </table>';
-
             }
+        }
 
-        } 
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
