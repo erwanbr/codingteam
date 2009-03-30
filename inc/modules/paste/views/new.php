@@ -27,15 +27,9 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Paste to the notepad'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Paste to the notepad'));
 
         // Paste class
         $this->paste = getClass('paste.paste', $this->ct_db);
@@ -81,14 +75,19 @@ class View {
                 $registered_id = $_SESSION['id'];
 
                 // Test
-                if (empty($this->form_title) OR empty($this->form_code) OR empty($this->form_language))
-                    $this->form_error = i18n('You need to choose a title, a language and you have to enter the text to paste.');
+                if (empty($this->form_title) OR empty($this->form_code) OR
+                    empty($this->form_language))
+                    $this->form_error = i18n('You need to choose a title, a '.
+                                             'language and you have to enter '.
+                                             'the text to paste.');
             }
             else
             {
                 // No special chars in the nickname
                 if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
-                    $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
+                    $this->form_error = i18n('No special characters in '.
+                                             'nickname (Authorized characters '.
+                                             'are 0-9, A-Z and a-z).');
     
                 $unregistered_nick = $this->form_nickname;
     
@@ -97,8 +96,11 @@ class View {
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
         
                 // Test
-                if (empty($this->form_title) OR empty($this->form_nickname) OR empty($this->form_code) OR empty($this->form_language))
-                    $this->form_error = i18n('You need to choose a title, a nickname, a language and you have to enter the text to paste.');
+                if (empty($this->form_title) OR empty($this->form_nickname) OR
+                    empty($this->form_code) OR empty($this->form_language))
+                    $this->form_error = i18n('You need to choose a title, a '.
+                                             'nickname, a language and you '.
+                                             'have to enter the text to paste.');
     
                 // Check captcha
                 if (!ereg("^([0-9a-z]{40})$" , $captcha_))
@@ -120,15 +122,15 @@ class View {
                     $pid = 0;
         
                 // Insert in the database
-                $id = $this->paste->addPaste(array('pid' => $pid,
-                                                   'title' => $this->form_title,
-                                                   'registered_id' => $registered_id,
-                                                   'unregistered_nick' => $unregistered_nick,
-                                                   'language' => $this->form_language,
-                                                   'source' => $this->form_code,
-                                                   'code' => $code_colorized,
-                                                   'time' => $this->form_time,
-                                                  ));
+                $id = $this->paste->addPaste(
+                             array('pid' => $pid,
+                                   'title' => $this->form_title,
+                                   'registered_id' => $registered_id,
+                                   'unregistered_nick' => $unregistered_nick,
+                                   'language' => $this->form_language,
+                                   'source' => $this->form_code,
+                                   'code' => $code_colorized,
+                                   'time' => $this->form_time));
 
                 deleteCacheVersion('/paste');
                 
@@ -140,15 +142,15 @@ class View {
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'.i18n('Notepad').'</h1>
-        <h2>'.i18n('Add a new entrie').'</h2>';
+        $construct = array();
+        $construct['__tpl__'] = 'new.tpl';
 
-        $captcha = generateCaptcha();
-
-        if (is_string($this->form_error))
-            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+        $construct['captcha'] = generateCaptcha();
+        $construct['form_error'] = $this->form_error;
+        $construct['form_nickname'] = $this->form_nickname;
+        $construct['form_time'] = $this->form_time;
 
         if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
         {
@@ -160,120 +162,52 @@ class View {
                 $pid_form_source = $this->paste->getSource();
             }
             elseif (isset($this->page[3]))
-                exit(i18n('Error: paste not found.'));
+                $this->error->displayError((i18n('Error: paste not found.')), 0);
         }
 
-        function show_time_available_request ($pstform, $tag)
-        {
-            $return = '<strong>'.i18n('Time available:').'</strong><br />'."\n";
-        
-            if ($tag)
-            {
-                $return .= '<label><input type="radio" name="time" value="0"';
-                if (empty($pstform))
-                    $return .= ' checked="checked"';
-                else
-                    if ($pstform == 'd')
-                        $return .= ' checked="checked"';
-                $return .= '/>'.i18n('A day').'</label>&nbsp;&nbsp;
-                        <label><input type="radio" name="time" value="1"';
-                if (!empty($pstform))
-                    if ($pstform == 'm')
-                        $return .= ' checked="checked"';
-                $return .= '/>'.i18n('A month').'</label>&nbsp;&nbsp;
-                            <label><input type="radio" name="time" value="2"';
-                if (!empty($pstform))
-                    if ($pstform == 'f')
-                        $return .= ' checked="checked"';
-                $return .= '/>'.i18n('Forever').'</label><br /><br />'."\n";
-            }
-            else
-            {
-                $return .= '<em>'.i18n('Not available when editing.').'</em><br /><br />';
-                $return .= '<input type="hidden" name="time" value="2" />';
-            }
-            
-            return $return;
-        }
-    
-        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-        <input type="hidden" name="pid" value="';
         if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
-            $this->maincontent .= $this->page[4];
+            $construct['pid'] = $this->page[4];
         elseif (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
-            $this->maincontent .= $this->page[3];
-        $this->maincontent .= '" />
-        <div style="float: right;margin-right: 50px;width: 210px;">'."\n";
-        
-        if (!$this->ct_session->isLogged())
-        {
-            if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
-                $this->maincontent .= show_time_available_request($this->form_time, 0);
-            else
-                $this->maincontent .= show_time_available_request($this->form_time, 1);
-            
-            $this->maincontent .= '<strong>'.i18n('Captcha security:').'</strong><br />
-            '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
-            <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br /><br />'."\n";
-        }
-        $this->maincontent .= '</div><p>
-        <strong>'.i18n('Snippet title:').'</strong><br />
-        <input type="text" style="width:200px;" maxlength="255" name="title" value="';
-        
+            $construct['pid'] = $this->page[3];
+
         if (!empty($this->form_title))
-            $this->maincontent .= htmlspecialchars($this->form_title);
+            $construct['snippet_title'] = htmlspecialchars($this->form_title);
         elseif (!empty($pid_form_title))
-            $this->maincontent .= $pid_form_title;
-        $this->maincontent .= '" /><br /><br />'."\n";
-    
-        if ($this->ct_session->isLogged())
-        {
-            $this->maincontent .= '<input type="hidden" name="nickname" value="" />';
-            if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
-                $this->maincontent .= show_time_available_request($this->form_time, 0);
-            else
-                $this->maincontent .= show_time_available_request($this->form_time, 1);
-        }
-        else
-        {
-            $this->maincontent .= '<strong>'.i18n('Nickname:').'</strong><br />
-            <input type="text" style="width:200px;" maxlength="255" name="nickname" value="';
-            if (!empty($this->form_nickname))
-                echo htmlspecialchars($this->form_nickname);
-            $this->maincontent .= '" /><br /><br />'."\n";
-        }
-    
-        $this->maincontent .= '<strong>'.i18n('Language:').'</strong><br />
-        <select name="language" style="width:205px;">';
-    
+            $construct['snippet_title'] = $pid_form_title;
+
+        $construct['snippet_language'] = array();
         require(CT_BASEDIR.'/inc/data/language.php');
         foreach ($language as $key => $value)
             if ($key == 'text' AND empty($this->form_language) AND empty($pid_form_language))
-                $this->maincontent .= '<option value="'.$key.'" selected="selected">'.$value.'</option>';
+                array_push($construct['snippet_language'], array('key' => $key,
+                                                                 'val' => $value,
+                                                                 'sel' => TRUE));
             elseif ($this->form_language == $key)
-                $this->maincontent .= '<option value="'.$key.'" selected="selected">'.$value.'</option>';
+                array_push($construct['snippet_language'], array('key' => $key,
+                                                                 'val' => $value,
+                                                                 'sel' => TRUE));
             elseif ($pid_form_language == $key)
-                $this->maincontent .= '<option value="'.$key.'" selected="selected">'.$value.'</option>';
+                array_push($construct['snippet_language'], array('key' => $key,
+                                                                 'val' => $value,
+                                                                 'sel' => TRUE));
             else
-                $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
+                array_push($construct['snippet_language'], array('key' => $key,
+                                                                 'val' => $value,
+                                                                 'sel' => FALSE));
 
-        $this->maincontent .= '</select><br /><br />
-        <strong>'.i18n('Code:').'</strong><br />
-        <textarea name="code" cols="100" rows="20" style="width: 98%;">';
-        
         if (!empty($this->form_code))
-            $this->maincontent .= htmlspecialchars($this->form_code);
+            $construct['snippet_code'] = htmlspecialchars($this->form_code);
         elseif (!empty($pid_form_source))
-            $this->maincontent .= htmlspecialchars($pid_form_source);
+            $construct['snippet_code'] = htmlspecialchars($pid_form_source);
 
-        $this->maincontent .= '</textarea><br /><br />
-        <input class="submit" style="width:100px;" type="submit" value="'.i18n('Paste!').'" />
-        </p>
-        </form>';
+        $construct['is_logged'] = $this->ct_session->isLogged();
 
-        return $this->maincontent;
+        if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
+            $construct['ask_time'] = FALSE;
+        else
+            $construct['ask_time'] = TRUE;
+
+        return $construct;
     }
 }
 ?>

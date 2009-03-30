@@ -27,15 +27,10 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Notepad'),
-                                'feed'         => 'paste',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Notepad'),
+                                'feed'  => 'paste');
 
         // Delete
         $this->paste = getClass('paste.paste', $db);
@@ -48,14 +43,16 @@ class View {
             {
                 $date_a = explode('-', mb_substr($list[$i]['date'], 0, 10));
                 $date_b = explode(':', mb_substr($list[$i]['date'], 11, 19));
-        
+
                 $date_src = mktime();
-                $date_post = mktime($date_b[0], $date_b[1], $date_b[2], $date_a[1], $date_a[2], $date_a[0]);
-            
+                $date_post = mktime($date_b[0], $date_b[1], $date_b[2],
+                                    $date_a[1], $date_a[2], $date_a[0]);
+
                 $result = $date_src - $date_post;
                 $days = (int)$result / (60 * 60 * 24);
-            
-                if ( ($list[$i]['time'] == 'd' AND $days > 1) OR ($list[$i]['time'] == 'm' AND $days > 30) )
+
+                if ( ($list[$i]['time'] == 'd' AND $days > 1) OR
+                     ($list[$i]['time'] == 'm' AND $days > 30) )
                 {
                     $this->paste->removePaste($list[$i]['id']);
                     deleteCacheVersion('/paste/show/'.$list[$i]['id']);
@@ -83,11 +80,14 @@ class View {
                 if(array_key_exists($list[$i]['language'], $language))
                 {
                     require_once(CT_BASEDIR.'/inc/libs/geshi.php');
-                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$list[$i]['language'].'.php'))
+                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.
+                        $list[$i]['language'].'.php'))
                     {
-                        $geshi = new GeSHi($list[$i]['source'], $list[$i]['language']);
+                        $geshi = new GeSHi($list[$i]['source'],
+                                           $list[$i]['language']);
                         $geshi->enable_line_numbers(GESHI_FANCY_LINE_NUMBERS, 2);
-                        $geshi->set_line_style('background: #fcfcfc;', 'background: #f0f0f0;');
+                        $geshi->set_line_style('background: #fcfcfc;',
+                                               'background: #f0f0f0;');
                         $geshi->set_tab_width(4);
                         $code = $geshi->parse_code();
                     }
@@ -121,61 +121,47 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
+
+        require(CT_BASEDIR.'/inc/data/language.php');
         $list = $this->paste->getLastPaste(20);
-        $this->maincontent .= '<h1 style="margin-bottom: 20px;">'.i18n('Notepad').'</h1>';
 
-        if (!$list)
-            $this->maincontent .= '<em>'.i18n('Not yet.').'</em>';
+        if ($list)
+            $construct['has_paste'] = TRUE;
         else
+            $construct['has_paste'] = FALSE;
+
+        $_list = array();
+        foreach ($list as $paste)
         {
-            $this->maincontent .= '<h2>'.i18n('Last 20 pastes').'</h2>
-
-            <table style="width: 100%;">
-            <thead>
-            <tr>
-              <th>'.i18n('Snippet title').'</th>
-              <th>'.i18n('Author').'</th>
-              <th>'.i18n('Language').'</th>
-            </tr>
-            </thead>
-            <tbody>';
-            $i = 0;
-            while ($i < count($list))
+            if (!empty($paste['unregistered_nick']))
+                $nick = htmlspecialchars($paste['unregistered_nick']);
+            else
             {
-                if ($i & 1)
-                    $class = 'background_table_second';
-                else
-                    $class = 'background_table_first';
-                
-                $this->maincontent .= '<tr><td style="width: 50%;" class="'.$class.'"><a href="paste/show/'.$list[$i]['id'].'"><strong>
-                        '.map_str(htmlspecialchars($list[$i]['title']), 45).'</strong></a></td>';
-                        
-                if (!empty($list[$i]['unregistered_nick']))
-                    $this->maincontent .= '<td style="width: 25%;" class="'.$class.'">'.htmlspecialchars($list[$i]['unregistered_nick']).'</td>';
-                else
-                {
-                    $user = getUser($list[$i]['registered_id'], $this->ct_db);
-                    $nick = htmlspecialchars($user->getNickname());
-                    $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><a href="users/show/'.$nick.'">'.$nick.'</a></td>';
-                }
-
-                require(CT_BASEDIR.'/inc/data/language.php');
-                $this->maincontent .= '<td style="width: 25%;" class="'.$class.'"><em>'.$language[$list[$i]['language']].'</em></td></tr>';
-                $i ++;
+                $user = getUser($paste['registered_id'], $this->ct_db);
+                $nck = htmlspecialchars($user->getNickname());
+                $nick = '<a href="users/show/'.$nck.'">'.$nck.'</a>';
             }
-            $this->maincontent .= '</tbody>
-            </table>
 
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/paste">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/paste">'.i18n('Atom').'</a>'
-                  )).'</div>';
+            array_push($_list,
+            array('link' => 'paste/show/'.$paste['id'],
+                  'title' => map_str(htmlspecialchars($paste['title']), 45),
+                  'nick' => $nick,
+                  'lang' => $language[$paste['language']]));
+
         }
+        $construct['list'] = $_list;
 
-        return $this->maincontent;
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+                                  array('rss' => '<a href="rss/paste">'.
+                                                 i18n('RSS').'</a>',
+                                        'atom' => '<a href="atom/paste">'.
+                                                  i18n('Atom').'</a>'));
+
+        return $construct;
     }
 }
 ?>

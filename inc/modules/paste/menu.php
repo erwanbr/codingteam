@@ -32,7 +32,10 @@ class PasteMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'paste', 'link' => 'paste', 'title' => i18n('Notepad'), 'position' => 3);
+        $this->notepadmenu = array('module' => 'paste',
+                                   'link' => 'paste',
+                                   'title' => i18n('Notepad'),
+                                   'position' => 3);
 
         // Page menu
         $this->pagemenu = '<ul id="rootmenu">';

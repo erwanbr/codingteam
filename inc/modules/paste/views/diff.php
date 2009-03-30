@@ -27,22 +27,19 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
-        
+
         // Security
         $explode = explode(':', $this->page[3]);
         $this->firstpaste = $explode[0];
         $this->secondpaste = $explode[1];
-        if (!array_key_exists(3, $this->page) || !isset($this->firstpaste) || !isset($this->secondpaste))
+        if (!array_key_exists(3, $this->page) ||
+            !isset($this->firstpaste) ||
+            !isset($this->secondpaste))
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Differences %(id)s - Paste', array('id' => $this->page[3])),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Differences %(id)s - Paste', array('id' => $this->page[3]));
+        $this->metatags = array('title' => $title);
     }
 
     function showFeed()
@@ -53,8 +50,11 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'diff.tpl';
+
         $this->paste = getClass('paste.paste', $this->ct_db);
 
         // Load datas for the first paste
@@ -74,15 +74,17 @@ class View {
 
         // Request diff lib
         require(CT_BASEDIR.'/inc/libs/diff.class.php');
-        $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
+        $diff = new Diff(explode("\n", $first_text),
+                         explode("\n", $second_text), 1);
 
-        $this->maincontent .= '<h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>
-        <h2>'.i18n('Differences between revision %(first)s and %(second)s',
-                   array('first' => '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>',
-                         'second' => '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>'
-                  )).'</h2>'.$diff->output;
+        $construct['title'] = htmlspecialchars($this->paste->getTitle());
+        $construct['infos'] = i18n('Differences between revision %(first)s and %(second)s',
+        array('first' => '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>',
+              'second' => '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>'));
 
-        return $this->maincontent;
+        $construct['diff'] = $diff->output;
+
+        return $construct;
     }
 }
 ?>

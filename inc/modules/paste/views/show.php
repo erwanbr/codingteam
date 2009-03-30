@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Security
         if (!array_key_exists(3, $this->page) || !is_numeric($this->page[3]))
@@ -40,16 +38,15 @@ class View {
         $this->object = $this->paste->load_by_id($id);
 
         if ($this->object)
-            $title = i18n('%(title)s - Paste', array('title' => map_str(htmlspecialchars($this->paste->getTitle()), 50)));
+        {
+            $title = map_str(htmlspecialchars($this->paste->getTitle()), 50);
+            $title = i18n('%(title)s - Paste', array('title' => $title));
+        }
         else
             $title = i18n('Not found');
 
         // Meta tags
-        $this->metatags = array('title'       => $title,
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => $title);
     }
 
     function showFeed()
@@ -67,7 +64,8 @@ class View {
                     if (!is_scalar($value))
                         exit('Error.');
 
-                if (isset($_POST['delete-paste']) && is_numeric($_POST['delete-paste']))
+                if (isset($_POST['delete-paste']) &&
+                    is_numeric($_POST['delete-paste']))
                 {
                     $this->paste->removePaste($_POST['delete-paste']);
                     deleteCacheVersion('/paste/show/'.$_POST['delete-paste']);
@@ -78,50 +76,46 @@ class View {
             }
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'show.tpl';
+
         if ($this->object)
         {
+            $construct['paste_exists'] = TRUE;
             $id = $this->paste->getId();
 
-            $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;"
-                    class="background_minor border_left">
-                    <a href="paste/download/'.$id.'">
-                      <span style="background-image: url(\'public/images/icons/actions/document-save.png\');" class="button">
-                        '.i18n('Download').'</span></a>
-                    <a href="paste/new/'.$id;
-            if ($this->paste->getPid() != 0)
-                $this->maincontent .= '/'.$this->paste->getPid();
-            $this->maincontent .= '">
-                      <span style="background-image: url(\'public/images/icons/actions/document-new.png\');" class="button">
-                        '.i18n('Edit').'</span></a></div>
-    
-            <h1>'.htmlspecialchars($this->paste->getTitle()).'</h1>';
+            $construct['id'] = $id;
+            $construct['pid'] = $this->paste->getPid();
+            $construct['title'] = htmlspecialchars($this->paste->getTitle());
+            $construct['user_infos'] = show_user_infos(
+                                       $this->paste->getUnregistered_nick(),
+                                       $this->paste->getRegistered_id(),
+                                       $this->ct_db, $this->lang, FALSE);
+            $construct['date'] = i18n('Added on %(date)s',
+                              array('date' => i18nDate($this->paste->getDate(),
+                                                       $this->lang)));
 
-            $this->maincontent .= '<table style="width: 100%;"><tr><td style="width: 20%;">
-            '.show_user_infos($this->paste->getUnregistered_nick(), $this->paste->getRegistered_id(), $this->ct_db, $this->lang, FALSE).'</td>
-            <td style="vertical-align: top;"><em>'.i18n('Added on %(date)s', array('date' => i18nDate($this->paste->getDate(), $this->lang))).'</em>';
-
+            $construct['is_admin'] = FALSE;
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
-                    $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-                      <p style="padding:0;margin:0;">
-                        <input type="hidden" name="delete-paste" value="'.$id.'" />
-                        <input type="submit" value="'.i18n('Delete this paste').'" />
-                      </p>
-                    </form>';
-
-            $this->maincontent .= '</td></tr></table>';
+                    $construct['is_admin'] = TRUE;
 
             $parent_req = $this->paste->getParent();
             if ($parent_req)
             {
-                $this->maincontent .= '<div style="background-image: url(\'public/images/icons/places/user-home.png\');" class="button">
-                      <strong>'.map_str(htmlspecialchars($parent_req['title']), 60).'</strong> - <a href="paste/show/'.$parent_req['id'].'">'.i18n('Show').'</a> -
-                      <a href="paste/new/'.$parent_req['id'].'">'.i18n('Edit').'</a> -
-                      <a href="paste/download/'.$parent_req['id'].'">'.i18n('Download').'</a></div>';
+                $construct['has_parent'] = TRUE;
+
+                $construct['parent_title'] = map_str(htmlspecialchars($parent_req['title']), 60);
+                $construct['parent_link'] = 'paste/show/'.$parent_req['id'];
+                $construct['parent_new'] = 'paste/new/'.$parent_req['id'];
+                $construct['parent_down'] = 'paste/download/'.$parent_req['id'];
             }
-    
+            else
+                $construct['has_parent'] = FALSE;
+
+            $construct['children'] = array();
             $req = $this->paste->getChildsByPid();
             if ($req)
             {
@@ -129,27 +123,26 @@ class View {
                 $precedent = $parent_req['id'];
                 while($i < count($req))
                 {
-                    $this->maincontent .= '<div style="background-image: url(\'public/images/icons/actions/edit-paste.png\');
-                      margin-left: 20px;background-position: 5px top;" class="button border_left_dashed">
-                      <strong '.( ($req[$i]['id'] == $id) ? 'class="background_important"' : '' ).'>'.map_str(htmlspecialchars($req[$i]['title']), 60).'</strong> -
-                      <a href="paste/show/'.$req[$i]['id'].'">'.i18n('Show').'</a> -
-                      <a href="paste/new/'.$req[$i]['id'].'/'.$req[$i]['pid'].'">'.i18n('Edit').'</a> -
-                      <a href="paste/download/'.$req[$i]['id'].'">'.i18n('Download').'</a>';
+                    $child = array('title' => map_str(htmlspecialchars($req[$i]['title']), 60),
+                                   'id' => $req[$i]['id'],
+                                   'pid' => $req[$i]['pid']);
 
                     if (isset($precedent))
-                        $this->maincontent .= ' - <a href="paste/diff/'.$precedent.':'.$req[$i]['id'].'">'.i18n('Differences').'</a>';
+                        $construct['precedent'] = $precedent.':'.$req[$i]['id'];
+                    else
+                        $construct['precedent'] = FALSE;
 
-                    $this->maincontent .='</div>';
-        
+                    array_push($construct['children'], $child);
                     $i ++;
                 }
             }
 
             $_code = $this->paste->getCode();
-
             $code_ = explode("\n", $_code);
             $code_future = '';
-            $code = '<table class="code border_top border_left border_bottom" style="width: 99%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
+            $code = '<table class="code border_top border_left border_bottom"'.
+                    ' style="width: 99%;margin-top: 10px;margin-bottom: 10px;'.
+                    '"><tr><td style="padding: 0;width: 1%;"><table>';
             $i = 1;
             foreach ($code_ as $line)
             {
@@ -158,20 +151,28 @@ class View {
                 else
                     $class = 'background_code_first';
 
-                $code .= '<tr id="line-'.$i.'"><td class="background_code_ln border_right" style="padding-right: 5px;min-width: 1.5em;width: 100%;text-align: right;"><a href="'.getURLByTags($this->page).'#line-'.$i.'">'.$i.'</a></td></tr>';
-                $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.'</pre></td></tr>';
+                $code .= '<tr id="line-'.$i.'"><td class="background_code_ln '.
+                         'border_right" style="padding-right: 5px;min-width: '.
+                         '1.5em;width: 100%;text-align: right;"><a href="'.
+                         getURLByTags($this->page).'#line-'.$i.'">'.$i.
+                         '</a></td></tr>';
+
+                $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.
+                                '</pre></td></tr>';
 
                 $i ++;
             }
-            $code .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
+            $code .= '</table></td><td style="padding: 0;width: 99%;"><table '.
+                     'style="width: 100%;overflow: auto;">'.$code_future.
+                     '</table></td></tr></table>';
 
-            require(CT_BASEDIR.'/inc/data/language.php');
-            $this->maincontent .= $code;
+            $construct['code'] = $code;
         }
         else
-            $this->maincontent .= i18n('Error: paste not found.');
+            $construct['paste_exists'] = FALSE;
 
-        return $this->maincontent;
+
+        return $construct;
     }
 }
 ?>

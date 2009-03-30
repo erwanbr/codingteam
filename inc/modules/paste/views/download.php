@@ -27,15 +27,9 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => 'Download',
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => 'Download');
 
         // Download
         $this->paste = getClass('paste.paste', $this->ct_db);
@@ -54,7 +48,7 @@ class View {
         {
             Header('Content-Type: application/force-download');
             Header('Content-type: text/plain');
-			Header('Content-Disposition: attachment; filename="'.$id.'.'.$ext.'"');
+            Header('Content-Disposition: attachment; filename="'.$id.'.'.$ext.'"');
     
             echo $source;
             exit();
@@ -69,7 +63,7 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
     }
 }

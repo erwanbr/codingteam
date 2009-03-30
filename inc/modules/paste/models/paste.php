@@ -14,16 +14,31 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Paste class
+ *
+ * This is used by the Notepad.
+ */
+
 class Paste {
     private $db;
-    protected $id, $pid, $title, $unregistered_nick, $registered_id, $author_ip, $language,
-    $source, $code, $time, $date;
+    protected $id, $pid, $title, $unregistered_nick, $registered_id,
+              $author_ip, $language, $source, $code, $time, $date;
 
     function __construct($db)
     {
         $this->db = $db;
     }
 
+
+    /**
+     * Get all paste
+     *
+     * Get all current things pasted on the forge.
+     * @return
+     *   An array.
+     */
     function getAllPaste()
     {
         $req = $this->db->select('notepad', FALSE, 'id, time, date');
@@ -42,6 +57,14 @@ class Paste {
             return $paste_list;
     }
 
+
+    /**
+     * Remove
+     *
+     * Remove a paste and children.
+     * @param $id
+     *   The paste id.
+     */
     function removePaste($id)
     {
         $this->db->delete('notepad', array('id' => $id));
@@ -54,20 +77,31 @@ class Paste {
         }
     }
 
+
+    /**
+     * Get last paste
+     *
+     * Get latest things pasted on the forge.
+     * @param $paste_number
+     *   The limit of paste to return.
+     * @return
+     *   An array.
+     */
     function getLastPaste($paste_number)
     {
-        $req = $this->db->select('notepad', FALSE, 'title, id, registered_id, unregistered_nick, language, date, source', 'ORDER BY id DESC LIMIT '.$paste_number);
+        $req = $this->db->select('notepad', FALSE, 'title, id, registered_id,'.
+                                 ' unregistered_nick, language, date, source',
+                                 'ORDER BY id DESC LIMIT '.$paste_number);
         $i = 0;
         while ($i < count($req))
         {
             $paste_list[$i] = array('id' => $req[$i]['id'],
-                                    'title' => $req[$i]['title'],
-                                    'registered_id' => $req[$i]['registered_id'],
-                                    'unregistered_nick' => $req[$i]['unregistered_nick'],
-                                    'language' => $req[$i]['language'],
-                                    'date' => $req[$i]['date'],
-                                    'source' => $req[$i]['source']
-                                   );
+                          'title' => $req[$i]['title'],
+                          'registered_id' => $req[$i]['registered_id'],
+                          'unregistered_nick' => $req[$i]['unregistered_nick'],
+                          'language' => $req[$i]['language'],
+                          'date' => $req[$i]['date'],
+                          'source' => $req[$i]['source']);
             $i++;
         }
         if ($i == 0)
@@ -76,35 +110,62 @@ class Paste {
             return $paste_list;
     }
 
+
+    /**
+     * Add a paste
+     *
+     * Paste something to the forge.
+     * @param $paste_array
+     *   An array describing the paste.
+     * @return
+     *   The PDO output.
+     */
     function addPaste($paste_array)
     {
         return $this->db->insert('notepad', array('pid' => $paste_array['pid'],
-                                                  'title' => $paste_array['title'],
-                                                  'registered_id' => $paste_array['registered_id'],
-                                                  'unregistered_nick' => $paste_array['unregistered_nick'],
-                                                  'author_ip' => $_SESSION['ip'],
-                                                  'language' => $paste_array['language'],
-                                                  'source' => $paste_array['source'],
-                                                  'time' => $paste_array['time'],
-                                                  'date' => date('Y-m-d H:i:s')
-                                                 ));
+                      'title' => $paste_array['title'],
+                      'registered_id' => $paste_array['registered_id'],
+                      'unregistered_nick' => $paste_array['unregistered_nick'],
+                      'author_ip' => $_SESSION['ip'],
+                      'language' => $paste_array['language'],
+                      'source' => $paste_array['source'],
+                      'time' => $paste_array['time'],
+                      'date' => date('Y-m-d H:i:s')));
     }
 
+
+    /**
+     * Unload
+     *
+     * Unload a precedently loaded paste.
+     */
     function unload()
     {
         $this->loaded = FALSE;
-        
-        unset($this->id, $this->pid, $this->title, $this->unregistered_nick, $this->registered_id,
-        $this->author_ip, $this->language, $this->source, $this->code, $this->time, $this->date);
+
+        unset($this->id, $this->pid, $this->title, $this->unregistered_nick,
+              $this->registered_id, $this->author_ip, $this->language,
+              $this->source, $this->code, $this->time, $this->date);
     }
 
+
+    /**
+     * Load by id
+     *
+     * Load a paste by its identifier.
+     * @param $paste_id
+     *   The paste id.
+     * @return
+     *   TRUE if the paste is loaded.
+     */
     function load_by_id($paste_id)
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->db->select('notepad', array('id' => $paste_id), '*', 'LIMIT 1');
+            $req = $this->db->select('notepad', array('id' => $paste_id), '*',
+                                     'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -184,7 +245,8 @@ class Paste {
             if(array_key_exists($this->language, $language))
             {
                 require(CT_BASEDIR.'/inc/libs/geshi.php');
-                if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$this->language.'.php'))
+                if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$this->language.
+                                '.php'))
                 {
                     $geshi = new GeSHi($this->source, $this->language);
                     $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
@@ -208,7 +270,8 @@ class Paste {
 
     function setTime($time)
     {
-        $this->db->update('notepad', array('time' => $time), array('id' => $this->id));
+        $this->db->update('notepad', array('time' => $time),
+                                     array('id' => $this->id));
         $this->time = $time;
     }
 
@@ -218,13 +281,22 @@ class Paste {
             return $this->date;
     }
 
+
+    /**
+     * Get Parent
+     *
+     * Get the parent paste for the current loaded one.
+     * @return
+     *   An array with the paste id and title.
+     */
     function getParent()
     {
         if($this->loaded)
         {
             if ($this->pid != 0)
             {
-                $req = $this->db->select('notepad', array('id' => $this->pid), 'id, title', 'LIMIT 1');
+                $req = $this->db->select('notepad', array('id' => $this->pid),
+                                         'id, title', 'LIMIT 1');
                 if (count($req))
                     return array('id' => $req[0]['id'],
                                  'title' => $req[0]['title']
@@ -239,14 +311,24 @@ class Paste {
         }
     }
 
+
+    /**
+     * Get Childs by PID
+     *
+     * Get children pastes for the current loaded one.
+     * @return
+     *   An array.
+     */
     function getChildsByPid()
     {
         if($this->loaded)
         {
             if ($this->pid != 0)
-                $req = $this->db->select('notepad', array('pid' => $this->pid), 'id, pid, title', 'OR `pid` = '.$this->id);
+                $req = $this->db->select('notepad', array('pid' => $this->pid),
+                                  'id, pid, title', 'OR `pid` = '.$this->id);
             else
-                $req = $this->db->select('notepad', array('pid' => $this->id), 'id, pid, title');
+                $req = $this->db->select('notepad', array('pid' => $this->id),
+                                         'id, pid, title');
 
             if (count($req))
             {
