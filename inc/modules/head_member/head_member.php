@@ -115,8 +115,10 @@ class head_member {
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
             <p>
             '.i18n('You are not logged in.').'<br />
-            <a href="users/register">'.i18n('Register').'</a> -
-            <a href="users/password">'.i18n('Password remember').'</a><br />';
+            <a href="users/register">'.i18n('Register').'</a>'.
+            ((CT_AUTHENTIFICATION_METHOD == 'sql') ? 
+            ' - <a href="users/password">'.i18n('Password remember') : '').
+            '</a><br />';
 
             if (CT_AUTHENTIFICATION_METHOD == 'sql')
                 echo '<input type="text" size="15" maxlength="255" '.
@@ -165,9 +167,12 @@ class head_member {
             <a href="users/show/'.$nickname.'"><strong>'.
             map_str($nickname, 16).'</strong></a><br />
             <ul>
-                <li><a href="users/edit/'.$nickname.'">'.i18n('Edit profile').
-                '</a></li>
-                <li><a href="users/logout">'.i18n('Log out').'</a></li>
+                <li><a href="users/register/'.$nickname.'">'.i18n('Edit profile').
+                '</a></li>'.
+                ((!$this->config->get('global', 'show-informationbox')) ?
+                '<li><a href="projects/add">'.i18n('Add a project').'</a></li>'
+                : '').
+                '<li><a href="users/logout">'.i18n('Log out').'</a></li>
             </ul>';
         }
     }

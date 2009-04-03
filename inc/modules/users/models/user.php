@@ -26,9 +26,9 @@
  * User class
  */
 class User {
-    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url,
-              $optional_openid, $avatar, $level, $lang;
-    private $password, $apache_password, $keyid, $db;
+    protected $id, $nickname, $surname, $name, $date, $email,
+              $jid, $url, $optional_openid, $avatar, $level, $lang;
+    private $password, $apache_password, $keyid, $ssh, $db;
 
     function __construct($db)
     {
@@ -93,12 +93,14 @@ class User {
      *   Unique hash of the user.
      * @param $lang
      *   Speaking-language of the user.
+     * @param $ssh
+     *   The SSH public key of the user.
      * @return
      *   The identifier of the new member.
      */
     function addUser($nickname, $password, $apache_password, $surname,
                      $name, $mail, $jabberid, $website, $openid,
-                     $avatar, $level, $hash, $lang)
+                     $avatar, $level, $hash, $lang, $ssh)
     {
         return $this->db->insert('users', array('nickname' => $nickname,
                                           'password' => md5($password),
@@ -113,7 +115,8 @@ class User {
                                           'avatar' => $avatar,
                                           'level' => $level,
                                           'keyid' => $hash,
-                                          'lang' => $lang));
+                                          'lang' => $lang,
+                                          'ssh' => $ssh));
     }
 
 
@@ -154,6 +157,7 @@ class User {
                 $this->password = $user['password'];
                 $this->apache_password = $user['apache_password'];
                 $this->keyid = $user['keyid'];
+                $this->ssh = $user['ssh'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -354,6 +358,18 @@ class User {
     {
         $this->updateField('keyid', $keyid);
         $this->keyid = $keyid;
+    }
+
+    function getSsh()
+    {
+        if ($this->loaded)
+            return $this->ssh;
+    }
+
+    function setSsh($ssh)
+    {
+        $this->updateField('ssh', $ssh);
+        $this->ssh = $ssh;
     }
 }
 ?>

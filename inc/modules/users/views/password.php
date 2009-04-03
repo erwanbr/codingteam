@@ -27,19 +27,14 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Password recovering'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Password recovering'));
 
         // Exit if logged
         if ($this->ct_session->isLogged())
-            $this->error->displayError(i18n('You cannot recover your password when you are logged.'), 0);
+            $this->error->displayError(i18n('You cannot recover your password '.
+                                            'when you are logged.'), 0);
     }
 
     function showFeed()
@@ -64,8 +59,11 @@ class View {
             if ($user)
             {
                 $key = $user->getKeyid();
-                $text = i18n('This is your personnal key (42 characters) for the second step of password recovering:'."\n".'%(key)s', array('key' => $key));
-                $mail = sendmail(i18n('Recovering password: your key'), $text, $user->getEmail(), $this->ct_db);
+                $text = i18n('This is your personnal key (42 characters) for '.
+                             'the second step of password recovering:'."\n".
+                             '%(key)s', array('key' => $key));
+                $mail = sendmail(i18n('Recovering password: your key'),
+                                 $text, $user->getEmail(), $this->ct_db);
                 if (!$mail)
                     $this->form_error = i18n('Mail cannot be sended!');
                 else
@@ -94,14 +92,18 @@ class View {
 
                 if ($user)
                 {
-                    exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($user->getNickname()).' '.escapeshellarg($password0)), $output);
+                    $escn = escapeshellarg($user->getNickname());
+                    $escp = escapeshellarg($password0);
+                    exec(escapeshellcmd('htpasswd -nbm '.$escn.' '.$escp),
+                                                                   $output);
                     $line = explode(':', $output[0]);
 
                     $user->setApache_password($line[1]);
 
                     foreach (array('projects', 'projects_admins') as $type)
                     {
-                        $projects = $classadm->getAdmins($user->getId(), 'user', $type);
+                        $projects = $classadm->getAdmins($user->getId(),
+                                                         'user', $type);
 
                         foreach ($projects as $project)
                         {
@@ -123,7 +125,8 @@ class View {
 
                     $user->setPassword(md5($password0));
                     
-                    $this->ct_session->login($user->getNickname(), $password0, 0);
+                    $this->ct_session->login($user->getNickname(),
+                                             $password0, 0);
                     Header('Location: '.CT_BASEURL.'index');
                 }
                 else
@@ -132,32 +135,15 @@ class View {
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        if (is_string($this->form_error))
-            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+        $construct = array();
+        $construct['__tpl__'] = 'password.tpl';
 
-        elseif (is_string($this->form_info))
-            $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
+        $construct['form_error'] = $this->form_error;
+        $construct['form_info'] = $this->form_info;
 
-        $this->maincontent .= '<h3>'.i18n('Step 1: Verify your email').'</h3>
-            <p>'.i18n('Write the email address of your account. You will soon receive a key for the step 2.').'</p>
-            <form action="'.getURLbyTags($this->page).'" method="post">
-            <strong>'.i18n('Email: ').'</strong><br />&nbsp;<input type="text" name="mail" />
-            <p><input class="submit" type="submit" value="'.i18n('Go!').'" /></p></form>
-
-            <br /><br />
-
-            <h3>'.i18n('Step 2: Create a new password').'</h3>
-            <p>'.i18n('Write the key you just receive by mail and set your new password.').'</p>
-            <form action="'.getURLbyTags($this->page).'" method="post">
-            <strong>'.i18n('Key: ').'</strong><br />&nbsp;<input type="text" name="key" style="margin-bottom: 5px;" /><br />
-            <strong>'.i18n('New password: ').'</strong><br />&nbsp;<input type="password" name="password0" style="margin-bottom: 5px;" /><br />
-            <strong>'.i18n('Password confirm: ').'</strong><br />&nbsp;<input type="password" name="password1" />
-      
-            <p><input class="submit" type="submit" value="'.i18n('Go!').'" /></p></form>';
-      
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

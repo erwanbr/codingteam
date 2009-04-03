@@ -27,24 +27,41 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Register an account'),
-                                'feed'        => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        if ($this->ct_session->isLogged() && isset($this->page[3]))
+        {
+            $this->metatags = array('title' => i18n('Edit an account'));
+            $this->form_step = 1;
 
-        // Exit if logged
-        if ($this->ct_session->isLogged())
-            $this->error->displayError(i18n('You cannot register a new account as a registered user.'), 0);
+            // Test if the user exists
+            $this->user = getUser($this->page[3], $this->ct_db, 'nickname');
+            if (!$this->user)
+                $this->error->displayError(i18n('No user was found!'), 0);
+
+            // Exit if not admin or not username
+            if ($_SESSION['id'] != $this->user->getId() &&
+                !is_level($_SESSION['id'], 'administrator', $this->ct_db))
+                {
+                    $notaccount = i18n('This is not your account!');
+                    $this->error->displayError($notaccount, 0);
+                }
+
+            $this->method = 'edit';
+        }
+        elseif (!$this->ct_session->isLogged())
+        {
+            $this->metatags = array('title' => i18n('Register an account'));
+            $this->method = 'add';
+        }
+        else
+            exit('Error.');
 
         $this->config = getClass('config', $this->ct_db);
 
         if (!$this->config->get('users', 'allow-registration'))
-            $this->error->displayError(i18n('User registration has been temporarily disabled.'), 0);
+            $this->error->displayError(i18n('User registration has been '.
+                                            'temporarily disabled.'), 0);
     }
 
     function showFeed()
@@ -61,7 +78,7 @@ class View {
             if (!is_scalar($value))
                 exit('Error.');
 
-        if (count($_POST) == 2)
+        if (count($_POST) == 2 && isset($_POST['captcha_']))
         {
             $this->form_step = 0;
                         
@@ -80,50 +97,83 @@ class View {
             if (!$this->form_error)
                 $this->form_step = 1;
         }
-        elseif (count($_POST) == 10)
+        elseif (count($_POST) >= 7)
         {
             $this->form_step = 1;        
             
             $this->form_nickname = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
             $this->form_password1 = $this->ct_db->cleanentry($_POST['password1'], TRUE);
             $this->form_password2 = $this->ct_db->cleanentry($_POST['password2'], TRUE);
-            $this->form_mail = $this->ct_db->cleanentry($_POST['mail'], TRUE);
+
+            $this->form_openid = $this->ct_db->cleanentry($_POST['openid'], TRUE);
             $this->form_jabberid = $this->ct_db->cleanentry($_POST['jabberid'], TRUE);
+
+            $this->form_mail = $this->ct_db->cleanentry($_POST['mail'], TRUE);
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
+            $this->form_ssh = $this->ct_db->cleanentry($_POST['ssh'], FALSE);
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
                 exit('Error.');
 
-            // No special chars in the nickname
-            if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
-                $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z, - and _).');
+            // Routines dedicated to the registration
+            if ($this->method == 'add')
+            {
+                // No special chars in the nickname
+                if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
+                    $this->form_error = i18n('No special characters in '.
+                    'nickname (Authorized characters are 0-9, A-Z and a-z, '.
+                    '- and _).');
 
-            // Check password
-            if ($this->form_password1 != $this->form_password2)
-                $this->form_error = i18n('Please confirm your password.');
+                // Check password
+                if ($this->form_password1 != $this->form_password2)
+                    $this->form_error = i18n('Please confirm your password.');
 
-            // Test
-            if (empty($this->form_nickname) OR empty($this->form_password1) OR empty($this->form_password2)
-                OR empty($this->form_mail) OR empty($this->form_name) OR empty($this->form_surname))
-                    $this->form_error = i18n('Nickname, passwords, mail, name and surname fields are required to proceed the account creation.');
+                // Test
+                if (empty($this->form_nickname) OR empty($this->form_mail) OR
+                    empty($this->form_name) OR empty($this->form_surname))
+                    $this->form_error = i18n('Nickname, mail, name and surname'.
+                    ' fields are required to proceed the account creation.');
+
+                // Another test :)
+                if (CT_AUTHENTIFICATION_METHOD == 'sql' &&
+                    (empty($this->form_password1) OR
+                     empty($this->form_password2)))
+                    $this->form_error = i18n('Please enter a password.');
+
+                // Check if there are already an user
+                $user = getUser($this->form_nickname, $this->ct_db, 'nickname');
+                if ($user)
+                    $this->form_error = i18n('This nickname is owned by someone else.');
     
-            // Check if there are already an user
-            $user = getUser($this->form_nickname, $this->ct_db, 'nickname');
-            if ($user)
-                $this->form_error = i18n('This nickname is owned by someone else.');
-    
-            $user = getUser($this->form_mail, $this->ct_db, 'email');
-            if ($user)
-                $this->form_error = i18n('This email is owned by someone else.');
+                $user = getUser($this->form_mail, $this->ct_db, 'email');
+                if ($user)
+                    $this->form_error = i18n('This email is owned by someone else.');
+
+                 // Generate an unique ID for the new user
+                 $hash = generateUniqueID();
+                 while(getUser($hash, $this->ct_db, 'keyid'))
+                     $hash = generateUniqueID();
+
+                // Generate Apache password for SVN repositories
+                $escn = escapeshellarg($this->form_nickname);
+                $escp = escapeshellarg($this->form_password1);
+                exec(escapeshellcmd('htpasswd -nbm '.$escn.' '.$escp), $output);
+                $line = explode(':', $output[0]);
+            }
+            else
+                $this->form_nickname = $this->user->getNickname();
         
             // Avatars
-            if (!in_array($_POST['avatar'], array('jabber', 'upload', 'no')))
+            if (!in_array($_POST['avatar'], array('jabber', 'upload',
+                                                  'no', 'nochange')))
                 exit('Error.');
-    
+            if ($this->method == 'add' && $_POST['avatar'] == 'nochange')
+                exit('Error');
+
             switch ($_POST['avatar'])
             {
                 case 'jabber':
@@ -132,11 +182,15 @@ class View {
                     else
                         $this->form_avatar = '!jabber!';
                     break;
-        
+
                 case 'no':
                     $this->form_avatar = '!no!';
                     break;
-        
+
+                case 'nochange':
+                    $this->form_avatar = '!nochange!';
+                    break;
+
                 default:
                     $content_dir = CT_BASEDIR.'/public/upload/avatars/';
                     $tmp_file = $_FILES['userfile']['tmp_name'];
@@ -149,7 +203,11 @@ class View {
     
                     $type_file = $_FILES['userfile']['type'];
 
-                    if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png'))
+                    if(!strstr($type_file, 'jpg') &&
+                       !strstr($type_file, 'jpeg') &&
+                       !strstr($type_file, 'bmp') &&
+                       !strstr($type_file, 'gif') &&
+                       !strstr($type_file, 'png'))
                         $this->form_error = i18n('Filetype not acceptable.');
 
                     $filename = $this->form_nickname;
@@ -164,16 +222,7 @@ class View {
                     break;
             }
 
-             // Generate an unique ID for the new user
-             $hash = generateUniqueID();
-             while(getUser($hash, $this->ct_db, 'keyid'))
-                 $hash = generateUniqueID();
-
-            // Generate Apache password for SVN repositories
-            exec(escapeshellcmd('htpasswd -nbm '.escapeshellarg($this->form_nickname).' '.escapeshellarg($this->form_password1)), $output);
-            $line = explode(':', $output[0]);
-
-            if (!$this->form_error)
+            if (!$this->form_error && $this->method == 'add')
             {
                 $user = getClass('users.user', $this->ct_db);
                 $numb = $user->getUsersNumber();
@@ -182,112 +231,137 @@ class View {
                 else
                     $level = 'member';    
 
-                if ($user->addUser($this->form_nickname, $this->form_password1, $line[1], $this->form_surname, $this->form_name,
-                $this->form_mail, $this->form_jabberid, $this->form_website, $this->form_avatar, $level, $hash,
-                $this->form_lang))
+                if ($user->addUser($this->form_nickname, $this->form_password1,
+                                   $line[1], $this->form_surname,
+                                   $this->form_name, $this->form_mail,
+                                   $this->form_jabberid, $this->form_website,
+                                   $this->form_openid, $this->form_avatar,
+                                   $level, $hash, $this->form_lang,
+                                   $this->form_ssh))
                 {
-                    // Log in and redirect
-                    $this->ct_session->login($this->form_nickname, $this->form_password1, 0);
+                    if (CT_AUTHENTIFICATION_METHOD == 'sql')
+                        // Log in with nickname/password
+                        $this->ct_session->login($this->form_nickname,
+                                                 $this->form_password1, 0);
+                    elseif (CT_AUTHENTIFICATION_METHOD == 'openid')
+                        // Log in with OpenID
+                        $this->ct_session->login($this->form_openid, 0);
+                    elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
+                        // Log in with XMPP
+                        $this->ct_session->login($this->form_jabberid, 0);
+
                     Header('Location: '.CT_BASEURL.'index');
                 }
+            }
+            elseif (!$this->form_error && $this->method == 'edit')
+            {
+                $this->user->setName($this->form_name);
+                $this->user->setSurname($this->form_surname);
+                $this->user->setEmail($this->form_mail);
+                $this->user->setJid($this->form_jabberid);
+                $this->user->setUrl($this->form_website);
+                $this->user->setLang($this->form_lang);
+                $this->user->setSsh($this->form_ssh);
+
+                if ($this->form_avatar != '!nochange!')
+                    $this->user->setAvatar($this->form_avatar);
+
+                deleteCacheVersion('/users/show/'.$this->form_nickname);
+
+                Header('Location: '.CT_BASEURL.'users/show/'.$this->form_nickname);
             }
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        $captcha = generateCaptcha();
+        $construct = array();
+        $construct['__tpl__'] = 'register.tpl';
 
-        if (is_string($this->form_error))
-            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+        $construct['captcha'] = generateCaptcha();
+        $construct['form_error'] = $this->form_error;
+        $construct['form_step'] = $this->form_step;
 
-
-        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">';
+        $construct['method'] = $this->method;
 
         if ($this->form_step == 0)
         {
-            $this->maincontent .= '<p><strong>'.i18n('Captcha security:').'</strong><br />'.
-                i18n('In order to check you are not a robot, please answer to that simple question:').'<br /></p>
-                <div class="justify" style="width: 180px;"><p>'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;
-                &nbsp;&nbsp;&nbsp;&nbsp;<input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></p></div>';
-    
-            $page = getStaticPage($this->ct_db, 'tou');
-    
-            if ($page)
-                $this->maincontent .= '<p><br /><br /><strong>'.$page['title'].'</strong></p>
-                      <div class="evidence">
-                        '.$page['text'].'
-                      <br /><br /><span style="font-style: italic;">'.i18n('Last modification:').' '.i18nDate($page['date'], $this->lang).'</span>
-                      </div>
-                      <p style="font-weight: bold;">'.i18n('» I read and I accept this Term of use.').'</p>';
-        }
-        elseif ($this->form_step == 1)
-        {
-            $omnipresence_jid = $this->config->get('jabber', 'omnipresence-jid');
-            $this->maincontent .= '<div style="margin-left: 700px;position: absolute;height: 160px;"><h3>'.i18n('Avatar').'</h3><p>
-                <label><input type="radio" name="avatar" value="jabber" checked="checked" /><strong>&nbsp;'.('Avatar of your Jabber account').'</strong><br />'.
-                i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnipresence_jid.'">'.$omnipresence_jid.'</a>'))
-                .'</label>
-                <br /><br />
-                <label><input type="radio" name="avatar" value="upload" /><strong>&nbsp;'.('This avatar:').'</strong><br />
-                <input name="userfile" type="file" /></label>
-                <br /><br />
-                <label><input type="radio" name="avatar" value="no" /><strong>&nbsp;'.('No avatar').'</strong></label>
-                </p></div>
-                <div style="margin-left: 350px;position: absolute;width: 250px;"><h3>'.i18n('Contact information').'</h3><p>
-                <strong>'.i18n('Mail:').'</strong><br />
-                <input type="text" style="width:250px;" name="mail" class="required-input" value="';
-            if (!empty($this->form_mail))
-                $this->maincontent .= htmlspecialchars($this->form_mail);
-            $this->maincontent .= '" />
-                <br /><br /><strong>'.i18n('Jabber ID:').'</strong><br />
-                <input type="text" style="width:250px;" name="jabberid" value="';
-            if (!empty($this->form_jabberid))
-                $this->maincontent .= htmlspecialchars($this->form_jabberid);
-            $this->maincontent .= '" />
-                <br /><br /><strong>'.i18n('Website:').'</strong><br />
-                <input type="text" style="width:250px;" name="website" value="';
-            if (!empty($this->form_website))
-                $this->maincontent .= htmlspecialchars($this->form_website);
-            $this->maincontent .= '" />
-            </p></div>
-            <div style="position: relative;width: 250px;"><h3>'.i18n('Account information').'</h3><p><strong>'.i18n('Nickname:').'</strong><br />
-                <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="';
-            if (!empty($this->form_nickname))
-                $this->maincontent .= htmlspecialchars($this->form_nickname);
-            $this->maincontent .= '" />
-                <br /><br /><strong>'.i18n('Password:').'</strong><br />
-                <input type="password" style="width:250px;" maxlength="40" name="password1" class="required-input" value="" />
-                <br /><br /><strong>'.i18n('Retype your password:').'</strong><br />
-                <input type="password" style="width:250px;" maxlength="40" name="password2" class="required-input" value="" />
-            <br /><br /></p></div>
-            <div style="margin-left: 700px;position: absolute;"><h3>'.i18n('Personnal information').'</h3><p>
-                <strong>'.i18n('Name:').'</strong><br />
-                    <input type="text" style="width:225px;" name="name" class="required-input" value="';
-            if (!empty($this->form_name))
-                $this->maincontent .= htmlspecialchars($this->form_name);
-            $this->maincontent .= '" />
-                <br /><br /><strong>'.i18n('Surname:').'</strong><br />
-                <input type="text" style="width:225px;" name="surname" class="required-input" value="';
-            if (!empty($this->form_surname))
-                $this->maincontent .= htmlspecialchars($this->form_surname);
-            $this->maincontent .= '" />
-                <br /><br /><strong>'.i18n('Prefered language:').'</strong><br />
-                <select style="width:250px;" name="lang">';
-            require(CT_BASEDIR.'/inc/data/i18n.php');
-            foreach ($this->langlist as $key => $value)
-                if ($value == $this->form_lang)
-                    $this->maincontent .= '<option value="'.$value.'" selected="selected">'.$i18n[$value].'</option>';
-                else
-                    $this->maincontent .= '<option value="'.$value.'">'.$i18n[$value].'</option>';
-            $this->maincontent .= '</select>
-                </p></div>';
+            $construct['terms'] = getStaticPage($this->ct_db, 'tou');
+            $construct['terms_d'] = i18nDate($construct['terms']['date'],
+                                             $this->lang);
         }
 
-        $this->maincontent .= '<p><input class="submit" style="width:200px;" type="submit" value="'.i18n('Register a new account').'" /></p></form>';
-      
-        return $this->maincontent;
+        $construct['omnij'] = $this->config->get('jabber', 'omnipresence-jid');
+
+        // Account
+        if (!empty($this->form_nickname))
+            $construct['form_nickname'] = htmlspecialchars($this->form_nickname);
+        elseif ($this->method == 'edit')
+            $construct['form_nickname'] = htmlspecialchars($this->user->getNickname());
+        else
+            $construct['form_nickname'] = '';
+
+        if (!empty($this->form_openid))
+            $construct['form_openid'] = htmlspecialchars($this->form_openid);
+        elseif ($this->method == 'edit')
+            $construct['form_openid'] = htmlspecialchars($this->user->getOpenid());
+        else
+            $construct['form_openid'] = '';
+
+        if (!empty($this->form_jabberid))
+            $construct['form_jabberid'] = htmlspecialchars($this->form_jabberid);
+        elseif ($this->method == 'edit')
+            $construct['form_jabberid'] = htmlspecialchars($this->user->getJid());
+        else
+            $construct['form_jabberid'] = '';
+
+        if (!empty($this->form_ssh))
+            $construct['form_ssh'] = htmlspecialchars($this->form_ssh);
+        elseif ($this->method == 'edit')
+            $construct['form_ssh'] = htmlspecialchars($this->user->getSsh());
+        else
+            $construct['form_ssh'] = '';
+
+        // Personnal
+        if (!empty($this->form_name))
+            $construct['form_name'] = htmlspecialchars($this->form_name);
+        elseif ($this->method == 'edit')
+            $construct['form_name'] = htmlspecialchars($this->user->getName());
+        else
+            $construct['form_name'] = '';
+
+        if (!empty($this->form_surname))
+            $construct['form_surname'] = htmlspecialchars($this->form_surname);
+        elseif ($this->method == 'edit')
+            $construct['form_surname'] = htmlspecialchars($this->user->getSurname());
+        else
+            $construct['form_surname'] = '';
+
+        require(CT_BASEDIR.'/inc/data/i18n.php');
+        $construct['i18n'] = $i18n;
+        if (!empty($this->form_lang))
+            $construct['form_lang'] = $this->form_lang;
+        elseif ($this->method == 'edit')
+            $construct['form_lang'] = htmlspecialchars($this->user->getLang());
+        else
+            $construct['form_lang'] = mb_substr($this->lang, 0, 2);
+
+        // Contact
+        if (!empty($this->form_mail))
+            $construct['form_mail'] = htmlspecialchars($this->form_mail);
+        elseif ($this->method == 'edit')
+            $construct['form_mail'] = htmlspecialchars($this->user->getEmail());
+        else
+            $construct['form_mail'] = '';
+
+        if (!empty($this->form_website))
+            $construct['form_website'] = htmlspecialchars($this->form_website);
+        elseif ($this->method == 'edit')
+            $construct['form_website'] = htmlspecialchars($this->user->getUrl());
+        else
+            $construct['form_website'] = '';
+
+        return $construct;
     }
 }
 ?>

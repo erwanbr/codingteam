@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Security
         $this->nickname = $this->ct_db->cleanentry($this->page[3], TRUE);
@@ -36,11 +34,7 @@ class View {
             exit('Error.');
 
         // Meta tags
-        $this->metatags = array('title'       => htmlspecialchars($this->nickname),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => htmlspecialchars($this->nickname));
     }
 
     function showAPI()
@@ -56,20 +50,26 @@ class View {
         $xml->appendChild($openforge);
 
         // Append the forge info
+        $version = file_get_contents(CT_BASEDIR.'/VERSION');
         $forge = $openforge->appendChild($xml->createElement('forge'));
         $forge->appendChild($xml->createElement('name', 'CodingTeam'));
         $forge->appendChild($xml->createElement('url', CT_BASEURL));
-        $forge->appendChild($xml->createElement('version', file_get_contents(CT_BASEDIR.'/VERSION')));
+        $forge->appendChild($xml->createElement('version', $version));
         $forge->appendChild($xml->createElement('apiversion', '0.1'));
 
         // Append the results sended by the module
         $user = $xml->createElement('user');
 
-        $user->appendChild($xml->createElement('nickname', $user_obj->getNickname()));
-        $user->appendChild($xml->createElement('firstname', $user_obj->getName()));
-        $user->appendChild($xml->createElement('lastname', $user_obj->getSurname()));
+        $user->appendChild($xml->createElement('nickname',
+                                               $user_obj->getNickname()));
+        $user->appendChild($xml->createElement('firstname',
+                                               $user_obj->getName()));
+        $user->appendChild($xml->createElement('lastname',
+                                               $user_obj->getSurname()));
 
-        $user->appendChild($xml->createElement('date', convertDate($user_obj->getDate(), 'datetime', 'rfc')));
+        $user->appendChild($xml->createElement('date',
+                                               convertDate($user_obj->getDate(),
+                                               'datetime', 'rfc')));
 
         $projects = $xml->createElement('projects');
         foreach (array('projects', 'projects_admins') as $type)
@@ -95,132 +95,99 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'show.tpl';
+
         require_once(CT_BASEDIR.'/inc/data/categories.php');
         $user = getUser($this->nickname, $this->ct_db, 'nickname');
         if ($user)
         {
-            $nick = htmlspecialchars($user->getNickname());
+            $construct['nick'] = htmlspecialchars($user->getNickname());
+            $construct['level'] = $user->getLevel();
+            $construct['infos'] = show_user_infos('', $user->getId(),
+                                                  $this->ct_db, $this->lang,
+                                                  TRUE, TRUE);
 
-            $this->maincontent .= '<h1 style="margin-bottom: 10px;">'.$nick.'</h1>';
+            $classadm = getClass('project.admins', $this->ct_db);
+            $classprj = getClass('projects.projects', $this->ct_db);
 
-            if ($user->getLevel() == 'deleted')
-                $this->maincontent .= i18n('This user has been deleted.'); 
-            else
+            $this->config = getClass('config', $this->ct_db);
+            $overall = $this->config->get('projects', 'overall-popularity');
+
+            $construct['projects'] = array();
+            foreach (array('projects', 'projects_admins') as $type)
             {
-                $this->maincontent .= '<div style="width: 40%;float: left;padding-bottom: 20px;padding-right: 30px;">'.show_user_infos('', $user->getId(), $this->ct_db, $this->lang, TRUE, TRUE).'</div>
-                <ul>
-                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-bugs">'.i18n('Show bugs reports from this user').'</a></li>
-                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-doc">'.i18n('Show documentation from this user').'</a></li>
-                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-forum">'.i18n('Show messages from this user').'</a></li>
-                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=projects-news">'.i18n('Show news from this user').'</a></li>
-                  <li><a href="search/?keyword='.$nick.'&amp;as=author&amp;in=notepad">'.i18n('Show notepad entries from this user').'</a></li>
-                </ul>
-                <h2 style="clear: left;">'.i18n('Projects').'</h2>
-                <table style="width: 100%;">
-                <thead><tr>
-                  <th colspan="2">'.i18n('Project name').'</th>
-                  <th style="width: 15%;" class="center">'.i18n('Registered').'</th>
-                  <th style="width: 10%;" class="center">'.i18n('Popularity').'</th>
-                  <th style="width: 15%;" class="center">'.i18n('Downloads').'</th>
-                </tr></thead>
-                <tbody>';
+                $projects = $classadm->getAdmins($user->getId(), 'user', $type);
 
-                $classadm = getClass('project.admins', $this->ct_db);
-                $classprj = getClass('projects.projects', $this->ct_db);
+                if (count($projects) > 0)
+                    foreach ($projects as $project)
+                    {
+                        if (isset($project['projectid']))
+                            $id = $project['projectid'];
+                        else
+                            $id = $project['id'];
 
-                $this->config = getClass('config', $this->ct_db);
-                $overall = $this->config->get('projects', 'overall-popularity');
+                        $classprj->load($id);
+                        $prj = array();
 
-                foreach (array('projects', 'projects_admins') as $type)
-                {
-                    $projects = $classadm->getAdmins($user->getId(), 'user', $type);
-
-                    if (count($projects) > 0)
-                        foreach ($projects as $project)
+                        if ($classprj->getValidity())
                         {
-                            if (isset($project['projectid']))
-                                $id = $project['projectid'];
+                            $prj['name'] = htmlspecialchars($classprj->getName());
+                            $prj['dbname'] = htmlspecialchars($classprj->getDbname());
+                            $logo = htmlspecialchars($classprj->getLogo());
+                            $prj['text'] = htmlspecialchars($classprj->getOneline());
+                            $prj['website'] = htmlspecialchars($classprj->getWebsite());
+                            $prj['downloads'] = $classprj->getDownloads();
+                            $category = $classprj->getCategory();
+
+                            $date = explode(' ', $classprj->getDate());
+                            $prj['date'] = i18nDate($date[0], $this->lang);
+
+                            $pop = $classprj->getPopularity();
+                            $prj['popularity'] = (($overall > 0) ?
+                              number_format(($pop / $overall * 100), 2) : 0 );
+
+                            $file = 'public/upload/projects/'.$prj['dbname'].
+                                    '/'.$logo;
+
+                            if ($logo == '!none!')
+                                $prj['logourl'] = 'public/images/icons'.
+                                '/mimetypes/application-x-executable_big.png';
+                            elseif (file_exists(CT_BASEDIR.'/'.$file))
+                                $prj['logourl'] = 'project/'.$prj['dbname'].
+                                                  '/upload/'.$logo;
                             else
-                                $id = $project['id'];
+                                $prj['logourl'] = $logo;
 
-                            $classprj->load($id);
-
-                            if ($classprj->getValidity())
+                            $prj['category'] = '';
+                            $catarray = explode('-', $category);
+                            for ($j=0; $j<count($catarray); $j++)
                             {
-                                $name = htmlspecialchars($classprj->getName());
-                                $dbname = htmlspecialchars($classprj->getDbname());
-                                $logo = htmlspecialchars($classprj->getLogo());
-                                $text = htmlspecialchars($classprj->getOneline());
-                                $website = htmlspecialchars($classprj->getWebsite());
-                                $date = explode(' ', $classprj->getDate());
-                                $popularity = $classprj->getPopularity();
-                                $downloads = $classprj->getDownloads();
-                                $category = $classprj->getCategory();
-
-                                $file = 'public/upload/projects/'.$dbname.'/'.$logo;
-        
-                                if ($logo == '!none!')
-                                    $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                                elseif (file_exists(CT_BASEDIR.'/'.$file))
-                                    $logourl = 'project/'.$dbname.'/upload/'.$logo;
+                                if ($j == 0)
+                                    $cat = $catarray[$j];
                                 else
-                                    $logourl = $logo;
+                                    $cat = $catarray[0].'-'.$catarray[$j];
 
-                                $this->maincontent .= '<tr>
-                                <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
+                                $prj['category'] .= '<a href="projects/'.
+                                'browse/category/'.$cat.'">'.$categories[$cat].
+                                '</a>';
 
-                                <td class="background_table_second"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
-                                <td class="background_table_second center">'.i18nDate($date[0], $this->lang).'</td>
-                                <td class="background_table_second center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
-                                <td class="background_table_second center"><strong>'.$downloads.'</strong></td>
-                                </tr>
-                                <tr>
-                                <td colspan="3">
-                                 '.$text.'&nbsp;
-                                </td>
-                                <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
-                                $this->maincontent .= '</tr>
-                                <tr>
-                                <td colspan="4">
-                                <ul><li>'.i18n('Filed in: ');
-                                $catarray = explode('-', $category);
-                                for ($j=0; $j<count($catarray); $j++)
-                                {
-                                    if ($j == 0)
-                                        $cat = $catarray[$j];
-                                    else
-                                        $cat = $catarray[0].'-'.$catarray[$j];
-
-                                    $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-                                    if ($category == $catarray[0].'-'.$catarray[$j + 1])
-                                        $this->maincontent .= ' » ';
-                                }
-                                $this->maincontent .= '</li></ul></td>';
-
-                                if (!empty($website))
-                                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
-                                else
-                                    $this->maincontent .= '<td>&nbsp;</td>';
-
-                                $this->maincontent .= '</tr>
-                                <tr><td style="height: 15px;">&nbsp;</td></tr>';
+                                if ($category == $catarray[0].'-'.$catarray[$j+1])
+                                    $prj['category'] .= ' » ';
                             }
 
-                            $classprj->unload();
+                            array_push($construct['projects'], $prj);
                         }
-                }
-
-                $this->maincontent .= '
-                </tbody>
-                </table>';
+                        $classprj->unload();
+                    }
             }
         }
         else
             $this->error->displayError(i18n('User not found.'), 0);
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

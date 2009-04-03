@@ -27,15 +27,9 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Logging out...'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Logging out...'));
 
         // Logging out
         if ($this->ct_session->isLogged())
@@ -52,7 +46,7 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
     }
 }
