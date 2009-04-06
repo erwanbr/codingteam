@@ -634,6 +634,8 @@ class Template {
             else
                 $this->error->displayError(i18n('404 Document not found.'),
                                            0, '404 Not Found');
+
+            $is_this_admin = FALSE;
         }
         // If this is the admin module
         elseif ($this->page[1] == 'admin')
@@ -648,6 +650,8 @@ class Template {
                 $module = $this->page[2];
                 $moduleview = '_admin/'.$this->page[3];
             }
+
+            $is_this_admin = TRUE;
         }
         else
             $this->error->displayError(i18n('404 Document not found.'),
@@ -731,8 +735,9 @@ class Template {
 
             if (is_file($xmlfile))
             {
-                $module_xml = simplexml_load_file($xmlfile);
-                $is_active = $module_xml['active'];
+
+                $modxml = simplexml_load_file($xmlfile);
+                $is_active = $modxml['active'];
 
                 if ($is_active == 'TRUE')
                 {
@@ -809,7 +814,7 @@ class Template {
             $head['head_search']->getPageContent();
             $temp['view:head_search'] = ob_get_clean();
         }
-        
+
         // Set page Meta-Tags
         $meta = '';
         foreach ($view_loaded->metatags as $key => $value)

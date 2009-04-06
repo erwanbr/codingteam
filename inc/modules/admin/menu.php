@@ -34,7 +34,7 @@ class AdminMenu {
         $this->pagemenu .= '
         <ul id="rootmenu">
 
-          <li><a href="admin">Tools <img src="public/images/dropdown.png" alt="dropdown" /></a>
+          <li><a href="admin">'.i18n('Tools').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
               <li><a href="admin/admin/keys">'.i18n('Key editor').'</a></li>
               <li><a href="admin/admin/modules">'.i18n('Modules configuration').'</a></li>

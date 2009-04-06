@@ -27,23 +27,21 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Modules - Admin - Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Modules - Admin - Administration');
+        $this->metatags = array('title' => $title);
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
 
         // Enable or disable a module
-        if (isset($this->page[4]) && $this->page[4] == 'enmod' && !empty($this->page[5]))
+        if (isset($this->page[4]) && $this->page[4] == 'enmod' &&
+            !empty($this->page[5]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.
+                'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
             $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
@@ -59,7 +57,9 @@ class View {
                 // Load SQL dependencies
                 if (isset($module_xml->dependencies->sql['import']))
                 {
-                    $sql = file_get_contents(CT_BASEDIR.'/inc/modules/'.$this->page[5].'/'.$module_xml->dependencies->sql['import']);
+                    $sql = file_get_contents(CT_BASEDIR.'/inc/modules/'.
+                           $this->page[5].'/'.
+                           $module_xml->dependencies->sql['import']);
 
                     // Execute them
                     $rs = $this->ct_db->dbclass->prepare($sql);
@@ -70,14 +70,18 @@ class View {
                 Header('Location: '.CT_BASEURL.'admin/admin/modules');
             }
             else
-                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for ".
+                        "this module doesn't exists or is not writable."), 0);
         }
-        elseif (isset($this->page[4]) && $this->page[4] == 'dismod' && !empty($this->page[5]))
+        elseif (isset($this->page[4]) && $this->page[4] == 'dismod' &&
+                !empty($this->page[5]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.
+                'admin/admin/modules' != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
-            if (in_array($this->page[5], array('users', 'index', 'projects', 'project')))
+            if (in_array($this->page[5], array('users', 'index',
+                                               'projects', 'project')))
                 $this->error->displayError(i18n('This module cannot be disabled.'), 0);
 
             $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
@@ -94,13 +98,17 @@ class View {
                 Header('Location: '.CT_BASEURL.'admin/admin/modules');
             }
             else
-                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for ".
+                        "this module doesn't exists or is not writable."), 0);
         }
 
         // Enable or disable views
-        if (isset($this->page[4]) && $this->page[4] == 'enview' && !empty($this->page[5]) && !empty($this->page[6]))
+        if (isset($this->page[4]) && $this->page[4] == 'enview' &&
+            !empty($this->page[5]) && !empty($this->page[6]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.
+                'admin/admin/modules/confmod/'.
+                $this->page[5] != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
             $file = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
@@ -118,14 +126,19 @@ class View {
                 file_put_contents($file, $view_xml->asXML());
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5]);
+                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.
+                                  $this->page[5]);
             }
             else
-                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for ".
+                        "this module doesn't exists or is not writable."), 0);
         }
-        elseif (isset($this->page[4]) && $this->page[4] == 'disview' && !empty($this->page[5]) && !empty($this->page[6]))
+        elseif (isset($this->page[4]) && $this->page[4] == 'disview' &&
+                !empty($this->page[5]) && !empty($this->page[6]))
         {
-            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5] != $_SERVER['HTTP_REFERER'])
+            if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.
+                'admin/admin/modules/confmod/'.
+                $this->page[5] != $_SERVER['HTTP_REFERER'])
                 exit('Error.');
 
             if ($this->page[6] == 'default')
@@ -146,10 +159,12 @@ class View {
                 file_put_contents($file, $view_xml->asXML());
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
-                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.$this->page[5]);
+                Header('Location: '.CT_BASEURL.'admin/admin/modules/confmod/'.
+                                  $this->page[5]);
             }
             else
-                $this->error->displayError(i18n("The configuration file for this module doesn't exists or is not writable."), 0);
+                $this->error->displayError(i18n("The configuration file for ".
+                        "this module doesn't exists or is not writable."), 0);
         }
     }
 
@@ -157,83 +172,59 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
 
-        if (isset($this->page[4]) && $this->page[4] == 'confmod' && !empty($this->page[5]))
+        if (isset($this->page[4]) && $this->page[4] == 'confmod' &&
+            !empty($this->page[5]))
         {
             $xmlfile = CT_BASEDIR.'/inc/modules/'.$this->page[5].'/infos.xml';
 
             if (is_file($xmlfile))
             {
-                $module_xml = simplexml_load_file($xmlfile);
+                $construct['__tpl__'] = 'admin-modules-show.tpl';
 
+                $module_xml = simplexml_load_file($xmlfile);
                 $name = $module_xml->name->attributes();
 
-                $this->maincontent .= '<h1>'.i18n('Modules').'</h1>
-                <h2>'.htmlspecialchars($name['name']).'</h2>
-                <p style="margin-bottom: 10px;padding-bottom: 5px;" class="border_bottom">
-                  <em>'.htmlspecialchars($module_xml->description).'</em>
-                </p>
-                <table style="margin-bottom: 20px;width: 100%;">
-                 <thead>
-                  <tr>
-                   <th colspan="2">'.i18n('Name').'</th>
-                   <th style="width: 15%;">'.i18n('Actions').'</th>
-                  </tr>
-                 </thead>
-                 <tbody>';
+                $construct['module_name'] = htmlspecialchars($name['name']);
+                $construct['module_desc'] = htmlspecialchars($module_xml->description);
 
-                $i = -1;
+                $construct['module_views'] = array();
                 foreach ($module_xml->views->view as $view)
                 {
                     if ($view['active'] == 'TRUE')
                     {
-                        $color = '#C1FFC1';
-                        $link = '<a href="admin/admin/modules/disview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'.i18n('Disable').'</a>';
+                        $bool = TRUE;
+                        $link = '<a href="admin/admin/modules/disview/'.
+                                htmlspecialchars($this->page[5]).'/'.
+                                htmlspecialchars($view['name']).'">'.
+                                i18n('Disable').'</a>';
                     }
                     else
                     {
-                        $color = '#EE9572';
-                        $link = '<a href="admin/admin/modules/enview/'.htmlspecialchars($this->page[5]).'/'.htmlspecialchars($view['name']).'">'.i18n('Enable').'</a>';
+                        $bool = FALSE;
+                        $link = '<a href="admin/admin/modules/enview/'.
+                                htmlspecialchars($this->page[5]).'/'.
+                                htmlspecialchars($view['name']).'">'.
+                                i18n('Enable').'</a>';
                     }
 
-                    if ($i & 1)
-                        $bg = 'background_table_second';
-                    else
-                        $bg = 'background_table_first';
-
-                    $this->maincontent .= '<tr>
-                    <td style="width: 15px;background: '.$color.';">&nbsp;</td>
-                    <td class="'.$bg.'"><strong>'.htmlspecialchars($view['name']).'</strong></td>
-                    <td class="'.$bg.' center">'.( ($view['name'] == 'default') ? '-' : $link ).'</td>
-                    </tr>';
-
-                    $i ++;
+                    array_push($construct['module_views'],
+                               array('name' => htmlspecialchars($view['name']),
+                                     'is_active' => $bool,
+                                     'link' => $link));
                 }
-
-                $this->maincontent .= '</tbody>
-                </table>';
-
             }
             else
                 exit('Error.');
         }
         else
         {
-            $this->maincontent .= '<h1>'.i18n('Modules').'</h1>
-            <h2>'.i18n('Modules').'</h2>
-            <table style="margin-bottom: 20px;width: 100%;">
-             <thead>
-              <tr>
-               <th style="width: 20%;" colspan="2">'.i18n('Name').'</th>
-               <th>'.i18n('Informations').'</th>
-               <th style="width: 15%;">'.i18n('Actions').'</th>
-              </tr>
-             </thead>
-             <tbody>';
+            $construct['__tpl__'] = 'admin-modules-list.tpl';
+            $construct['modules'] = array();
 
-            $i = -1;
             $modulesdir = opendir(CT_BASEDIR.'/inc/modules/');
             while ($module = readdir($modulesdir))
             {
@@ -244,41 +235,35 @@ class View {
                     $module_xml = simplexml_load_file($xmlfile);
 
                     $is_active = $module_xml->attributes();
-                    $name = $module_xml->name->attributes();
-                    $author = $module_xml->author->attributes();
+                    $name = htmlspecialchars($module_xml->name->attributes());
+                    $desc = htmlspecialchars($module_xml->description);
 
                     if ($is_active == 'TRUE')
-                    {
-                        $color = '#C1FFC1';
-                        $link = '<a href="admin/admin/modules/dismod/'.$module.'">'.i18n('Disable').'</a>';
-                    }
+                        $bl = TRUE;
                     else
-                    {
-                        $color = '#EE9572';
-                        $link = '<a href="admin/admin/modules/enmod/'.$module.'">'.i18n('Enable').'</a>';
-                    }
+                        $bl = FALSE;
 
-                    if ($i & 1)
-                        $bg = 'background_table_second';
+                    if (!in_array($module, array('users', 'index',
+                                                 'projects', 'project')))
+                        if ($bl)
+                            $link = '<a href="admin/admin/modules/dismod/'.
+                                    $module.'">'.i18n('Disable').'</a>';
+                        else
+                            $link = '<a href="admin/admin/modules/enmod/'.
+                                    $module.'">'.i18n('Enable').'</a>';
                     else
-                        $bg = 'background_table_first';
+                        $link = '-';
 
-                    $this->maincontent .= '<tr>
-                    <td style="width: 5px;background: '.$color.';">&nbsp;</td>
-                    <td class="'.$bg.'"><a href="admin/admin/modules/confmod/'.$module.'"><strong>'.htmlspecialchars($name['name']).'</strong></a></td>
-                    <td class="'.$bg.'"><em>'.htmlspecialchars($module_xml->description).'</em></td>
-                    <td class="'.$bg.' center">'.( (in_array($module, array('users', 'index', 'projects', 'project'))) ? '-' : $link ).'</td>
-                    </tr>';
-
-                    $i ++;
+                    array_push($construct['modules'], array('is_active' => $bl,
+                                                            'name' => $name,
+                                                            'desc' => $desc,
+                                                            'mod' => $module,
+                                                            'link' => $link));
                 }
             }
-
-            $this->maincontent .= '</tbody>
-            </table>';
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

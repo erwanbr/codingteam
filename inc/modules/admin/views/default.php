@@ -27,59 +27,29 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Administration'));
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
     }
 
     function treatForms()
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent = '<h1>'.i18n('Administration').'</h1>'.
-        i18n('Welcome on the CodingTeam administration panel.').
-        '<table style="width: 100%;margin-top: 20px;">
-        <thead><tr>
-        <th style="width: 30%;">'.i18n('Server informations').'</th>
-        <th>'.i18n('Value').'</th>
-        </tr></thead>
-        <tbody>
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
 
-        <tr>
-        <td>'.i18n('CodingTeam version').'</td>
-        <td><em>'.file_get_contents(CT_BASEDIR.'/VERSION').'</em></td>
-        </tr>
+        $construct['version'] = file_get_contents(CT_BASEDIR.'/VERSION');
+        $construct['server'] = str_replace('address', 'em',
+                                           $_SERVER['SERVER_SIGNATURE']);
 
-        <tr>
-        <td>'.i18n('Base directory').'</td>
-        <td><em>'.CT_BASEDIR.'</em></td>
-        </tr>
-
-        <tr>
-        <td>'.i18n('Base URL').'</td>
-        <td><em>'.CT_BASEURL.'</em></td>
-        </tr>
-
-        <tr>
-        <td>'.i18n('Server identification').'</td>
-        <td>'.str_replace('address', 'em', $_SERVER['SERVER_SIGNATURE']).'</td>
-        </tr>
-
-        </tbody>
-        </table>';
-    
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

@@ -27,18 +27,14 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('File manager - Admin - Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('File manager - Admin - Administration');
+        $this->metatags = array('title' => $title);
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
 
         // Delete a file
         if ($this->page[4] == 'delete')
@@ -49,10 +45,12 @@ class View {
             foreach ($this->page as $arg)
             {
                 if ($i > 4 && !empty($arg) && $i != (count($this->page) -1))
-                    $request_ .= $arg.( ((count($this->page) - 1) > $i) ? '/' : '');
+                    $request_ .= $arg.( ((count($this->page) - 1) > $i) ? '/'
+                                        : '');
 
                 if ($i > 4 && !empty($arg))
-                    $request .= $arg.( ((count($this->page) - 1) > $i) ? '/' : '');
+                    $request .= $arg.( ((count($this->page) - 1) > $i) ? '/'
+                                       : '');
 
                 $i ++;
             }
@@ -71,12 +69,12 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1>'.i18n('File manager').'</h1>
-        <p style="margin-bottom: 20px;">'.i18n('This feature allows you to manage files uploaded and stored in cache.').'</p>
-        <div class="fstree"><ul>';
+        $construct = array();
+        $construct['__tpl__'] = 'admin-filemanager.tpl';
 
+        $construct['locationbar'] = array();
         $place_ = array('public');
         $a = 1;
         for($i=4; $i<count($this->page); $i++)
@@ -107,19 +105,16 @@ class View {
                 if ($argstr == '/public')
                     $argstr = '';
 
-                $this->maincontent .= '<li class="dir'.( ((count($place) - 1) == $i) ? ' current' : '').'"><a href="admin/admin/filemanager'.$argstr.'"><strong>'.htmlspecialchars($arg).'</strong></a></li>';
+                $ar = array('is_current' => (((count($place) - 1) == $i) ?
+                                            TRUE : FALSE),
+                            'place' => $argstr,
+                            'name' => htmlspecialchars($arg));
+                array_push($construct['locationbar'], $ar);
             }
             $i ++;
         }
 
-        $this->maincontent .= '</ul></div>
-        <table style="width: 100%;">
-        <thead><tr>
-        <th colspan="2">'.i18n('File name').'</th>
-        <th style="width: 10%;">'.i18n('Size').'</th>
-        <th style="width: 10%;" class="current-th">'.i18n('Options').'</th>
-        </tr></thead>
-        <tbody>';
+
 
         if (!isset($this->page[4]))
         {
@@ -145,54 +140,49 @@ class View {
         {
             Header('Content-Type: application/force-download');
             Header('Content-type: text/plain');
-			Header('Content-Disposition: attachment; filename="'.htmlspecialchars($dir).'"');
-    
+            Header('Content-Disposition: attachment; filename="'.
+                                                   htmlspecialchars($dir).'"');
+
             echo file_get_contents($dir);
             exit();
         }
 
         $handle = opendir($dir);
+        $construct['filelist'] = array();
 
-        $i = 0;
         while ($file = readdir($handle))
         {
-            if (!in_array($file, array('.', '..', '.svn', 'svn', 'images', 'muclogs', 'functions.js')))
+            if (!in_array($file, array('.', '..', '.svn', 'svn',
+                                       'images', 'muclogs',
+                                       'functions.js', 'fortunes-vote.js')))
             {
-
-                if ($i & 1)
-                    $color = 'background_table_second';
-                else
-                    $color = 'background_table_first';
-
                 if (is_dir(CT_BASEDIR.'/public'.$request.$file))
                 {
-                    $this->maincontent .= '<tr>
-                    <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/folder.png" alt="dir" /></td>
-                    <td class="'.$color.'"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
-                    <td class="'.$color.' center">-</td>
-                    <td class="'.$color.' center current-td">-</td>
-                    </tr>';
+                    array_push($construct['filelist'], array(
+                               'type' => 'dir',
+                               'name' => htmlspecialchars($file),
+                               'place' => $request.htmlspecialchars($file),
+                               'size' => '-',
+                               'delete' => '-'));
                 }
                 else
                 {
-                    $this->maincontent .= '<tr>
-                    <td class="'.$color.'" style="width: 16px;"><img src="public/images/icons/places/file.png" alt="dir" /></td>
-                    <td class="'.$color.'"><a href="admin/admin/filemanager'.$request.htmlspecialchars($file).'">'.htmlspecialchars($file).'</a></td>
-                    <td class="'.$color.' center">'.format_size(filesize(CT_BASEDIR.'/public'.$request.$file)).'</td>
-                    <td class="'.$color.' center current-td"><a href="admin/admin/filemanager/delete'.$request.htmlspecialchars($file).'">'.i18n('Delete').'</a></td>
-                    </tr>';
+                    array_push($construct['filelist'], array(
+                               'type' => 'file',
+                               'name' => htmlspecialchars($file),
+                               'place' => $request.htmlspecialchars($file),
+                               'size' => format_size(filesize(CT_BASEDIR.
+                                              '/public'.$request.$file)),
+                               'delete' => '<a href="admin/admin/filemanager/'.
+                                           'delete'.$request.
+                                           htmlspecialchars($file).'">'.
+                                           i18n('Delete').'</a>'));
                 }
-
-                $i ++;
             }
         }
-
         closedir($handle);
 
-        $this->maincontent .= '</tbody>
-        </table>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

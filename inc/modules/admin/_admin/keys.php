@@ -27,18 +27,14 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Keys editor - Admin - Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Keys editor - Admin - Administration');
+        $this->metatags = array('title' => $title);
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
 
         $this->config = getClass('config', $this->ct_db);
     }
@@ -63,82 +59,43 @@ class View {
             }
 
             deleteCacheVersion('-', TRUE);
+            Header('Location: '.CT_BASEURL.'admin/admin/keys');
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        $listkeys = $this->config->listkeys();
-        $this->maincontent .= '<h1>'.i18n('Keys editor').'</h1>
-        <form action="'.getURLByTags($this->page).'" method="post">';
-        
-        for ($i=0; $i<count($listkeys); $i++)
-        {
-            $this->maincontent .= '<h2>'.$listkeys[$i]['group'].'</h2>
-            <table style="margin-bottom: 20px;width: 100%;">
-            <thead><tr>
-            <th style="width: 16%;" class="current-th">'.i18n('Key name').'</th>
-            <th style="width: 250px;">'.i18n('Key value').'</th>
-            <th style="">'.i18n('Key description (english only)').'</th>
-            </tr></thead>
-            <tbody>';
+        $construct = array();
+        $construct['__tpl__'] = 'admin-keys.tpl';
 
-            for ($j=0; $j<count($listkeys[$i]['keys']); $j++)
+        $construct['keys'] = array();
+
+        global $ct_dbconfig;
+        foreach ($ct_dbconfig as $group)
+        {
+            $keys = array();
+
+            foreach ($group['keys'] as $key)
             {
-                $inputname = $listkeys[$i]['group'].'_'.$listkeys[$i]['keys'][$j]['field'];
-                $field = $listkeys[$i]['keys'][$j]['field'];
-                $text = $listkeys[$i]['keys'][$j]['text'];
-                $value = htmlspecialchars($listkeys[$i]['keys'][$j]['value']);
+                $inputname = $key['group'].'_'.$key['field'];
+                $field = $key['field'];
+                $text = $key['text'];
+                $value = htmlspecialchars($key['value']);
 
                 if (!empty($text))
                 {
-                    $this->maincontent .= '<tr>
-                    <td class="current-td">';
-
-                    if (empty($text))
-                        $this->maincontent .= '<em>'.$field.'</em>';
-                    else
-                        $this->maincontent .= $field;
-
-                    $this->maincontent .= '</td>
-                    <td>&nbsp;';
-
-                    if (in_array($value, array('true', 'false')))
-                    {
-                        $this->maincontent .= '<select name="key_'.$inputname.'" style="margin: 0px;width: 250px;">
-                        <option value="true"';
-
-                        if ($value == 'true')
-                         $this->maincontent .= ' selected="selected"';
-
-                        $this->maincontent .= '>True</option>
-                        <option value="false"';
-
-                        if ($value == 'false')
-                         $this->maincontent .= ' selected="selected"';
-
-                        $this->maincontent .= '>False</option>
-                        </select>';
-                    }
-                    else
-                    {
-                        $this->maincontent .= '<input type="text" name="key_'.$inputname.'" value="'.$value.'" style="margin: 0px;width: 245px;" />';
-                    }
-
-                    $this->maincontent .= '</td>
-                    <td><em>'.$text.'</em></td>
-                    </tr>';
+                    array_push($keys, array('inputname' => $inputname,
+                                            'field' => $field,
+                                            'text' => $text,
+                                            'value' => $value));
                 }
             }
 
-            $this->maincontent .= '</tbody>
-            </table>';
+            array_push($construct['keys'], array('name' => $group['group'],
+                                                 'keys' => $keys));
         }
 
-        $this->maincontent .= '<p><input type="submit" class="submit" style="float: right;" value="'.i18n('Change configuration settings').'" /></p>
-        </form>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
