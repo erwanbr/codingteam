@@ -27,35 +27,31 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Manage - Users - Administration'),
-                                'feed'        => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Manage - Users - Administration');
+        $this->metatags = array('title' => $title);
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
     }
 
     function treatForms()
     {
-        if (count($_POST))
+        // Clean POST values
+        foreach ($_POST as $key => $value)
+            if (!is_scalar($value))
+                exit('Error.');
+
+        if (count($_POST) && isset($_POST['level']) && isset($_POST['user-id']))
         {
-
-            // Clean POST values
-            foreach ($_POST as $key => $value)
-                if (!is_scalar($value))
-                    exit('Error.');
-
             // Retrieve data
             $this->form_new_level = $this->ct_db->cleanentry($_POST['level'], TRUE);
             $this->form_user_id = $this->ct_db->cleanentry($_POST['user-id'], TRUE);
 
-            if (in_array($this->form_new_level, array('administrator', 'member', 'banned', 'deleted')))
+            if (in_array($this->form_new_level, array('administrator', 'member',
+                                                      'banned', 'deleted')))
             {
                 $user = getUser($this->form_user_id, $this->ct_db);
                 if ($user)
@@ -79,12 +75,41 @@ class View {
             else
                 exit('Error.');
         }
+        elseif (count($_POST) && isset($_POST['nickfilter']))
+        {
+            // Retrieve data
+            $this->form_nick = $this->ct_db->cleanentry($_POST['nickfilter'], TRUE);
+
+            if (!empty($this->form_nick))
+                // Redirect
+                Header('Location: '.CT_BASEURL.'admin/users/manage/filter:'.
+                                    $this->form_nick);
+        }
     }
 
-    function showPage()
+    function constructView()
     {
-        if (!empty($this->page[4]) && ereg("^[0-9]+$", $this->page[4]))
-            $page = ($this->page[4] - 1);
+        $construct = array();
+        $construct['__tpl__'] = 'admin-manage.tpl';
+
+        // Test if the URL contains nickname filter and/or pagination
+        if (!empty($this->page[4]) && is_numeric($this->page[4]))
+            $pagination = $this->page[4];
+        elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 7) == 'filter:')
+        {
+            $filter = mb_substr($this->page[4], 7, mb_strlen($this->page[4]));
+
+            // Pagination
+            if (!empty($this->page[5]) && is_numeric($this->page[5]))
+                $pagination = $this->page[5];
+
+            // Nick filter
+            $construct['form_nick'] = htmlspecialchars($filter);
+        }
+
+        // Select
+        if (!empty($pagination) && ereg("^[0-9]+$", $pagination))
+            $page = ($pagination - 1);
 
         $max = 50;
         if(!$page)
@@ -96,34 +121,31 @@ class View {
             $start = $page * $max;
 
         $user = getClass('users.user', $this->ct_db);
-        $users_list = $user->getUsersList(FALSE, 'LIMIT '.$start.','.$max);
+        if (!empty($filter))
+        {
+            // Filter nickname
+            $where = array('nickname' => array($filter, 'LIKE'));
+            $users_list = $user->getUsersList($where, 'LIMIT '.$start.','.$max);
+        }
+        else
+            $users_list = $user->getUsersList(FALSE, 'LIMIT '.$start.','.$max);
 
-        $this->maincontent .= '<table style="width: 100%;">
-        <thead>
-          <tr>
-            <th>Nickname</th>
-            <th style="width: 15%;">Registered</th>
-            <th style="width: 20%;">&nbsp;</th>
-          </tr>
-        </thead>
-        <tfoot>
-          <tr>
-            <td colspan="2">';
-
+        // Pagination
+        $construct['pagination_list'] = '';
         $i = 0;
-
         if($users_list[0] > $max)
         {
             while($i < ($users_list[0] / $max))
             {
                 if($i != $page)
                 {
-                    $this->maincontent .= '&nbsp;<a href="admin/users/manage/'.($i + 1);
-                    $this->maincontent .= '">'.($i + 1).'</a>';
+                    $construct['pagination_list'] .= '&nbsp;<a href="admin/users/manage/'.
+                                ((!empty($filter)) ? 'filter:'.$filter.'/' : '').($i + 1);
+                    $construct['pagination_list'] .= '">'.($i + 1).'</a>';
                 }
                 else
                 {
-                    $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                    $construct['pagination_list'] .= '&nbsp;<b>'.($i + 1).'</b>';
                 }
 
                 $i++;
@@ -139,67 +161,26 @@ class View {
             $write = $start;
         else
             $write = ($start + 1);
-            
-        $this->maincontent .= '</td>
-        <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
+
+        $construct['pagination_infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                               array('start' => $write,
                                                     'max' => $total,
-                                                    'total' => $users_list[0]
-                                             )).'</td>
-          </tr>
-        </tfoot>
-        <tbody>';
+                                                    'total' => $users_list[0]));
 
-        $i = 0;
+        // Select
+        $construct['users'] = array();
+
         foreach ($users_list[1] as $user)
         {
-            if ($i & 1)
-                $color = 'background_table_second';
-            else
-                $color = 'background_table_first';
+            $_user = array('nickname' => htmlspecialchars($user['nickname']),
+                           'date' => i18nDate($user['date'], $this->lang),
+                           'level' => $user['level'],
+                           'id' => $user['id']);
 
-            $this->maincontent .= '<tr>
-              <td class="'.$color.'">
-                <a href="users/edit/'.htmlspecialchars($user['nickname']).'">
-                  <img src="public/images/icons/actions/gtk-edit.png" alt="'.i18n('edit account').'" style="float: left;padding-right: 5px;" />
-                </a>
-                <a href="users/show/'.htmlspecialchars($user['nickname']).'">
-                  <strong>'.htmlspecialchars($user['nickname']).'</strong>
-                </a>
-              </td>
-              <td class="'.$color.' center">'.i18nDate($user['date'], $this->lang).'</td>
-              ';
-
-            if ($user['level'] == 'deleted')
-                $this->maincontent .= '<td class="'.$color.' center">
-                <strong>'.i18n('dead account').'</strong>';
-            else
-                $this->maincontent .= '<td class="'.$color.'">
-                <form action="'.getURLbyTags($this->page).'" method="post">
-                  <p style="padding: 0px;margin: 0px;">
-                    <input type="hidden" name="user-id" value="'.$user['id'].'" />
-
-                    <select name="level" style="width: 150px;">
-                      <option value="administrator" '.( ($user['level'] == 'administrator') ? 'selected="selected"' : '').'  onclick="javascript:alert(\''.i18n('An administrator can do everything. Do not forget that.').'\');">'.i18n('Administrator').'</option>
-                      <option value="member" '.( ($user['level'] == 'member') ? 'selected="selected"' : '').'>'.i18n('Member').'</option>
-                      <option value="banned" '.( ($user['level'] == 'banned') ? 'selected="selected"' : '').'>'.i18n('Banned').'</option>
-                      <option value="deleted" '.( ($user['level'] == 'deleted') ? 'selected="selected"' : '').' onclick="javascript:alert(\''.i18n('You are about to delete an user. This action is unrecoverable and the profile will be deleted.').'\');">'.i18n('Deleted').'</option>
-                    </select>
-
-                    <input type="submit" value="'.i18n('Change').'" />
-                  </p>
-                </form>';
-                
-            $this->maincontent .= '</td>
-            </tr>';
-
-            $i ++;
+            array_push($construct['users'], $_user);
         }
 
-        $this->maincontent .= '</tbody>
-        </table>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

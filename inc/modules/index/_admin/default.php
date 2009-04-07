@@ -27,18 +27,15 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Default - Index - Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Default - Index - Administration');
+        $this->metatags = array('title'      => $title,
+                                'javascript' => 'public/textview-func.js');
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
     }
 
     function treatForms()
@@ -69,7 +66,8 @@ class View {
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], TRUE);
 
             if (empty($this->form_title) OR empty($this->form_text))
-                $this->form_error = i18n('You need to write a title and a text for this document.');
+                $this->form_error = i18n('You need to write a title and a text'.
+                                         ' for this document.');
 
             if (!$this->form_error)
             {
@@ -78,53 +76,46 @@ class View {
                 else
                 {
                     $texts = getClass('texts', $this->ct_db);
-                    $texts->update('default', $this->form_title, $this->form_text, $this->form_allow_nl2br, $this->form_nickname, $this->form_date);
+                    $texts->update('default', $this->form_title,
+                                   $this->form_text, $this->form_allow_nl2br,
+                                   $this->form_nickname, $this->form_date);
     
-                    $this->form_finalize = i18n('<strong>%(title)s</strong> has been updated.', array('title' => $this->form_title));
+                    $this->form_finalize = i18n('<strong>%(title)s</strong> '.
+                    'has been updated.', array('title' => $this->form_title));
                     deleteCacheVersion('/index');
                 }
             }
         }
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'admin-textview.tpl';
+
         $textview = getClass('textview');
         $texts = getClass('texts', $this->ct_db);
-
         $txtval = $texts->get('default');
 
-        if (is_string($this->form_previsualise))
-            $this->maincontent .= '<div style="margin: 5px;padding: 5px;" class="border_top border_bottom border_left border_right">'.
-                                   $textview->prepare($this->form_previsualise, $this->form_allow_nl2br).'</div>';
+        $construct['form_previsualise'] = $this->form_previsualise;
+        $construct['form_finalize'] = $this->form_finalize;
+        $construct['form_error'] = $this->form_error;
 
-        if (is_string($this->form_finalize))
-            $this->maincontent .= '<div class="box info">'.$this->form_finalize.'</div>';
+        if (!empty($this->form_previsualise))
+            $construct['content'] = $textview->prepare($this->form_previsualise,
+                                                       $this->form_allow_nl2br);
 
-        if (is_string($this->form_error))
-            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
-
-        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">
-        <p>
-              <input type="hidden" name="adminmodule" value="index" />
-              <input type="hidden" name="formid" value="about" />
-      
-              <strong>'.i18n('Document title:').'</strong><br />
-              <input type="text" style="width:200px;" maxlength="255" name="title" value="';
         if (!empty($this->form_title))
-            $this->maincontent .= htmlspecialchars($this->form_title);
+            $construct['form_title'] = htmlspecialchars($this->form_title);
         elseif (!empty($txtval['title']))
-            $this->maincontent .= $txtval['title'];
+            $construct['form_title'] = $txtval['title'];
         else
-            $this->maincontent .= i18n('Welcome');
-
-        $this->maincontent .= '" /><br /><br />
-        <strong>'.i18n('Content:').'</strong><br />';
+            $construct['form_title'] = i18n('About');
 
         if (!empty($this->form_text))
             $value = htmlspecialchars($this->form_text);
         elseif (!empty($txtval['text']))
-            $value = htmlspecialchars($txtval['text']);
+            $value = $txtval['text'];
         else
             $value = '';
 
@@ -135,14 +126,9 @@ class View {
         else
             $check = TRUE;
 
-        $this->maincontent .= $textview->loadView($value, $check).
-        '<br /><br />
-        <input class="submit" style="width: 100px;" type="submit" name="previsualise" value="'.i18n('Preview').'" />
-              <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
-              </p>
-              </form>';
-            
-        return $this->maincontent;
+        $construct['textview'] = $textview->loadView($value, $check);
+
+        return $construct;
     }
 }
 ?>

@@ -27,22 +27,20 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Validation - Projects - Administration'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $title = i18n('Validation - Projects - Administration');
+        $this->metatags = array('title' => $title);
 
         // Only admins
-        verify_user_level($_SESSION['id'], 'administrator', $this->ct_session, $this->error, $this->ct_db);
+        verify_user_level($_SESSION['id'], 'administrator',
+                          $this->ct_session, $this->error, $this->ct_db);
 
         $this->projects = getClass('projects.projects', $this->ct_db);
 
-        if (!empty($this->page[4]) && !empty($this->page[5]) && in_array($this->page[4], array('delete', 'approval')) && is_numeric($this->page[5]))
+        if (!empty($this->page[4]) && !empty($this->page[5]) &&
+            in_array($this->page[4], array('delete', 'approval')) &&
+            is_numeric($this->page[5]))
         {
             $project = $this->projects->load($this->page[5]);
             if (!$project)
@@ -54,14 +52,17 @@ class View {
 
             if ($this->page[4] == 'approval')
             {
-                if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.'admin/projects/validate' != $_SERVER['HTTP_REFERER'])
+                if (!empty($_SERVER['HTTP_REFERER']) && CT_BASEURL.
+                    'admin/projects/validate' != $_SERVER['HTTP_REFERER'])
                     exit('Error.');
 
                 $this->projects->updateField('is_valid', TRUE);
 
-                $this->svnadmin = getClass('project.svnadmin', strtolower($dbname));
+                $this->svnadmin = getClass('project.svnadmin',
+                                            strtolower($dbname));
                 if ($this->svnadmin->createRepository())
-                    $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
+                    $this->svnadmin->addUser($user->getNickname(),
+                                             $user->getApache_password());
             }
 
             Header('Location: '.CT_BASEURL.'admin/projects/validate');
@@ -73,53 +74,36 @@ class View {
         return TRUE;
     }
 
-    function showPage()
+    function constructView()
     {
-        $list = $this->projects->listProjects(array('is_valid' => FALSE), 'id DESC');
+        $construct = array();
+        $construct['__tpl__'] = 'admin-validate.tpl';
+
+        $list = $this->projects->listProjects(array('is_valid' => FALSE),
+                                                              'id DESC');
 
         if (!$list)
-            $this->maincontent .= '<em>'.i18n('No projects found.').'</em>';
+            $construct['projects_waiting'] = FALSE;
         else
         {
-            $this->maincontent .= '<table>
-            <thead><tr>
-            <th style="width:250px;">'.i18n('Name').'</th>
-            <th style="width:150px;">'.i18n('Website').'</th>
-            <th style="width:150px;">'.i18n('Initiator').'</th>
-            <th style="width:150px;">'.i18n('Date').'</th>
-            </tr></thead>
-            <tbody>';
-            
-            $i = 0;
-            while ($i < count($list))
-            {
-                $name = htmlspecialchars($list[$i]['name']);
-                $dbname = htmlspecialchars($list[$i]['dbname']);
-                $website = htmlspecialchars($list[$i]['website']);
-                $user = getUser($list[$i]['userid'], $this->ct_db);
-                $nick = $user->getNickname();
-                
-                $this->maincontent .= '<tr>
-                <td class="background_important">'.$name.' ('.$dbname.')</td>
-                <td class="background_important"><a href="'.$website.'">'.i18n('Go to the website').'</a></td>
-                <td class="background_important"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-                <td class="background_important center">'.i18nDate($list[$i]['date'], $this->lang).'</td>
-                </tr>
-                <tr>
-                <td style="text-align: right;" class="border_bottom_big" colspan="4">
-                    <a href="projects/delete/'.$list[$i]['dbname'].'">'.i18n('Delete').'</a> -
-                    <a href="projects/add/'.$list[$i]['dbname'].'">'.i18n('View and edit').'</a> -
-                    <a href="admin/projects/validate/approval/'.$list[$i]['id'].'"><strong>'.i18n('Validate').'</strong></a>
-                </td>
-                </tr>';
-                $i ++;
-            }
+            $construct['projects_waiting'] = TRUE;
+            $construct['projects'] = array();
 
-            $this->maincontent .= '</tbody>
-            </table>';
+            foreach ($list as $prj)
+            {
+                $user = getUser($prj['userid'], $this->ct_db);
+
+                array_push($construct['projects'],
+                           array('name' => htmlspecialchars($prj['name']),
+                                 'dbname' => htmlspecialchars($prj['dbname']),
+                                 'website' => htmlspecialchars($prj['website']),
+                                 'nick' => htmlspecialchars($user->getNickname()),
+                                 'date' => i18nDate($prj['date'], $this->lang),
+                                 'id' => $prj['id']));
+            }
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

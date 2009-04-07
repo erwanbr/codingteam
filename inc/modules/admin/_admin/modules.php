@@ -216,6 +216,8 @@ class View {
                                      'is_active' => $bool,
                                      'link' => $link));
                 }
+
+                sort($construct['module_views']);
             }
             else
                 exit('Error.');
@@ -261,6 +263,8 @@ class View {
                                                             'link' => $link));
                 }
             }
+
+            sort($construct['modules']);
         }
 
         return $construct;

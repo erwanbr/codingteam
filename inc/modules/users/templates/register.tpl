@@ -88,8 +88,8 @@
           <br /><br /><strong><?=i18n('Jabber ID:');?></strong><br />
           <input type="text" style="width:250px;" name="jabberid" value="<?=$form_jabberid;?>" />
         <? endif; ?>
-        <br /><br /><strong><?=i18n('Website:');?></strong><br />
-        <input type="text" style="width:250px;" name="website" value="<?=$form_website;?>" />
+      <br /><br /><strong><?=i18n('Website:');?></strong><br />
+      <input type="text" style="width:250px;" name="website" value="<?=$form_website;?>" />
     <? endif; ?>
 
       <p>

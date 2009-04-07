@@ -61,7 +61,7 @@ class Textview {
 
         // Require functions.js
         // If Javascript is disabled, this functions are not shown to the user
-        $view = (( !$serious ) ? "<script type='text/javascript' src='public/functions.js'></script>" : '' ). "
+        $view = (( !$serious ) ? "<script type='text/javascript' src='public/textview-buttons.js'></script>" : '' ). "
                  <script type='text/javascript'>
                     document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
         foreach ($language as $key_ => $value_)

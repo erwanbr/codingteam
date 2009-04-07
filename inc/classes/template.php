@@ -915,8 +915,7 @@ class Template {
         $this->tpl_show = str_replace($search, $replace, $this->tpl_file);
 
         return array('content' => $this->tpl_show,
-                     'expire' => $time_expire
-                    );
+                     'expire' => $time_expire);
     }
 }
 ?>
