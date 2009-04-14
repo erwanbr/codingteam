@@ -361,6 +361,33 @@ class View {
         else
             $construct['form_website'] = '';
 
+        // Avatar
+        if ($this->method == 'edit')
+        {
+            $config = getClass('config', $this->ct_db);
+            $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
+            $omnipresence_url = $config->get('jabber', 'omnipresence-url');
+
+            $avatar = $this->user->getAvatar();
+            $nickname = $this->user->getNickname();
+            $jabberid = $this->user->getJid();
+            $file = 'public/upload/avatars/'.$nickname;
+
+            if ($avatar == '!jabber!')
+                $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
+                           '&amp;default='.CT_BASEURL.$baseavatar;
+            elseif ($avatar == '!no!')
+                $logourl = $baseavatar;
+            elseif ($avatar == '!deleted!')
+                $logourl = $deleavatar;
+            elseif (is_file(CT_BASEDIR.'/'.$file))
+                $logourl = 'users/avatar/'.$nickname;
+            else
+                $logourl = $baseavatar;
+
+            $construct['form_preview_avatar'] = $logourl;
+        }
+
         return $construct;
     }
 }

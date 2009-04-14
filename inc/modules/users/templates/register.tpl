@@ -65,7 +65,11 @@
 
       <p>&nbsp;</p>
       <h3><?=i18n('Avatar');?></h3>
-      <p>
+      <? if ($method == 'edit'): ?>
+        <p style="float: left;">
+      <? else: ?>
+        <p>
+      <? endif; ?>
         <label><input type="radio" name="avatar" value="jabber" /><strong>&nbsp;<?=i18n('Avatar of your Jabber account');?></strong><br />
           <?=i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnij.'">'.$omnij.'</a>'));?></label>
         <br /><br />
@@ -79,7 +83,13 @@
         <? endif; ?>
       </p>
 
-      <p>&nbsp;</p>
+      <? if ($method == 'edit'): ?>
+        <img src="<?=$form_preview_avatar;?>" alt="current avatar" class="preview-upload" />
+        <p style="clear: left;">&nbsp;</p>      
+      <? else: ?>
+        <p>&nbsp;</p>      
+      <? endif; ?>
+
       <h3><?=i18n('Contact information');?></h3>
       <p>
         <strong><?=i18n('Mail:');?></strong><br />

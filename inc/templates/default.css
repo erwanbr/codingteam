@@ -892,6 +892,13 @@ input.openid {
   width: 25px;
 }
 
+#content img.preview-upload {
+  width: 100px;
+  margin-left: 10%;
+  border: 1px #8e8e8e solid;
+  border-bottom: 5px #8e8e8e solid;
+}
+
 
 /* FOOTER */
 #footer {
