@@ -97,7 +97,7 @@ class Database
             // Handle requests in more than one table
             if (strstr($_table, ', '))
             {
-                $table_ =explode(', ', $_table);
+                $table_ = explode(', ', $_table);
                 $table = '';    
 
                 for($i=0; $i<count($table_); $i++)
@@ -107,32 +107,30 @@ class Database
             else
                 $table = '`'.$_table.'`';
 
-            $sql1 = 'SELECT '.$what.' FROM '.$table.' ';
-            $sql2 = array();
+            $sql = 'SELECT '.$what.' FROM '.$table.' ';
             $paramArray = array();
             if(is_array($where))
             {
-                $sql1 .= 'WHERE ';
+                $sql .= 'WHERE ';
 
                 foreach ($where as $key => $value)
                 {
+                    $pre = (count($paramArray) ? ' '.$operator.' ' : '');
+
                     if (!is_array($value))
                     {
-                        $sql2[] = '`'.$key.'` = '.$this->dbclass->quote($value);
-                        $paramArray[] = $value;
+                        $sql .= $pre.'`'.$key.'` = ?';
+                        array_push($paramArray, $value);
                     }
                     elseif ($value[1] == 'LIKE')
                     {
-                        $sql2[] = '`'.$key.'` LIKE '.
-                                  $this->dbclass->quote('%'.$value[0].'%');
-                        $paramArray[] = $value[0];
+                        $sql .= $pre.'`'.$key.'` LIKE ?';
+                        array_push($paramArray, '%'.$value[0].'%');
                     }
                 }
             }
 
-            $sqlline = $sql1.(count($paramArray) ? ' '.join(' '.$operator.' ',
-                                                   $sql2) : '').' '.$optional;
-            $rs = $this->dbclass->prepare($sqlline);
+            $rs = $this->dbclass->prepare($sql.' '.$optional);
 
             if($rs->execute($paramArray))
             {
@@ -233,6 +231,7 @@ class Database
             // Start execution time
             $time = microtime(true);
 
+            $paramArray = array();
             $sql_query = "UPDATE `".$table."` SET ";
 
             $new_values = array();
@@ -242,26 +241,30 @@ class Database
                 $sql_query .= '`'.$key.'` = ?';
                 if ($i != count($data)-1)
                     $sql_query .= ', ';
+
+                array_push($paramArray, $value);
                 $i ++;
             }
             $sql_query .= implode(',', $new_values);
 
-            $sql = array();
-            $paramArray = array();
             if(is_array($where))
             {
                 $sql_query .= ' WHERE ';
+                $i = 0;
                 foreach($where as $key => $value)
                 {
-                    $sql[] = '`'.$key.'`= '.$this->dbclass->quote($value);
-                    $paramArray[] = $value;
+                    $pre = (($i) ? ' AND ' : '');
+
+                    $sql_query .= $pre.'`'.$key.'` = ?';
+                    array_push($paramArray, $value);
+
+                    $i ++;
                 }
             }
 
-            $sql_query .= (count($paramArray) ? ' '.join(' AND ', $sql) : '');
             $rs = $this->dbclass->prepare($sql_query);
 
-            if($rs->execute(array_values($data)))
+            if($rs->execute($paramArray))
             {
                 $this->time += microtime(true) - $time;
                 return TRUE;
@@ -294,20 +297,20 @@ class Database
             // Start execution time
             $time = microtime(true);
 
-            $sql1 = 'DELETE FROM `'.$table.'` WHERE ';
-            $sql2 = array();
+            $sql = 'DELETE FROM `'.$table.'` WHERE ';
             $paramArray = array();
             if(is_array($where))
             {
                 foreach($where as $key => $value)
                 {
-                    $sql2[] = '`'.$key.'`= '.$this->dbclass->quote($value);
-                    $paramArray[] = $value;
+                    $pre = (count($paramArray) ? ' AND ' : '');
+
+                    $sql .= $pre.'`'.$key.'` = ?';
+                    array_push($paramArray, $value);
                 }
             }
 
-            $rs = $this->dbclass->prepare($sql1.(count($paramArray) ? ' '.
-                                          join(' AND ', $sql2) : ''));
+            $rs = $this->dbclass->prepare($sql);
 
             if($rs->execute($paramArray))
             {
