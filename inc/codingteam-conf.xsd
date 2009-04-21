@@ -22,7 +22,7 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
-                <xs:element name='authentification'>
+                <xs:element name='auth'>
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element name='method' type='xs:string'/>

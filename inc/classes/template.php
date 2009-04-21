@@ -472,6 +472,11 @@ class Template {
             if (in_array($key, $this->page))
                 $a ++;
 
+        // Also, no cache if an user try to login
+        if ((isset($_POST['nickname']) && isset($_POST['password'])) OR
+             isset($_POST['openid']) OR isset($_POST['jabberid']))
+            $a ++;
+
         // If cache score equals zero and the user is not logged
         if (!$this->ct_session->isLogged($this->ct_db) && $a == 0)
         {
@@ -559,11 +564,6 @@ class Template {
             $view = $this->loadView();
             $content = $view['content'];
         }
-
-        // Allow login
-        require_once(CT_BASEDIR.'/inc/modules/head_member/head_member.php');
-        $head = new head_member($this->ct_session, $this->ct_db, $this->page);
-        $head->treatForms();
 
         // Show the page
         echo str_replace('{tpl:baseurl}', CT_BASEURL, $content);

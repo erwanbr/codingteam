@@ -10,7 +10,7 @@ You have to set up a VirtualHost for CodingTeam like this example:
   NameVirtualHost *:80
 
   <VirtualHost *:80>
-    ServerName www.example.org
+    ServerName example.org
 
     DocumentRoot "/path/to/codingteam"
     <Directory /path/to/codingteam>
@@ -60,7 +60,7 @@ to enable and disable modules and views). This is not mandatory but this is
 required to configure the modules directly from CodingTeam.
 Basically, you can do a:
 
-  $ chown www-data:root -R inc/modules/*/menu.php
+  $ chown www-data:root inc/modules/*/infos.xml
 
 Now, you have to create some directories in the public/ one.
 All have to be writable by PHP, so, you must do a chmod 770 and set the
@@ -106,19 +106,27 @@ Here a little explanations of the possibles values:
 
   db->type:                The software that run the database
                            There are 2 database software supported:
-                               * for MySQL 5.x:       `mysql`
-                               * for PostgreSQL:      `pgsql`      EXPERIMENTAL
+                               * for MySQL 5.x:           `mysql`
+                               * for PostgreSQL:          `pgsql`  EXPERIMENTAL
   db->hostname:            The hostname of your mysql base
   db->database:            The name of the database 
   db->username:            The name of the user
   db->password:            The password of the user
+
   svn->subdomain:          Subdomain for SVNs (second VirtualHost example)
   svn->location:           Text between subdomain and project name (default: /)
 
-Now, you are ready to import the SQL shema in your database with codingteam.sql!
+  auth->method:            The method used by users to login
+                           There are 3 methods supported:
+                               * by username/password:    `sql`
+                               * by OpenID:               `openid` EXPERIMENTAL
+                               * by XMPP (XEP-0070):      `xmpp`   EXPERIMENTAL
 
-When the shema is imported, you should follow this end step to add a minimal
-configuration for CodingTeam:
+Now, you are ready to import the SQL shema in your database with the
+codingteam.sql file!
+
+When the SQL shema is imported, you should follow this final step to add a
+minimal configuration for CodingTeam:
 
   INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
@@ -135,20 +143,20 @@ configuration for CodingTeam:
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
 
-  ('openforge', 'esearch-active', 'true', 'true or false if you want to active external search.'),
+  ('openforge', 'esearch-active', 'false', 'true or false if you want to active external search.'),
   ('openforge', 'esearch-servers', '', 'A list of external servers, separated by a ";".'),
 
   ('projects', 'need-validate', 'true', 'true or false if you want to validate all new projects.'),
   ('projects', 'allow-adding', 'true', 'true or false if you want to disable projects adding.'),
-  ('projects', 'allow-donation', 'true', 'true or false if you want to disable projects donation.'),
+  ('projects', 'allow-donation', 'false', 'true or false if you want to disable projects donation.'),
 
   ('users', 'allow-registration', 'true', 'true or false if you want to disable users registration.');
 
-By default, omnipresence-jid and omnipresence-url are already sets because it's
-the only Omnipresence server we know. Omnipresence allows CodingTeam to retrieve
-the avatar of a member via his Jabber account and some great features like that.
-You could install your own Omnipresence and use it instead of the JabberFR ones.
-See: http://www.codingteam.net/project/omnipresence
+By default, omnipresence-jid and omnipresence-url are already sets because
+it's the only Omnipresence server we know. Omnipresence allows CodingTeam to
+retrieve the avatar of a member via his Jabber account and some great features
+like that. You could install your own Omnipresence and use it instead of the
+JabberFR ones. See: http://codingteam.net/project/omnipresence
 
 Now, you have to configure MUCKl (the web-based client for Jabber chatrooms).
 There are 2 files to edit in inc/libs/muckl, start by rename them:
@@ -159,7 +167,7 @@ In config.js, you should set XMPPDOMAIN and MUCSERVER (at lines 52-53).
 XMPPDOMAIN is the equivalent of `jabber.server` and MUCSERVER of `jabber.muc`
 (see above).
 
-In .htaccess, you should edit the URL to your Jabber server at line 9.
+In .htaccess, you should edit the URL to your Jabber server at line 7.
 Note that HTTP polling needs some configuration on the server-side.
 
 Additionaly, you need to enable 3 Apache modules:
@@ -175,10 +183,11 @@ You can now start Apache and discover your new forge. :)
 
 At this step, CodingTeam is ready to work on your server.
 
-You need to restart the HTTPD server each time you add a subversion repository.
-That's why scripts/miscellaneous/ contains the server-maintenance Shell script.
+You need to reload the configuration of the HTTPD server each time you add a
+subversion repository. That's why scripts/miscellaneous/ contains the
+server-maintenance Shell script.
 
-CodingTeam propose to restart HTTPD server all days at midnight.
+CodingTeam propose to reload HTTPD server configuration all days at midnight.
 You can add a similar rule to your crontab (as root):
 
   0 0 * * * /path/to/codingteam/scripts/miscellaneous/server-maintenance

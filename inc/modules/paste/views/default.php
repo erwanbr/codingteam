@@ -44,7 +44,7 @@ class View {
                 $date_a = explode('-', mb_substr($list[$i]['date'], 0, 10));
                 $date_b = explode(':', mb_substr($list[$i]['date'], 11, 19));
 
-                $date_src = mktime();
+                $date_src = time();
                 $date_post = mktime($date_b[0], $date_b[1], $date_b[2],
                                     $date_a[1], $date_a[2], $date_a[0]);
 

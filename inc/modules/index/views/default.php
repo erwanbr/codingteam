@@ -29,8 +29,8 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Index'),
-                                'feed'        => 'projects');
+        $this->metatags = array('title' => i18n('Index'),
+                                'feed'  => 'projects');
     }
 
     function showFeed()
@@ -89,8 +89,9 @@ class View {
                                       'author' => '<a href="users/show/'.
                                                   $user_name.'">'.$user_name.
                                                   '</a>',
-                                      'project' => '<strong>'.$project_name.
-                                                   '</strong>'));
+                                      'project' => '<a href="project/'.
+                                                   $project_dbname.'">'.
+                                                   $project_name.'</a>.'));
 
             array_push($commits, $_commit);
             $this->project->unload();
@@ -122,7 +123,8 @@ class View {
                                              $user_name.'">'.$user_name.'</a>',
                                    'date' => i18nDate($list[$i]['datetime'],
                                                       $this->lang)));
-            $_new['project'] = $project_name;
+            $_new['project'] = '<a href="project/'.$project_dbname.'">'.
+                                 $project_name.'</a>';
 
             array_push($_news, $_new);
             $this->project->unload();

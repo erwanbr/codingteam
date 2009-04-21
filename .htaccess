@@ -15,18 +15,6 @@ RewriteBase /
 #  * No www!
 # RewriteCond %{HTTP_HOST} ^www\.codingteam\.net?$
 # RewriteRule ^(.*) http://codingteam.net/$1 [QSA,L,R=301]
-#
-#  * Redirection from CT 0.42
-# RewriteRule ^([0-9a-z_-]+)-aff(.*)html$ project/$1 [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-index(.*)html$ project/$1 [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-down(.*)html$ project/$1/download [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-doc(.*)html$ project/$1/doc [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-actus(.*)html$ project/$1/news [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-screen(.*)html$ project/$1/screenshots [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-code(.*)html$ project/$1/browse [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-bugs(.*)html$ project/$1/bugs [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-todo(.*)html$ project/$1/roadmap [L,R=301]
-# RewriteRule ^([0-9a-z_-]+)-com(.*)html$ project/$1/forum [L,R=301]
 
 RewriteRule ^project/([0-9a-z_-]+)/upload/(.*)$ public/upload/projects/$1/$2 [L]
 RewriteRule ^users/avatar/([0-9a-zA-Z_-]+)$ public/upload/avatars/$1 [L]

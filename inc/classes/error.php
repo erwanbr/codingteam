@@ -183,7 +183,7 @@ class ErrorHandler
                               '.i18n('It is the first thing to do when you see a bug on your forge.').'</li>
                               <li class="li"><strong>'.i18n('Report this bug to upstream').'</strong><br />
                               '.i18n('You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s.',
-                                     array('url' => '<a href="http://www.codingteam.net/project/codingteam/bugs">http://www.codingteam.net/project/codingteam/bugs</a>')).'<br />
+                                     array('url' => '<a href="http://codingteam.net/project/codingteam/bugs">http://codingteam.net/project/codingteam/bugs</a>')).'<br />
                               '.i18n('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
                           </ul></div>';
         }

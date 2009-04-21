@@ -165,7 +165,7 @@ class CodingTeam
         $ct_dbconfig = Config::listkeys($ct_db);
 
         // Store the authentification type
-        $auth_type = $xml->authentification->method;
+        $auth_type = $xml->auth->method;
         define('CT_AUTHENTIFICATION_METHOD', $auth_type);
 
         // Select an authentification method

@@ -2,7 +2,7 @@ CodingTeam
 A free (as in freedom) forge in PHP with a lot of collaborative work tools.
 
 Project site:
- * http://codingteam.codingteam.net
+ * http://codingteam.org
  * http://codingteam.net/project/codingteam
 
 SVN Browse:
@@ -11,11 +11,12 @@ SVN Browse:
 
 Depends:
  * apache                           http://www.apache.org (>= 2)
+ * libapache2-svn
  * php                              http://www.php.net (>= 5)
  * php-cli                          http://www.php.net/features.commandline
  * subversion                       http://subversion.tigris.org
 
-CodingTeam can also uses a Jabber server.
+CodingTeam can also use a Jabber server.
 See: http://xmpp.org/software/servers.shtml
 All Jabber features are tested and work good with ejabberd2.
 
@@ -39,7 +40,7 @@ is in the COPYING file.
 
 Also, this software include some files and libraries, modified or not:
 
-                                      ----                                      
+                                      ----                                     
 
 Using icons from these themes:
 
@@ -56,7 +57,7 @@ Using icons from these themes:
  Website: http://xmpp.org
  © 1999-2009 XMPP Standards Foundation 
 
-                                      ----                                      
+                                      ----                                     
 
 Using these libraries:
 

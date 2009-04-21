@@ -343,7 +343,7 @@ function convertDate($date, $in, $out)
  * Truncate a string
  *
  * Truncate a string with a certain number of allowed characters and
- * put a `...` after the string. 
+ * put a `…` after the string. 
  *
  * @param $str
  *   The string.
