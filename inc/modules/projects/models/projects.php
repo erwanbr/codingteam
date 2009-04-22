@@ -14,17 +14,44 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Projects class
+ *
+ * Projects class is useful tu get a list of project (filtered by a lot of
+ * fields), to add projects or to get a special project.
+ */
+
+
 class Projects {
     private $db;
-    protected $id, $name, $dbname, $website, $logo, $tags, $platforms, $languages, $translations,
-    $category, $license, $text, $allow_nl2br, $oneline, $date, $userid, $validity, $paypal, $currency, $downloads,
-    $popularity;
+    protected $id, $name, $dbname, $website, $logo, $tags, $platforms,
+              $languages, $translations, $category, $license, $text,
+              $allow_nl2br, $oneline, $date, $userid, $validity, $paypal,
+              $currency, $downloads, $popularity;
 
     function __construct($db)
     {
         $this->db = $db;
     }
 
+
+    /**
+     * Get projects by "where"
+     *
+     * Return the list of project with a database/where filter.
+     *
+     * @param $where
+     *   A where array().
+     * @param $orderby
+     *   A table field.
+     * @param $limit
+     *   A limit statement.
+     * @param $rule
+     *   An additional SQL rule.
+     * @return
+     *   An array with the number of projects and some projects (pagination).
+     */
     function getProjectsByWhere($where, $orderby, $limit, $rule)
     {
         if (!in_array($orderby, array('popularity', 'downloads')))
@@ -33,24 +60,58 @@ class Projects {
             $order = $orderby;
 
         $req0 = $this->db->select('projects', $where, 'id');
-        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY '.$order.' '.$rule.' '.$limit);
+        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY '.
+                                   $order.' '.$rule.' '.$limit);
         
         return array(count($req0), $req1);
     }
 
-    function getProjectsByTag($tag, $orderby, $page, $limit, $rule)
+
+    /**
+     * Get projects by tag
+     *
+     * Return the list of project for a given tag.
+     *
+     * @param $tag
+     *   A tag.
+     * @param $orderby
+     *   A table field.
+     * @param $limit
+     *   A limit statement.
+     * @param $rule
+     *   An additional SQL rule.
+     * @return
+     *   An array with the number of projects and some projects (pagination).
+     */
+    function getProjectsByTag($tag, $orderby, $limit, $rule)
     {
         if (!in_array($orderby, array('popularity', 'downloads')))
             $order = 'LOWER('.$orderby.')';
         else
             $order = $orderby;
 
-        $req0 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), 'id');
-        $req1 = $this->db->select('projects', array('tags' => array($tag.' ', 'LIKE'), 'is_valid' => TRUE), '*', 'ORDER BY '.$order.' '.$rule.' '.$limit);
+        $req0 = $this->db->select('projects',
+                                   array('tags' => array($tag.' ', 'LIKE'),
+                                   'is_valid' => TRUE), 'id');
+
+        $req1 = $this->db->select('projects',
+                                   array('tags' => array($tag.' ', 'LIKE'),
+                                   'is_valid' => TRUE), '*',
+                                   'ORDER BY '.$order.' '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
     }
 
+
+    /**
+     * Get tags array
+     *
+     * Return an array with all tags (usefull to construct the cloud, useless
+     * in another circumstances).
+     *
+     * @return
+     *   An array with all tags.
+     */
     function getTagsArray()
     {
         $req = $this->db->select('projects', array('is_valid' => TRUE), 'tags');
@@ -73,82 +134,105 @@ class Projects {
 
         foreach ($newtags as $key => $value)
         {
-            $number = $this->db->select('projects', array('tags' => array($value.' ', 'LIKE'), 'is_valid' => TRUE), 'tags');
+            $number = $this->db->select('projects', array('tags' =>
+                      array($value.' ', 'LIKE'), 'is_valid' => TRUE), 'tags');
+
             $tags_final[$value] = count($number);
         }
 
         return $tags_final;
     }
 
+
+    /**
+     * Add project
+     *
+     * Register a new project on the forge.
+     *
+     * @return
+     *   Database treatment output.
+     */
     function addProject($project_array)
     {    
-        return $this->db->insert('projects', array('name' => $project_array['name'],
-                                                   'dbname' => $project_array['dbname'],
-                                                   'website' => $project_array['website'],
-                                                   'logo' => $project_array['logo'],
-                                                   'tags' => $project_array['tags'],
-                                                   'platforms' => $project_array['platforms'],
-                                                   'languages' => $project_array['languages'],
-                                                   'translations' => $project_array['translations'],
-                                                   'category' => $project_array['category'],
-                                                   'license' => $project_array['license'],
-                                                   'text' => $project_array['text'],
-                                                   'allow_nl2br' => $project_array['allow_nl2br'],
-                                                   'oneline' => $project_array['oneline'],
-                                                   'date' => date('Y-m-d H:i:s'),
-                                                   'userid' => $project_array['userid'],
-                                                   'is_valid' => $project_array['is_valid'],
-                                                   'mail_paypal' => $project_array['mail_paypal'],
-                                                   'cur_paypal' => $project_array['cur_paypal']
-                                                  ));
+        return $this->db->insert('projects',
+                      array('name'         => $project_array['name'],
+                            'dbname'       => $project_array['dbname'],
+                            'website'      => $project_array['website'],
+                            'logo'         => $project_array['logo'],
+                            'tags'         => $project_array['tags'],
+                            'platforms'    => $project_array['platforms'],
+                            'languages'    => $project_array['languages'],
+                            'translations' => $project_array['translations'],
+                            'category'     => $project_array['category'],
+                            'license'      => $project_array['license'],
+                            'text'         => $project_array['text'],
+                            'allow_nl2br'  => $project_array['allow_nl2br'],
+                            'oneline'      => $project_array['oneline'],
+                            'date'         => date('Y-m-d H:i:s'),
+                            'userid'       => $project_array['userid'],
+                            'is_valid'     => $project_array['is_valid'],
+                            'mail_paypal'  => $project_array['mail_paypal'],
+                            'cur_paypal'   => $project_array['cur_paypal']));
     }
 
+
+    /**
+     * Count projects
+     *
+     * Get the number of registered projects.
+     *
+     * @return
+     *   Projects number.
+     */
     function countProjects()
     {
         return count($this->db->select('projects', FALSE, 'id'));
     }
 
+
+    /**
+     * List projects
+     *
+     * Return a projects list.
+     *
+     * @param $where
+     *   A database/where array.
+     * @param $rule
+     *   A SQL rule.
+     * @param $limit
+     *   A limit.
+     * @return
+     *   An array with projects.
+     */
     function listProjects($where, $rule, $limit=FALSE)
     {
         if ($limit)
             $limit_ = ' LIMIT '.$limit;
         else
             $limit_ = '';
-        $req = $this->db->select('projects', $where, '*', 'ORDER BY '.$rule.$limit_);
-        $i = 0;
-        while ($i < count($req))
-        {
-            $projects_list[$i] = array('id' => $req[$i]['id'],
-                                       'name' => $req[$i]['name'],
-                                       'dbname' => $req[$i]['dbname'],
-                                       'website' => $req[$i]['website'],
-                                       'logo' => $req[$i]['logo'],
-                                       'tags' => $req[$i]['tags'],
-                                       'platforms' => $req[$i]['platforms'],
-                                       'languages' => $req[$i]['languages'],
-                                       'translations' => $req[$i]['translations'],
-                                       'category' => $req[$i]['category'],
-                                       'license' => $req[$i]['license'],
-                                       'text' => $req[$i]['text'],
-                                       'allow_nl2br' => $req[$i]['allow_nl2br'],
-                                       'oneline' => $req[$i]['oneline'],
-                                       'date' => $req[$i]['date'],
-                                       'userid' => $req[$i]['userid'],
-                                       'status' => $req[$i]['status'],
-                                       'is_valid' => $req[$i]['is_valid'],
-                                       'mail_paypal' => $req[$i]['mail_paypal'],
-                                       'cur_paypal' => $req[$i]['cur_paypal'],
-                                       'downloads' => $req[$i]['downloads'],
-                                       'popularity' => $req[$i]['popularity']
-                                      );
-            $i++;
-        }
-        if ($i == 0)
-            return FALSE;
+
+        $req = $this->db->select('projects', $where, '*',
+                                 'ORDER BY '.$rule.$limit_);
+
+        if (count($req) > 0)
+            return $req;
         else
-            return $projects_list;
+            return FALSE;
     }
 
+
+    /**
+     * Project exist?
+     *
+     * Return TRUE if a project exists, FALSE if not.
+     *
+     * @param $keyword
+     *   A value.
+     * @param $field
+     *   A key in the DB table.
+     * @return
+     *   A boolean.
+     */
     function ProjectExist($keyword, $field)
     {
         $req = $this->db->select('projects', array($field => $keyword), '*');
@@ -162,9 +246,11 @@ class Projects {
     {
         $this->loaded = FALSE;
         
-        unset($this->id, $this->name, $this->dbname, $this->website, $this->logo, $this->tags, $platforms,
-              $this->languages, $this->translations, $this->category, $this->license, $this->text, $this->allow_nl2br,
-              $this->oneline, $this->date, $this->userid, $this->validity, $this->paypal, $this->currency,
+        unset($this->id, $this->name, $this->dbname, $this->website,
+              $this->logo, $this->tags, $platforms, $this->languages,
+              $this->translations, $this->category, $this->license,
+              $this->text, $this->allow_nl2br, $this->oneline, $this->date,
+              $this->userid, $this->validity, $this->paypal, $this->currency,
               $this->downloads, $this->popularity);
     }
 
@@ -174,7 +260,8 @@ class Projects {
             return TRUE;
         else
         {
-            $req = $this->db->select('projects', array($loadby => $project_id), '*', 'LIMIT 1');
+            $req = $this->db->select('projects', array($loadby => $project_id),
+                                                               '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -220,7 +307,8 @@ class Projects {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->db->update('projects', array($field => $value), array('id' => $this->id));
+            $this->db->update('projects', array($field => $value),
+                                          array('id' => $this->id));
     }
 
     function getId()

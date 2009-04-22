@@ -27,12 +27,11 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Exit if not logged
         if (!$this->ct_session->isLogged())
-            $this->error->displayError(i18n('You cannot add a project before your registration.'), 0);
+            $this->error->displayError(i18n('You cannot add a project before '.
+                                            'your registration.'), 0);
 
         // Check if ADD or EDIT
         if (!empty($this->page[3]) && ereg("^[0-9a-z_-]+$", $this->page[3]))
@@ -45,12 +44,17 @@ class View {
                 $this->error->displayError(i18n('Project not found.'), 0);
 
             // Verify if user can do this
-            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db))
-                $this->error->displayError(i18n('You cannot edit a project that are not yours.'), 0);
+            if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
+                !is_affiliation($_SESSION['id'], $this->project->getId(),
+                                                 $this->ct_db))
+                $this->error->displayError(i18n('You cannot edit a project '.
+                                                'that are not yours.'), 0);
 
             // Verify that the project is ready to show
-            if (!$this->project->getValidity() && !is_level($_SESSION['id'], 'administrator', $this->ct_db))
-                $this->error->displayError(i18n('This project have to be validated.'), 0); 
+            if (!$this->project->getValidity() && !is_level($_SESSION['id'],
+                'administrator', $this->ct_db))
+                $this->error->displayError(i18n('This project have to be '.
+                                                'validated.'), 0); 
 
             // Project information
             $this->project_name = htmlspecialchars($this->project->getName());
@@ -80,11 +84,8 @@ class View {
             $this->title = i18n('Edit %(project)s', array('project' => $this->project_name));
 
         // Meta tags
-        $this->metatags = array('title'       => $this->title,
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title'      => $this->title,
+                                'javascript' => 'public/textview-func.js');
 
         // Load global datas
         require(CT_BASEDIR.'/inc/data/language.php');
@@ -99,7 +100,8 @@ class View {
         $this->config = getClass('config', $this->ct_db);
 
         if (!$this->config->get('projects', 'allow-adding'))
-            $this->error->displayError(i18n('Adding project has been temporarily disabled.'), 0);
+            $this->error->displayError(i18n('Adding project has been '.
+                                            'temporarily disabled.'), 0);
 
         $this->donation = $this->config->get('projects', 'allow-donation');
     }
@@ -118,7 +120,8 @@ class View {
         {
             // Clean POST values
             foreach ($_POST as $key => $value)
-                if ($key != 'translations' && $key != 'language' && $key != 'platform-desc' && !is_scalar($value))
+                if ($key != 'translations' && $key != 'language' &&
+                    $key != 'platform-desc' && !is_scalar($value))
                     exit('Error.');
 
             $projects = getClass('projects.projects', $this->ct_db);
@@ -136,7 +139,8 @@ class View {
             if (empty($this->form_dbname) && $this->action == 'add')
                 $this->form_error = i18n('You should write the URL name of your project.');
             if (!ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
-                $this->form_error = i18n('No special characters in URL name (Authorized characters are 0-9, a-z and _-).');
+                $this->form_error = i18n('No special characters in URL name '.
+                                         '(Authorized characters are 0-9, a-z and _-).');
             if ($this->action == 'add' && $projects->ProjectExist($this->form_dbname, 'dbname'))
                 $this->form_error = i18n('This project already exists.');
             if ($this->form_dbname == '_apache' || $this->form_dbname == '_authz')
@@ -185,7 +189,8 @@ class View {
                         $translations .= $value.' '; 
             }
             else
-                $this->form_error = i18n('You should choose the available translations for your project.');
+                $this->form_error = i18n('You should choose the available '.
+                                         'translations for your project.');
 
             $this->form_code = $this->ct_db->cleanentry($_POST['language'], TRUE);
             if (!empty($this->form_code))
@@ -198,7 +203,8 @@ class View {
                         $languages .= $value.' '; 
             }
             else
-                $this->form_error = i18n('You should choose the available languages for your project.');
+                $this->form_error = i18n('You should choose the available '.
+                                         'languages for your project.');
 
             $this->form_logo = $this->ct_db->cleanentry($_POST['logo'], TRUE);
             switch ($this->form_logo)
@@ -210,7 +216,8 @@ class View {
             case 'url':
                 $this->form_logo_ = $this->ct_db->cleanentry($_POST['logo-url'], TRUE);
                 if (empty($this->form_logo_))
-                    $this->form_error = i18n('You should choose the URL of the logo for your project.');
+                    $this->form_error = i18n('You should choose the URL of '.
+                                             'the logo for your project.');
                 break;
             
             case 'upload':
@@ -229,7 +236,9 @@ class View {
     
                 $type_file = $_FILES['logo-upload']['type'];
 
-                if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') && !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') && !strstr($type_file, 'png'))
+                if(!strstr($type_file, 'jpg') && !strstr($type_file, 'jpeg') &&
+                   !strstr($type_file, 'bmp') && !strstr($type_file, 'gif') &&
+                   !strstr($type_file, 'png'))
                     $this->form_error = i18n('Filetype not acceptable.');
 
                 $filename = strtolower($_FILES['logo-upload']['name']);
@@ -274,7 +283,8 @@ class View {
                             $plat .= $value.' '; 
                 }
                 else
-                    $this->form_error = i18n('You should choose the available platforms for your project.');
+                    $this->form_error = i18n('You should choose the available '.
+                                             'platforms for your project.');
 
                 $this->form_platform_ = $plat;
                 break;
@@ -294,7 +304,8 @@ class View {
                 
                     if ($projectneedvalidate)
                     {
-                        $this->form_info = i18n('Your project have been added to the queue and have to be validated!');
+                        $this->form_info = i18n('Your project have been added '.
+                                                'to the queue and have to be validated!');
                         $project_validity = FALSE;
                     }
                     else
@@ -359,233 +370,137 @@ class View {
                     deleteCacheVersion('/projects/tags', TRUE);
                     deleteCacheVersion('/project/'.$this->form_dbname);
 
-                    Header('Location: '.CT_BASEURL.'project/'.$this->project->getDbname());
+                    if ($this->project->getValidity())
+                        Header('Location: '.CT_BASEURL.'project/'.
+                                            $this->project->getDbname());
+                    else
+                        Header('Location: '.CT_BASEURL.'admin/projects/validate');
                 }
             }
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        if (is_string($this->form_error))
-            $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+        $construct = array();
+        $construct['__tpl__'] = 'add.tpl';
 
-        if (is_string($this->form_info))
-            $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
-        else
+        $construct['form_error'] = $this->form_error;
+        $construct['form_info'] = $this->form_info;
+        $construct['form_action'] = $this->action;
+        $construct['form_submit'] = $this->title;
+
+        $construct['can_donate'] = $this->donation;
+
+        // Basic
+        if (!empty($this->form_name))
+            $construct['form_name'] = htmlspecialchars($this->form_name);
+        elseif (isset($this->project_name))
+            $construct['form_name'] = $this->project_name;
+
+        if (!empty($this->form_dbname))
+            $construct['form_dbname'] = htmlspecialchars($this->form_dbname);
+        elseif (isset($this->project_dbname))
+            $construct['form_dbname'] = $this->project_dbname;
+
+        if (!empty($this->form_oneline))
+            $construct['form_oneline'] = htmlspecialchars($this->form_oneline);
+        elseif (isset($this->project_oneline))
+            $construct['form_oneline'] = $this->project_oneline;
+
+        if (!empty($this->form_website))
+            $construct['form_website'] = htmlspecialchars($this->form_website);
+        elseif (isset($this->project_website))
+            $construct['form_website'] = $this->project_website;
+
+        $construct['categories'] = $this->datas_category;
+        if (!empty($this->form_category))
+            $construct['form_c'] = $this->form_category;
+        if (!empty($this->project_category))
+            $construct['form_c'] = $this->project_category;
+
+        $construct['licenses'] = $this->datas_license;
+        if (!empty($this->form_license))
+            $construct['form_lic'] = $this->form_license;
+        if (!empty($this->project_license))
+            $construct['form_lic'] = $this->project_license;
+
+        $construct['form_select'] = '';
+        if (!empty($this->form_logo))
+            if ($this->form_logo == 'url')
+                $construct['form_select'] = 'url';
+            elseif ($this->form_logo == 'upload')
+                $construct['form_select'] = 'upload';
+
+        // Logo (if edit)
+        if ($this->action == 'edit')
         {
-            $this->maincontent .= '<h1>'.i18n('Add a project').'</h1>
-            <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data" id="form">
-            <h3>'.i18n('Basic informations').'</h3>
-            <p style="margin: 15px;">
-            <strong>'.i18n('Project name:').'<span style="color: red;">&nbsp;*</span></strong><br />
-            <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="';
-            if (!empty($this->form_name))
-                $this->maincontent .= htmlspecialchars($this->form_name);
-            elseif (isset($this->project_name))
-                $this->maincontent .= $this->project_name;
-            $this->maincontent .= '" /><br />
-            <strong>'.i18n('URL name (%(regex)s):', array('regex' => '<em>0-9a-z_-</em>')).'<span style="color: red;">&nbsp;*</span></strong><br />
-                '.CT_BASEURL.'project/&nbsp;&nbsp;<input type="text" name="dbname" maxlength="30" value="';
-            if (!empty($this->form_dbname))
-                $this->maincontent .= htmlspecialchars($this->form_dbname);
-            elseif (isset($this->project_name))
-                $this->maincontent .= $this->project_dbname;
-            $this->maincontent .= '" '.( ($this->action != 'add') ? 'disabled="disabled"' : '' ).' /><br /><br />
-            <strong>'.i18n('One line description:').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <input type="text" name="oneline" style="width: 350px;margin-bottom: 15px;" value="';
-            if (!empty($this->form_oneline))
-                $this->maincontent .= htmlspecialchars($this->form_oneline);
-            elseif (isset($this->project_oneline))
-                $this->maincontent .= $this->project_oneline;
-            $this->maincontent .= '" /><br />
-            <strong>'.i18n('Website:').'</strong><br />
-                <input type="text" name="website" style="width: 350px;margin-bottom: 15px;" value="';
-            if (!empty($this->form_website))
-                $this->maincontent .= htmlspecialchars($this->form_website);
-            elseif (isset($this->project_website))
-                $this->maincontent .= $this->project_website;
-            $this->maincontent .= '" /><br />';
-
-            if ($this->donation)
-            {
-                $this->maincontent .= '<strong>'.i18n('Paypal ID for donation:').'</strong><br />
-                <input type="text" name="paypal" style="width: 350px;margin-bottom: 15px;" value="';
-                if (!empty($this->form_paypal))
-                    $this->maincontent .= htmlspecialchars($this->form_paypal);
-                elseif (isset($this->project_paypalid))
-                    $this->maincontent .= $this->project_paypalid;
-                $this->maincontent .= '" /><br />
-            
-                <strong>'.i18n('Paypal currency:').'</strong><br />
-                <select name="currency" style="width: 355px;margin-bottom: 15px;">';
-                $currency_list = array('EUR' => 'Euro (EUR)',
-                                       'USD' => 'United States Dollar (USD)');
-
-                foreach ($currency_list as $key => $value)
-                {
-                    if (!empty($this->form_currency))
-                        $selected = $this->form_currency;
-                    elseif (isset($this->project_paypalcur))
-                        $this->maincontent .= $this->project_paypalcur;
-
-                    $this->maincontent .= '<option value="'.$key.'" ';
-                    if (!empty($selected) && $selected == $key)
-                        $this->maincontent .= 'selected="selected"';
-                    $this->maincontent .= '>'.$value.'</option>';
-                }
-                $this->maincontent .= '</select><br />';
-            }
-
-            $this->maincontent .= '<strong>'.i18n('Logo:').'<span style="color: red;">&nbsp;*</span></strong><br />';
-
-            if ($this->action == 'edit')
-                $this->maincontent .= '<label><input type="radio" name="logo" value="savesettings" checked="checked" /><em>'.i18n('Do not change the current logo').'</em></label><br />
-                <label><input type="radio" name="logo" value="no" /><em>'.i18n('No logo').'</em></label><br />';
-            else
-                $this->maincontent .= '<label><input type="radio" name="logo" value="no" checked="checked" /><em>'.i18n('No logo').'</em></label><br />';
-
-            $this->maincontent .= '</p>
-                <div style="margin-left: 40px;padding-left: 10px;" class="border_left_dotted">
-                <label><input type="radio" name="logo" value="url"';
-                if ($selected == 'url')
-                    $this->maincontent .= 'checked="checked"';                
-                 $this->maincontent .= ' /><em>'.i18n('By URL:').'</em></label><br />
-                    <input type="text" name="logo-url" style="width: 315px;margin-bottom: 15px;" /><br />
-                <label><input type="radio" name="logo" value="upload"';
-                if ($selected == 'upload')
-                    $this->maincontent .= 'checked="checked"';
-                $this->maincontent .= ' /><em>'.i18n('By upload:').'</em></label><br />
-                    <input type="file" name="logo-upload" style="width: 350px;" /></div>
-
-            <h3 style="margin-top: 20px;">'.i18n('Technical informations').'</h3>
-            <p style="margin: 15px;">
-            <strong>'.i18n('Tags (separated by a space):').'</strong><br />
-                <input type="text" name="tags" style="width: 350px;margin-bottom: 15px;" value="';
-            if (!empty($this->form_tags))
-                $this->maincontent .= htmlspecialchars($this->form_tags);
-            elseif (isset($this->project_tags))
-                $this->maincontent .= $this->project_tags;
-            $this->maincontent .= '" /><br />
-            <strong>'.i18n('Platform(s):').'<span style="color: red;">&nbsp;*</span></strong><br />
-                    <label><input type="radio" name="platform" value="all"';
-                    if (!empty($this->form_platform))
-                        if ($this->form_platform == '_')
-                            $selected = explode(' ', $this->form_platform_);
-                        else
-                            $selected = $this->form_platform;
-                    elseif (!empty($this->project_platform))
-                        if ($this->project_platform != 'all')
-                            $selected = explode(' ', $this->project_platform);
-                        else
-                            $selected = $this->project_platform;
-
-                    if (!is_array($selected) && $selected != '_')
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= ' />&nbsp;'.i18n('Platform independant').'</label><br />
-                    <label><input type="radio" name="platform" value="_"';
-                    if ($selected == '_'|| is_array($selected))
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= '/>&nbsp;'.i18n('or:').'</label>
-            </p>
-                    <div style="margin-left: 40px;padding-left: 10px;margin-bottom: 15px;" class="border_left_dotted">
-                    <label><input type="checkbox" name="platform-desc[]" value="posix"';
-                    if (is_array($selected) && in_array('posix', $selected))
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= ' />&nbsp;'.'POSIX (GNU/Linux, BSD, UNIX)'.'</label><br />
-                    <label><input type="checkbox" name="platform-desc[]" value="bsd"';
-                    if (is_array($selected) && in_array('bsd', $selected))
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= ' />&nbsp;'.'BSD (*BSD, Mac OS)'.'</label><br />
-                    <label><input type="checkbox" name="platform-desc[]" value="msdos"';
-                    if (is_array($selected) && in_array('msdos', $selected))
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= ' />&nbsp;'.'MS-DOS - Microsoft Windows'.'</label><br />
-                    <label><input type="checkbox" name="platform-desc[]" value="others"';
-                    if (is_array($selected) && in_array('others', $selected))
-                        $this->maincontent .= 'checked="checked"';
-                    $this->maincontent .= ' />&nbsp;'.i18n('Others').'</label></div>
-            <p style="margin: 15px;">
-            <strong>'.i18n('Language(s):').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <select name="language[]" style="width: 350px;height: 100px;margin-bottom: 15px;" multiple="multiple">';
-
-            foreach ($this->datas_language as $key => $value)
-            {
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (is_array($this->form_code) && in_array($key, $this->form_code))
-                    $this->maincontent .= 'selected="selected"';
-                if (is_array($this->project_language) && in_array($key, $this->project_language))
-                    $this->maincontent .= 'selected="selected"';
-
-                $this->maincontent .= '>'.$value.'</option>';
-            }
-            
-            $this->maincontent .= '</select><br />
-            <strong>'.i18n('Translations:').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <select name="translations[]" style="width: 350px;height: 100px;" multiple="multiple">';
-
-            asort($this->datas_i18n);
-            foreach ($this->datas_i18n as $key => $value)
-            {
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (is_array($this->form_i18n) && in_array($key, $this->form_i18n))
-                    $this->maincontent .= 'selected="selected"';
-                if (is_array($this->project_i18n) && in_array($key, $this->project_i18n))
-                    $this->maincontent .= 'selected="selected"';
-
-                $this->maincontent .= '>'.$value.'</option>';
-            }
+            $logo = $this->project_logo;
+            $file = 'public/upload/projects/'.$dbname.'/'.$logo;
         
-            $this->maincontent .= '</select><br />
-            </p>
+            if ($logo == '!none!')
+                $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$file))
+                $logourl = 'project/'.$dbname.'/upload/'.$logo;
+            else
+                $logourl = $logo;
 
-            <h3 style="margin-top: 20px;">'.i18n('Final informations').'</h3>
-            <p style="margin: 15px;">
-            <strong>'.i18n('Category:').'<span style="color: red;">&nbsp;*</span></strong><br />
-            <select name="category" style="width: 350px;margin-bottom: 15px;">';
+            $construct['form_preview_logo'] = $logourl;
+        }
 
-            foreach ($this->datas_category as $key => $value)
-            {
-                if (!empty($this->form_category))
-                    $selected = $this->form_category;
-                elseif (!empty($this->project_category))
-                    $selected = $this->project_category;
+        // Donation
+        if (!empty($this->form_paypal))
+            $construct['form_paypal'] = htmlspecialchars($this->form_paypal);
+        elseif (isset($this->project_paypalid))
+            $construct['form_paypal'] = $this->project_paypalid;
 
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (!empty($selected) && $selected == $key)
-                    $this->maincontent .= 'selected="selected"';
-                $this->maincontent .= '>';
+        $construct['currency_list'] = array('EUR' => 'Euro (EUR)',
+                                            'USD' => 'United States Dollar (USD)');
 
-                $arr = explode('-', $key);
-                if (!empty($arr[1]))                
-                    $this->maincontent .= '&nbsp;&nbsp;&nbsp;&nbsp;';
+        if (!empty($this->form_currency))
+            $construct['form_currency'] = htmlspecialchars($this->form_currency);
+        elseif (isset($this->project_paypalcur))
+            $construct['form_currency'] = $this->project_paypalcur;
 
-                $this->maincontent .= $value.'</option>';
-            }
+        // Technical
+        if (!empty($this->form_tags))
+            $construct['form_tags'] = htmlspecialchars($this->form_tags);
+        elseif (isset($this->project_tags))
+            $construct['form_tags'] = $this->project_tags;
 
-            $this->maincontent .= '</select><br />
-            <strong>'.i18n('License:').'<span style="color: red;">&nbsp;*</span></strong><br />
-                <select name="license" style="width: 350px;margin-bottom: 10px;">';
+        if (!empty($this->form_platform))
+            if ($this->form_platform == '_')
+                $selected = explode(' ', $this->form_platform_);
+            else
+                $selected = $this->form_platform;
+        elseif (!empty($this->project_platform))
+            if ($this->project_platform != 'all')
+                $selected = explode(' ', $this->project_platform);
+            else
+                $selected = $this->project_platform;
 
-            foreach ($this->datas_license as $key => $value)
-            {
-                if (!empty($this->form_license))
-                    $selected = $this->form_license;
-                elseif (!empty($this->project_license))
-                    $selected = $this->project_license;
+        if (!is_array($selected) && $selected != '_')
+            $construct['form_system'] = 'all';
+        elseif ($selected == '_'|| is_array($selected))
+            $construct['form_system'] = '_';
+        $construct['form_p'] = (array)$selected;
 
-                $this->maincontent .= '<option value="'.$key.'" ';
-                if (!empty($selected) && $selected == $key)
-                    $this->maincontent .= 'selected="selected"';
-                $this->maincontent .= '>'.$value.'</option>';
-            }
+        $construct['languages'] = $this->datas_language;
+        $construct['form_l'] = array();
+        if (is_array($this->form_code))
+            $construct['form_l'] = $this->form_code;
+        if (is_array($this->project_language))
+            $construct['form_l'] = $this->project_language;
 
-            $this->maincontent .= '</select>
-            </p>';
+        asort($this->datas_i18n);
+        $construct['i18n'] = $this->datas_i18n;
+        $construct['form_i'] = array();
+        if (is_array($this->form_i18n))
+            $construct['form_i'] = $this->form_i18n;
+        if (is_array($this->project_i18n))
+            $construct['form_i'] = $this->project_i18n;
 
             $textview = getClass('textview', $this->ct_db);
-            $this->maincontent .= '<h3>'.i18n('Describe your project').'<span style="color: red;">&nbsp;*</span></h3>
-            <p style="margin: 15px;">';
 
             if (isset($this->form_allow_nl2br))
                 $check = $this->form_allow_nl2br;
@@ -595,17 +510,13 @@ class View {
                 $check = TRUE;
 
             if (!empty($this->form_text))
-                $this->maincontent .= $textview->loadView(htmlspecialchars($this->form_text), $check);
+                $construct['textview'] = $textview->loadView(htmlspecialchars($this->form_text), $check);
             elseif (!empty($this->project_text))
-                $this->maincontent .= $textview->loadView($this->project_text, $check);
+                $construct['textview'] = $textview->loadView($this->project_text, $check);
             else
-                $this->maincontent .= $textview->loadView('', $check);
- 
-            $this->maincontent .= '</p><p><input type="submit" class="submit" value="'.$this->title.'" /></p></form>';
+                $construct['textview'] = $textview->loadView('', $check);
 
-        }
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

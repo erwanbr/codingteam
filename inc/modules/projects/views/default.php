@@ -27,15 +27,10 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Projects'),
-                                'feed'         => 'projects',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Projects'),
+                                'feed'  => 'projects');
     }
 
     function showFeed()
@@ -73,130 +68,87 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
+
+        // Categories
         require_once(CT_BASEDIR.'/inc/data/categories.php');
-        $subcategories = $categories;
-        $this->maincontent .= '<h1>'.i18n('Projects').'</h1>
-        <h2>'.i18n('Categories').'</h2><ul>';
 
-        asort ($categories);
-        foreach ($categories as $key => $value)
-        {
-            $catarray = explode('-', $key);
-            
-            if (empty($catarray[1]))
-            {
-                $this->maincontent .= '<li style="float: left;width: 30%;">
-                <a href="projects/browse/category/'.$key.'"><strong>'.$value.'</strong></a></li>';
-            }
+        $construct['categories'] = $categories;
+        asort($construct['categories']);
 
-        }
-        $this->maincontent .= '</ul>';
-
+        // Projects
         $projects = getClass('projects.projects', $this->ct_db);
-        $projects_list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
-
-        $this->maincontent .= '
-        <div style="height: 10px;clear: left;">&nbsp;</div>
-        <h2>'.i18n('Latest projects registered').'</h2>
-        <table style="width: 100%;">
-        <thead><tr>
-        <th colspan="2">'.i18n('Project name').'</th>
-        <th style="width: 15%;" class="center">'.i18n('Registered').'</th>
-        <th style="width: 10%;" class="center">'.i18n('Popularity').'</th>
-        <th style="width: 15%;" class="center">'.i18n('Downloads').'</th>
-        </tr></thead>
-        <tbody>';
+        $projects_list = $projects->listProjects(array('is_valid' => TRUE),
+                                                       'id DESC', 5);
 
         $this->config = getClass('config', $this->ct_db);
         $overall = $this->config->get('projects', 'overall-popularity');
 
-        for ($i=0; $i<=count($projects_list); $i++)
+        $construct['projects'] = array();
+        foreach ($projects_list as $project)
         {
-            if (!empty($projects_list[$i]['dbname']))
-            {
-                $name = htmlspecialchars($projects_list[$i]['name']);
-                $dbname = htmlspecialchars($projects_list[$i]['dbname']);
-                $logo = htmlspecialchars($projects_list[$i]['logo']);
-                $text = htmlspecialchars($projects_list[$i]['oneline']);
-                $website = htmlspecialchars($projects_list[$i]['website']);
-                $downloads = $projects_list[$i]['downloads'];
-                $category = $projects_list[$i]['category'];
-                $popularity = $projects_list[$i]['popularity'];
-                $date = mb_substr($projects_list[$i]['date'], 0, 10);
-                $userid = $projects_list[$i]['userid'];
+            $name = htmlspecialchars($project['name']);
+            $dbname = htmlspecialchars($project['dbname']);
+            $logo = htmlspecialchars($project['logo']);
+            $text = htmlspecialchars($project['oneline']);
+            $website = htmlspecialchars($project['website']);
+            $downloads = $project['downloads'];
+            $category = $project['category'];
+            $popularity = $project['popularity'];
+            $date = mb_substr($project['date'], 0, 10);
 
-                $available_status = array('planned' => i18n('Planned'),
-                                          'development' => i18n('Development'),
-                                          'testing' => i18n('Testing'),
-                                          'alpha' => i18n('Alpha'),
-                                          'beta' => i18n('Beta'),
-                                          'stable' => i18n('Stable'),
-                                          'abandonned' => i18n('Abandonned')
-                                         );
-
-                $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+            $file = 'public/upload/projects/'.$dbname.'/'.$logo;
         
-                if ($logo == '!none!')
-                    $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
-                elseif (file_exists(CT_BASEDIR.'/'.$file))
-                    $logourl = 'project/'.$dbname.'/upload/'.$logo;
+            if ($logo == '!none!')
+                $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$file))
+                $logourl = 'project/'.$dbname.'/upload/'.$logo;
+            else
+                $logourl = $logo;
+
+            $catarray = explode('-', $category);
+            $pjcat = '';
+            for ($j=0; $j<count($catarray); $j++)
+            {
+                if ($j == 0)
+                    $cat = $catarray[$j];
                 else
-                    $logourl = $logo;
+                    $cat = $catarray[0].'-'.$catarray[$j];
 
-                $this->maincontent .= '<tr>
-                <td class="center" rowspan="2" style="width: 45px;"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
-
-                <td class="background_table_second"><a href="project/'.$dbname.'"><strong>'.$name.'</strong></a></td>
-                <td class="background_table_second center">'.i18nDate($date, $this->lang).'</td>
-                <td class="background_table_second center"><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
-                <td class="background_table_second center"><strong>'.$downloads.'</strong></td>
-                </tr>
-                <tr>
-                <td colspan="3">
-                 '.$text.'&nbsp;
-                </td>
-                <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
-                $this->maincontent .= '</tr>
-                <tr>
-                <td colspan="4">
-                <ul><li>'.i18n('Filed in: ');
-                $catarray = explode('-', $category);
-                for ($j=0; $j<count($catarray); $j++)
-                {
-                    if ($j == 0)
-                        $cat = $catarray[$j];
-                    else
-                        $cat = $catarray[0].'-'.$catarray[$j];
-
-                    $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-                    if ($category == $catarray[0].'-'.$catarray[$j + 1])
-                        $this->maincontent .= ' » ';
-                }
-                $this->maincontent .= '</li></ul></td>';
-
-                if (!empty($website))
-                    $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
-                else
-                    $this->maincontent .= '<td>&nbsp;</td>';
-
-                $this->maincontent .= '</tr>
-                <tr><td style="height: 15px;">&nbsp;</td></tr>';
+                $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
+                if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                    $pjcat .= ' » ';
             }
+
+            if ($overall > 0)
+                $pop = number_format(($popularity / $overall * 100), 2);
+            else
+                $pop = 0;
+
+            array_push($construct['projects'],
+                        array('name'       => $name,
+                              'dbname'     => $dbname,
+                              'logourl'    => $logourl,
+                              'text'       => $text,
+                              'website'    => $website,
+                              'downloads'  => $downloads,
+                              'category'   => $category,
+                              'popularity' => $pop,
+                              'date'       => i18nDate($date, $this->lang),
+                              'categories' => $pjcat));
         }
 
-        $this->maincontent .= '</tbody>
-        </table>
+        // Feed
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+                                  array('rss' => '<a href="rss/projects">'.
+                                                 i18n('RSS').'</a>',
+                                        'atom' => '<a href="atom/projects">'.
+                                                  i18n('Atom').'</a>'));
 
-        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-               array('rss' => '<a href="rss/projects">'.i18n('RSS').'</a>',
-                     'atom' => '<a href="atom/projects">'.i18n('Atom').'</a>'
-              )).'
-        </div>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

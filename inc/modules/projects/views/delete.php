@@ -27,15 +27,9 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Delete a project'),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Delete a project'));
 
         // Get project
         $this->form_info = 0;
@@ -54,14 +48,18 @@ class View {
 
         // Exit if not logged
         if (!$this->ct_session->isLogged())
-            $this->error->displayError(i18n('You cannot delete a project before your registration.'), 0);
+            $this->error->displayError(i18n('You cannot delete a project '.
+                                            'before your registration.'), 0);
 
         // Verify if user can do this
-        if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) && !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            $this->error->displayError(i18n('You cannot delete a project that are not yours.'), 0);
+        if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
+            !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            $this->error->displayError(i18n('You cannot delete a project that'.
+                                            ' are not yours.'), 0);
 
-        // Verify that the project is ready to show
-        if (!$this->project->getValidity() && !is_level($_SESSION['id'], 'administrator', $this->ct_db))
+        // Verify if the project is ready to show
+        if (!$this->project->getValidity() &&
+            !is_level($_SESSION['id'], 'administrator', $this->ct_db))
             $this->error->displayError(i18n('This project have to be validated.'), 0); 
     }
 
@@ -74,10 +72,12 @@ class View {
         // Delete the project
         if (isset($_POST['delete-project']) && $_POST['delete-project'] === 'valid')
         {
-            if (isset($_SESSION['token']) && isset($_SESSION['token_time']) &&
-                $_SESSION['token'] == sha1($_SESSION['alea'] + $_SESSION['token_time']) && 
-                $_SESSION['token_project'] == $this->id &&
-                time() < ($_SESSION['token_time'] + 600000))
+            if (isset($_SESSION['delete_prj_token']) &&
+                isset($_SESSION['delete_prj_token_time']) &&
+                $_SESSION['delete_prj_token'] == sha1(
+                $_SESSION['alea'] + $_SESSION['delete_prj_token_time']) &&
+                $_SESSION['delete_prj_token_project'] == $this->id &&
+                time() < ($_SESSION['delete_prj_token_time'] + 600000))
             {
                 if (empty($this->dbname))
                     exit('Error: empty.');
@@ -90,48 +90,40 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname, TRUE);
 
                 $this->project->deleteProject();
-                $this->form_info = i18n('%(project)s has been deleted!', array('project' => $this->name));
+                $this->form_info = i18n('%(project)s has been deleted!',
+                                        array('project' => $this->name));
 
-                unset($_SESSION['token']);
-                unset($_SESSION['token_time']);
-                unset($_SESSION['token_project']);
+                unset($_SESSION['delete_prj_token']);
+                unset($_SESSION['delete_prj_token_time']);
+                unset($_SESSION['delete_prj_token_project']);
             }
             else
             {
-                unset($_SESSION['token']);
-                unset($_SESSION['token_time']);
-                unset($_SESSION['token_project']);
+                unset($_SESSION['delete_prj_token']);
+                unset($_SESSION['delete_prj_token_time']);
+                unset($_SESSION['delete_prj_token_project']);
                 exit('Error.');
             }
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        if (is_string($this->form_info))
-            $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
-        else
+        $construct = array();
+        $construct['__tpl__'] = 'delete.tpl';
+
+        if (!is_string($this->form_info))
         {
             // Fight Cross-Site Request Forgeries with a token
-            $_SESSION['token'] = sha1($_SESSION['alea'] + time());
-            $_SESSION['token_time'] = time();
-            $_SESSION['token_project'] = $this->id;
-
-            $this->maincontent .= '<h1>'.i18n('Delete %(project)s!', array('project' => $this->name)).'</h1>
-            <p>'.i18n('Do you <strong>REALLY</strong> want to delete this project (and all related datas) ?').'<br />';
-            $this->maincontent .= i18n('If you know what you are doing, you can delete this project. This action is not cancelable.').'</p>
-            <form action="'.getURLbyTags($this->page).'" method="post"><p>
-            <input type="hidden" name="delete-project" value="valid" />
-            <input type="submit" value="'.i18n('Delete').'" class="submit"
-             onclick="javascript: return confirm(\''.i18n('Do you really want to delete this project?\n'.
-             'Deleting a project will delete all relative datas like uploaded files, hosted code, wiki pages...\n'.
-             'This action is not cancelable, so if you choose to delete this project, you will can not recover it in the future, '.
-             'your friends will leave you alone and you gonna be kicked out from your work.').'\');"/>
-            </p></form>';
-
+            $_SESSION['delete_prj_token'] = sha1($_SESSION['alea'] + time());
+            $_SESSION['delete_prj_token_time'] = time();
+            $_SESSION['delete_prj_token_project'] = $this->id;
         }
 
-        return $this->maincontent;
+        $construct['form_info'] = $this->form_info;
+        $construct['name'] = $this->name;
+
+        return $construct;
     }
 }
 ?>

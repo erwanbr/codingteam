@@ -63,9 +63,9 @@ class Textview {
         // If Javascript is disabled, this functions are not shown to the user
         $view = (( !$serious ) ? "<script type='text/javascript' src='public/textview-buttons.js'></script>" : '' ). "
                  <script type='text/javascript'>
-                    document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"document.getElementById(\'form\').text.value+=this.options[this.selectedIndex].value;\"> \\";
+                    document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"insert_in_textarea(this.options[this.selectedIndex].value, \'</code>\');\"> \\";
         foreach ($language as $key_ => $value_)
-            $view .= "<option value=\"&lt;code=".$key_."&gt;&lt;/code&gt;\">".$value_."</option>";
+            $view .= "<option value=\"&lt;code=".$key_."&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
                   <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>

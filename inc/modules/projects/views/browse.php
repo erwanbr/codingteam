@@ -27,9 +27,7 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
-        
+
         // List project by tags if tag specified
         if (!empty($this->page[3]))
         {
@@ -43,14 +41,15 @@ class View {
         require(CT_BASEDIR.'/inc/data/licenses.php');
         $this->categories = $categories;
 
-        $platformslist = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
-                               'bsd' => 'BSD (*BSD, Mac OS)',
-                               'msdos' => 'MS-DOS - Microsoft Windows',
+        $platformslist = array('posix'  => 'POSIX (GNU/Linux, BSD, UNIX)',
+                               'bsd'    => 'BSD (*BSD, Mac OS)',
+                               'msdos'  => 'MS-DOS - Microsoft Windows',
                                'others' => i18n('Others'),
-                               'all' => i18n('Platform independant')
-                              );
+                               'all'    => i18n('Platform independant'));
 
-        if (in_array($this->listby, array('category', 'license', 'language', 'translation', 'system', 'versions')))
+        if (in_array($this->listby, array('category', 'license', 'language',
+                                          'translation', 'system', 'versions',
+                                          'tags')))
         {
             switch ($this->listby)
             {
@@ -103,6 +102,12 @@ class View {
                     $title = i18n('Browsing projects available under %(platform)s', array('platform' => $platformslist[$this->keyword]));
                 }
                 break;
+
+            case 'tags':
+                $this->keyword = urldecode($this->keyword);
+                $this->header = i18n('Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</strong>.', array('tag' => $this->keyword));
+                $title = i18n('Browsing projects available related to %(tag)s', array('tag' => $this->keyword));
+                break;
             }
             
             $this->checkone = $this->page[5];
@@ -124,11 +129,8 @@ class View {
         }
 
         // Meta tags
-        $this->metatags = array('title'       => $title,
-                                'feed'         => 'projects',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => $title,
+                                'feed'  => 'projects');
     }
 
     function showFeed()
@@ -139,16 +141,21 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+
         $projects = getClass('projects.projects', $this->ct_db);
 
+        // Browse a projects list
         if (isset($this->listby))
         {
-            if (!empty($this->checkone) && in_array($this->checkone, array('name:asc', 'name:desc',
-                                                                           'date:asc',
-                                                                           'popularity:asc', 'popularity:desc', 
-                                                                           'downloads:asc', 'downloads:desc')))
+            $construct['__tpl__'] = 'browse.tpl';
+
+            // Select
+            if (!empty($this->checkone) && in_array($this->checkone,
+                array('name:asc', 'name:desc', 'date:asc', 'popularity:asc',
+                      'popularity:desc', 'downloads:asc', 'downloads:desc')))
                 $order = $this->checkone;
             elseif (!empty($this->checkone) && ereg("^[0-9]+$", $this->checkone))
                 $page = ($this->checkone - 1);
@@ -156,7 +163,8 @@ class View {
             if (!isset($order))
                 $order = 'date:desc';
 
-            if (!isset($page) && !empty($this->checktwo) && ereg("^[0-9]+$", $this->checktwo))
+            if (!isset($page) && !empty($this->checktwo) &&
+                ereg("^[0-9]+$", $this->checktwo))
                 $page = ($this->checktwo - 1);
             elseif (!isset($page))
                 $page = FALSE; 
@@ -186,60 +194,36 @@ class View {
 
             if ($this->listby == 'all')
                 $where = array('is_valid' => TRUE);
-            elseif (in_array($this->listby, array('language', 'translation', 'system')))
-                $where = array($field => array($this->keyword, 'LIKE'), 'is_valid' => TRUE);
+            elseif (in_array($this->listby, array('language', 'translation',
+                                                  'system')))
+                $where = array($field => array($this->keyword, 'LIKE'),
+                               'is_valid' => TRUE);
             else
                 $where = array($field => $this->keyword, 'is_valid' => TRUE);
 
-            $projects_list = $projects->getProjectsByWhere($where, $orderby, 'LIMIT '.$start.','.$max, strtoupper($rule));
+            if ($this->listby != 'tags')
+                $projects_list = $projects->getProjectsByWhere($where, $orderby,
+                                   'LIMIT '.$start.','.$max, strtoupper($rule));
+            else
+                $projects_list = $projects->getProjectsByTag($this->keyword,
+                                 $orderby, 'LIMIT '.$start.','.$max,
+                                 strtoupper($rule));
 
             if ($this->listby != 'all')
                 $link = '/'.$this->listby.'/'.$this->keyword.'/';
             else
                $link = '/';
 
+            $construct['link'] = $link;
+
             $this->config = getClass('config', $this->ct_db);
             $overall = $this->config->get('projects', 'overall-popularity');
 
-            $this->maincontent .= '<h1>'.i18n('Projects').'</h1>
-            <h2>'.sprintf($this->header, $projects_list[0]).'</h2>
-            
-            <table style="width: 100%;">
-            <thead><tr>
-            <th';
-            if ($orderby == 'name')            
-                $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= ' colspan="2">
-            <a href="projects/browse'.$link.'name:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-            <a href="projects/browse'.$link.'name:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '.i18n('Project name').'</th>
-            <th style="width: 20%;"';
-            if ($orderby == 'date')            
-                $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= '>
-            <a href="projects/browse'.$link.'date:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-            <a href="projects/browse'.$link.'"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '.i18n('Registered').'</th>
-            <th style="width: 20%;"';
-            if ($orderby == 'popularity')            
-                $this->maincontent .= ' class="current-th"';
-            $this->maincontent .= '>
-            <a href="projects/browse'.$link.'popularity:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-            <a href="projects/browse'.$link.'popularity:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '.i18n('Popularity').'</th>
-            <th style="width: 20%;"';
-            if ($orderby == 'downloads')            
-                $this->maincontent .= ' class="current-th"'; 
-            $this->maincontent .= '>
-            <a href="projects/browse'.$link.'downloads:asc"><img src="public/images/sort-asc.gif" alt="sort" /></a>
-            <a href="projects/browse'.$link.'downloads:desc"><img src="public/images/sort-desc.gif" alt="sort" /></a>
-            '.i18n('Downloads').'</th>
-            </tr></thead>
-            <tfoot>
-            <tr>
-            <td colspan="4">';
+            $construct['subtitle'] = sprintf($this->header, $projects_list[0]);
 
+            // Pagination
             $i = 0;
+            $p_list = '';
 
             if ($this->listby != 'all' && !empty($this->keyword))
                 $link = '/'.$this->listby.'/'.$this->keyword;
@@ -252,16 +236,16 @@ class View {
                 {
                     if($i != $page)
                     {
-                        $this->maincontent .= '&nbsp;<a href="projects/browse'.$link;
+                        $p_list .= '&nbsp;<a href="projects/browse'.$link;
                         if ($order != 'date:asc')
-                            $this->maincontent .= '/'.$order;
+                            $p_list .= '/'.$order;
                         if ($i != 0)
-                            $this->maincontent .= '/'.($i + 1);
-                        $this->maincontent .= '">'.($i + 1).'</a>';
+                            $p_list .= '/'.($i + 1);
+                        $p_list .= '">'.($i + 1).'</a>';
                     }
                     else
                     {
-                        $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                        $p_list .= '&nbsp;<b>'.($i + 1).'</b>';
                     }
 
                     $i++;
@@ -278,154 +262,90 @@ class View {
             else
                 $write = ($start + 1);
             
-            $this->maincontent .= '&nbsp;</td>
-            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
-                                                  array('start' => $write,
-                                                        'max' => $total,
-                                                        'total' => $projects_list[0]
-                                                 )).'</td>
-            </tr>
-            </tfoot>
-            <tbody>';
+            $p_infos = i18n('%(start)d → %(max)d of %(total)d',
+                            array('start' => $write,
+                                  'max'   => $total,
+                                  'total' => $projects_list[0]));
 
+            $construct['pagination'] = array('list' => $p_list,
+                                             'infos' => $p_infos);
+
+            $construct['orderby'] = $orderby;
+            $construct['nb_prj'] = $projects_list[0];
+
+            // Projects
             if ($projects_list[0] == 0)
             {
-                $this->maincontent .= '<tr><td colspan="5"><em>No project found</em></td></tr>';
+                $construct['noproject'] = i18n('No project found.');
             }
             else
             {
-                foreach ($projects_list[1] as $key => $value)
+                $construct['projects'] = array();
+                foreach ($projects_list[1] as $project)
                 {
-                    $name = htmlspecialchars($value['name']);
-                    $dbname = htmlspecialchars($value['dbname']);
-                    $logo = htmlspecialchars($value['logo']);
-                    $text = htmlspecialchars($value['oneline']);
-                    $website = htmlspecialchars($value['website']);
-                    $downloads = $value['downloads'];
-                    $category = $value['category'];
-                    $popularity = $value['popularity'];
-                    $date = mb_substr($value['date'], 0, 10);
-                    $userid = $value['userid'];
-    
-                    $available_status = array('planned' => i18n('Planned'),
-                                              'development' => i18n('Development'),
-                                              'testing' => i18n('Testing'),
-                                              'alpha' => i18n('Alpha'),
-                                              'beta' => i18n('Beta'),
-                                              'stable' => i18n('Stable'),
-                                              'abandonned' => i18n('Abandonned')
-                                             );
+                    $name = htmlspecialchars($project['name']);
+                    $dbname = htmlspecialchars($project['dbname']);
+                    $logo = htmlspecialchars($project['logo']);
+                    $text = htmlspecialchars($project['oneline']);
+                    $website = htmlspecialchars($project['website']);
+                    $downloads = $project['downloads'];
+                    $category = $project['category'];
+                    $popularity = $project['popularity'];
+                    $date = mb_substr($project['date'], 0, 10);
 
-                    require(CT_BASEDIR.'/inc/data/categories.php');
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
-            
+        
                     if ($logo == '!none!')
                         $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
                     elseif (file_exists(CT_BASEDIR.'/'.$file))
                         $logourl = 'project/'.$dbname.'/upload/'.$logo;
                     else
                         $logourl = $logo;
-    
-                    $this->maincontent .= '<tr>
-                    <td class="center" style="width: 45px;" rowspan="2"><img src="'.$logourl.'" alt="'.$dbname.'" style="width: 42px;height: 42px;" /></td>
-    
-                    <td';
-                    if ($orderby == 'name')            
-                        $this->maincontent .= ' class="current-td"';
-                    else
-                        $this->maincontent .= ' class="background_table_second"';
-                    $this->maincontent .= '><a href="project/'.$dbname.'"><strong>'.map_str($name, 20).'</strong></a></td>
-                    <td';
-                    if ($orderby == 'date')            
-                        $this->maincontent .= ' class="current-td center"';
-                    else
-                        $this->maincontent .=' class="background_table_second center"';
-                    $this->maincontent .= '>'.i18nDate($date, $this->lang).'</td>
-                    <td';
-                    if ($orderby == 'popularity')            
-                        $this->maincontent .= ' class="current-td center"';
-                    else
-                        $this->maincontent .= ' class="background_table_second center"';
-                    $this->maincontent .= '><strong>'.(($overall > 0) ? number_format(($popularity / $overall * 100), 2) : 0 ).'%</strong></td>
-                    <td';
-                    if ($orderby == 'downloads')            
-                        $this->maincontent .= ' class="current-td center"';
-                    else
-                        $this->maincontent .=' class="background_table_second center"';
-                    $this->maincontent .= '><strong>'.$downloads.'</strong></td>
-                    </tr>
-                    <tr>
-                    <td colspan="3">
-                    '.$text.'&nbsp;
-                    </td>
-                    <td class="center"><a href="project/'.$dbname.'/download"><strong>'.i18n('Download').'</strong></a></td>';
-    
-                    $this->maincontent .= '</tr>
-                    <tr>
-                    <td colspan="4">
-                    <ul><li>'.i18n('Filed in: ');
-    
+
                     $catarray = explode('-', $category);
-    
-                    for ($i=0; $i<count($catarray); $i++)
+                    $pjcat = '';
+                    for ($j=0; $j<count($catarray); $j++)
                     {
-                        if ($i == 0)
-                            $cat = $catarray[$i];
+                        if ($j == 0)
+                            $cat = $catarray[$j];
                         else
-                            $cat = $catarray[0].'-'.$catarray[$i];
-    
-                        $this->maincontent .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-    
-                        if ($category == $catarray[0].'-'.$catarray[$i + 1])
-                            $this->maincontent .= ' » ';
+                            $cat = $catarray[0].'-'.$catarray[$j];
+
+                        $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$this->categories[$cat].'</a>';
+                        if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                            $pjcat .= ' » ';
                     }
-                    
-                    $this->maincontent .= '</li></ul></td>';
-    
-                    if (!empty($website))
-                        $this->maincontent .= '<td class="center"><a href="'.$website.'"><strong>'.i18n('Website').'</strong></a></td>';
+
+                    if ($overall > 0)
+                        $pop = number_format(($popularity / $overall * 100), 2);
                     else
-                        $this->maincontent .= '<td>&nbsp;</td>';
-    
-                    $this->maincontent .= '</tr>
-                    <tr><td style="height: 15px;">&nbsp;</td></tr>';
+                        $pop = 0;
+
+                    array_push($construct['projects'],
+                                array('name'       => $name,
+                                      'dbname'     => $dbname,
+                                      'logourl'    => $logourl,
+                                      'text'       => $text,
+                                      'website'    => $website,
+                                      'downloads'  => $downloads,
+                                      'category'   => $category,
+                                      'popularity' => $pop,
+                                      'date'       => i18nDate($date, $this->lang),
+                                      'categories' => $pjcat));
                 }
-            }
-                
-            $this->maincontent .= '</tbody>
-            </table>';
-    
-            if ($this->listby == 'category')
-            {
-                $base = explode('-', $this->keyword);
-                $bigcat = $base[0].'-';
-
-                $this->maincontent .= '<ul>
-                <li><a href="projects/browse/category/'.$base[0].'"><strong>'.$this->categories[$base[0]].'</strong></a></li>
-                </ul>
-                <ul style="margin-left: 20px;">';
-
-                $i = 0;
-                foreach ($this->categories as $subkey => $subvalue)
-                {
-                    if (substr_count($subkey, $bigcat))
-                    {
-                        $this->maincontent .= '<li>
-                        <a href="projects/browse/category/'.$subkey.'">'.$subvalue.'</a></li>';
-
-                        $i ++;
-                    }
-                }
-                
-                $this->maincontent .= '</ul>';
             }
         }
+        // Show the projects map
         elseif ($this->page[3] == 'map')
         {
-            $this->maincontent .= '<h1>'.i18n('Projects map').'</h1>
-            
-            <h2 id="category">'.i18n('Category').'</h2>
-            <ul>';
+            $construct['__tpl__'] = 'projectsmap.tpl';
+
+            $construct['categories'] = array();
+            $construct['licenses'] = array();
+            $construct['languages'] = array();
+            $construct['translation'] = array();
+
+            // Categories
             require(CT_BASEDIR.'/inc/data/categories.php');
             asort ($categories);
 
@@ -434,64 +354,40 @@ class View {
                 $catarray = explode('-', $key);
 
                 if (empty($catarray[1]))
-                {
-                    $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
-                }
-
+                    $construct['categories'][$key] = $value;
             }
-            $this->maincontent .= '</ul>
 
-            <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="system">'.i18n('System').'</h2>
-            <ul>';
+            // System
+            $construct['systems'] = array(
+                                     'posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
+                                     'bsd' => 'BSD (*BSD, Mac OS)',
+                                     'msdos' => 'MS-DOS - Microsoft Windows',
+                                     'others' => i18n('Others'),
+                                     'all' => i18n('Platform independant'));
 
-            $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
-                             'bsd' => 'BSD (*BSD, Mac OS)',
-                             'msdos' => 'MS-DOS - Microsoft Windows',
-                             'others' => i18n('Others'),
-                             'all' => i18n('Platform independant')
-                            );
-
-            foreach ($systems as $key => $value)
-                $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/system/'.$key.'">'.$value.'</a></li>';
-
-            $this->maincontent .= '</ul>
-
-            <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="license">'.i18n('License').'</h2>
-            <ul>';
+            // Licenses
             require(CT_BASEDIR.'/inc/data/licenses.php');
             asort ($licenses);
 
             foreach ($licenses as $key => $value)
-                $this->maincontent .= '<li style="float: left;width: 30%;"><a href="projects/browse/license/'.$key.'">'.$value.'</a></li>';
-  
-            $this->maincontent .= '</ul>
+                $construct['licenses'][$key] = $value;
 
-            <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="language">'.i18n('Language').'</h2>
-            <ul>';
+            // Languages
             require(CT_BASEDIR.'/inc/data/language.php');
             asort ($language);
 
             foreach ($language as $key => $value)
-                $this->maincontent .= '<li style="float: left;width: 15%;"><a href="projects/browse/language/'.$key.'">'.$value.'</a></li>';
-  
-            $this->maincontent .= '</ul>
+                $construct['languages'][$key] = $value;
 
-            <div style="clear: left;height: 5px;">&nbsp;</div>
-            <h2 id="translation">'.i18n('Translation').'</h2>
-            <ul>';
+            // i18n
             require(CT_BASEDIR.'/inc/data/i18n.php');
             asort ($i18n);
 
             foreach ($i18n as $key => $value)
-                $this->maincontent .= '<li style="float: left;width: 15%;"><a href="projects/browse/translation/'.$key.'">'.$value.'</a></li>';
-
-            $this->maincontent .= '</ul>';
+                $construct['translation'][$key] = $value;
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

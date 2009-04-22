@@ -14,6 +14,16 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Commits class
+ *
+ * Commits class is used to get latests commits, get a list of commit for a
+ * given project, get a list of contributors for a given project and to add
+ * a new commit in the database.
+ */
+
+
 class Commits {
     private $db;
     protected $id, $projectid, $prev_rev, $new_rev, $log, $author, $datetime;
@@ -23,17 +33,46 @@ class Commits {
         $this->db = $db;
     }
 
+
+    /**
+     * Get latests commits
+     *
+     * Return the latests commits for the whole forge or one project.
+     *
+     * @param $projectid (optional)
+     *   A project's unique identifier.
+     * @param $limit (optional)
+     *   A limit for commits return.
+     * @return
+     *   An array of commits.
+     */
     function getLatests($projectid=FALSE, $limit=5)
     {
         if ($projectid)
-            return $this->db->select('projects_commits', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT '.$limit);
+            return $this->db->select('projects_commits',
+                                     array('projectid' => $projectid), '*',
+                                     'ORDER BY datetime DESC LIMIT '.$limit);
         else
-            return $this->db->select('projects_commits', FALSE, '*', 'ORDER BY datetime DESC LIMIT '.$limit);
+            return $this->db->select('projects_commits', FALSE, '*',
+                                     'ORDER BY datetime DESC LIMIT '.$limit);
     }
 
+
+    /**
+     * Get project history
+     *
+     * Return a complete history for a project.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of commits classed by authors.
+     */
     function getProjectHistory($projectid)
     {
-        $sql = $this->db->select('projects_commits', array('projectid' => $projectid), 'datetime', 'ORDER BY author DESC');
+        $sql = $this->db->select('projects_commits',
+                                 array('projectid' => $projectid),
+                                 'datetime', 'ORDER BY author DESC');
 
         $commits = array();
         foreach ($sql as $commit)
@@ -49,9 +88,22 @@ class Commits {
         return $commits;
     }
 
+
+    /**
+     * Get project contributors
+     *
+     * Get all commit's authors.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of contributors with contributions number.
+     */
     function getProjectContributors($projectid)
     {
-        $sql = $this->db->select('projects_commits', array('projectid' => $projectid), 'author', 'ORDER BY author DESC');
+        $sql = $this->db->select('projects_commits',
+                                 array('projectid' => $projectid),
+                                 'author', 'ORDER BY author DESC');
 
         $commits = array();
         foreach ($sql as $commit)
@@ -67,15 +119,36 @@ class Commits {
         return $commits;
     }
 
+
+    /**
+     * Push a commit in the database
+     *
+     * Add a commit in the database.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @param $new_rev
+     *   The new revision.
+     * @param $prev_rev
+     *   The previous revision.
+     * @param $log
+     *   The commit's log message.
+     * @param $author
+     *   The commit's author.
+     * @param $datetime
+     *   The commit's datetime.
+     * @return
+     *   Database treatment output.
+     */
     function push($projectid, $new_rev, $prev_rev, $log, $author, $datetime)
     {
-        return $this->db->insert('projects_commits', array('projectid' => $projectid,
-                                                           'prev_rev' => $prev_rev,
-                                                           'new_rev' => $new_rev,
-                                                           'log' => $log,
-                                                           'author' => $author,
-                                                           'datetime' => $datetime
-                                                           ));
+        return $this->db->insert('projects_commits',
+                                 array('projectid' => $projectid,
+                                       'prev_rev' => $prev_rev,
+                                       'new_rev' => $new_rev,
+                                       'log' => $log,
+                                       'author' => $author,
+                                       'datetime' => $datetime));
     }
 }
 ?>

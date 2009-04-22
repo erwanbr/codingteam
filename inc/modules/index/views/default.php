@@ -152,6 +152,7 @@ class View {
         // Most downloaded projects
         $projects_list = $this->project->listProjects(array('is_valid' => TRUE),
                                                       'downloads DESC', 5);
+
         $downloaded_projects = array();
         foreach ($projects_list as $project)
         {
