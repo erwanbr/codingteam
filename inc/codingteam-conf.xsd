@@ -29,6 +29,13 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name='errors'>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name='show_debug' type='xs:int'/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

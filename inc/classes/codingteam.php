@@ -135,7 +135,7 @@ class CodingTeam
         // Error class
         require (CT_BASEDIR.'/inc/classes/error.php');
         global $error;
-        $error = new ErrorHandler($lang);
+        $error = new ErrorHandler($lang, (int)$xml->errors->show_debug);
 
         // Handler function
         function ecatch ($errno, $errstr, $errfile, $errline, $errcontext)

@@ -14,4 +14,7 @@
     <auth>
         <method>sql</method>
     </auth>
+    <error>
+        <show_debug>0</show_debug>
+    </errors>
 </codingteam>

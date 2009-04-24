@@ -18,7 +18,7 @@
  * @file
  * This file contains the ErrorHandler class
  *
- * Handle all PHP and CodingTeam errors, show and exit.
+ * Handle all PHP and CodingTeam errors, show them and exit.
  */
 
 
@@ -27,11 +27,12 @@
  */
 class ErrorHandler
 {
-    public $lang;
+    public $lang, $show_debug;
 
-    function __construct ($lang)
+    function __construct ($lang, $show_debug)
     {
         $this->lang = $lang;
+        $this->show_debug = $show_debug;
     }
 
 
@@ -160,32 +161,121 @@ class ErrorHandler
                             '</a>';
         else
         {
-            ob_start();
+            if ($this->show_debug)
+            {
+                ob_start();
                 print_r($error[4]);
-            $datas = ob_get_clean();
+                $datas = htmlspecialchars(ob_get_clean());
 
-            $temp['text'] = '<table style="width: 100%;">
-                             <tr><td class="background_table_first">'.i18n('Bug status:').'</td>
-                                 <td class="background_table_first"><strong>'.$erstat.'</strong></td></tr>
-                             <tr><td class="background_table_second">'.i18n('Affects:').'</td>
-                                 <td class="background_table_second"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td></tr>
-                             <tr><td class="background_table_first">'.i18n('CodingTeam version:').'</td>
-                                 <td class="background_table_first"><strong>'.file_get_contents(CT_BASEDIR.'/VERSION').'</strong></td></tr>
-                             <tr><td class="background_table_second" style="width: 150px;">'.i18n('Server identification:').'</td>
-                                 <td class="background_table_second">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td></tr>
-                             <tr><td class="background_table_first">'.i18n('Date/time:').'</td>
-                                 <td class="background_table_first">'.date('Y-m-d H:i:s').'</td></tr>
-                          </table>
-                          <p>&nbsp;</p>
-                          <p>'.i18n('What to do if you can reproduce this bug.').'</p>
-                          <div class="error-"><ul>
-                              <li class="li"><strong>'.i18n('Contact your server admin').'</strong><br />
-                              '.i18n('It is the first thing to do when you see a bug on your forge.').'</li>
-                              <li class="li"><strong>'.i18n('Report this bug to upstream').'</strong><br />
-                              '.i18n('You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s.',
-                                     array('url' => '<a href="http://codingteam.net/project/codingteam/bugs">http://codingteam.net/project/codingteam/bugs</a>')).'<br />
-                              '.i18n('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
-                          </ul></div>';
+                if (is_file($error[2]) && is_readable($error[2]))
+                {
+                    $output = '';
+                    $lines = array();
+                    $content = explode("\n", file_get_contents($error[2]));
+                    $line = $error[3];
+
+                    for ($i=($line-5); $i<($line+4); $i++)
+                        if (array_key_exists($i, $content))
+                        {
+                            $output .= $content[$i]."\n";
+                            array_push($lines, ($i+1));
+                        }
+
+                    require(CT_BASEDIR.'/inc/libs/geshi.php');
+                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/php.php'))
+                    {
+                        $geshi = new GeSHi($output, 'php');
+                        $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
+                        $_code = $geshi->parse_code();
+                    }
+
+                    $code_ = explode("\n", $_code);
+                    array_pop($code_);
+
+                    $code_future = '';
+                    $code = '<table class="code border_top border_left border_bottom '.
+                            'border_right" style="width: 99%;margin-top: 10px;'.
+                            'margin-bottom: 10px;"><tr><td style="padding: 0;'.
+                            'width: 1%;"><table>';
+
+                    $i = 0;
+                    foreach ($code_ as $line)
+                    {
+                        if ($lines[$i] == $error[3])
+                            $class = 'background_original';
+                        elseif ($i & 1)
+                            $class = 'background_code_second';
+                        else
+                            $class = 'background_code_first';
+
+                        $code .= '<tr><td class="background_code_ln border_right" '.
+                                 'style="padding-right: 5px;min-width: 1.5em;'.
+                                 'width: 100%;text-align: right;">'.$lines[$i].'</td></tr>';
+
+                        $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.
+                                        '</pre></td></tr>';
+
+                        $i ++;
+                    }
+                    $code .= '</table></td><td style="padding: 0;width: 99%;"><table '.
+                             'style="width: 100%;overflow: auto;">'.$code_future.
+                             '</table></td></tr></table>';
+                }
+
+                $debug_output = '
+                <table style="width: 100%;">
+                  <tr>
+                    <td style="vertical-align:top;width: 70%;">
+                      <h4>'.i18n('Code').'</h4>
+                      <strong>'.$error[2].'</strong>
+                      '.$code.'
+                    </td>
+                    <td style="vertical-align:top;width: 30%;">
+                      <h4>'.i18n('Memory dump').'</h4>
+                      <textarea cols="48" rows="13">'.$datas.'</textarea>
+                    </td>
+                  </tr>
+                </table>
+                <div style="background-image: url(\'public/images/icons/emblems/emblem-important.png\');background-repeat: no-repeat;padding-left: 20px;height: 18px;">
+                  '.i18n('You can see a memory dump and the source code because <strong>show_debug</strong> is activated in the configuration.').'
+                </div>';
+            }
+
+            $temp['text'] = '<h2>'.i18n('Report').'</h2>
+            <table style="width: 100%;">
+              <tr>
+                <td class="background_table_first">'.i18n('Bug status:').'</td>
+                <td class="background_table_first"><strong>'.$erstat.'</strong></td>
+              </tr>
+              <tr>
+                <td class="background_table_second">'.i18n('Affects:').'</td>
+                <td class="background_table_second"><strong><a href="http://'.$_SERVER['SERVER_NAME'].'">'.$_SERVER['SERVER_NAME'].'</a></strong></td>
+              </tr>
+              <tr>
+                <td class="background_table_first">'.i18n('CodingTeam version:').'</td>
+                <td class="background_table_first"><strong>'.file_get_contents(CT_BASEDIR.'/VERSION').'</strong></td>
+              </tr>
+              <tr>
+                <td class="background_table_second" style="width: 150px;">'.i18n('Server identification:').'</td>
+                <td class="background_table_second">'.str_replace('address', 'strong', $_SERVER['SERVER_SIGNATURE']).'</td>
+              </tr>
+              <tr>
+                <td class="background_table_first">'.i18n('Date/time:').'</td>
+                <td class="background_table_first">'.date('Y-m-d H:i:s').'</td>
+              </tr>
+            </table>'.
+            (($this->show_debug) ? $debug_output : '<p>&nbsp;</p>').
+            '<h2>'.i18n('What to do if you can reproduce this bug.').'</h2>
+            <div class="error-">
+              <ul>
+                <li class="li"><strong>'.i18n('Contact your server admin').'</strong><br />
+                '.i18n('It is the first thing to do when you see a bug on your forge.').'</li>
+                <li class="li"><strong>'.i18n('Report this bug to upstream').'</strong><br />
+                '.i18n('You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s.',
+                       array('url' => '<a href="http://codingteam.net/project/codingteam/bugs">http://codingteam.net/project/codingteam/bugs</a>')).'<br />
+                '.i18n('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
+              </ul>
+            </div>';
         }
 
         // Parse the template
