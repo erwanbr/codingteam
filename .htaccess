@@ -24,6 +24,7 @@ RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)\.css?$
 RewriteCond %{REQUEST_URI} !^/robots.txt?$
 RewriteRule ^(.*)$ index.php [QSA,L]
 
+php_flag display_errors Off
 php_flag magic_quotes_gpc Off
 php_flag magic_quotes_runtime Off
 php_flag magic_quotes_sybase Off

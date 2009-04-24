@@ -122,6 +122,17 @@ Here a little explanations of the possibles values:
                                * by OpenID:               `openid` EXPERIMENTAL
                                * by XMPP (XEP-0070):      `xmpp`   EXPERIMENTAL
 
+  errors->show_debug:      1 to show source code and memory dump on a error
+  errors->catch_fatal:     1 to catch even PHP fatal errors
+  errors->log_errors:      1 to log all errors in a file
+
+Remarks:
+ - if you disable errors->catch_fatal boolean, don't forget to comment the
+   line 27 of the root .htaccess ("php_flag display_errors Off") or fatal
+   errors will not be displayed when they will occur (just a white screen).
+ - if you enable errors->log_errors you should create an error.log file in
+   the CodingTeam root directory and set www-data:root as owner of this file.
+
 Now, you are ready to import the SQL shema in your database with the
 codingteam.sql file!
 

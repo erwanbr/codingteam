@@ -16,5 +16,7 @@
     </auth>
     <error>
         <show_debug>0</show_debug>
+        <catch_fatal>0</catch_fatal>
+        <log_errors>0</log_errors>
     </errors>
 </codingteam>

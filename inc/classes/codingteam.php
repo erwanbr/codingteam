@@ -135,10 +135,11 @@ class CodingTeam
         // Error class
         require (CT_BASEDIR.'/inc/classes/error.php');
         global $error;
-        $error = new ErrorHandler($lang, (int)$xml->errors->show_debug);
+        $error = new ErrorHandler($lang, (int)$xml->errors->show_debug,
+                                         (int)$xml->errors->log_errors);
 
         // Handler function
-        function ecatch ($errno, $errstr, $errfile, $errline, $errcontext)
+        function ecatch($errno, $errstr, $errfile, $errline, $errcontext)
         {
             global $error;
 
@@ -150,8 +151,24 @@ class CodingTeam
             return $errno;
         }
 
+        // Fatal errors handler function
+        function fatal_error_handler()
+        {
+            global $error;
+
+            if ($fatalerror = error_get_last())
+                $error->displayError(array($fatalerror['type'],
+                                           $fatalerror['message'],
+                                           $fatalerror['file'],
+                                           $fatalerror['line'], ''), 3);
+        }
+
         // Start errors handler
-        set_error_handler('ecatch', E_ALL);
+        set_error_handler('ecatch', E_ALL | E_STRICT);
+
+        // Catch PHP fatal errors
+        if ((int)$xml->errors->catch_fatal)
+            register_shutdown_function('fatal_error_handler');
 
         // Class: Database layer
         require(CT_BASEDIR.'/inc/classes/db.php');

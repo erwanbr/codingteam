@@ -27,12 +27,13 @@
  */
 class ErrorHandler
 {
-    public $lang, $show_debug;
+    public $lang, $show_debug, $log_errors;
 
-    function __construct ($lang, $show_debug)
+    function __construct ($lang, $show_debug, $log_errors)
     {
         $this->lang = $lang;
         $this->show_debug = $show_debug;
+        $this->log_errors = $log_errors;
     }
 
 
@@ -167,6 +168,9 @@ class ErrorHandler
                 print_r($error[4]);
                 $datas = htmlspecialchars(ob_get_clean());
 
+                if (empty($datas))
+                    $datas = i18n('No context available for this error.');
+
                 if (is_file($error[2]) && is_readable($error[2]))
                 {
                     $output = '';
@@ -232,7 +236,7 @@ class ErrorHandler
                     </td>
                     <td style="vertical-align:top;width: 30%;">
                       <h4>'.i18n('Memory dump').'</h4>
-                      <textarea cols="48" rows="13">'.$datas.'</textarea>
+                      <textarea cols="48" rows="13" readonly="readonly">'.$datas.'</textarea>
                     </td>
                   </tr>
                 </table>
@@ -278,6 +282,18 @@ class ErrorHandler
             </div>';
         }
 
+        // Log the error into a file
+        if ($this->log_errors)
+        {
+            $file = CT_BASEDIR.'/error.log';
+            $data = '['.date('Y-m-d H:i:s').'] ['.$errmsg.'] [client '.
+                    $_SERVER['REMOTE_ADDR'].'] '.$error[1]. ' '.
+                    "'".$_SERVER['REQUEST_URI']."'".' (file: '.$error[2].'@'.
+                    $error[3].')'."\n";
+
+            file_put_contents($file, $data, FILE_APPEND | LOCK_EX);
+        }
+
         // Parse the template
         foreach ($temp as $key => $value)
         {
@@ -285,7 +301,7 @@ class ErrorHandler
             $replace[] = $value;
         }
         $output = str_replace($search, $replace, $html);
-        
+
         echo $output;
         exit();
     }
