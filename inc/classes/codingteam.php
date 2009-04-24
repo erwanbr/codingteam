@@ -143,8 +143,8 @@ class CodingTeam
         {
             global $error;
 
-            // Handle all errors but E_NOTICE and E_USER_NOTICE
-            if ($errno != 8 && $errno != 1024)
+            // Handle all errors but E_NOTICE
+            if ($errno != 8)
                 $error->displayError(array($errno, $errstr, $errfile,
                                            $errline, $errcontext), 3);
 

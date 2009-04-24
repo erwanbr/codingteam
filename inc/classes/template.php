@@ -774,6 +774,7 @@ class Template {
         ksort($tabs_);
 
         // Show the tabs
+        $npmenu = '';
         foreach ($tabs_ as $tab)
         {
             if ($tab['module'] == $this->page[1] ||

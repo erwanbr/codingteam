@@ -131,7 +131,7 @@ class Textview {
 
                 $code_ = explode("\n", $_code);
                 $code_future = '';
-                $code = '<table class="code border_left border_top border_bottom" style="width: 98%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 1%;"><table>';
+                $code = '<table class="code border_top border_left border_bottom border_right" style="width: 98%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 2.5em;vertical-align: top;"><table>';
                 $i = 1;
                 foreach ($code_ as $line)
                 {
@@ -145,7 +145,7 @@ class Textview {
 
                     $i ++;
                 }
-                $code .= '</table></td><td style="padding: 0;width: 99%;"><table style="width: 100%;overflow: auto;">'.$code_future.'</table></td></tr></table>';
+                $code .= '</table></td><td style="padding: 0;width: 100%;"><div><table>'.$code_future.'</table></div></td></tr></table>';
 
                 return $code;
             }

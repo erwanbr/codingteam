@@ -71,6 +71,12 @@ class ErrorHandler
             '/inc/classes/textview.php')
             return FALSE;
 
+        // Don't show E_STRICT and E_NOTICE for libs
+        $libs = CT_BASEDIR.'/inc/libs';
+        $nlibs = mb_strlen($libs);
+        if ($error[0] == 2048 && mb_substr($error[2], 0, $nlibs) == $libs)
+            return FALSE;
+
         /* I don't understand PDO. Sometimes it works, sometimes not. Without
          * any good reason. But I don't want to annoy end-users with that.
          * And I'm investigating this bug. But I just don't find another way
@@ -185,7 +191,7 @@ class ErrorHandler
                             array_push($lines, ($i+1));
                         }
 
-                    require(CT_BASEDIR.'/inc/libs/geshi.php');
+                    require_once(CT_BASEDIR.'/inc/libs/geshi.php');
                     if (file_exists(CT_BASEDIR.'/inc/libs/geshi/php.php'))
                     {
                         $geshi = new GeSHi($output, 'php');
@@ -198,9 +204,9 @@ class ErrorHandler
 
                     $code_future = '';
                     $code = '<table class="code border_top border_left border_bottom '.
-                            'border_right" style="width: 99%;margin-top: 10px;'.
+                            'border_right" style="width: 98%;margin-top: 10px;'.
                             'margin-bottom: 10px;"><tr><td style="padding: 0;'.
-                            'width: 1%;"><table>';
+                            'width: 2.5em;vertical-align: top;"><table>';
 
                     $i = 0;
                     foreach ($code_ as $line)
@@ -216,14 +222,14 @@ class ErrorHandler
                                  'style="padding-right: 5px;min-width: 1.5em;'.
                                  'width: 100%;text-align: right;">'.$lines[$i].'</td></tr>';
 
-                        $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.
-                                        '</pre></td></tr>';
+                        $code_future .= '<tr><td class="'.$class.'"><pre>'.
+                                        $line.'</pre></td></tr>';
 
                         $i ++;
                     }
-                    $code .= '</table></td><td style="padding: 0;width: 99%;"><table '.
-                             'style="width: 100%;overflow: auto;">'.$code_future.
-                             '</table></td></tr></table>';
+                    $code .= '</table></td><td style="padding: 0;width: 100%;">'.
+                             '<div><table>'.$code_future.'</table></div></td>'.
+                             '</tr></table>';
                 }
 
                 $debug_output = '

@@ -502,17 +502,26 @@ input.openid {
   font-size: 1.00em;
 }
 
-#content table.code td pre, table.code td pre span {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 1.0em;
-  white-space: pre;
-  overflow: auto;
-}
-
 #content table.code {
+  width: 100%;
   border-collapse: collapse;
   margin-left: 5px;
   background-color: #fff;
+  table-layout: fixed;
+}
+
+#content table.code tr td pre, table.code tr td pre span {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 1.0em;
+  white-space: pre;
+}
+
+#content table.code div {
+  overflow: auto;
+}
+
+#content table.code table {
+  width: 100%;
 }
 
 #content .center {
