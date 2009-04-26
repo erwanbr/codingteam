@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -101,11 +99,8 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => $this->name,
-                                'feed'        => 'project/'.$this->dbname.'/timeline',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => $this->name,
+                                'feed'  => 'project/'.$this->dbname.'/timeline');
     }
 
     function showAPI()
@@ -285,11 +280,6 @@ class View {
                     if (!$this->form_error)
                     {
                         $apache_password = $newadmin->getApache_password();
-
-                        // As inc/classes/session.php:190, will be deleted
-                        if (empty($apache_password))
-                            exit('Error: user-need-login.');
-
                         $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
 
                         $svnadmin = getClass('project.svnadmin', $this->dbname);
@@ -336,89 +326,72 @@ class View {
         deleteCacheVersion('/project/'.$this->dbname);
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
+
+        $construct['_dbname'] = $this->dbname;
+        $construct['_name'] = $this->name;
+        $construct['_username'] = $this->username;
+        $construct['_date'] = i18nDate($this->date, $this->lang);
+        $construct['_downloads'] = $this->downloads;
+
+        $construct['_license'] = $this->license;
+        $construct['_license_name'] = $this->datas_license[$this->license];
+
+        $construct['_is_projectadmin'] = FALSE;
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                $construct['_is_projectadmin'] = TRUE;
+
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')
-            $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+            $construct['logourl'] = 'public/images/icons/mimetypes/application-x-executable_big.png';
         elseif (file_exists(CT_BASEDIR.'/'.$file))
-            $logourl = 'project/'.$this->dbname.'/upload/'.$this->logo;
+            $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
-            $logourl = $this->logo;
-
-        $this->maincontent .= '<div style="float: right;padding-left: 5px;margin-left: 5px;padding-right: 5px;width: 40%;" class="background_minor border_bottom border_left">
-        <a href="api/project/'.$this->dbname.'">
-        <span style="background-image: url(\'public/images/icons/mimetypes/text-html.png\');" class="button">'.i18n('OpenForge API').'</span></a>';
+            $construct['logourl'] = $this->logo;
 
         $donation = $this->config->get('projects', 'allow-donation');
 
         if (!empty($this->paypal) && $donation)
-            $this->maincontent .= '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business='.urlencode($this->paypal).'&amp;item_name='.$this->name.'%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code='.$this->currency.'&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
-            <span style="background-image: url(\'public/images/icons/mimetypes/application-certificate.png\');" class="button">'.i18n('Make a donation').'</span></a>';
+            $construct['donation'] = array('id' => urlencode($this->paypal),
+                                           'cur' => $this->currency);
+        else
+            $construct['donation'] = FALSE;
 
         $admins = $this->project_admins->getAdmins($this->id, 'project');
-        $css = ( (sizeof($admins) > 0) ? 'border_bottom_dotted' : '' );
+        $construct['admin_css'] = ((sizeof($admins) > 0) ? 'border_bottom_dotted' : '');
 
-        $this->maincontent .= '<hr />
-        <strong>'.i18n('Project administrators').'</strong>
-
-        <table style="padding-left: 10px;width: 100%;">
-        <tr><td style="width: 65%;" class="background_minor '.$css.'"><a href="users/show/'.$this->username.'">'.$this->username.'</a></td>';
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                $this->maincontent .= '<td style="width: 25%;" class="background_minor '.$css.'">'.i18n('Project leader').'</td>
-                <td style="width: 10%;" class="background_minor '.$css.'">&nbsp;</td>';
-            else
-                $this->maincontent .= '<td class="background_minor '.$css.'">'.i18n('Project leader').'</td>';
-        else
-            $this->maincontent .= '<td class="background_minor '.$css.'">'.i18n('Project leader').'</td>';
-
-        $this->maincontent .= '</tr>';
-
-        $working = array('projectleader' => i18n('Project leader'),
+        $working = array('projectleader'   => i18n('Project leader'),
                          'graphicdesigner' => i18n('Graphic designer'),
-                         'developer' => i18n('Developer'),
-                         'translater' => i18n('Translater'),
-                         'packager' => i18n('Packager'),
-                         'contributer' => i18n('Contributer'));
+                         'developer'       => i18n('Developer'),
+                         'translater'      => i18n('Translater'),
+                         'packager'        => i18n('Packager'),
+                         'contributer'     => i18n('Contributer'));
 
-        for ($i=1; $i<=sizeof($admins); $i++)
+        $construct['working'] = $working;
+        $construct['admins'] = array();
+        $i = 1;
+        foreach ($admins as $admin)
         {
-            $onenewadmin = getUser($admins[$i - 1]['userid'], $this->ct_db);
+            $onenewadmin = getUser($admin['userid'], $this->ct_db);
             $nick = htmlspecialchars($onenewadmin->getNickname());
 
             $css = ( (sizeof($admins) > $i) ? 'border_bottom_dotted' : '' );
 
-            $this->maincontent .= '<tr><td class="background_minor '.$css.'"><a href="users/show/'.$nick.'">'.$nick.'</a></td>
-            <td class="background_minor '.$css.'">'.$working[$admins[$i - 1]['role']].'</td>';
-
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '<td class="background_minor '.$css.'">
-                    <form action="'.getURLbyTags($this->page).'" method="post">
-                      <p style="padding:0;margin:0;">
-                        <input type="hidden" name="delete-admin" value="'.$nick.'" />
-                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;" />
-                      </p>
-                    </form></td>';
-
-            $this->maincontent .= '</tr>';
-
+            array_push($construct['admins'],
+                        array('nick' => $nick,
+                              'css'  => $css,
+                              'role' => $working[$admin['role']]));
+            $i++;
         }
-        $this->maincontent .= '</table>
-
-        </div>
-        <h1>'.$this->name.'</h1>
-        <a href="'.$logourl.'">
-        <img src="'.$logourl.'" alt="'.$this->dbname.'" style="float: left;width: 80px;height: 80px;margin: 10px;padding-right: 20px;" /></a>
-        <ul>
-        <li>'.i18n('Project initiator: ').'<a href="users/show/'.$this->username.'"><strong>'.$this->username.'</strong></a></li>
-        <li>'.i18n('Added: ').'<strong>'.i18nDate($this->date, $this->lang).'</strong></li>
-        <li>'.i18n('Category: ');
 
         $catarray = explode('-', $this->category);
+        $construct['_categories'] = '';
         for ($j=0; $j<count($catarray); $j++)
         {
             if ($j == 0)
@@ -426,40 +399,32 @@ class View {
             else
                 $cat = $catarray[0].'-'.$catarray[$j];
 
-            $this->maincontent .= '<a href="projects/browse/category/'.$cat.'"><strong>'.$this->datas_category[$cat].'</strong></a>';
-            if ($this->category == $catarray[0].'-'.$catarray[$j + 1])
-                $this->maincontent .= ' » ';
+            $construct['_categories'] .= '<a href="projects/browse/category/'.$cat.'"><strong>'.$this->datas_category[$cat].'</strong></a>';
+            if (count($catarray) > 1 && $j == 0)
+                $construct['_categories'] .= ' » ';
         }
-        
-        $this->maincontent .= '</li>
-        <li>'.i18n('License: ').'<a href="projects/browse/license/'.$this->license.'"><strong>'.$this->datas_license[$this->license].'</strong></a></li>
-        <li>'.i18n('Overall downloads number: ').'<strong>'.$this->downloads.'</strong></li>
-        </ul>
-        <h2>'.i18n('Technical specifications').'</h2>
-        <div class="toolbuttons">
-          <a href="project/'.$this->dbname.'/bugs/add" class="tbugs">'.i18n('Report a bug').'</a>
-          <a href="project/'.$this->dbname.'/forum/add" class="tforum">'.i18n('Post a new topic').'</a>
-        </div>
-        <ul>
-        <li>'.i18n('Language(s): ');
+
+        $construct['_languages'] = array();
         $language_list = explode(' ', $this->languages);
         for($i=0; $i<sizeof($language_list); $i++)
             if (!empty($language_list[$i]))
-            $this->maincontent .= '<a href="projects/browse/language/'.$language_list[$i].'"><strong>'.$this->datas_language[$language_list[$i]].'</strong></a> ';
-        $this->maincontent .= '</li>
-        
-        <li>'.i18n('Available translation(s): ');
+                array_push($construct['_languages'],
+                           array($language_list[$i],
+                                 $this->datas_language[$language_list[$i]]));
+
+        $construct['_translations'] = array();
         $i18n_list = explode(' ', $this->translations);
         for($i=0; $i<sizeof($i18n_list); $i++)
             if (!empty($i18n_list[$i]))
-            $this->maincontent .= '<a href="projects/browse/translation/'.$i18n_list[$i].'"><strong>'.$this->datas_i18n[$i18n_list[$i]].'</strong></a> ';
-        $this->maincontent .= '</li>
-        
-        <li>'.i18n('Targeted system(s): ');
+                array_push($construct['_translations'],
+                           array($i18n_list[$i],
+                                 $this->datas_i18n[$i18n_list[$i]]));
+
         if (!strstr($this->targetsystem, ' '))
-            $this->maincontent .= '<a href="projects/browse/system/all"><strong>'.i18n('Platform independant').'</strong></a>';
+            $construct['_systems'] = i18n('Platform independant');
         else
         {
+            $construct['_systems'] = array();
             $system_list = explode(' ', $this->targetsystem);
 
             for($i=0; $i<sizeof($system_list); $i++)
@@ -484,137 +449,52 @@ class View {
                         break;
                     }
 
-                    $this->maincontent .= '<a href="projects/browse/system/'.$system_list[$i].'"><strong>'.$platform.'</strong></a> ';
+                    array_push($construct['_systems'],
+                               array($system_list[$i],
+                                     $platform));
                 }
         }
-        $this->maincontent .= '</li>
 
-        <li>'.i18n('Tag(s): ');
+        $construct['_tags'] = array();
         $tags_list = explode(' ', $this->tags);
         for($i=0; $i<sizeof($tags_list); $i++)
             if (!empty($tags_list[$i]))
-            $this->maincontent .= '<a href="projects/tags/'.$tags_list[$i].'"><strong>'.$tags_list[$i].'</strong></a> ';
-        $this->maincontent .= '</li>';
+                array_push($construct['_tags'],
+                           array(urlencode($tags_list[$i]),
+                                 $tags_list[$i]));
 
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+        $construct['laststable'] = $this->project_versions->getLastVersion($this->id, 'stable');
+        $construct['lastdev'] = $this->project_versions->getLastVersion($this->id, 'development');
+
+        if ($construct['_is_projectadmin'])
+        {
+            // Project administration
+            $construct['form_error'] = $this->form_error;
+
+            // Data
+            $construct['available_status'] =
+                                array('planned'     => i18n('Planned'),
+                                      'development' => i18n('Development'),
+                                      'testing'     => i18n('Testing'),
+                                      'alpha'       => i18n('Alpha'),
+                                      'beta'        => i18n('Beta'),
+                                      'stable'      => i18n('Stable'),
+                                      'abandonned'  => i18n('Abandonned'));
+
+            if ($this->project_versions->getLastVersion($this->id))
             {
-                $this->maincontent .= '<li><strong>'.i18n('Project administration:').'</strong>
-                <a href="projects/add/'.$this->dbname.'">'.i18n('Edit').'</a> -
-                <a href="projects/delete/'.$this->dbname.'">'.i18n('Delete').'</a></li>';
+                $construct['has_versions'] = TRUE;
+                $construct['adm_versions'] = $this->project_versions->getVersions($this->id);
+
             }
-        
-        $available_status = array('planned' => i18n('Planned'),
-                                  'development' => i18n('Development'),
-                                  'testing' => i18n('Testing'),
-                                  'alpha' => i18n('Alpha'),
-                                  'beta' => i18n('Beta'),
-                                  'stable' => i18n('Stable'),
-                                  'abandonned' => i18n('Abandonned')
-                                 );
-
-        $colors = array('planned' => 'AFEEEE',
-                        'development' => 'E0FFFF',
-                        'testing' => 'FAEBD7',
-                        'alpha' => 'EEE9BF',
-                        'beta' => 'FFFACD',
-                        'stable' => 'C1FFC1',
-                        'abandonned' => 'EEE8AA'
-                       );
-
-        
-        $this->maincontent .= '</ul>
-        <div class="center">';
-
-        $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
-        $lastdev = $this->project_versions->getLastVersion($this->id, 'development');
-        if ($laststable)
-            $this->maincontent .= i18n('Latest stable version: %(version)s', array('version' =>
-            '<a href="project/'.$this->dbname.'/bugs/version/'.$laststable[0]['version'].'/forceclosed"><strong>'.$laststable[0]['version'].'</strong></a>'));
-
-        if ($laststable && $lastdev)
-            $this->maincontent .= ' - ';
-        elseif (!$laststable && !$lastdev)
-            $this->maincontent .= i18n('No versions found!');
-
-        if ($lastdev)
-            $this->maincontent .= i18n('Latest development version: %(version)s', array('version' =>
-            '<a href="project/'.$this->dbname.'/bugs/version/'.$lastdev[0]['version'].'/forceclosed"><strong>'.$lastdev[0]['version'].'</strong></a>'));
-
-        $this->maincontent .= '</div>';
-
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            {
-                $this->maincontent .= '<div class="adminbox">';
-
-                if (is_string($this->form_error))
-                    $this->maincontent .= '<em>'.$this->form_error.'</em>';
-
-                if ($this->project_versions->getLastVersion($this->id))
-                {
-                    $this->maincontent .= '<h3>'.i18n('Versions').'</h3>';
-
-                    $versions = $this->project_versions->getVersions($this->id);
-
-                    for ($i=1; $i<=sizeof($versions); $i++)
-                    {
-                        $bg = $colors[$versions[$i - 1]['status']];
-            
-                        $this->maincontent .= '
-                        <form action="'.getURLbyTags($this->page).'" method="post">
-                          <p style="width: 150px;float: left;padding-top: 8px;font-weight: bold;">'.($versions[$i - 1]['version']).'</p>
-                          <p>
-                          <input type="hidden" name="version-currentname" value="'.$versions[$i - 1]['version'].'" />
-                          &nbsp;&nbsp;&nbsp;
-                          <select name="status" style="width: 150px;">';
-
-                        foreach ($available_status as $key => $value)
-                            $this->maincontent .= '<option value="'.$key.'"'.(
-                            ($key == $versions[$i - 1]['status']) ? ' selected="selected"' : ''
-                            ).'>'.$value.'</option>';
-
-                        $this->maincontent .= '</select>
-                          &nbsp;&nbsp;&nbsp;
-                          <input type="submit" value="'.i18n('Edit').'" style="font-weight: bold;" class="submit"/>
-                          <input type="submit" value="'.i18n('Delete').'" name="delete" class="submit"
-                          onclick="javascript: return confirm(\''.i18n('Do you really want to delete this version?\n'.
-                          'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
-                          'some of your content will be broken.').'\');"/>
-                        </p></form>';
-                    }
-                }
-
-                $this->maincontent .= '<h3>'.i18n('Add a version').'</h3>
-
-                <form action="'.getURLbyTags($this->page).'" method="post">
-                <p style="position: absolute;"><strong>'.i18n('Version: ').'</strong><br />&nbsp;<input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" /></p>
-                <p style="position: relative;margin-left: 250px;"><strong>'.i18n('Status: ').'</strong><br />&nbsp;<select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">';
-
-                foreach ($available_status as $key => $value)
-                    $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
-
-                $this->maincontent .= '</select>
-                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'.i18n('Add this version').'" /></p></form>';
-
-                $this->maincontent .= '<h3>'.i18n('Add an administrator').'</h3>';
-
-                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-                <p style="position: absolute;"><strong>'.i18n('Nickname: ').'</strong><br />&nbsp;<input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" /></p>
-                <p style="position: relative;margin-left: 250px;"><strong>'.i18n('Role: ').'</strong><br />&nbsp;<select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">';
-
-                foreach ($working as $key => $value)
-                    $this->maincontent .= '<option value="'.$key.'">'.$value.'</option>';
-
-                $this->maincontent .= '</select>
-                <input style="position: absolute;width: 200px;" class="submit" type="submit" value="'.i18n('Add this admin').'" /></p></form></div>';
-            }
+            else
+                $construct['has_versions'] = FALSE;
+        }
 
         $textview = getClass('textview');
-        $this->maincontent .= '<h2>'.i18n('Description of the project').'</h2>'.$textview->prepare($this->text, $this->allow_nl2br);
+        $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
