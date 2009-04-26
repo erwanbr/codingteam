@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -70,11 +68,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Screenshots - %(name)s', array('name' => $this->name)),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Screenshots - %(name)s', array('name' => $this->name)));
     }
 
     function showFeed()
@@ -84,7 +78,8 @@ class View {
     function treatForms()
     {
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
                 // Start error handler
                 $this->form_error = 0;
@@ -99,12 +94,8 @@ class View {
                 {
                     $screenshot = $this->ct_db->cleanentry($_POST['delete-screenshot'], TRUE);
 
-                    if ($this->ct_session->isLogged())
-                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        {
-                            $this->project_screenshots->deleteScreenshot($this->id, $screenshot, $this->dbname);
-                            deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
-                        }
+                    $this->project_screenshots->deleteScreenshot($this->id, $screenshot, $this->dbname);
+                    deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
                 }
                 elseif (count($_POST) >= 3)
                 {
@@ -159,10 +150,11 @@ class View {
 
                     if (!$this->form_error)
                     {
-                        $this->project_screenshots->addScreenshot($this->id, array('name' => $this->form_name,
-                                                                                   'version' => $this->form_version,
-                                                                                   'file' => $this->form_file_
-                                                                                  ));
+                        $this->project_screenshots->addScreenshot($this->id,
+                                    array('name' => $this->form_name,
+                                          'version' => $this->form_version,
+                                          'file' => $this->form_file_));
+
                         $this->form_info = i18n('Your screenshot have been added!');
                         deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
                     }
@@ -170,109 +162,82 @@ class View {
             }
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+        $construct['__tpl__'] = 'screenshots.tpl';
+
         $versions = $this->project_versions->getVersions($this->id);
-
-        $available_status = array('planned' => i18n('Planned'),
+        $available_status = array('planned'     => i18n('Planned'),
                                   'development' => i18n('Development'),
-                                  'testing' => i18n('Testing'),
-                                  'alpha' => i18n('Alpha'),
-                                  'beta' => i18n('Beta'),
-                                  'stable' => i18n('Stable'),
-                                  'abandonned' => i18n('Abandonned')
-                                 );
+                                  'testing'     => i18n('Testing'),
+                                  'alpha'       => i18n('Alpha'),
+                                  'beta'        => i18n('Beta'),
+                                  'stable'      => i18n('Stable'),
+                                  'abandonned'  => i18n('Abandonned'));
 
-        $this->maincontent .= '<h1>'.i18n('Screenshots').'</h1>';
+        $construct['_is_projectadmin'] = FALSE;
+        if ($this->ct_session->isLogged())
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                $construct['_is_projectadmin'] = TRUE;
+
+        $construct['screenshots'] = array();
 
         if (count($versions) >= 1)
         {
-            $i = count($versions);
-            while($i >= 0)
+            $construct['has_versions'] = TRUE;
+
+            foreach ($versions as $version)
             {
-                $screenshots = $this->project_screenshots->getScreenshotsByVersion($this->id, $versions[$i]['version']);
-            
-                if (count($screenshots) >= 1)
+                $screenshots = $this->project_screenshots->getScreenshotsByVersion($this->id, $version['version']);
+
+                if (count($screenshots) == 0)
+                    continue;
+
+                if (!array_key_exists($version['version'], $construct['screenshots']))
+                    $construct['screenshots'][$version['version']] =
+                        array(htmlspecialchars($version['version']), array());
+
+                foreach ($screenshots as $screenshot)
                 {
-                    $this->maincontent .= '<p style="clear: left;height: 5px;">&nbsp;</p>
-                    <h2>'.htmlspecialchars($versions[$i]['version']).'</h2>';
-            
-                    for ($j=0; $j<count($screenshots); $j++)
-                    {
-                        $name = htmlspecialchars($screenshots[$j]['name']);
-                        $image = htmlspecialchars($screenshots[$j]['image']);
+                    $image = htmlspecialchars($screenshot['image']);
 
-                        $file = 'public/upload/projects/'.$this->dbname.'/screenshots/'.$image;
-        
-                        if (file_exists(CT_BASEDIR.'/'.$file))
-                            $url = 'project/'.$this->dbname.'/upload/screenshots/'.$image;
-                        else
-                            $url = $image;
+                    $file = 'public/upload/projects/'.$this->dbname.'/screenshots/'.$image;
+       
+                    if (file_exists(CT_BASEDIR.'/'.$file))
+                        $url = 'project/'.$this->dbname.'/upload/screenshots/'.$image;
+                    else
+                        $url = $image;
 
-                        $this->maincontent .= '<div style="float: left;margin: 5px;padding: 5px;width: 180px;" class="border_left border_right border_top border_bottom border_bottom_big">
-                        <a href="'.$url.'"><img src="'.$url.'" alt="'.$name.'" style="width: 160px;height: 120px;display: block;margin: auto;" /></a><br />
-                        <strong>'.$name.'</strong>';
-
-                        if ($this->ct_session->isLogged())
-                            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                                $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post">
-                      <p style="padding:0;margin:0;">
-                        <input type="hidden" name="delete-screenshot" value="'.$screenshots[$j]['id'].'" />
-                        <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
-                         onclick="javascript: return confirm(\''.i18n('Do you really want to delete this screenshot?').'\');" />
-                      </p>
-                    </form>';
-
-                        $this->maincontent .= '</div>';
-                    }
+                    array_push($construct['screenshots'][$version['version']][1],
+                          array('name'  => htmlspecialchars($screenshot['name']),
+                                'image' => $url,
+                                'id'    => $screenshot['id']));
                 }
-                 $i --;
             }
-
         }
         else
-            $this->maincontent .= '<em>'.i18n('This project has no version. You could not browse screenshots!').'</em>';
+            $construct['has_versions'] = FALSE;
 
+        // Administration
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
                 if (count($versions) >= 1)
                 {
-                    if (is_string($this->form_error))
-                        $this->maincontent .= '<div style="clear: left;" class="box error">'.$this->form_error.'</div>';
+                    $construct['form_error'] = $this->form_error;
+                    $construct['form_info'] = $this->form_info;
 
-                    if (is_string($this->form_info))
-                        $this->maincontent .= '<div style="clear: left;" class="box info">'.$this->form_info.'</div>';
-                    else
-                    {
-                        $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'.i18n('Add a screenshot').'</h3>';
-
-                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                        <p style="position: absolute;"><strong>'.i18n('Name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="name" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
-
-                        $i = 0;
-                        while($i < count($versions))
-                        {
-                            $this->maincontent .= '<option value="'.$versions[$i]['version'].'">'.$versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')</option>';
-                            $i ++;
-                        }
-                
-                        $this->maincontent .= '</select><br />
-                        <input style="width: 200px;margin-top: 10px;" class="submit" type="submit" value="'.i18n('Add this picture').'" /></p>
-                        <p style="position: relative;margin-left: 250px;">
-                        <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                        <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
-                        <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />
-                        <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                        </span></p></form></div>';
-                    }
+                    $construct['versions'] = array();
+                    foreach ($versions as $version)
+                        array_push($construct['versions'],
+                                   array('key'   => htmlspecialchars($version['version']),
+                                         'value' => $available_status[$version['status']]));
                 }
             }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

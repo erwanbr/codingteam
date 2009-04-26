@@ -912,6 +912,13 @@ input.openid {
   border-bottom: 5px #8e8e8e solid;
 }
 
+#content div.screenshot {
+  float: left;
+  margin: 5px;
+  padding: 5px;
+  width: 180px;
+}
+
 
 /* FOOTER */
 #footer {

@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -65,11 +63,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Statistics - %(name)s', array('name' => $this->name)),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Statistics - %(name)s', array('name' => $this->name)));
 
         $this->project_versions = getClass('project.versions', $this->ct_db);
     }
@@ -82,43 +76,14 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        $versions = $this->project_versions->getVersions($this->id);
-        $this->maincontent .= '<h1>'.i18n('Statistics').'</h1>
-        
-        <h2>'.i18n('Tracker').'</h2>
+        $construct = array();
+        $construct['__tpl__'] = 'statistics.tpl';
 
-       <object data="svg/project/'.$this->dbname.'/bugs" width="450" height="270" type="image/svg+xml" class="chart"></object>
-       <p>'.i18n('This chart show reported bugs and open bugs for each version registered by the project.').'</p>
-       <ul>
-         <li><a href="svg/project/'.$this->dbname.'/bugs"><strong>'.i18n('View and download the SVG').'</strong></a></li>
-         <li><a href="project/'.$this->dbname.'/roadmap">'.i18n('Go to the Roadmap').'</a></li>
-       </ul>
+        $construct['_dbname'] = $this->dbname;
 
-        <p style="clear: left;height: 20px;">&nbsp;</p>
-
-        <h2>'.i18n('Contributors').'</h2>
-
-       <object data="svg/project/'.$this->dbname.'/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
-       <p>'.i18n('A list of contributors with the number of commits they did.').'</p>
-       <ul>
-         <li><a href="svg/project/'.$this->dbname.'/contributors"><strong>'.i18n('View and download the SVG').'</strong></a></li>
-         <li><a href="project/'.$this->dbname.'/browse">'.i18n('Go to code browsing').'</a></li>
-       </ul>
-
-        <p style="clear: left;height: 20px;">&nbsp;</p>
-
-        <h2>'.i18n('History').'</h2>
-
-       <object data="svg/project/'.$this->dbname.'/history" width="450" height="270" type="image/svg+xml" class="chart"></object>
-       <p>'.i18n('The list of months, with the evolution of commits number.').'</p>
-       <ul>
-         <li><a href="svg/project/'.$this->dbname.'/history"><strong>'.i18n('View and download the SVG').'</strong></a></li>
-         <li><a href="project/'.$this->dbname.'/browse">'.i18n('Go to code browsing').'</a></li>
-       </ul>';
-
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
