@@ -64,7 +64,7 @@ class View {
             exit('Error.');
 
         $max = 50;
-        if(!$page)
+        if(!isset($page))
         {
             $start = 0;
             $page = 0;

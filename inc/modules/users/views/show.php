@@ -75,8 +75,11 @@ class View {
         foreach (array('projects', 'projects_admins') as $type)
         {
             $projects_ = $classadm->getAdmins($user_obj->getId(), 'user', $type);
+
             foreach ($projects_ as $prj)
-                $projects->appendChild($xml->createElement('project', $prj['dbname'])); 
+                if (isset($prj['dbname']))
+                    $projects->appendChild($xml->createElement('project',
+                                                               $prj['dbname']));
         }
         $user->appendChild($projects);
 
@@ -174,7 +177,7 @@ class View {
                                 'browse/category/'.$cat.'">'.$categories[$cat].
                                 '</a>';
 
-                                if ($category == $catarray[0].'-'.$catarray[$j+1])
+                                if (count($catarray) > 1 && $j == 0)
                                     $prj['category'] .= ' » ';
                             }
 

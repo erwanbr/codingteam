@@ -25,28 +25,19 @@
           <strong><?=i18n('Nickname:');?></strong><br />
           <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="<?=$form_nickname;?>" />
           <br /><br />
-        <? endif; ?>
-
-      <? if (CT_AUTHENTIFICATION_METHOD == 'sql'): ?>
-        <? if ($method == 'add'): ?>
           <strong><?=i18n('Password:');?></strong><br />
           <input type="password" style="width:250px;" maxlength="40" name="password1" class="required-input" />
           <br /><br /><strong><?=i18n('Retype your password:');?></strong><br />
           <input type="password" style="width:250px;" maxlength="40" name="password2" class="required-input" />
+        <? else: ?>
+          <?=i18n('You cannot change your nickname and your password here.');?>
         <? endif; ?>
-      <? elseif (CT_AUTHENTIFICATION_METHOD == 'openid'): ?>
-        <strong><?=i18n('OpenID:');?></strong><br />
-        <input type="text" style="width:250px;" maxlength="30" name="openid" class="required-input" value="<?=$form_openid;?>" />
-      <? elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
-        <strong><?=i18n('Jabber ID:');?></strong><br />
-        <input type="text" style="width:250px;" maxlength="30" name="jabberid" class="required-input" value="<?=$form_jabberid;?>" />
-      <? endif; ?>
 
-      <? if ($method == 'add'): ?><br /><br /><? endif; ?>
-      <strong><?=i18n('SSH public key:');?></strong><br />
-      <?=i18n('If you want to create a project or take part to a project, you need to send your SSH public key.');?><br /><br />
-      <span class="shell">ssh-keygen -t rsa</span><br /><br />
-      <textarea name="ssh" cols="100" rows="3" style="width: 98%;"><?=$form_ssh;?></textarea></p>
+        <? if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
+          <br /><br /><strong><?=i18n('Jabber ID:');?></strong><br />
+          <input type="text" style="width:250px;" maxlength="30" name="jabberid" class="required-input" value="<?=$form_jabberid;?>" />
+        <? endif; ?>
+      </p>
 
       <p>&nbsp;</p>
       <h3><?=i18n('Personnal information');?></h3>
@@ -103,6 +94,6 @@
     <? endif; ?>
 
       <p>
-        <input class="submit" style="width:200px;" type="submit" value="<?=(($this->method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />
+        <input class="submit" style="width:200px;" type="submit" value="<?=(($method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />
       </p>
     </form>

@@ -41,7 +41,7 @@ class View {
         $this->fortunes = getClass('jabber.fortunes', $this->ct_db);
 
         // Vote for a fortune
-        if ($this->page[3] == 'vote' && is_numeric($this->page[4]) &&
+        if (isset($this->page[3]) && $this->page[3] == 'vote' && is_numeric($this->page[4]) &&
             in_array($this->page[5], array('good', 'bad')))
         {
             if ($this->fortunes->load($this->page[4]) &&
@@ -111,6 +111,8 @@ class View {
     {
         // Start error handler
         $this->form_error = 0;
+        $this->form_nickname = '';
+        $this->form_text = '';
 
         // Clean POST values
         foreach ($_POST as $key => $value)
@@ -212,7 +214,7 @@ class View {
             }
 
             $max = 10;
-            if(!$page)
+            if(!isset($page))
             {
                 $start = 0;
                 $page = 0;
@@ -220,7 +222,7 @@ class View {
             else
                 $start = $page * $max;
 
-            if ($this->page[3] == 'top')
+            if (isset($this->page[3]) && $this->page[3] == 'top')
             {
                 $fortunes_list = $this->fortunes->getTopFortunes($start, $max);
                 $construct['feed'] = FALSE;
@@ -264,7 +266,7 @@ class View {
                 {
                     if($i != $page)
                         $plist .= '&nbsp;<a href="jabber/fortunes/'.(
-                        ($this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.
+                        (isset($this->page[3]) && $this->page[3] == 'top') ? 'top/' : '' ).($i + 1).'">'.
                         ($i + 1).'</a>';
                     else
                         $plist .= '&nbsp;<strong>'.($i + 1).'</strong>';

@@ -37,7 +37,7 @@ class View {
                           $this->ct_session, $this->error, $this->ct_db);
 
         // Delete a file
-        if ($this->page[4] == 'delete')
+        if (isset($this->page[4]) && $this->page[4] == 'delete')
         {
             $request_ = '/';
             $request = '/';

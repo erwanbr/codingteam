@@ -29,7 +29,7 @@ class View {
         $this->lang = $lang;
 
         // List project by tags if tag specified
-        if (!empty($this->page[3]))
+        if (!empty($this->page[3]) && !empty($this->page[4]))
         {
             $this->listby = htmlspecialchars($this->page[3]);
             $this->keyword = htmlspecialchars($this->page[4]); 
@@ -47,9 +47,8 @@ class View {
                                'others' => i18n('Others'),
                                'all'    => i18n('Platform independant'));
 
-        if (in_array($this->listby, array('category', 'license', 'language',
-                                          'translation', 'system', 'versions',
-                                          'tags')))
+        if (isset($this->listby) && in_array($this->listby, array('category',
+            'license', 'language', 'translation', 'system', 'versions', 'tags')))
         {
             switch ($this->listby)
             {
@@ -109,11 +108,14 @@ class View {
                 $title = i18n('Browsing projects available related to %(tag)s', array('tag' => $this->keyword));
                 break;
             }
-            
-            $this->checkone = $this->page[5];
-            $this->checktwo = $this->page[6];
+
+            if (isset($this->page[5]))
+                $this->checkone = $this->page[5];
+
+            if (isset($this->page[6]))
+                $this->checktwo = $this->page[6];
         }
-        elseif ($this->page[3] == 'map')
+        elseif (isset($this->page[3]) && $this->page[3] == 'map')
         {
             $title = i18n('Projects map');
             unset($this->listby);
@@ -124,8 +126,11 @@ class View {
             $this->header = i18n('Browsing <strong>%s</strong> projects.');
             $title = i18n('Browsing projects');
 
-            $this->checkone = $this->page[3];
-            $this->checktwo = $this->page[4];
+            if (isset($this->page[3]))
+                $this->checkone = $this->page[3];
+
+            if (isset($this->page[4]))
+                $this->checktwo = $this->page[4];
         }
 
         // Meta tags
@@ -312,7 +317,7 @@ class View {
                             $cat = $catarray[0].'-'.$catarray[$j];
 
                         $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$this->categories[$cat].'</a>';
-                        if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                        if (count($catarray) > 1 && $j == 0)
                             $pjcat .= ' » ';
                     }
 

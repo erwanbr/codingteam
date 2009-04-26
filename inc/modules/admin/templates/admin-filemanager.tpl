@@ -4,7 +4,7 @@
     <div class="fstree">
       <ul>
       <? foreach ($locationbar as $loc): ?>
-        <li class="dir <?=(($log['is_current']) ? 'current' : '');?>">
+        <li class="dir <?=(($loc['is_current']) ? 'current' : '');?>">
           <a href="admin/admin/filemanager<?=$loc['place'];?>">
             <strong><?=$loc['name'];?></strong></a></li>
       <? endforeach; ?>

@@ -20,6 +20,7 @@ class News {
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
     function getGlobalLastNews()

@@ -40,6 +40,10 @@ class View {
 
     function treatForms()
     {
+        $this->form_previsualise = FALSE;
+        $this->form_finalize = FALSE;
+        $this->form_error = FALSE;
+
         if (count($_POST))
         {
             if (isset($_POST['allow_nl2br']))

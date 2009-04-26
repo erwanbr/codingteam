@@ -106,13 +106,15 @@ class View {
             // Nick filter
             $construct['form_nick'] = htmlspecialchars($filter);
         }
+        else
+            $construct['form_nick'] = '';
 
         // Select
         if (!empty($pagination) && ereg("^[0-9]+$", $pagination))
             $page = ($pagination - 1);
 
         $max = 50;
-        if(!$page)
+        if(!isset($page))
         {
             $start = 0;
             $page = 0;

@@ -41,11 +41,14 @@ class View {
 
     function treatForms()
     {
+        // Start error handler
+        $this->form_error = 0;
+        $this->form_nickname = '';
+        $this->form_time = '';
+        $this->form_language = '';
+
         if (count($_POST) >= 4)
         {
-            // Start error handler
-            $this->form_error = 0;        
-
             // Clean POST values
             foreach ($_POST as $key => $value)
                 if (!is_scalar($value))
@@ -129,7 +132,6 @@ class View {
                                    'unregistered_nick' => $unregistered_nick,
                                    'language' => $this->form_language,
                                    'source' => $this->form_code,
-                                   'code' => $code_colorized,
                                    'time' => $this->form_time));
 
                 deleteCacheVersion('/paste');
@@ -169,11 +171,15 @@ class View {
             $construct['pid'] = $this->page[4];
         elseif (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
             $construct['pid'] = $this->page[3];
+        else
+            $construct['pid'] = '';
 
         if (!empty($this->form_title))
             $construct['snippet_title'] = htmlspecialchars($this->form_title);
         elseif (!empty($pid_form_title))
             $construct['snippet_title'] = $pid_form_title;
+        else
+            $construct['snippet_title'] = '';
 
         $construct['snippet_language'] = array();
         require(CT_BASEDIR.'/inc/data/language.php');
@@ -186,7 +192,7 @@ class View {
                 array_push($construct['snippet_language'], array('key' => $key,
                                                                  'val' => $value,
                                                                  'sel' => TRUE));
-            elseif ($pid_form_language == $key)
+            elseif (isset($pid_form_language) && $pid_form_language == $key)
                 array_push($construct['snippet_language'], array('key' => $key,
                                                                  'val' => $value,
                                                                  'sel' => TRUE));
@@ -199,6 +205,8 @@ class View {
             $construct['snippet_code'] = htmlspecialchars($this->form_code);
         elseif (!empty($pid_form_source))
             $construct['snippet_code'] = htmlspecialchars($pid_form_source);
+        else
+            $construct['snippet_code'] = '';
 
         $construct['is_logged'] = $this->ct_session->isLogged();
 

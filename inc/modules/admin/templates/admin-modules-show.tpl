@@ -17,8 +17,8 @@
       <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
         <tr>
           <td style="width: 15px;background: <?=(($module_views[$i]['is_active']) ? '#C1FFC1' : '#EE9572');?>;">&nbsp;</td>
-          <td class="<?=$bg;?>"><strong><?=$module_views[$i]['name'];?></strong></td>
-          <td class="<?=$bg;?> center"><?=( ($module_views[$i]['name'] == 'default') ? '-' : $module_views[$i]['link'] );?></td>
+          <td class="<?=$cl;?>"><strong><?=$module_views[$i]['name'];?></strong></td>
+          <td class="<?=$cl;?> center"><?=( ($module_views[$i]['name'] == 'default') ? '-' : $module_views[$i]['link'] );?></td>
         </tr>
       <? endfor; ?>
       </tbody>

@@ -14,9 +14,10 @@
     <auth>
         <method>sql</method>
     </auth>
-    <error>
+    <errors>
         <show_debug>0</show_debug>
         <catch_fatal>0</catch_fatal>
+        <show_notice>0</show_notice>
         <log_errors>0</log_errors>
     </errors>
 </codingteam>

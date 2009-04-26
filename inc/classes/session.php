@@ -61,7 +61,12 @@ abstract class BaseSession
             $_SESSION['captcha'] = generateUniqueID(FALSE);
 
         // Fight session hijacking with a token
-        $token = md5($_SERVER['HTTP_USER_AGENT'].$ip.$_SESSION['alea']);
+        if (isset($_SERVER['HTTP_USER_AGENT']))
+            $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        else
+            $user_agent = '';
+
+        $token = md5($user_agent.$ip.$_SESSION['alea']);
 
         if (isset($_SESSION['token']))   
             if ($_SESSION['token'] != $token)

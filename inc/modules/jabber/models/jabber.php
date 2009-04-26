@@ -94,10 +94,11 @@ class Jabber {
 
                 // This could change with the Jabber server you are using.
                 // It works fine with ejabberd2.
-                $desc = $packet_info['iq']['#']['query']['0']['#']['identity']
-                                    ['0']['@']['name'];
-                $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']
-                                  ['field']['1']['#']['value']['0']['#'];
+                if (isset($packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name']))
+                    $desc = $packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name'];
+
+                if (isset($packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#']))
+                    $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#'];
 
                 $this->ct_db->update('projects_jabber',
                                      array('desc' => $desc, 'nbuser' => $nb),

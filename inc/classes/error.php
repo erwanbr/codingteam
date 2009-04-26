@@ -27,13 +27,14 @@
  */
 class ErrorHandler
 {
-    public $lang, $show_debug, $log_errors;
+    public $lang, $show_debug, $log_errors, $show_notice;
 
-    function __construct ($lang, $show_debug, $log_errors)
+    function __construct ($lang, $show_debug, $log_errors, $show_notice)
     {
         $this->lang = $lang;
         $this->show_debug = $show_debug;
         $this->log_errors = $log_errors;
+        $this->show_notice = $show_notice;
     }
 
 
@@ -55,7 +56,7 @@ class ErrorHandler
          * so bad, that's just a work-around: WARNING shouldn't be blocking,
          * but our class make them so).
          */
-        if ($error[0] == 2 && $error[2] == CT_BASEDIR.
+        if (($error[0] == 2 || $error[0] == 8) && $error[2] == CT_BASEDIR.
             '/inc/modules/search/views/default.php')
             return FALSE;
 
@@ -74,7 +75,8 @@ class ErrorHandler
         // Don't show E_STRICT and E_NOTICE for libs
         $libs = CT_BASEDIR.'/inc/libs';
         $nlibs = mb_strlen($libs);
-        if ($error[0] == 2048 && mb_substr($error[2], 0, $nlibs) == $libs)
+        if (($error[0] == 2048 || $error[0] == 8)
+            && mb_substr($error[2], 0, $nlibs) == $libs)
             return FALSE;
 
         /* I don't understand PDO. Sometimes it works, sometimes not. Without
@@ -84,6 +86,55 @@ class ErrorHandler
          * Oh, slap me more! I like that!
          */
         if ($error[0] == 2 && $error[2] == CT_BASEDIR.'/inc/classes/db.php')
+            return FALSE;
+
+        /* Error logging.
+         * If you enable error logging, don't forget to create a error.log file
+         * in the CodingTeam root directory and allow Apache HTTPD to write in
+         * this file.
+         */
+
+        if ($status == 3)
+            switch ($error[0])
+            {
+                case 1:
+                    $errmsg = 'E_ERROR';
+                    break;
+
+                case 2:
+                    $errmsg = 'E_WARNING';
+                    break;
+
+                case 4:
+                    $errmsg = 'E_PARSE';
+                    break;
+
+                case 8:
+                    $errmsg = 'E_NOTICE';
+                    break;
+
+                case 2048:
+                    $errmsg = 'E_STRICT';
+                    break;
+
+                default:
+                    $errmsg = 'E_UNKNOWN';
+            }
+
+        // Log the error into a file
+        if ($this->log_errors && $status == 3)
+        {
+            $file = CT_BASEDIR.'/error.log';
+            $data = '['.date('Y-m-d H:i:s').'] ['.$errmsg.'] [client '.
+                    $_SERVER['REMOTE_ADDR'].'] '.$error[1]. ' '.
+                    "'".$_SERVER['REQUEST_URI']."'".' (file: '.$error[2].'@'.
+                    $error[3].')'."\n";
+
+            file_put_contents($file, $data, FILE_APPEND | LOCK_EX);
+        }
+
+        // If the configuration tell to ignore E_NOTICE
+        if (!$this->show_notice)
             return FALSE;
 
         if (!empty($http))
@@ -132,34 +183,11 @@ class ErrorHandler
 
         // Error
         if ($status == 3)
-        {
-            switch ($error[0])
-            {
-                case 1:
-                    $errmsg = 'E_ERROR';
-                    break;
-                case 2:
-                    $errmsg = 'E_WARNING';
-                    break;
-                case 4:
-                    $errmsg = 'E_PARSE';
-                    break;
-                case 8:
-                    $errmsg = 'E_NOTICE';
-                    break;
-                case 2048:
-                    $errmsg = 'E_STRICT';
-                    break;
-                default:
-                    $errmsg = 'E_UNKNOWN';
-            }
-
             $temp['error'] = i18n('An error occured.').'<br />'.$error[1].
                              ' ('.$error[0].' - '.$errmsg.')<br />'.
                              i18n('In: %(file)s at line %(line)d',
                                   array('file' => $error[2],
                                         'line' => $error[3]));
-        }
         else
             $temp['error'] = $error;
 
@@ -286,18 +314,6 @@ class ErrorHandler
                 '.i18n('Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team.').'</li>
               </ul>
             </div>';
-        }
-
-        // Log the error into a file
-        if ($this->log_errors)
-        {
-            $file = CT_BASEDIR.'/error.log';
-            $data = '['.date('Y-m-d H:i:s').'] ['.$errmsg.'] [client '.
-                    $_SERVER['REMOTE_ADDR'].'] '.$error[1]. ' '.
-                    "'".$_SERVER['REQUEST_URI']."'".' (file: '.$error[2].'@'.
-                    $error[3].')'."\n";
-
-            file_put_contents($file, $data, FILE_APPEND | LOCK_EX);
         }
 
         // Parse the template

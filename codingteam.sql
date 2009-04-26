@@ -337,12 +337,10 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` varchar(255) collate utf8_bin NOT NULL,
   `jid` tinytext collate utf8_bin NOT NULL,
   `url` tinytext collate utf8_bin NOT NULL,
-  `optional_openid` tinytext collate utf8_bin NOT NULL,
   `avatar` tinytext collate utf8_bin NOT NULL,
   `level` enum('administrator','member','banned','deleted') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
-  `ssh` text collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`)

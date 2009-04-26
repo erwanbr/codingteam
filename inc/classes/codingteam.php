@@ -136,17 +136,16 @@ class CodingTeam
         require (CT_BASEDIR.'/inc/classes/error.php');
         global $error;
         $error = new ErrorHandler($lang, (int)$xml->errors->show_debug,
-                                         (int)$xml->errors->log_errors);
+                                         (int)$xml->errors->log_errors,
+                                         (int)$xml->errors->show_notice);
 
         // Handler function
         function ecatch($errno, $errstr, $errfile, $errline, $errcontext)
         {
             global $error;
 
-            // Handle all errors but E_NOTICE
-            if ($errno != 8)
-                $error->displayError(array($errno, $errstr, $errfile,
-                                           $errline, $errcontext), 3);
+            $error->displayError(array($errno, $errstr, $errfile,
+                                       $errline, $errcontext), 3);
 
             return $errno;
         }
@@ -189,9 +188,6 @@ class CodingTeam
         if ($auth_type == 'sql')
             // Default method: the user need nickname/password to login
             require(CT_BASEDIR.'/inc/classes/session.sql.php');
-        elseif ($auth_type == 'openid')
-            // The user need a valid OpenID URL to login
-            require(CT_BASEDIR.'/inc/classes/session.openid.php');
         elseif ($auth_type == 'xmpp')
             // The user need a connected XMPP account to login
             require(CT_BASEDIR.'/inc/classes/session.xmpp.php');

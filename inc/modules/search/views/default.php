@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         // Meta tags
         $this->metatags = array('title' => i18n('Search'));
@@ -48,9 +46,14 @@ class View {
                                 'users' => i18n('Users'));
 
         // Retrieve all search criterias
-        foreach ($_GET as $key => $value)
+        $this->keyword = $_GET['keyword'];
+        $this->in = $_GET['in'];
+
+        foreach (array('as', 'project', 'version', 'max') as $key)
             if (!empty($_GET[$key]))
-                $this->$key = $value;
+                $this->$key = $_GET[$key];
+            else
+                $this->$key = '';
 
         // Protecting `as`
         if (!empty($this->as) && !array_key_exists($this->as, $this->as_array))
@@ -76,43 +79,43 @@ class View {
             $this->in = 'projects';
 
         // Rules to associate as/in with real database structure
-        $dbrules['projects'] = array('name' => array('name', 'dbname'),
-                                     'author' => 'userid',
-                                     'date' => 'date',
-                                     'content' => array('oneline', 'text'),
+        $dbrules['projects'] = array('name'     => array('name', 'dbname'),
+                                     'author'   => 'userid',
+                                     'date'     => 'date',
+                                     'content'  => array('oneline', 'text'),
                                      'db-table' => 'projects');
 
-        $dbrules['projects-bugs'] = array('name' => 'name',
-                                          'author' => 'authorid',
-                                          'date' => 'datetime',
-                                          'content' => 'text',
+        $dbrules['projects-bugs'] = array('name'     => 'name',
+                                          'author'   => 'authorid',
+                                          'date'     => 'datetime',
+                                          'content'  => 'text',
                                           'db-table' => 'projects_bugs');
 
-        $dbrules['projects-doc'] = array('name' => 'link',
-                                          'author' => 'registered_id',
-                                          'author_' => 'unregistered_nick',
-                                          'date' => 'datetime',
-                                          'content' => 'text',
+        $dbrules['projects-doc'] = array('name'      => 'link',
+                                          'author'   => 'registered_id',
+                                          'author_'  => 'unregistered_nick',
+                                          'date'     => 'datetime',
+                                          'content'  => 'text',
                                           'db-table' => 'projects_doc');
 
-        $dbrules['projects-forum'] = array('name' => 'title',
-                                           'author' => 'registered_id',
-                                           'author_' => 'unregistered_nick',
-                                           'date' => 'datetime',
-                                           'content' => 'text',
+        $dbrules['projects-forum'] = array('name'     => 'title',
+                                           'author'   => 'registered_id',
+                                           'author_'  => 'unregistered_nick',
+                                           'date'     => 'datetime',
+                                           'content'  => 'text',
                                            'db-table' => 'projects_forum');
 
-        $dbrules['projects-news'] = array('name' => 'title',
-                                          'author' => 'authorid',
-                                          'date' => 'datetime',
-                                          'content' => 'text',
+        $dbrules['projects-news'] = array('name'     => 'title',
+                                          'author'   => 'authorid',
+                                          'date'     => 'datetime',
+                                          'content'  => 'text',
                                           'db-table' => 'projects_news');
 
-        $dbrules['notepad'] = array('name' => 'title',
-                                    'author' => 'registered_id',
-                                    'author_' => 'unregistered_nick',
-                                    'date' => 'date',
-                                    'content' => 'source',
+        $dbrules['notepad'] = array('name'     => 'title',
+                                    'author'   => 'registered_id',
+                                    'author_'  => 'unregistered_nick',
+                                    'date'     => 'date',
+                                    'content'  => 'source',
                                     'db-table' => 'notepad');
 
         $dbrules['users'] = array('name' => array('nickname', 'name', 'surname'),
@@ -390,8 +393,10 @@ class View {
             $construct['results'] = $results;
         }
         else
+        {
+            $construct['results'] = array();
             $construct['has_results'] = FALSE;
-
+        }
 
         /* External search.
          * The next code implements external search based on the OpenForge
@@ -432,7 +437,6 @@ class View {
                             $max = 20;
 
                         // Load the XML file for search results
-                        error_reporting(0);
                         $xml = simplexml_load_file($server.'search/'.
                                                    $this->keyword);
                         $nb = 0;

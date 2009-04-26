@@ -135,16 +135,19 @@ class View {
             if (empty($this->form_name))
                 $this->form_error = i18n('You should write the name of your project.');
 
-            $this->form_dbname = $this->ct_db->cleanentry($_POST['dbname'], TRUE);
-            if (empty($this->form_dbname) && $this->action == 'add')
-                $this->form_error = i18n('You should write the URL name of your project.');
-            if (!ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
-                $this->form_error = i18n('No special characters in URL name '.
-                                         '(Authorized characters are 0-9, a-z and _-).');
-            if ($this->action == 'add' && $projects->ProjectExist($this->form_dbname, 'dbname'))
-                $this->form_error = i18n('This project already exists.');
-            if ($this->form_dbname == '_apache' || $this->form_dbname == '_authz')
-                $this->form_error = i18n('Unauthorized.');
+            if ($this->action == 'add')
+            {
+                $this->form_dbname = $this->ct_db->cleanentry($_POST['dbname'], TRUE);
+                if (empty($this->form_dbname) && $this->action == 'add')
+                    $this->form_error = i18n('You should write the URL name of your project.');
+                if (!ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
+                    $this->form_error = i18n('No special characters in URL name '.
+                                             '(Authorized characters are 0-9, a-z and _-).');
+                if ($this->action == 'add' && $projects->ProjectExist($this->form_dbname, 'dbname'))
+                    $this->form_error = i18n('This project already exists.');
+                if ($this->form_dbname == '_apache' || $this->form_dbname == '_authz')
+                    $this->form_error = i18n('Unauthorized.');
+            }
 
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
             $this->form_tags = $this->ct_db->cleanentry($_POST['tags'], TRUE).' ';
@@ -368,7 +371,7 @@ class View {
 
                     deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags', TRUE);
-                    deleteCacheVersion('/project/'.$this->form_dbname);
+                    deleteCacheVersion('/project/'.$this->project_dbname);
 
                     if ($this->project->getValidity())
                         Header('Location: '.CT_BASEURL.'project/'.
@@ -397,33 +400,45 @@ class View {
             $construct['form_name'] = htmlspecialchars($this->form_name);
         elseif (isset($this->project_name))
             $construct['form_name'] = $this->project_name;
+        else
+            $construct['form_name'] = '';
 
         if (!empty($this->form_dbname))
             $construct['form_dbname'] = htmlspecialchars($this->form_dbname);
         elseif (isset($this->project_dbname))
             $construct['form_dbname'] = $this->project_dbname;
+        else
+            $construct['form_dbname'] = '';
 
         if (!empty($this->form_oneline))
             $construct['form_oneline'] = htmlspecialchars($this->form_oneline);
         elseif (isset($this->project_oneline))
             $construct['form_oneline'] = $this->project_oneline;
+        else
+            $construct['form_oneline'] = '';
 
         if (!empty($this->form_website))
             $construct['form_website'] = htmlspecialchars($this->form_website);
         elseif (isset($this->project_website))
             $construct['form_website'] = $this->project_website;
+        else
+            $construct['form_website'] = '';
 
         $construct['categories'] = $this->datas_category;
         if (!empty($this->form_category))
             $construct['form_c'] = $this->form_category;
         if (!empty($this->project_category))
             $construct['form_c'] = $this->project_category;
+        else
+            $construct['form_c'] = '';
 
         $construct['licenses'] = $this->datas_license;
         if (!empty($this->form_license))
             $construct['form_lic'] = $this->form_license;
         if (!empty($this->project_license))
             $construct['form_lic'] = $this->project_license;
+        else
+            $construct['form_lic'] = '';
 
         $construct['form_select'] = '';
         if (!empty($this->form_logo))
@@ -436,12 +451,12 @@ class View {
         if ($this->action == 'edit')
         {
             $logo = $this->project_logo;
-            $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+            $file = 'public/upload/projects/'.$this->project_dbname.'/'.$logo;
         
             if ($logo == '!none!')
                 $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
             elseif (file_exists(CT_BASEDIR.'/'.$file))
-                $logourl = 'project/'.$dbname.'/upload/'.$logo;
+                $logourl = 'project/'.$this->project_dbname.'/upload/'.$logo;
             else
                 $logourl = $logo;
 
@@ -453,6 +468,8 @@ class View {
             $construct['form_paypal'] = htmlspecialchars($this->form_paypal);
         elseif (isset($this->project_paypalid))
             $construct['form_paypal'] = $this->project_paypalid;
+        else
+            $construct['form_paypal'] = '';
 
         $construct['currency_list'] = array('EUR' => 'Euro (EUR)',
                                             'USD' => 'United States Dollar (USD)');
@@ -461,12 +478,16 @@ class View {
             $construct['form_currency'] = htmlspecialchars($this->form_currency);
         elseif (isset($this->project_paypalcur))
             $construct['form_currency'] = $this->project_paypalcur;
+        else
+            $construct['form_currency'] = 'USD';
 
         // Technical
         if (!empty($this->form_tags))
             $construct['form_tags'] = htmlspecialchars($this->form_tags);
         elseif (isset($this->project_tags))
             $construct['form_tags'] = $this->project_tags;
+        else
+            $construct['form_tags'] = '';
 
         if (!empty($this->form_platform))
             if ($this->form_platform == '_')
@@ -479,42 +500,51 @@ class View {
             else
                 $selected = $this->project_platform;
 
-        if (!is_array($selected) && $selected != '_')
+        if (isset($selected))
+        {
+            if (!is_array($selected) && $selected != '_')
+                $construct['form_system'] = 'all';
+            elseif ($selected == '_'|| is_array($selected))
+                $construct['form_system'] = '_';
+
+            $construct['form_p'] = (array)$selected;
+        }
+        else
+        {
             $construct['form_system'] = 'all';
-        elseif ($selected == '_'|| is_array($selected))
-            $construct['form_system'] = '_';
-        $construct['form_p'] = (array)$selected;
+            $construct['form_p'] = array();
+        }
 
         $construct['languages'] = $this->datas_language;
         $construct['form_l'] = array();
-        if (is_array($this->form_code))
+        if (isset($this->form_code) && is_array($this->form_code))
             $construct['form_l'] = $this->form_code;
-        if (is_array($this->project_language))
+        if (isset($this->project_language) && is_array($this->project_language))
             $construct['form_l'] = $this->project_language;
 
         asort($this->datas_i18n);
         $construct['i18n'] = $this->datas_i18n;
         $construct['form_i'] = array();
-        if (is_array($this->form_i18n))
+        if (isset($this->form_i18n) && is_array($this->form_i18n))
             $construct['form_i'] = $this->form_i18n;
-        if (is_array($this->project_i18n))
+        if (isset($this->project_i18n) && is_array($this->project_i18n))
             $construct['form_i'] = $this->project_i18n;
 
-            $textview = getClass('textview', $this->ct_db);
+        $textview = getClass('textview', $this->ct_db);
 
-            if (isset($this->form_allow_nl2br))
-                $check = $this->form_allow_nl2br;
-            elseif (isset($this->project_allow_nl2br))
-                $check = $this->project_allow_nl2br;
-            else
-                $check = TRUE;
+        if (isset($this->form_allow_nl2br))
+            $check = $this->form_allow_nl2br;
+        elseif (isset($this->project_allow_nl2br))
+            $check = $this->project_allow_nl2br;
+        else
+            $check = TRUE;
 
-            if (!empty($this->form_text))
-                $construct['textview'] = $textview->loadView(htmlspecialchars($this->form_text), $check);
-            elseif (!empty($this->project_text))
-                $construct['textview'] = $textview->loadView($this->project_text, $check);
-            else
-                $construct['textview'] = $textview->loadView('', $check);
+        if (!empty($this->form_text))
+            $construct['textview'] = $textview->loadView(htmlspecialchars($this->form_text), $check);
+        elseif (!empty($this->project_text))
+            $construct['textview'] = $textview->loadView($this->project_text, $check);
+        else
+            $construct['textview'] = $textview->loadView('', $check);
 
         return $construct;
     }

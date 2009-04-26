@@ -119,7 +119,7 @@ class View {
                     $cat = $catarray[0].'-'.$catarray[$j];
 
                 $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-                if ($category == $catarray[0].'-'.$catarray[$j + 1])
+                if (count($catarray) > 1 && $j == 0)
                     $pjcat .= ' » ';
             }
 

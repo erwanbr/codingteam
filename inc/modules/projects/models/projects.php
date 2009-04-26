@@ -33,6 +33,7 @@ class Projects {
     function __construct($db)
     {
         $this->db = $db;
+        $this->loaded = FALSE;
     }
 
 

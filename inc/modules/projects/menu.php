@@ -44,7 +44,7 @@ class ProjectsMenu {
 
         if ($views['browse'] == 'TRUE')
         {
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'browse') ?
+            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'browse') ?
                                'class="current"><a href="projects/browse"><img src="public/images/icons/actions/edit-find.png" style="float: left;padding-right: 5px;" alt="find" />' :
                                '><a href="projects/browse">' ).i18n('Browse all projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
             <ul class="submenu">
@@ -96,12 +96,12 @@ class ProjectsMenu {
         }
 
         if ($views['tags'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'tags') ?
+            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'tags') ?
                                'class="current"><a href="projects/tags"><img src="public/images/icons/status/weather-overcast.png" style="float: left;padding-right: 5px;" alt="tags" />' :
                                '><a href="projects/tags">' ).i18n('Tags cloud').'</a></li>';
 
         if ($views['add'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'add') ?
+            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'add') ?
                                'class="current"><a href="projects/add"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" alt="add" />' :
                                '><a href="projects/add">' ).i18n('Add a project').'</a></li>';         
 

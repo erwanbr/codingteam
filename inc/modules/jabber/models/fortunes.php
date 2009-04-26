@@ -30,6 +30,7 @@ class Fortunes {
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
 
@@ -175,7 +176,6 @@ class Fortunes {
             {
                 $this->id = $req[0]['id'];
                 $this->vote = $req[0]['vote'];
-                $this->link = $req[0]['link'];
                 $this->text = $req[0]['text'];
                 $this->unregistered_nick = $req[0]['unregistered_nick'];
                 $this->registered_id = $req[0]['registered_id'];

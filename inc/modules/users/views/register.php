@@ -73,6 +73,9 @@ class View {
         // Start error handler
         $this->form_error = 0;
 
+        if ($this->method == 'add')
+            $this->form_step = 0;
+
         // Clean POST values
         foreach ($_POST as $key => $value)
             if (!is_scalar($value))
@@ -81,7 +84,7 @@ class View {
         if (count($_POST) == 2 && isset($_POST['captcha_']))
         {
             $this->form_step = 0;
-                        
+
             $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
             $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
                 
@@ -100,20 +103,20 @@ class View {
         elseif (count($_POST) >= 7)
         {
             $this->form_step = 1;        
-            
-            $this->form_nickname = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-            $this->form_password1 = $this->ct_db->cleanentry($_POST['password1'], TRUE);
-            $this->form_password2 = $this->ct_db->cleanentry($_POST['password2'], TRUE);
 
-            $this->form_openid = $this->ct_db->cleanentry($_POST['openid'], TRUE);
+            if ($this->method == 'add')
+            {
+                $this->form_nickname = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                $this->form_password1 = $this->ct_db->cleanentry($_POST['password1'], TRUE);
+                $this->form_password2 = $this->ct_db->cleanentry($_POST['password2'], TRUE);
+            }
+
             $this->form_jabberid = $this->ct_db->cleanentry($_POST['jabberid'], TRUE);
-
             $this->form_mail = $this->ct_db->cleanentry($_POST['mail'], TRUE);
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_surname = $this->ct_db->cleanentry($_POST['surname'], TRUE);
             $this->form_lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-            $this->form_ssh = $this->ct_db->cleanentry($_POST['ssh'], FALSE);
 
             // Check if lang prefs is correct
             if (!in_array($this->form_lang, $this->langlist))
@@ -139,9 +142,7 @@ class View {
                     ' fields are required to proceed the account creation.');
 
                 // Another test :)
-                if (CT_AUTHENTIFICATION_METHOD == 'sql' &&
-                    (empty($this->form_password1) OR
-                     empty($this->form_password2)))
+                if (empty($this->form_password1) || empty($this->form_password2))
                     $this->form_error = i18n('Please enter a password.');
 
                 // Check if there are already an user
@@ -152,6 +153,15 @@ class View {
                 $user = getUser($this->form_mail, $this->ct_db, 'email');
                 if ($user)
                     $this->form_error = i18n('This email is owned by someone else.');
+
+                if (!empty($this->form_jabberid) && CT_AUTHENTIFICATION_METHOD == 'xmpp')
+                {
+                    $user = getUser($this->form_jabberid, $this->ct_db, 'jid');
+                    if ($user)
+                        $this->form_error = i18n('This Jabber ID is owned by someone else.');
+                }
+                elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
+                    $this->form_error = i18n('You need to enter a Jabber ID.');
 
                  // Generate an unique ID for the new user
                  $hash = generateUniqueID();
@@ -235,17 +245,13 @@ class View {
                                    $line[1], $this->form_surname,
                                    $this->form_name, $this->form_mail,
                                    $this->form_jabberid, $this->form_website,
-                                   $this->form_openid, $this->form_avatar,
-                                   $level, $hash, $this->form_lang,
-                                   $this->form_ssh))
+                                   $this->form_avatar, $level, $hash,
+                                   $this->form_lang))
                 {
                     if (CT_AUTHENTIFICATION_METHOD == 'sql')
                         // Log in with nickname/password
                         $this->ct_session->login($this->form_nickname,
                                                  $this->form_password1, 0);
-                    elseif (CT_AUTHENTIFICATION_METHOD == 'openid')
-                        // Log in with OpenID
-                        $this->ct_session->login($this->form_openid, 0);
                     elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
                         // Log in with XMPP
                         $this->ct_session->login($this->form_jabberid, 0);
@@ -261,7 +267,6 @@ class View {
                 $this->user->setJid($this->form_jabberid);
                 $this->user->setUrl($this->form_website);
                 $this->user->setLang($this->form_lang);
-                $this->user->setSsh($this->form_ssh);
 
                 if ($this->form_avatar != '!nochange!')
                     $this->user->setAvatar($this->form_avatar);
@@ -301,26 +306,12 @@ class View {
         else
             $construct['form_nickname'] = '';
 
-        if (!empty($this->form_openid))
-            $construct['form_openid'] = htmlspecialchars($this->form_openid);
-        elseif ($this->method == 'edit')
-            $construct['form_openid'] = htmlspecialchars($this->user->getOpenid());
-        else
-            $construct['form_openid'] = '';
-
         if (!empty($this->form_jabberid))
             $construct['form_jabberid'] = htmlspecialchars($this->form_jabberid);
         elseif ($this->method == 'edit')
             $construct['form_jabberid'] = htmlspecialchars($this->user->getJid());
         else
             $construct['form_jabberid'] = '';
-
-        if (!empty($this->form_ssh))
-            $construct['form_ssh'] = htmlspecialchars($this->form_ssh);
-        elseif ($this->method == 'edit')
-            $construct['form_ssh'] = htmlspecialchars($this->user->getSsh());
-        else
-            $construct['form_ssh'] = '';
 
         // Personnal
         if (!empty($this->form_name))

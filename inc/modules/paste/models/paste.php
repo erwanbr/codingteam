@@ -29,6 +29,7 @@ class Paste {
     function __construct($db)
     {
         $this->db = $db;
+        $this->loaded = FALSE;
     }
 
 

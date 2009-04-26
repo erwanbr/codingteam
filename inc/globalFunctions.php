@@ -276,7 +276,9 @@ function i18nDate($date, $lang)
         $d['year'] = mb_substr($date, 0, 4);
         $c = explode(' ', $date); 
 
-        return $d['day'].'/'.$d['month'].'/'.$d['year'].' '.$c[1];
+        $hours = ((isset($c[1])) ? $c[1] : '');
+
+        return $d['day'].'/'.$d['month'].'/'.$d['year'].' '.$hours;
     }
     else
         return $date;
@@ -308,7 +310,7 @@ function convertDate($date, $in, $out)
             list($date, $hours) = split(' ', $date);
             list($year, $month, $day) = split('-',$date);
             list($hour, $min, $sec) = split(':',$hours);
-            return date(r, mktime($hour, $min, $sec, $month, $day, $year));
+            return date('r', mktime($hour, $min, $sec, $month, $day, $year));
         }
         // Output date is a Unix timestamp
         elseif ($out == 'timestamp')

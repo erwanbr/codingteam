@@ -27,8 +27,8 @@
  */
 class User {
     protected $id, $nickname, $surname, $name, $date, $email,
-              $jid, $url, $optional_openid, $avatar, $level, $lang;
-    private $password, $apache_password, $keyid, $ssh, $db;
+              $jid, $url, $avatar, $level, $lang;
+    private $password, $apache_password, $keyid, $db;
 
     function __construct($db)
     {
@@ -83,8 +83,6 @@ class User {
      *   Jabber ID of the user.
      * @param $website
      *   Website URL of the user.
-     * @param $optional_openid
-     *   OpenID URL of the user (this is optional, NULL if not exists).
      * @param $avatar
      *   Avatar of the user.
      * @param $level
@@ -93,30 +91,27 @@ class User {
      *   Unique hash of the user.
      * @param $lang
      *   Speaking-language of the user.
-     * @param $ssh
-     *   The SSH public key of the user.
      * @return
      *   The identifier of the new member.
      */
     function addUser($nickname, $password, $apache_password, $surname,
-                     $name, $mail, $jabberid, $website, $openid,
-                     $avatar, $level, $hash, $lang, $ssh)
+                     $name, $mail, $jabberid, $website, $avatar, $level,
+                     $hash, $lang)
     {
-        return $this->db->insert('users', array('nickname' => $nickname,
-                                          'password' => md5($password),
-                                          'apache_password' => $apache_password,
-                                          'surname' => $surname,
-                                          'name' => $name,
-                                          'date' => date('Y-m-d H:i:s'),
-                                          'email' => $mail,
-                                          'jid' => $jabberid,
-                                          'url' => $website,
-                                          'optional_openid' => $openid,
-                                          'avatar' => $avatar,
-                                          'level' => $level,
-                                          'keyid' => $hash,
-                                          'lang' => $lang,
-                                          'ssh' => $ssh));
+        return $this->db->insert('users',
+                                  array('nickname' => $nickname,
+                                        'password' => md5($password),
+                                        'apache_password' => $apache_password,
+                                        'surname' => $surname,
+                                        'name' => $name,
+                                        'date' => date('Y-m-d H:i:s'),
+                                        'email' => $mail,
+                                        'jid' => $jabberid,
+                                        'url' => $website,
+                                        'avatar' => $avatar,
+                                        'level' => $level,
+                                        'keyid' => $hash,
+                                        'lang' => $lang));
     }
 
 
@@ -149,7 +144,6 @@ class User {
                 $this->email = $user['email'];
                 $this->jid = $user['jid'];
                 $this->url = $user['url'];
-                $this->optional_openid = $user['optional_openid'];
                 $this->avatar = $user['avatar'];
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
@@ -157,7 +151,6 @@ class User {
                 $this->password = $user['password'];
                 $this->apache_password = $user['apache_password'];
                 $this->keyid = $user['keyid'];
-                $this->ssh = $user['ssh'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -276,18 +269,6 @@ class User {
         $this->url = $url;
     }
 
-    function getOpenid()
-    {
-        if ($this->loaded)
-            return $this->optional_openid;
-    }
-
-    function setOpenid($optional_openid)
-    {
-        $this->updateField('optional_openid', $optional_openid);
-        $this->optional_openid = $optional_openid;
-    }
-
     function getAvatar()
     {
         if ($this->loaded)
@@ -358,18 +339,6 @@ class User {
     {
         $this->updateField('keyid', $keyid);
         $this->keyid = $keyid;
-    }
-
-    function getSsh()
-    {
-        if ($this->loaded)
-            return $this->ssh;
-    }
-
-    function setSsh($ssh)
-    {
-        $this->updateField('ssh', $ssh);
-        $this->ssh = $ssh;
     }
 }
 ?>

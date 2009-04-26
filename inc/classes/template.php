@@ -473,8 +473,9 @@ class Template {
                 $a ++;
 
         // Also, no cache if an user try to login
-        if ((isset($_POST['nickname']) && isset($_POST['password'])) OR
-             isset($_POST['openid']) OR isset($_POST['jabberid']))
+        if ((isset($_POST['login_nickname']) &&
+             isset($_POST['login_password'])) OR
+             isset($_POST['login_jabberid']))
             $a ++;
 
         // If cache score equals zero and the user is not logged

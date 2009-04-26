@@ -49,10 +49,6 @@ Using icons from these themes:
  License: GNU General Public License, version 3
  Description: Tangoish theme with bright orange colours.
 
- * public/images/logo_openid.png
- Website: http://openid.net
- © Randy Reddig
-
  * public/images/logo_xmpp.png
  Website: http://xmpp.org
  © 1999-2009 XMPP Standards Foundation 
@@ -83,11 +79,6 @@ Using these libraries:
  Description: MUCkl is a web based groupchat application, we updated the
               distributed version of JSJaC to get MUCkl working under Firefox 3
               (thanks to Stefan Strigler) and made some little changes.
-
- * PHP OpenID 2.1.2
- Website: http://www.openidenabled.com
- License: Apache License, version 2.0
- Description: This is the PHP OpenID library by JanRain, Inc.
 
  *****************************
    TRANSLATION

@@ -46,7 +46,7 @@ class PasteMenu {
                                '><a href="paste">' ).i18n('Latest entries').'</a></li>';
 
         if ($views['new'] == 'TRUE')
-            $this->pagemenu .= '<li '.( ($this->page[2] == 'new') ?
+            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'new') ?
                                'class="current"><a href="paste/new"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" />' :
                                '><a href="paste/new">' ).i18n('Paste!').'</a></li>';         
 

@@ -25,7 +25,6 @@ class AdminMenu {
         $this->lang = $lang;
         $this->session = $session;
         $this->page = $page;
-        $this->xmlmodule = $xmlmodule;
 
         // Notepad menu
         $this->notepadmenu = '';
