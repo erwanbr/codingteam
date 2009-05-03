@@ -10,11 +10,11 @@ SVN Browse:
  * http://codingteam.net/project/codingteam/browse
 
 Depends:
+ * subversion                       http://subversion.tigris.org
  * apache                           http://www.apache.org (>= 2)
  * libapache2-svn
  * php                              http://www.php.net (>= 5)
  * php-cli                          http://www.php.net/features.commandline
- * subversion                       http://subversion.tigris.org
 
 CodingTeam can also use a Jabber server.
 See: http://xmpp.org/software/servers.shtml
@@ -68,7 +68,7 @@ Using these libraries:
  Description: Diff implemented in pure php, written from scratch, modified by
               pastebin, and by us for decent code rendering.
 
- * GeSHi 1.0.7.20
+ * GeSHi 1.0.8.3
  Website: http://qbnz.com/highlighter
  License: GNU General Public License, version 2 or higher
  Description: GeSHi is a generic syntax highlighter.

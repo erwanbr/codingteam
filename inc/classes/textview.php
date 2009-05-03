@@ -122,7 +122,10 @@ class Textview {
                 else
                     $geshi = new GeSHi($code[1], 'text');
 
-                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
+                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                $geshi->set_header_type(GESHI_HEADER_NONE);
+                $geshi->enable_multiline_span(FALSE);
+                $geshi->enable_keyword_links(FALSE);
                 $_code = $geshi->parse_code();
 
                 global $textview_number_of_code_in_this_page;
@@ -131,21 +134,30 @@ class Textview {
 
                 $code_ = explode("\n", $_code);
                 $code_future = '';
-                $code = '<table class="code border_top border_left border_bottom border_right" style="width: 98%;margin-top: 10px;margin-bottom: 10px;"><tr><td style="padding: 0;width: 2.5em;vertical-align: top;"><table>';
+                $code = '<table class="code border_top border_left border_bottom '.
+                        'border_right" style="width: 98%;"><tr><td '.
+                        'class="background_code_ln border_right lines">';
+
                 $i = 1;
                 foreach ($code_ as $line)
                 {
                     if ($i & 1)
-                        $color = 'background_code_second';
+                        $class = 'background_code_second';
                     else
-                        $color = 'background_code_first';
+                        $class = 'background_code_first';
 
-                    $code .= '<tr id="c'.$hash.'-line-'.$i.'"><td class="background_code_ln border_right" style="padding-right: 5px;min-width: 1.5em;width: 100%;text-align: right;"><a href="'.$_SERVER['REQUEST_URI'].'#c'.$hash.'-line-'.$i.'">'.$i.'</a></td></tr>';
-                    $code_future .= '<tr><td class="'.$color.'"><pre>'.$line.'</pre></td></tr>';
+                    $code .= '<span class="linenumber" id="c'.$hash.'-line-'.$i.
+                             '"><a href="'.$_SERVER['REQUEST_URI'].'#c'.$hash.
+                             '-line-'.$i.'">'.$i.'</a></span>';
+
+                    $code_future .= '<span class="line '.$class.'">'.$line.'</span>';
 
                     $i ++;
                 }
-                $code .= '</table></td><td style="padding: 0;width: 100%;"><div><table>'.$code_future.'</table></div></td></tr></table>';
+
+              $code .= '</td><td class="code">'.
+                       '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
+                       '</tr></table>';
 
                 return $code;
             }

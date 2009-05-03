@@ -28,6 +28,13 @@ class View {
         $this->langlist = $langlist;
         $this->lang = $lang;
 
+        if (empty($this->page[2]))
+        {
+            Header ('Status: 301 Moved Permanently', false, 301);
+            Header ('Location: '.CT_BASEURL.'projects');
+            exit(); 
+        }
+
         if (!ereg("^[0-9a-z_-]+$", $this->page[2]))
             exit('Error.');
 
@@ -35,6 +42,10 @@ class View {
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
+
+        $this->isvalid = $this->project->getValidity();
+        if (!$this->isvalid)
+            $this->error->displayError(i18n('This project have to be validated.'), 0);
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -54,21 +65,109 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array();
+        $this->metatags = array('title' => i18n('Code browser - %(prj)s',
+                                                array('prj' => $this->name)));
 
         // Die if no repository
         if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname))
-            exit('repository-not-available');
+            $this->error->displayError(i18n('Repository not available.'), 0);
 
-        foreach($this->page as $folder)
-            if (mb_strlen($folder) != 0)
-                $this->URI .= '/'.$folder;
+        // Repository browse
+        if (isset($this->page[4]) && $this->page[4] == 'diff')
+        {
+            $this->mode = 'diff';
 
-        $this->UrlToSvn = mb_substr($this->URI, 0, stripos($this->URI, '/browse') + 7);
-        $this->UrlPastSvn = mb_substr($this->URI, stripos($this->URI, '/browse') + 7, strlen($this->URI));
+            if (isset($this->page[5]) && is_numeric($this->page[5]))
+                $this->prev_rev = (int)$this->page[5];
+            else
+                exit('Error.');
 
-        $this->view = getClass('project.svnbrowser');
-        $this->svnsurf = getClass('subversion');
+            if (isset($this->page[6]) && is_numeric($this->page[6]))
+                $this->next_rev = (int)$this->page[6];
+            else
+                exit('Error.');
+
+                $tags = $this->page;
+                for($i=0; $i<7; $i++)
+                    array_shift($tags);
+
+                $this->path = '/'.getURLbyTags($tags);
+                $this->tags = $tags;
+        }
+        elseif (isset($this->page[4]) && $this->page[4] == 'log')
+        {
+            $this->mode = 'log';
+            $this->rev = FALSE;
+
+            if (!isset($this->page[5]))
+            {
+                $this->path = '/';
+                $this->tags = array();
+            }
+            else
+            {
+                $tags = $this->page;
+                for($i=0; $i<5; $i++)
+                    array_shift($tags);
+
+                $this->path = '/'.getURLbyTags($tags);
+                $this->tags = $tags;
+            }
+        }
+        elseif (!isset($this->page[4]) && !isset($_GET['rev']))
+        {
+            // Root, no rev specified
+            $this->path = '/';
+            $this->rev = FALSE;
+            $this->mode = 'explore';
+
+            $this->links = '';
+            $this->linkr = '';
+            $this->tags = array();
+
+            // Feed
+            $this->metatags['feed'] = 'project/codingteam/browse';
+        }
+        else
+        {
+            $this->mode = 'explore';
+
+            if (isset($_GET['rev']))
+            {
+                $this->rev = (int)$_GET['rev'];
+                $this->linkr = '/?rev='.$this->rev;
+
+                if (isset($this->page[4]))
+                {
+                    $tags = $this->page;
+                    for($i=0; $i<4; $i++)
+                        array_shift($tags);
+
+                    $this->path = '/'.getURLbyTags($tags);
+                    $this->links = getURLbyTags($tags).'/';
+                    $this->tags = $tags;
+                }
+                else
+                {
+                    $this->path = '/';
+                    $this->links = '';
+                    $this->tags = array();
+                }
+            }
+            else
+            {
+                $this->rev = FALSE;
+
+                $tags = $this->page;
+                for($i=0; $i<4; $i++)
+                    array_shift($tags);
+
+                $this->path = '/'.getURLbyTags($tags);
+                $this->links = getURLbyTags($tags).'/';
+                $this->linkr = '';
+                $this->tags = $tags;
+            }
+        }
     }
 
     function showFeed()
@@ -98,113 +197,424 @@ class View {
 
     function treatForms()
     {
-        if (count($_POST) == 1 || count($_POST) == 2)
-        {
-            $temp = mb_substr($this->UrlPastSvn, 1);
-            $mode = mb_substr($this->UrlPastSvn, 1, stripos($temp, '/'));
-
-            switch ($mode)
-            {
-                case 'diff':
-                    $temp = explode('/', $this->UrlPastSvn);
-                    unset($temp[1], $temp[0]);
-
-                    if (is_numeric($temp[2]))
-                        unset($temp[2]);
-                    if (is_numeric($temp[3]))
-                        unset($temp[3]);
-
-                    $path = implode('/',$temp);
-
-                    $header = 'Location: '.CT_BASEURL.mb_substr($this->UrlToSvn, 1, strlen($this->UrlToSvn)).'/diff/';
-
-                    if (!($_POST['old'] == '' || $_POST['old'] == 'PREV'))
-                        $header .= $_POST['old'].'/';
-
-                    if (!($_POST['new'] == '' || $_POST['new'] == 'HEAD'))
-                        $header .= $_POST['new'].'/';
-
-                    if ($path != '')
-                        Header($header.$path);
-                    else
-                        Header(mb_substr($header, 0, strlen($header) - 1));
-                    break;
-
-                default:
-                    $temp = explode('/', $this->UrlPastSvn);
-                    if (is_numeric(mb_substr($temp[1], 1, strlen($temp[1]))))
-                        unset($temp[1]);
-
-                    $path = implode('/', $temp);
-
-                    if ($_POST['rev'] != '' && $_POST['rev'] != 'HEAD' && is_numeric($_POST['rev']))
-                        Header('Location: '.$this->UrlToSvn.'/r'.$_POST['rev'].$path);
-                    elseif ($path == '')
-                        Header('Location: '.$this->UrlToSvn);
-                    else
-                        Header('Location: '.$this->UrlToSvn.$path);
-
-                    break;
-            }
-        }
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent = '<h1>'.i18n('Browse the code').'</h1>';
-        $ar_rep = $this->view->getRepositories();
-        $base = 4;
+        $construct = array();
 
-        switch (@$this->page[$base])
+        $svn = getClass('project.svnbrowser', array($this->dbname, $this->error));
+        $icons = $svn->getIcons();
+
+        if ($this->mode == 'explore')
         {
-            case 'diff':
-                $this->metatags['title'] = i18n('Differences - Browse the code - %(name)s', array('name' => $this->name));
-                $base ++;
-                if (is_numeric(@$this->page[$base]))
+            $infos = $svn->getInfos($this->path, $this->rev);
+            if (count($infos) == 0)
+                $this->error->displayError(i18n('There is nothing here.'), 0);
+
+            $attr = $infos->entry->attributes();
+            $type = $attr['kind'];
+
+            /* Browse - Explore - Dir
+             * List a directory.
+             */
+            if ($type == 'dir')
+            {
+                $construct['__tpl__'] = 'browse-folder.tpl';
+                $construct['links'] = $this->links;
+                $construct['linkr'] = $this->linkr;
+
+                $construct['rev'] = (int)$attr['revision'];
+
+                if (isset($infos->entry->commit->author))
                 {
-                    $old = $this->page[$base];
-                    $base ++;
+                    $author = (string)$infos->entry->commit->author;
+                    $construct['l_author'] = htmlspecialchars($author);
+
+                    $log = $svn->getLog('/', $construct['rev']);
+                    $msg = (string)$log->logentry->msg;
+                    $construct['l_msg'] = nl2br(htmlspecialchars($msg));
+                }
+
+                $construct['dbname'] = $this->dbname;
+
+                $_t = array();
+                foreach ($this->tags as $key)
+                {
+                    $max = (int)(array_search($key, $this->tags) + 1);
+                    $str = '';
+                    for ($i=0; $i<$max; $i++)
+                        $str .= '/'.$this->tags[$i];
+
+                    $_t[$key] = $str;
+                }
+                $construct['tags'] = $_t;
+
+                $ls = $svn->listDirectory($this->path, $this->rev);
+
+                if (count($ls) > 0)
+                {
+                    $construct['content'] = TRUE;
+
+                    $construct['ls'] = array();
+                    foreach ($ls as $item)
+                    {
+                        $date_ = convertDate($item['date'], 'svn', 'datetime');
+                        $date = i18nDate($date_, $this->lang);
+                        $name = htmlspecialchars($item['name']);
+                        $author = htmlspecialchars($item['author']);
+
+                        $tbl = explode('.', $name);
+                        $ext = $tbl[count($tbl) - 1];
+                        if (array_key_exists($ext, $icons))
+                            $img = 'public/images/icons/'.$icons[$ext];
+                        elseif ($item['type'] == 'dir')
+                            $img = 'public/images/icons/places/folder.png';
+                        else
+                            $img = 'public/images/icons/places/file.png';
+
+                        $size = format_size($item['size']);
+
+                        array_push($construct['ls'],
+                                   array('name'        => $name,
+                                         'size'        => $size,
+                                         'type'        => $item['type'],
+                                         'last_author' => $author,
+                                         'last_rev'    => $item['revision'],
+                                         'last_date'   => $date,
+                                         'img'         => $img));
+                    }
+
                 }
                 else
-                    $old = 'PREV';
+                    $construct['content'] = FALSE;
+            }
+            /* Browse - Explore - File
+             * Show a file.
+             */
+            elseif ($type == 'file')
+            {
+                $construct['__tpl__'] = 'browse-file.tpl';
 
-                if (is_numeric(@$this->page[$base]))
+                $_t = array();
+                foreach ($this->tags as $key)
                 {
-                    $new = $this->page[$base];
-                    $base ++;
+                    $max = (int)(array_search($key, $this->tags) + 1);
+                    $str = '';
+                    for ($i=0; $i<$max; $i++)
+                        $str .= '/'.$this->tags[$i];
+
+                    $_t[$key] = $str;
+                }
+                $construct['tags'] = $_t;
+                $construct['linkr'] = $this->linkr;
+                $construct['dbname'] = $this->dbname;
+
+                $construct['links'] = $this->links;
+                $construct['rev'] = (int)$attr['revision'];
+
+                if (isset($infos->entry->commit->author))
+                {
+                    $author = (string)$infos->entry->commit->author;
+                    $construct['l_author'] = htmlspecialchars($author);
+
+                    $log = $svn->getLog('/', $construct['rev']);
+                    $msg = (string)$log->logentry->msg;
+                    $construct['l_msg'] = nl2br(htmlspecialchars($msg));
+                }
+
+                if (!$svn->isBinary($this->path, $this->rev))
+                {
+                    $construct['is_binary'] = FALSE;
+                    $content = $svn->getFile($this->path, $this->rev);
+
+                    $tbl = explode('.', $this->path);
+                    $ext = $tbl[count($tbl) - 1];
+
+                    require(CT_BASEDIR.'/inc/libs/geshi.php');
+                    $geshi = new GeSHi();
+                    $lang = $geshi->get_language_name_from_extension($ext);
+                    $geshi->set_source($content);
+                    $geshi->set_language($lang);
+                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                    $geshi->set_header_type(GESHI_HEADER_NONE);
+                    $geshi->enable_multiline_span(FALSE);
+                    $geshi->enable_keyword_links(FALSE);
+                    $geshi->set_line_ending("\n");
+                    $code = $geshi->parse_code();
+
+                    $code_ = explode("\n", $code);
+                    $code_future = '';
+                    $code = '<table class="code border_top border_left border_bottom '.
+                            'border_right" style="width: 99%;"><tr><td '.
+                            'class="background_code_ln border_right lines">';
+                    $i = 1;
+                    foreach ($code_ as $line)
+                    {
+                        if ($i & 1)
+                            $class = 'background_code_second';
+                        else
+                            $class = 'background_code_first';
+
+                        $code .= '<span class="linenumber" id="line-'.$i.'">'.
+                                 '<a href="'.getURLByTags($this->page).'#line-'.$i.'">'.
+                                 $i.'</a></span>';
+
+                        $code_future .= '<span class="line '.$class.'">'.$line."\n".'</span>';
+
+                        $i ++;
+                    }
+                    $code .= '</td><td class="code">'.
+                             '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
+                             '</tr></table>';
+
+                    $construct['code'] = $code;
                 }
                 else
-                    $new = 'HEAD';
-
-                $this->maincontent .= $this->view->diff($base, $old, $new, $ar_rep[$this->dbname], $this);
-                break;
-
-            case 'log':
-                $this->metatags['title'] = i18n('Log - Browse the code - %(name)s', array('name' => $this->name));
-                $this->metatags['feed'] = 'project/'.$this->dbname.'/browse';
-                $base ++;
-                $this->maincontent .= $this->view->log($base, $this, $ar_rep[$this->dbname]);
-                break;
-
-            default:
-                $this->metatags['title'] = i18n('Explore - Browse the code - %(name)s', array('name' => $this->name));
-
-                if (is_numeric(mb_substr(@$this->page[$base], 1, strlen(@$this->page[$base]))))
                 {
-                    $rev = mb_substr(@$this->page[$base], 1, strlen(@$this->page[$base]));
-                    $base ++;
-                }
-                else
-                    $rev = 'HEAD';
-                $info = Subversion::info($ar_rep[$this->dbname].$this->view->GetFolders($base, $this->page), $rev);
+                    $construct['is_binary'] = TRUE;
 
-                if ($info['kind'] == 'dir')
-                    $this->maincontent .= $this->view->explore($base, $rev,$ar_rep[$this->dbname], $this);
-                else
-                    $this->maincontent .= $this->view->view($base, $rev,$ar_rep[$this->dbname], $this);
-                break;
+                    $tbl = explode('.', $this->path);
+                    $ext = $tbl[count($tbl) - 1];
+                    if (!in_array($ext, array('png', 'jpg', 'jpeg', 'gif', 'ico')))
+                        $construct['message'] = i18n('This is a binary file: %(link)s',
+                         array('link' => '<a href="'.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.'codingteam'.$this->path.'">'.i18n('click here to download it.').'</a>'));
+                    else
+                    {
+                        $rev = (($this->rev) ? '/!svn/bc/'.$this->rev : '');
+                        $construct['img'] = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.'codingteam'.$rev.$this->path;
+                    }
+                }
+            }
         }
-        return $this->maincontent;
+        /* Browse - Log
+         * List the history of all commits on a path.
+         */
+        elseif ($this->mode == 'log')
+        {
+            $construct['__tpl__'] = 'browse-log.tpl';
+
+            $_t = array();
+            foreach ($this->tags as $key)
+            {
+                $max = (int)(array_search($key, $this->tags) + 1);
+                $str = '';
+                for ($i=0; $i<$max; $i++)
+                    $str .= '/'.$this->tags[$i];
+
+                $_t[$key] = $str;
+            }
+            $construct['tags'] = $_t;
+            $construct['dbname'] = $this->dbname;
+
+            $tbl_ = explode('/', $this->path);
+            $tbl = strstr($tbl_[count($tbl_) - 1], '.');
+            if ($tbl)
+                $construct['type'] = 'file';
+            else
+                $construct['type'] = 'dir';
+
+            $log = $svn->getLog($this->path, $this->rev);
+
+            $construct['log'] = array();
+            foreach ($log as $item)
+            {
+                $attr = $item->attributes();
+                $rev = (int)$attr['revision'];
+                $author = htmlspecialchars((string)$item->author);
+                $msg = nl2br(htmlspecialchars((string)$item->msg));
+
+                $date_ = convertDate((string)$item->date, 'svn', 'datetime');
+                $date = i18nDate($date_, $this->lang);
+
+                array_push($construct['log'], array('rev'    => $rev,
+                                                    'author' => $author,
+                                                    'date'   => $date,
+                                                    'msg'    => $msg));
+            }
+        }
+        /* Browse - Diff
+         * Show differences between two revisions of a path.
+         */
+        else
+        {
+            $construct['__tpl__'] = 'browse-diff.tpl';
+
+            $construct['dbname'] = $this->dbname;
+
+            $construct['prev_rev'] = $this->prev_rev;
+            $construct['next_rev'] = $this->next_rev;
+            $construct['path'] = $this->path;
+
+            $tbl_ = explode('/', $this->path);
+            $tbl = strstr($tbl_[count($tbl_) - 1], '.');
+            if ($tbl)
+                $construct['type'] = 'file';
+            else
+                $construct['type'] = 'dir';
+
+            $sum = $svn->getDifferencesSummary($this->path, $this->prev_rev, $this->next_rev);
+
+            $added = array();
+            $deleted = array();
+            $modified = array();
+
+            foreach ($sum->paths->path as $item)
+            {
+                $attr = $item->attributes();
+
+                $kind = (string)$attr['kind'];
+                $action = (string)$attr['item'];
+
+                $len = mb_strlen($svn->svn);
+                $name = mb_substr($item, $len, mb_strlen($item));
+
+                if ($kind == 'file')
+                {
+                    if ($action == 'deleted')
+                        array_push($deleted, $name);
+                    elseif ($action == 'added')
+                        array_push($added, $name);
+                    elseif ($action == 'modified')
+                        array_push($modified, $name);
+                }
+            }
+
+            $construct['sum'] = array($added, $deleted, $modified);
+            $construct['nb'] = count($deleted) + count($added) + count($modified);
+
+            if (($this->prev_rev + 1) == $this->next_rev)
+            {
+                $construct['is_commit'] = TRUE;
+
+                $infos = $svn->getInfos($this->path, $this->next_rev);
+
+                $author = (string)$infos->entry->commit->author;
+                $construct['c_author'] = htmlspecialchars($author);
+
+                $date_ = (string)$infos->entry->commit->date;
+                $date = convertDate($date_, 'svn', 'datetime');
+                $construct['c_date'] = i18nDate($date, $this->lang);
+
+                $log = $svn->getLog($this->path, $this->next_rev);
+                $msg = (string)$log->logentry->msg;
+                $construct['c_msg'] = nl2br(htmlspecialchars($msg));
+            }
+            else
+                $construct['is_commit'] = FALSE;
+
+            $construct['diff'] = array();
+            $construct['tags'] = array();
+            foreach ($modified as $item)
+            {
+                $diff = $svn->getDifferences($item, $this->prev_rev, $this->next_rev);
+
+                $_t = array();
+                $_r = explode('/', $item);
+                array_shift($_r);
+                foreach ($_r as $key)
+                {
+                    $max = (int)(array_search($key, $_r) + 1);
+                    $str = '';
+
+                    for ($i=0; $i<$max; $i++)
+                        $str .= '/'.$_r[$i];
+
+                    $_t[$key] = $str;
+                }
+                $construct['tags'][$item] = $_t;
+
+                $return = '';
+                if (count($diff) > 0)
+                    foreach ($diff as $part)
+                    {
+                        $LNum_old = $part['start-'];
+                        $LNum_new = $part['start+'];
+                        foreach($part['code'] as $line)
+                        {
+                            switch (mb_substr($line, 0, 1))
+                            {
+                                case '-':
+                                    $line_ = htmlspecialchars($line);
+                                    $line = mb_substr($line_, 1, strlen($line_));
+                                    $return .=  '<tr>
+                                    <td>'.$LNum_old.'</td>
+                                    <td>&nbsp;</td>
+                                    <td class="background_diff_del">
+                                      <pre>'.$line.'</pre>
+                                    </td>';
+                                    $LNum_old++;
+                                    $return .=  '</tr>';
+    
+                                    $latest_del = $line;
+                                    break;
+
+                                case '+':
+                                    $line_ = htmlspecialchars($line);
+                                    $line = mb_substr($line_, 1, strlen($line_));
+    
+                                    if (!empty($latest_del) && !empty($line))
+                                    {
+                                        for ($i=0; $i<strlen($latest_del); $i++)
+                                            if (isset($line[$i]) && ($latest_del[$i] != $line[$i]))
+                                            {
+                                                $start = $i;
+                                                break;
+                                            }
+    
+                                        $p_len = mb_strlen($latest_del) - 1;
+                                            $n_len = mb_strlen($line) - 1;
+                                        $i = max($p_len, $n_len);
+                                        while ($i >= 0)
+                                        {
+                                            if (isset($line[$n_len]) && ($latest_del[$p_len] != $line[$n_len]))
+                                            {
+                                                $end = $i + 1;
+                                                break;
+                                            }
+    
+                                            $p_len --;
+                                            $n_len --;
+                                            $i --;
+                                        }
+    
+                                        $new = mb_substr($line, $start, $end - $start);
+                                        $line = str_replace($new, '<span class="diffnew">'.$new.'</span>', $line);
+                                        $latest_del = '';
+                                    }
+                                    $return .=  '<tr>
+                                    <td>&nbsp;</td>
+                                    <td>'.$LNum_new.'</td>
+                                    <td class="background_diff_add">
+                                      <pre>'.$line.'</pre>
+                                    </td>';
+                                    $LNum_new++;
+                                    $return .=  '</tr>';
+                                    break;
+    
+                                case '\\':
+                                    break;
+    
+                                default:
+                                    $line = htmlspecialchars($line);
+                                    $return .=  '<tr>
+                                    <td>'.$LNum_old.'</td>
+                                        <td>'.$LNum_new.'</td>
+                                    <td>
+                                      <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
+                                    </td>';
+                                    $LNum_old++;
+                                    $LNum_new++;
+                                    $return .=  '</tr>';
+                            }
+                        }
+
+                        $construct['diff'][$item] = $return;
+                    }
+            }
+        }
+
+        return $construct;
     }
 }
 ?>

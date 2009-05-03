@@ -141,9 +141,8 @@ class View {
             $code_ = explode("\n", $_code);
             $code_future = '';
             $code = '<table class="code border_top border_left border_bottom '.
-                    'border_right" style="width: 98%;margin-top: 10px;'.
-                    'margin-bottom: 10px;"><tr><td style="padding: 0;'.
-                    'width: 2.5em;vertical-align: top;"><table>';
+                    'border_right" style="width: 99%;"><tr><td '.
+                    'class="background_code_ln border_right lines">';
             $i = 1;
             foreach ($code_ as $line)
             {
@@ -152,19 +151,17 @@ class View {
                 else
                     $class = 'background_code_first';
 
-                $code .= '<tr id="line-'.$i.'"><td class="background_code_ln '.
-                         'border_right" style="padding-right: 5px;min-width: '.
-                         '1.5em;width: 100%;text-align: right;"><a href="'.
-                         getURLByTags($this->page).'#line-'.$i.'">'.$i.
-                         '</a></td></tr>';
+                $code .= '<span class="linenumber" id="line-'.$i.'">'.
+                         '<a href="'.getURLByTags($this->page).'#line-'.$i.'">'.
+                         $i.'</a></span>';
 
-                $code_future .= '<tr><td class="'.$class.'"><pre>'.$line.
-                                '</pre></td></tr>';
+                $code_future .= '<span class="line '.$class.'">'.$line.'</span>';
 
                 $i ++;
             }
-            $code .= '</table></td><td style="padding: 0;width: 100%;"><div>'.
-                     '<table>'.$code_future.'</table></div></td></tr></table>';
+            $code .= '</td><td class="code">'.
+                     '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
+                     '</tr></table>';
 
             $construct['code'] = $code;
         }

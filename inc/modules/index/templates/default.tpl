@@ -96,7 +96,7 @@
         <?php endforeach; ?>
         </tbody>
       </table>
-    </div>
 
-    <div class="feed" style="background-image: url('public/images/feed.png');">
-      <?=$feed;?></div>
+      <div class="feed" style="background-image: url('public/images/feed.png');">
+        <?=$feed;?></div>
+    </div>

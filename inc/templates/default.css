@@ -176,10 +176,6 @@ input.jabberid {
   background-image: url('../../public/images/logo_xmpp.png');
 }
 
-input.openid {
-  background-image: url('../../public/images/logo_openid.png');
-}
-
 .submit {
   color: #000;
   background-color: #f0f0f0;
@@ -451,7 +447,7 @@ input.openid {
   color: #000;
 }
 
-#content textarea {
+#content textarea, #content pre, #content pre span {
   font-family: "DejaVu Sans Mono", monospace;
   font-size: 1.0em;
 }
@@ -503,25 +499,58 @@ input.openid {
 }
 
 #content table.code {
-  width: 100%;
   border-collapse: collapse;
   margin-left: 5px;
-  background-color: #fff;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#content table.code tr td.lines {
+  padding-right: 5px;
+  padding-left: 5px;
+  vertical-align: top;
+  text-align: right;
+  padding-top: 0;
+}
+
+#content table.code tr td.code {
+  padding: 0;
+  width: 100%;
+  display: table;
   table-layout: fixed;
 }
 
-#content table.code tr td pre, table.code tr td pre span {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 1.0em;
-  white-space: pre;
-}
-
-#content table.code div {
+#content table.code tr td div {
+  display: table-row-group;
   overflow: auto;
 }
 
-#content table.code table {
-  width: 100%;
+#content table.code tr td pre {
+  display: table-row;
+}
+
+#content table.code tr td pre span.code {
+  display: table-cell;
+  padding-left: 2px;
+}
+
+#content table.code div pre, #content table.code div pre span {
+  font-family: "DejaVu Sans Mono", monospace;
+  white-space: pre;
+}
+
+#content table.code span.linenumber {
+  padding-top: 2.2px;
+  padding-bottom: 2.2px;
+  display: block;
+}
+
+#content table.code span.line {
+  padding-top: 2.2px;
+  padding-bottom: 2.2px;
+  font-size: 1.0em;
+  display: block;
+  min-width: 100%;
 }
 
 #content .center {
@@ -726,6 +755,7 @@ input.openid {
   padding-left: 20px;
   display: block;
   width: auto;
+  font-weight: bold;
 }
 
 #content .fstree ul li a:hover {

@@ -250,7 +250,10 @@ class Paste {
                                 '.php'))
                 {
                     $geshi = new GeSHi($this->source, $this->language);
-                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
+                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                    $geshi->set_header_type(GESHI_HEADER_NONE);
+                    $geshi->enable_multiline_span(FALSE);
+                    $geshi->enable_keyword_links(FALSE);
                     $code = $geshi->parse_code();
                 }
                 else

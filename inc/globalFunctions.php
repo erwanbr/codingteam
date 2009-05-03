@@ -338,6 +338,16 @@ function convertDate($date, $in, $out)
         }
         return $date_;
     }
+    // Input date is format used by Subversion
+    elseif ($in == 'svn')
+    {
+        // Output date is datetime
+        if ($out == 'datetime')
+        {
+            return preg_replace("/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/",
+                                "$1-$2-$3 $4:$5:$6", $date);
+        }
+    }
 }
 
 

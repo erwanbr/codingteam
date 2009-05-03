@@ -60,13 +60,6 @@ class ErrorHandler
             '/inc/modules/search/views/default.php')
             return FALSE;
 
-        // Same work to prevent ugly errors when subversion isn't callable
-        if ($error[0] == 2 && $error[2] == CT_BASEDIR.
-            '/inc/classes/subversion.php' && mb_substr($error[1], 0, 125) ==
-            "SimpleXMLElement::__construct() [<a href='http://www.php.net/".
-            "simplexmlelement.--construct'>simplexmlelement.--construct</a>]:")
-            return FALSE;
-
         // Same work to prevent ugly errors when documenters are bad boys
         if ($error[0] == 2 && $error[2] == CT_BASEDIR.
             '/inc/classes/textview.php')
@@ -95,6 +88,7 @@ class ErrorHandler
          */
 
         if ($status == 3)
+        {
             switch ($error[0])
             {
                 case 1:
@@ -121,16 +115,17 @@ class ErrorHandler
                     $errmsg = 'E_UNKNOWN';
             }
 
-        // Log the error into a file
-        if ($this->log_errors && $status == 3)
-        {
-            $file = CT_BASEDIR.'/error.log';
-            $data = '['.date('Y-m-d H:i:s').'] ['.$errmsg.'] [client '.
-                    $_SERVER['REMOTE_ADDR'].'] '.$error[1]. ' '.
-                    "'".$_SERVER['REQUEST_URI']."'".' (file: '.$error[2].'@'.
-                    $error[3].')'."\n";
+            // Log the error into a file
+            if ($this->log_errors)
+            {
+                $file = CT_BASEDIR.'/error.log';
+                $data = '['.date('Y-m-d H:i:s').'] ['.$errmsg.'] [client '.
+                        $_SERVER['REMOTE_ADDR'].'] '.$error[1]. ' '.
+                        "'".$_SERVER['REQUEST_URI']."'".' (file: '.$error[2].'@'.
+                        $error[3].')'."\n";
 
-            file_put_contents($file, $data, FILE_APPEND | LOCK_EX);
+                file_put_contents($file, $data, FILE_APPEND | LOCK_EX);
+            }
         }
 
         // If the configuration tell to ignore E_NOTICE
@@ -223,7 +218,11 @@ class ErrorHandler
                     if (file_exists(CT_BASEDIR.'/inc/libs/geshi/php.php'))
                     {
                         $geshi = new GeSHi($output, 'php');
-                        $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 2);
+                        $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                        $geshi->set_header_type(GESHI_HEADER_NONE);
+                        $geshi->enable_multiline_span(FALSE);
+                        $geshi->enable_keyword_links(FALSE);
+                        $geshi->set_line_ending("\n");
                         $_code = $geshi->parse_code();
                     }
 
@@ -232,9 +231,8 @@ class ErrorHandler
 
                     $code_future = '';
                     $code = '<table class="code border_top border_left border_bottom '.
-                            'border_right" style="width: 98%;margin-top: 10px;'.
-                            'margin-bottom: 10px;"><tr><td style="padding: 0;'.
-                            'width: 2.5em;vertical-align: top;"><table>';
+                            'border_right" style="width: 98%;"><tr><td '.
+                            'class="background_code_ln border_right lines">';
 
                     $i = 0;
                     foreach ($code_ as $line)
@@ -246,17 +244,18 @@ class ErrorHandler
                         else
                             $class = 'background_code_first';
 
-                        $code .= '<tr><td class="background_code_ln border_right" '.
-                                 'style="padding-right: 5px;min-width: 1.5em;'.
-                                 'width: 100%;text-align: right;">'.$lines[$i].'</td></tr>';
+                        $code .= '<span class="linenumber">'.
+                                 (($lines[$i] == $error[3]) ? '<strong>' : '').
+                                 $lines[$i].
+                                 (($lines[$i] == $error[3]) ? '</strong>' : '').
+                                 '</span>'."\n";
 
-                        $code_future .= '<tr><td class="'.$class.'"><pre>'.
-                                        $line.'</pre></td></tr>';
+                        $code_future .= '<span class="line '.$class.'">'.$line."\n".'</span>';
 
                         $i ++;
                     }
-                    $code .= '</table></td><td style="padding: 0;width: 100%;">'.
-                             '<div><table>'.$code_future.'</table></div></td>'.
+                    $code .= '</td><td class="code">'.
+                             '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
                              '</tr></table>';
                 }
 
@@ -270,7 +269,7 @@ class ErrorHandler
                     </td>
                     <td style="vertical-align:top;width: 30%;">
                       <h4>'.i18n('Memory dump').'</h4>
-                      <textarea cols="48" rows="13" readonly="readonly">'.$datas.'</textarea>
+                      <textarea cols="48" rows="12" readonly="readonly">'.$datas.'</textarea>
                     </td>
                   </tr>
                 </table>
