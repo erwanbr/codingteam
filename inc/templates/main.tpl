@@ -22,9 +22,9 @@
         </div>
 
         <div id="navcontainer">
-	        <ul id="navlist">
-	            {tpl:notepadmenu}
-		    </ul>
+            <ul id="navlist">
+                {tpl:notepadmenu}
+            </ul>
         </div>
     </div>
 

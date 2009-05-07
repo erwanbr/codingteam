@@ -140,9 +140,10 @@ class View {
             $_code = $this->paste->getCode();
             $code_ = explode("\n", $_code);
             $code_future = '';
-            $code = '<table class="code border_top border_left border_bottom '.
-                    'border_right" style="width: 99%;"><tr><td '.
-                    'class="background_code_ln border_right lines">';
+            $code = '<table class="code border_top border_left '.
+                    'border_bottom border_right background_code_ln" '.
+                    'style="width: 99%;"><tr><td class="border_right  lines">';
+
             $i = 1;
             foreach ($code_ as $line)
             {
@@ -159,9 +160,10 @@ class View {
 
                 $i ++;
             }
-            $code .= '</td><td class="code">'.
-                     '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
-                     '</tr></table>';
+
+            $code .= '</td><td class="code"><div class="container"><div><pre>'.
+                     '<span class="code">'.$code_future.'</span></pre></div>'.
+                     '</div></td></tr></table>';
 
             $construct['code'] = $code;
         }

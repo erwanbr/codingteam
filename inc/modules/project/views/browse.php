@@ -336,18 +336,19 @@ class View {
                     $lang = $geshi->get_language_name_from_extension($ext);
                     $geshi->set_source($content);
                     $geshi->set_language($lang);
-                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
                     $geshi->set_header_type(GESHI_HEADER_NONE);
                     $geshi->enable_multiline_span(FALSE);
-                    $geshi->enable_keyword_links(FALSE);
+                    $geshi->enable_keyword_links(TRUE);
                     $geshi->set_line_ending("\n");
                     $code = $geshi->parse_code();
 
                     $code_ = explode("\n", $code);
                     $code_future = '';
-                    $code = '<table class="code border_top border_left border_bottom '.
-                            'border_right" style="width: 99%;"><tr><td '.
-                            'class="background_code_ln border_right lines">';
+                    $code = '<table class="code border_top border_left '.
+                            'border_bottom border_right background_code_ln" '.
+                            'style="width: 98%;"><tr><td class="border_right '.
+                            ' lines">';
                     $i = 1;
                     foreach ($code_ as $line)
                     {
@@ -364,8 +365,9 @@ class View {
 
                         $i ++;
                     }
-                    $code .= '</td><td class="code">'.
-                             '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
+                    $code .= '</td><td class="code"><div class="container">'.
+                             '<div><pre><span class="code">'.$code_future.
+                             '</span></pre></div></div></td>'.
                              '</tr></table>';
 
                     $construct['code'] = $code;
@@ -555,6 +557,7 @@ class View {
     
                                     if (!empty($latest_del) && !empty($line))
                                     {
+                                        $start = 0;
                                         for ($i=0; $i<strlen($latest_del); $i++)
                                             if (isset($line[$i]) && ($latest_del[$i] != $line[$i]))
                                             {

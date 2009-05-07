@@ -122,21 +122,24 @@ class Textview {
                 else
                     $geshi = new GeSHi($code[1], 'text');
 
-                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS, 0);
+                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
                 $geshi->set_header_type(GESHI_HEADER_NONE);
                 $geshi->enable_multiline_span(FALSE);
-                $geshi->enable_keyword_links(FALSE);
+                $geshi->enable_keyword_links(TRUE);
                 $_code = $geshi->parse_code();
 
                 global $textview_number_of_code_in_this_page;
                 $textview_number_of_code_in_this_page ++;
                 $hash = $textview_number_of_code_in_this_page;
 
+                // Disable smiley in source code
+                $_code = str_replace(':', '&#58;', $_code);
+
                 $code_ = explode("\n", $_code);
                 $code_future = '';
-                $code = '<table class="code border_top border_left border_bottom '.
-                        'border_right" style="width: 98%;"><tr><td '.
-                        'class="background_code_ln border_right lines">';
+                $code = '<table class="code border_top border_left '.
+                        'border_bottom border_right background_code_ln" '.
+                        'style="width: 99%;"><tr><td class="border_right lines">';
 
                 $i = 1;
                 foreach ($code_ as $line)
@@ -155,9 +158,9 @@ class Textview {
                     $i ++;
                 }
 
-              $code .= '</td><td class="code">'.
-                       '<div><pre><span class="code">'.$code_future.'</span></pre></div></td>'.
-                       '</tr></table>';
+                $code .= '</td><td class="code"><div class="container"><div><pre>'.
+                         '<span class="code">'.$code_future.'</span></pre></div>'.
+                         '</div></td></tr></table>';
 
                 return $code;
             }

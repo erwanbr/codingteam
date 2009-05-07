@@ -503,6 +503,8 @@ input.jabberid {
   margin-left: 5px;
   margin-top: 10px;
   margin-bottom: 10px;
+  table-layout: fixed;
+  width: 100%;
 }
 
 #content table.code tr td.lines {
@@ -511,18 +513,25 @@ input.jabberid {
   vertical-align: top;
   text-align: right;
   padding-top: 0;
+  display: inline-block;
+  float: left;
 }
 
 #content table.code tr td.code {
   padding: 0;
+  overflow: auto;
+  display: block;
+  background-color: #fff;
+}
+
+#content table.code tr td.code div.container {
   width: 100%;
+  min-width: 100%;
   display: table;
-  table-layout: fixed;
 }
 
 #content table.code tr td div {
   display: table-row-group;
-  overflow: auto;
 }
 
 #content table.code tr td pre {
@@ -550,7 +559,6 @@ input.jabberid {
   padding-bottom: 2.2px;
   font-size: 1.0em;
   display: block;
-  min-width: 100%;
 }
 
 #content .center {

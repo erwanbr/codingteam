@@ -36,6 +36,7 @@
                             <xs:element name='catch_fatal' type='xs:int'/>
                             <xs:element name='show_notice' type='xs:int'/>
                             <xs:element name='log_errors' type='xs:int'/>
+                            <xs:element name='log_level' type='xs:int'/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

@@ -139,16 +139,15 @@ class Database
             }
 
             $err = $rs->errorInfo();
-            if ($error)
+            if ($err)
                 $this->error->displayError('An error occured.<br />'.
                                            $err[2], 1);
         }
         catch (PDOException $e)
         {
-            if ($error)
-                $this->error->displayError('The request could not be '.
-                                           'finalized.<br />'.$e->getMessage(),
-                                           1);
+            $this->error->displayError('The request could not be '.
+                                       'finalized.<br />'.$e->getMessage(),
+                                       1);
         }
     }
 
@@ -196,7 +195,7 @@ class Database
             {
                 $err = $rs->errorInfo();
 
-                if ($error)
+                if ($err)
                     $this->error->displayError('An error occured. <br />'.
                                                $err[2], 1);
             }
@@ -204,10 +203,9 @@ class Database
         }
         catch (PDOException $e)
         {
-            if ($error)
-                $this->error->displayError('The request could not be '.
-                                           'finalized.<br />'.$e->getMessage(),
-                                           1);
+            $this->error->displayError('The request could not be '.
+                                       'finalized.<br />'.$e->getMessage(),
+                                       1);
         }
     }
 
@@ -272,10 +270,9 @@ class Database
         }
         catch (PDOException $e)
         {
-            if ($error)
-                $this->error->displayError('The request could not be '.
-                                           'finalized.<br />'.$e->getMessage(),
-                                           1);
+            $this->error->displayError('The request could not be '.
+                                       'finalized.<br />'.$e->getMessage(),
+                                       1);
         }
     }
 
@@ -324,10 +321,9 @@ class Database
         }
         catch (PDOException $e)
         {
-            if ($error)
-                $this->error->displayError('The request could not be '.
-                                           'finalized.<br />'.$e->getMessage(),
-                                           1);
+            $this->error->displayError('The request could not be '.
+                                       'finalized.<br />'.$e->getMessage(),
+                                       1);
         }
     }
 

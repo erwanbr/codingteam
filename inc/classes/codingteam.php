@@ -137,6 +137,7 @@ class CodingTeam
         global $error;
         $error = new ErrorHandler($lang, (int)$xml->errors->show_debug,
                                          (int)$xml->errors->log_errors,
+                                         (int)$xml->errors->log_level,
                                          (int)$xml->errors->show_notice);
 
         // Handler function

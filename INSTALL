@@ -125,6 +125,7 @@ Here a little explanations of the possibles values:
   errors->catch_fatal:     1 to catch even PHP fatal errors
   errors->show_notice:     1 to show PHP E_NOTICE errors
   errors->log_errors:      1 to log all errors in a file
+  errors->log_level:       0, 1, 2 or 3
 
 Remarks:
  - You really should disable errors->show_debug in a production environement
@@ -140,6 +141,10 @@ Remarks:
  - If you enable errors->log_errors boolean you should create an error.log
    file in the CodingTeam root directory and set www-data:root as owner of
    this file.
+ - When you enable errors->log_errors, you should set an appropriate value for
+   errors->log_level. It's an integer of the first error level to catch. So, if
+   you want to log only critical (2) and internal errors (3), set it to 2. The
+   recommanded value is 1, it catches important, critical and internal errors.
 
 Now, you are ready to import the SQL shema in your database with the
 codingteam.sql file!
