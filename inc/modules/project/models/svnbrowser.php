@@ -140,6 +140,8 @@ class Svnbrowser {
         else
             $xml = self::cmdlaunch('svn ls --xml '.$p);
 
+        $folders_sort = array();
+        $files_sort = array();
         $content = array();
         foreach($xml->list->entry as $entry)
         {
@@ -152,6 +154,11 @@ class Svnbrowser {
             $date = (string)$entry->commit->date;
             $name = (string)$entry->name;
 
+            if ($kind == 'dir')
+                array_push($folders_sort, $name);
+            else
+                array_push($files_sort, $name);
+
             $content[$name] = array('type'     => $kind,
                                     'name'     => $name,
                                     'size'     => (int)$entry->size,
@@ -160,13 +167,18 @@ class Svnbrowser {
                                     'date'     => $date);
         }
 
-        function order_type($a, $b)
-        {
-            return strcmp($a['type'], 'dir');
-        }
-        uasort($content, 'order_type');
+        natcasesort($folders_sort);
+        natcasesort($files_sort);
 
-        return $content;
+        $return = array();
+
+        foreach ($folders_sort as $item)
+            $return[$item] = $content[$item];
+
+        foreach ($files_sort as $item)
+            $return[$item] = $content[$item];
+
+        return $return;
     }
 
 
