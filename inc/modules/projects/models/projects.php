@@ -133,6 +133,7 @@ class Projects {
 
         sort($newtags);
 
+        $tags_final = array();
         foreach ($newtags as $key => $value)
         {
             $number = $this->db->select('projects', array('tags' =>

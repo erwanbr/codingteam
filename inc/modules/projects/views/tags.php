@@ -50,29 +50,32 @@ class View {
         $tags = $projects->getTagsArray();
         $construct['tags'] = array();
 
-        $max_size = 5.0;
-        $min_size = 0.99;
-       
-        $max_qty = max(array_values($tags));
-        $min_qty = min(array_values($tags));
-
-        $spread = $max_qty - $min_qty;
-        if ($spread == 0)
-            $spread = 1;
-
-        $step = ($max_size - $min_size) / ($spread);
-           
-        foreach ($tags as $key => $value)
+        if (count($tags) > 0)
         {
-            $size = str_replace(',', '.', ($min_size + (($value - $min_qty) *
-                                           $step)));
+            $max_size = 5.0;
+            $min_size = 0.99;
+       
+            $max_qty = max(array_values($tags));
+            $min_qty = min(array_values($tags));
 
-            $tag = array('urlname' => urlencode(htmlspecialchars($key)),
-                         'name' => htmlspecialchars($key),
-                         'size' => $size,
-                         'value' => $value);
+            $spread = $max_qty - $min_qty;
+            if ($spread == 0)
+                $spread = 1;
 
-            array_push($construct['tags'], $tag);
+            $step = ($max_size - $min_size) / ($spread);
+           
+            foreach ($tags as $key => $value)
+            {
+                $size = str_replace(',', '.', ($min_size + (($value - $min_qty)
+                                                * $step)));
+
+                $tag = array('urlname' => urlencode(htmlspecialchars($key)),
+                             'name' => htmlspecialchars($key),
+                             'size' => $size,
+                             'value' => $value);
+
+                array_push($construct['tags'], $tag);
+            }
         }
 
         return $construct;
