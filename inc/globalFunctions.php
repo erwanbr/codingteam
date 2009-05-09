@@ -170,6 +170,7 @@ function getUser($id, $db, $loadby=FALSE)
         return FALSE;
 }
 
+
 /**
  * Get a class
  *
@@ -344,8 +345,9 @@ function convertDate($date, $in, $out)
         // Output date is datetime
         if ($out == 'datetime')
         {
-            return preg_replace("/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/",
-                                "$1-$2-$3 $4:$5:$6", $date);
+            return preg_replace(
+                    "/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/",
+                    "$1-$2-$3 $4:$5:$6", $date);
         }
     }
 }
@@ -559,6 +561,30 @@ function deleteCacheVersion($pagetag, $recursive=FALSE)
                 }
             }
         }
+}
+
+
+/**
+ * Clear the cache
+ *
+ * Clear all views stored in the cache (you can filter by category).
+ *
+ * @param $category
+ *   The category of the cache to be cleared (XHTML, RSS or ATOM).
+ */
+function clear_cache($category)
+{
+    if (in_array($category, array('xhtml', 'rss', 'atom')))
+    {
+        $path = CT_BASEDIR.'/public/cache/'.$category.'/';
+        $dir = opendir($path);
+
+        while ($file = readdir($dir))
+            if (mb_substr($file, 0, 1) != '.')
+                unlink($path.$file);
+
+        closedir($dir);
+    }
 }
 
 

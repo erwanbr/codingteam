@@ -38,6 +38,32 @@ class View {
 
     function treatForms()
     {
+        if (isset($_POST['action']))
+        {
+            if (!is_scalar($_POST['action']))
+                exit('Error.');
+
+            switch ($_POST['action'])
+            {
+                case 'clean-xhtml':
+                    // Clear XHTML cache
+                    clear_cache('xhtml');
+                break;
+
+                case 'clean-rss':
+                    // Clear RSS cache
+                    clear_cache('rss');
+                break;
+
+                case 'clean-atom':
+                    // Clear ATOM cache
+                    clear_cache('atom');
+                break;
+
+                default:
+                    exit('Error.');
+            }
+        }
     }
 
     function constructView()
