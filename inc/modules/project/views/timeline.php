@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -70,11 +68,8 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Timeline - %(name)s', array('name' => $this->name)),
-                                'feed'        => 'project/'.$this->dbname.'/timeline',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Timeline - %(name)s', array('name' => $this->name)),
+                                'feed'  => 'project/'.$this->dbname.'/timeline');
     }
 
     function showFeed()
@@ -104,13 +99,13 @@ class View {
                     $i ++;
 
                     if ($i <= 5)
-                        array_push($feed_array['threads'], array('title' => htmlspecialchars($item['title']),
-                                                                 'pubDate' => $date[0].' '.$item['time'],
-                                                                 'guid' => $date[0].' '.$item['time'].'//'.htmlspecialchars($item['link']),
-                                                                 'link' => htmlspecialchars($item['link']),
-                                                                 'dc:creator' => htmlspecialchars($item['author']),
-                                                                 'description' => htmlspecialchars($item['text'])
-                                                                ));
+                        array_push($feed_array['threads'],
+                          array('title' => htmlspecialchars($item['title']),
+                                'pubDate' => $date[0].' '.$item['time'],
+                                'guid' => $date[0].' '.$item['time'].'//'.htmlspecialchars($item['link']),
+                                'link' => htmlspecialchars($item['link']),
+                                'dc:creator' => htmlspecialchars($item['author']),
+                                'description' => htmlspecialchars($item['text'])));
                     else
                         break;
                 }
@@ -124,17 +119,19 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1>'.i18n('Timeline').'</h1>
+        $construct = array();
+        $construct['__tpl__'] = 'timeline.tpl';
 
-        <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-        '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-               array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.i18n('RSS').'</a>',
-                     'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.i18n('Atom').'</a>'
-              )).'</div>';
+        // Feed
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+         array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.
+                        i18n('RSS').'</a>',
+               'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.
+                         i18n('Atom').'</a>'));
 
-        // Translation :)
+        // Translation
         $types = array('download' => i18n('downloads'),
                        'bugs'     => i18n('bugs'),
                        'news'     => i18n('news'),
@@ -143,12 +140,12 @@ class View {
                       );
 
         // Get a timeline
+        $construct['timeline'] = array();
         $timeline = $this->project_timeline->getTimeline($this->id);
         krsort($timeline);
         foreach ($timeline as $date)
         {
-            $this->maincontent .= '<h2>'.i18nDate($date[0], $this->lang).'</h2>
-            <ul class="timeline">'; 
+            $items = array(i18nDate($date[0], $this->lang), array());
 
             $date_entries = $timeline[$date[0]];
             krsort($date_entries[1], SORT_NUMERIC);
@@ -162,19 +159,23 @@ class View {
                     else
                         $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
 
-                    $this->maincontent .= '<li>
-                    <em>'.$item['time'].'</em>
-                    '.i18n('%(title)s by %(nick)s in %(type)s',
-                           array('title' => '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>',
-                                 'nick' => $nick,
-                                 'type' => '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>'
-                          )).'<br /><span style="font-style: italic;" class="text_normal">'.htmlspecialchars($item['text']).'</span>
-                    </li>';
+                    $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
+                    $type = '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>';
+                    $text = htmlspecialchars($item['text']);
+
+                    array_push($items[1],
+                               array('nick'  => $nick,
+                                     'time'  => $item['time'],
+                                     'title' => $title,
+                                     'type'  => $type,
+                                     'text'  => $text));
                 }
             }
+
+            array_push($construct['timeline'], $items);
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

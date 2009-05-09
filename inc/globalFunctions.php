@@ -499,9 +499,10 @@ function is_affiliation($user_id, $project_id, $db)
             $admins = getClass('project.admins', $db);
             $admins_list = $admins->getAdmins($project_id, 'project');
 
-            for ($i=0; $i<=sizeof($admins_list); $i++)
-                if ($admins_list[$i]['userid'] == $user_id)
-                    $result = TRUE;
+            if (sizeof($admins_list) > 0)
+                for ($i=0; $i<=sizeof($admins_list); $i++)
+                    if ($admins_list[$i]['userid'] == $user_id)
+                        $result = TRUE;
         }
     }
     return $result;

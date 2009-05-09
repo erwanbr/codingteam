@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -69,11 +67,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Jabber - %(name)s', array('name' => $this->name)),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Jabber - %(name)s', array('name' => $this->name)));
     }
 
     function showFeed()
@@ -105,8 +99,10 @@ class View {
             }
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct = array();
+
         if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -117,95 +113,70 @@ class View {
 
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
-        $this->maincontent .= '<h1>'.i18n('Jabber').'</h1>';
 
         if (!empty($this->page[4]) && !empty($this->page[5]) && $this->page[4] == 'join')
         {
+            $construct['__tpl__'] = 'jabber-joinroom.tpl';
+
             if (!$this->project_jabber->roomExists($this->id, $this->page[5]))
                 exit('Error.');
 
-            $this->maincontent .= '<h2>'.i18n('You are currently speaking on %(jabberid)s room', array('jabberid' => '<a href="xmpp:'.htmlspecialchars($this->page[5]).'@'.$mucserver.'?join">'.htmlspecialchars($this->page[5]).'</a>')).'</h2>';
+            $construct['jabberid'] = '<a href="xmpp:'.htmlspecialchars($this->page[5]).'@'.$mucserver.'?join">'.htmlspecialchars($this->page[5]).'</a>';
 
             if (!$this->ct_session->isLogged() && !isset($_POST['nickname']))
-            {
-                $this->maincontent .= '<form action="'.getURLByTags($this->page).'" method="post">
-                <p>
-                <strong>'.i18n('Nickname:').'</strong>&nbsp;<input type="text" name="nickname" /><br />
-                <input type="submit" class="submit" value="'.i18n('Join the room!').'" />
-                </p>
-                </form>';
-            }
+                $construct['need_nickname'] = TRUE;
             else
             {
+                $construct['need_nickname'] = FALSE;
+
                 if (!$this->ct_session->isLogged() && isset($_POST['nickname']))
-                    $this->maincontent .= '<iframe src ="inc/libs/muckl/muckl.html?nick='.htmlspecialchars($_POST['nickname']).'&room='.htmlspecialchars($this->page[5]).'" width="100%" scrolling="no" height="500px"></iframe>';
+                    $construct['args'] = '?nick='.htmlspecialchars($_POST['nickname']).'&room='.htmlspecialchars($this->page[5]);
                 else
                 {
                     $user = getUser($_SESSION['id'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
 
-                    $this->maincontent .= '<iframe src ="inc/libs/muckl/muckl.html?nick='.htmlspecialchars($nick).'&room='.htmlspecialchars($this->page[5]).'" width="100%" scrolling="no" height="500px"></iframe>';
+                    $construct['args'] = '?nick='.$nick.'&room='.htmlspecialchars($this->page[5]);
                 }
-            } 
+            }
         }
         else
         {
-            $this->maincontent .= '<table style="width: 100%;margin-top: 15px;">
-            <thead><tr>
-            <th style="width: 15%;">'.i18n('Room name').'</th>
-            <th>'.i18n('Description').'</th>
-            <th style="width: 10%;" class="current-th center">'.i18n('Occupants').'</th>
-            <th style="width: 1%;" colspan="2">&nbsp;</th>
-            </tr></thead>
-            <tbody>';
+            $construct['__tpl__'] = 'jabber-listrooms.tpl';
+
+            $construct['_dbname'] = $this->dbname;
+            $construct['mucserver'] = $mucserver;
 
             if (count($this->project_jabber->getRooms($this->id)) > 0)
             {
+                $construct['rooms'] = array();
+
                 foreach ($this->project_jabber->getRooms($this->id) as $room)
                 {
-                    $this->maincontent .= '<tr>
-                    <td><a href="xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join">'.htmlspecialchars($room['jid']).'</a></td>
-                    <td>'.htmlspecialchars($room['desc']);
-
-                    if ($this->ct_session->isLogged())
-                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                            $this->maincontent .= ' <a href="project/'.$this->dbname.'/jabber/delete/'.$room['jid'].'">'.i18n('(delete)').'</a>';
-
-                    $this->maincontent .= '</td>
-                    <td class="current-td center">'.$room['nbuser'].'</td>';
-
-                    $this->maincontent .= '<td class="center"><a href="project/'.$this->dbname.'/jabber/join/'.$room['jid'].'" title="'.i18n('Join the room').'"><img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>';
-
                     if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                        $this->maincontent .= '<td class="center"><a href="public/muclogs/'.$room['jid'].'@'.$mucserver.'" title="'.i18n('View the log').'"><img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>';
+                        $is_log = TRUE;
                     else
-                        $this->maincontent .= '<td class="center">&nbsp;</td>';
+                        $is_log = FALSE;
 
-                    $this->maincontent .= '</tr>';
+                    array_push($construct['rooms'],
+                     array('jid'    => htmlspecialchars($room['jid']),
+                           'desc'   => htmlspecialchars($room['desc']),
+                           'nbuser' => $room['nbuser'],
+                           'is_log' => $is_log));
                 }
+
             }
             else
-                $this->maincontent .= '<tr><td><em>'.i18n('No rooms.').'</em></td></tr>';
+                $construct['rooms'] = FALSE;
 
-            $this->maincontent .= '</tbody>
-            </table>';
-
+            $construct['_is_projectadmin'] = FALSE;
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $this->maincontent .= '<div style="clear: left;" class="adminbox"><h3>'.i18n('Add a room').'</h3>';
-
-                    $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                    <p>
-                    <strong>'.i18n('Jabber ID: ').'</strong>&nbsp;<input type="text" name="jid" style="width: 200px;" />@'.$mucserver.'<br /><br />
-                    <input class="submit" type="submit" value="'.i18n('Add this room').'" />
-                    </p>
-                    </form>
-                    </div>';
-                }
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['_is_projectadmin'] = TRUE;
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

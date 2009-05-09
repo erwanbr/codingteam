@@ -134,7 +134,7 @@ class Template {
         // Converting page tags
         $j = 1;
         for ($i=1; $i<=count($this->page); $i++)
-            if ($this->page[$i] != 'atom')
+            if (isset($this->page[$i]) && $this->page[$i] != 'atom')
             {
                 $newpage[$j] = $this->page[$i];
                 $j ++;
@@ -297,7 +297,7 @@ class Template {
         // Converting page tags
         $j = 1;
         for ($i=1; $i<=count($this->page); $i++)
-            if ($this->page[$i] != 'rss')
+            if (isset($this->page[$i]) && $this->page[$i] != 'rss')
             {
                 $newpage[$j] = $this->page[$i];
                 $j ++;

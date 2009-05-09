@@ -558,6 +558,8 @@ class View {
                                     if (!empty($latest_del) && !empty($line))
                                     {
                                         $start = 0;
+                                        $end = 0;
+
                                         for ($i=0; $i<strlen($latest_del); $i++)
                                             if (isset($line[$i]) && ($latest_del[$i] != $line[$i]))
                                             {
@@ -566,11 +568,11 @@ class View {
                                             }
     
                                         $p_len = mb_strlen($latest_del) - 1;
-                                            $n_len = mb_strlen($line) - 1;
+                                        $n_len = mb_strlen($line) - 1;
                                         $i = max($p_len, $n_len);
                                         while ($i >= 0)
                                         {
-                                            if (isset($line[$n_len]) && ($latest_del[$p_len] != $line[$n_len]))
+                                            if ((isset($line[$n_len]) && isset($latest_del[$p_len])) && ($latest_del[$p_len] != $line[$n_len]))
                                             {
                                                 $end = $i + 1;
                                                 break;
