@@ -224,6 +224,16 @@ class CodingTeam
         // Append english (default language) in $langlist
         array_push($langlist, 'en');
 
+        // Hey, wait a minute, is this forge public?
+        $cfg = new Config($ct_db);
+        $force_login = $cfg->get('global', 'force-login');
+        if ($force_login && !$ct_session->isLogged() &&
+            $ct_get_uri != '/users/register' &&
+            $ct_get_uri != '/users/password')
+            $error->displayError(array(i18n('Please log in.'),
+                                       $ct_session, $ct_db), -1,
+                                       '401 Unauthorized');
+
         // Class: Template
         require(CT_BASEDIR.'/inc/classes/template.php');
         $ct_view = new Template(CT_BASEDIR.'/inc/templates/main.tpl',

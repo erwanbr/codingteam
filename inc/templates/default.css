@@ -672,7 +672,7 @@ input.jabberid {
   font-family: "DejaVu Sans Mono", monospace;
 }
 
-#content .error-0 {
+#content .error-0, #content .error--1 {
   padding-left: 10px;
   padding: 5px;
   margin-top: 5px;

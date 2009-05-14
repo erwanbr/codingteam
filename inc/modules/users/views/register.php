@@ -47,6 +47,13 @@ class View {
                     $this->error->displayError($notaccount, 0);
                 }
 
+            // Exit if the user account is dead
+            if ($this->user->getLevel() == 'deleted')
+            {
+                $deleted = i18n('This account has been deleted.');
+                $this->error->displayError($deleted, 0);
+            }
+
             $this->method = 'edit';
         }
         elseif (!$this->ct_session->isLogged())

@@ -54,7 +54,7 @@ class ProjectsMenu {
 
             require(CT_BASEDIR.'/inc/data/categories.php');
 
-            asort ($categories);
+            asort($categories);
             foreach ($categories as $key => $value)
             {
                 $catarray = explode('-', $key);
@@ -85,7 +85,17 @@ class ProjectsMenu {
             $this->pagemenu .='</ul>
               </li>
 
-              <li><a href="projects/browse/map#license">'.i18n('License').'</a></li>
+              <li><a href="projects/browse/map#license"><span style="float: right;">»</span>'.i18n('License').'</a>
+                <ul class="subsubmenu">';
+
+            require(CT_BASEDIR.'/inc/data/licenses.php');
+
+            asort($licenses);
+            foreach ($licenses as $key => $value)
+                $this->pagemenu .= '<li><a href="projects/browse/license/'.$key.'">'.$value.'</a></li>';
+
+            $this->pagemenu .='</ul>
+              </li>
 
               <li><a href="projects/browse/map#language">'.i18n('Language').'</a></li>
 

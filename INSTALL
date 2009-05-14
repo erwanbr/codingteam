@@ -125,7 +125,7 @@ Here a little explanations of the possibles values:
   errors->catch_fatal:     1 to catch even PHP fatal errors
   errors->show_notice:     1 to show PHP E_NOTICE errors
   errors->log_errors:      1 to log all errors in a file
-  errors->log_level:       0, 1, 2 or 3
+  errors->log_level:       -1, 0, 1, 2 or 3
 
 Remarks:
  - You really should disable errors->show_debug in a production environement
@@ -158,6 +158,7 @@ minimal configuration for CodingTeam:
   ('global', 'slogan', 'Create. Participate. Evolve. Free Software.', 'The slogan of your forge.'),
   ('global', 'show-exectime', 'false', 'true or false if you want to hide execution time.'),
   ('global', 'show-informationbox', 'true', 'true or false if you want to hide the search bar.'),
+  ('global', 'force-login', 'false', 'true or false if you want to make your forge public.'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),

@@ -22,7 +22,7 @@ class head_member {
         $this->ct_session = $ct_session;
         $this->ct_db = $ct_db;
         $this->page = $page;
-        
+
         $this->config = getClass('config', $this->ct_db);
     }
 

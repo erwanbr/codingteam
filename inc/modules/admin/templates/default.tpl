@@ -39,6 +39,8 @@
       <p style="float: left;">
         <input type="hidden" name="action" value="clean-xhtml" />
         <input type="submit" value="<?=i18n('Clear XHTML cache');?>" />
+        <br />
+        <?=$nb_xhtml;?>
       </p>
     </form>
 
@@ -46,6 +48,8 @@
       <p style="padding-left: 20px;float: left;">
         <input type="hidden" name="action" value="clean-rss" />
         <input type="submit" value="<?=i18n('Clear RSS cache');?>" />
+        <br />
+        <?=$nb_rss;?>
       </p>
     </form>
 
@@ -53,5 +57,7 @@
       <p style="padding-left: 20px;float: left;">
         <input type="hidden" name="action" value="clean-atom" />
         <input type="submit" value="<?=i18n('Clear ATOM cache');?>" />
+        <br />
+        <?=$nb_atom;?>
       </p>
     </form>

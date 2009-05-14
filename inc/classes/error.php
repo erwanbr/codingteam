@@ -66,8 +66,10 @@ class ErrorHandler
      *   The error message.
      * @param $status
      *   The error status (int). Different levels are:
+     *    - -1: Unlogged user, in login.tpl
+     *         (only if the forge is not public, force login)
      *    - 0: Banal, in warning.tpl
-     *         (eg. 404, 403, non-existing resource…)
+     *         (eg. 404, 403, 401, non-existing resource…)
      *    - 1: Important,in error.tpl
      *         (eg. database request error…)
      *    - 2: Critical, in error.tpl
@@ -142,6 +144,12 @@ class ErrorHandler
             $errinfos = ' (file: '.$error[2].'@'.$error[3].')';
             $errdesc = $error[1];
         }
+        elseif ($status == -1)
+        {
+            $errmsg = 'E_CODINGTEAM';
+            $errinfos = '';
+            $errdesc = $error[0];
+        }
         else
         {
             $errmsg = 'E_CODINGTEAM';
@@ -165,7 +173,9 @@ class ErrorHandler
             Header('HTTP/1.0 '.$http);
 
         // Error status
-        if ($status == 0)
+        if ($status == -1)
+            $errstat = i18n('Unlogged user');
+        elseif ($status == 0)
             $erstat = i18n('Banal');
         elseif ($status == 1)
             $erstat = i18n('Important');
@@ -291,7 +301,7 @@ class ErrorHandler
 
         /* Load the template
          *
-         * Load warning.tpl or error.tpl and fill it.
+         * Load login.tpl, warning.tpl or error.tpl and fill it.
          */
         if ($status == 0)
         {
@@ -325,6 +335,23 @@ class ErrorHandler
 
             $temp['text-search'] = i18n('If you were trying to find something'.
                                 ' on the forge, you should try to search it.');
+        }
+        elseif ($status == -1)
+        {
+            $html = file_get_contents(CT_BASEDIR.'/inc/templates/login.tpl');
+
+            require(CT_BASEDIR.'/inc/modules/head_member/head_member.php');
+            $hmember = new head_member($error[1], $error[2], array('index'));
+            $hmember->treatForms();
+
+            $temp['header-login'] = $error[0];
+            ob_start();
+            $hmember->getPageContent();
+            $temp['form'] = ob_get_clean();
+
+            $temp['error'] = $errstat;
+            $temp['title'] = i18n('Access denied');
+            $temp['header'] = i18n('This forge is not public!');
         }
         else
         {

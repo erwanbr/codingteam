@@ -75,6 +75,19 @@ class View {
         $construct['server'] = str_replace('address', 'em',
                                            $_SERVER['SERVER_SIGNATURE']);
 
+        $files_xhtml = count(glob(CT_BASEDIR.'/public/cache/xhtml/*'));
+        $files_rss = count(glob(CT_BASEDIR.'/public/cache/rss/*'));
+        $files_atom = count(glob(CT_BASEDIR.'/public/cache/atom/*'));
+
+        $construct['nb_xhtml'] = i18n('<strong>%(f)d</strong> files',
+                                      array('f' => $files_xhtml));
+
+        $construct['nb_rss'] = i18n('<strong>%(f)d</strong> files',
+                                    array('f' => $files_rss));
+
+        $construct['nb_atom'] = i18n('<strong>%(f)d</strong> files',
+                                     array('f' => $files_atom));
+
         return $construct;
     }
 }
