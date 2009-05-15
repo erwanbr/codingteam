@@ -23,14 +23,19 @@ class head_search {
         $this->ct_db = $ct_db;
         $this->page = $page;
 
-        $this->in_array = array('projects' => i18n('Projects'),
-                                'projects-bugs' => i18n('Bugs'),
-                                'projects-doc' => i18n('Documentation'),
-                                'projects-forum' => i18n('Forum'),
-                                'projects-news' => i18n('News'),
-                                'notepad' => i18n('Notepad'),
-                                'users' => i18n('Users')
-                                );
+        if ($this->page[1] == 'project' && isset($this->page[2]))
+            $this->in_array = array('projects-bugs' => i18n('Bugs'),
+                                    'projects-doc' => i18n('Documentation'),
+                                    'projects-forum' => i18n('Forum'),
+                                    'projects-news' => i18n('News'));
+        else
+            $this->in_array = array('projects' => i18n('Projects'),
+                                    'projects-bugs' => i18n('Bugs'),
+                                    'projects-doc' => i18n('Documentation'),
+                                    'projects-forum' => i18n('Forum'),
+                                    'projects-news' => i18n('News'),
+                                    'notepad' => i18n('Notepad'),
+                                    'users' => i18n('Users'));
     }
 
     function treatForms()
@@ -44,8 +49,18 @@ class head_search {
           <p style="float: left;padding-right: 3px;">';
 
         if ($this->page[1] == 'project' && isset($this->page[2]))
+        {
             echo '<input type="hidden" name="project" value="'.
                  htmlspecialchars($this->page[2]).'" />';
+
+            $prj = getClass('projects.projects', $this->ct_db);
+            $prj->load($this->page[2], 'dbname');
+            $prjname = htmlspecialchars($prj->getName());
+            $text = i18n('Search in %(project)s',
+                         array('project' => $prjname));
+        }
+        else
+            $text = i18n('Search');
 
         echo '<input type="text" size="15" maxlength="255" name="keyword" '.
              'style="width: 200px;" />
@@ -56,14 +71,15 @@ class head_search {
             echo '<option value="'.$key.'">';
 
             $explode = explode('-', $key);
-            if (isset($explode[1]))
+            if (isset($explode[1]) &&
+                !($this->page[1] == 'project' && isset($this->page[2])))
                 echo '&nbsp;&nbsp;';
 
             echo $value.'</option>';
         }
 
         echo '</select>
-            <input class="submit" type="submit" value="'.i18n('Search').'" />
+            <input class="submit" type="submit" value="'.$text.'" />
           </p>
         </form>';
     }
