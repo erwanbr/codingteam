@@ -35,7 +35,7 @@ class DrawSVGChart {
         $this->has_errors = FALSE;
 
         // One or two data arrays
-        if (is_array($datas[0]))
+        if (isset($datas[0]) && is_array($datas[0]))
         {
             $datas_number = count($datas[0]);
 
@@ -204,7 +204,7 @@ class DrawSVGChart {
 
     function drawChart($scale, $width)
     {
-        if (is_array($this->datas[0]))
+        if (isset($this->datas[0]) && is_array($this->datas[0]))
         {
             $foreached_datas = $this->datas[0];
             $onlykeys_datas = array_keys($this->datas[0]);
