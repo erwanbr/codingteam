@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -61,7 +59,8 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'add')
         {
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     $title = i18n('Add -');
                 else
                     $this->error->displayError(i18n('You are not an admin of this project.'), 0);
@@ -134,14 +133,11 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('%(title)s News - %(name)s',
-                                                      array('title' => $title,
-                                                            'name' => $this->name
-                                                     )),
-                                'feed'         => 'project/'.$this->dbname.'/news',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('%(title)s News - %(name)s',
+                                                array('title' => $title,
+                                                      'name'  => $this->name)),
+                                'feed'  => 'project/'.$this->dbname.'/news',
+                                'javascript' => 'public/textview-func.js');
     }
 
     function showFeed()
@@ -231,12 +227,13 @@ class View {
                             $replace = array('e', 'a', 'i', 'u', 'o', 'c', '_', '');
                             $link = strtolower(preg_replace($search, $replace, mb_strtoupper($this->form_title)));
 
-                            $lastid = $this->project_news->addNews($this->id, array('link' => $link,
-                                                                                    'title' => $this->form_title,
-                                                                                    'text' => $this->form_text,
-                                                                                    'allow_nl2br' => $this->form_allow_nl2br,
-                                                                                    'authorid' => $_SESSION['id'],
-                                                                                    'datetime' => date('Y-m-d H:i:s')));
+                            $lastid = $this->project_news->addNews($this->id,
+                                array('link' => $link,
+                                      'title' => $this->form_title,
+                                      'text' => $this->form_text,
+                                      'allow_nl2br' => $this->form_allow_nl2br,
+                                      'authorid' => $_SESSION['id'],
+                                      'datetime' => date('Y-m-d H:i:s')));
                         }
 
                         deleteCacheVersion('/index');
@@ -253,42 +250,28 @@ class View {
         }
     }
 
-    function showPage()
+    function constructView()
     {
-        $this->maincontent .= '<h1>'.i18n('News').'</h1>';
+        $construct = array();
 
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            {
-                $this->maincontent .= '<a href="project/'.$this->dbname.'/news/add">'.i18n('Add a new post').'</a>';
-
-                if (!empty($this->page[4]) && $this->page[4] == 'add' || $this->page[4] == 'edit')
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (!empty($this->page[4]) && ($this->page[4] == 'add' ||
+                    $this->page[4] == 'edit'))
                 {
-                    require_once(CT_BASEDIR.'/inc/classes/textview.php');    
-                    $textview = new TextView();
+                    $construct['__tpl__'] = 'news-add.tpl';
 
+                    $construct['action'] = $this->page[4];
                     if ($this->page[4] == 'edit')
-                        $this->maincontent .= '<h2>'.i18n('Edit this post').'</h2>';
-                    else
-                        $this->maincontent .= '<h2>'.i18n('Add a new post').'</h2>';
+                        $construct['edit_id'] = $this->news_id.'-'.$this->news_link;
 
-                    $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form"><p>';
-
-                    if ($this->page[4] == 'edit')
-                        $this->maincontent .= '<input type="hidden" name="edit" value="'.$this->news_id.'-'.$this->news_link.'" />';
-
-                    $this->maincontent .= '
-                    <strong>'.i18n('Post title:').'</strong><br />
-                    <input type="text" style="width:200px;" maxlength="255" name="title" value="';
                     if (!empty($this->form_title))
-                        $this->maincontent .= htmlspecialchars($this->form_title);
+                        $construct['title'] = htmlspecialchars($this->form_title);
                     elseif (!empty($this->news_title))
-                        $this->maincontent .= $this->news_title;
+                        $construct['title'] = $this->news_title;
                     else
-                        $this->maincontent .= '';
-
-                    $this->maincontent .= '" /><br /><br />
-                    <strong>'.i18n('Content:').'</strong><br />';
+                        $construct['title'] = '';
 
                     if (!empty($this->form_text))
                         $value = htmlspecialchars($this->form_text);
@@ -304,30 +287,23 @@ class View {
                     else
                         $check = TRUE;
 
-                    $this->maincontent .= $textview->loadView($value, $check).
-                    '<br /><br />
-                    <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="'.i18n('Set up').'" />
-                    </p>
-                    </form>';
-                    
-                    if ($this->page[4] == 'edit')
-                        $this->maincontent .= '<div class="adminbox">
-                        '.i18n('If you really want to delete this post, click on the button below.').'
-                        <form action="'.getURLbyTags($this->page).'" method="post">
-                          <p style="padding:0;margin:0;">
-                            <input type="hidden" name="delete-post" value="valid" />
-                            <input type="submit" value="'.i18n('Delete this post').'"
-                            onclick="javascript: return confirm(\''.i18n('Do you really want to delete this post?').'\');" />
-                          </p>
-                        </form>
-                        </div>';
+                    require_once(CT_BASEDIR.'/inc/classes/textview.php');    
+                    $textview = new TextView();
+                    $construct['textview'] = $textview->loadView($value, $check);
                 }
-            }
 
-        if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
+
+        if (!empty($this->page[4]) && $this->page[4] == 'show' &&
+            !empty($this->page[5]))
         {
-            $this->maincontent .= '<div class="project-news-sum"><h2>'.$this->news_title.'</h2>
-            <div class="content">';
+            $construct['__tpl__'] = 'news-show.tpl';
+
+            $construct['_dbname'] = $this->dbname;
+            $construct['admlink'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['admlink'] = $this->dbname;
 
             require_once(CT_BASEDIR.'/inc/classes/textview.php');    
             $textview = new Textview();
@@ -335,28 +311,44 @@ class View {
             $user = getUser($this->news_authorid, $this->ct_db);
             $nick = htmlspecialchars($user->getNickname());
 
-            $this->maincontent .= $textview->prepare($this->news_text, $this->allow_nl2br).'<p class="infos">';
+            $txt = $textview->prepare($this->news_text, $this->allow_nl2br);
 
-            $this->maincontent .= i18n('Published by %(author)s, on %(date)s.',
-                                       array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
-                                             'date' => i18nDate($this->news_datetime, $this->lang)
-                                      ));
+            $infos = i18n('Published by %(author)s, on %(date)s.',
+                          array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
+                                'date' => i18nDate($this->news_datetime, $this->lang)));
+
+            $construct['more'] = '';
 
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= ' <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit this post').'</a>';
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['more'] = ' <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit this post').'</a>';
 
-            $this->maincontent .= '</p></div></div>';
+            $construct['link']  = 'project/'.$this->dbname.'/news/show/'.$this->news_id.'-'.$this->news_link;
+            $construct['title'] = htmlspecialchars($this->news_title);
+            $construct['text']  = $txt;
+            $construct['infos'] = $infos;
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
-            $this->maincontent .= '<div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/news">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/news">'.i18n('Atom').'</a>'
-                  )).'</div>';
+            $construct['__tpl__'] = 'news-list.tpl';
 
-            if (is_numeric($this->page[4]))
+            $construct['_dbname'] = $this->dbname;
+            $construct['admlink'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['admlink'] = $this->dbname;
+
+            // Feed
+            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+             array('rss' => '<a href="rss/projects/'.$this->dbname.'/news">'.
+                            i18n('RSS').'</a>',
+                   'atom' => '<a href="atom/projects/'.$this->dbname.'/news">'.
+                             i18n('Atom').'</a>'));
+
+            // Pagination
+            if (isset($this->page[4]) && is_numeric($this->page[4]))
                 $page = $this->page[4] - 1;
             else
                 $page = FALSE;
@@ -370,44 +362,46 @@ class View {
             else
                 $start = $page * $max;
 
-            $news_list = $this->project_news->getNews($this->id, 'LIMIT '.$start.','.$max);
+            $news_list = $this->project_news->getNews($this->id,
+                                                      'LIMIT '.$start.','.$max);
+
+            $construct['news'] = array();
 
             for ($i=0; $i<count($news_list[1]); $i++)
             {
-                $this->maincontent .= '<div class="project-news-sum">
-                <h2><a href="project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'].'">'.htmlspecialchars($news_list[1][$i]['title']).'</a></h2>';
-
                 require_once(CT_BASEDIR.'/inc/classes/textview.php');    
                 $textview = new Textview();
 
                 $user = getUser($news_list[1][$i]['authorid'], $this->ct_db);
                 $nick = htmlspecialchars($user->getNickname());
 
-                $this->maincontent .= '<div class="content">'.
-                $textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']).'
-                <p class="infos">'.
-                i18n('Published by %(author)s, on %(date)s.', array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
-                                                                    'date' => i18nDate($news_list[1][$i]['datetime'], $this->lang))).'
-                </p></div></div>';
+                $txt = $textview->prepare($news_list[1][$i]['text'], $news_list[1][$i]['allow_nl2br']);
+
+                $infos = i18n('Published by %(author)s, on %(date)s.',
+                              array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
+                                    'date' => i18nDate($news_list[1][$i]['datetime'], $this->lang)));
+
+                array_push($construct['news'],
+                           array('link'  => 'project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'],
+                                 'title' => htmlspecialchars($news_list[1][$i]['title']),
+                                 'text'  => $txt,
+                                 'infos' => $infos));
             }
 
-            $this->maincontent .= '<table style="width: 100%;"><tfoot>
-            <tr>
-            <td style="width: 80%;">';
             $i = 0;
-
+            $pages = '';
             if($news_list[0] > $max)
             {
                 while($i < ($news_list[0] / $max))
                 {
                     if($i != $page)
                     {
-                        $this->maincontent .= '&nbsp;<a href="project/'.$this->dbname.'/news/'.($i + 1);
-                        $this->maincontent .= '">'.($i + 1).'</a>';
+                        $pages .= '&nbsp;<a href="project/'.$this->dbname.'/news/'.($i + 1);
+                        $pages .= '">'.($i + 1).'</a>';
                     }
                     else
                     {
-                        $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                        $pages .= '&nbsp;<b>'.($i + 1).'</b>';
                     }
 
                     $i++;
@@ -423,19 +417,17 @@ class View {
                 $write = $start;
             else
                 $write = ($start + 1);
-            
-            $this->maincontent .= '</td>
-            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
-                                                  array('start' => $write,
-                                                        'max' => $total,
-                                                        'total' => $news_list[0]
-                                                 )).'</td>
-            </tr>
-            </tfoot>
-            </table>';
+
+            $infos = i18n('%(start)d → %(max)d of %(total)d',
+                          array('start' => $write,
+                                'max' => $total,
+                                'total' => $news_list[0]));
+
+            $construct['pagination'] = array('pages' => $pages,
+                                             'infos' => $infos);
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

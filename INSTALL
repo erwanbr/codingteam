@@ -188,12 +188,12 @@ There are 2 files to edit in inc/libs/muckl, start by rename them:
 
   $ mv config.js-example config.js && mv .htaccess-example .htaccess
 
-In config.js, you should set XMPPDOMAIN and MUCSERVER (at lines 52-53).
+In config.js, you should set XMPPDOMAIN and MUCSERVER (at lines 51-52).
 XMPPDOMAIN is the equivalent of `jabber.server` and MUCSERVER of `jabber.muc`
 (see above).
 
 In .htaccess, you should edit the URL to your Jabber server at line 7.
-Note that HTTP polling needs some configuration on the server-side.
+Note that HTTP polling/binding needs some configuration on the server-side.
 
 Additionaly, you need to enable 3 Apache modules:
  - proxy

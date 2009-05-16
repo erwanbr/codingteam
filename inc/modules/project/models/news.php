@@ -14,6 +14,12 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the News class for projects.
+ */
+
+
 class News {
     private $ct_db;
 
@@ -23,38 +29,88 @@ class News {
         $this->loaded = FALSE;
     }
 
+
+    /**
+     * Get global last news
+     *
+     * Get latest news for all projects.
+     * @return
+     *   The 4 latest news posted on the forge.
+     */
     function getGlobalLastNews()
     {
-        return $this->ct_db->select('projects_news', FALSE, 'id, projectid, link, title, authorid, datetime', 'ORDER BY id DESC LIMIT 4');
+        return $this->ct_db->select('projects_news', FALSE,
+                                    'id, projectid, link, title, authorid, '.
+                                    'datetime', 'ORDER BY id DESC LIMIT 4');
     }
 
+
+    /**
+     * Add a news
+     *
+     * Post a news into a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $array
+     *   An array describing the news.
+     * @return
+     *   The PDO output.
+     */
     function addNews($projectid, $array)
     {
-        return $this->ct_db->insert('projects_news', array('projectid' => $projectid,
-                                                           'link' => $array['link'],
-                                                           'title' => $array['title'],
-                                                           'text' => $array['text'],
-                                                           'allow_nl2br' => $array['allow_nl2br'],
-                                                           'authorid' => $array['authorid'],
-                                                           'datetime' => $array['datetime']
-                                                          ));
+        return $this->ct_db->insert('projects_news',
+                array('projectid' => $projectid,
+                      'link' => $array['link'],
+                      'title' => $array['title'],
+                      'text' => $array['text'],
+                      'allow_nl2br' => $array['allow_nl2br'],
+                      'authorid' => $array['authorid'],
+                      'datetime' => $array['datetime']));
     }
 
+
+    /**
+     * Get news
+     *
+     * Get news for a project and according a limit.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $limit
+     *   A numerical limit for news.
+     * @return
+     *   An array for the pagination.
+     */
     function getNews($projectid, $limit)
     {
-        $req0 = $this->ct_db->select('projects_news', array('projectid' => $projectid), 'id');
-        $req1 = $this->ct_db->select('projects_news', array('projectid' => $projectid), '*', 'ORDER BY ABS(id) DESC '.$limit);
+        $req0 = $this->ct_db->select('projects_news',
+                                     array('projectid' => $projectid), 'id');
+
+        $req1 = $this->ct_db->select('projects_news',
+                                     array('projectid' => $projectid), '*',
+                                     'ORDER BY ABS(id) DESC '.$limit);
 
         return array(count($req0), $req1);
     }
 
+
+    /**
+     * Load
+     *
+     * Load a news.
+     * @param $array
+     *   An array: [0] is the id and [1] is the link.
+     * @return
+     *   TRUE if loaded.
+     */
     function load($array)
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->ct_db->select('projects_news', array('id' => $array[0], 'link' => $array[1]), '*', 'LIMIT 1');
+            $req = $this->ct_db->select('projects_news',
+                               array('id' => $array[0], 'link' => $array[1]),
+                               '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -84,7 +140,8 @@ class News {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->ct_db->update('projects_news', array($field => $value), array('id' => $this->id));
+            $this->ct_db->update('projects_news', array($field => $value),
+                                                  array('id' => $this->id));
     }
 
     function getId()

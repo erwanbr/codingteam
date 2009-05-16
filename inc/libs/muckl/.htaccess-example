@@ -4,4 +4,4 @@ AddDefaultCharset UTF-8
 Options +MultiViews
 
 RewriteEngine On
-RewriteRule http-poll/ http://www.example.com/http-poll/ [P]
+RewriteRule http-bind/ http://www.example.com/http-bind/ [P]

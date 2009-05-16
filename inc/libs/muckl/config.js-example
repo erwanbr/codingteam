@@ -28,7 +28,7 @@
  * Either 'polling' for HTTP Polling
  * Or     'binding' for HTTP Binding
  */
-var BACKENDTYPE = 'polling';
+var BACKENDTYPE = 'binding';
 
 /* HTTPBASE - base URI to contact HTTP Polling service
  * 
@@ -41,7 +41,7 @@ var BACKENDTYPE = 'polling';
  */
 
 //var HTTPBASE = "/tomcat/JHB/";
-var HTTPBASE = "http-poll/";
+var HTTPBASE = "http-bind/";
 
 /* Login Data - the user to login
  * 
