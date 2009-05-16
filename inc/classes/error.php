@@ -327,7 +327,13 @@ class ErrorHandler
 
             $str = '';
             foreach ($in_array as $key => $value)
+            {
+            $explode = explode('-', $key);
+            if (isset($explode[1]))
+                $value = '&nbsp;&nbsp;'.$value;
+
                 $str .= '<option value="'.$key.'">'.$value.'</option>';
+            }
 
             $temp['header-search'] = i18n('Search');
             $temp['select-search'] = $str;

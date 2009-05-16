@@ -482,6 +482,10 @@ class View {
                 }
             }
 
+            sort($added);
+            sort($deleted);
+            sort($modified);
+
             $construct['sum'] = array($added, $deleted, $modified);
             $construct['nb'] = count($deleted) + count($added) + count($modified);
 
@@ -525,6 +529,8 @@ class View {
                     $_t[$key] = $str;
                 }
                 $construct['tags'][$item] = $_t;
+
+                $show_other_lines = TRUE;
 
                 $return = '';
                 if (count($diff) > 0)
@@ -601,16 +607,25 @@ class View {
                                     break;
     
                                 default:
-                                    $line = htmlspecialchars($line);
-                                    $return .=  '<tr>
-                                    <td>'.$LNum_old.'</td>
-                                        <td>'.$LNum_new.'</td>
-                                    <td>
-                                      <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
-                                    </td>';
-                                    $LNum_old++;
-                                    $LNum_new++;
-                                    $return .=  '</tr>';
+                                    // Don't show property changes
+                                    $file = mb_substr($item, 1);
+                                    $str = 'Property changes on: '.$file;
+                                    if ($line == $str)
+                                        $show_other_lines = FALSE;
+
+                                    if ($show_other_lines)
+                                    {
+                                        $line = htmlspecialchars($line);
+                                        $return .=  '<tr>
+                                        <td>'.$LNum_old.'</td>
+                                            <td>'.$LNum_new.'</td>
+                                        <td>
+                                          <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
+                                        </td>';
+                                        $LNum_old++;
+                                        $LNum_new++;
+                                        $return .=  '</tr>';
+                                   }
                             }
                         }
 
