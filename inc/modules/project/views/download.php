@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -208,7 +206,7 @@ class View {
                         break;
             
                     case 'upload':
-                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/';
+                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/';
                         $tmp_file = $_FILES['file_upload']['tmp_name'];
 
                         if(!is_uploaded_file($tmp_file))
@@ -336,25 +334,25 @@ class View {
             }
     }
 
-    function showPage()
+    function constructView()
     {
         $versions = $this->project_versions->getVersions($this->id);
-        $available_status = array('planned' => i18n('Planned'),
+        $available_status = array('planned'     => i18n('Planned'),
                                   'development' => i18n('Development'),
-                                  'testing' => i18n('Testing'),
-                                  'alpha' => i18n('Alpha'),
-                                  'beta' => i18n('Beta'),
-                                  'stable' => i18n('Stable'),
-                                  'abandonned' => i18n('Abandonned')
-                                 );
+                                  'testing'     => i18n('Testing'),
+                                  'alpha'       => i18n('Alpha'),
+                                  'beta'        => i18n('Beta'),
+                                  'stable'      => i18n('Stable'),
+                                  'abandonned'  => i18n('Abandonned'));
 
-        if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' &&
+            !empty($this->page[5]))
         {
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
-                    $this->maincontent .= '<h1>'.i18n('Download administration').'</h1>';
-                        
+                    //Downloads: edit
                     $down = $this->project_downloads->load($this->page[5]);
                     if (!$down)
                         $this->error->displayError(i18n('Download not found.'), 0);
@@ -368,55 +366,23 @@ class View {
                     $version = htmlspecialchars($this->project_downloads->getVersion());
                     $file = htmlspecialchars($this->project_downloads->getFile());
 
-                    if (is_string($this->form_error))
-                        $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
+                    $construct['__tpl__'] = 'download-edit.tpl';
 
-                    if (is_string($this->form_info))
-                        $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
-                    else
+                    $construct['form_error'] = $this->form_error;
+                    $construct['form_info'] = $this->form_info;
+
+                    $construct['name'] = $name;
+                    $construct['text'] = $text;
+                    $construct['id'] = htmlspecialchars($this->page[5]);
+                    $construct['version'] = $version;
+
+                    $construct['versions'] = array();
+                    foreach ($versions as $version)
                     {
-                        $this->maincontent .= '<div class="adminbox"><h3>'.i18n('Edit %(name)s', array('name' => $name)).'</h3>
-                        <form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                        <p style="position: absolute;">
-                        <input type="hidden" name="edit" value="TRUE" />
-                        <strong>'.i18n('Download name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" value="'.$name.'" /><br />
-                        <strong>'.i18n('Small description of the download: ').'</strong><br />&nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" value="'.$text.'" /><br />
-                        <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
+                        $key = $version['version'];
+                        $value = $version['version'].' ('.$available_status[$version['status']].')';
 
-                        $i = 0;
-                        while($i < count($versions))
-                        {
-                            $this->maincontent .= '<option value="'.$versions[$i]['version'].'"';
-
-                            if ($versions[$i]['version'] == $version)
-                                $this->maincontent .= ' selected="selected"';
-
-                            $this->maincontent .= '>'.$versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')</option>';
-                            $i ++;
-                        }
-                
-                        $this->maincontent .= '</select></p>
-                        <p style="position: relative;margin-left: 250px;">
-                        <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                        <label><input type="radio" name="file" value="nochange" checked="checked" /><strong>&nbsp;'.("Don't change").'</strong></label><br />
-                        <label><input type="radio" name="file" value="upload" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
-                        <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />
-                        <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                        </span><br />
-                        <input style="width: 200px;" class="submit" type="submit" value="'.i18n('Edit this file').'" /></p></form></div>
-                            
-                        <div class="adminbox"><h3>'.i18n('Delete %(name)s', array('name' => $name)).'</h3>
-                        '.i18n('You can delete this download but you will loose downloads number and uploaded files!').'
-                          <form action="'.getURLbyTags($this->page).'" method="post">
-                            <p>
-                              <input type="hidden" name="downid" value="'.$this->page[5].'" />
-
-                              <input type="submit" name="delete" value="'.i18n('Delete').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this donwload?').'\');" />
-                            </p>
-                          </form>
-                        </div>';
+                        $construct['versions'][$key] = $value;
                     }
                 }
                 else
@@ -426,165 +392,168 @@ class View {
         }
         elseif (!empty($this->page[4]) && $this->project_versions->versionExist($this->id, $this->page[4]))
         {
+            // Downloads: version
             $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $this->page[4]);
-                    
-            $this->maincontent .= '<h1>'.i18n('Download').'</h1>
-            <a href="project/'.$this->dbname.'/download">'.i18n('← Return to the downloads page.').'</a>
-            <h2>'.$this->page[4].'</h2>
-            <table style="width: 100%;">
-            <thead><tr>
-            <th>'.i18n('Name').'</th>
-            <th style="width: 10%;">'.i18n('Size').'</th>
-            <th style="width: 10%;">'.i18n('Downloads').'</th>
-            </tr></thead>
-            <tbody>';
+            $construct['__tpl__'] = 'download-version.tpl';
+
+            $construct['is_project_admin'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['is_project_admin'] = TRUE;
+
+            $construct['_dbname'] = $this->dbname;
+            $construct['version'] = htmlspecialchars($this->page[4]);
 
             if(count($downloads) == 0)
-                $this->maincontent .= '<tr><td>'.i18n('No downloads found!').'</td></tr>';
+                $construct['has_downloads'] = FALSE;
             else
             {
-                for ($j=0; $j<count($downloads); $j++)
+                $construct['has_downloads'] = TRUE;
+                $construct['downloads'] = array();
+
+                foreach ($downloads as $down)
                 {
-                    $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
-        
+                    $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
+
                     if (file_exists(CT_BASEDIR.'/'.$file))
-                        $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($downloads[$j]['file']));
+                        $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($down['file']));
                     else
-                        $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
+                        $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
 
-                    if ($j & 1)
-                        $class = 'background_table_second';
+                    if (file_exists(CT_BASEDIR.'/'.$file))
+                        $size = format_size(filesize(CT_BASEDIR.'/'.$file));
                     else
-                        $class = 'background_table_first';
-    
-                    $this->maincontent .= '<tr>
-                    <td class="'.$class.'"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+                        $size = '-';
 
-                     if ($this->ct_session->isLogged())
-                         if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                             $this->maincontent .= '&nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/'.$this->dbname.'/download/edit/'.$downloads[$j]['id'].'">'.i18n('Edit').'</a>';
-
-                    $this->maincontent .= '<br />
-                    <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
-                    <td class="center '.$class.'">'.(
-                    (file_exists(CT_BASEDIR.'/'.$file)) ? format_size(filesize(CT_BASEDIR.'/'.$file)) : '-'
-                    ).'</td>
-                    <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
-                    </tr>';
+                    array_push($construct['downloads'],
+                        array('url'    => $url,
+                              'title'  => htmlspecialchars($down['name']),
+                              'id'     => $down['id'],
+                              'text'   => htmlspecialchars($down['text']),
+                              'number' => $down['downloads'],
+                              'size'   => $size));
                 }
             }
-
-            $this->maincontent .= '</tbody>
-            </table>';
         }
         else
         {
-            $this->maincontent .= '<h1>'.i18n('Download').'</h1>
+            // Downloads: home
+            $construct['__tpl__'] = 'download-default.tpl';
+            $construct['_dbname'] = $this->dbname;
 
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/download">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/download">'.i18n('Atom').'</a>')).'</div>';
-        
+            $construct['is_project_admin'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['is_project_admin'] = TRUE;
+
+            // Feed
+            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+             array('rss' => '<a href="rss/project/'.$this->dbname.'/download">'.
+                            i18n('RSS').'</a>',
+                   'atom' => '<a href="atom/project/'.$this->dbname.'/download">'.
+                             i18n('Atom').'</a>'));
+
             if (count($versions) >= 1)
             {
+                $construct['has_version'] = TRUE;
+                $construct['last_stable'] = FALSE;
+
                 $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
                 if ($laststable)
                 {
                     $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $laststable[0]['version']);
                     if(count($downloads) >= 1)
                     {
-                        $this->maincontent .= '<h2>'.i18n('Last stable : %(version)s', array('version' => htmlspecialchars($laststable[0]['version']).' ')).'</h2>
-                        <table style="margin-bottom: 20px;width: 100%;">
-                        <thead><tr>
-                        <th>'.i18n('Name').'</th>
-                        <th style="width: 10%;">'.i18n('Size').'</th>
-                        <th style="width: 10%;">'.i18n('Downloads').'</th>
-                        </tr></thead>
-                        <tbody>';
+                        $construct['last_stable'] = TRUE;
 
-                        for ($j=0; $j<count($downloads); $j++)
+                        $construct['last_stable_header'] = i18n('Last stable : %(version)s',
+                          array('version' => htmlspecialchars($laststable[0]['version'])));
+
+                        $construct['last_stable_downloads'] = array();
+                        foreach ($downloads as $down)
                         {
-                            $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$downloads[$j]['file'];
-        
+                            $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
+
                             if (file_exists(CT_BASEDIR.'/'.$file))
-                                $url = 'project/'.$this->dbname.'/download/file/'.htmlspecialchars($downloads[$j]['file']);
+                                $url = 'project/'.$this->dbname.'/download/file/'.htmlspecialchars($down['file']);
                             else
-                                $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($downloads[$j]['file']));
+                                $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
 
-                            if ($j & 1)
-                                $class = 'background_table_second';
+                            if (file_exists(CT_BASEDIR.'/'.$file))
+                                $size = format_size(filesize(CT_BASEDIR.'/'.$file));
                             else
-                                $class = 'background_table_first';
-    
-                            $this->maincontent .= '<tr>
-                            <td class="'.$class.'"><a href="'.$url.'"><strong>'.htmlspecialchars($downloads[$j]['name']).'</strong></a>';
+                                $size = '-';
 
-                            if ($this->ct_session->isLogged())
-                                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                                    $this->maincontent .= '&nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/'.$this->dbname.'/download/edit/'.$downloads[$j]['id'].'">'.i18n('Edit').'</a>';
-
-                            $this->maincontent .= '<br />
-                            <em>'.htmlspecialchars($downloads[$j]['text']).'</em></td>
-                            <td class="center '.$class.'">'.(
-                            (file_exists(CT_BASEDIR.'/'.$file)) ? format_size(filesize(CT_BASEDIR.'/'.$file)) : '-'
-                            ).'</td>
-                            <td class="center '.$class.'">'.$downloads[$j]['downloads'].'</td>
-                            </tr>';
+                            array_push($construct['last_stable_downloads'],
+                                       array('url'    => $url,
+                                             'title'  => htmlspecialchars($down['name']),
+                                             'id'     => $down['id'],
+                                             'text'   => htmlspecialchars($down['text']),
+                                             'number' => $down['downloads'],
+                                             'size'   => $size));
                         }
 
                         $this->maincontent .= '</tbody>
                         </table>';
                     }
                 }
-
             }
             else
-                $this->maincontent .= '<em>'.i18n('This project has no version. You could not download it!').'</em>';
+                $construct['has_version'] = FALSE;
         }
+
+        // Show all versions
+        $construct['all_versions'] = FALSE;
 
         if ($this->project_downloads->countFiles($this->id) >= 1)
         {
-            $this->maincontent .= '<h2>'.i18n('All downloadable versions').'</h2>
-            <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">';
-    
-            $colors = array('planned' => 'AFEEEE',
-                            'development' => 'E0FFFF',
-                            'testing' => 'FAEBD7',
-                            'alpha' => 'EEE9BF',
-                            'beta' => 'FFFACD',
-                            'stable' => 'C1FFC1',
-                            'abandonned' => 'EEE8AA'
-                           );
+            $construct['all_versions'] = TRUE;
+            $construct['all_versions_array'] = array();
 
-            $i = 0;
-            while($i < count($versions))
+            $colors = array('planned'     => 'AFEEEE',
+                            'development' => 'E0FFFF',
+                            'testing'     => 'FAEBD7',
+                            'alpha'       => 'EEE9BF',
+                            'beta'        => 'FFFACD',
+                            'stable'      => 'C1FFC1',
+                            'abandonned'  => 'EEE8AA');
+
+            $classed = $versions;
+            arsort($classed);
+            foreach ($classed as $ver)
             {
-                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $versions[$i]['version']);
+                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
             
                 if (count($downloads) >= 1)
                 {
-                    $bg = $colors[$versions[$i]['status']];
-                    $version = htmlspecialchars($versions[$i]['version']);
-            
-                    $this->maincontent .= '<tr>
-                    <td style="width: 2%;background: #'.$bg.';" class="border_bottom_dotted" title="'.$available_status[$versions[$i]['status']].'">&nbsp;</td>
-                    <td style="width: 78%;" class="border_bottom_dotted"><a href="project/'.$this->dbname.'/download/'.$version.'"><strong>'.$version.'</strong></a></td>
-                    <td style="width: 20%;" class="border_bottom_dotted">'.i18n('%(n)s file(s) released',
-                                                                                        array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $version).'</strong>')).'</td>
-                    </tr>';
-                }
+                    $bg = $colors[$ver['status']];
+                    $version = htmlspecialchars($ver['version']);
 
-                $i ++;
+                    array_push($construct['all_versions_array'],
+                               array('bg'      => $bg,
+                                     'status'  => $available_status[$ver['status']],
+                                     'version' => $ver['version'],
+                                     'infos'   => i18n('%(n)s file(s) released',
+                                                    array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $ver['version']).'</strong>'))));
+                }
             }
-            $this->maincontent .= '</table>';
         }
 
-        if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+        // Add a download
+        $construct['add_down'] = FALSE;
+        if ($this->ct_session->isLogged() && ((isset($this->page[4]) &&
+            $this->page[4] != 'edit') || !isset($this->page[4])))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
             {
                 if (count($versions) >= 1)
                 {
+                    $construct['add_down'] = TRUE;
+                    $construct['form_error'] = $this->form_error;
+                    $construct['form_info'] = $this->form_info;
+
                     if (is_string($this->form_error))
                         $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
@@ -592,35 +561,18 @@ class View {
                         $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
                     else
                     {
-                        $this->maincontent .= '<div class="adminbox"><h3>'.i18n('Add a file to download').'</h3>';
-
-                        $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" enctype="multipart/form-data">
-                        <p style="position: absolute;"><strong>'.i18n('Download name: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <strong>'.i18n('Small description of the download: ').'</strong><br />&nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <strong>'.i18n('Version: ').'<span style="color: red;">&nbsp;*</span></strong><br />&nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">';
-
+                        $construct['add_down_array'] = array();
                         $i = 0;
                         while($i < count($versions))
                         {
-                            $this->maincontent .= '<option value="'.$versions[$i]['version'].'">'.$versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')</option>';
+                            $construct['add_down_array'][$versions[$i]['version']] = $versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')';
                             $i ++;
                         }
-                
-                        $this->maincontent .= '</select></p>
-                        <p style="position: relative;margin-left: 250px;">
-                        <strong>'.i18n('File').'<span style="color: red;">&nbsp;*</span></strong>
-                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                        <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;'.('By upload:').'</strong></label><br />
-                        <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-                        <label><input type="radio" name="file" value="url" /><strong>&nbsp;'.('By URL:').'</strong></label><br />
-                        <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                        </span><br />
-                        <input style="width: 200px;" class="submit" type="submit" value="'.i18n('Add this file').'" /></p></form></div>';
                     }
                 }
             }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

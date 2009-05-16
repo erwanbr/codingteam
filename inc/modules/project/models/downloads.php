@@ -14,43 +14,106 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Downloads class for projects.
+ */
+
+
 class Downloads {
     private $ct_db;
 
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
+
+    /**
+     * Add download
+     *
+     * Add a download to a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $array
+     *   An array describing the download.
+     * @return
+     *   The PDO output.
+     */
     function addDownload($projectid, $array)
     {
-        return $this->ct_db->insert('projects_downloads', array('projectid' => $projectid,
-                                                                'name' => $array['filename'],
-                                                                'text' => $array['description'],
-                                                                'version' => $array['version'],
-                                                                'file' => $array['file'],
-                                                                'date' => date('Y-m-d H:i:s', time())
-                                                               ));
+        return $this->ct_db->insert('projects_downloads',
+                   array('projectid' => $projectid,
+                         'name' => $array['filename'],
+                         'text' => $array['description'],
+                         'version' => $array['version'],
+                         'file' => $array['file'],
+                         'date' => date('Y-m-d H:i:s', time())));
     }
 
+
+    /**
+     * Get latest downloads
+     *
+     * Get the 5 latest downloads for a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An array.
+     */
     function getLatestDownloads($projectid)
     {
-        return $this->ct_db->select('projects_downloads', array('projectid' => $projectid), 'name, version, text, date', 'ORDER BY id DESC LIMIT 5');
+        return $this->ct_db->select('projects_downloads',
+                                    array('projectid' => $projectid),
+                                    'name, version, text, date',
+                                    'ORDER BY id DESC LIMIT 5');
     }
 
+
+    /**
+     * Get downloads by version
+     *
+     * Get a list of all downloads available for a given version of a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $version
+     *   The version.
+     * @return
+     *   An array.
+     */
     function getDownloadsByVersion($projectid, $version)
     {
-        return $this->ct_db->select('projects_downloads', array('projectid' => $projectid, 'version' => $version), '*');
+        return $this->ct_db->select('projects_downloads',
+                                    array('projectid' => $projectid,
+                                          'version' => $version), '*');
     }
 
+
+    /**
+     * Download a file
+     *
+     * Update the download counter.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $file
+     *   The file that's downloaded.
+     * @return
+     *   A boolean.
+     */
     function downloadFile($projectid, $file)
     {
-        $req = $this->ct_db->select('projects_downloads', array('projectid' => $projectid, 'file' => $file), 'downloads');
+        $req = $this->ct_db->select('projects_downloads',
+                                    array('projectid' => $projectid,
+                                          'file' => $file), 'downloads');
 
         if (count($req) == 1)
         {
             $new = $req[0]['downloads'] + 1;
-            $this->ct_db->update('projects_downloads', array('downloads' => $new), array('projectid' => $projectid, 'file' => $file));
+            $this->ct_db->update('projects_downloads',
+                                 array('downloads' => $new),
+                                 array('projectid' => $projectid,
+                                       'file' => $file));
             
             return TRUE;
         }
@@ -58,6 +121,18 @@ class Downloads {
             return FALSE;
     }
 
+
+    /**
+     * Count files
+     *
+     * Return the number of files for a given project and a version.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $version (optional)
+     *   If not empty, just count files for this version.
+     * @return
+     *   The number of files.
+     */
     function countFiles($projectid, $version=FALSE)
     {
         if ($version)
@@ -70,13 +145,27 @@ class Downloads {
         return count($req);
     }
 
+
+    /**
+     * Load
+     *
+     * Load a download.
+     * @param $download_id
+     *   The download's identifier.
+     * @param $loadby (optional)
+     *   Default lod by identifier.
+     * @return
+     *   TRUE if this download exists.
+     */
     function load($download_id, $loadby='id')
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->ct_db->select('projects_downloads', array($loadby => $download_id), '*', 'LIMIT 1');
+            $req = $this->ct_db->select('projects_downloads',
+                                        array($loadby => $download_id),
+                                        '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -100,13 +189,15 @@ class Downloads {
     function deleteDownload()
     {
         if (isset($this->id))
-            $this->ct_db->delete('projects_downloads', array('id' => $this->id));
+            $this->ct_db->delete('projects_downloads',
+                                 array('id' => $this->id));
     }
 
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->ct_db->update('projects_downloads', array($field => $value), array('id' => $this->id));
+            $this->ct_db->update('projects_downloads', array($field => $value),
+                                 array('id' => $this->id));
     }
 
     function getId()

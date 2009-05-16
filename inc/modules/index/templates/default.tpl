@@ -33,7 +33,7 @@
       </ul>
     </div>
 
-    <div style="margin-top: 15px;width: 100%;">
+    <div style="margin-top: 15px;width: 100%;clear: both;">
       <h4><?=i18n('Projects categories');?></h4>
 
       <ul>
