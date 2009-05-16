@@ -46,6 +46,25 @@ class News {
 
 
     /**
+     * Get latest news
+     *
+     * Get all latest news for a given project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $limit (optional)
+     *   A limit (5 by default).
+     * @return
+     *   An array.
+     */
+    function getLatestNews($projectid, $limit=5)
+    {
+        return $this->ct_db->select('projects_news',
+                                    array('projectid' => $projectid), '*',
+                                    'ORDER BY id DESC LIMIT '.$limit);
+    }
+
+
+    /**
      * Add a news
      *
      * Post a news into a project.

@@ -17,12 +17,12 @@
 class Timeline {
     private $ct_db;
 
-    function __construct($db)
+    public function __construct($db)
     {
         $this->ct_db = $db;
     }
 
-    function getTimeline($projectid)
+    public function getTimeline($projectid)
     {
         $project = getClass('projects.projects', $this->ct_db);
         $projects = $project->load($projectid);
@@ -34,55 +34,34 @@ class Timeline {
 
         $timeline = array();
 
-        $feeds = array('atom/project/'.$dbname.'/download' => 'download',
-                       'atom/project/'.$dbname.'/bugs'     => 'bugs',
-                       'atom/project/'.$dbname.'/news'     => 'news',
-                       'atom/project/'.$dbname.'/doc'      => 'doc'
-                      );
-
-        if (is_dir(CT_BASEDIR.'/public/svn/'.$dbname))
-            $feeds['atom/project/'.$dbname.'/browse'] = 'browse';
-
-        // Fetch all feeds
-        foreach ($feeds as $feed => $type)
+        $feeds = array('download', 'bugs', 'news', 'doc');
+        foreach ($feeds as $feed)
         {
-            if ($file = simplexml_load_file(CT_BASEURL.$feed))
+            $contents = self::get_latest_content($feed, $projectid, $dbname);
+
+            foreach ($contents as $item)
             {
-                foreach ($file->entry as $item)
-                {
-                    $title = (string)$item->title;
-                    $date = date('Y-m-d H:i:s', strtotime($item->published));
-                    $link = (string)$item->link['href'];
-                    $author = (string)$item->author->name;
-                    $text = (string)$item->content;
+                $global_date = explode(' ', $item['time']);
+                // Array for date
+                if (!isset($timeline[$global_date[0]]))
+                    $timeline[$global_date[0]] = array($global_date[0]);
+                // Array for datas
+                if (!isset($timeline[$global_date[0]][1]))
+                    $timeline[$global_date[0]][1] = array();
 
-                    $global_date = explode(' ', $date);
-                    // Array for date
-                    if (!isset($timeline[$global_date[0]]))
-                        $timeline[$global_date[0]] = array($global_date[0]);
-                    // Array for datas
-                    if (!isset($timeline[$global_date[0]][1]))
-                         $timeline[$global_date[0]][1] = array();
+                // Add to the timeline
+                $timestamp = convertDate($item['time'], 'datetime', 'timestamp');
 
-                    if ($type == 'doc')
-                    {
-                        $title_ = explode(' - ', $title);
-                        $title = $title_[0];
-                    }
+                if (!isset($timeline[$global_date[0]][1][$timestamp]))
+                    $timeline[$global_date[0]][1][$timestamp] = array();
 
-                    $timestamp = convertDate($date, 'datetime', 'timestamp');
-
-                    if (!isset($timeline[$global_date[0]][1][$timestamp]))
-                        $timeline[$global_date[0]][1][$timestamp] = array();
-
-                    array_push($timeline[$global_date[0]][1][$timestamp], array('title'  => $title,
-                                                                                'time'   => $global_date[1],
-                                                                                'link'   => $link,
-                                                                                'author' => $author,
-                                                                                'text'   => map_str($text, 50),
-                                                                                'type'   => $type
-                                                                               ));
-                }
+                array_push($timeline[$global_date[0]][1][$timestamp],
+                           array('title'  => $item['title'],
+                                 'time'   => $global_date[1],
+                                 'link'   => $item['link'],
+                                 'author' => $item['author'],
+                                 'text'   => map_str($item['text'], 50),
+                                 'type'   => $item['type']));
             }
         }
 
@@ -169,16 +148,93 @@ class Timeline {
             if (!isset($timeline[$global_date[0]][1][$timestamp]))
                 $timeline[$global_date[0]][1][$timestamp] = array();
 
-            array_push($timeline[$global_date[0]][1][$timestamp], array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
-                                                                        'time'   => $global_date[1],
-                                                                        'link'   => CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
-                                                                        'author' => $author,
-                                                                        'text'   => map_str($editlist, 50),
-                                                                        'type'   => 'bugs'
-                                                                       ));
+            array_push($timeline[$global_date[0]][1][$timestamp],
+                       array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
+                             'time'   => $global_date[1],
+                             'link'   => CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
+                             'author' => $author,
+                             'text'   => map_str($editlist, 50),
+                             'type'   => 'bugs'));
         }
 
         return $timeline;
+    }
+
+    private function get_latest_content($type, $projectid, $dbname)
+    {
+        $return = array();
+
+        switch ($type)
+        {
+            case 'download':
+                $down = getClass('project.downloads', $this->ct_db);
+                $latest = $down->getLatestDownloads($projectid);
+
+                foreach ($latest as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/download/'.$item['version'];
+                    array_push($return, array('title'  => $item['name'],
+                                              'time'   => $item['date'],
+                                              'link'   => $link,
+                                              'author' => '',
+                                              'text'   => $item['text'],
+                                              'type'   => $type));
+                }
+                break;
+
+            case 'bugs':
+                $bugs = getClass('project.bugs', $this->ct_db);
+                $latest = $bugs->getLatestBugs($projectid, '');
+
+                foreach ($latest as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$item['id'];
+                    array_push($return, array('title'  => $item['name'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $item['authorid'],
+                                              'text'   => $item['text'],
+                                              'type'   => $type));
+                }
+                break;
+
+            case 'news':
+                $news = getClass('project.news', $this->ct_db);
+                $latest = $news->getLatestNews($projectid);
+
+                foreach ($latest as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/news/show/'.$item['id'].'-'.$item['link'];
+                    array_push($return, array('title'  => $item['title'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $item['authorid'],
+                                              'text'   => $item['text'],
+                                              'type'   => $type));
+                }
+                break;
+
+            case 'doc':
+                $doc = getClass('project.doc', $this->ct_db);
+                $latest = $doc->getLatest($projectid);
+
+                foreach ($latest as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/doc/'.$item['link'];
+                    array_push($return, array('title'  => $item['link'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $item['registered_id'],
+                                              'text'   => $item['text'],
+                                              'type'   => $type));
+                }
+                break;
+
+            default:
+                exit('Error.');
+        }
+
+        return $return;
     }
 }
 ?>
