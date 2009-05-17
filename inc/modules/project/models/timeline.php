@@ -22,7 +22,7 @@ class Timeline {
         $this->ct_db = $db;
     }
 
-    public function getTimeline($projectid)
+    public function getTimeline($projectid, $feeds, $date, $days)
     {
         $project = getClass('projects.projects', $this->ct_db);
         $projects = $project->load($projectid);
@@ -32,12 +32,11 @@ class Timeline {
         else
             exit('Error.');
 
+        $infos = array($date, $days);
         $timeline = array();
-
-        $feeds = array('download', 'bugs', 'news', 'doc');
         foreach ($feeds as $feed)
         {
-            $contents = self::get_latest_content($feed, $projectid, $dbname);
+            $contents = self::get_content($feed, $projectid, $dbname, $infos);
 
             foreach ($contents as $item)
             {
@@ -60,115 +59,25 @@ class Timeline {
                                  'time'   => $global_date[1],
                                  'link'   => $item['link'],
                                  'author' => $item['author'],
-                                 'text'   => map_str($item['text'], 50),
+                                 'text'   => map_str($item['text'], 100),
                                  'type'   => $item['type']));
             }
-        }
-
-        // Add bugs log to the timeline
-        $bugs = getClass('project.bugs', $this->ct_db);
-        $bugs_log = $bugs->timelineGetLog($projectid);
-
-        // Arrays
-        $type = array('bugreport' => i18n('Bug report'),
-                      'featurerequest' => i18n('Feature request')
-                     );
-        $status = array('unconfirmed' => i18n('Unconfirmed'),
-                        'confirmed' => i18n('Confirmed'),
-                        'working' => i18n('Working'),
-                        'needinformations' => i18n('Need informations'),
-                        'needcontributors' => i18n('Need contributors'),
-                        'needtests' => i18n('Need tests'),
-                        'resolved' => i18n('Resolved'),
-                        'rejected' => i18n('Rejected')
-                       );
-        $priority = array('blocker' => i18n('Blocker'),
-                          'critical' => i18n('Critical'),
-                          'major' => i18n('Major'),
-                          'normal' => i18n('Normal'),
-                          'minor' => i18n('Minor'),
-                          'trivial' => i18n('Trivial')
-                         );
-
-        foreach ($bugs_log as $bug)
-        {
-            $global_date = explode(' ', $bug['datetime']);
-            // Array for date
-            if (!isset($timeline[$global_date[0]]))
-                $timeline[$global_date[0]] = array($global_date[0]);
-            // Array for datas
-            if (!isset($timeline[$global_date[0]][1]))
-                $timeline[$global_date[0]][1] = array();
-
-            $user = getUser($bug['authorid'], $this->ct_db);
-            $author = htmlspecialchars($user->getNickname());
-
-            $editlist = '';
-            if ($bug['type'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('type changed to %(type)s',
-                                                                    array('type' => $type[$bug['type']]));
-
-            if ($bug['priority'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('priority changed to %(priority)s',
-                                                                    array('priority' => $priority[$bug['priority']]));
-
-            if ($bug['status'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('status changed to %(status)s',
-                                                                    array('status' => $status[$bug['status']]));
-
-            if ($bug['version'] != '!nochange!')
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('version changed to %(version)s',
-                                                                    array('version' => $bug['version']));
-
-            if ($bug['assignedid'] != 0)
-            {
-                $user = getUser($bug['assignedid'], $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
-
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('assign to %(nick)s', array('nick' => $nick));
-            }
-
-            if ($bug['attachement'] != 0)
-            {
-                $attach = $bugs->getAttachementById($bug['attachement']);
-
-                if (!empty($attach[0]['file']))
-                    $type = i18n('file');
-                else
-                    $type = i18n('paste');
-
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('attached a %(type)s', array('type' => $type));
-            }
-
-            if ($bug['answer'] != 0)
-                $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('added an answer');
-
-            $timestamp = convertDate($bug['datetime'], 'datetime', 'timestamp');
-
-            if (!isset($timeline[$global_date[0]][1][$timestamp]))
-                $timeline[$global_date[0]][1][$timestamp] = array();
-
-            array_push($timeline[$global_date[0]][1][$timestamp],
-                       array('title'  => i18n('Changes on #%(bugid)d', array('bugid' => $bug['bugid'])),
-                             'time'   => $global_date[1],
-                             'link'   => CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$bug['bugid'],
-                             'author' => $author,
-                             'text'   => map_str($editlist, 50),
-                             'type'   => 'bugs'));
         }
 
         return $timeline;
     }
 
-    private function get_latest_content($type, $projectid, $dbname)
+    private function get_content($type, $projectid, $dbname, $infos)
     {
         $return = array();
+
+        list($date, $days) = $infos;
 
         switch ($type)
         {
             case 'download':
                 $down = getClass('project.downloads', $this->ct_db);
-                $latest = $down->getLatestDownloads($projectid);
+                $latest = $down->getDownloadsByInterval($projectid, $date, $days);
 
                 foreach ($latest as $item)
                 {
@@ -176,7 +85,7 @@ class Timeline {
                     array_push($return, array('title'  => $item['name'],
                                               'time'   => $item['date'],
                                               'link'   => $link,
-                                              'author' => '',
+                                              'author' => $dbname,
                                               'text'   => $item['text'],
                                               'type'   => $type));
                 }
@@ -184,31 +93,118 @@ class Timeline {
 
             case 'bugs':
                 $bugs = getClass('project.bugs', $this->ct_db);
-                $latest = $bugs->getLatestBugs($projectid, '');
+                $latest = $bugs->getBugsByInterval($projectid, $date, $days);
 
                 foreach ($latest as $item)
                 {
+                    $user = getUser($item['authorid'], $this->ct_db);
+                    $user_name = $user->getNickname();
+
                     $link = CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$item['id'];
                     array_push($return, array('title'  => $item['name'],
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
-                                              'author' => $item['authorid'],
+                                              'author' => $user_name,
                                               'text'   => $item['text'],
                                               'type'   => $type));
                 }
                 break;
 
-            case 'news':
-                $news = getClass('project.news', $this->ct_db);
-                $latest = $news->getLatestNews($projectid);
+            case 'bugs-updates':
+                $bugs = getClass('project.bugs', $this->ct_db);
+                $latest = $bugs->getActivityByInterval($projectid, $date, $days);
+
+                $type = array('bugreport'      => i18n('Bug report'),
+                              'featurerequest' => i18n('Feature request'));
+
+                $status = array('unconfirmed'      => i18n('Unconfirmed'),
+                                'confirmed'        => i18n('Confirmed'),
+                                'working'          => i18n('Working'),
+                                'needinformations' => i18n('Need informations'),
+                                'needcontributors' => i18n('Need contributors'),
+                                'needtests'        => i18n('Need tests'),
+                                'resolved'         => i18n('Resolved'),
+                                'rejected'         => i18n('Rejected'));
+
+                $priority = array('blocker'  => i18n('Blocker'),
+                                  'critical' => i18n('Critical'),
+                                  'major'    => i18n('Major'),
+                                  'normal'   => i18n('Normal'),
+                                  'minor'    => i18n('Minor'),
+                                  'trivial'  => i18n('Trivial'));
 
                 foreach ($latest as $item)
                 {
+                    $user = getUser($item['authorid'], $this->ct_db);
+                    $user_name = $user->getNickname();
+
+
+                    $editlist = '';
+                    if ($item['type'] != '!nochange!')
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('type changed to %(type)s',
+                                                                            array('type' => $type[$item['type']]));
+
+                    if ($item['priority'] != '!nochange!')
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('priority changed to %(priority)s',
+                                                                            array('priority' => $priority[$item['priority']]));
+
+                    if ($item['status'] != '!nochange!')
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('status changed to %(status)s',
+                                                                            array('status' => $status[$item['status']]));
+
+                    if ($item['version'] != '!nochange!')
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('version changed to %(version)s',
+                                                                            array('version' => $item['version']));
+
+                    if ($item['assignedid'] != 0)
+                    {
+                        $user = getUser($item['assignedid'], $this->ct_db);
+                        $nick = htmlspecialchars($user->getNickname());
+
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('assign to %(nick)s', array('nick' => $nick));
+                    }
+
+                    if ($item['attachement'] != 0)
+                    {
+                        $attach = $bugs->getAttachementById($item['attachement']);
+
+                        if (!empty($attach[0]['file']))
+                            $type = i18n('file');
+                        else
+                            $type = i18n('paste');
+
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('attached a %(type)s', array('type' => $type));
+                    }
+
+                    if ($item['answer'] != 0)
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('added an answer');
+
+                    $title = i18n('Changes on #%(bugid)d', array('bugid' => $item['bugid']));
+
+                    $link = CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$item['bugid'];
+                    array_push($return, array('title'  => $title,
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $user_name,
+                                              'text'   => $editlist,
+                                              'type'   => 'bugs'));
+                }
+                break;
+
+            case 'news':
+                $news = getClass('project.news', $this->ct_db);
+                $latest = $news->getNewsByInterval($projectid, $date, $days);
+
+                foreach ($latest as $item)
+                {
+                    $user = getUser($item['authorid'], $this->ct_db);
+                    $user_name = $user->getNickname();
+
                     $link = CT_BASEURL.'project/'.$dbname.'/news/show/'.$item['id'].'-'.$item['link'];
                     array_push($return, array('title'  => $item['title'],
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
-                                              'author' => $item['authorid'],
+                                              'author' => $user_name,
                                               'text'   => $item['text'],
                                               'type'   => $type));
                 }
@@ -216,17 +212,89 @@ class Timeline {
 
             case 'doc':
                 $doc = getClass('project.doc', $this->ct_db);
-                $latest = $doc->getLatest($projectid);
+                $latest = $doc->getByInterval($projectid, $date, $days);
 
                 foreach ($latest as $item)
                 {
-                    $link = CT_BASEURL.'project/'.$dbname.'/doc/'.$item['link'];
+                    if ($item['registered_id'] != 0)
+                    {
+                        $user = getUser($item['registered_id'], $this->ct_db);
+                        $user_name = $user->getNickname();
+                    }
+                    else
+                        $user_name = $item['unregistered_nick'];
+
+                    $link = CT_BASEURL.'project/'.$dbname.'/doc/'.$item['link'].':'.convertDate($item['datetime'], 'datetime', 'timestamp');
                     array_push($return, array('title'  => $item['link'],
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
-                                              'author' => $item['registered_id'],
+                                              'author' => $user_name,
                                               'text'   => $item['text'],
                                               'type'   => $type));
+                }
+                break;
+
+            case 'code':
+                $commits = getClass('projects.commits', $this->ct_db);
+                $latest = $commits->getByInterval($projectid, $date, $days);
+
+                foreach ($latest as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/browse/diff/'.$item['prev_rev'].'/'.$item['new_rev'];
+                    array_push($return, array('title'  => 'r'.$item['new_rev'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $item['author'],
+                                              'text'   => $item['log'],
+                                              'type'   => 'browse'));
+                }
+                break;
+
+            case 'forum':
+                $doc = getClass('project.forum', $this->ct_db);
+                $latest = $doc->getTopicsByInterval($projectid, $date, $days);
+
+                foreach ($latest as $item)
+                {
+                    if ($item['registered_id'] != 0)
+                    {
+                        $user = getUser($item['registered_id'], $this->ct_db);
+                        $user_name = $user->getNickname();
+                    }
+                    else
+                        $user_name = $item['unregistered_nick'];
+
+                    $link = CT_BASEURL.'project/'.$dbname.'/forum/show/'.$item['id'];
+                    array_push($return, array('title'  => $item['title'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $user_name,
+                                              'text'   => $item['text'],
+                                              'type'   => $type));
+                }
+                break;
+
+            case 'forum-answers':
+                $doc = getClass('project.forum', $this->ct_db);
+                $latest = $doc->getAnswersByInterval($projectid, $date, $days);
+
+                foreach ($latest as $item)
+                {
+                    if ($item['registered_id'] != 0)
+                    {
+                        $user = getUser($item['registered_id'], $this->ct_db);
+                        $user_name = $user->getNickname();
+                    }
+                    else
+                        $user_name = $item['unregistered_nick'];
+
+                    $link = CT_BASEURL.'project/'.$dbname.'/forum/show/'.$item['postid'];
+                    array_push($return, array('title'  => 'Re: '.$item['title'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $user_name,
+                                              'text'   => $item['text'],
+                                              'type'   => 'forum'));
                 }
                 break;
 

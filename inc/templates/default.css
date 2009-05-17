@@ -161,6 +161,10 @@ input, textarea, select {
   margin-top: 5px;
 }
 
+input[type="radio"], input[type="checkbox"] {
+  vertical-align: bottom;
+}
+
 input:focus, textarea:focus {
   border: 1px #4F94CD solid;
 }
@@ -955,6 +959,47 @@ input.jabberid {
   margin: 5px;
   padding: 5px;
   width: 180px;
+}
+
+#content a.ptag {
+  background-color: #FFF8DC;
+  padding-left: 2px;
+  padding-right: 2px;
+  border: 1px #FFDEAD solid;
+}
+
+#content a.ptag:hover {
+  text-decoration: none;
+  border: 1px #DAA520 solid;
+}
+
+#content div.timelineconf {
+  padding: 10px;
+  margin: 5px;
+  border: 1px #8e8e8e solid;
+  background-color: #f0f0f0;
+  width: 22%;
+}
+
+#content div.timelineconf h4 {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+#content div.timelineconf p {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+#content div.timelineconf label {
+  display: inline-block;
+  width: 45%;
+}
+
+#content div.timelineconf .submit {
+  float: right;
 }
 
 

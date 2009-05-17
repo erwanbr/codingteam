@@ -103,9 +103,14 @@ class Database
                 for($i=0; $i<count($table_); $i++)
                     $table .= '`'.$table_[$i].'`'.
                               (((count($table_) - 1) > $i) ? ', ' : '');
+
+                $o = '';
             }
             else
+            {
+                $o = '`';
                 $table = '`'.$_table.'`';
+            }
 
             $sql = 'SELECT '.$what.' FROM '.$table.' ';
             $paramArray = array();
@@ -119,13 +124,27 @@ class Database
 
                     if (!is_array($value))
                     {
-                        $sql .= $pre.'`'.$key.'` = ?';
+                        // key = value
+                        $sql .= $pre.$o.$key.$o.' = ?';
                         array_push($paramArray, $value);
                     }
                     elseif ($value[1] == 'LIKE')
                     {
-                        $sql .= $pre.'`'.$key.'` LIKE ?';
+                        // key LIKE %value%
+                        $sql .= $pre.$o.$key.$o.' LIKE ?';
                         array_push($paramArray, '%'.$value[0].'%');
+                    }
+                    elseif ($value[1] == 'FIELD')
+                    {
+                        // key = value (Warning: value is not escaped)
+                        $sql .= $pre.$o.$key.$o.' = '.$o.$value[0].$o;
+                    }
+                    elseif ($value[2] == 'BETWEEN')
+                    {
+                        // key BETWEEN first_value and second_value
+                        $sql .= $pre.$o.$key.$o.' BETWEEN ? and ?';
+                        array_push($paramArray, $value[0]);
+                        array_push($paramArray, $value[1]);
                     }
                 }
             }

@@ -24,6 +24,35 @@ class Doc {
         $this->ct_db = $db;
     }
 
+
+    /**
+     * Get pages by interval
+     *
+     * Get all pages added in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of pages.
+     */
+    function getByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_doc',
+                                    array('projectid' => $projectid,
+                                          'datetime' => array($f, $l, 'BETWEEN')),
+                                    '*', 'ORDER BY id DESC');
+    }
+
+
     function getLatest($projectid)
     {
         return $this->ct_db->select('projects_doc', array('projectid' => $projectid), '*', 'ORDER BY id DESC LIMIT 10');

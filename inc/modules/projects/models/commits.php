@@ -59,6 +59,34 @@ class Commits {
 
 
     /**
+     * Get by interval
+     *
+     * Get all commits in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of commits.
+     */
+    function getByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->db->select('projects_commits',
+                                 array('projectid' => $projectid,
+                                       'datetime' => array($f, $l, 'BETWEEN')),
+                                 '*', 'ORDER BY id DESC');
+    }
+
+
+    /**
      * Get project history
      *
      * Return a complete history for a project.

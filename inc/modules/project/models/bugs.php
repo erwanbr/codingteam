@@ -23,11 +23,6 @@ class Bugs {
         $this->ct_db = $db;
     }
 
-    function timelineGetLog($projectid)
-    {
-        return $this->ct_db->select('projects_bugs_log', array('projectid' => $projectid), '*', 'ORDER BY datetime DESC LIMIT 10');
-    }
-
     function bugHasAttachement($id)
     {
         return count($this->ct_db->select('projects_bugs_attachements', array('bugid' => $id), '*', 'LIMIT 1'));
@@ -70,6 +65,64 @@ class Bugs {
         else
             return $this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'version' => $version));
     }
+
+
+    /**
+     * Get bugs by interval
+     *
+     * Get all bugs added in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of bugs.
+     */
+    function getBugsByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_bugs',
+                                    array('projectid' => $projectid,
+                                          'datetime'  => array($f, $l, 'BETWEEN')),
+                                    '*', 'ORDER BY id DESC');
+    }
+
+
+    /**
+     * Get activity by interval
+     *
+     * Get all bugs activities in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of activities.
+     */
+    function getActivityByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_bugs_log',
+                                    array('projectid' => $projectid,
+                                          'datetime'  => array($f, $l, 'BETWEEN')),
+                                          '*', 'ORDER BY datetime DESC');
+    }
+
+
 
     function getLatestBugs($projectid, $sql)
     {

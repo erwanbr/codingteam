@@ -54,6 +54,34 @@ class Downloads {
 
 
     /**
+     * Get downloads by interval
+     *
+     * Get all downloads added in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of downloads.
+     */
+    function getDownloadsByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_downloads',
+                                    array('projectid' => $projectid,
+                                          'date' => array($f, $l, 'BETWEEN')),
+                                    '*', 'ORDER BY id DESC');
+    }
+
+
+    /**
      * Get latest downloads
      *
      * Get the 5 latest downloads for a project.

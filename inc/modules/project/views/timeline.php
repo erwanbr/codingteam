@@ -68,28 +68,91 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Timeline - %(name)s', array('name' => $this->name)),
-                                'feed'  => 'project/'.$this->dbname.'/timeline');
+        $this->metatags = array('title'      => i18n('Timeline - %(name)s', array('name' => $this->name)),
+                                'feed'       => 'project/'.$this->dbname.'/timeline',
+                                'javascript' => 'public/timeline-hideshow.js');
+
+        // Timeline options
+        if (isset($_GET['date']))
+        {
+            $exp = explode('-', $_GET['date']);
+            foreach ($exp as $it)
+                if (!is_numeric($it))
+                    exit('Error.');
+
+            $this->tdate = $_GET['date'];
+        }
+        else
+            $this->tdate = date('Y-m-d');
+
+        if (isset($_GET['days']))
+        {
+            if (!is_numeric($_GET['days']))
+                exit('Error.');
+
+            $this->tdays = (int)$_GET['days'];
+        }
+        else
+            $this->tdays = 30;
+
+        $feed = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                      'code', 'forum', 'forum-answers');
+        $this->tfeeds = array();
+        $f = array();
+
+        $i = 0;
+        foreach ($feed as $item)
+            if (isset($_GET[$item]) && $_GET[$item])
+            {
+                $this->tfeeds[$item] = TRUE;
+                array_push($f, $item);
+                $i ++;
+            }
+            else
+                $this->tfeeds[$item] = FALSE;
+
+        if ($i == 0)
+        {
+            $this->tfeeds = array('download'      => TRUE,
+                                  'bugs'          => TRUE,
+                                  'bugs-updates'  => TRUE,
+                                  'news'          => TRUE,
+                                  'doc'           => TRUE,
+                                  'code'          => TRUE,
+                                  'forum'         => FALSE,
+                                  'forum-answers' => FALSE);
+            $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc', 'code');
+        }
+
+        // Get a timeline
+        $this->timeline = $this->project_timeline->getTimeline($this->id, $f,
+                                                               $this->tdate,
+                                                               $this->tdays);
+
+        // Timeline link
+        $more = '';
+        foreach ($this->tfeeds as $key => $value)
+            if ($value)
+                $more .= '&amp;'.$key.'=1';
+            else
+                $more .= '&amp;'.$key.'=0';
+
+        $this->tlink = '/?date='.htmlspecialchars($this->tdate).'&amp;days='.
+                       htmlspecialchars($this->tdays).$more;
     }
 
     function showFeed()
     {
-        // Get a timeline
-        $timeline = $this->project_timeline->getTimeline($this->id);
-
         $feed_array['title'] = i18n('%(name)s timeline', array('name' => $this->name));
         $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/timeline';
         $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
         $feed_array['threads'] = array();
 
         $i = 0;
-        krsort($timeline);
-        foreach ($timeline as $date)
+        krsort($this->timeline);
+        foreach ($this->timeline as $date)
         {
-            $this->maincontent .= '<h2>'.i18nDate($date[0], $this->lang).'</h2>
-            <ul class="timeline">'; 
-
-            $date_entries = $timeline[$date[0]];
+            $date_entries = $this->timeline[$date[0]];
             krsort($date_entries[1], SORT_NUMERIC);
 
             foreach ($date_entries[1] as $timestamp_entries)
@@ -124,30 +187,33 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'timeline.tpl';
 
+        $construct['tdate'] = htmlspecialchars($this->tdate);
+        $construct['tdays'] = htmlspecialchars($this->tdays);
+        $construct['tfeeds'] = $this->tfeeds;
+
         // Feed
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-         array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.
+         array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline'.$this->tlink.'">'.
                         i18n('RSS').'</a>',
-               'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.
+               'atom' => '<a href="atom/project/'.$this->dbname.'/timeline'.$this->tlink.'">'.
                          i18n('Atom').'</a>'));
 
         // Translation
-        $types = array('download' => i18n('downloads'),
-                       'bugs'     => i18n('bugs'),
-                       'news'     => i18n('news'),
-                       'doc'      => i18n('documentation'),
-                       'browse'   => i18n('source code')
-                      );
+        $types = array('download'      => i18n('download'),
+                       'bugs'          => i18n('bugs'),
+                       'news'          => i18n('news'),
+                       'doc'           => i18n('documentation'),
+                       'browse'        => i18n('source code'),
+                       'forum'         => i18n('forum'));
 
         // Get a timeline
         $construct['timeline'] = array();
-        $timeline = $this->project_timeline->getTimeline($this->id);
-        krsort($timeline);
-        foreach ($timeline as $date)
+        krsort($this->timeline);
+        foreach ($this->timeline as $date)
         {
             $items = array(i18nDate($date[0], $this->lang), array());
 
-            $date_entries = $timeline[$date[0]];
+            $date_entries = $this->timeline[$date[0]];
             krsort($date_entries[1], SORT_NUMERIC);
 
             foreach ($date_entries[1] as $timestamp_entries)

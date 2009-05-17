@@ -24,6 +24,64 @@ class Forum {
         $this->ct_db = $db;
     }
 
+
+    /**
+     * Get topics by interval
+     *
+     * Get all topics added in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of topics.
+     */
+    function getTopicsByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_forum',
+                                    array('projectid' => $projectid,
+                                          'datetime' => array($f, $l, 'BETWEEN')),
+                                    '*', 'ORDER BY id DESC');
+    }
+
+
+    /**
+     * Get answers by interval
+     *
+     * Get all answers added in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array of answers.
+     */
+    function getAnswersByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+
+        return $this->ct_db->select('projects_forum, projects_forum_answers',
+                                    array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
+                                          'projects_forum_answers.postid' => array('projects_forum.id', 'FIELD'),
+                                          'projects_forum.projectid' => $projectid),
+                                    '*', 'ORDER BY projects_forum_answers.id DESC');
+    }
+
+
     function getLatestMessages($pid)
     {
         return $this->ct_db->select('projects_forum', array('projectid' => $pid), 'id, title, datetime, unregistered_nick, registered_id, text', 'ORDER BY id DESC LIMIT 5');

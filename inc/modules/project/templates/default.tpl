@@ -77,7 +77,7 @@
 
       <li><?=i18n('Tag(s): ');?>
         <? foreach ($_tags as $tag): ?>
-          <a href="projects/browse/tags/<?=$tag[0];?>"><strong><?=$tag[1];?></strong></a> 
+          <a href="projects/browse/tags/<?=$tag[0];?>" class="ptag"><strong><?=$tag[1];?></strong></a> 
         <? endforeach; ?>
       </li>
 

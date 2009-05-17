@@ -197,7 +197,7 @@ class Template {
             $xml->appendChild($atom);
 
             $atom->appendChild($xml->createElement('id', CT_BASEURL.'atom/'.
-                                                  getURLByTags($this->page)));
+                                                  urlencode(getURLByTags($this->page))));
             $atom->appendChild($xml->createElement('title',
                                                   $atom_array['title']));
             $atom->appendChild($xml->createElement('tagline',
