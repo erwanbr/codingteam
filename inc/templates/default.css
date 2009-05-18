@@ -1002,6 +1002,16 @@ input.jabberid {
   float: right;
 }
 
+#content li.modifiedfiles span.anchor a {
+  color: #456456;
+  display: none;
+}
+
+#content li.modifiedfiles:hover span.anchor a {
+  display: inline;
+  text-decoration: none;
+}
+
 
 /* FOOTER */
 #footer {

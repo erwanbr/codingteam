@@ -64,7 +64,7 @@ class Svnadmin {
             exec($this->command_svn.' '.$this->basedir.'/public/svn/'.$this->project);
             exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
             file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
-            
+
             return TRUE;
         }
         else
@@ -89,7 +89,7 @@ class Svnadmin {
         {
             $file = fopen($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd', 'r');
             $access = array();
-        
+
             while (!feof($file))
             {
                 $line = fgets($file, 1024);
@@ -98,17 +98,17 @@ class Svnadmin {
                     array_push($access, $auth);
             }
             fclose($file);
-        
+
             unlink($this->basedir.'/public/svn/_authz/'.$this->project.'.passwd');
             foreach ($access as $key => $value)
             {
                 $user = $value[0];
                 $pass = $value[1];
-            
+
                 if ($user != $svnuser)
                     $this->addUser($user, $pass, FALSE);
             }
-        
+
             return TRUE;
         }
     }

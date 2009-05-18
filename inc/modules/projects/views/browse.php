@@ -339,6 +339,25 @@ class View {
                                       'categories' => $pjcat));
                 }
             }
+
+            if ($this->listby == 'category')
+            {
+                $construct['show_subcategories'] = TRUE;
+
+                $base = explode('-', $this->keyword);
+                $bigcat = $base[0].'-';
+
+                $construct['cat_key'] = $base[0];
+                $construct['cat_value'] = $this->categories[$base[0]];
+
+                $construct['subcats'] = array();
+
+                foreach ($this->categories as $subkey => $subvalue)
+                    if (substr_count($subkey, $bigcat))
+                        $construct['subcats'][$subkey] = $subvalue;
+            }
+            else
+                $construct['show_subcategories'] = FALSE;
         }
         // Show the projects map
         elseif ($this->page[3] == 'map')

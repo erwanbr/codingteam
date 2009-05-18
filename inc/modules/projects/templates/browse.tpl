@@ -68,3 +68,14 @@
       <? endif; ?>
     </tbody>
   </table>
+
+  <? if ($show_subcategories): ?>
+    <ul>
+      <li><a href="projects/browse/category/<?=$cat_key;?>"><strong><?=$cat_value;?></strong></a></li>
+    </ul>
+    <ul style="margin-left: 20px;">
+      <? foreach ($subcats as $key => $value): ?>
+        <li><a href="projects/browse/category/<?=$key;?>"><?=$value;?></a></li>
+      <? endforeach; ?>
+    </ul>
+  <? endif; ?>

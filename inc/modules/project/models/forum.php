@@ -14,10 +14,17 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * @file
+ * This file contains the Forum class for projects.
+ */
+
+
 class Forum {
     private $ct_db;
-    public $id, $projectid, $category, $title, $text, $allow_nl2br, $unregistered_nick, $registered_id,
-    $author_ip, $answers, $last_answer_id, $is_open;
+    public $id, $projectid, $category, $title, $text, $allow_nl2br,
+           $unregistered_nick, $registered_id, $author_ip, $answers,
+           $last_answer_id, $is_open;
 
     function __construct($db)
     {
@@ -75,72 +82,173 @@ class Forum {
         $f = date('Y-m-d H:i:s', $date_down);
 
         return $this->ct_db->select('projects_forum, projects_forum_answers',
-                                    array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
-                                          'projects_forum_answers.postid' => array('projects_forum.id', 'FIELD'),
-                                          'projects_forum.projectid' => $projectid),
-                                    '*', 'ORDER BY projects_forum_answers.id DESC');
+array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
+      'projects_forum_answers.postid'   => array('projects_forum.id', 'FIELD'),
+      'projects_forum.projectid'        => $projectid),
+      '*', 'ORDER BY projects_forum_answers.id DESC');
     }
 
 
+    /**
+     * Get latest messages
+     *
+     * Get all latest topics posted on a project's forum.
+     * @param $pid
+     *   The project's identifier.
+     * @return
+     *   An array of topics.
+     */
     function getLatestMessages($pid)
     {
-        return $this->ct_db->select('projects_forum', array('projectid' => $pid), 'id, title, datetime, unregistered_nick, registered_id, text', 'ORDER BY id DESC LIMIT 5');
+        return $this->ct_db->select('projects_forum',
+                                    array('projectid' => $pid),
+                                    '*', 'ORDER BY id DESC LIMIT 5');
     }
 
+
+    /**
+     * Add an answer
+     *
+     * Add an answer to a topic.
+     * @param $postid
+     *   The topic's identifier.
+     * @return
+     *   The PDO output.
+     */
     function addAnswer($postid, $array)
     {
-        return $this->ct_db->insert('projects_forum_answers', array('postid' => $postid,
-                                                                    'text' => $array['text'],
-                                                                    'allow_nl2br' => $array['allow_nl2br'],
-                                                                    'unregistered_nick' => $array['unregistered_nick'],
-                                                                    'registered_id' => $array['registered_id'],
-                                                                    'author_ip' => $array['author_ip'],
-                                                                    'datetime' => $array['datetime']
-                                                                   ));
+        return $this->ct_db->insert('projects_forum_answers',
+                      array('postid'            => $postid,
+                            'text'              => $array['text'],
+                            'allow_nl2br'       => $array['allow_nl2br'],
+                            'unregistered_nick' => $array['unregistered_nick'],
+                            'registered_id'     => $array['registered_id'],
+                            'author_ip'         => $array['author_ip'],
+                            'datetime'          => $array['datetime']));
     }
 
+
+    /**
+     * Edit an answer
+     *
+     * Edit an already posted answer.
+     * @param $postid
+     *   The answer's identifier.
+     * @param $array
+     *   An array describing the new answer.
+     * @return
+     *   The PDO output.
+     */
     function editAnswer($postid, $array)
     {
-        return $this->ct_db->update('projects_forum_answers', array('text' => $array['text'],
-                                                                    'allow_nl2br' => $array['allow_nl2br']
-                                                                   ), array('id' => $postid));
+        return $this->ct_db->update('projects_forum_answers',
+                                 array('text'        => $array['text'],
+                                       'allow_nl2br' => $array['allow_nl2br']),
+                                 array('id' => $postid));
     }
 
+
+    /**
+     * Load an answer
+     *
+     * Get an answer by id.
+     * @param $postid
+     *   The answer's identifier.
+     * @return
+     *   The answer.
+     */
     function loadAnswer($postid)
     {
-        $req = $this->ct_db->select('projects_forum_answers', array('id' => $postid), 'text, allow_nl2br, registered_id', $sql);
+        $req = $this->ct_db->select('projects_forum_answers',
+                                    array('id' => $postid),
+                                    'text, allow_nl2br, registered_id', $sql);
 
-        return $req[0]; //array('text' => $req[0]['text'], 'allow_nl2br' => $req[0]['allow_nl2br'], 'authorid' => $req[0]['registered_id']);
+        return $req[0];
     }
 
+
+    /**
+     * Delete an answer
+     *
+     * Delete an answer by id and postid.
+     * @param $id
+     *   The answer's identifier.
+     * @param $postid
+     *   The topic's identifier.
+     * @return
+     *   The PDO output.
+     */
     function deleteAnswer($id, $postid)
     {
-        return $this->ct_db->delete('projects_forum_answers', array('id' => $id, 'postid' => $postid));
+        return $this->ct_db->delete('projects_forum_answers',
+                                    array('id' => $id, 'postid' => $postid));
     }
 
+
+    /**
+     * Add a topic
+     *
+     * Post a topic on the project's forum.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $array
+     *   An array describing the new topic.
+     * @return
+     *   The PDO output.
+     */
     function addTopic($projectid, $array)
     {
-        return $this->ct_db->insert('projects_forum', array('projectid' => $projectid,
-                                                            'category' => $array['category'],
-                                                            'title' => $array['title'],
-                                                            'text' => $array['text'],
-                                                            'allow_nl2br' => $array['allow_nl2br'],
-                                                            'unregistered_nick' => $array['unregistered_nick'],
-                                                            'registered_id' => $array['registered_id'],
-                                                            'author_ip' => $array['author_ip'],
-                                                            'datetime' => $array['datetime'],
-                                                            'is_open' => TRUE
-                                                           ));
+        return $this->ct_db->insert('projects_forum',
+                      array('projectid'         => $projectid,
+                            'category'          => $array['category'],
+                            'title'             => $array['title'],
+                            'text'              => $array['text'],
+                            'allow_nl2br'       => $array['allow_nl2br'],
+                            'unregistered_nick' => $array['unregistered_nick'],
+                            'registered_id'     => $array['registered_id'],
+                            'author_ip'         => $array['author_ip'],
+                            'datetime'          => $array['datetime'],
+                            'is_open'           => TRUE));
     }
 
+
+    /**
+     * Count topics
+     *
+     * Return the number of topics in a category of a project's forum.
+     * @param $category
+     *   The category of the topics.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   The number of topics.
+     */
     function countTopics($category, $projectid)
     {
-        return count($this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'id'));
+        return count($this->ct_db->select('projects_forum',
+                                          array('projectid' => $projectid,
+                                                'category'  => $category), 'id'));
     }
 
+
+    /**
+     * Count messages
+     *
+     * Return the number of messages (topics and answers) in a category
+     * of a project's forum.
+     * @param $category
+     *   The category of the messages.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   The number of messages.
+     */
     function countMessages($category, $projectid)
     {
-        $topics = $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), 'answers');
+        $topics = $this->ct_db->select('projects_forum',
+                                       array('projectid' => $projectid,
+                                             'category'  => $category),
+                                       'answers');
         $global = count($topics);
 
         foreach ($topics as $topic)
@@ -149,35 +257,97 @@ class Forum {
         return $global;
     }
 
+
+    /**
+     * Get topics
+     *
+     * Get the list of topics posted in a category of a project's forum.
+     * @param $category
+     *   The category of the messages.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $sql (optional)
+     *   SQL rules to append.
+     * @return
+     *   An array.
+     */
     function getTopics($category, $projectid, $sql='')
     {
-        return $this->ct_db->select('projects_forum', array('projectid' => $projectid, 'category' => $category), '*', $sql);
+        return $this->ct_db->select('projects_forum',
+                                    array('projectid' => $projectid,
+                                          'category'  => $category), '*', $sql);
     }
 
+
+    /**
+     * Delete a topic
+     *
+     * Delete a topic in the forum (due to SQL foreign keys, answers will be
+     * automatically deleted by the database system - cool, isn't it?).
+     * @param $projectid
+     *   The project's identifier.
+     * @param $id
+     *   The topic's identifier.
+     * @return
+     *   The PDO outpout.
+     */
     function deleteTopic($projectid, $id)
     {
-        return $this->ct_db->delete('projects_forum', array('projectid' => $projectid, 'id' => $id));
+        return $this->ct_db->delete('projects_forum',
+                                    array('projectid' => $projectid,
+                                          'id'        => $id));
     }
 
+
+    /**
+     * Toggle close
+     *
+     * If a topic is open, close it. And if it's closed, open it. As you can
+     * see, this is a hard concept.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $id
+     *   The topic's identifier.
+     * @return
+     *   The PDO outpout.
+     */
     function toggleClose($projectid, $id)
     {
-        $req = $this->ct_db->select('projects_forum', array('id' => $id), 'is_open');
-        
+        $req = $this->ct_db->select('projects_forum', array('id' => $id),
+                                    'is_open');
+
         if ($req[0]['is_open'])
             $value = FALSE;
         else
             $value = TRUE;
 
-        return $this->ct_db->update('projects_forum', array('is_open' => $value), array('projectid' => $projectid, 'id' => $id));
+        return $this->ct_db->update('projects_forum',
+                                    array('is_open' => $value),
+                                    array('projectid' => $projectid,
+                                          'id'        => $id));
     }
 
+
+    /**
+     * Load
+     *
+     * Load a topic.
+     * @param $post_id
+     *   The topic's identifier.
+     * @param $loadby (optional)
+     *   Another field than id to load a topic.
+     * @return
+     *   TRUE if its loaded.
+     */
     function load($post_id, $loadby='id')
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->ct_db->select('projects_forum', array($loadby => $post_id), '*', 'LIMIT 1');
+            $req = $this->ct_db->select('projects_forum',
+                                        array($loadby => $post_id),
+                                        '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -205,8 +375,11 @@ class Forum {
 
     function getAnswersList($sql='')
     {
-        $req0 = count($this->ct_db->select('projects_forum_answers', array('postid' => $this->id)));
-        $req1 = $this->ct_db->select('projects_forum_answers', array('postid' => $this->id), '*', $sql);
+        $req0 = count($this->ct_db->select('projects_forum_answers',
+                                           array('postid' => $this->id)));
+
+        $req1 = $this->ct_db->select('projects_forum_answers',
+                                     array('postid' => $this->id), '*', $sql);
         
         return array($req0, $req1);
     }
@@ -214,7 +387,8 @@ class Forum {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->ct_db->update('projects_forum', array($field => $value), array('id' => $this->id));
+            $this->ct_db->update('projects_forum', array($field => $value),
+                                                   array('id' => $this->id));
     }
 
     function getId()

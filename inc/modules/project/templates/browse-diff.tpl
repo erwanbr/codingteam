@@ -59,8 +59,13 @@
                   </td>
                   <td style="vertical-align: top;">
                     <ul>
+                      <? $i = 0; ?>
                       <? foreach($sum[2] as $item): ?>
-                        <li><a href="project/<?=$dbname;?>/browse<?=$item;?>/?rev=<?=$next_rev;?>"><?=$item;?></a></li>
+                        <? $i ++; ?>
+                        <li class="modifiedfiles">
+                          <a href="project/<?=$dbname;?>/browse<?=$item;?>/?rev=<?=$next_rev;?>"><?=$item;?></a>
+                          <span class="anchor"><a href="<?=getURLByTags($this->page);?>#file<?=$i;?>">↓</a></span>
+                        </li>
                       <? endforeach; ?>
                     </ul>
                   </td>
@@ -72,12 +77,14 @@
       </tbody>
     </table>
 
+    <? $i = 0; ?>
     <? foreach($sum[2] as $item): ?>
       <? if (isset($diff[$item])): ?>
+      <? $i ++; ?>
         <p>&nbsp;</p>
         <div class="fstree">
           <ul>
-            <li class="dir">
+            <li class="dir" id="file<?=$i;?>">
               <a href="project/<?=$dbname;?>/browse/?rev=<?=$next_rev;?>">/</a>
             </li>
             <? foreach ($tags[$item] as $key => $value): ?>
