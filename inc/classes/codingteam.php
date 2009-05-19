@@ -84,7 +84,7 @@ class CodingTeam
         }
  
         // List all available language
-        $langlist = array();
+        $langlist = array('en');
         $langdir = opendir(CT_BASEDIR.'/i18n/');
         while ($cdl = readdir($langdir))
             if (mb_substr($cdl, 0, 1) != '.')
@@ -99,7 +99,7 @@ class CodingTeam
             foreach ($accept_language as $value) 
             {
                 // Get the language code
-                $choice = mb_substr($value, 0, 2); 
+                $choice = mb_substr($value, 0, 2);
 
                 // Check if the language is in the list 
                 if (in_array($choice, $langlist))
@@ -220,9 +220,6 @@ class CodingTeam
         // Send Language and Type headers
         Header('Content-Language: '.$visitor_locale);
         Header('Content-Type: text/html; charset=UTF-8');
-
-        // Append english (default language) in $langlist
-        array_push($langlist, 'en');
 
         // Hey, wait a minute, is this forge public?
         $cfg = new Config($ct_db);
