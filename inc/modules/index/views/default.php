@@ -80,8 +80,8 @@ class View {
             $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.
                                $commit['prev_rev'].'/'.$commit['new_rev'];
 
-            $_commit['title'] = htmlspecialchars($commit['log']);
-            $_commit['log'] = map_str(htmlspecialchars($commit['log']), 35);
+            $_commit['title'] = svn_decode($commit['log']);
+            $_commit['log'] = map_str(svn_decode($commit['log']), 40);
 
             $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s'.
                                      ' on %(project)s',

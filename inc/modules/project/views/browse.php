@@ -126,7 +126,7 @@ class View {
             $this->tags = array();
 
             // Feed
-            $this->metatags['feed'] = 'project/codingteam/browse';
+            $this->metatags['feed'] = 'project/'.htmlspecialchars($this->dbname).'/browse';
         }
         else
         {
@@ -188,7 +188,7 @@ class View {
                 $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
                 $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/browse/diff/'.$list[$i]['prev_rev'].'/'.$list[$i]['new_rev'];
                 $feed_array['threads'][$i]['dc:creator'] = htmlspecialchars($list[$i]['author']);
-                $feed_array['threads'][$i]['description'] = htmlspecialchars($list[$i]['log']);
+                $feed_array['threads'][$i]['description'] = svn_decode($list[$i]['log']);
             }
         }
 
