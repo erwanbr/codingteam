@@ -68,7 +68,7 @@ class Textview {
             $view .= "<option value=\"&lt;code=".$key_."&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
-                  <label><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
+                  <label style=\"display: inline-block;\"><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 98%;\">".$this->value."</textarea>
                   <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, span, div, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'));
 

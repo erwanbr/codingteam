@@ -35,7 +35,7 @@
           </tr>
           <tr>
             <td class="background_table_second" style="width: 150px;">{table-server-key}</td>
-            <td class="background_table_second">{table-version-value}</td>
+            <td class="background_table_second">{table-server-value}</td>
           </tr>
           <tr>
             <td class="background_table_first">{table-date-key}</td>
