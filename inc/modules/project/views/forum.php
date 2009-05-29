@@ -27,9 +27,7 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
-        
+
         if (empty($this->page[2]))
         {
             Header ('Status: 301 Moved Permanently', false, 301);
@@ -60,11 +58,10 @@ class View {
         $this->project_forum = getClass('project.forum', $this->ct_db);
 
         // Categories
-        $this->categories = array('help' => i18n('Help'),
-                                  'developement' => i18n('Developement'),
+        $this->categories = array('help'          => i18n('Help'),
+                                  'developement'  => i18n('Developement'),
                                   'userscomments' => i18n('Users comments'),
-                                  'global' => i18n('Global')
-                                 );
+                                  'global'        => i18n('Global'));
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -89,8 +86,7 @@ class View {
 
             $title = i18n('%(category)s - Forum - %(name)s',
                           array('category' => $this->categories[$this->page[5]],
-                                'name' => $this->name
-                         ));
+                                'name'     => $this->name));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
@@ -108,12 +104,11 @@ class View {
 
             $title = i18n('%(title)s - Forum - %(name)s',
                           array('title' => $this->post_title,
-                                'name' => $this->name
-                         ));
+                                'name'  => $this->name));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
-            if (isset($this->page[5]))
+            if (isset($this->page[5]) && is_numeric($this->page[5]))
             {
                 $this->action = 'edit';
 
@@ -140,6 +135,16 @@ class View {
                 $this->post_cat = $this->project_forum->getCategory();
 
                 $title = i18n('Edit a topic - Forum - %(name)s', array('name' => $this->name));
+            }
+            elseif (isset($this->page[5]) && is_string($this->page[5]))
+            {
+                if (!array_key_exists($this->page[5], $this->categories))
+                    exit('Error.');
+
+                $this->get_cat = htmlspecialchars($this->page[5]);
+
+                $this->action = 'add';
+                $title = i18n('Post a new topic - Forum - %(name)s', array('name' => $this->name));
             }
             else
             {
@@ -169,7 +174,7 @@ class View {
                 if (!$this->ct_session->isLogged())
                     exit('Error.');
 
-                if ( !($_SESSION['id'] == $answer['authorid']) &&
+                if ( !($_SESSION['id'] == $answer['registered_id']) &&
                      !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
                      !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db)
                    )
@@ -187,6 +192,7 @@ class View {
             exit('Error.');
 
         $this->metatags['title'] = $title;
+        $this->metatags['javascript'] = 'public/textview-func.js';
     }
 
     function showFeed()
@@ -235,7 +241,8 @@ class View {
             if (!is_scalar($value))
                 exit('Error.');
 
-        if ($this->page[4] == 'show' && (isset($_POST['delete']) || isset($_POST['deleteanswer']) || isset($_POST['toggleclose'])))
+        if ((isset($this->page[4]) && $this->page[4] == 'show') &&
+            (isset($_POST['delete']) || isset($_POST['deleteanswer']) || isset($_POST['toggleclose'])))
         {
             if ($this->ct_session->isLogged())
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
@@ -318,15 +325,15 @@ class View {
 
             if (!$this->form_error && $this->action == 'add')
             {
-                $id = $this->project_forum->addTopic($this->id, array('category' => $this->form_cat,
-                                                                      'title' => $this->form_title,
-                                                                      'text' => $this->form_text,
-                                                                      'allow_nl2br' => $this->form_allow_nl2br,
-                                                                      'unregistered_nick' => $unregistered_nick,
-                                                                      'registered_id' => $registered_id,
-                                                                      'author_ip' => $_SESSION['ip'],
-                                                                      'datetime' => date('Y-m-d H:i:s')
-                                                                     ));
+                $id = $this->project_forum->addTopic($this->id,
+                        array('category'          => $this->form_cat,
+                              'title'             => $this->form_title,
+                              'text'              => $this->form_text,
+                              'allow_nl2br'       => $this->form_allow_nl2br,
+                              'unregistered_nick' => $unregistered_nick,
+                              'registered_id'     => $registered_id,
+                              'author_ip'         => $_SESSION['ip'],
+                              'datetime'          => date('Y-m-d H:i:s')));
 
                 deleteCacheVersion('/project/'.$this->dbname.'/forum');
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
@@ -409,13 +416,13 @@ class View {
                 else
                     $link = '';
 
-                $id = $this->project_forum->addAnswer($this->page[5], array('text' => $this->form_text,
-                                                                            'allow_nl2br' => $this->form_allow_nl2br,
-                                                                            'unregistered_nick' => $unregistered_nick,
-                                                                            'registered_id' => $registered_id,
-                                                                            'author_ip' => $_SESSION['ip'],
-                                                                            'datetime' => $date
-                                                                           ));
+                $id = $this->project_forum->addAnswer($this->page[5],
+                        array('text'              => $this->form_text,
+                              'allow_nl2br'       => $this->form_allow_nl2br,
+                              'unregistered_nick' => $unregistered_nick,
+                              'registered_id'     => $registered_id,
+                              'author_ip'         => $_SESSION['ip'],
+                              'datetime'          => $date));
 
                 $answers = $this->project_forum->getAnswers();
                 $this->project_forum->setAnswers($answers + 1);
@@ -445,9 +452,9 @@ class View {
                 else
                     $link = '';
 
-                $this->project_forum->editAnswer($this->page[6], array('text' => $this->form_text,
-                                                                       'allow_nl2br' => $this->form_allow_nl2br
-                                                                      ));
+                $this->project_forum->editAnswer($this->page[6],
+                       array('text' => $this->form_text,
+                             'allow_nl2br' => $this->form_allow_nl2br));
 
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 
@@ -456,57 +463,52 @@ class View {
         }
     }
 
-    function showPage()
+    function constructView()
     {
-         $this->maincontent .= '<h1>'.i18n('Forum').'</h1>
-         <a href="project/'.$this->dbname.'/forum/add">'.i18n('Post a new topic').'</a>';
+        $construct = array();
 
         if (empty($this->page[4]))
         {
-            $this->maincontent .= '<h2>'.i18n('Categories').'</h2>
-            <table style="width: 100%;">
-              <thead>
-                <tr>
-                  <th>'.i18n('Subject').'</th>
-                  <th style="width: 15%;" class="center">'.i18n('Topics').'</th>
-                  <th style="width: 15%;" class="center">'.i18n('Messages').'</th>
-                </tr>
-              </thead>
-              <tbody>';
+            // Categories
+            $construct['__tpl__'] = 'forum-default.tpl';
+            $construct['_dbname'] = $this->dbname;
 
-            $i = 0;
+            $construct['categories'] = array();
             foreach ($this->categories as $key => $value)
             {
-                if ($i & 1)
-                    $class = 'background_table_second';
-                else
-                    $class = 'background_table_first';
+                $topics = $this->project_forum->countTopics($key, $this->id);
+                $mess = $this->project_forum->countMessages($key, $this->id);
 
-                $this->maincontent .= '<tr>
-                <td class="'.$class.'"><a href="project/'.$this->dbname.'/forum/category/'.$key.'">'.$value.'</a></td>
-                <td class="center '.$class.'" style="font-weight: bold;">'.$this->project_forum->countTopics($key, $this->id).'</td>
-                <td class="center '.$class.'" style="font-weight: bold;">'.$this->project_forum->countMessages($key, $this->id).'</td>
-                </tr>';
-
-                $i ++;
+                array_push($construct['categories'],
+                           array('key'      => $key,
+                                 'value'    => $value,
+                                 'topics'   => $topics,
+                                 'messages' => $mess));
             }
 
-            $this->maincontent .= '</tbody>
-            </table>
-
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/forum">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/forum">'.i18n('Atom').'</a>'
-                  )).'</div>';
-
+            // Feed
+            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+                array('rss' => '<a href="rss/project/'.$this->dbname.'/forum">'.
+                               i18n('RSS').'</a>',
+                      'atom' => '<a href="atom/project/'.$this->dbname.'/forum">'.
+                                i18n('Atom').'</a>'));
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'category' && !empty($this->page[5]))
+        elseif (!empty($this->page[4]) && $this->page[4] == 'category' &&
+                !empty($this->page[5]))
         {
-            $this->maincontent .= '<h2>'.$this->categories[$this->page[5]].'</h2>';
+            // Category
+            $construct['__tpl__'] = 'forum-category.tpl';
+            $construct['_dbname'] = $this->dbname;
+            $construct['category'] = $this->page[5];
+            $construct['category_human'] = $this->categories[$this->page[5]];
+
+            // Pagination and request
+            $construct['pagination'] = array();
 
             if (isset($this->page[6]))
                 $page = $this->page[6];
+            else
+                $page = FALSE;
 
             $max = 20;
             if(!$page)
@@ -517,37 +519,26 @@ class View {
             else
                 $start = $page * $max;
 
-            $topics = $this->project_forum->getTopics($this->page[5], $this->id, 'ORDER BY last_answer_id DESC, id DESC LIMIT '.$start.','.$max);
-
-            $this->maincontent .= '
-            <table style="width: 100%;">
-              <thead>
-                <tr>
-                  <th>'.i18n('Subject').'</th>
-                  <th style="width: 20%;" class="center">'.i18n('Author').'</th>
-                  <th style="width: 15%;" class="center">'.i18n('Answers').'</th>
-                </tr>
-              </thead>
-            <tfoot>
-            <tr>
-            <td colspan="2">';
+            $topics = $this->project_forum->getTopics($this->page[5], $this->id,
+                                                     ' LIMIT '.$start.','.$max);
 
             $i = 0;
             $nb_topics = $this->project_forum->countTopics($this->page[5], $this->id);
+            $construct['pagination']['links'] = '';
             if($nb_topics > $max)
             {
                 while($i < ($nb_topics / $max))
                 {
                     if($i != $page)
                     {
-                        $this->maincontent .= '&nbsp;<a href="project/'.$this->dbname.'/forum/category/'.$this->page[5];
+                        $construct['pagination']['links'] .= '&nbsp;<a href="project/'.$this->dbname.'/forum/category/'.$this->page[5];
                         if ($i != 0)
-                            $this->maincontent .= '/'.($i + 1);
-                        $this->maincontent .= '">'.($i + 1).'</a>';
+                            $construct['pagination']['links'] .= '/'.($i + 1);
+                        $construct['pagination']['links'] .= '">'.($i + 1).'</a>';
                     }
                     else
                     {
-                        $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                        $construct['pagination']['links'] .= '&nbsp;<b>'.($i + 1).'</b>';
                     }
 
                     $i++;
@@ -563,25 +554,15 @@ class View {
                 $write = $start;
             else
                 $write = ($start + 1);
-            
-            $this->maincontent .= '&nbsp;</td>
-            <td style="text-align: right;" colspan="3">'.i18n('%(start)d → %(max)d of %(total)d',
-                                                              array('start' => $write,
-                                                                    'max' => $total,
-                                                                    'total' => $nb_topics
-                                                             )).'</td>
-            </tr>
-            </tfoot>
-              <tbody>';
 
-            $i = 0;
+            $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
+                                                     array('start' => $write,
+                                                           'max'   => $total,
+                                                           'total' => $nb_topics));
+
+            $construct['topics'] = array();
             foreach ($topics as $topic)
             {
-                if ($i & 1)
-                    $class = 'background_table_second';
-                else
-                    $class = 'background_table_first';
-
                 if (!empty($topic['unregistered_nick']))
                     $nick = htmlspecialchars($topic['unregistered_nick']);
                 else
@@ -591,20 +572,16 @@ class View {
                     $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
                 }
 
-                $this->maincontent .= '<tr>
-                <td class="'.$class.'"><a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">';
-
-                if (!$topic['is_open'])
-                    $this->maincontent .= '<span style="text-decoration: line-through;font-weight: bold;">'.map_str(htmlspecialchars($topic['title']), 50).'</span>';
+                $is_open = (bool)$topic['is_open'];
+                if (!$is_open)
+                    $title = map_str(htmlspecialchars($topic['title']), 50);
                 else
-                    $this->maincontent .= '<strong>'.map_str(htmlspecialchars($topic['title']), 60).'</strong>';
-
-                $this->maincontent .= '</a><br />
-                <span class="text_normal" style="font-style: italic;">'.i18nDate($topic['datetime'], $this->lang);
+                    $title = map_str(htmlspecialchars($topic['title']), 60);
 
                 $max = 10;
                 $total = $topic['answers'];
                 $pages = (int)(ceil($total / $max));
+                $strpages = '';
 
                 if ($pages > 1)
                 {
@@ -615,72 +592,100 @@ class View {
                         else
                             $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
 
-                    $this->maincontent .= ' - '.i18n('Pages:%(list)s.', array('list' => $return));
+                    $strpages .= ' - '.i18n('Pages:%(list)s.', array('list' => $return));
                 }
 
-                $this->maincontent .= '</span></td>
-                <td class="center '.$class.'">'.$nick.'</td>
-                <td class="center '.$class.'" style="font-weight: bold;">'.$topic['answers'].'</td>
-                </tr>';
+                if ($topic['last_answer_id'] == 0)
+                {
+                    $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'];
+                    $l_datetime = i18nDate($topic['datetime'], $this->lang);
+                    $l_nick = $nick;
+                }
+                else
+                {
+                    if (isset($a))
+                        $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'].'/'.($a - 1).'#answer'.$topic['last_answer_id'];
+                    else
+                        $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'].'#answer'.$topic['last_answer_id'];
 
-                $i ++;
+                    $answer = $this->project_forum->loadAnswer($topic['last_answer_id']);
+                    $l_datetime = i18nDate($answer['datetime'], $this->lang);
+
+                    if (!empty($answer['unregistered_nick']))
+                        $l_nick = htmlspecialchars($answer['unregistered_nick']);
+                    else
+                    {
+                        $l_user = getUser($answer['registered_id'], $this->ct_db);
+                        $l_nickname = htmlspecialchars($l_user->getNickname());
+                        $l_nick = '<a href="users/show/'.$l_nickname.'">'.$l_nickname.'</a>';
+                    }
+                }
+                $latest = array($l_link, $l_datetime, $l_nick);
+
+                array_push($construct['topics'],
+                           array('id'      => $topic['id'],
+                                 'is_open' => $is_open,
+                                 'title'   => $title,
+                                 'date'    => i18nDate($topic['datetime'], $this->lang),
+                                 'pages'   => $strpages,
+                                 'nick'    => $nick,
+                                 'answers' => $topic['answers'],
+                                 'latest'  => $latest));
             }
 
-            if ($i == 0)
-                $this->maincontent .= '<tr><td><em>'.i18n('No subjects found.').'</em></td></tr>';
-
-            $this->maincontent .= '</tbody>
-            </table>';
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
+        elseif (!empty($this->page[4]) && $this->page[4] == 'show' &&
+                !empty($this->page[5]))
         {
+            // Topic
+            $construct['__tpl__'] = 'forum-topic.tpl';
+            $construct['_dbname'] = $this->dbname;
+            $construct['_post_id'] = $this->post_id;
+            $construct['_post_cat'] = $this->post_cat;
+            $construct['_post_cat_h'] = $this->categories[$this->post_cat];
+            $construct['_post_isopen'] = $this->project_forum->getIs_open();
+            $construct['_post_title'] = $this->post_title;
+
             $textview = getClass('textview');
 
-            $this->maincontent .= '<div style="text-align: right;margin-right: 10px;">
-            <a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'"><strong>'.i18n('Post a reply').'</strong></a>';
-
+            $construct['is_logged'] = FALSE;
             if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $this->maincontent .= '
-                    <form action="'.getURLbyTags($this->page).'" method="post">
-                      <p>
-                        <input type="hidden" name="postid" value="'.$this->post_id.'" />
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['is_logged'] = TRUE;
 
-                        <input type="submit" name="delete" value="'.i18n('Delete this topic').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this topic?').'\');" />
-                        <input type="submit" name="toggleclose" value="'.i18n('Open/Close this topic').'" />
-                      </p>
-                    </form>';
+            $construct['can_edit'] = FALSE;
+            if ($this->ct_session->isLogged() &&
+               ($_SESSION['id'] == $this->post_registered_id ||
+                is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db)))
+                $construct['can_edit'] = TRUE;
 
-            $this->maincontent .= '</div>
-            <h2><a href="project/'.$this->dbname.'/forum/category/'.$this->post_cat.'">'.$this->categories[$this->post_cat].'</a> » <a href="project/'.$this->dbname.'/forum/show/'.$this->post_id.'" style="';
-
-            if (!$this->project_forum->getIs_open())
-                $this->maincontent .= 'text-decoration: line-through';
-
-            $this->maincontent .= '">'.$this->post_title.'</a></h2>';
-
-            if (isset($this->page[6]) && $this->page[6] == 1 || !isset($this->page[6]))
+            if (isset($this->page[6]) && $this->page[6] == 1 ||
+                !isset($this->page[6]))
             {
-                $this->maincontent .= '<table style="width: 100%;" class="border_bottom border_left">
-                 <tr>
-                  <td style="width: 20%;vertical-align: top;" class="background_minor border_right">'
-                  .show_user_infos($this->post_unregistered_nick, $this->post_registered_id, $this->ct_db, $this->lang).
-                  '<br /><br /><em>'.i18n('Posted on %(date)s.', array('date' => i18nDate($this->project_forum->getDatetime(), $this->lang))).'</em>';
+                $construct['show_topic'] = TRUE;
 
-                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $this->post_registered_id || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
-                    $this->maincontent .= '<br />
-                    <ul style="margin-top: 10px;">
-                      <li><a href="project/'.$this->dbname.'/forum/add/'.$this->post_id.'">'.i18n('Edit').'</a></li>
-                    </ul>';
+                $construct['stopic_user'] = show_user_infos($this->post_unregistered_nick,
+                                                            $this->post_registered_id,
+                                                            $this->ct_db, $this->lang);
 
-                $this->maincontent .= '</td>
-                  <td style="padding: 5px;vertical-align: top;">'.$textview->prepare($this->project_forum->getText(), $this->project_forum->getAllownl2br()).'</td>
-                 </tr>            
-                </table>';
+                $construct['stopic_date'] = i18n('Posted on %(date)s.',
+                  array('date' => i18nDate($this->project_forum->getDatetime(), $this->lang)));
+
+                $construct['stopic_text'] = $textview->prepare($this->project_forum->getText(),
+                                                               $this->project_forum->getAllownl2br());
             }
+            else
+                $construct['show_topic'] = FALSE;
+
+            // Answers
+            $construct['answers'] = array();
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $page = $this->page[6] - 1;
+            else
+                $page = FALSE;
 
             $max = 10;
             if(!$page)
@@ -694,55 +699,47 @@ class View {
             $answers = $this->project_forum->getAnswersList('LIMIT '.$start.','.$max);
             foreach ($answers[1] as $answer)
             {
-                $this->maincontent .= '
-                <table style="margin-top: 20px;width: 100%;" class="border_bottom border_left" id="answer'.$answer['id'].'">
-                 <tr>
-                  <td style="width: 20%;vertical-align: top;" class="background_minor border_right">'
-                  .show_user_infos($answer['unregistered_nick'], $answer['registered_id'], $this->ct_db, $this->lang).
-                  '<br /><br /><em>'.i18n('Posted on %(date)s.', array('date' => i18nDate($answer['datetime'], $this->lang))).'</em>';
+                $user = show_user_infos($answer['unregistered_nick'],
+                                        $answer['registered_id'],
+                                        $this->ct_db, $this->lang);
 
-                if ($this->ct_session->isLogged() && ( $_SESSION['id'] == $answer['registered_id'] || is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ))
-                {
-                    $this->maincontent .= '<br />
-                    <ul style="margin-top: 10px;">
-                      <li><a href="project/'.$this->dbname.'/forum/answer/'.$this->post_id.'/'.$answer['id'].'">'.i18n('Edit').'</a></li>
-                    </ul>';
+                $date = i18n('Posted on %(date)s.',
+                    array('date' => i18nDate($answer['datetime'], $this->lang)));
 
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                        $this->maincontent .= '
-                        <form action="'.getURLbyTags($this->page).'" method="post">
-                          <p>
-                            <input type="hidden" name="parentpostid" value="'.$this->post_id.'" />
-                            <input type="hidden" name="postid" value="'.$answer['id'].'" />
+                $text = $textview->prepare($answer['text'], $answer['allow_nl2br']);
 
-                            <input type="submit" name="deleteanswer" value="'.i18n('Delete').'" onclick="javascript: return confirm(\''.i18n('Do you really want to delete this answer?').'\');" />
-                          </p>
-                        </form>';
-                }
+                $can_edit = FALSE;
+                if ($this->ct_session->isLogged() &&
+                   ($_SESSION['id'] == $answer['registered_id'] ||
+                    is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db)))
+                    $can_edit = TRUE;
 
-                $this->maincontent .= '</td>
-                  <td style="padding: 5px;vertical-align: top;max-width: 500px;overflow: auto;">'.$textview->prepare($answer['text'], $answer['allow_nl2br']).'</td>
-                 </tr>            
-                </table>';
+                array_push($construct['answers'],
+                           array('id'       => $answer['id'],
+                                 'user'     => $user,
+                                 'date'     => $date,
+                                 'text'     => $text,
+                                 'can_edit' => $can_edit));
             }
 
-            $this->maincontent .= '<table style="width: 100%;margin-top: 20px;"><tfoot>
-            <tr>
-            <td style="width: 80%;">';
-            $i = 0;
+            // Answers pagination
+            $construct['pagination']['links'] = '';
 
+            $i = 0;
             if($answers[0] > $max)
             {
                 while($i < ($answers[0] / $max))
                 {
                     if($i != $page)
                     {
-                        $this->maincontent .= '&nbsp;<a href="project/'.$this->dbname.'/forum/show/'.$this->post_id.'/'.($i + 1);
-                        $this->maincontent .= '">'.($i + 1).'</a>';
+                        $construct['pagination']['links'] .= '&nbsp;<a href="project/'.
+                            $this->dbname.'/forum/show/'.$this->post_id.'/'.
+                            ($i + 1).'">'.($i + 1).'</a>';
                     }
                     else
                     {
-                        $this->maincontent .= '&nbsp;<b>'.($i + 1).'</b>';
+                        $construct['pagination']['links'] .= '&nbsp;<b>'.($i + 1).'</b>';
                     }
 
                     $i++;
@@ -758,31 +755,26 @@ class View {
                 $write = $start;
             else
                 $write = ($start + 1);
-            
-            $this->maincontent .= '</td>
-            <td style="text-align: right;">'.i18n('%(start)d → %(max)d of %(total)d',
-                                                  array('start' => $write,
-                                                        'max' => $total,
-                                                        'total' => $answers[0]
-                                                 )).'</td>
-            </tr>
-            </tfoot>
-            </table>';
 
+            $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
+                                                     array('start' => $write,
+                                                           'max'   => $total,
+                                                           'total' => $answers[0]));
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
+            // Add
+            $construct['__tpl__'] = 'forum-add.tpl';
+            $construct['_dbname'] = $this->dbname;
+            $construct['_action'] = $this->action;
+            $construct['_categories'] = $this->categories;
+            $construct['form_error'] = $this->form_error;
+
+            $construct['is_logged'] = FALSE;
+            if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
+                $construct['is_logged'] = TRUE;
+
             $textview = getClass('textview');
-
-            if (isset($this->page[5]))
-                $this->maincontent .= '<h2>'.i18n('Edit a topic').'</h2>';
-            else
-                $this->maincontent .= '<h2>'.i18n('Post a new topic').'</h2>';
-
-            $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">';
-
-            if (is_string($this->form_error))
-                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
@@ -791,33 +783,6 @@ class View {
             else
                 $value = '';
 
-            $this->maincontent .= '<p><strong>'.i18n('Title:').'</strong><br />
-            <input type="text" name="title" style="width: 300px;" value="';
-
-            if (!empty($this->form_title))
-                $this->maincontent .= htmlspecialchars($this->form_title);
-            elseif (!empty($this->post_title))
-                $this->maincontent .= htmlspecialchars($this->post_title);
-            else
-                $this->maincontent .= '';
-            
-            $this->maincontent .= '" /><br /><br />
-            <strong>'.i18n('Category:').'</strong><br />
-            <select name="cat" style="width: 305px;">';
-
-            if (!empty($this->form_cat))
-                $cat = htmlspecialchars($this->form_cat);
-            elseif (!empty($this->post_cat))
-                $cat = htmlspecialchars($this->post_cat);
-            else
-                $cat = '';
-
-            foreach ($this->categories as $catkey => $catvalue)
-                if ($cat == $catkey)
-                    $this->maincontent .= '<option value="'.$catkey.'" selected="selected">'.$catvalue.'</option>';
-                else
-                    $this->maincontent .= '<option value="'.$catkey.'">'.$catvalue.'</option>';
-
             if (isset($this->form_allow_nl2br))
                 $check = $this->form_allow_nl2br;
             elseif (isset($this->allow_nl2br))
@@ -825,45 +790,47 @@ class View {
             else
                 $check = TRUE;
 
-            $this->maincontent .= '</select><br /><br />
-            <strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value, $check).'</p>';
+            $construct['textview'] = $textview->loadView($value, $check);
+
+            if (!empty($this->form_title))
+                $construct['form_title'] = htmlspecialchars($this->form_title);
+            elseif (!empty($this->post_title))
+                $construct['form_title'] = htmlspecialchars($this->post_title);
+            else
+                $construct['form_title'] = '';
+
+            if (isset($this->get_cat))
+                $construct['form_cat'] = $this->get_cat;
+            elseif (!empty($this->form_cat))
+                $construct['form_cat'] = htmlspecialchars($this->form_cat);
+            elseif (!empty($this->post_cat))
+                $construct['form_cat'] = htmlspecialchars($this->post_cat);
+            else
+                $construct['form_cat'] = '';
 
             if (!$this->ct_session->isLogged())
             {
-                $captcha = generateCaptcha();
+                $construct['captcha'] = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
-                <strong>'.i18n('Captcha security:').'</strong><br />
-                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
-                <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                    <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'.i18n('Nickname:').'</strong><br />
-                <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
                 if (!empty($this->form_nickname))
-                    echo htmlspecialchars($this->form_nickname);
-                $this->maincontent .= '" /></div>';
+                    $construct['form_nick'] = htmlspecialchars($this->form_nickname);
+                else
+                    $construct['form_nick'] = '';
             }
-
-            $this->maincontent .= '
-            <p><br />
-            <input type="submit" class="submit" value="'.i18n('Post').'" />
-            </p>
-            </form>';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'answer')
         {
+            // Answer
+            $construct['__tpl__'] = 'forum-answer.tpl';
+            $construct['_dbname'] = $this->dbname;
+            $construct['_action'] = $this->action;
+            $construct['form_error'] = $this->form_error;
+
+            $construct['is_logged'] = FALSE;
+            if ($this->ct_session->isLogged() && $this->page[4] != 'edit')
+                $construct['is_logged'] = TRUE;
+
             $textview = getClass('textview');
-
-            if (isset($this->page[6]))
-                $this->maincontent .= '<h2>'.i18n('Edit a reply').'</h2>';
-            else
-                $this->maincontent .= '<h2>'.i18n('Post a new reply').'</h2>';
-
-            $this->maincontent .= '<form action="'.getURLbyTags($this->page).'" method="post" id="form">';
-
-            if (is_string($this->form_error))
-                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
 
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
@@ -879,33 +846,20 @@ class View {
             else
                 $check = TRUE;
 
-            $this->maincontent .= '<strong>'.i18n('Message:').'</strong><br />'.$textview->loadView($value, $check).'</p>';
+            $construct['textview'] = $textview->loadView($value, $check);
 
             if (!$this->ct_session->isLogged())
             {
-                $captcha = generateCaptcha();
+                $construct['captcha'] = generateCaptcha();
 
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
-                <strong>'.i18n('Captcha security:').'</strong><br />
-                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
-                <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                    <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'.i18n('Nickname:').'</strong><br />
-                <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
                 if (!empty($this->form_nickname))
-                    echo htmlspecialchars($this->form_nickname);
-                $this->maincontent .= '" /></div>';
+                    $construct['form_nick'] = htmlspecialchars($this->form_nickname);
+                else
+                    $construct['form_nick'] = '';
             }
-
-            $this->maincontent .= '
-            <p><br />
-            <input type="submit" class="submit" value="'.i18n('Post').'" />
-            </p>
-            </form>';
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

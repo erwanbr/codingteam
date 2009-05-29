@@ -34,6 +34,10 @@ p {
   padding-top: 5px;
 }
 
+blockquote p {
+  padding: 0;
+}
+
 .feed {
   display: block;
   text-align: right;
@@ -1010,6 +1014,20 @@ input.jabberid {
 #content li.modifiedfiles:hover span.anchor a {
   display: inline;
   text-decoration: none;
+}
+
+#content .forum-anchor {
+  float: right;
+  padding: 2px;
+}
+
+#content .forum-anchor a:link, #content .forum-anchor a:visited {
+  color: #8e8e8e;
+}
+
+#content .forum-anchor a:hover {
+  text-decoration: none;
+  color: #363636;
 }
 
 

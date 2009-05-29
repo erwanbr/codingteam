@@ -139,6 +139,12 @@ class Database
                         // key = value (Warning: value is not escaped)
                         $sql .= $pre.$o.$key.$o.' = '.$o.$value[0].$o;
                     }
+                    elseif ($value[1] == '!')
+                    {
+                        // key != value
+                        $sql .= $pre.$o.$key.$o.' != ?';
+                        array_push($paramArray, $value[0]);
+                    }
                     elseif ($value[2] == 'BETWEEN')
                     {
                         // key BETWEEN first_value and second_value

@@ -29,6 +29,7 @@ class Forum {
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
 
@@ -80,11 +81,13 @@ class Forum {
 
         $l = date('Y-m-d H:i:s', $date_up);
         $f = date('Y-m-d H:i:s', $date_down);
+        $s = date('Y-m-d H:i:s', 0);
 
         return $this->ct_db->select('projects_forum, projects_forum_answers',
-array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
-      'projects_forum_answers.postid'   => array('projects_forum.id', 'FIELD'),
-      'projects_forum.projectid'        => $projectid),
+array('projects_forum.projectid'        => $projectid,
+      'projects_forum.datetime'         => array($s, $l, 'BETWEEN'),
+      'projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
+      'projects_forum_answers.postid'   => array('projects_forum.id', 'FIELD')),
       '*', 'ORDER BY projects_forum_answers.id DESC');
     }
 
@@ -161,7 +164,7 @@ array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
     {
         $req = $this->ct_db->select('projects_forum_answers',
                                     array('id' => $postid),
-                                    'text, allow_nl2br, registered_id', $sql);
+                                    '*');
 
         return $req[0];
     }
@@ -273,9 +276,35 @@ array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
      */
     function getTopics($category, $projectid, $sql='')
     {
-        return $this->ct_db->select('projects_forum',
-                                    array('projectid' => $projectid,
-                                          'category'  => $category), '*', $sql);
+        $results =  $this->ct_db->select('projects_forum',
+                     array('projectid' => $projectid,
+                           'category'  => $category), '*', $sql);
+
+        for ($i=0; $i<count($results); $i++)
+        {
+            if ($results[$i]['answers'] > 0)
+            {
+                $answer = self::loadAnswer($results[$i]['last_answer_id']);
+                $date = $answer['datetime'];
+            }
+            else
+            {
+                $date = $results[$i]['datetime'];
+            }
+
+            $results[$i]['timestamp'] = convertDate($date, 'datetime', 'timestamp');
+        }
+
+        function cmp($a, $b)
+        {
+            if ($a['timestamp'] == $b['timestamp'])
+                return 0;
+
+            return ($a['timestamp'] > $b['timestamp']) ? -1 : 1;
+        }
+        usort($results, 'cmp');
+
+        return $results;
     }
 
 
@@ -325,6 +354,22 @@ array('projects_forum_answers.datetime' => array($f, $l, 'BETWEEN'),
                                     array('is_open' => $value),
                                     array('projectid' => $projectid,
                                           'id'        => $id));
+    }
+
+
+    /**
+     * Unload
+     *
+     * Unoad a topic.
+     */
+    function unload()
+    {
+        $this->loaded = FALSE;
+        
+        unset($this->id, $this->projectid, $this->category, $this->title,
+              $this->text, $this->allow_nl2br, $this->unregistered_nick,
+              $this->registered_id, $this->author_ip, $this->answers,
+              $this->last_answer_id, $this->is_open);
     }
 
 

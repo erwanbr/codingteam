@@ -526,8 +526,8 @@ function is_affiliation($user_id, $project_id, $db)
             $admins_list = $admins->getAdmins($project_id, 'project');
 
             if (sizeof($admins_list) > 0)
-                for ($i=0; $i<=sizeof($admins_list); $i++)
-                    if ($admins_list[$i]['userid'] == $user_id)
+                foreach ($admins_list as $admin)
+                    if ($admin['userid'] == $user_id)
                         $result = TRUE;
         }
     }

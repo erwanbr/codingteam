@@ -32,6 +32,11 @@ class Timeline {
         else
             exit('Error.');
 
+        // Guess datetime format
+        $space = explode(' ', $date);
+        if (count($space) == 1)
+            $date .= ' 23:59:59';
+
         $infos = array($date, $days);
         $timeline = array();
         foreach ($feeds as $feed)
@@ -251,8 +256,8 @@ class Timeline {
                 break;
 
             case 'forum':
-                $doc = getClass('project.forum', $this->ct_db);
-                $latest = $doc->getTopicsByInterval($projectid, $date, $days);
+                $forum = getClass('project.forum', $this->ct_db);
+                $latest = $forum->getTopicsByInterval($projectid, $date, $days);
 
                 foreach ($latest as $item)
                 {
@@ -275,8 +280,8 @@ class Timeline {
                 break;
 
             case 'forum-answers':
-                $doc = getClass('project.forum', $this->ct_db);
-                $latest = $doc->getAnswersByInterval($projectid, $date, $days);
+                $forum = getClass('project.forum', $this->ct_db);
+                $latest = $forum->getAnswersByInterval($projectid, $date, $days);
 
                 foreach ($latest as $item)
                 {
@@ -288,13 +293,33 @@ class Timeline {
                     else
                         $user_name = $item['unregistered_nick'];
 
-                    $link = CT_BASEURL.'project/'.$dbname.'/forum/show/'.$item['postid'];
+                    $forum->load($item['postid']);
+                    $total = $forum->getAnswersList();
+                    $nbtotal = $total[0] + 1;
+                    $max = 10;
+
+                    $i = 0;
+
+                    if($nbtotal > $max)
+                        while($i < ($nbtotal / $max))
+                            $i++;
+                    else
+                        $i == 0;
+
+                    if ($i != 0)
+                        $page = '/'.$i;
+                    else
+                        $page = '';
+
+                    $link = CT_BASEURL.'project/'.$dbname.'/forum/show/'.$item['postid'].$page.'#answer'.$item['id'];
                     array_push($return, array('title'  => 'Re: '.$item['title'],
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
                                               'author' => $user_name,
                                               'text'   => $item['text'],
                                               'type'   => 'forum'));
+
+                    $forum->unload();
                 }
                 break;
 
