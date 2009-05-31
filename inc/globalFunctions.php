@@ -652,6 +652,87 @@ function cryptmail($mail)
 
 
 /**
+ * HTMLSourceView
+ *
+ * Show a beautiful syntax-highlighted source code in a semantic way and valid
+ * XHTML 1.0 Strict and CSS 2.1.
+ *
+ * @param $source
+ *   The source code you want to highlight.
+ * @param $lang
+ *   The language of this snippet.
+ * @param $hlline (optional)
+ *   A line you want to highlight.
+ * @param $link (optional)
+ *   An optional link base for lines anchors.
+ * @param $n (optional)
+ *   FALSE if you don't want to add line breaks.
+ * @return
+ *   The HTMLSourceView.
+ */
+function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
+{
+    require_once(CT_BASEDIR.'/inc/libs/geshi.php');
+
+    $geshi = new GeSHi($source, $lang);
+    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
+    $geshi->set_header_type(GESHI_HEADER_NONE);
+    $geshi->enable_multiline_span(FALSE);
+    $geshi->enable_keyword_links(TRUE);
+    $geshi->set_line_ending("\n");
+    $_code = $geshi->parse_code();
+
+    $code_ = explode("\n", $_code);
+
+    if ($hlline)
+    {
+        list($hl_lines, $hl_line) = $hlline;
+        array_pop($code_);
+    }
+
+    if ($link)
+        list($url, $hash) = $link;
+
+    $code_future = '';
+    $code = '<div class="code border_top border_left border_bottom '.
+            'border_right background_code_ln" style="width: 98%;">'.
+            '<div class="border_right lines">';
+
+    $i = 0;
+    foreach ($code_ as $line)
+    {
+        if ($hlline && $hl_lines[$i] == $hl_line)
+            $class = 'background_original';
+        elseif ($i & 1)
+            $class = 'background_code_first';
+        else
+            $class = 'background_code_second';
+
+        if ($link)
+        {
+            $f = '<a href="'.$url.'#'.$hash.'line-'.$i.'">';
+            $l = '</a>';
+        }
+
+        $code .= '<span class="linenumber" '.((!$hlline) ? 'id="'.$hash.
+                 'line-'.$i.'"' : '').'>'.
+                   (($hlline && $hl_lines[$i] == $hl_line) ? '<strong>' : '').
+                   ((!$link) ? $hl_lines[$i] : $f.$i.$l).
+                   (($hlline && $hl_lines[$i] == $hl_line) ? '</strong>' : '').
+                 '</span>'.(($n) ? "\n" : '');
+
+        $code_future .= '<span class="line '.$class.'">'.$line.
+                        (($n) ? "\n" : '').'</span>';
+
+        $i ++;
+    }
+
+    $code .= '</div><div class="src"><pre>'.$code_future.'</pre></div></div>';
+    return $code;
+}
+
+
+/**
  * Show user infos
  *
  * Show the nickname and the avatar of an user and show a contact toolbar too. 

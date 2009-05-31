@@ -227,53 +227,8 @@ class ErrorHandler
                             array_push($lines, ($i+1));
                         }
 
-                    require_once(CT_BASEDIR.'/inc/libs/geshi.php');
-                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/php.php'))
-                    {
-                        $geshi = new GeSHi($output, 'php');
-                        $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
-                        $geshi->set_header_type(GESHI_HEADER_NONE);
-                        $geshi->enable_multiline_span(FALSE);
-                        $geshi->enable_keyword_links(TRUE);
-                        $geshi->set_line_ending("\n");
-                        $_code = $geshi->parse_code();
-                    }
-
-                    $code_ = explode("\n", $_code);
-                    array_pop($code_);
-
-                    $code_future = '';
-                    $code = '<table class="code border_top border_left '.
-                            'border_bottom border_right background_code_ln" '.
-                            'style="width: 98%;"><tr><td class="border_right '.
-                            ' lines">';
-
-                    $i = 0;
-                    foreach ($code_ as $line)
-                    {
-                        if ($lines[$i] == $error[3])
-                            $class = 'background_original';
-                        elseif ($i & 1)
-                            $class = 'background_code_second';
-                        else
-                            $class = 'background_code_first';
-
-                        $code .= '<span class="linenumber">'.
-                                 (($lines[$i] == $error[3]) ? '<strong>' : '').
-                                 $lines[$i].
-                                 (($lines[$i] == $error[3]) ? '</strong>' : '').
-                                 '</span>'."\n";
-
-                        $code_future .= '<span class="line '.$class.'">'.$line.
-                                        "\n".'</span>';
-
-                        $i ++;
-                    }
-
-                    $code .= '</td><td class="code"><div class="container">'.
-                             '<div><pre><span class="code">'.$code_future.
-                             '</span></pre></div></div></td>'.
-                             '</tr></table>';
+                    $hlline = array($lines, $error[3]);
+                    $code = HTMLSourceView($output, 'php', $hlline);
                 }
 
                 $dbimg = 'public/images/icons/emblems/emblem-important.png';
@@ -282,7 +237,7 @@ class ErrorHandler
     <td style="vertical-align:top;width: 70%;">
       <h4>'.i18n('Code').'</h4>
       <strong>'.$error[2].'</strong>
-      '.$code.'
+      <div class="errdebug">'.$code.'</div>
     </td>
     <td style="vertical-align:top;width: 30%;">
       <h4>'.i18n('Memory dump').'</h4>
@@ -290,6 +245,8 @@ class ErrorHandler
     </td>
   </tr>
 </table>
+
+<p style="clear: both;">&nbsp;</p>
 
 <div style="background-image: url(\''.$dbimg.'\');background-repeat: '.
   'no-repeat;padding-left: 20px;height: 18px;">

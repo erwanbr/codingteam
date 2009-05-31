@@ -138,32 +138,9 @@ class View {
             }
 
             $_code = $this->paste->getCode();
-            $code_ = explode("\n", $_code);
-            $code_future = '';
-            $code = '<table class="code border_top border_left '.
-                    'border_bottom border_right background_code_ln" '.
-                    'style="width: 99%;"><tr><td class="border_right  lines">';
-
-            $i = 1;
-            foreach ($code_ as $line)
-            {
-                if ($i & 1)
-                    $class = 'background_code_second';
-                else
-                    $class = 'background_code_first';
-
-                $code .= '<span class="linenumber" id="line-'.$i.'">'.
-                         '<a href="'.getURLByTags($this->page).'#line-'.$i.'">'.
-                         $i.'</a></span>';
-
-                $code_future .= '<span class="line '.$class.'">'.$line.'</span>';
-
-                $i ++;
-            }
-
-            $code .= '</td><td class="code"><div class="container"><div><pre>'.
-                     '<span class="code">'.$code_future.'</span></pre></div>'.
-                     '</div></td></tr></table>';
+            $_lang = $this->paste->getLanguage();
+            $link = array(getURLByTags($this->page), '');
+            $code = HTMLSourceView($_code, $_lang, FALSE, $link);
 
             $construct['code'] = $code;
         }

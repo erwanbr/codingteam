@@ -105,62 +105,30 @@ class Textview {
              */
             function code_parse($code)
             {
-                require(CT_BASEDIR.'/inc/data/language.php');
-                require_once(CT_BASEDIR.'/inc/libs/geshi.php');
-
                 if (!empty($code[2]))
                 {
                     $lang = $code[1];
                     $txt = $code[2];
-        
-                    // Colorize the code
-                    if(array_key_exists($lang, $language) && file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$lang.'.php'))
-                        $geshi = new GeSHi($txt, $lang);
+
+                    require(CT_BASEDIR.'/inc/data/language.php');
+                    if(array_key_exists($lang, $language) &&
+                       file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$lang.'.php'))
+                        $lang = $lang;
                     else
-                        $geshi = new GeSHi($code[1], 'text');
+                        $lang = 'text';
                 }
                 else
-                    $geshi = new GeSHi($code[1], 'text');
-
-                $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
-                $geshi->set_header_type(GESHI_HEADER_NONE);
-                $geshi->enable_multiline_span(FALSE);
-                $geshi->enable_keyword_links(TRUE);
-                $_code = $geshi->parse_code();
+                {
+                    $txt = $code[1];
+                    $lang = 'text';
+                }
 
                 global $textview_number_of_code_in_this_page;
                 $textview_number_of_code_in_this_page ++;
                 $hash = $textview_number_of_code_in_this_page;
 
-                // Disable smiley in source code
-                $_code = str_replace(':', '&#58;', $_code);
-
-                $code_ = explode("\n", $_code);
-                $code_future = '';
-                $code = '<table class="code border_top border_left '.
-                        'border_bottom border_right background_code_ln" '.
-                        'style="width: 99%;"><tr><td class="border_right lines">';
-
-                $i = 1;
-                foreach ($code_ as $line)
-                {
-                    if ($i & 1)
-                        $class = 'background_code_second';
-                    else
-                        $class = 'background_code_first';
-
-                    $code .= '<span class="linenumber" id="c'.$hash.'-line-'.$i.
-                             '"><a href="'.$_SERVER['REQUEST_URI'].'#c'.$hash.
-                             '-line-'.$i.'">'.$i.'</a></span>';
-
-                    $code_future .= '<span class="line '.$class.'">'.$line.'</span>';
-
-                    $i ++;
-                }
-
-                $code .= '</td><td class="code"><div class="container"><div><pre>'.
-                         '<span class="code">'.$code_future.'</span></pre></div>'.
-                         '</div></td></tr></table>';
+                $link = array($_SERVER['REQUEST_URI'], 'c'.$hash);
+                $code = HTMLSourceView($txt, $lang, FALSE, $link, FALSE);
 
                 return $code;
             }

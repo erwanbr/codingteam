@@ -240,30 +240,7 @@ class Paste {
     function getCode()
     {
         if ($this->loaded)
-        {
-            // Colorize the code
-            require(CT_BASEDIR.'/inc/data/language.php');
-            if(array_key_exists($this->language, $language))
-            {
-                require(CT_BASEDIR.'/inc/libs/geshi.php');
-                if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.$this->language.
-                                '.php'))
-                {
-                    $geshi = new GeSHi($this->source, $this->language);
-                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
-                    $geshi->set_header_type(GESHI_HEADER_NONE);
-                    $geshi->enable_multiline_span(FALSE);
-                    $geshi->enable_keyword_links(TRUE);
-                    $code = $geshi->parse_code();
-                }
-                else
-                    exit('Error.');
-            }
-            else
-                exit('Error.');
-
-            return $code;
-        }
+            return $this->source;
     }
     
     function getTime()

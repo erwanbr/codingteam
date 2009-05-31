@@ -334,41 +334,8 @@ class View {
                     require(CT_BASEDIR.'/inc/libs/geshi.php');
                     $geshi = new GeSHi();
                     $lang = $geshi->get_language_name_from_extension($ext);
-                    $geshi->set_source($content);
-                    $geshi->set_language($lang);
-                    $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);
-                    $geshi->set_header_type(GESHI_HEADER_NONE);
-                    $geshi->enable_multiline_span(FALSE);
-                    $geshi->enable_keyword_links(TRUE);
-                    $geshi->set_line_ending("\n");
-                    $code = $geshi->parse_code();
-
-                    $code_ = explode("\n", $code);
-                    $code_future = '';
-                    $code = '<table class="code border_top border_left '.
-                            'border_bottom border_right background_code_ln" '.
-                            'style="width: 98%;"><tr><td class="border_right '.
-                            ' lines">';
-                    $i = 1;
-                    foreach ($code_ as $line)
-                    {
-                        if ($i & 1)
-                            $class = 'background_code_second';
-                        else
-                            $class = 'background_code_first';
-
-                        $code .= '<span class="linenumber" id="line-'.$i.'">'.
-                                 '<a href="'.getURLByTags($this->page).'#line-'.$i.'">'.
-                                 $i.'</a></span>';
-
-                        $code_future .= '<span class="line '.$class.'">'.$line."\n".'</span>';
-
-                        $i ++;
-                    }
-                    $code .= '</td><td class="code"><div class="container">'.
-                             '<div><pre><span class="code">'.$code_future.
-                             '</span></pre></div></div></td>'.
-                             '</tr></table>';
+                    $link = array(getURLByTags($this->page), '');
+                    $code = HTMLSourceView($content, $lang, FALSE, $link);
 
                     $construct['code'] = $code;
                 }
