@@ -17,11 +17,12 @@
 class Doc {
     private $ct_db;
     public $id, $projectid, $link, $text, $log, $allow_nl2br, $is_public, 
-    $datetime, $unregistered_nick, $registered_id, $author_ip;
+           $datetime, $unregistered_nick, $registered_id, $author_ip;
 
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
 
@@ -47,40 +48,85 @@ class Doc {
         $f = date('Y-m-d H:i:s', $date_down);
 
         return $this->ct_db->select('projects_doc',
-                                    array('projectid' => $projectid,
-                                          'datetime' => array($f, $l, 'BETWEEN')),
-                                    '*', 'ORDER BY id DESC');
+                array('projectid' => $projectid,
+                      'datetime' => array($f, $l, 'BETWEEN')),
+                '*', 'ORDER BY id DESC');
     }
 
 
+    /**
+     * Get latest
+     *
+     * Get 10 latest documentation pages.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An array of pages.
+     */
     function getLatest($projectid)
     {
-        return $this->ct_db->select('projects_doc', array('projectid' => $projectid), '*', 'ORDER BY id DESC LIMIT 10');
+        return $this->ct_db->select('projects_doc',
+                array('projectid' => $projectid),
+                '*', 'ORDER BY id DESC LIMIT 10');
     }
 
+
+    /**
+     * Add a page
+     *
+     * Add a page in the documentation.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $array
+     *   An array describing the new page.
+     * @return
+     *   The PDO output.
+     */
     function addPage($projectid, $array)
     {
-        return $this->ct_db->insert('projects_doc', array('projectid' => $projectid,
-                                                          'link' => $array['link'],
-                                                          'text' => $array['text'],
-                                                          'log' => $array['log'],
-                                                          'allow_nl2br' => $array['allow_nl2br'],
-                                                          'is_public' => $array['is_public'],
-                                                          'datetime' => $array['datetime'],
-                                                          'unregistered_nick' => $array['unregistered_nick'],
-                                                          'registered_id' => $array['registered_id'],
-                                                          'author_ip' => $array['author_ip']
-                                                         ));
+        return $this->ct_db->insert('projects_doc',
+                array('projectid'         => $projectid,
+                      'link'              => $array['link'],
+                      'text'              => $array['text'],
+                      'log'               => $array['log'],
+                      'allow_nl2br'       => $array['allow_nl2br'],
+                      'is_public'         => $array['is_public'],
+                      'datetime'          => $array['datetime'],
+                      'unregistered_nick' => $array['unregistered_nick'],
+                      'registered_id'     => $array['registered_id'],
+                      'author_ip'         => $array['author_ip']));
     }
 
+
+    /**
+     * Unload
+     *
+     * Unload a previously loaded page.
+     */
     function unload()
     {
         $this->loaded = FALSE;
         
-        unset($this->id, $this->projectid, $this->link, $this->text, $this->log, $this->allow_nl2br, $this->is_public, 
-        $this->datetime, $this->unregistered_nick, $this->registered_id, $this->author_ip);
+        unset($this->id, $this->projectid, $this->link, $this->text,
+              $this->log, $this->allow_nl2br, $this->is_public,
+              $this->datetime, $this->unregistered_nick, $this->registered_id,
+              $this->author_ip);
     }
 
+
+    /**
+     * Load
+     *
+     * Load a documentation page.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $link
+     *   The link name of the page.
+     * @param $timestamp
+     *   The timestamp of the page's version (default is LATEST).
+     * @return
+     *   TRUE if the page is loaded.
+     */
     function load($projectid, $link, $timestamp='LATEST')
     {
         if ($this->loaded)
@@ -92,10 +138,13 @@ class Doc {
             else
             {
                 $date = date('Y-m-d H:i:s', $timestamp);
-                $where = array('projectid' => $projectid, 'link' => $link, 'datetime' => $date);
+                $where = array('projectid' => $projectid,
+                               'link'      => $link,
+                               'datetime'  => $date);
             }
 
-            $req = $this->ct_db->select('projects_doc', $where, '*', 'ORDER BY id DESC LIMIT 1');
+            $req = $this->ct_db->select('projects_doc', $where,
+                                        '*', 'ORDER BY id DESC LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -122,14 +171,20 @@ class Doc {
     function getPageLog()
     {
         if ($this->loaded)
-            return $this->ct_db->select('projects_doc', array('projectid' => $this->projectid, 'link' => $this->link), '*', 'ORDER BY id DESC');
+            return $this->ct_db->select('projects_doc',
+                    array('projectid' => $this->projectid,
+                          'link' => $this->link), '*', 'ORDER BY id DESC');
     }
 
     function isLatest()
     {
         if ($this->loaded)
         {
-            $req = $this->ct_db->select('projects_doc', array('projectid' => $this->projectid, 'link' => $this->link), '*', 'ORDER BY id DESC LIMIT 1');
+            $req = $this->ct_db->select('projects_doc',
+                    array('projectid' => $this->projectid,
+                          'link' => $this->link),
+                    '*', 'ORDER BY id DESC LIMIT 1');
+
             if ($this->id == $req[0]['id'])
                 return TRUE;
             else
@@ -142,7 +197,8 @@ class Doc {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->ct_db->update('projects_doc', array($field => $value), array('id' => $this->id));
+            $this->ct_db->update('projects_doc', array($field => $value),
+                                                 array('id' => $this->id));
     }
 
     function getId()

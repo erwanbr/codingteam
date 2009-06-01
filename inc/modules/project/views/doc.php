@@ -17,7 +17,7 @@
 class View {
     private $session, $db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
         
         if (empty($this->page[2]))
         {
@@ -180,6 +178,7 @@ class View {
 
         $this->metatags['title'] = $title;
         $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
+        $this->metatags['javascript'] = 'public/textview-func.js';
 
         // Check if the given pagename is correct
         $is_valid_pagename = ereg('^(([A-Z]{1}[a-z]+){2,})$', urldecode($this->page_name));
@@ -346,13 +345,18 @@ class View {
         }
     }
 
-    function showPage()
+    function constructView()
     {
         $textview = getClass('textview');
-        $this->maincontent .= '<h1>'.i18n('Documentation').'</h1>';
 
-        if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' &&
+            !empty($this->page[5]))
         {
+            // Edit a page
+            $construct['__tpl__'] = 'doc-edit.tpl';
+
+            $construct['pagename'] = $this->page_name;
+
             if (!empty($this->page_content))
                 if (isset($this->form_allow_nl2br))
                     $allow = $this->form_allow_nl2br;
@@ -361,137 +365,97 @@ class View {
             else
                 $allow = TRUE;
 
-            $this->maincontent .= '<h2>Edit '.$this->page_name.'</h2>
-            <form action="'.getURLbyTags($this->page).'" method="post" id="form">';
-
-            if (is_string($this->form_error))
-                $this->maincontent .= '<div class="box error">'.$this->form_error.'</div>';
-
-            if (is_string($this->form_previsualise))
-            {
-                $output = $textview->prepare($this->form_previsualise, $this->form_allow_nl2br, $this->dbname);
-                $this->maincontent .= '<div style="margin: 5px;padding: 5px;" class="border_top border_bottom border_left border_right">'.$output['content'].'</div>';
-            }
-
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
             else
                 $value = htmlspecialchars($this->page_content);
 
-            $this->maincontent .= '<p><strong>'.i18n('Page content:').'</strong><br />'.$textview->loadView($value, $allow).'<br />
-            <br /><strong>'.i18n('Log message:').'</strong><br />
-            <input type="text" name="log" style="width: 300px;" value="';
+            $construct['textview'] = $textview->loadView($value, $allow);
+            $construct['form_error'] = $this->form_error;
+
+            if (isset($this->form_previsualise) && is_string($this->form_previsualise))
+            {
+                $output = $textview->prepare($this->form_previsualise, $this->form_allow_nl2br, $this->dbname);
+                $construct['form_previsualise'] = $output['content'];
+            }
+            else
+                $construct['form_previsualise'] = FALSE;
 
             if (!empty($this->form_log))
-                $this->maincontent .= htmlspecialchars($this->form_log);
+                $construct['form_log'] = htmlspecialchars($this->form_log);
             else
-                $this->maincontent .= '';
-            
-            $this->maincontent .= '" /></p>';
-
-            if (!$this->ct_session->isLogged())
-            {
-                $captcha = generateCaptcha();
-
-                $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
-                <strong>'.i18n('Captcha security:').'</strong><br />
-                '.i18n('In order to check you are not a robot, please answer to that simple question:').'<br />
-                <div class="justify">'.$captcha[0].' + '.$captcha[1].'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input type="text" style="width:40px;" maxlength="255" name="'.$_SESSION['captcha'].'" value="" />
-                    <input type="text" name="captcha_" value="'.$captcha[2].'" class="captcha" /></div><br />
-                <strong>'.i18n('Nickname:').'</strong><br />
-                <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="';
-                if (!empty($this->form_nickname))
-                    echo htmlspecialchars($this->form_nickname);
-                $this->maincontent .= '" /></div>';
-            }
+                $construct['form_log'] = '';
 
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $this->maincontent .= '<div style="margin: 20px;width: 280px;padding-left: 15px;" class="border_left">
-                    <strong>'.i18n('Select the rule for this page:').'</strong><br />
-                    <select name="rule">
-                    <option value="true"';
+                $construct['is_logged'] = TRUE;
+            else
+            {
+                $construct['is_logged'] = FALSE;
+                $construct['captcha'] = generateCaptcha();
 
-                    if ($this->project_doc->getIs_public())
-                        $this->maincontent .= ' selected="selected"';
-                    
-                    $this->maincontent .= '>'.i18n('Everyone can edit this page').'</option>
-                    <option value="false"';
+                if (!empty($this->form_nickname))
+                    $construct['form_nick'] = htmlspecialchars($this->form_nickname);
+                else
+                    $construct['form_nick'] = '';
+            }
 
-                    if (!$this->project_doc->getIs_public())
-                        $this->maincontent .= ' selected="selected"';
+            $construct['is_projectadmin'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['is_projectadmin'] = TRUE;
 
-                    $this->maincontent .= '>'.i18n('Only projects admins can edit this page').'</option>
-                    </select>
-                    </div>';
-                }
-
-            $this->maincontent .= '
-            <p><br /><br />
-            <input name="previsualise" type="submit" class="submit" value="'.i18n('Preview').'" />
-            <input type="submit" class="submit" value="'.i18n('Edit this page').'" style="font-weight: bold;" />
-            </p>
-            </form>';
+            $construct['page_ispublic'] = $this->project_doc->getIs_public();
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
+        elseif (!empty($this->page[4]) && $this->page[4] == 'log' &&
+                !empty($this->page[5]))
         {
+            // Page log
+            $construct['__tpl__'] = 'doc-log.tpl';
 
-            $this->maincontent .= '<h2>'.i18n('Revision history for %(name)s', array('name' => $this->page_name)).'</h2>
+            $construct['_dbname'] = $this->dbname;
+            $construct['pagename'] = $this->page_name;
 
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Feed subscription: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('Atom').'</a>'
-                  )).'
-            </div>
+            $construct['feed'] = i18n('This page feed: %(rss)s or %(atom)s.',
+                                  array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
+                                                 i18n('RSS').'</a>',
+                                        'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
+                                                  i18n('Atom').'</a>'));
 
-            <table style="width: 100%;">
-            <thead><tr>
-            <th class="current-th" style="width: 12%;">'.i18n('Date').'</th>
-            <th style="width: 12%;">'.i18n('Author').'</th>
-            <th style="width: auto;">'.i18n('Log').'</th>
-            </tr></thead>
-            <tbody>';
+            $construct['log'] = array();
 
             $log = $this->project_doc->getPageLog();
-            for ($i=0; $i<count($log); $i++)
+            foreach ($log as $item)
             {
-                $date = explode(' ', i18nDate($log[$i]['datetime'], $this->lang));
+                $date = explode(' ', i18nDate($item['datetime'], $this->lang));
+                $time = convertDate($item['datetime'], 'datetime', 'timestamp');
 
-                $nck = $log[$i]['unregistered_nick'];
+                $nck = $item['unregistered_nick'];
                 if (!empty($nck))
-                    $nickname = '<strong>'.htmlspecialchars($log[$i]['unregistered_nick']).'</strong>';
+                    $nickname = '<strong>'.htmlspecialchars($item['unregistered_nick']).'</strong>';
                 else
                 {
-                    $user = getUser($log[$i]['registered_id'], $this->ct_db);
+                    $user = getUser($item['registered_id'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
                     $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
                 }
 
-                if ($i & 1)
-                    $class = 'background_table_second';
-                else
-                    $class = 'background_table_first';
 
-                $this->maincontent .= '<tr>
-                <td class="current-td center"><a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.$date[0].'</a></td>
-                <td class="'.$class.' center">'.$nickname.'</td>
-                <td class="'.$class.'">';
-
-                if ($i != (count($log) - 1))
-                    $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.convertDate($log[$i]['datetime'], 'datetime', 'timestamp').'">'.i18n('Differences').'</a> - ';
-
-                $this->maincontent .= '<em>'.htmlspecialchars($log[$i]['log']).'</em></td>
-                </tr>';
+                array_push($construct['log'],
+                    array('date' => $date[0],
+                          'time' => $time,
+                          'nick' => $nick,
+                          'log'  => htmlspecialchars($item['log'])));
             }
-
-            $this->maincontent .= '</tbody>
-            </table>';
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'diff' && !empty($this->page[5]))
+        elseif (!empty($this->page[4]) && $this->page[4] == 'diff' &&
+                !empty($this->page[5]))
         {
+            // Differences
+            $construct['__tpl__'] = 'doc-diff.tpl';
+
+            $construct['pagename'] = $this->page_name;
+
             $req = explode(':', $this->page_name_diff);
             $first_version = $req[1];
             $second_version = $req[2];
@@ -515,94 +479,76 @@ class View {
 
             // Request diff lib
             require(CT_BASEDIR.'/inc/libs/diff.class.php');
-            $diff = new Diff(explode("\n", $first_text), explode("\n", $second_text), 1);
+            $diff = new Diff(explode("\n", $first_text),
+                             explode("\n", $second_text), 1);
 
-            $this->maincontent = '<h1>'.i18n('Documentation').'</h1>
-            <h2>'.i18n('Differences for %(name)s', array('name' => $this->page_name)).'</h2>
-            '.i18n('Differences between %(first)s and %(second)s (latest).',
-                   array('first' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>',
-                         'second' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>'
-                  )).'<div class="code">'.$diff->output.'</div>
-            
-            <p style="margin-top: 20px;display: block;margin-left: auto;margin-right: auto;width: 95%;">
-            <textarea name="first" style="width: 45%;" rows="20" cols="30" readonly="readonly">'.htmlspecialchars($first_text).'</textarea>
-            &nbsp;&nbsp;&nbsp;
-            <textarea name="second" style="width: 45%;" rows="20" cols="30" readonly="readonly">'.htmlspecialchars($second_text).'</textarea>
-            </p>';
+            $construct['output'] = $diff->output;
+
+            $construct['infos'] = i18n('Differences between %(first)s and %(second)s (latest).',
+                array('first' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>',
+                      'second' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>'));
+
+            $construct['fsrc'] = htmlspecialchars($first_text);
+            $construct['ssrc'] = htmlspecialchars($second_text);
         }
         elseif (empty($this->page[5]))
         {
-            $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
+            // Page
+            $construct['__tpl__'] = 'doc-page.tpl';
 
-            $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.$this->page_name.'</a></h2>
-            <div class="wiki-menu">
-            <a href="project/'.$this->dbname.'/doc/edit/'.$this->page_name.'">
-              <span style="background-image: url(\'public/images/icons/actions/gtk-edit.png\');" class="button">'.i18n('Edit this page').'</span></a>
+            $output = $textview->prepare($this->page_content,
+                                         $this->allow_nl2br,
+                                         $this->dbname);
 
-            <a href="project/'.$this->dbname.'/doc/log/'.$this->page_name.'">
-              <span style="background-image: url(\'public/images/icons/apps/logviewer.png\');" class="button">'.i18n('Revision history').'</span></a>';
+            $construct['_dbname'] = $this->dbname;
+            $construct['pagename'] = $this->page_name;
 
             $wikimenu = $output['menu'];
             if (!empty($output['menu']))
             {
-                $this->maincontent .= '<div style="font-size: 0.8em;margin-top: 10px;">
-                <h3>'.i18n('Page menu').'</h3>
-                <ul>';
+                $menu = '';
 
                 $i = 0;
                 $j = 1;
                 foreach ($wikimenu as $element)
                 {
-                    $this->maincontent .= '<li style="margin-top: 10px;">
+                    $menu .= '<li style="margin-top: 10px;">
                     <a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#title-'.$j.'" style="font-weight: bold;">'.$element[0].'</a><br />';
                     $j ++;
 
                     foreach ($element[1] as $subelement)
                     {
-                        $this->maincontent .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.$subelement.'</a><br />';
+                        $menu .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.$subelement.'</a><br />';
                         $i ++;
                     }
 
-                    $this->maincontent .= '</li>';
+                    $menu .= '</li>';
                 }
 
-                $this->maincontent .= '</ul>
-                </div>';
+                $construct['wikimenu'] = $menu;
             }
-            $this->maincontent .= '</div>
-            <div style="min-height: 100px;">';
+            else
+                $construct['wikimenu'] = FALSE;
 
-            if (!$this->project_doc->isLatest())
-                $this->maincontent .= '<div class="border_left border_right border_top border_bottom background_important" style="width: 60%;margin: 10px;padding: 10px;">
-                '.i18n('Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s.', 
-                       array('link' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'">'.i18n('click here').'</a>')).'
-                </div>';
+            $construct['islatest'] = $this->project_doc->isLatest();
+            $construct['content'] = $output['content'];
+            $construct['contentsource'] = htmlspecialchars($this->project_doc->getText());
 
-            $this->maincontent .= $output['content'];
+            // Feeds
+            $construct['feed_page'] = i18n('This page feed: %(rss)s or %(atom)s.',
+                                       array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
+                                                      i18n('RSS').'</a>',
+                                             'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
+                                                       i18n('Atom').'</a>'));
 
-            if (!$this->project_doc->isLatest())
-                $this->maincontent .= '<br />
-                <textarea cols="100" rows="20" style="margin-top: 20px;width: 98%;">'.htmlspecialchars($this->project_doc->getText()).'</textarea>';
-
-            $this->maincontent .= '</div>
-            <div style="margin-top: 10px;" class="border_top">&nbsp;</div>
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');margin-bottom: 10px;">
-            '.i18n('This page feed: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.i18n('Atom').'</a>'
-                  )).'
-            </div>
-
-            <div class="feed" style="background-image: url(\'public/images/feed.png\');">
-            '.i18n('Global feed: %(rss)s or %(atom)s.',
-                   array('rss' => '<a href="rss/project/'.$this->dbname.'/doc">'.i18n('RSS').'</a>',
-                         'atom' => '<a href="atom/project/'.$this->dbname.'/doc">'.i18n('Atom').'</a>'
-                  )).'
-            </div>
-            ';
+            $construct['feed_global'] = i18n('Global feed: %(rss)s or %(atom)s.',
+                                         array('rss' => '<a href="rss/project/'.$this->dbname.'/doc">'.
+                                                        i18n('RSS').'</a>',
+                                               'atom' => '<a href="atom/project/'.$this->dbname.'/doc">'.
+                                                         i18n('Atom').'</a>'));
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>

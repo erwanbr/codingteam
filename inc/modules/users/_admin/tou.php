@@ -30,7 +30,8 @@ class View {
 
         // Meta tags
         $title = i18n('Terms of use - Users - Administration');
-        $this->metatags = array('title' => $title);
+        $this->metatags = array('title'      => $title,
+                                'javascript' => 'public/textview-func.js');
 
         // Only admins
         verify_user_level($_SESSION['id'], 'administrator',
