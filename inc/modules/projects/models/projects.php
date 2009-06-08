@@ -216,10 +216,7 @@ class Projects {
         $req = $this->db->select('projects', $where, '*',
                                  'ORDER BY '.$rule.$limit_);
 
-        if (count($req) > 0)
-            return $req;
-        else
-            return FALSE;
+        return $req;
     }
 
 
