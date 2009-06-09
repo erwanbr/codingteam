@@ -513,12 +513,12 @@ class View {
                 foreach ($wikimenu as $element)
                 {
                     $menu .= '<li style="margin-top: 10px;">
-                    <a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#title-'.$j.'" style="font-weight: bold;">'.$element[0].'</a><br />';
+                    <a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#title-'.$j.'" style="font-weight: bold;">'.strip_tags($element[0]).'</a><br />';
                     $j ++;
 
                     foreach ($element[1] as $subelement)
                     {
-                        $menu .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.$subelement.'</a><br />';
+                        $menu .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.strip_tags($subelement).'</a><br />';
                         $i ++;
                     }
 
