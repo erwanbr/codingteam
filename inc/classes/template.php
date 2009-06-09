@@ -583,7 +583,28 @@ class Template {
         // Set default expire time to one week (3600 * 24 * 7)
         $time_expire = 604800;
 
-        // Load module
+        // Find all "head modules"
+        $headmodules = array();
+        $head = array();
+        $dir = CT_BASEDIR.'/inc/modules/';
+        $headmodulesdir = opendir($dir);
+        while ($mod = readdir($headmodulesdir))
+            if (substr($mod, 0, 5) == 'head_')
+                array_push($headmodules, $mod);
+
+        // Load all head modules
+        for($i=0; $i<count($headmodules); $i++)
+        {
+            require(CT_BASEDIR.'/inc/modules/'.$headmodules[$i].'/'.
+                    $headmodules[$i].'.php');
+
+            $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session,
+                                                           $this->ct_db,
+                                                           $this->page);
+            $head[$headmodules[$i]]->treatForms();
+        }
+
+        // Load asked module
         $xmlfile = CT_BASEDIR.'/inc/modules/'.$this->page[1].'/infos.xml';
 
         if (is_file($xmlfile))
@@ -697,27 +718,6 @@ class Template {
          * The next work is to integrate this content in the layout template.
          * Once we do that, our work will be ended.
          */
-
-        // Find all "head modules"
-        $headmodules = array();
-        $head = array();
-        $dir = CT_BASEDIR.'/inc/modules/';
-        $headmodulesdir = opendir($dir);
-        while ($mod = readdir($headmodulesdir))
-            if (substr($mod, 0, 5) == 'head_')
-                array_push($headmodules, $mod);
-
-        // Load all head modules
-        for($i=0; $i<count($headmodules); $i++)
-        {
-            require(CT_BASEDIR.'/inc/modules/'.$headmodules[$i].'/'.
-                    $headmodules[$i].'.php');
-
-            $head[$headmodules[$i]] = new $headmodules[$i]($this->ct_session,
-                                                           $this->ct_db,
-                                                           $this->page);
-            $head[$headmodules[$i]]->treatForms();
-        }
 
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);

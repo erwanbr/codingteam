@@ -43,9 +43,14 @@ class head_member {
                         $auto = 0;
                     else
                         $auto = 1;
-                
+
                     $nick = $this->ct_db->cleanentry($_POST['login_nickname'], TRUE);
                     $pass = $this->ct_db->cleanentry($_POST['login_password'], TRUE);
+
+                    // Clean POST values
+                    unset($_POST['login_nickname'],
+                          $_POST['login_password'],
+                          $_POST['auto']);
 
                     $this->ct_session->login($nick, $pass, $auto,
                                              $_SERVER['HTTP_REFERER']);
@@ -68,6 +73,10 @@ class head_member {
                         $auto = 1;
 
                     $jid = $this->ct_db->cleanentry($_POST['login_jabberid'], TRUE);
+
+                    // Clean POST values
+                    unset($_POST['login_jabberid'],
+                          $_POST['auto']);
 
                     $this->ct_session->login($jid, $auto,
                                              $_SERVER['HTTP_REFERER']);
