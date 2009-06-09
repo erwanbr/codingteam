@@ -67,7 +67,7 @@ class ErrorHandler
      * @param $status
      *   The error status (int). Different levels are:
      *    - -1: Unlogged user, in login.tpl
-     *         (only if the forge is not public, force login)
+     *          (only if the forge is not public, force login)
      *    - 0: Banal, in warning.tpl
      *         (eg. 404, 403, 401, non-existing resource…)
      *    - 1: Important,in error.tpl
@@ -234,14 +234,15 @@ class ErrorHandler
                 $dbimg = 'public/images/icons/emblems/emblem-important.png';
                 $debug_output = '<table style="width: 100%;">
   <tr>
-    <td style="vertical-align:top;width: 70%;">
+    <td style="vertical-align:top;width: 67%;">
       <h4>'.i18n('Code').'</h4>
       <strong>'.$error[2].'</strong>
       <div class="errdebug">'.$code.'</div>
     </td>
-    <td style="vertical-align:top;width: 30%;">
+    <td style="vertical-align:top;">
       <h4>'.i18n('Memory dump').'</h4>
-      <textarea cols="48" rows="12" readonly="readonly">'.$datas.'</textarea>
+      <textarea cols="40" rows="12" readonly="readonly" style="width: 98%;">'.
+      $datas.'</textarea>
     </td>
   </tr>
 </table>

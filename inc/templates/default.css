@@ -155,6 +155,11 @@ blockquote p {
   color: #8e8e8e;
 }
 
+.text_special {
+  color: #EE7621;
+  font-weight: bold;
+}
+
 
 /* GLOBAL */
 input, textarea, select {
@@ -312,6 +317,16 @@ input.jabberid {
   font-weight: bold;
   color: #000;
   margin: 0.5em;
+}
+
+a.pheader:link, a.pheader:visited {
+  color: #000;
+  margin-top: 5px;
+  display: block;
+}
+
+a.pheader:hover {
+  text-decoration: none;
 }
 
 
@@ -507,7 +522,7 @@ input.jabberid {
 
 #content div.errdebug {
   position: absolute;
-  width: 67%;
+  width: 65%;
 }
 
 #content div.errdebug div.code div.src {
@@ -976,7 +991,7 @@ input.jabberid {
   margin: 5px;
   border: 1px #8e8e8e solid;
   background-color: #f0f0f0;
-  width: 22%;
+  width: 30%;
 }
 
 #content div.timelineconf h4 {
