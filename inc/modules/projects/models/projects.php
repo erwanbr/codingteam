@@ -566,5 +566,23 @@ class Projects {
         $this->updateField('popularity', $popularity);
         $this->popularity = $popularity;
     }
+
+    function getPopularityPosition()
+    {
+        if ($this->loaded)
+        {
+            $id = (int)$this->id;
+            if ($id == 0)
+                exit('Error.');
+
+            $req = $this->db->select('projects',
+              'AS a WHERE a.id='.$id.' ORDER BY position ASC',
+              'a.id, (SELECT COUNT(DISTINCT b.popularity) FROM projects '.
+              'as b WHERE b.popularity >= a.popularity) AS `position`',
+              'LIMIT 1');
+
+            return $req[0]['position'];
+         }   
+    }
 }
 ?>

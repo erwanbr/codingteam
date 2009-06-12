@@ -154,6 +154,16 @@ class Database
                     }
                 }
             }
+            else
+            {
+                /* Warning: use this with care!
+                 *
+                 * This should be used only if the select/where API can not
+                 * handle the work you want to do. Nothing is escaped and your
+                 * string is just concatened into the SQL request.
+                 */
+                $sql .= $where;
+            }
 
             $rs = $this->dbclass->prepare($sql.' '.$optional);
 

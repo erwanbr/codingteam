@@ -322,7 +322,8 @@ input.jabberid {
 a.pheader:link, a.pheader:visited {
   color: #000;
   margin-top: 5px;
-  display: block;
+  display: inline-block;
+  width: 60%;
 }
 
 a.pheader:hover {

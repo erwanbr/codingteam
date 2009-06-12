@@ -27,3 +27,5 @@
       <li><a href="svg/project/<?=$_dbname;?>/history"><strong><?=i18n('View and download the SVG');?></strong></a></li>
       <li><a href="project/<?=$_dbname;?>/browse"><?=i18n('Go to code browsing');?></a></li>
     </ul>
+
+    <p style="clear: left;">&nbsp;</p>

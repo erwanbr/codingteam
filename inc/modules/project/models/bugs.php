@@ -16,54 +16,139 @@
 
 class Bugs {
     private $ct_db;
-    public $id, $projectid, $name, $text, $authorid, $version, $priority, $type, $status, $assignedid, $datetime;
+    public $id, $projectid, $name, $text, $unregistered_nick, $registered_id,
+           $author_ip, $version, $milestone, $priority, $type, $status,
+           $assignedid, $datetime;
 
     function __construct($db)
     {
         $this->ct_db = $db;
+        $this->loaded = FALSE;
     }
 
+
+    /**
+     * Bug has attachement
+     *
+     * Return the number of attachements for a bug report.
+     * @param $id
+     *   The bug's identifier.
+     * @return
+     *   An integer.
+     */
     function bugHasAttachement($id)
     {
-        return count($this->ct_db->select('projects_bugs_attachements', array('bugid' => $id), '*', 'LIMIT 1'));
+        return count($this->ct_db->select('projects_bugs_attachements',
+                                          array('bugid' => $id), '*', 'LIMIT 1'));
     }
 
+
+    /**
+     * Get attachement by id
+     *
+     * Get a bug's attachement by its identifier.
+     * @param $id
+     *   The attachement's identifier.
+     * @return
+     *   The attachement.
+     */
     function getAttachementById($id)
     {
-        return $this->ct_db->select('projects_bugs_attachements', array('id' => $id), '*', 'LIMIT 1');
+        return $this->ct_db->select('projects_bugs_attachements',
+                                    array('id' => $id), '*', 'LIMIT 1');
     }
 
+
+    /**
+     * Get answer by id
+     *
+     * Get a bug's answer by its identifier.
+     * @param $id
+     *   The answer's identifier.
+     * @return
+     *   The asnwer.
+     */
     function getAnswerById($id)
     {
-        return $this->ct_db->select('projects_bugs_answers', array('id' => $id), '*', 'LIMIT 1');
+        return $this->ct_db->select('projects_bugs_answers',
+                                    array('id' => $id), '*', 'LIMIT 1');
     }
 
+
+    /**
+     * Delete answer by id
+     *
+     * Delete a bug's answer by its identifier.
+     * @param $id
+     *   The answer's identifier.
+     * @return
+     *   The PDO output.
+     */
     function deleteAnswerById($id)
     {
-        return $this->ct_db->delete('projects_bugs_answers', array('id' => $id));
+        return $this->ct_db->delete('projects_bugs_answers',
+                                    array('id' => $id));
     }
 
+
+    /**
+     * Add a bug
+     *
+     * Add a bug into a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $array
+     *   An array describing the bug.
+     * @return
+     *   The PDO output.
+     */
     function addBug($projectid, $array)
     {
-        return $this->ct_db->insert('projects_bugs', array('projectid' => $projectid,
-                                                           'name' => $array['name'],
-                                                           'text' => $array['text'],
-                                                           'allow_nl2br' => $array['allow_nl2br'],
-                                                           'authorid' => $array['authorid'],
-                                                           'version' => $array['version'],
-                                                           'priority' => 'normal',
-                                                           'type' => $array['type'],
-                                                           'status' => 'unconfirmed',
-                                                           'datetime' => $array['datetime']
-                                                          ));
+        return $this->ct_db->insert('projects_bugs',
+                      array('projectid'         => $projectid,
+                            'name'              => $array['name'],
+                            'text'              => $array['text'],
+                            'allow_nl2br'       => $array['allow_nl2br'],
+                            'unregistered_nick' => $array['unregistered_nick'],
+                            'registered_id'     => $array['registered_id'],
+                            'author_ip'         => $array['author_ip'],
+                            'version'           => $array['version'],
+                            'milestone'         => '',
+                            'priority'          => 'normal',
+                            'type'              => $array['type'],
+                            'status'            => 'unconfirmed',
+                            'datetime'          => $array['datetime']));
     }
 
-    function getBugsByVersion($projectid, $version, $sql=FALSE)
+
+    /**
+     * Get bugs by version
+     *
+     * Get all bugs filed under a specified version.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $version
+     *   The version.
+     * @param $sql (optional)
+     *   Optional SQL rules.
+     * @param $mile (optional)
+     *   Select on milestone and not on version.
+     * @return
+     *   An array of bugs.
+     */
+    function getBugsByVersion($projectid, $version, $sql=FALSE, $mile=FALSE)
     {
+        $field = (($mile) ? 'milestone' : 'version');
+
         if ($sql)
-            return $this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'version' => $version), '*', $sql);
+            return $this->ct_db->select('projects_bugs',
+                                        array('projectid' => $projectid,
+                                              $field      => $version),
+                                        '*', $sql);
         else
-            return $this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'version' => $version));
+            return $this->ct_db->select('projects_bugs',
+                                        array('projectid' => $projectid,
+                                              $field      => $version));
     }
 
 
@@ -123,21 +208,71 @@ class Bugs {
     }
 
 
-
+    /**
+     * Get latest bugs
+     *
+     * Get latest bugs.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $sql
+     *   Additional SQL rules.
+     * @return
+     *   An array of bugs.
+     */
     function getLatestBugs($projectid, $sql)
     {
-        return $this->ct_db->select('projects_bugs', array('projectid' => $projectid), '*', $sql);
+        return $this->ct_db->select('projects_bugs',
+                                    array('projectid' => $projectid), '*', $sql);
     }
 
-    function countReportsByStatus($projectid, $status, $version)
+
+    /**
+     * Count reports by status
+     *
+     * Count all reports filed under a status.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $status
+     *   The status.
+     * @param $version
+     *   The version.
+     * @param $mile (optional)
+     *   If TRUE, count on milestones rather than versions.
+     * @return
+     *   An array of bugs.
+     */
+    function countReportsByStatus($projectid, $status, $version, $mile=FALSE)
     {
-        return count($this->ct_db->select('projects_bugs', array('projectid' => $projectid, 'status' => $status, 'version' => $version)));
+        $field = (($mile) ? 'milestone' : 'version');
+
+        return count($this->ct_db->select('projects_bugs',
+                                          array('projectid' => $projectid,
+                                                'status'    => $status,
+                                                $field      => $version)));
     }
 
-    function countReports($projectid, $version=FALSE, $sql=FALSE)
+
+    /**
+     * Count reports
+     *
+     * Count all reports.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $version (optional)
+     *   The version.
+     * @param $sql (optional)
+     *   SQL rules.
+     * @param $mile (optional)
+     *   If TRUE, count on milestones rather than versions.
+     * @return
+     *   An integer.
+     */
+    function countReports($projectid, $version=FALSE, $sql=FALSE, $mile=FALSE)
     {
+        $field = (($mile) ? 'milestone' : 'version');
+
         if ($version)
-            $where = array('projectid' => $projectid, 'version' => $version);
+            $where = array('projectid' => $projectid, $field => $version);
         else
             $where = array('projectid' => $projectid);
 
@@ -149,13 +284,27 @@ class Bugs {
         return count($req);
     }
 
+
+    /**
+     * Load
+     *
+     * Load a bug.
+     * @param $bug_id
+     *   The bug's identifier.
+     * @param $loadby
+     *   The field.
+     * @return
+     *   TRUE if loaded.
+     */
     function load($bug_id, $loadby='id')
     {
         if ($this->loaded)
             return TRUE;
         else
         {
-            $req = $this->ct_db->select('projects_bugs', array($loadby => $bug_id), '*', 'LIMIT 1');
+            $req = $this->ct_db->select('projects_bugs',
+                                        array($loadby => $bug_id),
+                                        '*', 'LIMIT 1');
 
             if (count($req) == 1)
             {
@@ -164,11 +313,14 @@ class Bugs {
                 $this->name = $req[0]['name'];
                 $this->text = $req[0]['text'];
                 $this->allow_nl2br = $req[0]['allow_nl2br'];
-                $this->authorid = $req[0]['authorid'];
+                $this->unregistered_nick = $req[0]['unregistered_nick'];
+                $this->registered_id = $req[0]['registered_id'];
+                $this->author_ip = $req[0]['author_ip'];
                 $this->version = $req[0]['version'];
                 $this->priority = $req[0]['priority'];
                 $this->type = $req[0]['type'];
                 $this->status = $req[0]['status'];
+                $this->milestone = $req[0]['milestone'];
                 $this->assignedid = $req[0]['assignedid'];
                 $this->datetime = $req[0]['datetime'];
 
@@ -189,7 +341,9 @@ class Bugs {
     function getAnswers()
     {
         if ($this->loaded)
-            return $this->ct_db->select('projects_bugs_answers', array('bugid' => $this->id), '*', 'ORDER BY id ASC');
+            return $this->ct_db->select('projects_bugs_answers',
+                                        array('bugid' => $this->id),
+                                        '*', 'ORDER BY id ASC');
     }
 
     function addAnswer($array)
@@ -200,7 +354,9 @@ class Bugs {
     function getAttachements()
     {
         if ($this->loaded)
-            return $this->ct_db->select('projects_bugs_attachements', array('bugid' => $this->id), '*', 'ORDER BY id ASC');
+            return $this->ct_db->select('projects_bugs_attachements',
+                                        array('bugid' => $this->id),
+                                        '*', 'ORDER BY id ASC');
     }
 
     function addAttachements($array)
@@ -210,14 +366,20 @@ class Bugs {
 
     function deleteAttachements($id)
     {
-        $this->ct_db->delete('projects_bugs_attachements', array('id' => $id, 'bugid' => $this->id));
-        $this->ct_db->delete('projects_bugs_log', array('bugid' => $this->id, 'attachement' => $id));
+        $this->ct_db->delete('projects_bugs_attachements',
+                             array('id' => $id, 'bugid' => $this->id));
+
+        $this->ct_db->delete('projects_bugs_log',
+                             array('bugid'       => $this->id,
+                                   'attachement' => $id));
     }
 
     function getLog($rule='ASC')
     {
         if ($this->loaded)
-            return $this->ct_db->select('projects_bugs_log', array('bugid' => $this->id), '*', 'ORDER BY datetime '.$rule);
+            return $this->ct_db->select('projects_bugs_log',
+                                        array('bugid' => $this->id),
+                                        '*', 'ORDER BY datetime '.$rule);
     }
 
     function addLog($array)
@@ -228,7 +390,9 @@ class Bugs {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->ct_db->update('projects_bugs', array($field => $value), array('id' => $this->id));
+            $this->ct_db->update('projects_bugs',
+                                 array($field => $value),
+                                 array('id' => $this->id));
     }
 
     function getId()
@@ -291,16 +455,40 @@ class Bugs {
         $this->allow_nl2br = $allow_nl2br;
     }
 
-    function getAuthorid()
+    function getUnregistered_nick()
     {
         if ($this->loaded)
-            return $this->authorid;
+            return $this->unregistered_nick;
     }
 
-    function setAuthorid($authorid)
+    function setUnregistered_nick($unregistered_nick)
     {
-        $this->updateField('authorid', $authorid);
-        $this->authorid = $authorid;
+        $this->updateField('unregistered_nick', $unregistered_nick);
+        $this->unregistered_nick = $unregistered_nick;
+    }
+
+    function getRegistered_id()
+    {
+        if ($this->loaded)
+            return $this->registered_id;
+    }
+
+    function setRegistered_id($registered_id)
+    {
+        $this->updateField('registered_id', $registered_id);
+        $this->registered_id = $registered_id;
+    }
+
+    function getAuthor_ip()
+    {
+        if ($this->loaded)
+            return $this->author_ip;
+    }
+
+    function setAuthor_ip($author_ip)
+    {
+        $this->updateField('author_ip', $author_ip);
+        $this->author_ip = $author_ip;
     }
 
     function getVersion()
@@ -313,6 +501,18 @@ class Bugs {
     {
         $this->updateField('version', $version);
         $this->version = $version;
+    }
+
+    function getMilestone()
+    {
+        if ($this->loaded)
+            return $this->milestone;
+    }
+
+    function setMilestone($milestone)
+    {
+        $this->updateField('milestone', $milestone);
+        $this->version = $milestone;
     }
 
     function getPriority()

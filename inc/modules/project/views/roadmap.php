@@ -27,8 +27,6 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-        
-        $this->maincontent = '';
 
         if (empty($this->page[2]))
         {
@@ -70,11 +68,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'       => i18n('Roadmap - %(name)s', array('name' => $this->name)),
-                                'feed'         => '',
-                                'description' => '',
-                                'keywords'    => ''
-                               );
+        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)));
     }
 
     function showFeed()
@@ -85,88 +79,69 @@ class View {
     {
     }
 
-    function showPage()
+    function constructView()
     {
+        $construct['__tpl__'] = 'roadmap.tpl';
+        $construct['widget'] = '';
+
         $versions = $this->project_versions->getVersions($this->id);
-        $this->maincontent .= '<h1>'.i18n('Roadmap').'</h1>';
+        $colors = array('open'   => 'FFDAB9',
+                        'closed' => 'C1FFC1');
 
-        $colors = array('cancelled' => 'EE9572',
-                        'todo' => 'FAEBD7',
-                        'working' => 'FFFACD',
-                        'done' => 'C1FFC1'
-                       );
-        $states = array('cancelled' => i18n('Cancelled'),
-                        'todo' => i18n('Todo'),
-                        'working' => i18n('Working'),
-                        'done' => i18n('Done')
-                       );
-        $version_colors = array('planned' => 'AFEEEE',
-                                'development' => 'E0FFFF',
-                                'testing' => 'FAEBD7',
-                                'alpha' => 'EEE9BF',
-                                'beta' => 'FFFACD',
-                                'stable' => 'C1FFC1',
-                                'abandonned' => 'EEE8AA'
-                               );
+        $states = array('open'   => i18n('Issues still open'),
+                        'closed' => i18n('Issues closed'));
 
-        $this->maincontent .= '
+        $construct['widget'] .= '
         <table class="legends">
           <tr>';
 
         foreach (array_reverse($colors) as $state => $color)
-            $this->maincontent .= '<td style="background: #'.$color.';" class="legends_box">&nbsp;</td>
-                                   <td style="padding-right: 30px;">'.$states[$state].'</td>';
+            $construct['widget'] .= '<td style="background: #'.$color.';" class="legends_box">&nbsp;</td>
+                                     <td style="padding-right: 30px;">'.$states[$state].'</td>';
 
-        $this->maincontent .= '</tr>
+        $construct['widget'] .= '</tr>
         </table>';
 
-        $i = 0;
-        while($i < count($versions))
+        foreach ($versions as $_version)
         {
-            $downloads = $this->project_bugs->getBugsByVersion($this->id, $versions[$i]['version']);
+            $downloads = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
 
             if (count($downloads) >= 1)
             {
-                $bg = $colors[$versions[$i]['status']];
-                $version = htmlspecialchars($versions[$i]['version']);
+                $version = htmlspecialchars($_version['version']);
             
-                $this->maincontent .= '<h2><a href="project/'.$this->dbname.'/bugs/version/'.$version.'/forceclosed">'.$version.'</a></h2>';
+                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/milestone/'.$version.'/forceclosed">'.$version.'</a></h2>';
 
-                $total_bugs = $this->project_bugs->countReports($this->id, $version);
-                $cancelled_bugs = $this->project_bugs->countReportsByStatus($this->id, 'rejected', $versions[$i]['version']);
-                $todo_bugs = $this->project_bugs->countReportsByStatus($this->id, 'confirmed', $versions[$i]['version']) + $this->project_bugs->countReportsByStatus($this->id, 'needinformations', $versions[$i]['version']) + $this->project_bugs->countReportsByStatus($this->id, 'needcontributors', $versions[$i]['version']) + $this->project_bugs->countReportsByStatus($this->id, 'needtests', $versions[$i]['version']) + $this->project_bugs->countReportsByStatus($this->id, 'unconfirmed', $versions[$i]['version']);
-                $working_bugs = $this->project_bugs->countReportsByStatus($this->id, 'working', $versions[$i]['version']);
-                $done_bugs = $this->project_bugs->countReportsByStatus($this->id, 'resolved', $versions[$i]['version']);
+                $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
+
+                $rejected = $this->project_bugs->countReportsByStatus($this->id, 'rejected', $_version['version'], TRUE);
+                $resolved = $this->project_bugs->countReportsByStatus($this->id, 'resolved', $_version['version'], TRUE);
+                $closed = $rejected + $resolved;
+                $open = $total_bugs - $closed;
 
                 $total_bugs_percent = $total_bugs * 100 / $total_bugs;
-                $cancelled_bugs_percent = ($cancelled_bugs * 100 / $total_bugs);
-                $todo_bugs_percent = ($todo_bugs * 100 / $total_bugs);
-                $working_bugs_percent = ($working_bugs * 100 / $total_bugs);
-                $done_bugs_percent = ($done_bugs * 100 / $total_bugs);
 
-                $this->maincontent .= '
+                $open_bugs_percent = ($open * 100 / $total_bugs);
+                $closed_bugs_percent = ($closed * 100 / $total_bugs);
+
+                $construct['widget'] .= '
                 <div style="float: left;">
-                  <div class="progressbar progressbar_left" style="background: #'.$colors['done'].';width: '.(int)( $done_bugs_percent * 7 ).'px;">&nbsp;</div>
-                  <div class="progressbar" style="background: #'.$colors['working'].';width: '.(int)( $working_bugs_percent * 7 ).'px;">&nbsp;</div>
-                  <div class="progressbar" style="background: #'.$colors['todo'].';width: '.(int)( $todo_bugs_percent * 7 ).'px;">&nbsp;</div>
-                  <div class="progressbar progressbar_right" style="background: #'.$colors['cancelled'].';width: '.(int)( $cancelled_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 7 ).'px;">&nbsp;</div>
                 </div>
 
                 <div style="margin-top: 17px;">
-                  <span style="padding-left: 20px;font-weight: bold;">'.(int)$done_bugs_percent.'%</span>
+                  <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
                 </div>
 
-                <div style="padding-top: 30px;margin-bottom: 30px;">'.i18n('%(done)s bug(s) on %(total)s are marked as resolved.',
-                                                                           array('done' => '<strong>'.$done_bugs.'</strong>',
-                                                                                 'total' => '<strong>'.$total_bugs.'</strong>'
-                                                                          )).'&nbsp;</div>';
-
+                <div style="padding-top: 30px;margin-bottom: 30px;">'.
+                i18n('%(done)s bug(s) on %(total)s are closed.',
+                     array('done'  => '<strong>'.$closed.'</strong>',
+                           'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
             }
-
-            $i ++;
         }
 
-        return $this->maincontent;
+        return $construct;
     }
 }
 ?>
