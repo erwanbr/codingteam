@@ -102,8 +102,13 @@ class Timeline {
 
                 foreach ($latest as $item)
                 {
-                    $user = getUser($item['authorid'], $this->ct_db);
-                    $user_name = $user->getNickname();
+                    if (!empty($item['unregistered_nick']))
+                        $user_name = $item['unregistered_nick'];
+                    else
+                    {
+                        $user = getUser($item['registered_id'], $this->ct_db);
+                        $user_name = $user->getNickname();
+                    }
 
                     $link = CT_BASEURL.'project/'.$dbname.'/bugs/show/'.$item['id'];
                     array_push($return, array('title'  => $item['name'],
@@ -140,9 +145,13 @@ class Timeline {
 
                 foreach ($latest as $item)
                 {
-                    $user = getUser($item['authorid'], $this->ct_db);
-                    $user_name = $user->getNickname();
-
+                    if (!empty($item['unregistered_nick']))
+                        $user_name = $item['unregistered_nick'];
+                    else
+                    {
+                        $user = getUser($item['registered_id'], $this->ct_db);
+                        $user_name = $user->getNickname();
+                    }
 
                     $editlist = '';
                     if ($item['type'] != '!nochange!')
@@ -160,6 +169,10 @@ class Timeline {
                     if ($item['version'] != '!nochange!')
                         $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('version changed to %(version)s',
                                                                             array('version' => $item['version']));
+
+                    if ($item['milestone'] != '!nochange!')
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('milestone changed to %(milestone)s',
+                                                                            array('milestone' => (!empty($item['milestone']) ? $item['milestone'] : 'n/a')));
 
                     if ($item['assignedid'] != 0)
                     {
