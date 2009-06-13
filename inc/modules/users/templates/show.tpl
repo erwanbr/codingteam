@@ -33,7 +33,7 @@
         <? foreach ($projects as $project): ?>
           <tr>
             <td class="center" rowspan="2" style="width: 45px;"><img src="<?=$project['logourl'];?>" alt="<?=$project['dbname'];?>" style="width: 42px;height: 42px;" /></td>
-            <td class="background_table_second"><a href="project/<?=$project['dbname'];?>"><strong><?=$project['name'];?></strong></a></td>
+            <td class="background_table_second"><a href="project/<?=$project['dbname'];?>"><strong><?=$project['name'];?></strong></a> (<?=$project['role'];?>)</td>
             <td class="background_table_second center"><?=$project['date'];?></td>
             <td class="background_table_second center"><strong><?=$project['popularity'];?>%</strong></td>
             <td class="background_table_second center"><strong><?=$project['downloads'];?></strong></td>

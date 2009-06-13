@@ -24,15 +24,17 @@ class Admins {
 
     function addAdmin($projectid, $userid, $role)
     {
-        return $this->ct_db->insert('projects_admins', array('projectid' => $projectid,
-                                                             'userid' => $userid,
-                                                             'role' => $role
-                                                            ));
+        return $this->ct_db->insert('projects_admins',
+                                    array('projectid' => $projectid,
+                                          'userid'    => $userid,
+                                          'role'      => $role));
     }
 
     function removeAdmin($projectid, $userid)
     {
-        return $this->ct_db->delete('projects_admins', array('projectid' => $projectid, 'userid' => $userid));
+        return $this->ct_db->delete('projects_admins',
+                                    array('projectid' => $projectid,
+                                          'userid'    => $userid));
     }
 
     function getAdmins($keyword, $by, $table='projects_admins')
@@ -57,6 +59,18 @@ class Admins {
             $sql = '';
 
         return $this->ct_db->select($table, $array, '*', $sql);
+    }
+
+    function getRole($projectid, $userid)
+    {
+        $sql = $this->ct_db->select('projects_admins',
+                                    array('projectid' => $projectid,
+                                          'userid'    => $userid));
+
+        if (count($sql) == 0)
+            return FALSE;
+        else
+            return $sql[0]['role'];
     }
 }
 ?>

@@ -119,6 +119,13 @@ class View {
             $this->config = getClass('config', $this->ct_db);
             $overall = $this->config->get('projects', 'overall-popularity');
 
+            $working = array('projectleader'   => i18n('Project leader'),
+                             'graphicdesigner' => i18n('Graphic designer'),
+                             'developer'       => i18n('Developer'),
+                             'translater'      => i18n('Translater'),
+                             'packager'        => i18n('Packager'),
+                             'contributer'     => i18n('Contributer'));
+
             $construct['projects'] = array();
             foreach (array('projects', 'projects_admins') as $type)
             {
@@ -135,8 +142,13 @@ class View {
                         $classprj->load($id);
                         $prj = array();
 
+                        $role = $classadm->getRole($id, $user->getId());
+                        if (!$role)
+                            $role = 'projectleader';
+
                         if ($classprj->getValidity())
                         {
+                            $prj['role'] = $working[$role];
                             $prj['name'] = htmlspecialchars($classprj->getName());
                             $prj['dbname'] = htmlspecialchars($classprj->getDbname());
                             $logo = htmlspecialchars($classprj->getLogo());
