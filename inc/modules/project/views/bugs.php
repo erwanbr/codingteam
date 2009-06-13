@@ -88,11 +88,20 @@ class View {
             if (!$this->project_versions->versionExist($this->id, $this->page[5]))
                 $this->error->displayError(i18n('No version.'), 0);
 
-            $this->version = $this->page[5];
-            $title = i18n('Bugs in %(what)s %(version)s- %(name)s',
-                          array('what'    => (($this->page[4] == 'version') ? i18n('version') : i18n('milestone')),
-                                'version' => $this->version.' ',
+            $this->version = htmlspecialchars($this->page[5]);
+
+            if ($this->page[4] == 'version')
+                $t = i18n('Bugs in version %(v)s', array('v' => $this->version));
+            else
+                $t = i18n('Bugs in milestone %(v)s', array('v' => $this->version));
+
+            $title = i18n('%(text)s - %(name)s',
+                          array('text'    => $t,
                                 'name'    => $this->name));
+        }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'all')
+        {
+            $title = i18n('All bugs - %(name)s', array('name' => $this->name));
         }
         else
             exit('Error.');
@@ -1009,21 +1018,35 @@ class View {
                 $this->error->displayError($mess, 0);
             }
         }
-        elseif (!empty($this->page[4]) && ($this->page[4] == 'version' || $this->page[4] == 'milestone'))
+        elseif (!empty($this->page[4]) && ($this->page[4] == 'version' ||
+                $this->page[4] == 'milestone' || $this->page[4] == 'all'))
         {
-            // Version
-            $construct['__tpl__'] = 'bugs-version.tpl';
+            if ($this->page[4] == 'all')
+                $construct['__tpl__'] = 'bugs-all.tpl';
+            else
+            {
+                $construct['__tpl__'] = 'bugs-version.tpl';
+                $construct['_version'] = htmlspecialchars($this->version);
 
+                if ($this->page[4] == 'version')
+                    $t = i18n('Bugs in version %(v)s', array('v' => $this->version));
+                else
+                    $t = i18n('Bugs in milestone %(v)s', array('v' => $this->version));
+
+                $construct['htitle'] = $t;
+
+                $construct['what'] = (($this->page[4] == 'version') ?
+                                       'version' : 'milestone');
+            }
+
+            // Version, milestone or all: browse
             $construct['_dbname'] = $this->dbname;
-            $construct['_version'] = htmlspecialchars($this->version);
             $construct['_priority'] = $this->priority;
             $construct['_status'] = $this->status;
 
-            $construct['what'] = (($this->page[4] == 'version') ? i18n('version') : i18n('milestone'));
-
             if ($this->page[4] == 'version')
                 $mile = FALSE;
-            else
+            elseif ($this->page[4] == 'milestone')
                 $mile = TRUE;
 
             $authorize = array('id:asc', 'id:desc',
@@ -1051,6 +1074,20 @@ class View {
 
                 if (isset($this->page[7]))
                     $arg1 = $this->page[7];
+            }
+
+            if ($this->page[4] == 'all')
+            {
+                array_push($authorize, 'version:asc');
+                array_push($authorize, 'version:desc');
+
+                $showclosed = TRUE;
+
+                if (isset($this->page[5]))
+                    $arg0 = $this->page[5];
+
+                if (isset($this->page[6]))
+                    $arg1 = $this->page[6];
             }
 
             $construct['showclosed'] = $showclosed;
@@ -1084,9 +1121,12 @@ class View {
                 $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
                        ', datetime DESC LIMIT '.$start.','.$max;
 
-            $bugs_list = $this->project_bugs->getBugsByVersion($this->id,
-                                                               $this->version,
-                                                               $sql, $mile);
+            if (in_array($this->page[4], array('version', 'milestone')))
+                $bugs_list = $this->project_bugs->getBugsByVersion($this->id,
+                                                                   $this->version,
+                                                                   $sql, $mile);
+            else
+                $bugs_list = $this->project_bugs->getBugs($this->id, $sql);
 
             $construct['orderby'] = $orderby;
 
@@ -1094,10 +1134,15 @@ class View {
             $construct['pagination'] = array();
             $str = '';
 
-            if (!$showclosed)
-                $totalbugs = $this->project_bugs->countReports($this->id, $this->version, 'AND `status` != \'resolved\' AND `status` != \'rejected\'', $mile);
+            if (in_array($this->page[4], array('version', 'milestone')))
+            {
+                if (!$showclosed)
+                    $totalbugs = $this->project_bugs->countReports($this->id, $this->version, 'AND `status` != \'resolved\' AND `status` != \'rejected\'', $mile);
+                else
+                    $totalbugs = $this->project_bugs->countReports($this->id, $this->version, '', $mile);
+            }
             else
-                $totalbugs = $this->project_bugs->countReports($this->id, $this->version, '', $mile);
+                $totalbugs = $this->project_bugs->countReports($this->id);
 
             $i = 0;
 
@@ -1182,6 +1227,7 @@ class View {
                                'has_attachements' => $has_attachements,
                                'status'           => $bug['status'],
                                'priority'         => $bug['priority'],
+                               'version'          => htmlspecialchars($bug['version']),
                                'name'             => $name,
                                'pr_color'         => $colors[$bug['priority']],
                                'st_color'         => $st_color));

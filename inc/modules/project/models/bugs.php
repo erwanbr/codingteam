@@ -153,6 +153,29 @@ class Bugs {
 
 
     /**
+     * Get bugs
+     *
+     * Get all bugs.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $sql
+     *   Optional SQL rules.
+     * @return
+     *   An array of bugs.
+     */
+    function getBugs($projectid, $sql=FALSE)
+    {
+        if ($sql)
+            return $this->ct_db->select('projects_bugs',
+                                        array('projectid' => $projectid),
+                                        '*', $sql);
+        else
+            return $this->ct_db->select('projects_bugs',
+                                        array('projectid' => $projectid));
+    }
+
+
+    /**
      * Get bugs by interval
      *
      * Get all bugs added in a given date interval.

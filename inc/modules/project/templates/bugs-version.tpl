@@ -4,12 +4,12 @@
     <h2>
       <span style="font-size: 0.60em;float: right;line-height: 3.5em;">
         <? if ($showclosed): ?>
-          <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?>"><?=i18n('view only active bugs');?></a>
+          <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?>"><?=i18n('view only active bugs');?></a>
         <? else: ?>
-          <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?>/forceclosed"><?=i18n('view all bugs (including closed)');?></a>
+          <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?>/forceclosed"><?=i18n('view all bugs (including closed)');?></a>
         <? endif; ?>
       </span>
-      <?=i18n('Bugs in %(what)s %(version)s', array('what' => $what, 'version' => $_version));?>
+      <?=$htitle;?>
     </h2>
 
     <table style="width: 100%;">

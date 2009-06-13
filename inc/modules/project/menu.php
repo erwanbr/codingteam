@@ -139,6 +139,7 @@ class ProjectMenu {
                                    <ul class="submenu">
                                     '.( ($this->views['roadmap'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/roadmap">'.i18n('Roadmap').'</a></li>' : '' ).'
                                     <li><a href="project/'.$this->dbname.'/bugs">'.i18n('Bugs list').'</a></li>
+                                    <li><a href="project/'.$this->dbname.'/bugs/all">'.i18n('Browse all bugs').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/bugs/add"><strong>'.i18n('Report a bug').'</strong></a></li>
                                   </ul>
                                 </li>';
