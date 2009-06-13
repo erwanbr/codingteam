@@ -117,25 +117,24 @@ class View {
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
 
         // Arrays
-        $this->type = array('bugreport' => i18n('Bug report'),
-                      'featurerequest' => i18n('Feature request')
-                     );
-        $this->status = array('unconfirmed' => i18n('Unconfirmed'),
-                        'confirmed' => i18n('Confirmed'),
-                        'working' => i18n('Working'),
-                        'needinformations' => i18n('Need informations'),
-                        'needcontributors' => i18n('Need contributors'),
-                        'needtests' => i18n('Need tests'),
-                        'resolved' => i18n('Resolved'),
-                        'rejected' => i18n('Rejected')
-                       );
-        $this->priority = array('blocker' => i18n('Blocker'),
-                          'critical' => i18n('Critical'),
-                          'major' => i18n('Major'),
-                          'normal' => i18n('Normal'),
-                          'minor' => i18n('Minor'),
-                          'trivial' => i18n('Trivial')
-                         );
+        $this->type = array('bugreport'      => i18n('Bug report'),
+                            'featurerequest' => i18n('Feature request'));
+
+        $this->status = array('unconfirmed'      => i18n('Unconfirmed'),
+                              'confirmed'        => i18n('Confirmed'),
+                              'working'          => i18n('Working'),
+                              'needinformations' => i18n('Need informations'),
+                              'needcontributors' => i18n('Need contributors'),
+                              'needtests'        => i18n('Need tests'),
+                              'resolved'         => i18n('Resolved'),
+                              'rejected'         => i18n('Rejected'));
+
+        $this->priority = array('blocker'  => i18n('Blocker'),
+                                'critical' => i18n('Critical'),
+                                'major'    => i18n('Major'),
+                                'normal'   => i18n('Normal'),
+                                'minor'    => i18n('Minor'),
+                                'trivial'  => i18n('Trivial'));
     }
 
     function showFeed()
