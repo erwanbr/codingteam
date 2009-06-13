@@ -634,7 +634,13 @@ class Template {
                 if (!isset($this->page[$behavior_view]))
                     $wished_view = 'default';
                 else
-                    $wished_view = $this->page[$behavior_view];
+                    if (!empty($this->page[$behavior_view]))
+                        $wished_view = $this->page[$behavior_view];
+                    else
+                    {
+                        Header('Location: '.CT_BASEURL.$this->page[1]);
+                        exit();
+                    }
 
                 // Fetch all views
                 foreach ($modxml->views->view as $view)

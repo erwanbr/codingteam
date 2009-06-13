@@ -126,8 +126,11 @@ class View {
 
                 $construct['widget'] .= '
                 <div style="float: left;">
-                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 7 ).'px;">&nbsp;</div>
-                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 7 ).'px;">&nbsp;</div>
+                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 7 ).'px;">
+                    <a href="project/'.$this->dbname.'/bugs/milestone/'.$version.'/onlyclosed">&nbsp;</a></div>
+
+                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 7 ).'px;">
+                    <a href="project/'.$this->dbname.'/bugs/milestone/'.$version.'">&nbsp;</a></div>
                 </div>
 
                 <div style="margin-top: 17px;">

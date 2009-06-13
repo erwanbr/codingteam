@@ -905,6 +905,15 @@ a.pheader:hover {
   border-right: 1px #8e8e8e solid;
 }
 
+#content .progressbar a {
+  display: block;
+  height: 100%;
+}
+
+#content .progressbar a:hover {
+  text-decoration: none;
+}
+
 #content .wiki-menu {
   float: right;
   padding-left: 5px;

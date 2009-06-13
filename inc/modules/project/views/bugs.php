@@ -1055,8 +1055,14 @@ class View {
                                'type:asc', 'type:desc',
                                'status:asc', 'status:desc');
 
-            if (!empty($this->page[6]) && $this->page[6] == 'forceclosed')
+            $onlyclosed = FALSE;
+
+            if (!empty($this->page[6]) && ($this->page[6] == 'forceclosed' ||
+                                           $this->page[6] == 'onlyclosed'))
             {
+                if ($this->page[6] == 'onlyclosed')
+                    $onlyclosed = TRUE;
+
                 $showclosed = TRUE;
 
                 if (isset($this->page[7]))
@@ -1115,6 +1121,10 @@ class View {
 
             if (!$showclosed)
                 $sql = 'AND `status` != \'resolved\' AND `status` != \''.
+                       'rejected\' ORDER BY '.$orderby.' '.strtoupper($rule).
+                       ', datetime DESC LIMIT '.$start.','.$max;
+            elseif ($onlyclosed)
+                $sql = 'AND `status` = \'resolved\' OR `status` = \''.
                        'rejected\' ORDER BY '.$orderby.' '.strtoupper($rule).
                        ', datetime DESC LIMIT '.$start.','.$max;
             else
