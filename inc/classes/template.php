@@ -197,7 +197,7 @@ class Template {
             $xml->appendChild($atom);
 
             $atom->appendChild($xml->createElement('id', CT_BASEURL.'atom/'.
-                                                  urlencode(getURLByTags($this->page))));
+                                        urlencode(getURLByTags($this->page))));
             $atom->appendChild($xml->createElement('title',
                                                   $atom_array['title']));
             $atom->appendChild($xml->createElement('tagline',
@@ -213,7 +213,7 @@ class Template {
             $atom->appendChild($link);
 
             // Add latest items to the feed
-            if (is_array($atom_array['threads']))
+            if (isset($atom_array['threads']) && is_array($atom_array['threads']))
             {
                 foreach ($atom_array['threads'] as $thread)
                 {
@@ -372,7 +372,7 @@ class Template {
                                         mb_substr($this->lang, 0, 2)));
 
             // Add latest items to the feed
-            if (is_array($rss_array['threads']))
+            if (isset($rss_array['threads']) && is_array($rss_array['threads']))
             {
                 foreach ($rss_array['threads'] as $thread)
                 {

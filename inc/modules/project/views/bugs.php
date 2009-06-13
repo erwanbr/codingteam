@@ -150,8 +150,13 @@ class View {
             $i = 0;
             foreach ($bugs_list as $bug)
             {
-                $user = getUser($bug['authorid'], $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
+                if (!empty($bug['unregistered_nick']))
+                    $nick = htmlspecialchars($bug['unregistered_nick']);
+                else
+                {
+                    $user = getUser($bug['registered_id'], $this->ct_db);
+                    $nick = htmlspecialchars($user->getNickname());
+                }
 
                 $feed_array['threads'][$i]['title'] = htmlspecialchars($bug['name']);
                 $feed_array['threads'][$i]['pubDate'] = $bug['datetime'];
@@ -174,8 +179,14 @@ class View {
             while($i < count($log_list))
             {
                 $date = $log_list[$i]['datetime'];
-                $user = getUser($log_list[$i]['authorid'], $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
+
+                if (!empty($log_list[$i]['unregistered_nick']))
+                    $nick = htmlspecialchars($log_list[$i]['unregistered_nick']);
+                else
+                {
+                    $user = getUser($log_list[$i]['registered_id'], $this->ct_db);
+                    $nick = htmlspecialchars($user->getNickname());
+                }
 
                 $editlist = i18n('Bug properties has been changed.');
                 if ($log_list[$i]['type'] != '!nochange!')
@@ -189,6 +200,9 @@ class View {
 
                 if ($log_list[$i]['version'] != '!nochange!')
                     $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$log_list[$i]['version'].'</strong>'));
+
+                if ($log_list[$i]['milestone'] != '!nochange!')
+                    $editlist .= '<br />'.i18n('Milestone changed to %(milestone)s', array('milestone' => '<strong>'.(!empty($log_list[$i]['milestone']) ? $log_list[$i]['milestone'] : 'n/a').'</strong>'));
 
                 if ($log_list[$i]['assignedid'] != 0)
                 {
@@ -215,8 +229,8 @@ class View {
 
                 $feed_array['threads'][$i]['title'] = i18n('Change %(date)s by %(nick)s',
                                                            array('date' => i18nDate($date, $this->lang),
-                                                                 'nick' => $nick
-                                                          ));
+                                                                 'nick' => $nick));
+
                 $feed_array['threads'][$i]['pubDate'] = $date;
                 $feed_array['threads'][$i]['guid'] = $date.'-log';
                 $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
