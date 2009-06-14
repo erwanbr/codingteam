@@ -1,99 +1,99 @@
-    <h1><?=i18n('Download');?></h1>
+<h1><?=i18n('Download');?></h1>
 
-    <a href="project/<?=$_dbname;?>/download"><?=i18n('← Return to the downloads page.');?></a>
+<a href="project/<?=$_dbname;?>/download"><?=i18n('← Return to the downloads page.');?></a>
 
-    <h2><?=$version;?></h2>
-    <table style="width: 100%;">
-      <thead>
+<h2><?=$version;?></h2>
+<table style="width: 100%;">
+  <thead>
+    <tr>
+      <th><?=i18n('Name');?></th>
+      <th style="width: 10%;"><?=i18n('Size');?></th>
+      <th style="width: 10%;"><?=i18n('Downloads');?></th>
+    </tr>
+  </thead>
+  <tbody>
+    <? if ($has_downloads): ?>
+      <? for($i=0; $i<sizeof($downloads); $i++): ?>
+      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
         <tr>
-          <th><?=i18n('Name');?></th>
-          <th style="width: 10%;"><?=i18n('Size');?></th>
-          <th style="width: 10%;"><?=i18n('Downloads');?></th>
+          <td class="<?=$cl;?>"><a href="<?=$downloads[$i]['url'];?>"><strong><?=$downloads[$i]['title'];?></strong></a>
+            <? if ($is_project_admin): ?>
+              &nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/<?=$_dbname;?>/download/edit/<?=$downloads[$i]['id'];?>"><?=i18n('Edit');?></a>
+            <? endif; ?>
+            <br />
+            <em><?=$downloads[$i]['text'];?></em>
+          </td>
+          <td class="center <?=$cl?>">
+            <?=$downloads[$i]['size']; ?>
+          </td>
+          <td class="center <?=$cl;?>">
+            <?=$downloads[$i]['number'];?>
+          </td>
         </tr>
-      </thead>
-      <tbody>
-        <? if ($has_downloads): ?>
-          <? for($i=0; $i<sizeof($downloads); $i++): ?>
-          <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-            <tr>
-              <td class="<?=$cl;?>"><a href="<?=$downloads[$i]['url'];?>"><strong><?=$downloads[$i]['title'];?></strong></a>
-                <? if ($is_project_admin): ?>
-                  &nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/<?=$_dbname;?>/download/edit/<?=$downloads[$i]['id'];?>"><?=i18n('Edit');?></a>
-                <? endif; ?>
-                <br />
-                <em><?=$downloads[$i]['text'];?></em>
-              </td>
-              <td class="center <?=$cl?>">
-                <?=$downloads[$i]['size']; ?>
-              </td>
-              <td class="center <?=$cl;?>">
-                <?=$downloads[$i]['number'];?>
-              </td>
-            </tr>
-          <? endfor; ?>
-        <? else: ?>
-          <tr>
-            <td><?=i18n('No downloads found!');?></td>
-          </tr>
-        <? endif; ?>
-      </tbody>
-    </table>
-
-    <? if ($all_versions): ?>
-      <h2><?=i18n('All downloadable versions');?></h2>
-      <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">
-        <? foreach ($all_versions_array as $version): ?>
-          <tr>
-            <td style="width: 2%;background: #<?=$version['bg'];?>;" class="border_bottom_dotted" title="<?=$version['status'];?>">&nbsp;</td>
-            <td style="width: 78%;" class="border_bottom_dotted"><a href="project/<?=$_dbname;?>/download/<?=$version['version'];?>"><strong><?=$version['version'];?></strong></a></td>
-            <td style="width: 20%;" class="border_bottom_dotted"><?=$version['infos'];?></td>
-          </tr>
-        <? endforeach; ?>
-      </table>
+      <? endfor; ?>
+    <? else: ?>
+      <tr>
+        <td><?=i18n('No downloads found!');?></td>
+      </tr>
     <? endif; ?>
+  </tbody>
+</table>
 
-    <? if ($is_project_admin && $add_down): ?>
-      <? if (is_string($form_error)): ?>
-        <div class="box error"><?=$form_error;?></div>
-      <? endif; ?>
+<? if ($all_versions): ?>
+  <h2><?=i18n('All downloadable versions');?></h2>
+  <table style="padding-left: 10px;padding-top: 5px;margin-bottom: 30px;width: 100%;">
+    <? foreach ($all_versions_array as $version): ?>
+      <tr>
+        <td style="width: 2%;background: #<?=$version['bg'];?>;" class="border_bottom_dotted" title="<?=$version['status'];?>">&nbsp;</td>
+        <td style="width: 78%;" class="border_bottom_dotted"><a href="project/<?=$_dbname;?>/download/<?=$version['version'];?>"><strong><?=$version['version'];?></strong></a></td>
+        <td style="width: 20%;" class="border_bottom_dotted"><?=$version['infos'];?></td>
+      </tr>
+    <? endforeach; ?>
+  </table>
+<? endif; ?>
 
-      <? if (is_string($form_info)): ?>
-        <div class="box info"><?=$form_info;?></div>
-      <? else: ?>
-        <div class="adminbox">
-          <h3><?=i18n('Add a file to download');?></h3>
+<? if ($is_project_admin && $add_down): ?>
+  <? if (is_string($form_error)): ?>
+    <div class="box error"><?=$form_error;?></div>
+  <? endif; ?>
 
-          <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
-            <p style="position: absolute;">
-              <strong><?=i18n('Download name: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-              &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
+  <? if (is_string($form_info)): ?>
+    <div class="box info"><?=$form_info;?></div>
+  <? else: ?>
+    <div class="adminbox">
+      <h3><?=i18n('Add a file to download');?></h3>
 
-              <strong><?=i18n('Small description of the download: ');?></strong><br />
-              &nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" /><br />
+      <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
+        <p style="position: absolute;">
+          <strong><?=i18n('Download name: ');?><span style="color: red;">&nbsp;*</span></strong><br />
+          &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
 
-              <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-              &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                <? foreach ($add_down_array as $key => $value): ?>
-                  <option value="<?=$key;?>"><?=$value;?></option>
-                <? endforeach; ?>
-              </select>
-            </p>
-            <p style="position: relative;margin-left: 250px;">
-              <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
+          <strong><?=i18n('Small description of the download: ');?></strong><br />
+          &nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" /><br />
 
-              <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                <label><input type="radio" name="file" value="upload" checked="checked" />
-                  <strong>&nbsp;<?=('By upload:');?></strong></label><br />
-                <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
+          <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
+          &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
+            <? foreach ($add_down_array as $key => $value): ?>
+              <option value="<?=$key;?>"><?=$value;?></option>
+            <? endforeach; ?>
+          </select>
+        </p>
+        <p style="position: relative;margin-left: 250px;">
+          <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
 
-                <label><input type="radio" name="file" value="url" />
-                  <strong>&nbsp;<?=('By URL:');?></strong></label><br />
-                <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-              </span><br />
+          <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
+            <label><input type="radio" name="file" value="upload" checked="checked" />
+              <strong>&nbsp;<?=('By upload:');?></strong></label><br />
+            <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
 
-              <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this file');?>" />
-            </p>
-          </form>
-        </div>
-      <? endif; ?>
-    <? endif; ?>
+            <label><input type="radio" name="file" value="url" />
+              <strong>&nbsp;<?=('By URL:');?></strong></label><br />
+            <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
+          </span><br />
+
+          <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this file');?>" />
+        </p>
+      </form>
+    </div>
+  <? endif; ?>
+<? endif; ?>

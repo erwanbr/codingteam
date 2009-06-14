@@ -1,55 +1,55 @@
-    <form action="<?=getURLbyTags($this->page);?>" method="post">
-      <p>
-        <strong><?=i18n('Nickname filter:');?></strong><br />
-        <input type="text" name="nickfilter" value="<?=$form_nick;?>" />
-        <input type="submit" value="<?=i18n('Search');?>" />
-      </p>
-    </form>
+<form action="<?=getURLbyTags($this->page);?>" method="post">
+  <p>
+    <strong><?=i18n('Nickname filter:');?></strong><br />
+    <input type="text" name="nickfilter" value="<?=$form_nick;?>" />
+    <input type="submit" value="<?=i18n('Search');?>" />
+  </p>
+</form>
 
-    <table style="width: 100%;">
-      <thead>
-        <tr>
-          <th><?=i18n('Nickname');?></th>
-          <th style="width: 15%;"><?=i18n('Registered');?></th>
-          <th style="width: 20%;">&nbsp;</th>
-        </tr>
-      </thead>
-      <tfoot>
-        <tr>
-          <td colspan="2"><?=$pagination_list;?></td>
-          <td style="text-align: right;"><?=$pagination_infos;?></td>
-        </tr>
-      </tfoot>
-      <tbody>
-      <? for($i=0; $i<sizeof($users); $i++): ?>
-      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-        <tr>
-          <td class="<?=$cl;?>">
-            <a href="users/register/<?=$users[$i]['nickname'];?>">
-              <img src="public/images/icons/actions/gtk-edit.png" alt="<?=i18n('edit account');?>" style="float: left;padding-right: 5px;" /></a>
-            <a href="users/show/<?=$users[$i]['nickname'];?>">
-              <strong><?=$users[$i]['nickname'];?></strong></a>
-          </td>
-          <td class="<?=$cl;?> center"><?=$users[$i]['date'];?></td>
-          <? if ($users[$i]['level'] == 'deleted'): ?>
-            <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>
-          <? else: ?>
-            <td class="<?=$cl;?>">
-              <form action="<?=getURLbyTags($this->page);?>" method="post">
-                <p style="padding: 0px;margin: 0px;">
-                  <input type="hidden" name="user-id" value="<?=$users[$i]['id'];?>" />
-                  <select name="level" style="width: 150px;">
-                    <option value="administrator" <?=(($users[$i]['level'] == 'administrator') ? 'selected="selected"' : '');?>  onclick="javascript:alert('<?=i18n('An administrator can do everything. Do not forget that.');?>');"><?=i18n('Administrator');?></option>
-                    <option value="member" <?=(($users[$i]['level'] == 'member') ? 'selected="selected"' : '');?>><?=i18n('Member');?></option>
-                    <option value="banned" <?=(($users[$i]['level'] == 'banned') ? 'selected="selected"' : '');?>><?=i18n('Banned');?></option>
-                    <option value="deleted" <?=(($users[$i]['level'] == 'deleted') ? 'selected="selected"' : '');?> onclick="javascript:alert('<?=i18n('You are about to delete an user. This action is unrecoverable and the profile will be deleted.');?>');"><?=i18n('Deleted');?></option>
-                  </select>
-                  <input type="submit" value="<?=i18n('Change');?>" />
-                </p>
-              </form>
-            </td>
-          <? endif; ?>
-        </tr>
-      <? endfor; ?>
-      </tbody>
-    </table>
+<table style="width: 100%;">
+  <thead>
+    <tr>
+      <th><?=i18n('Nickname');?></th>
+      <th style="width: 15%;"><?=i18n('Registered');?></th>
+      <th style="width: 20%;">&nbsp;</th>
+    </tr>
+  </thead>
+  <tfoot>
+    <tr>
+      <td colspan="2"><?=$pagination_list;?></td>
+      <td style="text-align: right;"><?=$pagination_infos;?></td>
+    </tr>
+  </tfoot>
+  <tbody>
+  <? for($i=0; $i<sizeof($users); $i++): ?>
+  <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <tr>
+      <td class="<?=$cl;?>">
+        <a href="users/register/<?=$users[$i]['nickname'];?>">
+          <img src="public/images/icons/actions/gtk-edit.png" alt="<?=i18n('edit account');?>" style="float: left;padding-right: 5px;" /></a>
+        <a href="users/show/<?=$users[$i]['nickname'];?>">
+          <strong><?=$users[$i]['nickname'];?></strong></a>
+      </td>
+      <td class="<?=$cl;?> center"><?=$users[$i]['date'];?></td>
+      <? if ($users[$i]['level'] == 'deleted'): ?>
+        <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>
+      <? else: ?>
+        <td class="<?=$cl;?>">
+          <form action="<?=getURLbyTags($this->page);?>" method="post">
+            <p style="padding: 0px;margin: 0px;">
+              <input type="hidden" name="user-id" value="<?=$users[$i]['id'];?>" />
+              <select name="level" style="width: 150px;">
+                <option value="administrator" <?=(($users[$i]['level'] == 'administrator') ? 'selected="selected"' : '');?>  onclick="javascript:alert('<?=i18n('An administrator can do everything. Do not forget that.');?>');"><?=i18n('Administrator');?></option>
+                <option value="member" <?=(($users[$i]['level'] == 'member') ? 'selected="selected"' : '');?>><?=i18n('Member');?></option>
+                <option value="banned" <?=(($users[$i]['level'] == 'banned') ? 'selected="selected"' : '');?>><?=i18n('Banned');?></option>
+                <option value="deleted" <?=(($users[$i]['level'] == 'deleted') ? 'selected="selected"' : '');?> onclick="javascript:alert('<?=i18n('You are about to delete an user. This action is unrecoverable and the profile will be deleted.');?>');"><?=i18n('Deleted');?></option>
+              </select>
+              <input type="submit" value="<?=i18n('Change');?>" />
+            </p>
+          </form>
+        </td>
+      <? endif; ?>
+    </tr>
+  <? endfor; ?>
+  </tbody>
+</table>
