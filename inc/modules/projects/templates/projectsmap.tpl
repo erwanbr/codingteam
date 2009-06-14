@@ -47,3 +47,5 @@
       <a href="projects/browse/translation/<?=$key;?>"><?=$value;?></a></li>
   <? endforeach; ?>
 </ul>
+
+<p style="clear: left;">&nbsp;</p>

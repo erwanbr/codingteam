@@ -61,6 +61,7 @@ required to configure the modules directly from CodingTeam.
 Basically, you can do a:
 
   $ chown www-data:root inc/modules/*/infos.xml
+  $ chown www-data:root inc/data/*
 
 Now, you have to create some directories in the public/ one.
 All have to be writable by PHP, so, you must do a chmod 770 and set the

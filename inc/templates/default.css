@@ -402,7 +402,7 @@ a.pheader:hover {
   font-size: 1.2em;
   border-left: 5px #C1FFC1 solid;
   margin-left: 140px;
-  top: 0;
+  margin-top: -2.5em;
   left: 10px;
 }
 

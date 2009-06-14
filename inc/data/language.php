@@ -1,103 +1,80 @@
-<?php
-#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
-#    Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
-#
-#    This program is free software: you can redistribute it and/or modify
-#    it under the terms of the GNU Affero General Public License as
-#    published by the Free Software Foundation, version 3 only.
-#
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU Affero General Public License for more details.
-#
-#    You should have received a copy of the GNU Affero General Public License
-#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-/**
- * @file
- * This file contains the list of all authorized languages on the forge
- *
- * Please consider before editing this list that a language listed here
- * is assumed to be translatable with GeSHi.
- */
-
-$language['abap'] = 'ABAP';
-$language['actionscript'] = 'ActionScript';
-$language['ada'] = 'Ada';
-$language['applescript'] = 'AppleScript';
-$language['asm'] = 'ASM (NASM based)';
-$language['asp'] = 'ASP';
-$language['autoit'] = 'AutoIT';
-$language['bash'] = 'Bash';
-$language['bf'] = 'Brainfuck';
-$language['blitzbasic'] = 'BlitzBasic';
-$language['bnf'] = 'Backus-Naur form';
-$language['c'] = 'C';
-$language['caddcl'] = 'CAD DCL';
-$language['cadlisp'] = 'CAD Lisp';
-$language['cfdg'] = 'CFDG';
-$language['cfm'] = 'ColdFusion';
-$language['cpp'] = 'C++';
-$language['csharp'] = 'C#';
-$language['css'] = 'CSS';
-$language['d'] = 'D';
-$language['delphi'] = 'Delphi';
-$language['diff'] = 'Diff';
-$language['div'] = 'DIV';
-$language['dos'] = 'DOS';
-$language['dot'] = 'GraphViz';
-$language['eiffel'] = 'Eiffel';
-$language['fortran'] = 'Fortran';
-$language['freebasic'] = 'FreeBasic';
-$language['genero'] = 'Genero (4GL)';
-$language['gml'] = 'GML';
-$language['groovy'] = 'Groovy';
-$language['haskell'] = 'Haskell';
-$language['html4strict'] = 'HTML (4.0.1)';
-$language['idl'] = 'Uno IDL';
-$language['inno'] = 'Inno';
-$language['io'] = 'IO';
-$language['java'] = 'Java';
-$language['java5'] = 'Java 5';
-$language['javascript'] = 'Javascript';
-$language['latex'] = 'LaTeX';
-$language['lisp'] = 'Lisp';
-$language['lua'] = 'Lua';
-$language['m68k'] = 'Motorola 68000 Assembler';
-$language['matlab'] = 'Matlab';
-$language['mpasm'] = 'MPASM';
-$language['mysql'] = 'MySQL';
-$language['objc'] = 'Objective C';
-$language['ocaml'] = 'OCaml';
-$language['oobas'] = 'Openoffice.org BASIC';
-$language['oracle8'] = 'Oracle 8';
-$language['pascal'] = 'Pascal';
-$language['per'] = 'Per (4GL)';
-$language['perl'] = 'Perl';
-$language['php'] = 'PHP';
-$language['plsql'] = 'PL/SQL';
-$language['prolog'] = 'Prolog';
-$language['python'] = 'Python';
-$language['qbasic'] = 'QBasic/QuickBASIC';
-$language['rails'] = 'Rails';
-$language['ruby'] = 'Ruby';
-$language['sas'] = 'SAS';
-$language['scheme'] = 'Scheme';
-$language['sdlbasic'] = 'SDLBasic';
-$language['smalltalk'] = 'Smalltalk';
-$language['smarty'] = 'Smarty';
-$language['sql'] = 'SQL';
-$language['tcl'] = 'TCL';
-$language['text'] = 'Plain text';
-$language['thinbasic'] = 'thinBasic';
-$language['tsql'] = 'T-SQL';
-$language['vb'] = 'VisualBasic';
-$language['vbnet'] = 'VB.NET';
-$language['vhdl'] = 'VHDL';
-$language['visualfoxpro'] = 'VisualFoxPro';
-$language['winbatch'] = 'Winbatch';
-$language['xml'] = 'XML';
-$language['xpp'] = 'X++';
-$language['z80'] = 'Z80 Assembler';
-?>
+<?php $language = array (
+  'abap' => 'ABAP',
+  'actionscript' => 'ActionScript',
+  'ada' => 'Ada',
+  'applescript' => 'AppleScript',
+  'asm' => 'ASM (NASM based)',
+  'asp' => 'ASP',
+  'autoit' => 'AutoIT',
+  'bash' => 'Bash',
+  'bf' => 'Brainfuck',
+  'blitzbasic' => 'BlitzBasic',
+  'bnf' => 'Backus-Naur form',
+  'c' => 'C',
+  'caddcl' => 'CAD DCL',
+  'cadlisp' => 'CAD Lisp',
+  'cfdg' => 'CFDG',
+  'cfm' => 'ColdFusion',
+  'cpp' => 'C++',
+  'csharp' => 'C#',
+  'css' => 'CSS',
+  'd' => 'D',
+  'delphi' => 'Delphi',
+  'diff' => 'Diff',
+  'div' => 'DIV',
+  'dos' => 'DOS',
+  'dot' => 'GraphViz',
+  'eiffel' => 'Eiffel',
+  'fortran' => 'Fortran',
+  'freebasic' => 'FreeBasic',
+  'genero' => 'Genero (4GL)',
+  'gml' => 'GML',
+  'groovy' => 'Groovy',
+  'haskell' => 'Haskell',
+  'html4strict' => 'HTML (4.0.1)',
+  'idl' => 'Uno IDL',
+  'inno' => 'Inno',
+  'io' => 'IO',
+  'java' => 'Java',
+  'java5' => 'Java 5',
+  'javascript' => 'Javascript',
+  'latex' => 'LaTeX',
+  'lisp' => 'Lisp',
+  'lua' => 'Lua',
+  'm68k' => 'Motorola 68000 Assembler',
+  'matlab' => 'Matlab',
+  'mpasm' => 'MPASM',
+  'mysql' => 'MySQL',
+  'objc' => 'Objective C',
+  'ocaml' => 'OCaml',
+  'oobas' => 'Openoffice.org BASIC',
+  'oracle8' => 'Oracle 8',
+  'pascal' => 'Pascal',
+  'per' => 'Per (4GL)',
+  'perl' => 'Perl',
+  'php' => 'PHP',
+  'plsql' => 'PL/SQL',
+  'prolog' => 'Prolog',
+  'python' => 'Python',
+  'qbasic' => 'QBasic/QuickBASIC',
+  'rails' => 'Rails',
+  'ruby' => 'Ruby',
+  'sas' => 'SAS',
+  'scheme' => 'Scheme',
+  'sdlbasic' => 'SDLBasic',
+  'smalltalk' => 'Smalltalk',
+  'smarty' => 'Smarty',
+  'sql' => 'SQL',
+  'tcl' => 'TCL',
+  'text' => 'Plain text',
+  'thinbasic' => 'thinBasic',
+  'tsql' => 'T-SQL',
+  'vb' => 'VisualBasic',
+  'vbnet' => 'VB.NET',
+  'vhdl' => 'VHDL',
+  'visualfoxpro' => 'VisualFoxPro',
+  'winbatch' => 'Winbatch',
+  'xml' => 'XML',
+  'xpp' => 'X++',
+  'z80' => 'Z80 Assembler',
+); ?>

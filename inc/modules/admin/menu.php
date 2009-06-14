@@ -17,7 +17,7 @@
 class AdminMenu {
     private $db, $lang, $session, $page;
     public $notepadmenu, $pagemenu;
-    
+
     function __construct($db, $lang, $session, $page)
     {
         // Acces to database
@@ -38,6 +38,15 @@ class AdminMenu {
               <li><a href="admin/admin/keys">'.i18n('Key editor').'</a></li>
               <li><a href="admin/admin/modules">'.i18n('Modules configuration').'</a></li>
               <li><a href="admin/admin/filemanager">'.i18n('File manager').'</a></li>
+              <li>
+                <a href="admin/admin/data"><span style="float: right;">»</span>'.i18n('Edit data').'</a>
+                <ul class="subsubmenu">
+                  <li><a href="admin/admin/data/categories">'.i18n('Categories').'</a></li>
+                  <li><a href="admin/admin/data/i18n">'.i18n('Translations').'</a></li>
+                  <li><a href="admin/admin/data/languages">'.i18n('Languages').'</a></li>
+                  <li><a href="admin/admin/data/licenses">'.i18n('Licenses').'</a></li>
+                </ul>
+              </li>
             </ul>
           </li>';
 
