@@ -38,7 +38,11 @@
         <? endif; ?>
       </td>
       <td style="padding: 5px;vertical-align: top;">
-        <?=$stopic_text;?>
+        <div style="display: table;table-layout: fixed;width: 100%;">
+          <div style="display: table-row;">
+            <div style="display: table-cell;"><?=$stopic_text;?></div>
+          </div>
+        </div>
       </td>
     </tr>
   </table>
@@ -73,8 +77,12 @@
           </form>
         <? endif; ?>
       </td>
-      <td style="padding: 5px;vertical-align: top;max-width: 500px;overflow: auto;">
-        <?=$answer['text'];?>
+      <td style="padding: 5px;vertical-align: top;">
+        <div style="display: table;table-layout: fixed;width: 100%;">
+          <div style="display: table-row;">
+            <div style="display: table-cell;"><?=$answer['text'];?></div>
+          </div>
+        </div>
       </td>
     </tr>            
   </table>

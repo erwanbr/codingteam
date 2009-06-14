@@ -93,7 +93,6 @@ class Textview {
     {
         if (!function_exists('code_parse'))
         {
-
             /**
              * Code parse
              *
@@ -172,15 +171,18 @@ class Textview {
         $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
 
         // Automatic link detection
-        function link_parse($arg)
+        if (!function_exists('link_parse'))
         {
-            if ($arg[0][0] == '"' || $arg[0][0] == '>' || strstr($arg[1], '</a>'))
-                return $arg[0];
-            else
+            function link_parse($arg)
             {
-                $pre = mb_substr($arg[0], 0, 1);
-                $link = mb_substr($arg[0], 1);
-                return $pre.'<a href="'.$link.'">'.$link.'</a>';
+                if ($arg[0][0] == '"' || $arg[0][0] == '>' || strstr($arg[1], '</a>'))
+                    return $arg[0];
+                else
+                {
+                    $pre = mb_substr($arg[0], 0, 1);
+                    $link = mb_substr($arg[0], 1);
+                    return $pre.'<a href="'.$link.'">'.$link.'</a>';
+                }
             }
         }
         $txt = preg_replace_callback('#[^.]htt(p|ps)://([.a-zA-Z0-9_/-?]+)#s',

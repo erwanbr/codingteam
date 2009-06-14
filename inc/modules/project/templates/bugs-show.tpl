@@ -224,7 +224,11 @@
         <? endif; ?>
       </td>
       <td style="padding-left: 5px;width: 75%;vertical-align: top;">
-        <?=$answer['text'];?>
+        <div style="display: table;table-layout: fixed;width: 100%;">
+          <div style="display: table-row;">
+            <div style="display: table-cell;"><?=$answer['text'];?></div>
+          </div>
+        </div>
       </td>
     </tr>
   </table>
