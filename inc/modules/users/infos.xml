@@ -8,6 +8,7 @@
   <dependencies/>
 
   <views>
+    <view name="briefcase" active="TRUE"/>
     <view name="edit" active="TRUE"/>
     <view name="logout" active="TRUE"/>
     <view name="password" active="TRUE"/>

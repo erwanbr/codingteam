@@ -73,6 +73,7 @@ owner www-data:root:
 
   public/upload
     → public/upload/avatars
+    → public/upload/briefcase
     → public/upload/projects
 
 For Subversion integration, you must create following directories. This allows
@@ -159,6 +160,7 @@ minimal configuration for CodingTeam:
   ('global', 'show-exectime', 'false', 'true or false if you want to hide execution time.'),
   ('global', 'show-informationbox', 'true', 'true or false if you want to hide the search bar.'),
   ('global', 'force-login', 'false', 'true or false if you want to make your forge public.'),
+  ('global', 'briefcase-max', '20', 'The maximum size (in Mo) allowed for each user\'s briefcase.'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),

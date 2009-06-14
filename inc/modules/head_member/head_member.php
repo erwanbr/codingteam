@@ -144,7 +144,8 @@ class head_member {
                 ((!$this->config->get('global', 'show-informationbox')) ?
                 '<li><a href="projects/add">'.i18n('Add a project').'</a></li>'
                 : '').
-                '<li><a href="users/logout">'.i18n('Log out').'</a></li>
+                '<li><a href="users/briefcase">'.i18n('Briefcase').'</a></li>
+                 <li><a href="users/logout">'.i18n('Log out').'</a></li>
             </ul>';
         }
     }
