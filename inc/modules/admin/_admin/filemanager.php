@@ -138,12 +138,13 @@ class View {
 
         if (!is_dir($dir))
         {
+            $file = mb_substr($dir, 0, (mb_strlen($dir) - 1));
             Header('Content-Type: application/force-download');
             Header('Content-type: text/plain');
             Header('Content-Disposition: attachment; filename="'.
-                                                   htmlspecialchars($dir).'"');
+                                                  htmlspecialchars($file).'"');
 
-            echo file_get_contents($dir);
+            echo file_get_contents($file);
             exit();
         }
 
