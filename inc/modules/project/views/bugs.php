@@ -209,8 +209,11 @@ class View {
                 if ($log_list[$i]['version'] != '!nochange!')
                     $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$log_list[$i]['version'].'</strong>'));
 
-                if ($log_list[$i]['milestone'] != '!nochange!')
-                    $editlist .= '<br />'.i18n('Milestone changed to %(milestone)s', array('milestone' => '<strong>'.(!empty($log_list[$i]['milestone']) ? $log_list[$i]['milestone'] : 'n/a').'</strong>'));
+                if ($log_list[$i]['milestone'] != '!nochange!' && $log_list[$i]['milestone'] != '')
+                {
+                    $mil = ((!empty($log_list[$i]['milestone']) && $log_list[$i]['milestone'] != 'No Milestone') ? $log_list[$i]['milestone'] : 'n/a');
+                    $editlist .= '<br />'.i18n('Milestone changed to %(milestone)s', array('milestone' => '<strong>'.$mil.'</strong>'));
+                }
 
                 if ($log_list[$i]['assignedid'] != 0)
                 {
@@ -471,12 +474,17 @@ class View {
 
                         $previous_milestone = $this->project_bugs->getMilestone();
                         if ($new_milestone == 'No Milestone')
+                        {
                             $new_milestone = '';
+                            $log_milestone = 'No Milestone';
+                        }
+                        else
+                            $log_milestone = $new_milestone;
 
                         if ($this->project_bugs->getMilestone() != $new_milestone)
                         {
                             $this->project_bugs->setMilestone($new_milestone);
-                            array_push($edited_values, array('milestone' => $new_milestone));
+                            array_push($edited_values, array('milestone' => $log_milestone));
                             $nb_edit ++;
                         }
                         else
@@ -773,9 +781,12 @@ class View {
                     $editlist .= '<br />'.i18n('Version changed to %(version)s',
                         array('version' => '<strong>'.$log_item['version'].'</strong>'));
 
-                if ($log_item['milestone'] != '!nochange!')
+                if ($log_item['milestone'] != '!nochange!' && $log_item['milestone'] != '')
+                {
+                    $mil = $mil = ((!empty($log_item['milestone']) && $log_item['milestone'] != 'No Milestone') ? $log_item['milestone'] : 'n/a');
                     $editlist .= '<br />'.i18n('Milestone changed to %(milestone)s',
-                        array('milestone' => '<strong>'.(!empty($log_item['milestone']) ? $log_item['milestone'] : 'n/a').'</strong>'));
+                        array('milestone' => '<strong>'.$mil.'</strong>'));
+                }
 
                 if ($log_item['assignedid'] != 0)
                 {
@@ -1162,10 +1173,14 @@ class View {
                 {
                     if($i != $page)
                     {
-                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/version/'.$this->version;
-                        if ($showclosed)
+                        if (isset($this->version))
+                            $sup = $this->page[4].'/'.$this->version;
+                        else
+                            $sup = 'all';
+                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/'.$sup;
+                        if ($showclosed && in_array($this->page[4], array('version', 'milestone')))
                             $str .= '/forceclosed';
-                        if (!empty($this->page[6]) && in_array($arg0, $authorize))
+                        if ((isset($arg0) && in_array($arg0, $authorize)))
                             $str .= '/'.$arg0;
                         if ($i != 0)
                             $str .= '/'.($i + 1);
@@ -1204,9 +1219,9 @@ class View {
                 $has_attachements = $this->project_bugs->bugHasAttachement($bug['id']);
 
                 if (in_array($bug['status'], array('resolved', 'rejected')))
-                    $name = '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bug['name']), 75).'</span>';
+                    $name = '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bug['name']), 90).'</span>';
                 else
-                    $name = map_str(htmlspecialchars($bug['name']), 75);
+                    $name = map_str(htmlspecialchars($bug['name']), 90);
 
                 switch ($bug['status'])
                 {
@@ -1262,9 +1277,9 @@ class View {
 
                 if (in_array($bug['status'], array('resolved', 'rejected')))
                     $title = '<span style="text-decoration: line-through;">'.
-                             map_str(htmlspecialchars($bug['name']), 75).'</span>';
+                             map_str(htmlspecialchars($bug['name']), 90).'</span>';
                 else
-                    $title = map_str(htmlspecialchars($bug['name']), 75);
+                    $title = map_str(htmlspecialchars($bug['name']), 90);
 
                 switch ($bug['status'])
                 {

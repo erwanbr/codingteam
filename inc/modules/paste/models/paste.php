@@ -43,19 +43,14 @@ class Paste {
     function getAllPaste()
     {
         $req = $this->db->select('notepad', FALSE, 'id, time, date');
-        $i = 0;
-        while ($i < count($req))
-        {
-            $paste_list[$i] = array('id' => $req[$i]['id'],
-                                    'time' => $req[$i]['time'],
-                                    'date' => $req[$i]['date']
-                                   );
-            $i++;
-        }
-        if ($i == 0)
-            return FALSE;
-        else
-            return $paste_list;
+        $paste_list = array();
+
+        foreach ($req as $item)
+            array_push($paste_list, array('id'   => $item['id'],
+                                          'time' => $item['time'],
+                                          'date' => $item['date']));
+
+        return $paste_list;
     }
 
 
