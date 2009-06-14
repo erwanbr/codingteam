@@ -28,6 +28,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 {
     // Set the CodingTeam basedir
     $basedir = mb_substr($base, 0, $length);
+    define('CT_BASEDIR', $basedir);
     require($basedir.'/inc/globalFunctions.php');
 
     // Treatment for args
