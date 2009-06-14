@@ -266,7 +266,7 @@ class View {
 
                         $tbl = explode('.', $name);
                         $ext = $tbl[count($tbl) - 1];
-                        if (array_key_exists($ext, $icons))
+                        if (array_key_exists($ext, $icons) && count($tbl) > 1)
                             $img = 'public/images/icons/'.$icons[$ext];
                         elseif ($item['type'] == 'dir')
                             $img = 'public/images/icons/places/folder.png';
