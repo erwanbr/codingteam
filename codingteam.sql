@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `date` datetime NOT NULL,
   `userid` int(11) NOT NULL,
   `is_valid` tinyint(1) NOT NULL,
+  `is_private` tinyint(1) NOT NULL,
   `mail_paypal` tinytext collate utf8_bin NOT NULL,
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',

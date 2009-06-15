@@ -465,6 +465,61 @@ function verify_user_level($user_id, $wished_level, $session, $error, $db)
 }
 
 
+/*
+ * Check if can see project
+ *
+ * Exit if this user can't see this project.
+ *
+ * @param $valid
+ *   Whatever the project is valid or not.
+ * @param $private
+ *   Whatever the project is private or not.
+ * @param $pid
+ *   The database identifier of the project.
+ * @param $uid
+ *   The database identifier of the user.
+ * @param $session
+ *   The instance of the Session class.
+ * @param $db
+ *   The instance of the Database class.
+ * @param $e
+ *   The instance of the Error class.
+ */
+function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e)
+{
+    // Validity
+    if (!$valid)
+        $e->displayError(i18n('This project have to be validated.'), 0);
+
+    // Privacy
+    if ($private)
+    {
+        $can_see_that_project = FALSE;
+
+        if ($session->isLogged())
+        {
+            if ($_SESSION['id'] == $uid)
+                $can_see_that_project = TRUE;
+            else
+            {
+                $cl = getClass('project.admins', $db);
+                $admins = $cl->getAdmins($pid, 'project');
+
+                foreach ($admins as $admin)
+                    if ($_SESSION['id'] == $admin['userid'])
+                        $can_see_that_project = TRUE;
+            }
+
+            if (is_level($_SESSION['id'], 'administrator', $db))
+                $can_see_that_project = TRUE;
+        }
+
+        if (!$can_see_that_project)
+            $e->displayError(i18n('Project not found.'), 0);
+    }
+}
+
+
 /**
  * Test the level
  *

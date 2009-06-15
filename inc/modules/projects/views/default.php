@@ -81,7 +81,8 @@ class View {
 
         // Projects
         $projects = getClass('projects.projects', $this->ct_db);
-        $projects_list = $projects->listProjects(array('is_valid' => TRUE),
+        $projects_list = $projects->listProjects(array('is_valid' => TRUE,
+                                                       'is_private' => FALSE),
                                                        'id DESC', 5);
 
         $this->config = getClass('config', $this->ct_db);

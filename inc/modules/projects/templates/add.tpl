@@ -15,6 +15,11 @@
   <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" id="form">
     <h3><?=i18n('Basic informations');?></h3>
     <p style="margin: 15px;">
+      <? if ($allow_private_projects): ?>
+        <strong><?=i18n('Is this project private?');?></strong><br />
+        <label><input type="checkbox" name="is_private" <?=(($form_private) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Yes');?></label><br /><br />
+      <? endif; ?>
+
       <strong><?=i18n('Project name:');?><span style="color: red;">&nbsp;*</span></strong><br />
       <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="<?=$form_name;?>" /><br />
 

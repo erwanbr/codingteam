@@ -198,13 +198,16 @@ class View {
             list($orderby, $rule) = explode(':', $order);
 
             if ($this->listby == 'all')
-                $where = array('is_valid' => TRUE);
+                $where = array('is_valid' => TRUE, 'is_private' => FALSE);
             elseif (in_array($this->listby, array('language', 'translation',
                                                   'system')))
                 $where = array($field => array($this->keyword, 'LIKE'),
-                               'is_valid' => TRUE);
+                               'is_valid' => TRUE,
+                               'is_private' => FALSE);
             else
-                $where = array($field => $this->keyword, 'is_valid' => TRUE);
+                $where = array($field => $this->keyword,
+                               'is_valid' => TRUE,
+                               'is_private' => FALSE);
 
             if ($this->listby != 'tags')
                 $projects_list = $projects->getProjectsByWhere($where, $orderby,

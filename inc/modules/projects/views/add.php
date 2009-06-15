@@ -72,6 +72,7 @@ class View {
             $this->project_platform = $this->project->getPlatforms();
             $this->project_logo = $this->project->getLogo();
             $this->project_oneline = htmlspecialchars($this->project->getOneline());
+            $this->project_private = $this->project->getPrivacy();
 
             $this->action = 'edit';
         }
@@ -96,7 +97,7 @@ class View {
         $this->datas_i18n = $i18n;
         $this->datas_category = $categories;
         $this->datas_license = $licenses;
-        
+
         $this->config = getClass('config', $this->ct_db);
 
         if (!$this->config->get('projects', 'allow-adding'))
@@ -104,6 +105,7 @@ class View {
                                             'temporarily disabled.'), 0);
 
         $this->donation = $this->config->get('projects', 'allow-donation');
+        $this->aprivate = $this->config->get('projects', 'allow-private');
     }
 
     function showFeed()
@@ -208,6 +210,11 @@ class View {
             else
                 $this->form_error = i18n('You should choose the available '.
                                          'languages for your project.');
+
+            if (isset($_POST['is_private']))
+                $this->form_private = TRUE;
+            else
+                $this->form_private = FALSE;
 
             $this->form_logo = $this->ct_db->cleanentry($_POST['logo'], TRUE);
             switch ($this->form_logo)
@@ -338,6 +345,7 @@ class View {
                                                 'date' => date('Y-m-d H:i:s'),
                                                 'userid' => $_SESSION['id'],
                                                 'is_valid' => $project_validity,
+                                                'is_private' => $this->form_private,
                                                 'mail_paypal' => $this->form_paypal,
                                                 'cur_paypal' => $this->form_currency
                                                ));
@@ -368,6 +376,7 @@ class View {
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
+                    $this->project->setPrivacy($this->form_private);
 
                     deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags', TRUE);
@@ -396,6 +405,14 @@ class View {
         $construct['can_donate'] = $this->donation;
 
         // Basic
+        $construct['allow_private_projects'] = $this->aprivate;
+        if (!empty($this->form_private))
+            $construct['form_private'] = $this->form_private;
+        elseif (isset($this->project_private))
+            $construct['form_private'] = $this->project_private;
+        else
+            $construct['form_private'] = FALSE;
+
         if (!empty($this->form_name))
             $construct['form_name'] = htmlspecialchars($this->form_name);
         elseif (isset($this->project_name))

@@ -49,18 +49,14 @@ class View {
         if (!$projects)
             $this->error->displayError(i18n('Project not found.'), 0);
 
-        $this->isvalid = $this->project->getValidity();
-        if (!$this->isvalid)
-            $this->error->displayError(i18n('This project have to be validated.'), 0);
-
         $this->id = $this->project->getId();
+        $this->userid = $this->project->getUserid();
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->logo = htmlspecialchars($this->project->getLogo());
         $this->tags = htmlspecialchars($this->project->getTags());
         $this->text = $this->project->getText();
         $this->allow_nl2br = $this->project->getAllownl2br();
-        $this->userid = $this->project->getUserid();
         $this->date = $this->project->getDate();
         $this->category = $this->project->getCategory();
         $this->license = $this->project->getLicense();
@@ -70,6 +66,12 @@ class View {
         $this->paypal = htmlspecialchars($this->project->getPaypal());
         $this->currency = $this->project->getCurrency();
         $this->downloads = $this->project->getDownloads();
+
+        $this->isvalid = $this->project->getValidity();
+        $this->isprivate = $this->project->getPrivacy();
+        check_can_see_project($this->isvalid, $this->isprivate, $this->id,
+                              $this->userid, $this->ct_session, $this->ct_db,
+                              $this->error);
 
         $user = getUser($this->userid, $this->ct_db);
         $this->username = htmlspecialchars($user->getNickname());

@@ -43,16 +43,18 @@ class View {
         if (!$projects)
             $this->error->displayError('Project not found.', 0);
 
-        $this->isvalid = $this->project->getValidity();
-        if (!$this->isvalid)
-            $this->error->displayError(i18n('This project have to be validated.'), 0);
-
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->logo = htmlspecialchars($this->project->getLogo());
         $this->text = $this->project->getText();
         $this->userid = $this->project->getUserid();
+
+        $this->isvalid = $this->project->getValidity();
+        $this->isprivate = $this->project->getPrivacy();
+        check_can_see_project($this->isvalid, $this->isprivate, $this->id,
+                              $this->userid, $this->ct_session, $this->ct_db,
+                              $this->error);
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();

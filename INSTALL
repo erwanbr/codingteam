@@ -171,14 +171,15 @@ minimal configuration for CodingTeam:
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
 
-  ('openforge', 'esearch-active', 'false', 'true or false if you want to active external search.'),
+  ('openforge', 'esearch-active', 'false', 'true or false if you want to disable external search.'),
   ('openforge', 'esearch-servers', '', 'A list of external servers, separated by a ";".'),
 
-  ('projects', 'need-validate', 'true', 'true or false if you want to validate all new projects.'),
-  ('projects', 'allow-adding', 'true', 'true or false if you want to disable projects adding.'),
-  ('projects', 'allow-donation', 'false', 'true or false if you want to disable projects donation.'),
+  ('projects', 'need-validate', 'true', 'true or false if you don\'t want to validate all new projects.'),
+  ('projects', 'allow-adding', 'true', 'true or false if you don\'t want to disable projects adding.'),
+  ('projects', 'allow-donation', 'false', 'true or false if you don\'t want to disable projects donation.'),
+  ('projects', 'allow-private', 'false', 'true or false if you don\'t want private projects.'),
 
-  ('users', 'allow-registration', 'true', 'true or false if you want to disable users registration.');
+  ('users', 'allow-registration', 'true', 'true or false if you don\'t want to disable users registration.');
 
 By default, omnipresence-jid and omnipresence-url are already sets because
 it's the only Omnipresence server we know. Omnipresence allows CodingTeam to

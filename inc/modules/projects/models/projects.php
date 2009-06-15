@@ -27,8 +27,8 @@ class Projects {
     private $db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms,
               $languages, $translations, $category, $license, $text,
-              $allow_nl2br, $oneline, $date, $userid, $validity, $paypal,
-              $currency, $downloads, $popularity;
+              $allow_nl2br, $oneline, $date, $userid, $validity, $is_private,
+              $paypal, $currency, $downloads, $popularity;
 
     function __construct($db)
     {
@@ -93,11 +93,13 @@ class Projects {
 
         $req0 = $this->db->select('projects',
                                    array('tags' => array($tag.' ', 'LIKE'),
-                                   'is_valid' => TRUE), 'id');
+                                         'is_valid' => TRUE,
+                                         'is_private' => FALSE), 'id');
 
         $req1 = $this->db->select('projects',
                                    array('tags' => array($tag.' ', 'LIKE'),
-                                   'is_valid' => TRUE), '*',
+                                         'is_valid' => TRUE,
+                                         'is_private' => FALSE), '*',
                                    'ORDER BY '.$order.' '.$rule.' '.$limit);
 
         return array(count($req0), $req1);
@@ -115,7 +117,9 @@ class Projects {
      */
     function getTagsArray()
     {
-        $req = $this->db->select('projects', array('is_valid' => TRUE), 'tags');
+        $req = $this->db->select('projects', array('is_valid' => TRUE,
+                                                   'is_private' => FALSE),
+                                                   'tags');
 
         $tags = array();
         foreach ($req as $key => $value)
@@ -137,7 +141,9 @@ class Projects {
         foreach ($newtags as $key => $value)
         {
             $number = $this->db->select('projects', array('tags' =>
-                      array($value.' ', 'LIKE'), 'is_valid' => TRUE), 'tags');
+                      array($value.' ', 'LIKE'), 'is_valid' => TRUE,
+                                                 'is_private' => FALSE),
+                                                 'tags');
 
             $tags_final[$value] = count($number);
         }
@@ -173,6 +179,7 @@ class Projects {
                             'date'         => date('Y-m-d H:i:s'),
                             'userid'       => $project_array['userid'],
                             'is_valid'     => $project_array['is_valid'],
+                            'is_private'   => $project_array['is_private'],
                             'mail_paypal'  => $project_array['mail_paypal'],
                             'cur_paypal'   => $project_array['cur_paypal']));
     }
@@ -249,8 +256,9 @@ class Projects {
               $this->logo, $this->tags, $platforms, $this->languages,
               $this->translations, $this->category, $this->license,
               $this->text, $this->allow_nl2br, $this->oneline, $this->date,
-              $this->userid, $this->validity, $this->paypal, $this->currency,
-              $this->downloads, $this->popularity);
+              $this->userid, $this->validity, $this->is_private,
+              $this->paypal, $this->currency, $this->downloads,
+              $this->popularity);
     }
 
     function load($project_id, $loadby='id')
@@ -281,6 +289,7 @@ class Projects {
                 $this->date = $req[0]['date'];
                 $this->userid = $req[0]['userid'];
                 $this->validity = $req[0]['is_valid'];
+                $this->is_private = $req[0]['is_private'];
                 $this->paypal = $req[0]['mail_paypal'];
                 $this->currency = $req[0]['cur_paypal'];
                 $this->downloads = $req[0]['downloads'];
@@ -517,6 +526,18 @@ class Projects {
     {
         $this->updateField('is_valid', $validity);
         $this->validity = $validity;
+    }
+
+    function getPrivacy()
+    {
+        if ($this->loaded)
+            return $this->is_private;
+    }
+
+    function setPrivacy($is_private)
+    {
+        $this->updateField('is_private', $is_private);
+        $this->is_private = $is_private;
     }
 
     function getPaypal()

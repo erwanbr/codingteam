@@ -75,6 +75,15 @@ class View {
             $project_name = htmlspecialchars($this->project->getName());
             $project_dbname = htmlspecialchars($this->project->getDbname());
 
+            $valid = $this->project->getValidity();
+            $private = $this->project->getPrivacy();
+
+            if (!$valid || $private)
+            {
+                $this->project->unload();
+                continue;
+            }
+
             $user_name = htmlspecialchars($commit['author']);
 
             $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.
@@ -107,6 +116,15 @@ class View {
             $this->project->load($list[$i]['projectid']);
             $project_dbname = htmlspecialchars($this->project->getDbname());
             $project_name = htmlspecialchars($this->project->getName());
+
+            $valid = $this->project->getValidity();
+            $private = $this->project->getPrivacy();
+
+            if (!$valid || $private)
+            {
+                $this->project->unload();
+                continue;
+            }
 
             $user = getUser($list[$i]['authorid'], $this->ct_db);
             $user_name = htmlspecialchars($user->getNickname());
@@ -150,7 +168,9 @@ class View {
         $construct['categories'] = $_categories;
 
         // Most downloaded projects
-        $projects_list = $this->project->listProjects(array('is_valid' => TRUE),
+        $projects_list = $this->project->listProjects(array(
+                                                      'is_valid' => TRUE,
+                                                      'is_private' => FALSE),
                                                       'downloads DESC', 5);
 
         $downloaded_projects = array();
@@ -165,7 +185,9 @@ class View {
         $construct['downloaded_projects'] = $downloaded_projects;
 
         // Latest projects
-        $projects_list = $this->project->listProjects(array('is_valid' => TRUE),
+        $projects_list = $this->project->listProjects(array(
+                                                      'is_valid' => TRUE,
+                                                      'is_private' => FALSE),
                                                       'id DESC', 5);
         $latest_projects = array();
         foreach ($projects_list as $project)
