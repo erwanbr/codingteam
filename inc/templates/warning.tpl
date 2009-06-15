@@ -20,7 +20,6 @@
 
           <ul>
             <li><a href="{tpl:baseurl}"><strong>{link-index}</strong></a></li>
-            <li><a href="{url}#null" onclick="javascript:history.back();">{link-precedent}</a></li>
           </ul>
 
           <p>&nbsp;</p>

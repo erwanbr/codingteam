@@ -271,7 +271,6 @@ class ErrorHandler
             $temp['error'] = $error;
 
             $temp['link-index'] = i18n('Go to the index');
-            $temp['link-precedent'] = i18n('Go back');
 
             $temp['url'] = $_SERVER['REQUEST_URI'];
 
