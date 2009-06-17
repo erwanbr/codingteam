@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-06-17 19:03+0400\n"
+"POT-Creation-Date: 2009-06-18 01:56+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -1142,7 +1142,7 @@ msgid "You should write a download name!"
 msgstr "Vous devez écrire un nom de téléchargement !"
 
 #: ../../inc/modules/project/views/download.php:264
-msgid "Your download have been edited!"
+msgid "Your download has been edited!"
 msgstr "Votre téléchargement a été édité !"
 
 #: ../../inc/modules/project/views/download.php:330
@@ -1502,8 +1502,8 @@ msgstr ""
 "Ceci est la liste de toutes les licences autorisées sur la forge.<br />Vous "
 "pouvez ajouter, supprimer ou éditer toutes ces licences. N'hésitez pas à "
 "éditer cette liste si vous voulez changer le panel de licences sur votre "
-"forge. Si vous cherchez des licences libres, vous pouvez jetez un œil à "
-"%(link)s."
+"forge. Si vous cherchez des licences libres, vous pouvez jetez un œil à %"
+"(link)s."
 
 #: ../../inc/modules/admin/views/default.php:32
 #: ../../inc/classes/template.php:812
@@ -1661,8 +1661,8 @@ msgid ""
 "Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</"
 "strong>."
 msgstr ""
-"Exploration de <strong>%d</strong> projets disponibles liés à <strong>"
-"%(tag)s</strong>."
+"Exploration de <strong>%d</strong> projets disponibles liés à <strong>%(tag)"
+"s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:108
 msgid "Browsing projects available related to %(tag)s"
@@ -2900,8 +2900,8 @@ msgid ""
 "You can see a memory dump and the source code because <strong>show_debug</"
 "strong> is activated in the configuration."
 msgstr ""
-"Vous pouvez voir une copie de la mémoire et le code source parce que <strong>"
-"show_debug</strong> est activé dans la configuration."
+"Vous pouvez voir une copie de la mémoire et le code source parce que "
+"<strong>show_debug</strong> est activé dans la configuration."
 
 #: ../../inc/classes/error.php:268
 msgid "Something goes wrong"
@@ -3060,8 +3060,8 @@ msgstr "Authentification rejetée."
 #: ../../inc/classes/session.xmpp.php:223
 msgid "Authentification error! Please verify your Jabber ID (case-sensitive)."
 msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre Jabber ID (sensible à "
-"la casse)."
+"Erreur d'authentification ! Merci de vérifier votre Jabber ID (sensible à la "
+"casse)."
 
 #: ../../inc/globalFunctions.php:831
 msgid "Anonymous user"
@@ -3190,7 +3190,7 @@ msgstr "Mot de passe :"
 
 #: ../../inc/modules/users/templates/register.tpl:30
 msgid "Retype your password:"
-msgstr "Retappez votre mot de passe :"
+msgstr "Retapez votre mot de passe :"
 
 #: ../../inc/modules/users/templates/register.tpl:33
 msgid "You cannot change your nickname and your password here."

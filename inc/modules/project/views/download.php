@@ -261,7 +261,7 @@ class View {
                         $this->project_downloads->setText($this->form_description);
                         $this->project_downloads->setVersion($this->form_version);
 
-                        $this->form_info = i18n('Your download have been edited!');
+                        $this->form_info = i18n('Your download has been edited!');
 
                         deleteCacheVersion('/project/'.$this->dbname.'/download');
                         deleteCacheVersion('/project/'.$this->dbname.'/download/'.$this->form_version);
