@@ -172,7 +172,7 @@ class View {
                 $construct['what_text'] = i18n('This file contains the list'.
                 ' of all authorized languages on the forge.<br />'.
                 'Please consider before editing this list that a language'.
-                ' listed here is assumed to be translatable with GeSHi.');
+                ' listed here is assumed to be highlightable with GeSHi.');
             }
             else
             {

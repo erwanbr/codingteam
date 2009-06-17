@@ -90,7 +90,7 @@ class Locale {
         // CodingTeam is running on a system that ask the administrator to
         // active each locale he wants to use (like Debian), so we test if
         // this locale is usable.
-        if ($this->score != 0)
+        if ($this->score == 0)
         {
             $supported_locales = file('/etc/locale.gen');
             foreach($supported_locales as $supported_locale)
