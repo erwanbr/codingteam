@@ -4313,11 +4313,11 @@ msgstr "Jours avant :"
 
 #: ../../inc/modules/project/templates/timeline.tpl:20
 msgid "Bugs updates"
-msgstr "Changements d'nomalies"
+msgstr "Anomalies (actions)"
 
 #: ../../inc/modules/project/templates/timeline.tpl:24
 msgid "Forum answers"
-msgstr "Réponses de forum"
+msgstr "Réponses du forum"
 
 #: ../../inc/modules/project/templates/timeline.tpl:27
 msgid "Update"
