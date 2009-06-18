@@ -66,7 +66,8 @@ class View {
 
         $this->config = getClass('config', $this->ct_db);
 
-        if (!$this->config->get('users', 'allow-registration'))
+        if (!$this->config->get('users', 'allow-registration') &&
+            $this->method == 'add')
             $this->error->displayError(i18n('User registration has been '.
                                             'temporarily disabled.'), 0);
     }
