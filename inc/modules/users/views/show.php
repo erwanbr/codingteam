@@ -146,7 +146,16 @@ class View {
                         if (!$role)
                             $role = 'projectleader';
 
-                        if ($classprj->getValidity())
+                        if ($classprj->getPrivacy())
+                            if ($_SESSION['id'] == $user->getId())
+                                $can_see_private = TRUE;
+                            else
+                                $can_see_private = FALSE;
+                        else
+                            // This project is not private
+                            $can_see_private = TRUE;
+
+                        if ($classprj->getValidity() && $can_see_private)
                         {
                             $prj['role'] = $working[$role];
                             $prj['name'] = htmlspecialchars($classprj->getName());
