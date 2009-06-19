@@ -116,7 +116,7 @@ class Database
             $paramArray = array();
             if(is_array($where))
             {
-                $sql .= 'WHERE ';
+                $sql .= 'WHERE (';
 
                 foreach ($where as $key => $value)
                 {
@@ -153,6 +153,8 @@ class Database
                         array_push($paramArray, $value[1]);
                     }
                 }
+
+                $sql .= ')';
             }
             else
             {

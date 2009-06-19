@@ -175,7 +175,7 @@ class View {
 
         // Don't show not yet validated projects
         if ($this->in == 'projects')
-            $sql .= 'AND is_valid = '.TRUE.' ';
+            $sql .= 'AND is_valid = 1 AND is_private = 0 ';
 
         // Show newer before
         $sql .= 'ORDER BY '.$rules['date'].' DESC';
