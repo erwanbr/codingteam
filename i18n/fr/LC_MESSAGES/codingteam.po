@@ -1255,7 +1255,7 @@ msgstr "Posté le %(date)s."
 
 #: ../../inc/modules/project/menu.php:85
 msgid "<strong>%(dp)d%</strong> popular (#%(pos)s)"
-msgstr "popularité : <strong>%(dp)d%</strong> (#%(pos)s)"
+msgstr "<strong>%(dp)d%</strong> populaire (#%(pos)s)"
 
 #: ../../inc/modules/project/menu.php:92
 #: ../../inc/modules/project/menu.php:109
