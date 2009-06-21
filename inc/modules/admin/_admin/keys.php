@@ -71,11 +71,14 @@ class View {
         $construct['keys'] = array();
 
         global $ct_dbconfig;
+        ksort($ct_dbconfig);
+
         foreach ($ct_dbconfig as $group)
         {
             $keys = array();
+            ksort($group);
 
-            foreach ($group['keys'] as $key)
+            foreach ($group as $key)
             {
                 $inputname = $key['group'].'_'.$key['field'];
                 $field = $key['field'];
@@ -91,7 +94,7 @@ class View {
                 }
             }
 
-            array_push($construct['keys'], array('name' => $group['group'],
+            array_push($construct['keys'], array('name' => $key['group'],
                                                  'keys' => $keys));
         }
 

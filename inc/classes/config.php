@@ -43,15 +43,17 @@ class Config {
      */
     static public function listkeys($db)
     {
-        $req = $db->select('config', FALSE, '*', 'GROUP BY `group`');
+        $req = $db->select('config', FALSE);
         $return = array();
 
-        foreach ($req as $group)
+        foreach ($req as $key)
         {
-            $group = $group['group'];
-            $keys = $db->select('config', array('group' => $group), '*');
+            $group = $key['group'];
 
-            array_push($return, array('group' => $group, 'keys' => $keys));
+            if (!array_key_exists($group, $return))
+                $return[$group] = array();
+
+            $return[$group][$key['field']] = $key;
         }
 
         return $return;
@@ -99,31 +101,33 @@ class Config {
     {
         global $ct_dbconfig;
 
-        foreach ($ct_dbconfig as $groups)
-            if ($groups['group'] == $group)
-                foreach ($groups['keys'] as $keys)
-                    if ($keys['field'] == $field)
-                    {
-                        $return = $keys['value'];
+        if (array_key_exists($group, $ct_dbconfig))
+        {
+            $group = $ct_dbconfig[$group];
 
-                        if ($return)
+            if (array_key_exists($field, $group))
+            {
+                $return = $group[$field]['value'];
+
+                if ($return)
+                {
+                    if (in_array($return, array('true', 'false')))
+                    {
+                        switch ($return)
                         {
-                            if (in_array($return, array('true', 'false')))
-                            {
-                                switch ($return)
-                                {
-                                case 'true':
-                                    return TRUE;
-                                    break;
-                            
-                                case 'false':
-                                    return FALSE;
-                                }
-                            }
-                            else
-                                return $return;
+                        case 'true':
+                            return TRUE;
+                            break;
+
+                        case 'false':
+                            return FALSE;
                         }
                     }
+                    else
+                        return $return;
+                }
+            }
+        }
 
         return FALSE;
     }
