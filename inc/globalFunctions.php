@@ -38,6 +38,11 @@
  */
 function i18n($str, $args=array())
 {
+    // If i18n is temporarily down
+    global $shutdown_i18n;
+    if ($shutdown_i18n)
+        return $str;
+
     // Get the translated string
     $str = gettext($str);
 

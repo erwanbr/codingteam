@@ -116,6 +116,10 @@ class CodingTeam
         else
             $lang = 'en';
 
+        // Force i18n
+        global $shutdown_i18n;
+        $shutdown_i18n = FALSE;
+
         // Get the locale for this language
         $locale = getClass('locale');
         $countries = $locale->getCountries($lang);

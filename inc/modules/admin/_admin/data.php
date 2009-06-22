@@ -145,8 +145,13 @@ class View {
                 $what = 'licenses';
             }
 
+            global $shutdown_i18n;
+            $shutdown_i18n = TRUE;
+
             $file = CT_BASEDIR.'/inc/data/'.$what.'.php';
             include($file);
+
+            $shutdown_i18n = FALSE;
 
             if ($what == 'categories')
             {
