@@ -1444,7 +1444,7 @@ msgstr "Éditer les données - Admin - Administration"
 #: ../../inc/modules/project/templates/forum-default.tpl:4
 #: ../../inc/modules/projects/templates/default.tpl:3
 msgid "Categories"
-msgstr "Catégories."
+msgstr "Catégories"
 
 #: ../../inc/modules/admin/_admin/data.php:155
 msgid ""

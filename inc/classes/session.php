@@ -75,9 +75,14 @@ abstract class BaseSession
             $_SESSION['token'] = $securetoken;
 
         // Set null values
-        $_SESSION['id'] = NULL;
-        $_SESSION['keyid'] = NULL;
-        $_SESSION['lang'] = NULL;
+        if (!isset($_SESSION['id']))
+            $_SESSION['id'] = NULL;
+
+        if (!isset($_SESSION['keyid']))
+            $_SESSION['keyid'] = NULL;
+
+        if (!isset($_SESSION['lang']))
+            $_SESSION['lang'] = NULL;
 
         // Auto log in registered user if the cookie exist
         if(isset($_COOKIE['ctcookieautoc']) && !$this->isLogged())
