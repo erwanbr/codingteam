@@ -33,6 +33,7 @@ class DrawSVGChart {
                          $evolution=FALSE)
     {
         $this->has_errors = FALSE;
+        $max = 0;
 
         // One or two data arrays
         if (isset($datas[0]) && is_array($datas[0]))
@@ -68,13 +69,20 @@ class DrawSVGChart {
         $this->xml_elements = array();
 
         // Scale
-        $x = ($max / 100 * 110);
-        $final_value = (int)($x - ($x % 4));
-
-        $scale[4] = $final_value * 4/4;
-        $scale[3] = $final_value * 3/4;
-        $scale[2] = $final_value * 2/4;
-        $scale[1] = $final_value * 1/4; 
+        if ($max <= 20)
+        {
+            $scale[4] = 20;
+            $scale[3] = 15;
+            $scale[2] = 10;
+            $scale[1] = 5;
+        }
+        else
+        {
+            $scale[4] = ceil($max / 20) * 20;
+            $scale[3] = $scale[4] * 3/4;
+            $scale[2] = $scale[4] * 2/4;
+            $scale[1] = $scale[4] * 1/4;
+        }
 
         if ($scale[4] == 0 || $max == 0)
             $this->has_errors = TRUE;
@@ -232,7 +240,9 @@ class DrawSVGChart {
         $path = $this->xml_object->createElement('path');
         $path->setAttribute('id', 'bubble');
 
-        if ($secondary_datas)
+        if ($this->evolution)
+            $path->setAttribute('d', 'M 4.7871575,0.5 L 39.084404,0.5 C 41.459488,0.5 43.371561,2.73 43.371561,5.5 L 43.371561,25.49999 L 43.30,31.05 L 4.7871575,30.49999 C 2.412072,30.49999 0.5,28.26999 0.5,25.49999 L 0.5,5.5 C 0.5,2.73 2.412072,0.5 4.7871575,0.5 z');
+        elseif ($secondary_datas)
             $path->setAttribute('d', 'M 1,0 v 8 l -6,-10 c -1.5,-2 -1.5,-2 -6,-2 h -36                        c -3,0 -6,-3 -6,-6 v -28 c 0,-3 3,-6 6,-6 h 43 c 3,0 6,3 6,6 z');
         else
             $path->setAttribute('d', 'M 4.7871575,0.5 L 39.084404,0.5 C 41.459488,0.5 43.371561,2.73 43.371561,5.5 L 43.371561,25.49999 C 43.371561,27.07677 43.83887,41.00777 42.990767,40.95796 C 42.137828,40.90787 37.97451,30.49999 36.951406,30.49999 L 4.7871575,30.49999 C 2.412072,30.49999 0.5,28.26999 0.5,25.49999 L 0.5,5.5 C 0.5,2.73 2.412072,0.5 4.7871575,0.5 z');
@@ -344,12 +354,13 @@ class DrawSVGChart {
                 $use = $this->xml_object->createElement('use');
                 $use->setAttribute('xlink:href', '#rectpoint');
                 $use->setAttribute('y', ($top - 1));
+                $use->setAttribute('x', -2);
                 $data_g->appendChild($use);
 
                 if ($x != (35 + 27))
-                    $chart_defs .= 'L '.($x + 2).' '.$top.'  ';
+                    $chart_defs .= 'L '.$x.' '.$top.'  ';
                 else
-                    $chart_defs .= 'M '.$xprevious.' '.$tprevious.' L '.($x + 2).' '.$top.'  ';
+                    $chart_defs .= 'M '.$xprevious.' '.$tprevious.' L '.$x.' '.$top.'  ';
 
                 $xprevious = $x;
                 $tprevious = $top;
