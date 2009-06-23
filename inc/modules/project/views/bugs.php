@@ -364,7 +364,7 @@ class View {
                         {
                             $this->project_bugs->delete();
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
-                            deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                            deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                             Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
                         }

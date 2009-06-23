@@ -181,6 +181,7 @@ class View {
                 {
                     $this->project_news->delete();
                     deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 }
 
             Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news');
@@ -241,7 +242,7 @@ class View {
 
                         deleteCacheVersion('/index');
                         deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
-                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                         Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
                     }
@@ -345,9 +346,9 @@ class View {
 
             // Feed
             $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-             array('rss' => '<a href="rss/projects/'.$this->dbname.'/news">'.
+             array('rss' => '<a href="rss/project/'.$this->dbname.'/news">'.
                             i18n('RSS').'</a>',
-                   'atom' => '<a href="atom/projects/'.$this->dbname.'/news">'.
+                   'atom' => '<a href="atom/project/'.$this->dbname.'/news">'.
                              i18n('Atom').'</a>'));
 
             // Pagination

@@ -86,7 +86,8 @@ class View {
                                      'db-table' => 'projects');
 
         $dbrules['projects-bugs'] = array('name'     => 'name',
-                                          'author'   => 'authorid',
+                                          'author'   => 'registered_id',
+                                          'author_'  => 'unregistered_nick',
                                           'date'     => 'datetime',
                                           'content'  => 'text',
                                           'db-table' => 'projects_bugs');

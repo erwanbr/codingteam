@@ -179,8 +179,10 @@ class View {
 
                     $this->project_downloads->deleteDownload();
 
-                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/download');
                     deleteCacheVersion('/project/'.$this->dbname.'/download', TRUE);
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
+
+                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/download');
                     exit();
                 }
                 elseif (count($_POST) >= 4 && isset($_POST['edit']))
@@ -331,7 +333,7 @@ class View {
 
                         deleteCacheVersion('/project/'.$this->dbname.'/download');
                         deleteCacheVersion('/project/'.$this->dbname.'/download/'.$this->form_version);
-                        deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                        deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                     }
                 }
             }

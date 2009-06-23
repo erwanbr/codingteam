@@ -247,7 +247,7 @@ class Timeline {
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
                                               'author' => $user_name,
-                                              'text'   => $item['text'],
+                                              'text'   => $item['log'],
                                               'type'   => $type));
                 }
                 break;

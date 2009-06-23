@@ -340,7 +340,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/doc/'.$this->page_name);
                     deleteCacheVersion('/project/'.$this->dbname.'/doc/log/'.$this->page_name);
                     deleteCacheVersion('/project/'.$this->dbname.'/doc');
-                    deleteCacheVersion('/project/'.$this->dbname.'/timeline');
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                     Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/doc/'.$this->page_name);
                 }

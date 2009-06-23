@@ -70,6 +70,8 @@ class Locale {
                     array_push($countries, $country[1]);
             }
         }
+        else
+            array_push($countries, strtoupper($lang));
 
         return $countries;
     }

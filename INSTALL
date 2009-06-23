@@ -207,7 +207,20 @@ Additionaly, you need to enable 3 Apache modules:
 You can now start Apache and discover your new forge. :)
 
  *****************************
-   4. CodingTeam maintenance
+   4. Internationalization
+ *****************************
+
+If you want to build translation files, you just have to go in scripts/i18n and
+launch:
+
+  ./create_mo
+
+It will prompt you the language you want to construct (only french is available
+at the moment) and it will create the codingteam.mo file for this language.
+That's all you need to do to translate your forge.
+
+ *****************************
+   5. CodingTeam maintenance
  *****************************
 
 At this step, CodingTeam is ready to work on your server.

@@ -278,6 +278,8 @@ class View {
 
                     deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->post_cat);
                     deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$post_id);
+                    deleteCacheVersion('/project/'.$this->dbname.'/forum');
+                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                     Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$post_id);
                     exit();
@@ -338,6 +340,7 @@ class View {
                               'author_ip'         => $_SESSION['ip'],
                               'datetime'          => date('Y-m-d H:i:s')));
 
+                deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum');
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
 
@@ -431,6 +434,7 @@ class View {
                 $this->project_forum->setAnswers($answers + 1);
                 $this->project_forum->setLast_answer_id($id);
 
+                deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->project_forum->getCategory());
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
 

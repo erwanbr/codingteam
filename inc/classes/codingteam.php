@@ -23,6 +23,8 @@
  * Start error, session and template classes.
  */
 
+// Store $basedir in a constant
+define('CT_BASEDIR', $basedir);
 
 // Require all global functions
 require(dirname(__FILE__).'/../globalFunctions.php');
@@ -36,9 +38,6 @@ class CodingTeam
 
     function __construct($basedir, $start_time)
     {
-        // Store $basedir in a constant
-        define('CT_BASEDIR', $basedir);
-
         // Check if the configuration file exist
         if (!file_exists(CT_BASEDIR.'/inc/codingteam.cfg'))
             die ('There are no configuration file. CodingTeam cannot start.');
