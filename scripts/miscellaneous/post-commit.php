@@ -102,11 +102,10 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                     if ($bug_obj && $bug_class->getProjectid() == $prj_id)
                     {
                         // Add a comment to the bug
-                        $title = i18n('Fixed by r%(rev)d.',
-                                      array('rev' => $rev));
-                        $text = i18n('This bug was fixed by the commit '.
-                        '<a href="'.$url.'">r%(rev)d</a>. This is an '.
-                        'automatic fix.', array('rev' => $rev));
+                        $title = 'Fixed by r'.$rev;
+                        $text = 'This bug was fixed by the commit '.
+                        '<a href="'.$url.'">r'.$rev.'</a>. This is an '.
+                        'automatic fix.';
                         $date = date('Y-m-d H:i:s');
 
                         $lastid = $bug_class->addAnswer(array(

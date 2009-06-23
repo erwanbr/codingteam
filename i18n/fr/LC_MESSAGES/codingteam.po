@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-06-18 01:56+0400\n"
+"POT-Creation-Date: 2009-06-24 00:46+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -12,14 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-#: ../../scripts/miscellaneous/post-commit.php:105
-msgid "Fixed by r%(rev)d."
-msgstr "Fixé par r%(rev)d."
-
-#: ../../scripts/miscellaneous/post-commit.php:107
-msgid "This bug was fixed by the commit <a href=\""
-msgstr "Ce bug a été fixé par le commit <a href=\""
 
 #: ../../inc/modules/users/_admin/menu.php:34
 #: ../../inc/modules/search/views/default.php:46
@@ -68,10 +60,10 @@ msgstr "Gestion - Utilisateurs - Administration"
 
 #: ../../inc/modules/users/_admin/manage.php:167
 #: ../../inc/modules/jabber/views/fortunes.php:289
-#: ../../inc/modules/project/views/news.php:424
+#: ../../inc/modules/project/views/news.php:425
 #: ../../inc/modules/project/views/bugs.php:1213
-#: ../../inc/modules/project/views/forum.php:561
-#: ../../inc/modules/project/views/forum.php:762
+#: ../../inc/modules/project/views/forum.php:565
+#: ../../inc/modules/project/views/forum.php:766
 #: ../../inc/modules/projects/views/browse.php:273
 msgid "%(start)d → %(max)d of %(total)d"
 msgstr "%(start)d → %(max)d de %(total)d"
@@ -111,7 +103,7 @@ msgstr "Empaqueteur"
 msgid "Contributer"
 msgstr "Contributeur"
 
-#: ../../inc/modules/users/views/show.php:203
+#: ../../inc/modules/users/views/show.php:212
 msgid "User not found."
 msgstr "Utilisateur non trouvé."
 
@@ -182,22 +174,22 @@ msgstr "Ce compte a été supprimé."
 msgid "Register an account"
 msgstr "Enregistrer un compte"
 
-#: ../../inc/modules/users/views/register.php:70
+#: ../../inc/modules/users/views/register.php:71
 msgid "User registration has been temporarily disabled."
 msgstr "L'enregistrement d'utilisateurs a été temporairement désactivé."
 
-#: ../../inc/modules/users/views/register.php:105
+#: ../../inc/modules/users/views/register.php:106
 #: ../../inc/modules/jabber/views/fortunes.php:170
 #: ../../inc/modules/project/views/bugs.php:558
 #: ../../inc/modules/project/views/bugs.php:653
 #: ../../inc/modules/project/views/doc.php:318
-#: ../../inc/modules/project/views/forum.php:324
-#: ../../inc/modules/project/views/forum.php:396
+#: ../../inc/modules/project/views/forum.php:326
+#: ../../inc/modules/project/views/forum.php:399
 #: ../../inc/modules/paste/views/new.php:112
 msgid "Please verify the captcha."
 msgstr "Merci de vérifier le captcha."
 
-#: ../../inc/modules/users/views/register.php:137
+#: ../../inc/modules/users/views/register.php:138
 msgid ""
 "No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
 "z, - and _)."
@@ -205,11 +197,11 @@ msgstr ""
 "Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont "
 "0-9, A-Z et a-z, - et _)."
 
-#: ../../inc/modules/users/views/register.php:143
+#: ../../inc/modules/users/views/register.php:144
 msgid "Please confirm your password."
 msgstr "Merci de confirmer votre mot de passe."
 
-#: ../../inc/modules/users/views/register.php:148
+#: ../../inc/modules/users/views/register.php:149
 msgid ""
 "Nickname, mail, name and surname fields are required to proceed the account "
 "creation."
@@ -217,49 +209,49 @@ msgstr ""
 "Les champs pseudonyme, mail, prénom et nom sont requis pour procéder à "
 "l'enregistrement du compte."
 
-#: ../../inc/modules/users/views/register.php:153
+#: ../../inc/modules/users/views/register.php:154
 msgid "Please enter a password."
 msgstr "Merci d'entrer un mot de passe."
 
-#: ../../inc/modules/users/views/register.php:158
+#: ../../inc/modules/users/views/register.php:159
 msgid "This nickname is owned by someone else."
 msgstr "Ce pseudonyme est pris par quelqu'un d'autre."
 
-#: ../../inc/modules/users/views/register.php:162
+#: ../../inc/modules/users/views/register.php:163
 msgid "This email is owned by someone else."
 msgstr "Cet email est pris par quelqu'un d'autre."
 
-#: ../../inc/modules/users/views/register.php:168
+#: ../../inc/modules/users/views/register.php:169
 msgid "This Jabber ID is owned by someone else."
 msgstr "Ce Jabber ID est pris par quelqu'un d'autre."
 
-#: ../../inc/modules/users/views/register.php:171
+#: ../../inc/modules/users/views/register.php:172
 msgid "You need to enter a Jabber ID."
 msgstr "Vous devez entrer un Jabber ID."
 
-#: ../../inc/modules/users/views/register.php:198
+#: ../../inc/modules/users/views/register.php:199
 msgid "You should set up a Jabber ID for your avatar."
 msgstr "Vous devez choisir un Jabber ID pour votre avatar."
 
-#: ../../inc/modules/users/views/register.php:216
+#: ../../inc/modules/users/views/register.php:217
 #: ../../inc/modules/users/views/briefcase.php:102
 #: ../../inc/modules/project/views/screenshots.php:128
-#: ../../inc/modules/project/views/download.php:216
-#: ../../inc/modules/project/views/download.php:297
+#: ../../inc/modules/project/views/download.php:218
+#: ../../inc/modules/project/views/download.php:299
 #: ../../inc/modules/projects/views/add.php:242
 msgid "File not found."
 msgstr "Fichier non trouvé."
 
-#: ../../inc/modules/users/views/register.php:228
+#: ../../inc/modules/users/views/register.php:229
 #: ../../inc/modules/projects/views/add.php:252
 msgid "Filetype not acceptable."
 msgstr "Type de fichier non acceptable."
 
-#: ../../inc/modules/users/views/register.php:236
+#: ../../inc/modules/users/views/register.php:237
 #: ../../inc/modules/users/views/briefcase.php:115
 #: ../../inc/modules/project/views/screenshots.php:144
-#: ../../inc/modules/project/views/download.php:232
-#: ../../inc/modules/project/views/download.php:313
+#: ../../inc/modules/project/views/download.php:234
+#: ../../inc/modules/project/views/download.php:315
 #: ../../inc/modules/projects/views/add.php:263
 msgid "Error when trying to upload file."
 msgstr "Erreur lors de la tentative de mise en ligne du fichier."
@@ -280,8 +272,8 @@ msgstr "Votre quota est dépassé."
 
 #: ../../inc/modules/users/views/briefcase.php:110
 #: ../../inc/modules/project/views/screenshots.php:139
-#: ../../inc/modules/project/views/download.php:227
-#: ../../inc/modules/project/views/download.php:308
+#: ../../inc/modules/project/views/download.php:229
+#: ../../inc/modules/project/views/download.php:310
 msgid "This file already exists!"
 msgstr "Ce fichier existe déjà !"
 
@@ -317,8 +309,8 @@ msgstr "Dernières fortunes."
 #: ../../inc/modules/project/views/bugs.php:548
 #: ../../inc/modules/project/views/bugs.php:643
 #: ../../inc/modules/project/views/doc.php:308
-#: ../../inc/modules/project/views/forum.php:314
-#: ../../inc/modules/project/views/forum.php:386
+#: ../../inc/modules/project/views/forum.php:316
+#: ../../inc/modules/project/views/forum.php:389
 #: ../../inc/modules/paste/views/new.php:91
 msgid ""
 "No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
@@ -328,46 +320,46 @@ msgstr ""
 "0-9, A-Z et a-z)."
 
 #: ../../inc/modules/jabber/views/fortunes.php:235
-#: ../../inc/modules/project/views/news.php:349
+#: ../../inc/modules/project/views/news.php:350
 #: ../../inc/modules/project/views/bugs.php:830
 #: ../../inc/modules/project/views/bugs.php:1323
 #: ../../inc/modules/project/views/doc.php:424
 #: ../../inc/modules/project/views/doc.php:543
 #: ../../inc/modules/project/views/doc.php:549
 #: ../../inc/modules/project/views/timeline.php:200
-#: ../../inc/modules/project/views/download.php:457
-#: ../../inc/modules/project/views/forum.php:495
+#: ../../inc/modules/project/views/download.php:459
+#: ../../inc/modules/project/views/forum.php:499
 #: ../../inc/modules/index/views/default.php:207
-#: ../../inc/modules/projects/views/default.php:148
+#: ../../inc/modules/projects/views/default.php:149
 #: ../../inc/modules/paste/views/default.php:160
 msgid "RSS"
 msgstr "RSS"
 
 #: ../../inc/modules/jabber/views/fortunes.php:237
-#: ../../inc/modules/project/views/news.php:351
+#: ../../inc/modules/project/views/news.php:352
 #: ../../inc/modules/project/views/bugs.php:832
 #: ../../inc/modules/project/views/bugs.php:1325
 #: ../../inc/modules/project/views/doc.php:426
 #: ../../inc/modules/project/views/doc.php:545
 #: ../../inc/modules/project/views/doc.php:551
 #: ../../inc/modules/project/views/timeline.php:202
-#: ../../inc/modules/project/views/download.php:459
-#: ../../inc/modules/project/views/forum.php:497
+#: ../../inc/modules/project/views/download.php:461
+#: ../../inc/modules/project/views/forum.php:501
 #: ../../inc/modules/index/views/default.php:209
-#: ../../inc/modules/projects/views/default.php:150
+#: ../../inc/modules/projects/views/default.php:151
 #: ../../inc/modules/paste/views/default.php:162
 msgid "Atom"
 msgstr "Atom"
 
 #: ../../inc/modules/jabber/views/fortunes.php:233
-#: ../../inc/modules/project/views/news.php:347
+#: ../../inc/modules/project/views/news.php:348
 #: ../../inc/modules/project/views/bugs.php:828
 #: ../../inc/modules/project/views/bugs.php:1321
 #: ../../inc/modules/project/views/timeline.php:198
-#: ../../inc/modules/project/views/download.php:455
-#: ../../inc/modules/project/views/forum.php:493
+#: ../../inc/modules/project/views/download.php:457
+#: ../../inc/modules/project/views/forum.php:497
 #: ../../inc/modules/index/views/default.php:205
-#: ../../inc/modules/projects/views/default.php:146
+#: ../../inc/modules/projects/views/default.php:147
 #: ../../inc/modules/paste/views/default.php:158
 msgid "Feed subscription: %(rss)s or %(atom)s."
 msgstr "Souscription au flux : %(rss)s ou %(atom)s."
@@ -653,7 +645,7 @@ msgstr "Changements sur #%(bugid)d"
 #: ../../inc/modules/projects/_admin/validate.php:47
 #: ../../inc/modules/projects/views/delete.php:43
 #: ../../inc/modules/projects/views/add.php:44
-#: ../../inc/globalFunctions.php:518
+#: ../../inc/globalFunctions.php:523
 msgid "Project not found."
 msgstr "Projet non trouvé."
 
@@ -705,12 +697,12 @@ msgstr "%(name)s actualités"
 msgid "Latest news for %(name)s."
 msgstr "Dernières actualités pour %(name)s."
 
-#: ../../inc/modules/project/views/news.php:319
-#: ../../inc/modules/project/views/news.php:383
+#: ../../inc/modules/project/views/news.php:320
+#: ../../inc/modules/project/views/news.php:384
 msgid "Published by %(author)s, on %(date)s."
 msgstr "Publiée par %(author)s, le %(date)s."
 
-#: ../../inc/modules/project/views/news.php:328
+#: ../../inc/modules/project/views/news.php:329
 #: ../../inc/modules/project/templates/news-add.tpl:4
 msgid "Edit this post"
 msgstr "Éditer cette entrée"
@@ -825,7 +817,7 @@ msgstr "Tous les champs sont requis pour signaler une anomalie !"
 #: ../../inc/modules/project/views/screenshots.php:174
 #: ../../inc/modules/project/views/default.php:110
 #: ../../inc/modules/project/views/default.php:478
-#: ../../inc/modules/project/views/download.php:343
+#: ../../inc/modules/project/views/download.php:345
 msgid "Planned"
 msgstr "Planifiée"
 
@@ -833,7 +825,7 @@ msgstr "Planifiée"
 #: ../../inc/modules/project/views/screenshots.php:175
 #: ../../inc/modules/project/views/default.php:111
 #: ../../inc/modules/project/views/default.php:479
-#: ../../inc/modules/project/views/download.php:344
+#: ../../inc/modules/project/views/download.php:346
 msgid "Development"
 msgstr "Développement"
 
@@ -841,7 +833,7 @@ msgstr "Développement"
 #: ../../inc/modules/project/views/screenshots.php:176
 #: ../../inc/modules/project/views/default.php:112
 #: ../../inc/modules/project/views/default.php:480
-#: ../../inc/modules/project/views/download.php:345
+#: ../../inc/modules/project/views/download.php:347
 msgid "Testing"
 msgstr "En test"
 
@@ -849,7 +841,7 @@ msgstr "En test"
 #: ../../inc/modules/project/views/screenshots.php:177
 #: ../../inc/modules/project/views/default.php:113
 #: ../../inc/modules/project/views/default.php:481
-#: ../../inc/modules/project/views/download.php:346
+#: ../../inc/modules/project/views/download.php:348
 msgid "Alpha"
 msgstr "Alpha"
 
@@ -857,7 +849,7 @@ msgstr "Alpha"
 #: ../../inc/modules/project/views/screenshots.php:178
 #: ../../inc/modules/project/views/default.php:114
 #: ../../inc/modules/project/views/default.php:482
-#: ../../inc/modules/project/views/download.php:347
+#: ../../inc/modules/project/views/download.php:349
 msgid "Beta"
 msgstr "Bêta"
 
@@ -865,7 +857,7 @@ msgstr "Bêta"
 #: ../../inc/modules/project/views/screenshots.php:179
 #: ../../inc/modules/project/views/default.php:115
 #: ../../inc/modules/project/views/default.php:483
-#: ../../inc/modules/project/views/download.php:348
+#: ../../inc/modules/project/views/download.php:350
 msgid "Stable"
 msgstr "Stable"
 
@@ -873,7 +865,7 @@ msgstr "Stable"
 #: ../../inc/modules/project/views/screenshots.php:180
 #: ../../inc/modules/project/views/default.php:116
 #: ../../inc/modules/project/views/default.php:484
-#: ../../inc/modules/project/views/download.php:349
+#: ../../inc/modules/project/views/download.php:351
 msgid "Abandonned"
 msgstr "Abandonné"
 
@@ -912,8 +904,8 @@ msgid "You should write a name!"
 msgstr "Vous devez écrire un nom !"
 
 #: ../../inc/modules/project/views/screenshots.php:120
-#: ../../inc/modules/project/views/download.php:208
-#: ../../inc/modules/project/views/download.php:289
+#: ../../inc/modules/project/views/download.php:210
+#: ../../inc/modules/project/views/download.php:291
 msgid "You should choose the URL of the file."
 msgstr "Vous devez choisir l'URL du fichier."
 
@@ -1124,42 +1116,42 @@ msgid "Latest downloads for %(name)s."
 msgstr "Derniers téléchargements pour %(name)s."
 
 #: ../../inc/modules/project/views/download.php:167
-#: ../../inc/modules/project/views/download.php:361
+#: ../../inc/modules/project/views/download.php:363
 msgid "Download not found."
 msgstr "Téléchargement non trouvé."
 
 #: ../../inc/modules/project/views/download.php:170
-#: ../../inc/modules/project/views/download.php:365
-#: ../../inc/modules/project/views/download.php:392
+#: ../../inc/modules/project/views/download.php:367
+#: ../../inc/modules/project/views/download.php:394
 msgid "You cannot edit or delete a download that are not yours."
 msgstr ""
 "Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le "
 "vôtre."
 
-#: ../../inc/modules/project/views/download.php:193
-#: ../../inc/modules/project/views/download.php:278
+#: ../../inc/modules/project/views/download.php:195
+#: ../../inc/modules/project/views/download.php:280
 msgid "You should write a download name!"
 msgstr "Vous devez écrire un nom de téléchargement !"
 
-#: ../../inc/modules/project/views/download.php:264
+#: ../../inc/modules/project/views/download.php:266
 msgid "Your download has been edited!"
 msgstr "Votre téléchargement a été édité !"
 
-#: ../../inc/modules/project/views/download.php:330
+#: ../../inc/modules/project/views/download.php:332
 msgid "Your download have been added!"
 msgstr "Votre téléchargement a été ajouté !"
 
-#: ../../inc/modules/project/views/download.php:394
+#: ../../inc/modules/project/views/download.php:396
 msgid "You cannot edit or delete a download before your registration."
 msgstr ""
 "Vous ne pouvez pas éditer ou supprimer un téléchargement avant votre "
 "enregistrement."
 
-#: ../../inc/modules/project/views/download.php:474
+#: ../../inc/modules/project/views/download.php:476
 msgid "Last stable : %(version)s"
 msgstr "Dernière stable : %(version)s"
 
-#: ../../inc/modules/project/views/download.php:541
+#: ../../inc/modules/project/views/download.php:543
 msgid "%(n)s file(s) released"
 msgstr "%(n)s fichier(s) disponible(s)"
 
@@ -1236,20 +1228,20 @@ msgstr "Forum de %(name)s"
 msgid "Latest forum messages for %(name)s."
 msgstr "Derniers messages du forum pour %(name)s."
 
-#: ../../inc/modules/project/views/forum.php:296
+#: ../../inc/modules/project/views/forum.php:298
 msgid "Please write a title and a text."
 msgstr "Merci d'écrire un titre et un texte."
 
-#: ../../inc/modules/project/views/forum.php:368
+#: ../../inc/modules/project/views/forum.php:371
 msgid "Please write a text."
 msgstr "Merci d'écrire un texte."
 
-#: ../../inc/modules/project/views/forum.php:598
+#: ../../inc/modules/project/views/forum.php:602
 msgid "Pages:%(list)s."
 msgstr "Pages :%(list)s."
 
-#: ../../inc/modules/project/views/forum.php:676
-#: ../../inc/modules/project/views/forum.php:709
+#: ../../inc/modules/project/views/forum.php:680
+#: ../../inc/modules/project/views/forum.php:713
 msgid "Posted on %(date)s."
 msgstr "Posté le %(date)s."
 
@@ -1439,14 +1431,14 @@ msgstr "Activer"
 msgid "Edit data - Admin - Administration"
 msgstr "Éditer les données - Admin - Administration"
 
-#: ../../inc/modules/admin/_admin/data.php:154
+#: ../../inc/modules/admin/_admin/data.php:159
 #: ../../inc/modules/admin/menu.php:44
 #: ../../inc/modules/project/templates/forum-default.tpl:4
 #: ../../inc/modules/projects/templates/default.tpl:3
 msgid "Categories"
 msgstr "Catégories"
 
-#: ../../inc/modules/admin/_admin/data.php:155
+#: ../../inc/modules/admin/_admin/data.php:160
 msgid ""
 "This file contains the list of all authorized categories on the forge.<br /"
 ">Feel free to edit this list."
@@ -1454,12 +1446,12 @@ msgstr ""
 "Ce fichier contient la list de toutes les catégories autorisées sur la forge."
 "<br />N'hésitez pas à éditer cette liste."
 
-#: ../../inc/modules/admin/_admin/data.php:162
+#: ../../inc/modules/admin/_admin/data.php:167
 #: ../../inc/modules/admin/menu.php:45
 msgid "Translations"
 msgstr "Traductions"
 
-#: ../../inc/modules/admin/_admin/data.php:163
+#: ../../inc/modules/admin/_admin/data.php:168
 msgid ""
 "This file contains the list of all authorized human languages on the forge."
 "<br />This list is conform to the ISO 639 (two-letter) specification."
@@ -1468,12 +1460,12 @@ msgstr ""
 "forge.<br />Cette liste est conforme à la spécification ISO 639 (à deux "
 "lettres)."
 
-#: ../../inc/modules/admin/_admin/data.php:171
+#: ../../inc/modules/admin/_admin/data.php:176
 #: ../../inc/modules/admin/menu.php:46
 msgid "Languages"
 msgstr "Langages"
 
-#: ../../inc/modules/admin/_admin/data.php:172
+#: ../../inc/modules/admin/_admin/data.php:177
 msgid ""
 "This file contains the list of all authorized languages on the forge.<br /"
 ">Please consider before editing this list that a language listed here is "
@@ -1483,16 +1475,16 @@ msgstr ""
 "<br />Merci de noter avant d'éditer cette liste que chaque langage lisé ici "
 "est considéré comme coloriable avec GeSHi."
 
-#: ../../inc/modules/admin/_admin/data.php:180
+#: ../../inc/modules/admin/_admin/data.php:185
 #: ../../inc/modules/admin/menu.php:47
 msgid "Licenses"
 msgstr "Licences"
 
-#: ../../inc/modules/admin/_admin/data.php:183
+#: ../../inc/modules/admin/_admin/data.php:188
 msgid "this page"
 msgstr "cette page"
 
-#: ../../inc/modules/admin/_admin/data.php:184
+#: ../../inc/modules/admin/_admin/data.php:189
 msgid ""
 "This is the list of all authorized license on the forge.<br />You can add, "
 "delete or edit all these licenses. Feel fre to edit this list if you want to "
@@ -1700,7 +1692,7 @@ msgstr "Vous ne pouvez pas supprimer un projet qui n'est pas le vôtre."
 
 #: ../../inc/modules/projects/views/delete.php:63
 #: ../../inc/modules/projects/views/add.php:56
-#: ../../inc/globalFunctions.php:492
+#: ../../inc/globalFunctions.php:497
 msgid "This project have to be validated."
 msgstr "Ce projet doit être validé."
 
@@ -2997,7 +2989,7 @@ msgstr ""
 "Soyez attentifs de ne pas transmettre de données privées ! Aussi, soyez sûrs "
 "que cette anomalie ne concerne que l'équipe de développement de CodingTeam."
 
-#: ../../inc/classes/codingteam.php:230
+#: ../../inc/classes/codingteam.php:233
 msgid "Please log in."
 msgstr "Merci de vous identifier."
 
@@ -3012,6 +3004,23 @@ msgstr "Propulsé par CodingTeam %(version)s"
 #: ../../inc/classes/template.php:912
 msgid "Executed in %(sec)d seconds (%(sqlsec)d for SQL)."
 msgstr "Exécuté en %(sec)d secondes (%(sqlsec)d pour SQL)."
+
+#: ../../inc/classes/session.sql.php:117 ../../inc/classes/session.php:149
+#: ../../inc/classes/session.php:213 ../../inc/classes/session.xmpp.php:123
+msgid "Banned or deleted members cannot log in."
+msgstr "Les membres bannis ou supprimés ne peuvent se connecter."
+
+#: ../../inc/classes/session.sql.php:144
+msgid "Authentification error! Please verify your password (case-sensitive)."
+msgstr ""
+"Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à "
+"la casse)."
+
+#: ../../inc/classes/session.sql.php:147
+msgid "Authentification error! Please verify your nickname (case-sensitive)."
+msgstr ""
+"Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à "
+"la casse)."
 
 #: ../../inc/classes/svg.php:103 ../../inc/classes/svg.php:122
 #: ../../inc/classes/svg.php:141
@@ -3034,24 +3043,6 @@ msgstr "Besoin d'aide ?"
 msgid "Authorized (X)HTML tags: %(markups)s."
 msgstr "Balises (X)HTML autorisées : %(markups)s."
 
-#: ../../inc/classes/session.php:144 ../../inc/classes/session.php:208
-#: ../../inc/classes/session.sql.php:117
-#: ../../inc/classes/session.xmpp.php:123
-msgid "Banned or deleted members cannot log in."
-msgstr "Les membres bannis ou supprimés ne peuvent se connecter."
-
-#: ../../inc/classes/session.sql.php:144
-msgid "Authentification error! Please verify your password (case-sensitive)."
-msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à "
-"la casse)."
-
-#: ../../inc/classes/session.sql.php:147
-msgid "Authentification error! Please verify your nickname (case-sensitive)."
-msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à "
-"la casse)."
-
 #: ../../inc/classes/session.xmpp.php:173
 #: ../../inc/classes/session.xmpp.php:186
 msgid "Authentification rejected."
@@ -3063,31 +3054,31 @@ msgstr ""
 "Erreur d'authentification ! Merci de vérifier votre Jabber ID (sensible à la "
 "casse)."
 
-#: ../../inc/globalFunctions.php:831
+#: ../../inc/globalFunctions.php:836
 msgid "Anonymous user"
 msgstr "Utilisateur anonyme"
 
-#: ../../inc/globalFunctions.php:867
+#: ../../inc/globalFunctions.php:872
 msgid "Deleted user"
 msgstr "Utilisateur supprimé"
 
-#: ../../inc/globalFunctions.php:882
+#: ../../inc/globalFunctions.php:887
 msgid "Registered on %(date)s."
 msgstr "Enregistré le %(date)s."
 
-#: ../../inc/globalFunctions.php:893 ../../inc/globalFunctions.php:896
+#: ../../inc/globalFunctions.php:898 ../../inc/globalFunctions.php:901
 msgid "Send a mail to this user"
 msgstr "Envoyer un mail à cet utilisateur"
 
-#: ../../inc/globalFunctions.php:901 ../../inc/globalFunctions.php:904
+#: ../../inc/globalFunctions.php:906 ../../inc/globalFunctions.php:909
 msgid "Contact this user by Jabber"
 msgstr "Contacter cet utilisateur par Jabber"
 
-#: ../../inc/globalFunctions.php:909 ../../inc/globalFunctions.php:912
+#: ../../inc/globalFunctions.php:914 ../../inc/globalFunctions.php:917
 msgid "View the website of the user"
 msgstr "Voir le site web de cet utilisateur"
 
-#: ../../inc/globalFunctions.php:916 ../../inc/globalFunctions.php:919
+#: ../../inc/globalFunctions.php:921 ../../inc/globalFunctions.php:924
 #: ../../inc/modules/project/templates/default.tpl:3
 msgid "OpenForge API"
 msgstr "API OpenForge"
@@ -3158,7 +3149,7 @@ msgid ""
 "In order to check you are not a robot, please answer to that simple question:"
 msgstr ""
 "Dans le but de vérifier que vous n'êtes pas un robot, merci de répondre à "
-"cette simple question :"
+"cette question simple :"
 
 #: ../../inc/modules/users/templates/register.tpl:18
 msgid "Last modification: %(date)s"

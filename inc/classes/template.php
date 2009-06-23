@@ -475,6 +475,10 @@ class Template {
         if (in_array('bugs', $this->page) && in_array('show', $this->page))
             $a ++;
 
+        if (in_array('project', $this->page) &&
+            in_array('timeline', $this->page))
+            $a ++;
+
         // Also, no cache if an user try to login
         if ((isset($_POST['login_nickname']) &&
              isset($_POST['login_password'])) OR

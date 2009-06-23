@@ -40,7 +40,8 @@ class View {
         $rss_array['description'] = i18n('Latest projects registered.');
 
         $projects = getClass('projects.projects', $this->ct_db);
-        $list = $projects->listProjects(array('is_valid' => TRUE), 'id DESC', 5);
+        $list = $projects->listProjects(array('is_valid'   => TRUE,
+                                              'is_private' => FALSE), 'id DESC', 5);
 
         if ($list)
         {

@@ -64,11 +64,27 @@ class Svnadmin {
             exec($this->command_svn.' '.$this->basedir.'/public/svn/'.$this->project);
             exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
             file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
-
+            
             return TRUE;
         }
         else
-            return FALSE;
+        {
+            $result = FALSE;
+
+            if (!is_file($this->basedir.'/public/svn/'.$this->project.'/hooks/post-commit'))
+            {
+                exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
+                $result = TRUE;
+            }
+
+            if (!is_file($this->basedir.'/public/svn/_apache/'.$this->project.'.conf'))
+            {
+                file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
+                $result = TRUE;
+            }
+
+            return $result;
+        }
     }
 
     function addUser($svnuser, $svnpass, $sha=TRUE)
