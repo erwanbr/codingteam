@@ -1,4 +1,4 @@
-CodingTeam 0.9.1 (XXX 2009)
+CodingTeam 0.9.2 (XXX 2009)
 
            * All
            * greats
@@ -6,6 +6,18 @@ CodingTeam 0.9.1 (XXX 2009)
            * features
            * goes
            * here
+
+
+CodingTeam 0.9.1 (XXX 2009)
+
+           * Basic template engine (PHP alternative syntax based)
+           * Advanced commit hooks
+           * New timeline and Subversion code browser
+           * Ability to make a project private
+           * Ability to make the forge non-public (require authentification)
+           * Ability for anonymous to report a bug
+           * Added the notion of milestone in addition of affected version
+           * Added user's briefcases
 
 
 CodingTeam 0.9 (10 December 2008)

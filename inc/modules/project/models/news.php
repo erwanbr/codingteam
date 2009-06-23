@@ -34,14 +34,16 @@ class News {
      * Get global last news
      *
      * Get latest news for all projects.
+     * @param $l (optional)
+     *   A limit.
      * @return
-     *   The 4 latest news posted on the forge.
+     *   The latest news posted on the forge.
      */
-    function getGlobalLastNews()
+    function getGlobalLastNews($l=4)
     {
         return $this->ct_db->select('projects_news', FALSE,
                                     'id, projectid, link, title, authorid, '.
-                                    'datetime', 'ORDER BY id DESC LIMIT 4');
+                                    'datetime', 'ORDER BY id DESC LIMIT '.$l);
     }
 
 

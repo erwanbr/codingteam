@@ -39,20 +39,18 @@ class Database
         // Trying to connect to the database
         try
         {
-            $pdoconf = array( PDO::ATTR_PERSISTENT => true );
-
             switch ($type)
             {
                 case 'mysql':
                     $this->dbclass = new PDO('mysql:host='.$hostname.
                                              ';dbname='.$database, $username,
-                                             $password, $pdoconf);
+                                             $password);
                 break;
 
                 case 'pgsql':
                     $this->dbclass = new PDO('pgsql:host='.$hostname.
                                              ';dbname='.$database, $username,
-                                             $password, $pdoconf);
+                                             $password);
                 break;
 
                 default:

@@ -65,9 +65,10 @@ class View {
                               array('projects' => '<strong>'.$nbp.'</strong>',
                                     'users' => '<strong>'.$nbu.'</strong>'));
 
-        // Latest commits 
+        // Latest commits
+        $i = 0;
         $commits = getClass('projects.commits', $this->ct_db);
-        $commits_list = $commits->getLatests(FALSE, 4);
+        $commits_list = $commits->getLatests(FALSE, 8);
         $commits = array();
         foreach ($commits_list as $commit)
         {
@@ -82,6 +83,12 @@ class View {
             {
                 $this->project->unload();
                 continue;
+            }
+
+            if ($i >= 4)
+            {
+                $this->project->unload();
+                break;
             }
 
             $user_name = htmlspecialchars($commit['author']);
@@ -104,12 +111,15 @@ class View {
 
             array_push($commits, $_commit);
             $this->project->unload();
+
+            $i ++;
         }
         $construct['commits'] = $commits;
 
         // Latest news
+        $a = 0;
         $news = getClass('project.news', $this->ct_db);
-        $list = $news->getGlobalLastNews();
+        $list = $news->getGlobalLastNews(8);
         $_news = array();
         for ($i=0; $i<count($list); $i++)
         {
@@ -124,6 +134,12 @@ class View {
             {
                 $this->project->unload();
                 continue;
+            }
+
+            if ($a >= 4)
+            {
+                $this->project->unload();
+                break;
             }
 
             $user = getUser($list[$i]['authorid'], $this->ct_db);
@@ -146,6 +162,8 @@ class View {
 
             array_push($_news, $_new);
             $this->project->unload();
+
+            $a ++;
         }
         $construct['news'] = $_news;
 
