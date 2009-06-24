@@ -140,8 +140,7 @@ class View {
             else
                 $more .= '&amp;'.$key.'=0';
 
-        $this->tlink = '/?date='.htmlspecialchars($this->tdate).'&amp;days='.
-                       htmlspecialchars($this->tdays).$more;
+        $this->tlink = '/?days='.htmlspecialchars($this->tdays).$more;
     }
 
     function showFeed()
@@ -151,7 +150,6 @@ class View {
         $feed_array['description'] = i18n('Latest events for %(name)s.', array('name' => $this->name));
         $feed_array['threads'] = array();
 
-        $i = 0;
         krsort($this->timeline);
         foreach ($this->timeline as $date)
         {
@@ -162,9 +160,6 @@ class View {
             {
                 foreach ($timestamp_entries as $item)
                 {
-                    $i ++;
-
-                    if ($i <= 5)
                         array_push($feed_array['threads'],
                           array('title' => htmlspecialchars($item['title']),
                                 'pubDate' => $date[0].' '.$item['time'],
@@ -172,8 +167,6 @@ class View {
                                 'link' => htmlspecialchars($item['link']),
                                 'dc:creator' => htmlspecialchars($item['author']),
                                 'description' => htmlspecialchars($item['text'])));
-                    else
-                        break;
                 }
             }
         }

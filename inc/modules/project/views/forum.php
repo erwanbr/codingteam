@@ -268,7 +268,19 @@ class View {
 
                         $answers = $this->project_forum->getAnswers(); 
                         $this->project_forum->setAnswers($answers - 1);
-                        
+
+                        $latest = $this->project_forum->getLast_answer_id();
+                        if ($latest == $post_id)
+                        {
+                            $ans = $this->project_forum->getAnswersList('ORDER BY id DESC LIMIT 1');
+                            if (count($ans[1]) == 1)
+                                $ansid = $ans[1][0]['id'];
+                            else
+                                $ansid = 0;
+
+                            $this->project_forum->setLast_answer_id($ansid);
+                        }
+
                         $post_id = $post_pid;
                     }
                     elseif (isset($_POST['toggleclose']))
@@ -281,7 +293,11 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/forum');
                     deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
-                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$post_id);
+                    if (isset($_POST['delete']))
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum');
+                    else
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$post_id);
+
                     exit();
                 }
         }
