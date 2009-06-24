@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-06-24 00:46+0400\n"
+"POT-Creation-Date: 2009-06-24 03:25+0400\n"
 "PO-Revision-Date: 2008-10-19 16:31+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -21,7 +21,7 @@ msgid "Users"
 msgstr "Utilisateurs"
 
 #: ../../inc/modules/users/_admin/menu.php:36
-#: ../../inc/modules/index/views/tou.php:32 ../../inc/classes/template.php:811
+#: ../../inc/modules/index/views/tou.php:32 ../../inc/classes/template.php:815
 msgid "Terms of Use"
 msgstr "Conditions d'Utilisations"
 
@@ -50,7 +50,7 @@ msgstr "<strong>%(title)s</strong> a été mis à jour."
 #: ../../inc/modules/index/_admin/default.php:117
 #: ../../inc/modules/index/_admin/menu.php:37
 #: ../../inc/modules/index/views/about.php:32
-#: ../../inc/classes/template.php:810
+#: ../../inc/classes/template.php:814
 msgid "About"
 msgstr "À propos"
 
@@ -329,7 +329,7 @@ msgstr ""
 #: ../../inc/modules/project/views/timeline.php:200
 #: ../../inc/modules/project/views/download.php:459
 #: ../../inc/modules/project/views/forum.php:499
-#: ../../inc/modules/index/views/default.php:207
+#: ../../inc/modules/index/views/default.php:225
 #: ../../inc/modules/projects/views/default.php:149
 #: ../../inc/modules/paste/views/default.php:160
 msgid "RSS"
@@ -345,7 +345,7 @@ msgstr "RSS"
 #: ../../inc/modules/project/views/timeline.php:202
 #: ../../inc/modules/project/views/download.php:461
 #: ../../inc/modules/project/views/forum.php:501
-#: ../../inc/modules/index/views/default.php:209
+#: ../../inc/modules/index/views/default.php:227
 #: ../../inc/modules/projects/views/default.php:151
 #: ../../inc/modules/paste/views/default.php:162
 msgid "Atom"
@@ -358,7 +358,7 @@ msgstr "Atom"
 #: ../../inc/modules/project/views/timeline.php:198
 #: ../../inc/modules/project/views/download.php:457
 #: ../../inc/modules/project/views/forum.php:497
-#: ../../inc/modules/index/views/default.php:205
+#: ../../inc/modules/index/views/default.php:223
 #: ../../inc/modules/projects/views/default.php:147
 #: ../../inc/modules/paste/views/default.php:158
 msgid "Feed subscription: %(rss)s or %(atom)s."
@@ -672,8 +672,8 @@ msgstr "Vous devez être connectés."
 #: ../../inc/classes/template.php:162 ../../inc/classes/template.php:183
 #: ../../inc/classes/template.php:187 ../../inc/classes/template.php:324
 #: ../../inc/classes/template.php:345 ../../inc/classes/template.php:349
-#: ../../inc/classes/template.php:628 ../../inc/classes/template.php:666
-#: ../../inc/classes/template.php:688 ../../inc/classes/template.php:705
+#: ../../inc/classes/template.php:632 ../../inc/classes/template.php:670
+#: ../../inc/classes/template.php:692 ../../inc/classes/template.php:709
 msgid "404 Document not found."
 msgstr "404 Document non trouvé."
 
@@ -1319,8 +1319,9 @@ msgid "Roadmap"
 msgstr "Feuille de route"
 
 #: ../../inc/modules/project/menu.php:141
-msgid "Bugs list"
-msgstr "Liste des anomalies"
+#: ../../inc/modules/project/templates/bugs-default.tpl:4
+msgid "Latest bugs"
+msgstr "Dernières anomalies"
 
 #: ../../inc/modules/project/menu.php:142
 msgid "Browse all bugs"
@@ -1367,11 +1368,11 @@ msgid "Registered projects: %(projects)s - Registered users: %(users)s"
 msgstr ""
 "Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
 
-#: ../../inc/modules/index/views/default.php:95
+#: ../../inc/modules/index/views/default.php:102
 msgid "Revision %(rev)d commited by %(author)s on %(project)s"
 msgstr "Révision %(rev)d commitée par %(author)s sur %(project)s"
 
-#: ../../inc/modules/index/views/default.php:139
+#: ../../inc/modules/index/views/default.php:155
 msgid "Written by %(author)s on %(date)s"
 msgstr "Écrit par %(author)s le %(date)s"
 
@@ -1498,7 +1499,7 @@ msgstr ""
 "(link)s."
 
 #: ../../inc/modules/admin/views/default.php:32
-#: ../../inc/classes/template.php:812
+#: ../../inc/classes/template.php:816
 #: ../../inc/modules/admin/templates/default.tpl:1
 msgid "Administration"
 msgstr "Administration"
@@ -1536,7 +1537,7 @@ msgid "You are not logged in."
 msgstr "Vous n'êtes pas connectés."
 
 #: ../../inc/modules/head_member/head_member.php:95
-#: ../../inc/classes/template.php:885
+#: ../../inc/classes/template.php:889
 msgid "Register"
 msgstr "Enregistrement"
 
@@ -1559,7 +1560,7 @@ msgstr "Éditer le profil"
 
 #: ../../inc/modules/head_member/head_member.php:145
 #: ../../inc/modules/projects/views/add.php:83
-#: ../../inc/modules/projects/menu.php:116 ../../inc/classes/template.php:882
+#: ../../inc/modules/projects/menu.php:116 ../../inc/classes/template.php:886
 #: ../../inc/modules/projects/templates/add.tpl:10
 msgid "Add a project"
 msgstr "Ajouter un projet"
@@ -2993,15 +2994,15 @@ msgstr ""
 msgid "Please log in."
 msgstr "Merci de vous identifier."
 
-#: ../../inc/classes/template.php:656
+#: ../../inc/classes/template.php:660
 msgid "This feature has been disabled by an administrator."
 msgstr "Cette fonctionnalité a été désactivée par un administrateur."
 
-#: ../../inc/classes/template.php:807
+#: ../../inc/classes/template.php:811
 msgid "Powered by CodingTeam %(version)s"
 msgstr "Propulsé par CodingTeam %(version)s"
 
-#: ../../inc/classes/template.php:912
+#: ../../inc/classes/template.php:916
 msgid "Executed in %(sec)d seconds (%(sqlsec)d for SQL)."
 msgstr "Exécuté en %(sec)d secondes (%(sqlsec)d pour SQL)."
 
@@ -3580,10 +3581,6 @@ msgstr "Gestion d'anomalies"
 msgid "» Click here to report a bug on this project."
 msgstr "» Cliquez ici pour signaler une anomalie sur ce projet."
 
-#: ../../inc/modules/project/templates/bugs-default.tpl:4
-msgid "Latest bugs"
-msgstr "Dernières anomalies"
-
 #: ../../inc/modules/project/templates/bugs-default.tpl:9
 #: ../../inc/modules/project/templates/bugs-version.tpl:25
 #: ../../inc/modules/project/templates/bugs-all.tpl:16
@@ -3804,7 +3801,7 @@ msgstr "Réponses"
 
 #: ../../inc/modules/project/templates/forum-category.tpl:12
 msgid "Latest post"
-msgstr "Derniers sujets"
+msgstr "Dernier message"
 
 #: ../../inc/modules/project/templates/forum-category.tpl:49
 msgid "No subjects found."

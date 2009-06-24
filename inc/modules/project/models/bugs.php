@@ -133,22 +133,91 @@ class Bugs {
      *   Optional SQL rules.
      * @param $mile (optional)
      *   Select on milestone and not on version.
+     * @param $mode (optional)
+     *   Optional mode (O: open bugs, 1: closed bugs, 2: all bugs).
      * @return
      *   An array of bugs.
      */
-    function getBugsByVersion($projectid, $version, $sql=FALSE, $mile=FALSE)
+    function getBugsByVersion($projectid, $version, $sql=FALSE, $mile=FALSE,
+                              $mode=2)
     {
         $field = (($mile) ? 'milestone' : 'version');
 
+        $rule = 'SELECT * FROM `projects_bugs` ';
+        $paramArray = array();
+
+        $rule .= " WHERE (`projectid` = ? AND `".$field."` = ?";
+        array_push($paramArray, $projectid);
+        array_push($paramArray, $version);
+
+        if ($mode == 0)
+        {
+            $rule .= " AND `status` != 'resolved' AND `status` != 'rejected')";
+        }
+        elseif ($mode == 1)
+        {
+            $rule .= " AND (`status` = 'resolved' OR `status` = 'rejected'))";
+        }
+        elseif ($mode == 2)
+        {
+            $rule .= ")";
+        }
+
         if ($sql)
-            return $this->ct_db->select('projects_bugs',
-                                        array('projectid' => $projectid,
-                                              $field      => $version),
-                                        '*', $sql);
+            $rs = $this->ct_db->dbclass->prepare($rule.' '.$sql);
         else
-            return $this->ct_db->select('projects_bugs',
-                                        array('projectid' => $projectid,
-                                              $field      => $version));
+            $rs = $this->ct_db->dbclass->prepare($rule);
+
+        $rs->execute($paramArray);
+
+        return $rs->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    /**
+     * Count reports by status
+     *
+     * Count all reports filed under a status.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $version
+     *   The version.
+     * @param $mode
+     *   Mode (O: open bugs, 1: closed bugs, 2: all bugs).
+     * @param $mile (optional)
+     *   If TRUE, count on milestones rather than versions.
+     * @return
+     *   An array of bugs.
+     */
+    function countReportsByMode($projectid, $version, $mode, $mile=FALSE)
+    {
+        $field = (($mile) ? 'milestone' : 'version');
+
+        $rule = 'SELECT * FROM `projects_bugs` ';
+        $paramArray = array();
+
+        $rule .= " WHERE (`projectid` = ? AND `".$field."` = ?";
+        array_push($paramArray, $projectid);
+        array_push($paramArray, $version);
+
+        if ($mode == 0)
+        {
+            $rule .= " AND `status` != 'resolved' AND `status` != 'rejected')";
+        }
+        elseif ($mode == 1)
+        {
+            $rule .= " AND (`status` = 'resolved' OR `status` = 'rejected'))";
+        }
+        elseif ($mode == 2)
+        {
+            $rule .= ")";
+        }
+
+        $rs = $this->ct_db->dbclass->prepare($rule);
+        $rs->execute($paramArray);
+        $fetch = $rs->fetchAll(PDO::FETCH_ASSOC);
+
+        return count($fetch);
     }
 
 

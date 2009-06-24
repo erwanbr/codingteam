@@ -105,7 +105,9 @@ class View {
         $construct['widget'] .= '</tr>
         </table>';
 
-        foreach ($versions as $_version)
+        $classed = $versions;
+        arsort($classed);
+        foreach ($classed as $_version)
         {
             $downloads = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
 

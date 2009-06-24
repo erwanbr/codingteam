@@ -1134,21 +1134,30 @@ class View {
                 list($orderby, $rule) = explode(':', $arg0);
 
             if (!$showclosed)
-                $sql = 'AND `status` != \'resolved\' AND `status` != \''.
-                       'rejected\' ORDER BY '.$orderby.' '.strtoupper($rule).
-                       ', datetime DESC LIMIT '.$start.','.$max;
-            elseif ($onlyclosed)
-                $sql = 'AND `status` = \'resolved\' OR `status` = \''.
-                       'rejected\' ORDER BY '.$orderby.' '.strtoupper($rule).
-                       ', datetime DESC LIMIT '.$start.','.$max;
-            else
+            {
+                $mode = 0;
                 $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
                        ', datetime DESC LIMIT '.$start.','.$max;
+            }
+            elseif ($onlyclosed)
+            {
+                $mode = 1;
+                $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
+                       ', datetime DESC LIMIT '.$start.','.$max;
+            }
+            else
+            {
+                $mode = 2;
+                $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
+                       ', datetime DESC LIMIT '.$start.','.$max;
+            }
 
             if (in_array($this->page[4], array('version', 'milestone')))
                 $bugs_list = $this->project_bugs->getBugsByVersion($this->id,
                                                                    $this->version,
-                                                                   $sql, $mile);
+                                                                   $sql,
+                                                                   $mile,
+                                                                   $mode);
             else
                 $bugs_list = $this->project_bugs->getBugs($this->id, $sql);
 
@@ -1161,7 +1170,9 @@ class View {
             if (in_array($this->page[4], array('version', 'milestone')))
             {
                 if (!$showclosed)
-                    $totalbugs = $this->project_bugs->countReports($this->id, $this->version, 'AND `status` != \'resolved\' AND `status` != \'rejected\'', $mile);
+                    $totalbugs = $this->project_bugs->countReportsByMode($this->id, $this->version, $mode, $mile);
+                elseif ($onlyclosed)
+                    $totalbugs = $this->project_bugs->countReportsByMode($this->id, $this->version, $mode, $mile);
                 else
                     $totalbugs = $this->project_bugs->countReports($this->id, $this->version, '', $mile);
             }
