@@ -91,6 +91,8 @@ class Textview {
      */
     function prepare($txt, $allow_nl2br=TRUE, $is_wiki=FALSE)
     {
+        global $allow_nl2br;
+
         if (!function_exists('code_parse'))
         {
             /**
@@ -126,11 +128,35 @@ class Textview {
                 $textview_number_of_code_in_this_page ++;
                 $hash = $textview_number_of_code_in_this_page;
 
+                global $allow_nl2br;
+                if ($allow_nl2br)
+                {
+                    $cleantxt = '';
+                    foreach (explode("\n", $txt) as $line)
+                    {
+                        if (mb_substr($line, -6, mb_strlen($line)) == '<br />')
+                            $cleantxt .= mb_substr($line, 0, -6)."\n";
+                        else
+                            $cleantxt .= $line."\n";
+                    }
+                }
+                else
+                    $cleantxt = $txt;
+
                 $link = array($_SERVER['REQUEST_URI'], 'c'.$hash);
-                $code = HTMLSourceView($txt, $lang, FALSE, $link, FALSE);
+                $code = HTMLSourceView($cleantxt, $lang, FALSE, $link, TRUE);
 
                 return $code;
             }
+        }
+
+        // Add automatic line breaks and correct uggly known errors
+        if ($allow_nl2br)
+        {
+            $txt = nl2br($txt);
+            $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />', '</h3><br />', '</h4><br />');
+            $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>', '</h3>', '</h4>');
+            $txt = str_replace($arr0, $arr1, $txt);
         }
 
         // Match all `code` markups
@@ -187,15 +213,6 @@ class Textview {
         }
         $txt = preg_replace_callback('#[^.]htt(p|ps)://([.a-zA-Z0-9_/-?]+)#s',
                                      'link_parse', $txt);
-
-        // Add automatic line breaks and correct uggly known errors
-        if ($allow_nl2br)
-        {
-            $txt = nl2br($txt);
-            $arr0 = array('<ol><br />', '</li><br />', '</ol><br />', '<ul><br />', '</ul><br />', '<table><br />', '</table><br />', '<thead><br />', '</thead><br />','<tr><br />',  '</tr><br />', '<tfoot><br />', '</tfoot><br />', '<tbody><br />', '</tbody><br />', '</h3><br />', '</h4><br />');
-            $arr1 = array('<ol>', '</li>', '</ol>', '<ul>', '</ul>', '<table>', '</table>', '<thead>', '</thead>', '<tr>', '</tr>', '<tfoot>', '</tfoot>', '<tbody>', '</tbody>', '</h3>', '</h4>');
-            $txt = str_replace($arr0, $arr1, $txt);
-        }
 
         //Special rules if the text is a page from a wiki
         if ($is_wiki)

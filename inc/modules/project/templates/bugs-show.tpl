@@ -103,8 +103,12 @@
   </tr>
   <tr>
     <td colspan="4" class="border_top_light">
-      <?=$bug_msg;?>
-    </td>              
+      <div style="display: table;table-layout: fixed;width: 100%;">
+        <div style="display: table-row;">
+          <div style="display: table-cell;"><?=$bug_msg;?></div>
+        </div>
+      </div>
+    </td>
   </tr>
 </table>
 
