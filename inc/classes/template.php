@@ -692,6 +692,10 @@ class Template {
             $this->error->displayError(i18n('404 Document not found.'),
                                        0, '404 Not Found');
 
+        if (!isset($moduleview))
+            $this->error->displayError(i18n('404 Document not found.'),
+                                       0, '404 Not Found');
+
         // Load the wished view
         $view = CT_BASEDIR.'/inc/modules/'.$module.'/'.$moduleview.'.php';
 
