@@ -159,7 +159,7 @@
         <strong><?=i18n('Assign to:');?></strong><br />
         <select name="assignto" style="margin-bottom: 5px;width: 205px;">
           <? foreach ($_admins as $admin): ?>
-            <? if ($key == $curassign): ?>
+            <? if ($admin[0] == $curassign): ?>
               <option value="<?=$admin[0];?>" selected="selected"><?=$admin[1];?></option>
             <? else: ?>
               <option value="<?=$admin[0];?>"><?=$admin[1];?></option>
