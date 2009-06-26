@@ -92,7 +92,7 @@ class Textview {
     function prepare($txt, $nl2br=TRUE, $is_wiki=FALSE)
     {
         global $allow_nl2br;
-        $allow_nl2br = $nl2br;
+        $allow_nl2br = (bool)$nl2br;
 
         if (!function_exists('code_parse'))
         {
@@ -135,11 +135,15 @@ class Textview {
                     $cleantxt = '';
                     foreach (explode("\n", $txt) as $line)
                     {
+                        $line = str_replace("\r", '', $line);
+
                         if (mb_substr($line, -6, mb_strlen($line)) == '<br />')
                             $cleantxt .= mb_substr($line, 0, -6)."\n";
                         else
                             $cleantxt .= $line."\n";
                     }
+
+                    $cleantxt = mb_substr($cleantxt, 0, -1);
                 }
                 else
                     $cleantxt = $txt;
