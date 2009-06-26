@@ -89,9 +89,10 @@ class Textview {
      * @return
      *   The safe text.
      */
-    function prepare($txt, $allow_nl2br=TRUE, $is_wiki=FALSE)
+    function prepare($txt, $nl2br=TRUE, $is_wiki=FALSE)
     {
         global $allow_nl2br;
+        $allow_nl2br = $nl2br;
 
         if (!function_exists('code_parse'))
         {
