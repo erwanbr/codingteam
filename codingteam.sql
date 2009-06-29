@@ -264,6 +264,34 @@ CREATE TABLE IF NOT EXISTS `projects_forum_answers` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- projects_i18n
+--
+
+CREATE TABLE IF NOT EXISTS `projects_i18n` (
+  `id` int(11) NOT NULL auto_increment,
+  `projectid` int(11) NOT NULL,
+  `baselang` varchar(5) collate utf8_bin NOT NULL,
+  `references` tinytext collate utf8_bin NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- projects_i18n_proposals
+--
+
+CREATE TABLE IF NOT EXISTS `projects_i18n_proposals` (
+  `id` int(11) NOT NULL auto_increment,
+  `text_id` int(11) NOT NULL,
+  `authorid` int(11) NOT NULL,
+  `text` text collate utf8_bin NOT NULL,
+  `type` enum('translation','reformulation','correction') collate utf8_bin NOT NULL,
+  `lang` varchar(5) collate utf8_bin NOT NULL,
+  `datetime` datetime NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects_jabber
 --
 
@@ -395,6 +423,12 @@ ALTER TABLE `projects_forum`
 
 ALTER TABLE `projects_forum_answers`
   ADD CONSTRAINT `constr_projects_forum_postid` FOREIGN KEY (postid) REFERENCES projects_forum(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_i18n`
+  ADD CONSTRAINT `constr_projects_projectid11` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE `projects_i18n_proposals`
+  ADD CONSTRAINT `constr_projects_i18n_textid` FOREIGN KEY (text_id) REFERENCES projects_i18n(id) ON DELETE CASCADE;
 
 ALTER TABLE `projects_jabber`
   ADD CONSTRAINT `constr_projects_projectid9` FOREIGN KEY (projectid) REFERENCES projects(id) ON DELETE CASCADE;

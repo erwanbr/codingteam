@@ -57,8 +57,6 @@ class ProjectMenu {
             $txt = htmlspecialchars($project->getOneline());
             $this->oneline = map_str($txt, 120);
             $this->logo = htmlspecialchars($project->getLogo());
-            $this->popularity = $project->getPopularity();
-            $this->position = $project->getPopularityPosition();
         }
         else
             exit('Error.');
@@ -73,19 +71,6 @@ class ProjectMenu {
         else
             $url = $this->logo;
 
-        $this->config = getClass('config', $this->ct_db);
-        $overall = $this->config->get('projects', 'overall-popularity');
-
-        if ($overall > 0)
-            $pop = number_format(($this->popularity / $overall * 100), 2);
-        else
-            $pop = 0;
-
-        $pos = '<span class="text_special">'.$this->position.'</span>';
-        $mpop = i18n('<strong>%(dp)d%</strong> popular (#%(pos)s)',
-                     array('dp'  => $pop,
-                           'pos' => $pos));
-
         if (!empty($this->website))
             $this->pagemenu = '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">
             <a href="'.$this->website.'" style="min-height: 16px;display: block;">
@@ -93,8 +78,7 @@ class ProjectMenu {
         else
             $this->pagemenu = '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">';
 
-        $this->pagemenu .= '<img src="public/images/icons/stock/generic/stock_3d-favourites.png" alt="website" style="float: right;padding-left: 5px;" />'.$mpop.'
-        </div>
+        $this->pagemenu .= '</div>
         <a href="project/'.$this->dbname.'" class="pheader">
           <img src="'.$url.'" alt="'.$this->dbname.'" style="float: left;width: 34px;max-height: 34px;" />
           <strong style="padding-left: 5px;">'.$this->name.'</strong><br />
@@ -143,6 +127,11 @@ class ProjectMenu {
                                     <li><a href="project/'.$this->dbname.'/bugs/add"><strong>'.i18n('Report a bug').'</strong></a></li>
                                   </ul>
                                 </li>';
+
+        if ($this->views['i18n'] == 'TRUE')
+            $this->pagemenu .= '<li '.( (isset($this->page[3]) && $this->page[3] == 'i18n') ?
+                               'class="current"><a href="project/'.$this->dbname.'/i18n"><img src="public/images/icons/apps/preferences-desktop-locale.png" alt="menu" style="float: left;padding-right: 5px;" />' :
+                               '><a href="project/'.$this->dbname.'/i18n">' ).i18n('Internationalization').'</a></li>';
 
         if ($this->views['doc'] == 'TRUE')
             $this->pagemenu .= '<li '.( (isset($this->page[3]) && $this->page[3] == 'doc') ?

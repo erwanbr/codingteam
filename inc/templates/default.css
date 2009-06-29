@@ -1049,6 +1049,32 @@ a.pheader:hover {
   color: #363636;
 }
 
+#content div.translate {
+  margin-left: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 10px;
+}
+
+#content div.translate span.string {
+  border-left: 1px #ccc solid;
+  background-color: #f4f4f4;
+  display: block;
+  padding: 5px;
+}
+
+#content div.translate hr {
+  width: 100%;
+}
+
+#content div.translate div.proposal {
+  margin-left: 10px;
+}
+
+#content div.translate input[type="text"] {
+  width: 50%;
+}
+
 
 /* FOOTER */
 #footer {

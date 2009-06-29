@@ -13,6 +13,7 @@
     <view name="doc" active="TRUE"/>
     <view name="download" active="TRUE"/>
     <view name="forum" active="TRUE"/>
+    <view name="i18n" active="TRUE"/>
     <view name="jabber" active="TRUE" expire="900"/>
     <view name="news" active="TRUE"/>
     <view name="roadmap" active="TRUE"/>

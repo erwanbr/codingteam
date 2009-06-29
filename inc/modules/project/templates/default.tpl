@@ -81,6 +81,11 @@
     <? endforeach; ?>
   </li>
 
+  <li><?=i18n('Popularity: ');?>
+    <strong><?=$_popcon_pop;?>%</strong>
+    <span class="text_special">#<?=$_popcon_pos;?></span>
+  </li>
+
   <? if ($_is_projectadmin): ?>
     <li><strong><?=i18n('Project administration:');?></strong>
       <a href="projects/add/<?=$_dbname;?>"><?=i18n('Edit');?></a> -

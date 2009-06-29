@@ -1,0 +1,356 @@
+<?php
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+class View {
+    private $session, $db, $page, $error, $langlist, $lang;
+    public $metatags, $maincontent;
+    
+    function __construct($session, $db, $page, $error, $langlist, $lang)
+    {
+        // Variables
+        $this->ct_session = $session;
+        $this->ct_db = $db;
+        $this->page = $page;
+        $this->error = $error;
+        $this->langlist = $langlist;
+        $this->lang = $lang;
+
+        if (empty($this->page[2]))
+        {
+            Header ('Status: 301 Moved Permanently', false, 301);
+            Header ('Location: '.CT_BASEURL.'projects');
+            exit(); 
+        }
+
+        if (!ereg("^[0-9a-z_-]+$", $this->page[2]))
+            exit('Error.');
+
+        // Load project informations
+        $this->project = getClass('projects.projects', $this->ct_db);
+        $projects = $this->project->load($this->page[2], 'dbname');
+        if (!$projects)
+            $this->error->displayError(i18n('Project not found.'), 0);
+
+        $this->id = $this->project->getId();
+        $this->name = htmlspecialchars($this->project->getName());
+        $this->dbname = htmlspecialchars($this->project->getDbname());
+        $this->downloads = $this->project->getDownloads();
+        $this->userid = $this->project->getUserid();
+        $this->translations = $this->project->getTranslations();
+
+        $this->isvalid = $this->project->getValidity();
+        $this->isprivate = $this->project->getPrivacy();
+        check_can_see_project($this->isvalid, $this->isprivate, $this->id,
+                              $this->userid, $this->ct_session, $this->ct_db,
+                              $this->error);
+
+        $this->project_i18n = getClass('project.i18n', $this->ct_db);
+
+        // Popularity contest
+        $previous_popularity = $this->project->getPopularity();
+        $new_popularity = $previous_popularity + 1;
+        $this->project->setPopularity($new_popularity);
+
+        $this->config = getClass('config', $this->ct_db);
+        $previous_overall = $this->config->get('projects', 'overall-popularity');
+        $new_overall = $previous_overall + 1;
+        $this->config->update('projects', 'overall-popularity', $new_overall);
+
+        // Meta tags
+        $this->metatags = array('title' => i18n('Internationalization - %(name)s', array('name' => $this->name)));
+    }
+
+    function showFeed()
+    {
+    }
+
+    function treatForms()
+    {
+        // Start error handler
+        $this->form_error = 0;
+
+        // Clean POST values
+        foreach ($_POST as $key => $value)
+            if (!is_scalar($value))
+                exit('Error.');
+
+        if ($this->ct_session->isLogged())
+        {
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            {
+                if (isset($_POST['type']) && ($_POST['type'] == 'import-pot' ||
+                    $_POST['type'] == 'import-po'))
+                {
+                    if ($_POST['type'] == 'import-pot')
+                        $type = 'pot';
+                    else
+                        $type = 'po';
+
+                    require_once(CT_BASEDIR.'/inc/data/i18n.php');
+                    $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
+                    if (!array_key_exists($lang, $i18n))
+                        exit('Error.');
+
+                    $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/i18n/';
+                    $tmp_file = $_FILES['file_upload']['tmp_name'];
+
+                    if(!is_uploaded_file($tmp_file))
+                        $this->form_error = i18n('File not found.');
+
+                    if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
+                        exit('Error: Unidentified error occurred.');
+
+                    $type_file = $_FILES['file_upload']['type'];
+
+                    if(!strstr($type_file, $type))
+                        $this->form_error = i18n('Filetype not acceptable.');
+
+                    $filename = strtolower($_FILES['file_upload']['name']);
+
+                    if (!is_dir($content_dir))
+                        mkdir($content_dir, 0755);
+
+                    if(!move_uploaded_file($tmp_file, $content_dir.$filename))
+                        $this->form_error = i18n('Error when trying to upload file.');
+
+                    $pot = Gettext::import($content_dir.$filename);
+                    $this->project_i18n->import($this->id, $pot, $lang, $type);
+
+                    unlink($content_dir.$filename);
+                }
+
+
+
+            }
+
+            if (isset($_POST['translation_id']))
+            {
+                if (isset($this->page[5]))
+                {
+                    $lang = $this->page[5];
+                    require_once(CT_BASEDIR.'/inc/data/i18n.php');
+                    if (!array_key_exists($lang, $i18n))
+                        exit('Error.');
+                }
+                else
+                    exit('Error.');
+
+                $tid = $_POST['translation_id'];
+                if (!is_numeric($tid))
+                    exit('Error.');
+
+                $string = $this->ct_db->cleanentry($_POST['prop'], TRUE);
+
+                $type = $_POST['what'];
+                if (!in_array($type, array('translation', 'reformulation', 'correction')))
+                    exit('Error.');
+
+                $this->project_i18n->pushProposal($this->id, $tid,
+                                     array('string' => $string,
+                                           'type'   => $type,
+                                           'date'   => date('Y-m-d H:i:s'),
+                                           'author' => $_SESSION['id'],
+                                           'lang'   => $lang));
+            }
+        }
+    }
+
+    function constructView()
+    {
+        $construct = array();
+
+        if (!isset($this->page[4]))
+        {
+            $construct['__tpl__'] = 'i18n-default.tpl';
+
+            $construct['_dbname'] = $this->dbname;
+
+            $construct['is_admin'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['is_admin'] = TRUE;
+
+            require_once(CT_BASEDIR.'/inc/data/i18n.php');
+
+            $construct['langs'] = array();
+            $i18n_list = explode(' ', $this->translations);
+            foreach ($i18n_list as $lang)
+                if (!empty($lang))
+                {
+                    $stats = $this->project_i18n->getStatistics($this->id,
+                                                                $lang);
+                    $size = $stats['netproposals'] * 100 / $stats['translate'];
+
+                    $siza = ($stats['netproposals'] * 100 / $stats['translate']);
+                    $sizb = ($stats['translate'] * 100 / $stats['translate']) - $siza;
+
+                    $txt = i18n('%(done)s string(s) on %(total)s are translated.',
+                     array('done'  => '<strong>'.$stats['netproposals'].'</strong>',
+                           'total' => '<strong>'.$stats['translate'].'</strong>'));
+
+                    array_push($construct['langs'], array($lang,
+                                                          $i18n[$lang],
+                                                          (int)($siza * 7),
+                                                          (int)($sizb * 7),
+                                                          $size,
+                                                          $txt));
+                }
+        }
+        elseif (isset($this->page[4]) && $this->page[4] == 'admin')
+        {
+            $construct['__tpl__'] = 'i18n-admin.tpl';
+
+            $is_admin = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $is_admin = TRUE;
+
+            if (!$is_admin)
+                $this->error->displayError(i18n('Access denied.'), 0);
+
+            require_once(CT_BASEDIR.'/inc/data/i18n.php');
+
+            $construct['langs'] = array();
+            $i18n_list = explode(' ', $this->translations);
+            foreach ($i18n_list as $lang)
+                if (!empty($lang))
+                    $construct['langs'][$lang] = $i18n[$lang];
+
+            $construct['form_error'] = $this->form_error;
+
+
+        }
+        elseif (isset($this->page[4]) && $this->page[4] == 'lang')
+        {
+            $construct['__tpl__'] = 'i18n-lang.tpl';
+
+            if (isset($this->page[5]))
+            {
+                $lang = $this->page[5];
+                require(CT_BASEDIR.'/inc/data/i18n.php');
+                if (!array_key_exists($lang, $i18n))
+                    exit('Error.');
+            }
+            else
+                exit('Error.');
+
+            $construct['langname'] = $i18n[$lang];
+
+            if (isset($this->page[6]))
+                $page = ($this->page[6] - 1);
+            else
+                $page = FALSE;
+
+            $max = 25;
+            if(!$page)
+            {
+                $start = 0;
+                $page = 0;
+            }
+            else
+                $start = $page * $max;
+
+            $strings = $this->project_i18n->getStrings($this->id,
+                       'ORDER BY id DESC LIMIT '.$start.','.$max);
+
+            $stats = $this->project_i18n->getStatistics($this->id, $lang);
+            $nb_strings = $stats['translate'];
+            $i = 0;
+
+            $construct['pagination']['links'] = '';
+            if($nb_strings > $max)
+            {
+                while($i < ($nb_strings / $max))
+                {
+                    if($i != $page)
+                    {
+                        $construct['pagination']['links'] .= '&nbsp;<a href="project/'.$this->dbname.'/i18n/lang/'.$this->page[5];
+                        if ($i != 0)
+                            $construct['pagination']['links'] .= '/'.($i + 1);
+                        $construct['pagination']['links'] .= '">'.($i + 1).'</a>';
+                    }
+                    else
+                    {
+                        $construct['pagination']['links'] .= '&nbsp;<b>'.($i + 1).'</b>';
+                    }
+
+                    $i++;
+                }
+            }
+
+            if ($i > ($page + 1))
+                $total = $max * ($page + 1);
+            else
+                $total = $nb_strings;
+
+            if ($nb_strings == 0)
+                $write = $start;
+            else
+                $write = ($start + 1);
+
+            $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
+                                                     array('start' => $write,
+                                                           'max'   => $total,
+                                                           'total' => $nb_strings));
+
+            $h = array('translation' => i18n('Translation'),
+                       'reformulation' => i18n('Reformulation'),
+                       'correction' => i18n('Correction'));
+
+            $construct['strings'] = array();
+            foreach ($strings as $iter)
+            {
+                $item = $iter[0];
+                $props = $iter[1];
+
+                $string = htmlspecialchars($item['text']);
+
+                $arprops = array();
+                foreach ($props as $prop)
+                {
+                    $stxt = htmlspecialchars($prop['text']);
+
+                    $user = getUser($prop['authorid'], $this->ct_db);
+                    $nickname = htmlspecialchars($user->getNickname());
+                    $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
+
+                    $date = i18nDate($prop['datetime'], $this->lang);
+
+                    array_push($arprops, array('string' => $stxt,
+                                               'type'   => $h[$prop['type']],
+                                               'author' => $nick,
+                                               'date'   => $date));
+                }
+
+                array_push($construct['strings'],
+                           array('string' => $string,
+                                 'id'     => $item['id'],
+                                 'nprops' => count($arprops),
+                                 'props'  => $arprops));
+            }
+
+
+
+
+
+        }
+
+        return $construct;
+    }
+}
+?>

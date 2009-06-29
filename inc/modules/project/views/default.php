@@ -66,6 +66,8 @@ class View {
         $this->paypal = htmlspecialchars($this->project->getPaypal());
         $this->currency = $this->project->getCurrency();
         $this->downloads = $this->project->getDownloads();
+        $this->popularity = $this->project->getPopularity();
+        $this->position = $this->project->getPopularityPosition();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
@@ -338,6 +340,14 @@ class View {
         $construct['_username'] = $this->username;
         $construct['_date'] = i18nDate($this->date, $this->lang);
         $construct['_downloads'] = $this->downloads;
+
+        $overall = $this->config->get('projects', 'overall-popularity');
+        if ($overall > 0)
+            $pop = number_format(($this->popularity / $overall * 100), 2);
+        else
+            $pop = 0;
+        $construct['_popcon_pop'] = $pop;
+        $construct['_popcon_pos'] = $this->position;
 
         $construct['_license'] = $this->license;
         $construct['_license_name'] = $this->datas_license[$this->license];
