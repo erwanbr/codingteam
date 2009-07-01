@@ -273,6 +273,8 @@ CREATE TABLE IF NOT EXISTS `projects_i18n` (
   `baselang` varchar(5) collate utf8_bin NOT NULL,
   `references` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
+  `is_translated` tinyint(1) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 

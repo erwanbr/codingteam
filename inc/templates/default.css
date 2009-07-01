@@ -1050,10 +1050,12 @@ a.pheader:hover {
 }
 
 #content div.translate {
+  clear: right;
   margin-left: 10px;
   margin-top: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
   padding: 10px;
+  border: 1px #f0f0f0 solid;
 }
 
 #content div.translate span.string {
@@ -1068,11 +1070,33 @@ a.pheader:hover {
 }
 
 #content div.translate div.proposal {
-  margin-left: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px #ccc solid;
+}
+
+#content div.translate div.proposal strong {
+  width: 150px;
+  display: inline-block;
+  margin-bottom: 5px;
 }
 
 #content div.translate input[type="text"] {
   width: 50%;
+}
+
+#content .translationprogressbar {
+  float: left;
+  height: 1.0em;
+  border-bottom: 1px #8e8e8e solid;
+  border-top: 1px #8e8e8e solid;
+}
+
+#content li.translationlang {
+  background-color: #f4f4f4;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  padding: 5px;
 }
 
 

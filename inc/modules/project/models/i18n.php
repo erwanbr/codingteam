@@ -70,7 +70,8 @@ class I18n {
                 {
                     if ($istxt[0]['references'] != $refs)
                         $this->ct_db->update('projects_i18n',
-                                             array('references' => $refs),
+                                             array('references' => $refs,
+                                                   'is_active'  => TRUE),
                                              array('projectid'  => $projectid,
                                                    'text'       => $msgid));
                 }
@@ -87,10 +88,12 @@ class I18n {
             elseif ($type == 'pot')
             {
                 $id = $this->ct_db->insert('projects_i18n',
-                                           array('projectid'  => $projectid,
-                                                 'baselang'   => $lang,
-                                                 'references' => $refs,
-                                                 'text'       => $msgid));
+                                           array('projectid'     => $projectid,
+                                                 'baselang'      => $lang,
+                                                 'references'    => $refs,
+                                                 'text'          => $msgid,
+                                                 'is_translated' => FALSE,
+                                                 'is_active'     => TRUE));
 
                 array_push($goodids, $id);
             }
@@ -100,7 +103,10 @@ class I18n {
         {
             $array = array_diff($allids, $goodids);
             foreach ($array as $item)
-                $this->ct_db->delete('projects_i18n', array('id' => $item));
+                $this->ct_db->update('projects_i18n',
+                                     array('is_active' => FALSE),
+                                     array('projectid'  => $projectid,
+                                           'id'         => $item));
         }
     }
 
@@ -111,19 +117,24 @@ class I18n {
      * Get statistics.
      * @param $projectid
      *   The project's identifier.
+     * @param $addwhere (optional)
+     *   Additional statement for WHERE.
      * @param $lang (optional)
      *   The language.
      * @return
      *   The statistics.
      */
-    public function getStatistics($projectid, $lang=NULL)
+    public function getStatistics($projectid, $addwhere=array(), $lang=NULL)
     {
         $statistics = array('translate'    => 0,
                             'proposals'    => 0,
                             'netproposals' => 0);
 
-        $req = $this->ct_db->select('projects_i18n',
-                                    array('projectid' => $projectid));
+        $where = array('projectid' => $projectid);
+        foreach ($addwhere as $key => $value)
+            $where[$key] = $value;
+
+        $req = $this->ct_db->select('projects_i18n', $where);
         foreach ($req as $item)
         {
             $statistics['translate'] ++;
@@ -150,21 +161,30 @@ class I18n {
      * Get the strings.
      * @param $projectid
      *   The project's identifier.
+     * @param $lang
+     *   The lang.
+     * @param $addwhere (optional)
+     *   Additional statement for WHERE.
      * @param $sql (optional)
      *   SQL rules.
      * @return
      *   The strings.
      */
-    public function getStrings($projectid, $sql='')
+    public function getStrings($projectid, $lang, $addwhere=array(), $sql='')
     {
         $result = array();
-        $req = $this->ct_db->select('projects_i18n',
-                              array('projectid' => $projectid), '*', $sql);
+
+        $where = array('projectid' => $projectid);
+        foreach ($addwhere as $key => $value)
+            $where[$key] = $value;
+
+        $req = $this->ct_db->select('projects_i18n', $where, '*', $sql);
 
         foreach ($req as $item)
         {
             $props = $this->ct_db->select('projects_i18n_proposals',
-                                          array('text_id' => $item['id']));
+                                          array('text_id' => $item['id'],
+                                                'lang'    => $lang));
 
             array_push($result, array($item, $props));
         }
@@ -188,22 +208,52 @@ class I18n {
      */
     public function pushProposal($projectid, $text_id, $array)
     {
+        $return = FALSE;
         $istxt = $this->ct_db->select('projects_i18n',
                                       array('projectid' => $projectid,
                                             'id'        => $text_id));
 
         if (count($istxt) == 1)
-            return $this->ct_db->insert('projects_i18n_proposals',
-                                        array('text_id'  => $text_id,
-                                              'authorid' => $array['author'],
-                                              'text'     => $array['string'],
-                                              'type'     => $array['type'],
-                                              'lang'     => $array['lang'],
-                                              'datetime' => $array['date']));
+        {
+            $return = $this->ct_db->insert('projects_i18n_proposals',
+                                     array('text_id'  => $text_id,
+                                           'authorid' => $array['author'],
+                                           'text'     => $array['string'],
+                                           'type'     => $array['type'],
+                                           'lang'     => $array['lang'],
+                                           'datetime' => $array['date']));
+
+            if (!$istxt[0]['is_translated'])
+                $this->ct_db->update('projects_i18n',
+                                     array('is_translated' => TRUE),
+                                     array('projectid'  => $projectid,
+                                           'id'         => $text_id));
+        }
+
+        return $return;
     }
 
 
+    /**
+     * Get base lang
+     *
+     * Get the base language.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   The base language for gettext.
+     */
+    public function getBaseLang($projectid)
+    {
+        $istxt = $this->ct_db->select('projects_i18n',
+                                      array('projectid' => $projectid),
+                                      '*', 'LIMIT 1');
 
+        if (count($istxt) > 0)
+            return $istxt[0]['baselang'];
+        else
+            return FALSE;
+    }
 
 
 

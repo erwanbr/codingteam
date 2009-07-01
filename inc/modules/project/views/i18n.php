@@ -58,6 +58,10 @@ class View {
                               $this->error);
 
         $this->project_i18n = getClass('project.i18n', $this->ct_db);
+        $this->baselang = $this->project_i18n->getBaseLang($this->id);
+
+        require_once(CT_BASEDIR.'/inc/data/i18n.php');
+        $this->i18n = $i18n;
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -99,10 +103,12 @@ class View {
                     else
                         $type = 'po';
 
-                    require_once(CT_BASEDIR.'/inc/data/i18n.php');
                     $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-                    if (!array_key_exists($lang, $i18n))
+                    if (!array_key_exists($lang, $this->i18n))
                         exit('Error.');
+
+                    if ($this->baselang && $lang != $this->baselang)
+                        $this->error->displayError(i18n('This lang is not your current base language.'), 0);
 
                     $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/i18n/';
                     $tmp_file = $_FILES['file_upload']['tmp_name'];
@@ -141,8 +147,7 @@ class View {
                 if (isset($this->page[5]))
                 {
                     $lang = $this->page[5];
-                    require_once(CT_BASEDIR.'/inc/data/i18n.php');
-                    if (!array_key_exists($lang, $i18n))
+                    if (!array_key_exists($lang, $this->i18n))
                         exit('Error.');
                 }
                 else
@@ -184,28 +189,42 @@ class View {
                     is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     $construct['is_admin'] = TRUE;
 
-            require_once(CT_BASEDIR.'/inc/data/i18n.php');
-
             $construct['langs'] = array();
             $i18n_list = explode(' ', $this->translations);
+            $where = array('is_active' => TRUE);
             foreach ($i18n_list as $lang)
                 if (!empty($lang))
                 {
-                    $stats = $this->project_i18n->getStatistics($this->id,
-                                                                $lang);
-                    $size = $stats['netproposals'] * 100 / $stats['translate'];
+                    if ($this->baselang && $lang == $this->baselang)
+                        continue;
 
-                    $siza = ($stats['netproposals'] * 100 / $stats['translate']);
-                    $sizb = ($stats['translate'] * 100 / $stats['translate']) - $siza;
+                    $stats = $this->project_i18n->getStatistics($this->id,
+                                                                $where,
+                                                                $lang);
+
+                    if ($stats['translate'] > 0)
+                    {
+                        $size = $stats['netproposals'] * 100 / $stats['translate'];
+
+                        $siza = ($stats['netproposals'] * 100 / $stats['translate']);
+                        $sizb = ($stats['translate'] * 100 / $stats['translate']) - $siza;
+                    }
+                    else
+                    {
+
+                        $size = $siza = 0;
+                        $sizb = 100;
+                    }
+                    $size = round($size, 2);
 
                     $txt = i18n('%(done)s string(s) on %(total)s are translated.',
                      array('done'  => '<strong>'.$stats['netproposals'].'</strong>',
                            'total' => '<strong>'.$stats['translate'].'</strong>'));
 
                     array_push($construct['langs'], array($lang,
-                                                          $i18n[$lang],
-                                                          (int)($siza * 7),
-                                                          (int)($sizb * 7),
+                                                          $this->i18n[$lang],
+                                                          (int)($siza * 4),
+                                                          (int)($sizb * 4),
                                                           $size,
                                                           $txt));
                 }
@@ -223,13 +242,11 @@ class View {
             if (!$is_admin)
                 $this->error->displayError(i18n('Access denied.'), 0);
 
-            require_once(CT_BASEDIR.'/inc/data/i18n.php');
-
             $construct['langs'] = array();
             $i18n_list = explode(' ', $this->translations);
             foreach ($i18n_list as $lang)
                 if (!empty($lang))
-                    $construct['langs'][$lang] = $i18n[$lang];
+                    $construct['langs'][$lang] = $this->i18n[$lang];
 
             $construct['form_error'] = $this->form_error;
 
@@ -242,21 +259,27 @@ class View {
             if (isset($this->page[5]))
             {
                 $lang = $this->page[5];
-                require(CT_BASEDIR.'/inc/data/i18n.php');
-                if (!array_key_exists($lang, $i18n))
+                if (!array_key_exists($lang, $this->i18n))
                     exit('Error.');
+
+                if ($this->baselang && $lang == $this->baselang)
+                    $this->error->displayError(i18n('This is already translated!'), 0);
+
+                $i18n_list = explode(' ', $this->translations);
+                if (!in_array($lang, $i18n_list))
+                    $this->error->displayError(i18n('This language is not available.'), 0);
             }
             else
                 exit('Error.');
 
-            $construct['langname'] = $i18n[$lang];
+            $construct['langname'] = $this->i18n[$lang];
 
             if (isset($this->page[6]))
                 $page = ($this->page[6] - 1);
             else
                 $page = FALSE;
 
-            $max = 25;
+            $max = 30;
             if(!$page)
             {
                 $start = 0;
@@ -265,10 +288,27 @@ class View {
             else
                 $start = $page * $max;
 
-            $strings = $this->project_i18n->getStrings($this->id,
-                       'ORDER BY id DESC LIMIT '.$start.','.$max);
+            if (isset($_GET['filter']))
+            {
+                if (!in_array($_GET['filter'], array('all', 'translated', 'untranslated')))
+                    exit('Error.');
 
-            $stats = $this->project_i18n->getStatistics($this->id, $lang);
+                $construct['filter'] = $_GET['filter'];
+            }
+            else
+                $construct['filter'] = 'all';
+
+            if (!isset($_GET['filter']) || $_GET['filter'] == 'all')
+                $where = array('is_active' => TRUE);
+            elseif ($_GET['filter'] == 'translated')
+                $where = array('is_translated' => TRUE, 'is_active' => TRUE);
+            elseif ($_GET['filter'] == 'untranslated')
+                $where = array('is_translated' => FALSE, 'is_active' => TRUE);
+
+            $strings = $this->project_i18n->getStrings($this->id, $lang,
+                       $where, 'ORDER BY id DESC LIMIT '.$start.','.$max);
+
+            $stats = $this->project_i18n->getStatistics($this->id, $where, $lang);
             $nb_strings = $stats['translate'];
             $i = 0;
 
@@ -308,9 +348,9 @@ class View {
                                                            'max'   => $total,
                                                            'total' => $nb_strings));
 
-            $h = array('translation' => i18n('Translation'),
+            $h = array('translation'   => i18n('Translation'),
                        'reformulation' => i18n('Reformulation'),
-                       'correction' => i18n('Correction'));
+                       'correction'    => i18n('Correction'));
 
             $construct['strings'] = array();
             foreach ($strings as $iter)
@@ -318,11 +358,19 @@ class View {
                 $item = $iter[0];
                 $props = $iter[1];
 
+                if ($construct['filter'] == 'translated' && count($props) == 0)
+                    continue;
+
+                if ($construct['filter'] == 'untranslated' && count($props) > 0)
+                    continue;
+
                 $string = htmlspecialchars($item['text']);
 
                 $arprops = array();
+                $i = 0;
                 foreach ($props as $prop)
                 {
+                    $i ++;
                     $stxt = htmlspecialchars($prop['text']);
 
                     $user = getUser($prop['authorid'], $this->ct_db);
@@ -331,10 +379,16 @@ class View {
 
                     $date = i18nDate($prop['datetime'], $this->lang);
 
+                    $txt = i18n('Revision #%(r)d by %(author)s on %(date)s.',
+                                array('r'      => $i,
+                                      'author' => $nick,
+                                      'date'   => $date));
+
                     array_push($arprops, array('string' => $stxt,
                                                'type'   => $h[$prop['type']],
                                                'author' => $nick,
-                                               'date'   => $date));
+                                               'date'   => $date,
+                                               'txt'    => $txt));
                 }
 
                 array_push($construct['strings'],
