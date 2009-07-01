@@ -50,7 +50,7 @@
     <input type="hidden" name="type" value="export-po" />
     <strong><?=i18n('Lang: ');?></strong><br />&nbsp;
     <select name="lang" style="margin-bottom: 8px;width: 205px;">
-      <? foreach ($langs as $key => $value): ?>
+      <? foreach ($exportlangs as $key => $value): ?>
         <option value="<?=$key;?>"><?=$value;?></option>
       <? endforeach; ?>
     </select><br />

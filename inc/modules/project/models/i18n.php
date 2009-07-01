@@ -20,6 +20,9 @@
  */
 
 
+/**
+ * I18n class
+ */
 class I18n {
     private $ct_db;
 
@@ -108,6 +111,38 @@ class I18n {
                                      array('projectid'  => $projectid,
                                            'id'         => $item));
         }
+    }
+
+
+    /**
+     * Export
+     *
+     * Export strings and translations from database.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $lang
+     *   The lang of the file.
+     */
+    public function export($projectid, $lang)
+    {
+        $result = array();
+
+        $where = array('projectid' => $projectid);
+
+        $req = $this->ct_db->select('projects_i18n', $where, '*',
+                                    'ORDER BY id ASC, is_active DESC');
+
+        foreach ($req as $item)
+        {
+            $props = $this->ct_db->select('projects_i18n_proposals',
+                                          array('text_id' => $item['id'],
+                                                'lang'    => $lang), '*',
+                                                'ORDER BY id DESC LIMIT 1');
+
+            array_push($result, array($item, $props));
+        }
+
+        return $result;
     }
 
 
@@ -254,14 +289,24 @@ class I18n {
         else
             return FALSE;
     }
-
-
-
 }
 
 
+/**
+ * Gettext class
+ */
 class Gettext {
 
+
+    /**
+     * Import
+     *
+     * Create a PHP structure (array) from a Gettext pot/po file.
+     * @param $file_
+     *   The file.
+     * @return
+     *   An array.
+     */
     public static function import($file_)
     {
         $document = array();
@@ -357,9 +402,67 @@ class Gettext {
     }
 
 
+    /**
+     * Export
+     *
+     * Create a Gettext po file from a PHP structure (array).
+     * @param $phpstruct
+     *   The PHP structure.
+     * @return
+     *   An array.
+     */
+    public static function export($phpstruct, $lang, $name)
+    {
+        // Header
+        global $shutdown_i18n;
+        $shutdown_i18n = TRUE;
 
+        include(CT_BASEDIR.'/inc/data/i18n.php');
+        $en_lang = $i18n[$lang];
 
+        $shutdown_i18n = FALSE;
 
+        $content = "# ".$en_lang." translations for ".$name." package.\n".
+                   "# This file is distributed under the same license as".
+                   " the ".$name." package.\n".
+                   "# This file was translated from CodingTeam at <".
+                   CT_BASEURL.">.\n".
+                   "msgid \"\"\n".
+                   "msgstr \"\"\n".
+                   "\"Project-Id-Version: ".$name."\\n\"\n".
+                   "\"PO-Revision-Date: ".date('Y-m-d H:i:s')."\\n\"\n".
+                   "\"MIME-Version: 1.0\\n\"\n".
+                   "\"Content-Type: text/plain; charset=UTF-8\\n\"\n".
+                   "\"Content-Transfer-Encoding: 8bit\\n\"\n\n";
 
+        foreach ($phpstruct as $item)
+        {
+            $totranslate = $item[0];
+            $translated = $item[1];
+
+            if ($totranslate['is_active'])
+                $s = '';
+            else
+                $s = '#| ';
+
+            $refs = "";
+            $_r = explode(' ', $totranslate['references']);
+            foreach ($_r as $r)
+                $refs .= "#: ".$r."\n";
+
+            $msgid = $totranslate['text'];
+
+            if (count($translated) == 1)
+                $msgstr = $translated[0]['text'];
+            else
+                $msgstr = '';
+
+            $content .= $refs.
+                        $s."msgid \"".$msgid."\"\n".
+                        $s."msgstr \"".$msgstr."\"\n\n";
+        }
+
+        return $content;
+    }
 }
 ?>

@@ -103,7 +103,7 @@ class View {
             {
                 Header('Content-Type: application/force-download');
                 Header('Content-Type: '.mime_content_type($file));
-			    Header('Content-Disposition: attachment; filename="'.urldecode($this->page[5]).'"');
+                Header('Content-Disposition: attachment; filename="'.urldecode($this->page[5]).'"');
                 echo file_get_contents($file);
             }
             else

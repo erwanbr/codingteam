@@ -98,17 +98,24 @@ class View {
                 if (isset($_POST['type']) && ($_POST['type'] == 'import-pot' ||
                     $_POST['type'] == 'import-po'))
                 {
-                    if ($_POST['type'] == 'import-pot')
-                        $type = 'pot';
-                    else
-                        $type = 'po';
-
                     $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
                     if (!array_key_exists($lang, $this->i18n))
                         exit('Error.');
 
-                    if ($this->baselang && $lang != $this->baselang)
-                        $this->error->displayError(i18n('This lang is not your current base language.'), 0);
+                    if ($_POST['type'] == 'import-pot')
+                    {
+                        $type = 'pot';
+
+                        if ($this->baselang && $lang != $this->baselang)
+                            $this->error->displayError(i18n('This lang is not your current base language.'), 0);
+                    }
+                    else
+                    {
+                        $type = 'po';
+
+                        if ($this->baselang && $lang == $this->baselang)
+                            $this->error->displayError(i18n('This lang is your current base language.'), 0);
+                    }
 
                     $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/i18n/';
                     $tmp_file = $_FILES['file_upload']['tmp_name'];
@@ -137,7 +144,24 @@ class View {
 
                     unlink($content_dir.$filename);
                 }
+                elseif (isset($_POST['type']) && ($_POST['type'] == 'export-po'))
+                {
+                    $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
+                    if (!array_key_exists($lang, $this->i18n))
+                        exit('Error.');
 
+                    if ($this->baselang && $lang == $this->baselang)
+                        $this->error->displayError(i18n('This lang is your current base language.'), 0);
+
+                    $phpstruct = $this->project_i18n->export($this->id, $lang);
+                    $po = Gettext::export($phpstruct, $lang, $this->name);
+
+                    Header('Content-Type: application/force-download');
+                    Header('Content-Type: text/plain');
+                    Header('Content-Disposition: attachment; filename="po"');
+                    echo $po;
+                    exit();
+                }
 
 
             }
@@ -248,9 +272,12 @@ class View {
                 if (!empty($lang))
                     $construct['langs'][$lang] = $this->i18n[$lang];
 
+            $construct['exportlangs'] = array();
+            foreach ($construct['langs'] as $key => $value)
+                if ($this->baselang && $key != $this->baselang)
+                    $construct['exportlangs'][$key] = $value;
+
             $construct['form_error'] = $this->form_error;
-
-
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'lang')
         {
@@ -306,7 +333,7 @@ class View {
                 $where = array('is_translated' => FALSE, 'is_active' => TRUE);
 
             $strings = $this->project_i18n->getStrings($this->id, $lang,
-                       $where, 'ORDER BY id DESC LIMIT '.$start.','.$max);
+                       $where, 'ORDER BY id ASC LIMIT '.$start.','.$max);
 
             $stats = $this->project_i18n->getStatistics($this->id, $where, $lang);
             $nb_strings = $stats['translate'];
