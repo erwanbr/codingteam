@@ -40,6 +40,13 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name='config'>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name='theme' type='xs:string'/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

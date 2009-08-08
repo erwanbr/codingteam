@@ -50,8 +50,7 @@ class PasteMenu {
                                'class="current"><a href="paste/new"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" />' :
                                '><a href="paste/new">' ).i18n('Paste!').'</a></li>';         
 
-        $this->pagemenu .= '</ul>
-        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+        $this->pagemenu .= '</ul>';
     }
 
     function getNotepadMenu()

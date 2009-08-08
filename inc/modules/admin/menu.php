@@ -75,8 +75,7 @@ class AdminMenu {
             }
         }
 
-        $this->pagemenu .= '</ul>
-        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+        $this->pagemenu .= '</ul>';
     }
 
     function getNotepadMenu()

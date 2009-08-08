@@ -739,7 +739,7 @@ class Template {
         // Import the .tpl file
         $this->tpl_file = file_get_contents($this->tpl);
         $temp['tpl:lang'] = mb_substr($this->lang, 0, 2);
-        $temp['tpl:cssdir'] = 'inc/templates/';
+        $temp['tpl:cssdir'] = 'inc/templates/'.CT_TEMPLATE_THEME.'/';
         $temp['tpl:images'] = 'public/images/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
 

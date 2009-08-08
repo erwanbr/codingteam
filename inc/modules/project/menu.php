@@ -161,8 +161,7 @@ class ProjectMenu {
                                'class="current"><a href="project/'.$this->dbname.'/jabber"><img src="public/images/icons/apps/im-jabber.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/jabber">' ).i18n('Chat rooms').'</a></li>';
 
-        $this->pagemenu .= '</ul>
-        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+        $this->pagemenu .= '</ul>';
 
         return $this->pagemenu;
     }

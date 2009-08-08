@@ -65,6 +65,9 @@ class CodingTeam
         // Set the base URL of CodingTeam
         define('CT_BASEURL', $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/');
 
+        // Set the template theme (CSS)
+        define('CT_TEMPLATE_THEME', $xml->config->theme);
+
         // Request URI datas
         $ct_get_uri = $_SERVER['REQUEST_URI'];
         $pagetag = explode('/', $ct_get_uri);

@@ -4,7 +4,7 @@
     <base href="{tpl:baseurl}" />
     <title>{title} - CodingTeam</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>

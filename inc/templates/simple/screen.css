@@ -9,19 +9,19 @@
 }
 
 body {
-  background-color: #f0f0f0;
+  background-color: #fff;
   color: #000000;
   font-size: 11px;
 }
 
 a:link, a:visited {
-  color: #4F94CD;
+  color: #2F4F4F;
   background-color: transparent;
   text-decoration: none;
 }	
 
 a:hover {
-  color: #8e8e8e;
+  color: #000;
   background-color: transparent;
   text-decoration: underline;
 }
@@ -164,7 +164,7 @@ blockquote p {
 /* GLOBAL */
 input, textarea, select {
   background-color: #fff;
-  color: #005D99;
+  color: #2F4F4F;
   border: 1px #CDCDCD solid;
   padding: 1px 2px;
   margin-top: 5px;
@@ -175,7 +175,7 @@ input[type="radio"], input[type="checkbox"] {
 }
 
 input:focus, textarea:focus {
-  border: 1px #4F94CD solid;
+  border: 1px #2F4F4F solid;
 }
 
 input.jabberid, input.openid {
@@ -186,23 +186,22 @@ input.jabberid, input.openid {
 }
 
 input.jabberid {
-  background-image: url('../../public/images/logo_xmpp.png');
+  background-image: url('../../../public/images/logo_xmpp.png');
 }
 
 .submit {
-  color: #000;
-  background-color: #f0f0f0;
+  color: #fff;
+  background-color: #2F4F4F;
+  border: 1px #000 solid;
 }
 
 #container {
   padding: 5px;
   margin-bottom: 5px;
-  margin-left: 5px;
-  margin-right: 5px;
-  background-color: #ffffff;
-  border-left: 1px #8e8e8e solid;  
-  border-right: 1px #8e8e8e solid;
-  border-bottom: 1px #8e8e8e solid;
+  background-color: #fff;
+  width: 950px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 
@@ -214,6 +213,17 @@ input.jabberid {
 .headerimg {
   width: 250px;
   height: 38px;
+  background-image: url('images/ct_logo_both.png');
+}
+
+.headerimg a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.headerimg a:hover {
+  text-decoration: none;
 }
 
 #header h1 {
@@ -221,7 +231,7 @@ input.jabberid {
   margin-bottom: 16px;
   font-weight: normal;
   font-size: 1.2em;
-  color: #ff9933;
+  color: #8B0000;
   background-color: transparent;
 }
 
@@ -238,8 +248,8 @@ input.jabberid {
 }
 
 #header #member li {
-  margin-left: 20px;
-  list-style-image: url('../../public/images/li.png');
+  margin-left: 5px;
+  list-style-type: none;
   margin-top: 5px;
 }
 
@@ -253,7 +263,7 @@ input.jabberid {
   border-bottom: 1px solid #ccc;
   padding-bottom: 1px;
 }
-  
+
 #header #navlist {
   list-style-type: none;
   margin-top: 2.0em;
@@ -264,26 +274,21 @@ input.jabberid {
 }
 
 #header #navlist li a {
-  font-size: 1.0em;
+  font-size: 1.1em;
   line-height: 1.49em;
-
   padding: 2px 10px 2px 10px;
   margin-right: 4px;
-
-  background-color: #f3f3f3;  
   font-weight: bold;
-  border: 1px solid #ccc;
   text-decoration: none;
   color: #666;
 }
   
 #header #navlist li a:hover {
-  background-color: #FFFFE0;
+  border-bottom: 2px #000 solid;
 }
   
 #header #navlist  a#current {
-  border-bottom: 1px solid #fff;
-  background-color: #fff;
+  border-bottom: 2px #000 solid;
   color: #000;
 }
 
@@ -336,33 +341,31 @@ a.pheader:hover {
   margin-top: 1.0em;
   list-style-type: none;
   position: absolute;
-  width: 98%;
-  border-bottom: 1px #ccc solid;
+  width: 160px;
+  border: 1px #363636 solid;
+  background-color: #696969;
 }
 
 #rootmenu li {
-  font-weight: bold;
+  width: 100%;
   font-size: 0.85em;
   float: left;
   margin-right: 5px;
-  border-left: 1px #ccc solid;
-  border-top: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  background-color: #f3f3f3;
-  border-bottom: 2px #f3f3f3 solid;
+  margin-bottom: 2px;
+  background-color: #9C9C9C;
 }
 
 #rootmenu li a {
   display: block;
   height: 1%;
-  color: #000;
+  color: #fff;
   padding: 5px;
-  border-right: 1px solid #fff;
   text-decoration: none;
 }
 
 #rootmenu li a:hover {
-  background-color: #fff;
+  font-weight: bold;
+  background-color: #8B0000;
 }
 
 #rootmenu li:hover > .submenu, #rootmenu li:hover > .subsubmenu {
@@ -370,51 +373,54 @@ a.pheader:hover {
 }
 
 #rootmenu .current {
-  background-color: #fff;
-  border-bottom: 2px #ccc solid;
+  color: #fff;
+  background-color: #1C1C1C;
   background-repeat: no-repeat;
   background-position: center left;
 }
 
 #rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
   display: block;
-  color: #000;
+  color: #fff;
   text-decoration: none;
   font-size: 1.1em;
-  background-color: #f3f3f3;
   -moz-opacity: .95;
 }
 
 #rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {
-  background-color: #FFFFE0;
+  font-weight: bold;
+  background-color: #8B0000;
 }
 
 #rootmenu .submenu, #rootmenu .subsubmenu {
-  margin-left: -1px;
+  margin-left: 150px;
+  margin-top: -20px;
   width: 152px;
   position: absolute;
   display: none;
   list-style-type: none;
-  border-bottom: 1px #ccc solid;
+  border: 1px #363636 solid;
+  background-color: #696969;
 }
 
 #rootmenu .subsubmenu {
   font-size: 1.2em;
-  border-left: 5px #C1FFC1 solid;
   margin-left: 140px;
   margin-top: -2.5em;
   left: 10px;
 }
 
 #rootmenu .submenu li, #rootmenu .subsubmenu li {
-  background-color: transparent;
   font-weight: normal;
   font-size: 0.85em;
   float: none;
   width: 150px;
-  border-left: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  border-top: 1px #ccc solid;
+  background-color: #9C9C9C;
+}
+
+
+#rootmenu + #content {
+  margin-left: 170px;
 }
 
 
@@ -429,7 +435,7 @@ a.pheader:hover {
   font-family: sans-serif;
   font-size: 1.8em;
   font-weight: bold;
-  color: #363636;
+  color: #000;
   overflow: hidden;
 }
 
@@ -441,8 +447,8 @@ a.pheader:hover {
   margin-top: 15px;
   margin-bottom: 10px;
   font-size: 1.4em;
-  color: #8B795E;
-  background-color: #F0F8FF;
+  color: #8B3626;
+  background-color: #fff;
   padding: 5px 5px 5px 10px;
   border-bottom: 1px #708090 dotted;
 }
@@ -453,7 +459,7 @@ a.pheader:hover {
   margin-top: 10px;
   font-weight: normal;
   font-size: 1.42em;
-  color: #ff9933;
+  color: #8B5A00;
 }
 
 #content h4 {
@@ -462,7 +468,7 @@ a.pheader:hover {
   margin-bottom: 5px;
   font-weight: normal;
   font-size: 1.2em;
-  color: #8e8e8e;
+  color: #696969;
 }
 
 #content .required-input {
@@ -476,7 +482,7 @@ a.pheader:hover {
 }
 
 #content table caption {
-  background-color: #CDC1C5;
+  background-color: #8B8378;
   font-weight: bold;
   color: #fff;
   padding: 5px 10px 5px 10px;
@@ -484,14 +490,14 @@ a.pheader:hover {
 }
 
 #content thead tr th {
-  background-color: #E6E6FA;
+  background-color: #CDC0B0;
   font-weight: bold;
   padding: 5px;
   text-align: left;
 }
 
 #content .current-th {
-  background-color: #DCDCDC;
+  background-color: #EEDFCC;
 }
 
 #content th img {
@@ -501,7 +507,7 @@ a.pheader:hover {
 #content tfoot tr td {
   border-bottom: 1px #8e8e8e solid;
   padding: 5px;
-  background-color: #F8F8FF;
+  background-color: #E8E8E8;
 }
 
 #content td {
@@ -510,11 +516,11 @@ a.pheader:hover {
 }
 
 #content td a:link, td a:visited {
-  color: #436EEE;
+  color: #2F4F4F;
 }
 
 #content .current-td {
-  background-color: #E0EEE0;
+  background-color: #FFEFDB;
 }
 
 #content td a {
@@ -658,7 +664,7 @@ a.pheader:hover {
   border-top: 1px solid #ccc;
   border-bottom: 1px solid #ccc;
   background-color: #F8F8FF;
-  background-image: url('../../public/images/blockquote.png');
+  background-image: url('../../../public/images/blockquote.png');
   background-position: right top;
   background-repeat: no-repeat;
 }
@@ -717,7 +723,7 @@ a.pheader:hover {
 
 #content li {
   margin-left: 20px;
-  list-style-image: url('../../public/images/li.png');
+  list-style-image: url('images/li.png');
   margin-bottom: 5px;
 }
 
@@ -794,11 +800,11 @@ a.pheader:hover {
 
 #content .fstree .dir {
   font-style: italic; 
-  background: transparent url('../../public/images/icons/places/folder.png') center left no-repeat;
+  background: transparent url('../../../public/images/icons/places/folder.png') center left no-repeat;
 }
 
 #content .fstree .file {
-  background: transparent url('../../public/images/icons/places/file.png') center left no-repeat;
+  background: transparent url('../../../public/images/icons/places/file.png') center left no-repeat;
 }
 
 #content .fortune {
@@ -947,13 +953,13 @@ a.pheader:hover {
 }
 
 #content .toolbuttons .tbugs {
-  background-image: url('../../public/images/icons/apps/utilities-system-monitor.png');
+  background-image: url('../../../public/images/icons/apps/utilities-system-monitor.png');
   background-repeat: no-repeat;
   background-position: center left;
 }
 
 #content .toolbuttons .tforum {
-  background-image: url('../../public/images/icons/actions/mail-forward.png');
+  background-image: url('../../../public/images/icons/actions/mail-forward.png');
   background-repeat: no-repeat;
   background-position: center left;
 }
@@ -1103,10 +1109,10 @@ a.pheader:hover {
 /* FOOTER */
 #footer {
   margin-top: 10px;
-  border-top: 1px #8e8e8e solid;
   height: 4em;
-  background: url('../../public/images/logos/ct_cube.png') right bottom;
+  background: url('images/ct_cube.png') right bottom;
   background-repeat: no-repeat;
+  border-top: 3px #363636 solid;
 }
 
 #footer img {

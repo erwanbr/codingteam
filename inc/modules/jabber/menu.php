@@ -53,7 +53,7 @@ class JabberMenu {
               <li><a href="jabber/fortunes/add"><strong>'.i18n('Add a fortune').'</strong></a></li>
             </ul></li>
 
-            </ul><div style="margin-bottom: 3.0em;">&nbsp;</div>';
+            </ul>';
     }
 
     function getNotepadMenu()

@@ -129,6 +129,11 @@ Here a little explanations of the possibles values:
   errors->log_errors:      1 to log all errors in a file
   errors->log_level:       -1, 0, 1, 2 or 3
 
+  config->theme:           The template theme for your forge.
+                           There are 2 templates distributed with CodingTeam:
+                               * The default template:    `default`
+                               * Dark simple template:    `simple`
+
 Remarks:
  - You really should disable errors->show_debug in a production environement
    because some data in the dump can be very critical and a bad intent person

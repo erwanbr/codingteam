@@ -21,4 +21,7 @@
         <log_errors>0</log_errors>
         <log_level>1</log_level>
     </errors>
+    <config>
+        <theme>default</theme>
+    </config>
 </codingteam>

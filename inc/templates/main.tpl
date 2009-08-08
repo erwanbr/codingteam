@@ -5,7 +5,7 @@
     <title>{title} - CodingTeam</title>
     {htmlmeta}
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="{tpl:cssdir}default.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
     <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
@@ -14,7 +14,7 @@
     <div id="container">
 
     <div id="header">
-        <a href="index"><img src="{tpl:logosimages}ct_logo_both.png" alt="CodingTeam" class="headerimg" /></a>
+        <div class="headerimg"><a href="index">&nbsp;</a></div>
         <h1>{slogan}</h1>
 
         <div id="member">

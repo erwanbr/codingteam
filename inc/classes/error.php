@@ -189,7 +189,7 @@ class ErrorHandler
         // Globals
         $temp['tpl:lang'] = $this->lang;
         $temp['tpl:baseurl'] = CT_BASEURL;
-        $temp['tpl:cssdir'] = 'inc/templates/';
+        $temp['tpl:cssdir'] = 'inc/templates/'.CT_TEMPLATE_THEME.'/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
         $temp['erstat'] = $status;
 

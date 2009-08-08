@@ -115,8 +115,7 @@ class ProjectsMenu {
                                'class="current"><a href="projects/add"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" alt="add" />' :
                                '><a href="projects/add">' ).i18n('Add a project').'</a></li>';         
 
-        $this->pagemenu .= '</ul>
-        <div style="margin-bottom: 3.0em;">&nbsp;</div>';
+        $this->pagemenu .= '</ul>';
     }
 
     function getNotepadMenu()

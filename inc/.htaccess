@@ -1,4 +1,4 @@
-<Files *.css>
+<Files ~ "\.(css|png)$">
 Allow from all
 </Files>
 

@@ -22,6 +22,8 @@ RewriteRule ^users/briefcase/([0-9a-zA-Z_-]+)/(.*)$ public/upload/briefcase/$1/$
 
 RewriteCond %{REQUEST_URI} !^/public/(images|muclogs|upload|fortunes-vote.js|textview-(.*).js|timeline-hideshow.js).*?$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)\.css?$
+RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/([a-z-]+)\.css?$
+RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/images/(.*)?$
 RewriteCond %{REQUEST_URI} !^/robots.txt?$
 RewriteRule ^(.*)$ index.php [QSA,L]
 
