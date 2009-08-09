@@ -456,6 +456,7 @@ class Template {
     {
         // Test if URL contains _GET datas and delete them from the page array
         $_page_ = array();
+        $back = $this->page;
         foreach ($this->page as $arg)
         {
             if (mb_substr($arg, 0, 1) != '?')
@@ -494,7 +495,7 @@ class Template {
             // Set the name of the file stored in cache
             $file = CT_BASEDIR.'/public/cache/xhtml/'.
                     mb_substr($this->lang, 0, 2).str_replace('/', '-',
-                    getURLbyTags($this->page));
+                    getURLbyTags($back));
 
             // If the page is already stored in the cache
             if (is_file($file))
