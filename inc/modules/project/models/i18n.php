@@ -307,6 +307,19 @@ class I18n {
         else
             return FALSE;
     }
+
+
+    /**
+     * Clean
+     *
+     * Clean the database.
+     * @param $projectid
+     *   The project's identifier.
+     */
+    public function clean($projectid)
+    {
+        $this->ct_db->delete('projects_i18n', array('projectid' => $projectid));
+    }
 }
 
 

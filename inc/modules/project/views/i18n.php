@@ -161,8 +161,11 @@ class View {
                     echo $po;
                     exit();
                 }
-
-
+                elseif (isset($_POST['type']) && ($_POST['type'] == 'clear-db'))
+                {
+                    // Fuck yeah.
+                    $this->project_i18n->clean($this->id);
+                }
             }
 
             if (isset($_POST['translation_id']))

@@ -61,9 +61,10 @@
 
 <p>&nbsp;</p>
 <h3><?=i18n('Maintenance');?></h3>
+<p><?=i18n('You should not do that everyday.');?></p>
 <form action="<?=getURLbyTags($this->page);?>" method="post" />
   <p>
     <input type="hidden" name="type" value="clear-db" />
-    <input class="submit" type="submit" value="<?=i18n('Clear database');?>" />
+    <input class="submit" type="submit" value="<?=i18n('Clear database');?>" onclick="javascript: return confirm('<?=i18n('Do you really want to delete all the strings and the translated texts ?');?>');" />
   </p>
 </form>
