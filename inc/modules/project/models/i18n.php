@@ -95,7 +95,7 @@ class I18n {
                                                  'baselang'      => $lang,
                                                  'references'    => $refs,
                                                  'text'          => $msgid,
-                                                 'is_translated' => FALSE,
+                                                 'is_translated' => '',
                                                  'is_active'     => TRUE));
 
                 array_push($goodids, $id);
@@ -165,6 +165,12 @@ class I18n {
                             'proposals'    => 0,
                             'netproposals' => 0);
 
+        if (isset($addwhere['is_translated']))
+            if ($addwhere['is_translated'])
+                $addwhere['is_translated'] = array($lang, 'LIKE');
+            elseif (!$addwhere['is_translated'])
+                $addwhere['is_translated'] = array($lang, 'NOT LIKE');
+
         $where = array('projectid' => $projectid);
         foreach ($addwhere as $key => $value)
             $where[$key] = $value;
@@ -208,6 +214,12 @@ class I18n {
     public function getStrings($projectid, $lang, $addwhere=array(), $sql='')
     {
         $result = array();
+
+        if (isset($addwhere['is_translated']))
+            if ($addwhere['is_translated'])
+                $addwhere['is_translated'] = array($lang, 'LIKE');
+            elseif (!$addwhere['is_translated'])
+                $addwhere['is_translated'] = array($lang, 'NOT LIKE');
 
         $where = array('projectid' => $projectid);
         foreach ($addwhere as $key => $value)
@@ -258,11 +270,17 @@ class I18n {
                                            'lang'     => $array['lang'],
                                            'datetime' => $array['date']));
 
-            if (!$istxt[0]['is_translated'])
+            $translated = $istxt[0]['is_translated'];
+            $etrans = explode('-', $translated);
+            if (!in_array($array['lang'], $etrans))
+            {
+                $ntrans = $translated.$array['lang'].'-';
+
                 $this->ct_db->update('projects_i18n',
-                                     array('is_translated' => TRUE),
+                                     array('is_translated' => $ntrans),
                                      array('projectid'  => $projectid,
                                            'id'         => $text_id));
+            }
         }
 
         return $return;

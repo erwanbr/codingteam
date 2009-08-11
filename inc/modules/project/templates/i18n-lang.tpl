@@ -3,7 +3,7 @@
 <h2 style="margin-bottom: 0;"><?=$langname;?></h2>
 
 <form action="<?=getURLbyTags($this->page);?>/" method="get" />
-  <p style="float: right;font-size: 0.8em;margin-top: 0;padding-top: 0;">
+  <p style="float: right;font-size: 0.8em;margin-top: 0;padding-top: 0;padding-bottom: 20px;">
     <select name="filter">
       <option value="all" <?=(($filter == 'all') ? 'selected="selected"' : '');?>><?=i18n('All');?></option>
       <option value="translated" <?=(($filter == 'translated') ? 'selected="selected"' : '');?>><?=i18n('Only translated strings');?></option>

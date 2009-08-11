@@ -126,11 +126,6 @@ class View {
                     if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
                         exit('Error: Unidentified error occurred.');
 
-                    $type_file = $_FILES['file_upload']['type'];
-
-                    if(!strstr($type_file, $type))
-                        $this->form_error = i18n('Filetype not acceptable.');
-
                     $filename = strtolower($_FILES['file_upload']['name']);
 
                     if (!is_dir($content_dir))
@@ -146,6 +141,9 @@ class View {
                 }
                 elseif (isset($_POST['type']) && ($_POST['type'] == 'export-po'))
                 {
+                    if (!isset($_POST['lang']))
+                        $this->error->displayError(i18n('You have to select a language to export.'), 0);
+
                     $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
                     if (!array_key_exists($lang, $this->i18n))
                         exit('Error.');
@@ -155,10 +153,11 @@ class View {
 
                     $phpstruct = $this->project_i18n->export($this->id, $lang);
                     $po = Gettext::export($phpstruct, $lang, $this->name);
+                    $name = $this->dbname.'-'.$lang.'.po';
 
                     Header('Content-Type: application/force-download');
                     Header('Content-Type: text/plain');
-                    Header('Content-Disposition: attachment; filename="po"');
+                    Header('Content-Disposition: attachment; filename="'.$name.'"');
                     echo $po;
                     exit();
                 }

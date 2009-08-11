@@ -126,10 +126,10 @@ class Database
                         $sql .= $pre.$o.$key.$o.' = ?';
                         array_push($paramArray, $value);
                     }
-                    elseif ($value[1] == 'LIKE')
+                    elseif ($value[1] == 'LIKE' || $value[1] == 'NOT LIKE')
                     {
                         // key LIKE %value%
-                        $sql .= $pre.$o.$key.$o.' LIKE ?';
+                        $sql .= $pre.$o.$key.$o.' '.$value[1].' ?';
                         array_push($paramArray, '%'.$value[0].'%');
                     }
                     elseif ($value[1] == 'FIELD')
