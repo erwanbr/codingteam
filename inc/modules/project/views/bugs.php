@@ -458,9 +458,16 @@ class View {
 
                         if ($this->project_bugs->getAssignedid() != $new_assignto)
                         {
-                            $this->project_bugs->setAssignedid($new_assignto);
-                            array_push($edited_values, array('assignedid' => $new_assignto));
-                            $nb_edit ++;
+                            if ($new_assignto != 'No Assign')
+                            {
+                                $this->project_bugs->setAssignedid($new_assignto);
+                                array_push($edited_values, array('assignedid' => $new_assignto));
+                                $nb_edit ++;
+                            }
+                            else
+                            {
+                                $this->project_bugs->setAssignedid(0);                            
+                            }
                         }
                         else
                             array_push($edited_values, array('assignedid' => 0));
@@ -917,6 +924,9 @@ class View {
                     $arr = $this->project_admins->getAdmins($this->id, 'project');
                     $arr[count($arr)] = array('projectid' => $this->id,
                                               'userid'    => $this->project->getUserid());
+
+                    array_push($construct['_admins'], array('No Assign', i18n("Don't assign yet")));
+
                     foreach ($arr as $key)
                     {
                         $user = getUser($key['userid'], $this->ct_db);
