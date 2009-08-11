@@ -424,11 +424,6 @@ class View {
                                  'nprops' => count($arprops),
                                  'props'  => $arprops));
             }
-
-
-
-
-
         }
 
         return $construct;

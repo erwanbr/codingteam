@@ -222,7 +222,7 @@ class View {
                         $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
 
                     $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
-                    $type = '<a href="/project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>';
+                    $type = '<a href="project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>';
                     $text = htmlspecialchars($item['text']);
 
                     array_push($items[1],

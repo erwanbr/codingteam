@@ -32,4 +32,5 @@ php_flag magic_quotes_gpc Off
 php_flag magic_quotes_runtime Off
 php_flag magic_quotes_sybase Off
 php_flag session.use_trans_sid Off
+php_flag short_open_tag On
 php_value docref_root http://www.php.net/
