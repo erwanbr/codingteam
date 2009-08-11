@@ -323,7 +323,11 @@ class View {
                 if ($this->action == 'add')
                 {
                     $projectneedvalidate = $this->config->get('projects', 'need-validate');
-                
+
+                    if ($this->ct_session->isLogged())
+                        if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
+                            $projectneedvalidate = FALSE;
+
                     if ($projectneedvalidate)
                     {
                         $this->form_info = i18n('Your project have been added '.
