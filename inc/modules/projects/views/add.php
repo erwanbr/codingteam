@@ -183,33 +183,45 @@ class View {
             if (!array_key_exists($this->form_category, $this->datas_category) && !empty($this->form_license))
                 exit('Error.');
 
-            $this->form_i18n = $this->ct_db->cleanentry($_POST['translations'], TRUE);
-            if (!empty($this->form_i18n))
-            {
-                $translations = '';
-                foreach ($this->form_i18n as $key => $value)
-                    if (!array_key_exists($value, $this->datas_i18n))
-                        exit('Error.');
-                    else
-                        $translations .= $value.' '; 
-            }
-            else
+            if (!isset($_POST['translations']))
                 $this->form_error = i18n('You should choose the available '.
                                          'translations for your project.');
-
-            $this->form_code = $this->ct_db->cleanentry($_POST['language'], TRUE);
-            if (!empty($this->form_code))
-            {
-                $languages = '';
-                foreach ($this->form_code as $key => $value)
-                    if (!array_key_exists($value, $this->datas_language))
-                        exit('Error.');
-                    else
-                        $languages .= $value.' '; 
-            }
             else
+            {
+                $this->form_i18n = $this->ct_db->cleanentry($_POST['translations'], TRUE);
+                if (!empty($this->form_i18n))
+                {
+                    $translations = '';
+                    foreach ($this->form_i18n as $key => $value)
+                        if (!array_key_exists($value, $this->datas_i18n))
+                            exit('Error.');
+                        else
+                            $translations .= $value.' '; 
+                }
+                else
+                    $this->form_error = i18n('You should choose the available '.
+                                             'translations for your project.');
+            }
+
+            if (!isset($_POST['translations']))
                 $this->form_error = i18n('You should choose the available '.
-                                         'languages for your project.');
+                                         'translations for your project.');
+            else
+            {
+                $this->form_code = $this->ct_db->cleanentry($_POST['language'], TRUE);
+                if (!empty($this->form_code))
+                {
+                    $languages = '';
+                    foreach ($this->form_code as $key => $value)
+                        if (!array_key_exists($value, $this->datas_language))
+                            exit('Error.');
+                        else
+                            $languages .= $value.' '; 
+                }
+                else
+                    $this->form_error = i18n('You should choose the available '.
+                                             'languages for your project.');
+            }
 
             if (isset($_POST['is_private']))
                 $this->form_private = TRUE;
@@ -444,7 +456,7 @@ class View {
         $construct['categories'] = $this->datas_category;
         if (!empty($this->form_category))
             $construct['form_c'] = $this->form_category;
-        if (!empty($this->project_category))
+        elseif (!empty($this->project_category))
             $construct['form_c'] = $this->project_category;
         else
             $construct['form_c'] = '';
@@ -452,7 +464,7 @@ class View {
         $construct['licenses'] = $this->datas_license;
         if (!empty($this->form_license))
             $construct['form_lic'] = $this->form_license;
-        if (!empty($this->project_license))
+        elseif (!empty($this->project_license))
             $construct['form_lic'] = $this->project_license;
         else
             $construct['form_lic'] = '';
