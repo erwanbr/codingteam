@@ -16,40 +16,40 @@
   <thead>
     <tr>
       <th style="width: 5%;" <?=(($orderby == 'id') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/id:asc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/id:asc">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/id:desc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/id:desc">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('ID');?>
       </th>
 
       <th <?=(($orderby == 'name') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/name:asc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/name:asc">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/name:desc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/name:desc">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Name');?>
       </th>
 
       <th style="width: 10%;" <?=(($orderby == 'priority') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/priority:asc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/priority:asc">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/priority:desc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/priority:desc">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Priority');?>
       </th>
 
       <th style="width: 10%;" <?=(($orderby == 'status') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/status:asc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/status:asc">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/status:desc">
+        <a href="project/<?=$_dbname;?>/bugs/<?=$what;?>/<?=$_version;?><?=(($showclosed) ? '/forceclosed' : '');?>/status:desc">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Status');?>
