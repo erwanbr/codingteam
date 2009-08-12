@@ -132,7 +132,8 @@
                 <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
               <? endforeach; ?>
             </select>
-
+            &nbsp;&nbsp;&nbsp;
+            <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
             &nbsp;&nbsp;&nbsp;
             <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
             <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"

@@ -1356,7 +1356,7 @@ class View {
 
             $construct['versions'] = array();
             $classed = $versions;
-            arsort($classed);
+            usort($classed, 'invertedvsort');
             foreach ($classed as $version)
             {
                 $has_bugs = $this->project_bugs->getBugsByVersion($this->id, $version['version']);

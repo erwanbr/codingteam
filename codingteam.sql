@@ -343,6 +343,7 @@ CREATE TABLE IF NOT EXISTS `projects_versions` (
   `projectid` int(11) NOT NULL,
   `version` varchar(15) COLLATE utf8_bin NOT NULL,
   `status` enum('planned','development','testing','alpha','beta','stable','abandonned') COLLATE utf8_bin NOT NULL,
+  `posid` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `version` (`projectid`,`version`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;

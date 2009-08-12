@@ -302,12 +302,19 @@ class View {
                     if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
                         exit('Error.');
 
+                    $posid = 0;
+                    if (isset($_POST['posid']))
+                        if (!empty($_POST['posid']) && !is_numeric($_POST['posid']))
+                            $this->form_error = i18n('A position identifier should be an integer.');
+                        else
+                            $posid = (int)$_POST['posid'];
+
                     if (!$this->form_error && $this->project_versions->versionExist($this->id, $version))
                     {
                         if (isset($_POST['delete']))
                             $this->project_versions->deleteVersion($this->id, $version);
                         else
-                            $this->project_versions->editVersion($this->id, $version, $status);
+                            $this->project_versions->editVersion($this->id, $version, $status, $posid);
                     }
                 }
                 elseif (isset($_POST['version']) && isset($_POST['status']))

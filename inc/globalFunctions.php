@@ -712,6 +712,20 @@ function cryptmail($mail)
 
 
 /**
+ * InversedVSort
+ *
+ * Inversed versions sorting.
+ */
+function invertedvsort($a, $b)
+{
+    if ($a['posid'] == $b['posid'])
+        return 0;
+
+    return ($a['posid'] > $b['posid']) ? -1 : 1;
+}
+
+
+/**
  * HTMLSourceView
  *
  * Show a beautiful syntax-highlighted source code in a semantic way and valid

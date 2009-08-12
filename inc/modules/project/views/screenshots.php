@@ -191,7 +191,10 @@ class View {
         {
             $construct['has_versions'] = TRUE;
 
-            foreach ($versions as $version)
+            $classed = $versions;
+            usort($classed, 'invertedvsort');
+
+            foreach ($classed as $version)
             {
                 $screenshots = $this->project_screenshots->getScreenshotsByVersion($this->id, $version['version']);
 

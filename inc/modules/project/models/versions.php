@@ -35,9 +35,9 @@ class Versions {
         return $this->ct_db->delete('projects_versions', array('projectid' => $projectid, 'version' => $version));
     }
 
-    function editVersion($projectid, $version, $status)
+    function editVersion($projectid, $version, $status, $posid=0)
     {
-        return $this->ct_db->update('projects_versions', array('status' => $status), array('projectid' => $projectid, 'version' => $version));
+        return $this->ct_db->update('projects_versions', array('status' => $status, 'posid' => $posid), array('projectid' => $projectid, 'version' => $version));
     }
 
     function versionExist($projectid, $version)
@@ -57,17 +57,46 @@ class Versions {
         else
             $array = array('projectid' => $projectid);
 
-        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY ABS(version) DESC, version DESC LIMIT 1');
+        $return = $this->ct_db->select('projects_versions', $array, '*', 'ORDER BY ABS(version) DESC, version DESC');
 
         if (count($return) == 0)
             return FALSE;
         else
-            return $return;
+        {
+            if (!function_exists('versionssort'))
+            {
+                function versionssort($a, $b)
+                {
+                    if ($a['posid'] == $b['posid'])
+                        return 0;
+
+                    return ($a['posid'] < $b['posid']) ? -1 : 1;
+                }
+            }
+            usort($return, 'versionssort');
+
+            $id = count($return) - 1;
+            return array($return[$id]);
+        }
     }
 
     function getVersions($projectid)
     {
-        return $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY ABS(version) ASC, version ASC');
+        $versions = $this->ct_db->select('projects_versions', array('projectid' => $projectid), '*', 'ORDER BY ABS(version) ASC, version ASC');
+
+        if (!function_exists('versionssort'))
+        {
+            function versionssort($a, $b)
+            {
+                if ($a['posid'] == $b['posid'])
+                    return 0;
+
+                return ($a['posid'] < $b['posid']) ? -1 : 1;
+            }
+        }
+        usort($versions, 'versionssort');
+
+        return $versions;
     }
 }
 ?>

@@ -526,7 +526,7 @@ class View {
                             'abandonned'  => 'EEE8AA');
 
             $classed = $versions;
-            arsort($classed);
+            usort($classed, 'invertedvsort');
             foreach ($classed as $ver)
             {
                 $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);

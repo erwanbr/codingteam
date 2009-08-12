@@ -106,7 +106,8 @@ class View {
         </table>';
 
         $classed = $versions;
-        arsort($classed);
+        usort($classed, 'invertedvsort');
+
         foreach ($classed as $_version)
         {
             $downloads = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
