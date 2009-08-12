@@ -7,6 +7,7 @@
 <? endif; ?>
 
 <h3><?=i18n('Import a gettext translation model (.pot)');?></h3>
+<p><?=i18n('Import the strings you want to translate. If you import a new .pot, texts will be updated.');?></p>
 <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
   <p>
     <input type="hidden" name="type" value="import-pot" />
@@ -26,6 +27,7 @@
 
 <p>&nbsp;</p>
 <h3><?=i18n('Import a gettext translation file (.po)');?></h3>
+<p><?=i18n('Import a language translation file if exists.');?></p>
 <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
   <p>
     <input type="hidden" name="type" value="import-po" />

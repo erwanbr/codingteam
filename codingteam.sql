@@ -276,7 +276,7 @@ CREATE TABLE IF NOT EXISTS `projects_i18n` (
   `is_translated` tinytext collate utf8_bin NOT NULL,
   `is_active` tinyint(1) NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
 -- projects_i18n_proposals
@@ -291,7 +291,7 @@ CREATE TABLE IF NOT EXISTS `projects_i18n_proposals` (
   `lang` varchar(5) collate utf8_bin NOT NULL,
   `datetime` datetime NOT NULL,
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
 -- projects_jabber
