@@ -529,7 +529,7 @@ a.pheader:hover {
 
 #content div.errdebug {
   position: absolute;
-  width: 65%;
+  width: 45%;
 }
 
 #content div.errdebug div.code div.src {
@@ -1096,6 +1096,14 @@ a.pheader:hover {
   height: 1.0em;
   border-bottom: 1px #8e8e8e solid;
   border-top: 1px #8e8e8e solid;
+}
+
+#content .translationprogressbar a {
+  display: block;
+}
+
+#content .translationprogressbar a:hover {
+  text-decoration: none;
 }
 
 #content li.translationlang {

@@ -1108,6 +1108,14 @@ a.pheader:hover {
   border-top: 1px #8e8e8e solid;
 }
 
+#content .translationprogressbar a {
+  display: block;
+}
+
+#content .translationprogressbar a:hover {
+  text-decoration: none;
+}
+
 #content li.translationlang {
   background-color: #f4f4f4;
   -moz-border-radius: 5px;

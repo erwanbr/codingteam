@@ -78,7 +78,7 @@ class I18n {
                                              array('projectid'  => $projectid,
                                                    'text'       => $msgid));
                 }
-                elseif ($type == 'po')
+                elseif ($type == 'po' && !empty($msgstr))
                 {
                     self::pushProposal($projectid, $istxt[0]['id'],
                                         array('author' => $_SESSION['id'],

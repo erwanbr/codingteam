@@ -15,7 +15,7 @@
 </form>
 
 <? foreach ($strings as $string): ?>
-  <div class="translate">
+  <div class="translate" id="msgid-<?=$string['id'];?>">
 
     <span class="string"><?=$string['string'];?></span>
 
@@ -29,17 +29,20 @@
       </div>
     <? endforeach; ?>
 
-    <form action="<?=getURLbyTags($this->page);?>" method="post" />
-      <p>
-        <input type="hidden" name="translation_id" value="<?=$string['id'];?>" />
-        <label><input type="radio" name="what" value="translation" <?=(($string['nprops'] == 0) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Translation');?></label>
-        <label><input type="radio" name="what" value="correction" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : 'checked="checked"');?> />&nbsp;<?=i18n('Correction');?></label>
-        <label><input type="radio" name="what" value="reformulation" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : '');?> />&nbsp;<?=i18n('Reformulation');?></label><br />
-        <input type="text" name="prop" value="" /><br />
+    <? if ($is_logged): ?>
+      <form action="<?=getURLbyTags($this->page);?>" method="post" />
+        <p>
+          <input type="hidden" name="translation_id" value="<?=$string['id'];?>" />
+          <input type="hidden" name="lang_page" value="<?=$pagination['current'];?>" />
+          <label><input type="radio" name="what" value="translation" <?=(($string['nprops'] == 0) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Translation');?></label>
+          <label><input type="radio" name="what" value="correction" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : 'checked="checked"');?> />&nbsp;<?=i18n('Correction');?></label>
+          <label><input type="radio" name="what" value="reformulation" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : '');?> />&nbsp;<?=i18n('Reformulation');?></label><br />
+          <input type="text" name="prop" value="" /><br />
 
-        <input class="submit" type="submit" value="<?=i18n('Translate this text');?>" />
-      </p>
-    </form>
+          <input class="submit" type="submit" value="<?=i18n('Translate this text');?>" />
+        </p>
+      </form>
+    <? endif; ?>
 
   </div>
 <? endforeach; ?>

@@ -138,6 +138,7 @@ class View {
                     $this->project_i18n->import($this->id, $pot, $lang, $type);
 
                     unlink($content_dir.$filename);
+                    deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
                 }
                 elseif (isset($_POST['type']) && ($_POST['type'] == 'export-po'))
                 {
@@ -165,6 +166,7 @@ class View {
                 {
                     // Fuck yeah.
                     $this->project_i18n->clean($this->id);
+                    deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
                 }
             }
 
@@ -195,6 +197,15 @@ class View {
                                            'date'   => date('Y-m-d H:i:s'),
                                            'author' => $_SESSION['id'],
                                            'lang'   => $lang));
+
+                $p = '';
+                if (isset($_POST['lang_page']))
+                    if (is_numeric($_POST['lang_page']))
+                        if ($_POST['lang_page'] != 0)
+                            $p = '/'.((int)$_POST['lang_page'] + 1);
+
+                deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/fr', TRUE);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/i18n/lang/'.$lang.$p.'#msgid-'.$tid);
             }
         }
     }
@@ -285,6 +296,10 @@ class View {
         {
             $construct['__tpl__'] = 'i18n-lang.tpl';
 
+            $construct['is_logged'] = FALSE;
+            if ($this->ct_session->isLogged())
+                $construct['is_logged'] = TRUE;
+
             if (isset($this->page[5]))
             {
                 $lang = $this->page[5];
@@ -303,7 +318,7 @@ class View {
 
             $construct['langname'] = $this->i18n[$lang];
 
-            if (isset($this->page[6]))
+            if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $page = ($this->page[6] - 1);
             else
                 $page = FALSE;
@@ -328,11 +343,20 @@ class View {
                 $construct['filter'] = 'all';
 
             if (!isset($_GET['filter']) || $_GET['filter'] == 'all')
+            {
+                $f = '';
                 $where = array('is_active' => TRUE);
+            }
             elseif ($_GET['filter'] == 'translated')
+            {
+                $f = '/?filter=translated';
                 $where = array('is_translated' => TRUE, 'is_active' => TRUE);
+            }
             elseif ($_GET['filter'] == 'untranslated')
+            {
+                $f = '/?filter=untranslated';
                 $where = array('is_translated' => FALSE, 'is_active' => TRUE);
+            }
 
             $strings = $this->project_i18n->getStrings($this->id, $lang,
                        $where, 'ORDER BY id ASC LIMIT '.$start.','.$max);
@@ -351,7 +375,7 @@ class View {
                         $construct['pagination']['links'] .= '&nbsp;<a href="project/'.$this->dbname.'/i18n/lang/'.$this->page[5];
                         if ($i != 0)
                             $construct['pagination']['links'] .= '/'.($i + 1);
-                        $construct['pagination']['links'] .= '">'.($i + 1).'</a>';
+                        $construct['pagination']['links'] .= $f.'">'.($i + 1).'</a>';
                     }
                     else
                     {
@@ -376,6 +400,8 @@ class View {
                                                      array('start' => $write,
                                                            'max'   => $total,
                                                            'total' => $nb_strings));
+
+            $construct['pagination']['current'] = $page;
 
             $h = array('translation'   => i18n('Translation'),
                        'reformulation' => i18n('Reformulation'),

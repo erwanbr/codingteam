@@ -24,8 +24,10 @@
       <strong><?=$lang[1];?></strong></a>
 
     <div style="float: left;">
-      <div class="translationprogressbar progressbar_left" style="background-color: #C1FFC1;width: <?=$lang[2];?>px;">&nbsp;</div>
-      <div class="translationprogressbar progressbar_right" style="background-color: #FFDAB9;width: <?=$lang[3];?>px;">&nbsp;</div>
+      <div class="translationprogressbar progressbar_left" style="background-color: #C1FFC1;width: <?=$lang[2];?>px;">
+        <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=translated">&nbsp;</a></div>
+      <div class="translationprogressbar progressbar_right" style="background-color: #FFDAB9;width: <?=$lang[3];?>px;">
+        <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=untranslated">&nbsp;</a></div>
       <br /><?=$lang[5];?>
     </div>
 
