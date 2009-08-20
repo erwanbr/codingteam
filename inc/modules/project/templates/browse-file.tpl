@@ -14,6 +14,10 @@
   </ul>
 </div>
 
+<div class="toolbuttons">
+  <a href="project/<?=$dbname;?>/browse/download<?=$value;?><?=$linkr;?>" class="tdown"><?=i18n('Download this file');?></a>
+</div>
+
 <table style="width: 60%;margin-left: 20px;margin-bottom: 15px;" class="border_left border_right border_top border_bottom">
   <thead>
     <tr>

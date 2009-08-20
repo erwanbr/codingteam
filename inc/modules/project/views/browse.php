@@ -116,6 +116,30 @@ class View {
                 $this->tags = $tags;
             }
         }
+        elseif (isset($this->page[4]) && $this->page[4] == 'download')
+        {
+            $this->mode = 'download';
+
+            if (isset($_GET['rev']))
+                $this->rev = (int)$_GET['rev'];
+            else
+                $this->rev = FALSE;
+
+            if (!isset($this->page[5]))
+            {
+                $this->path = '/';
+                $this->tags = array();
+            }
+            else
+            {
+                $tags = $this->page;
+                for($i=0; $i<5; $i++)
+                    array_shift($tags);
+
+                $this->path = '/'.getURLbyTags($tags);
+                $this->tags = $tags;
+            }
+        }
         elseif (!isset($this->page[4]) && !isset($_GET['rev']))
         {
             // Root, no rev specified
@@ -357,6 +381,32 @@ class View {
                     }
                 }
             }
+        }
+        /* Browse - Download
+         * Download a file.
+         */
+        elseif ($this->mode == 'download')
+        {
+            $infos = $svn->getInfos($this->path, $this->rev);
+            if (count($infos) == 0)
+                $this->error->displayError(i18n('There is nothing here.'), 0);
+
+            $attr = $infos->entry->attributes();
+            $type = $attr['kind'];
+
+            if ($type == 'file')
+            {
+                $name_e = explode('/', $this->path);
+                $name = $name_e[count($name_e) - 1];
+
+                Header('Content-Type: application/force-download');
+                Header('Content-Disposition: attachment; filename="'.urldecode($name).'"');
+
+                echo $svn->getFile($this->path, $this->rev);
+                exit();
+            }
+
+            exit('Error.');
         }
         /* Browse - Log
          * List the history of all commits on a path.

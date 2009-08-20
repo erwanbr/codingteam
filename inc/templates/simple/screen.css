@@ -964,6 +964,12 @@ a.pheader:hover {
   background-position: center left;
 }
 
+#content .toolbuttons .tdown {
+  background-image: url('../../../public/images/icons/actions/document-save.png');
+  background-repeat: no-repeat;
+  background-position: center left;
+}
+
 #content table.bugs-attachements {
   width: 100%;
 }
