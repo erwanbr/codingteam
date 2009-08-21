@@ -151,6 +151,9 @@ class Textview {
                 $link = array($_SERVER['REQUEST_URI'], 'c'.$hash);
                 $code = HTMLSourceView($cleantxt, $lang, FALSE, $link, TRUE);
 
+                // Disable smiley in source code
+                $code = str_replace(':', '&#58;', $code);
+
                 return $code;
             }
         }
@@ -200,24 +203,6 @@ class Textview {
         $txt = str_replace(" :'(", '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-11.png" alt=":\'(" />', $txt);
         $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
         $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
-
-        // Automatic link detection
-        if (!function_exists('link_parse'))
-        {
-            function link_parse($arg)
-            {
-                if ($arg[0][0] == '"' || $arg[0][0] == '>' || strstr($arg[1], '</a>'))
-                    return $arg[0];
-                else
-                {
-                    $pre = mb_substr($arg[0], 0, 1);
-                    $link = mb_substr($arg[0], 1);
-                    return $pre.'<a href="'.$link.'">'.$link.'</a>';
-                }
-            }
-        }
-        $txt = preg_replace_callback('#[^.]htt(p|ps)://([.a-zA-Z0-9_/-?]+)#s',
-                                     'link_parse', $txt);
 
         //Special rules if the text is a page from a wiki
         if ($is_wiki)
