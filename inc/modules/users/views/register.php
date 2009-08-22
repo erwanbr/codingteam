@@ -184,7 +184,11 @@ class View {
             }
             else
                 $this->form_nickname = $this->user->getNickname();
-        
+
+            // Website URL
+            if (!preg_match('/^(https?:\/\/).*$/', $this->form_website))
+                $this->form_error = i18n('Website address should start with http:// or https://.');
+
             // Avatars
             if (!in_array($_POST['avatar'], array('jabber', 'upload',
                                                   'no', 'nochange')))
