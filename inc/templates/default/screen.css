@@ -769,12 +769,37 @@ a.pheader:hover {
 #content .timeline li {
   margin-bottom: 10px;
   padding: 5px;
+  margin-left: 25px;
 }
 
 #content .timeline li:hover {
   background-color: #f3f3f3;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
+}
+
+#content .timeline li.t-download {
+  list-style-image: url('../../../public/images/icons/actions/go-bottom.png');
+}
+
+#content .timeline li.t-bugs, #content .timeline li.t-bugs-updates {
+  list-style-image: url('../../../public/images/icons/categories/preferences-system.png');
+}
+
+#content .timeline li.t-news {
+  list-style-image: url('../../../public/images/icons/stock/generic/stock_news.png');
+}
+
+#content .timeline li.t-doc {
+  list-style-image: url('../../../public/images/icons/apps/accessories-dictionary.png');
+}
+
+#content .timeline li.t-browse {
+  list-style-image: url('../../../public/images/icons/places/folder-remote.png');
+}
+
+#content .timeline li.t-forum, #content .timeline li.t-forum-answers {
+  list-style-image: url('../../../public/images/icons/actions/mail-reply-all.png');
 }
 
 #content .fstree ul {

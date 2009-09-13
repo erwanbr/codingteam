@@ -35,7 +35,7 @@
   <h2><?=$output[0];?></h2>
   <ul class="timeline">
     <? foreach ($output[1] as $item): ?>
-      <li>
+      <li class="t-<?=$item['_type'];?>">
         <em><?=$item['time'];?></em>
         <?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => $item['title'], 'nick' => $item['nick'], 'type' => $item['type']));?>
         <br /><span style="font-style: italic;" class="text_normal"><?=$item['text'];?></span>

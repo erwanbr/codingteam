@@ -230,6 +230,7 @@ class View {
                                      'time'  => $item['time'],
                                      'title' => $title,
                                      'type'  => $type,
+                                     '_type' => $item['type'],
                                      'text'  => $text));
                 }
             }
