@@ -255,6 +255,10 @@
     </tr>
     <tr>
       <td style="padding-left: 5px;width: 100%;vertical-align: top;">
+        <? if (is_string($form_error)): ?>
+          <div class="box error"><?=$form_error;?></div>
+        <? endif; ?>
+
         <form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
           <p>
             <input type="hidden" name="answer" value="TRUE" />

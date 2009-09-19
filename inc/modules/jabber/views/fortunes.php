@@ -168,6 +168,14 @@ class View {
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
 
+                // Filter
+                if (spamfilter($text))
+                    $this->form_error = i18n('<strong>Post refused!</strong>'.
+                                        ' You are an anonymous user. If you '.
+                                        'want to post content without any '.
+                                        'restrictions, please register and '.
+                                        'login.');
+
                 $registered_id = '';
             }
 

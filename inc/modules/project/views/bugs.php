@@ -564,10 +564,19 @@ class View {
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
 
+                // Filter
+                if (spamfilter($this->form_text))
+                    $this->form_error = i18n('<strong>Post refused!</strong>'.
+                                        ' You are an anonymous user. If you '.
+                                        'want to post content without any '.
+                                        'restrictions, please register and '.
+                                        'login.');
+
                 $registered_id = '';
             }
 
-            if (!empty($this->form_title) && !empty($this->form_text))
+            if (!empty($this->form_title) && !empty($this->form_text) &&
+                !$this->form_error)
             {
                 $lastid = $this->project_bugs->addAnswer(
                             array('bugid'             => $this->bugid,
@@ -658,6 +667,14 @@ class View {
                     exit('Error.');
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
+
+                // Filter
+                if (spamfilter($this->form_text))
+                    $this->form_error = i18n('<strong>Post refused!</strong>'.
+                                        ' You are an anonymous user. If you '.
+                                        'want to post content without any '.
+                                        'restrictions, please register and '.
+                                        'login.');
 
                 $registered_id = '';
             }
@@ -959,6 +976,8 @@ class View {
             }
 
             // Add a comment
+            $construct['form_error'] = $this->form_error;
+
             if (!empty($this->form_title))
                 $construct['form_title'] = htmlspecialchars($this->form_title);
             else

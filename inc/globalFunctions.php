@@ -726,6 +726,49 @@ function invertedvsort($a, $b)
 
 
 /**
+ * SpamFilter
+ *
+ * Filter a message and define if it would be a SPAM or not. This function
+ * have to be used only for contents published by anonymous users.
+ *
+ * @param $userinput
+ *   The input text.
+ * @return
+ *   TRUE if this message would be a SPAM.
+ */
+function spamfilter($userinput)
+{
+    $text = strtolower($userinput);
+    $score = 0;
+
+    // One 'http://' equals one point
+    $score += substr_count($text, 'http://');
+
+    // One 'www.' equals one half point
+    $score += substr_count($text, 'www.') / 2;
+
+    // One word in this list equals two points
+    $list = array('viagra', 'cialis', 'meds', 'cheaper', 'lottery', 'penis',
+                  'enlarg', 'poker', 'insurance', 'ringtone', 'blackjack',
+                  'casino', 'earn', 'weight', 'winner', 'free!', 'dollars',
+                  '20%', '50%', '70%', '80%', '99%', 'cash', 'credit',
+                  'satisfaction', 'fee', 'pharmacy', 'marketing', 'offer',
+                  'promotion', 'bid', '$', '€', '£', 'porn', 'pr0n', 'video',
+                  'russia', 'girl', 'customer', 'invoice', 'low prices',
+                  'price', 'income', 'revenue', 'purchase', 'vegas', 'club');
+    foreach ($list as $word)
+        $score += substr_count($text, $word) * 2;
+
+    // Content length must be superior to 5 characters
+    if (mb_strlen($text) <= 5)
+        $score += 5;
+
+    if ($score >= 5)
+        return TRUE;
+}
+
+
+/**
  * HTMLSourceView
  *
  * Show a beautiful syntax-highlighted source code in a semantic way and valid
