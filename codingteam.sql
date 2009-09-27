@@ -97,6 +97,7 @@ CREATE TABLE IF NOT EXISTS `projects_admins` (
   `projectid` int(11) NOT NULL,
   `userid` int(11) NOT NULL,
   `role` enum('projectleader','graphicdesigner','developer','translater','packager','contributer') collate utf8_bin NOT NULL,
+  `powers` tinytext collate utf8_bin NOT NULL,
   UNIQUE KEY `admin` (`projectid`,`userid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 

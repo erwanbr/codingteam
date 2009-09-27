@@ -177,7 +177,8 @@ class View {
         if (isset($_POST['delete-post']))
         {
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-full'))
                 {
                     $this->project_news->delete();
                     deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
@@ -189,7 +190,8 @@ class View {
         if (count($_POST) >= 2)
         {
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-basic'))
                 {
                     // Clean POST values
                     foreach ($_POST as $key => $value)
@@ -248,7 +250,7 @@ class View {
                     }
                 }
                 else
-                    exit('Error.');
+                    $this->error->displayError(i18n('Insufficient granted powers.'), 0);
             else
                 exit('Error.');
         }

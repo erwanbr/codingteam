@@ -22,12 +22,13 @@ class Admins {
         $this->ct_db = $db;
     }
 
-    function addAdmin($projectid, $userid, $role)
+    function addAdmin($projectid, $userid, $role, $powers)
     {
         return $this->ct_db->insert('projects_admins',
                                     array('projectid' => $projectid,
                                           'userid'    => $userid,
-                                          'role'      => $role));
+                                          'role'      => $role,
+                                          'powers'    => $powers));
     }
 
     function removeAdmin($projectid, $userid)

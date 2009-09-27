@@ -562,14 +562,34 @@ function is_level($user_id, $wished_level, $db)
  * @param $user_id
  *   The database id of the user.
  * @param $project_id
-*   The database id of the project.
+ *   The database id of the project.
  * @param $db
  *   The instance of the database class.
+ * @param $power (optional)
+ *   A power.
  * @return
  *   A boolean: TRUE if user is a project administrator.
  */
-function is_affiliation($user_id, $project_id, $db)
+function is_affiliation($user_id, $project_id, $db, $power=NULL)
 {
+    $powers = array('project', 'commit', 'version', 'download', 'bug-full',
+    'bug-basic', 'translate', 'translate-reset', 'news-full', 'news-basic',
+    'forum-full', 'forum-basic', 'chatroom', 'screenshot');
+
+    $bpowers = array(
+        'projectleader'   => array('project', 'commit', 'version', 'download',
+                                   'bug-full', 'translate', 'translate-reset',
+                                   'news-full', 'forum-full', 'chatroom',
+                                   'screenshot'),
+        'graphicdesigner' => array('screenshot'),
+        'developer'       => array('commit', 'version', 'download',
+                                   'bug-basic', 'screenshot'),
+        'translater'      => array('translate'),
+        'packager'        => array('download'),
+        'contributer'     => array('commit', 'bug-basic', 'news-basic',
+                                   'forum-basic', 'chatroom', 'screenshot')
+    );
+
     $project = getClass('projects.projects', $db);
     $iffound = $project->load($project_id);
 
@@ -588,7 +608,25 @@ function is_affiliation($user_id, $project_id, $db)
             if (sizeof($admins_list) > 0)
                 foreach ($admins_list as $admin)
                     if ($admin['userid'] == $user_id)
-                        $result = TRUE;
+                    {
+                        if (is_null($power))
+                            $result = TRUE;
+                        else
+                        {
+                            $powers = explode('_', $admin['powers']);
+
+                            if (count($powers) > 0 && $powers[0] != '')
+                            {
+                                if (in_array($power, $powers))
+                                    $result = TRUE;
+                            }
+                            else
+                            {
+                                if (in_array($power, $bpowers[$admin['role']]))
+                                    $result = TRUE;
+                            }
+                        }
+                    }
         }
     }
     return $result;
@@ -747,15 +785,21 @@ function spamfilter($userinput)
     // One 'www.' equals one half point
     $score += substr_count($text, 'www.') / 2;
 
+    // One URL insertion equals one point
+    $list = array('<a href=', '[url=', '[link=');
+    foreach ($list as $word)
+        $score += substr_count($text, $word);
+
     // One word in this list equals two points
-    $list = array('viagra', 'cialis', 'meds', 'cheaper', 'lottery', 'penis',
+    $list = array('viagra', 'cialis', 'meds', 'cheap', 'lottery', 'penis',
                   'enlarg', 'poker', 'insurance', 'ringtone', 'blackjack',
                   'casino', 'earn', 'weight', 'winner', 'free!', 'dollars',
                   '20%', '50%', '70%', '80%', '99%', 'cash', 'credit',
                   'satisfaction', 'fee', 'pharmacy', 'marketing', 'offer',
                   'promotion', 'bid', '$', '€', '£', 'porn', 'pr0n', 'video',
                   'russia', 'girl', 'customer', 'invoice', 'low prices',
-                  'price', 'income', 'revenue', 'purchase', 'vegas', 'club');
+                  'price', 'income', 'revenue', 'purchase', 'vegas', 'club',
+                  'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com');
     foreach ($list as $word)
         $score += substr_count($text, $word) * 2;
 

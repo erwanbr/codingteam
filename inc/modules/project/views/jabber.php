@@ -80,7 +80,8 @@ class View {
     function treatForms()
     {
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'chatroom'))
             {
                 // Clean POST values
                 foreach ($_POST as $key => $value)
@@ -89,7 +90,6 @@ class View {
 
                 if (count($_POST) == 1)
                 {
-                    
                     $this->form_jid = $this->ct_db->cleanentry($_POST['jid'], TRUE);
 
                     if (empty($this->form_jid))
@@ -108,7 +108,8 @@ class View {
 
         if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'chatroom'))
                 {
                     $this->project_jabber->deleteRoom($this->id, $this->page[5], $this->dbname);
                     deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);

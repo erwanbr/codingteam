@@ -53,7 +53,7 @@ class View {
 
         // Verify if user can do this
         if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
-            !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            !is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
             $this->error->displayError(i18n('You cannot delete a project that'.
                                             ' are not yours.'), 0);
 

@@ -126,7 +126,7 @@ class View {
 
                 if ( !($_SESSION['id'] == $this->project_forum->getRegistered_id()) &&
                      !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
-                     !is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                     !is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'forum-basic'))
                     exit('Error.');
 
                 if ($this->project_forum->getProjectid() != $this->id)
@@ -179,7 +179,7 @@ class View {
 
                 if ( !($_SESSION['id'] == $answer['registered_id']) &&
                      !is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
-                     !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db)
+                     !is_affiliation($_SESSION['id'], $this->project->getId(), $this->ct_db, 'forum-basic')
                    )
                     exit('Error.');
 
@@ -248,7 +248,8 @@ class View {
             (isset($_POST['delete']) || isset($_POST['deleteanswer']) || isset($_POST['toggleclose'])))
         {
             if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'forum-full'))
                 {
                     $post_id = $this->ct_db->cleanentry($_POST['postid'], FALSE);
 
@@ -300,6 +301,8 @@ class View {
 
                     exit();
                 }
+                else
+                    $this->error->displayError(i18n('Insufficient granted powers.'), 0);
         }
         elseif (count($_POST) >= 2 && $this->page[4] == 'add')
         {

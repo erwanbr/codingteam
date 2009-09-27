@@ -93,7 +93,8 @@ class View {
 
         if ($this->ct_session->isLogged())
         {
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'translate'))
             {
                 if (isset($_POST['type']) && ($_POST['type'] == 'import-pot' ||
                     $_POST['type'] == 'import-po'))
@@ -164,9 +165,15 @@ class View {
                 }
                 elseif (isset($_POST['type']) && ($_POST['type'] == 'clear-db'))
                 {
-                    // Fuck yeah.
-                    $this->project_i18n->clean($this->id);
-                    deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'translate-reset'))
+                    {
+                        // Fuck yeah.
+                        $this->project_i18n->clean($this->id);
+                        deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
+                    }
+                    else
+                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
                 }
             }
 

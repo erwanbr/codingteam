@@ -256,8 +256,7 @@ class View {
 
                 $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
                         $construct['admin_logged'] = TRUE;
 
                 array_push($fortunes, $fort);
@@ -313,8 +312,7 @@ class View {
 
                 $construct['admin_logged'] = FALSE;
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db))
                         $construct['admin_logged'] = TRUE;
             }
             else

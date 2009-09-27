@@ -351,7 +351,7 @@ class View {
             elseif (isset($_POST['delete']) || isset($_POST['delete-answer']))
             {
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-full'))
                     {
                         if (isset($_POST['delete-answer']))
                         {
@@ -369,13 +369,14 @@ class View {
                             Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
                         }
                     }  
+                    else
+                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
             }
             elseif (isset($_POST['delete-attachement-paste']) || isset($_POST['delete-attachement-file']))
             {
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-full'))
                     {
-
                         if (isset($_POST['delete-attachement-paste']))
                             $id = $_POST['delete-attachement-paste'];
                         elseif (isset($_POST['delete-attachement-file']))
@@ -391,11 +392,13 @@ class View {
 
                         $this->project_bugs->deleteAttachements($id);
                     }
+                    else
+                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
             }
             elseif (count($_POST) == 6 && !isset($_POST['name']) && !isset($_POST['text']))
             {
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-basic'))
                     {
                         $edited_values = array();
                         array_push($edited_values, array('bugid' => $this->bugid));
@@ -516,7 +519,7 @@ class View {
                         }
                     }
                     else
-                        exit('Error.');
+                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
                 else
                     exit('Error.');
             }

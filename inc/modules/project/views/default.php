@@ -103,8 +103,9 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => $this->name,
-                                'feed'  => 'project/'.$this->dbname.'/timeline');
+        $this->metatags = array('title'      => $this->name,
+                                'feed'       => 'project/'.$this->dbname.'/timeline',
+                                'javascript' => 'public/projectadmins.js');
     }
 
     function showAPI()
@@ -239,7 +240,8 @@ class View {
                 exit('Error.');
 
         if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version'))
             {
                 if (isset($_POST['delete-admin']))
                 {
@@ -260,7 +262,6 @@ class View {
                     $svnadmin = getClass('project.svnadmin', $this->dbname);
                     if ($svnadmin)
                         $svnadmin->deleteUser($exadmin->getNickname());
-
                 }
                 if (isset($_POST['nickname']) && isset($_POST['role']))
                 {
@@ -281,16 +282,40 @@ class View {
                             $this->form_error = i18n('You cannot add the project initiator as administrator!');
                     }
 
+                    $available_powers = array('project', 'commit', 'version',
+                    'download', 'bug', 'translate', 'translate-reset', 'news',
+                    'forum', 'chatroom', 'screenshot');
+                    $granted_powers = array();
+
+                    foreach ($available_powers as $power)
+                    {
+                        if (isset($_POST[$power]))
+                            if (in_array($power, array('bug', 'news', 'forum')))
+                            {
+                                if (in_array($_POST[$power], array('full', 'basic')))
+                                    array_push($granted_powers, $power.'-'.$_POST[$power]);
+                                else
+                                    exit('Error.');
+                            }
+                            else
+                                array_push($granted_powers, $power);
+                    }
+
+                    $powers = implode('_', $granted_powers);
+
                     if (!$this->form_error)
                     {
                         $apache_password = $newadmin->getApache_password();
-                        $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role);
+                        $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role, $powers);
 
-                        $svnadmin = getClass('project.svnadmin', $this->dbname);
-                        if ($svnadmin)
+                        if (in_array('commit', $granted_powers))
                         {
-                            $svnadmin->deleteUser($newadmin->getNickname());
-                            $svnadmin->addUser($newadmin->getNickname(), $apache_password);
+                            $svnadmin = getClass('project.svnadmin', $this->dbname);
+                            if ($svnadmin)
+                            {
+                                $svnadmin->deleteUser($newadmin->getNickname());
+                                $svnadmin->addUser($newadmin->getNickname(), $apache_password);
+                            }
                         }
                     }
                 }

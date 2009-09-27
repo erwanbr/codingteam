@@ -80,14 +80,14 @@ class View {
 
     function treatForms()
     {
+        // Start error handler
+        $this->form_error = 0;
+        $this->form_info = 0;
+
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'screenshot'))
             {
-                // Start error handler
-                $this->form_error = 0;
-                $this->form_info = 0;
-
                 // Clean POST values
                 foreach ($_POST as $key => $value)
                     if (!is_scalar($value))
