@@ -799,7 +799,8 @@ function spamfilter($userinput)
                   'promotion', 'bid', '$', '€', '£', 'porn', 'pr0n', 'video',
                   'russia', 'girl', 'customer', 'invoice', 'low prices',
                   'price', 'income', 'revenue', 'purchase', 'vegas', 'club',
-                  'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com');
+                  'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com',
+                  '. , ');
     foreach ($list as $word)
         $score += substr_count($text, $word) * 2;
 

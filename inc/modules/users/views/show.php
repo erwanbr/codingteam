@@ -77,7 +77,9 @@ class View {
             $projects_ = $classadm->getAdmins($user_obj->getId(), 'user', $type);
 
             foreach ($projects_ as $prj)
-                if (isset($prj['dbname']))
+                if (isset($prj['dbname']) &&
+                          $prj['is_valid'] &&
+                         !$prj['is_private'])
                     $projects->appendChild($xml->createElement('project',
                                                                $prj['dbname']));
         }
