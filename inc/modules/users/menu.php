@@ -32,7 +32,10 @@ class UsersMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = '';
+        $this->notepadmenu = array('module' => 'users',
+                                   'link' => 'users/dashboard',
+                                   'title' => i18n('Dashboard'),
+                                   'position' => 4);
 
         // Page menu
         $this->pagemenu = '';

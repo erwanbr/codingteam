@@ -22,50 +22,65 @@ class Timeline {
         $this->ct_db = $db;
     }
 
-    public function getTimeline($projectid, $feeds, $date, $days)
+    public function getTimeline($prjids, $feeds, $date, $days)
     {
         $project = getClass('projects.projects', $this->ct_db);
-        $projects = $project->load($projectid);
-
-        if ($projects)
-            $dbname = htmlspecialchars($project->getDbname());
-        else
-            exit('Error.');
-
-        // Guess datetime format
-        $space = explode(' ', $date);
-        if (count($space) == 1)
-            $date .= ' 23:59:59';
-
-        $infos = array($date, $days);
         $timeline = array();
-        foreach ($feeds as $feed)
+
+        if (!is_array($prjids))
+            $prjids = array($prjids);
+
+        foreach ($prjids as $projectid)
         {
-            $contents = self::get_content($feed, $projectid, $dbname, $infos);
+            $projects = $project->load($projectid);
 
-            foreach ($contents as $item)
+            if ($projects)
             {
-                $global_date = explode(' ', $item['time']);
-                // Array for date
-                if (!isset($timeline[$global_date[0]]))
-                    $timeline[$global_date[0]] = array($global_date[0]);
-                // Array for datas
-                if (!isset($timeline[$global_date[0]][1]))
-                    $timeline[$global_date[0]][1] = array();
+                $dbname = htmlspecialchars($project->getDbname());
+                $name = htmlspecialchars($project->getName());
+            }
+            else
+                exit('Error.');
 
-                // Add to the timeline
-                $timestamp = convertDate($item['time'], 'datetime', 'timestamp');
+            $project->unload();
 
-                if (!isset($timeline[$global_date[0]][1][$timestamp]))
-                    $timeline[$global_date[0]][1][$timestamp] = array();
+            // Guess datetime format
+            $space = explode(' ', $date);
+            if (count($space) == 1)
+                $date .= ' 23:59:59';
 
-                array_push($timeline[$global_date[0]][1][$timestamp],
-                           array('title'  => $item['title'],
-                                 'time'   => $global_date[1],
-                                 'link'   => $item['link'],
-                                 'author' => $item['author'],
-                                 'text'   => map_str($item['text'], 100),
-                                 'type'   => $item['type']));
+            $infos = array($date, $days);
+            foreach ($feeds as $feed)
+            {
+                $contents = self::get_content($feed, $projectid, $dbname, $infos);
+
+                foreach ($contents as $item)
+                {
+                    $global_date = explode(' ', $item['time']);
+                    // Array for date
+                    if (!isset($timeline[$global_date[0]]))
+                        $timeline[$global_date[0]] = array($global_date[0]);
+                    // Array for datas
+                    if (!isset($timeline[$global_date[0]][1]))
+                        $timeline[$global_date[0]][1] = array();
+
+                    // Add to the timeline
+                    $timestamp = convertDate($item['time'], 'datetime', 'timestamp');
+
+                    if (!isset($timeline[$global_date[0]][1][$timestamp]))
+                        $timeline[$global_date[0]][1][$timestamp] = array();
+
+                    array_push($timeline[$global_date[0]][1][$timestamp],
+                               array('title'      => $item['title'],
+                                     'time'       => $global_date[1],
+                                     'link'       => $item['link'],
+                                     'author'     => $item['author'],
+                                     'text'       => map_str($item['text'], 100),
+                                     'type'       => $item['type'],
+                                     'prj_id'     => $projectid,
+                                     'prj_dbname' => $dbname,
+                                     'prj_name'   => $name));
+                }
             }
         }
 

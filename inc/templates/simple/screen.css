@@ -639,6 +639,18 @@ a.pheader:hover {
   border-bottom: 1px #8e8e8e dotted;
 }
 
+#content .reportbox {
+  background-color: #FFFAFA;
+  margin: 10px;
+  padding: 5px 5px 5px 5px;
+  border-left: 1px #8e8e8e dotted;
+  border-bottom: 1px #8e8e8e dotted;
+}
+
+#content .reportbox h2 {
+  margin-top: 0px;
+}
+
 #content .box {
   width: 80%;
   margin-bottom: 15px;
@@ -1053,7 +1065,7 @@ a.pheader:hover {
   margin-bottom: 2px;
 }
 
-#content div.timelineconf label {
+#content div.timelineconf label, #content div.evidence label {
   display: inline-block;
   width: 45%;
 }

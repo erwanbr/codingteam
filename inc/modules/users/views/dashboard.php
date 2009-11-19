@@ -1,0 +1,274 @@
+<?php
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2009 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+class View {
+    private $session, $db, $page, $error, $langlist, $lang;
+    public $metatags, $maincontent;
+
+    function __construct($session, $db, $page, $error, $langlist, $lang)
+    {
+        // Variables
+        $this->ct_session = $session;
+        $this->ct_db = $db;
+        $this->page = $page;
+        $this->error = $error;
+        $this->langlist = $langlist;
+        $this->lang = $lang;
+
+        // Security
+        if (!$this->ct_session->isLogged())
+            $this->error->displayError(i18n('Please log-in…'), 0);
+
+        // Meta tags
+        $this->metatags = array('title' => i18n('Dashboard'));
+
+        // Timeline
+        $this->project_timeline = getClass('project.timeline', $this->ct_db);
+
+        $this->tdate = date('Y-m-d');
+        $this->tdays = 30;
+
+        $feed = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                      'code', 'forum', 'forum-answers');
+        $this->tfeeds = array();
+        $this->f = array();
+
+        $i = 0;
+        foreach ($feed as $item)
+            if (isset($_GET[$item]) && $_GET[$item])
+            {
+                $this->tfeeds[$item] = TRUE;
+                array_push($this->f, $item);
+                $i ++;
+            }
+            else
+                $this->tfeeds[$item] = FALSE;
+
+        if ($i == 0)
+        {
+            $this->tfeeds = array('download'      => TRUE,
+                                  'bugs'          => TRUE,
+                                  'bugs-updates'  => TRUE,
+                                  'news'          => TRUE,
+                                  'doc'           => TRUE,
+                                  'code'          => TRUE,
+                                  'forum'         => TRUE,
+                                  'forum-answers' => TRUE);
+            $this->f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                             'code', 'forum', 'forum-answers');
+        }
+
+        $more = '';
+        foreach ($this->tfeeds as $key => $value)
+            if ($value)
+                $more .= '&amp;'.$key.'=1';
+            else
+                $more .= '&amp;'.$key.'=0';
+
+        $this->tlink = '/?vars=yes'.$more;
+
+        // Get the global timeline
+        $this->cuser = getUser($_SESSION['id'], $this->ct_db);
+
+        $this->classadm = getClass('project.admins', $this->ct_db);
+        $this->classprj = getClass('projects.projects', $this->ct_db);
+
+        $prjids = array();
+        foreach (array('projects', 'projects_admins') as $type)
+        {
+            $projects = $this->classadm->getAdmins($this->cuser->getId(), 'user', $type);
+
+            if (count($projects) > 0)
+                foreach ($projects as $project)
+                {
+                    if (isset($project['projectid']))
+                        $id = $project['projectid'];
+                    else
+                        $id = $project['id'];
+
+                    $this->classprj->load($id);
+
+                    if ($this->classprj->getValidity())
+                        array_push($prjids, $this->classprj->getId());
+
+                    $this->classprj->unload();
+                }
+        }
+        $this->timeline = $this->project_timeline->getTimeline($prjids,
+                                                               $this->f,
+                                                               $this->tdate,
+                                                               $this->tdays);
+    }
+
+    function showFeed()
+    {
+        $nick = htmlspecialchars($this->cuser->getNickname());
+
+        $feed_array['title'] = i18n("%(nick)s's dashboard", array('nick' => $nick));
+        $feed_array['link'] = CT_BASEURL.'users/dashboard';
+        $feed_array['description'] = i18n('Latest events for %(nick)s.', array('nick' => $nick));
+        $feed_array['threads'] = array();
+
+        krsort($this->timeline);
+        foreach ($this->timeline as $date)
+        {
+            $date_entries = $this->timeline[$date[0]];
+            krsort($date_entries[1], SORT_NUMERIC);
+
+            foreach ($date_entries[1] as $timestamp_entries)
+            {
+                foreach ($timestamp_entries as $item)
+                {
+                        array_push($feed_array['threads'],
+                          array('title' => htmlspecialchars($item['title']),
+                                'pubDate' => $date[0].' '.$item['time'],
+                                'guid' => $date[0].' '.$item['time'].'//'.htmlspecialchars($item['link']),
+                                'link' => htmlspecialchars($item['link']),
+                                'dc:creator' => htmlspecialchars($item['author']),
+                                'description' => htmlspecialchars($item['text'])));
+                }
+            }
+        }
+
+        return $feed_array;
+    }
+
+    function treatForms()
+    {
+    }
+
+    function constructView()
+    {
+        $construct = array();
+        $construct['__tpl__'] = 'dashboard.tpl';
+
+        $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
+
+        $this->config = getClass('config', $this->ct_db);
+        $overall = $this->config->get('projects', 'overall-popularity');
+
+        $construct['own_projects'] = array();
+        $construct['contrib_projects'] = array();
+
+        foreach (array('projects', 'projects_admins') as $type)
+        {
+            $projects = $this->classadm->getAdmins($this->cuser->getId(), 'user', $type);
+
+            if (count($projects) > 0)
+                foreach ($projects as $project)
+                {
+                    if (isset($project['projectid']))
+                        $id = $project['projectid'];
+                    else
+                        $id = $project['id'];
+
+                    $this->classprj->load($id);
+                    $prj = array();
+
+                    if ($this->classprj->getValidity())
+                    {
+                        $prj['name'] = htmlspecialchars($this->classprj->getName());
+                        $prj['lname'] = map_str(htmlspecialchars($this->classprj->getName()), 20);
+                        $prj['dbname'] = htmlspecialchars($this->classprj->getDbname());
+                        $logo = htmlspecialchars($this->classprj->getLogo());
+                        $prj['downloads'] = $this->classprj->getDownloads();
+                        $pop = $this->classprj->getPopularity();
+                        $prj['popularity'] = (($overall > 0) ?
+                               number_format(($pop / $overall * 100), 2) : 0 );
+
+                        $file = 'public/upload/projects/'.$prj['dbname'].'/'.$logo;
+                        if ($logo == '!none!')
+                            $prj['logourl'] = 'public/images/icons'.
+                                 '/mimetypes/application-x-executable_big.png';
+                        elseif (file_exists(CT_BASEDIR.'/'.$file))
+                            $prj['logourl'] = 'project/'.$prj['dbname'].
+                                              '/upload/'.$logo;
+                        else
+                            $prj['logourl'] = $logo;
+
+                            if ($type == 'projects')
+                                $arr = 'own_projects';
+                            else
+                                $arr = 'contrib_projects';
+
+                            array_push($construct[$arr], $prj);
+                    }
+                    $this->classprj->unload();
+                }
+        }
+        sort($construct['own_projects']);
+        sort($construct['contrib_projects']);
+
+        $construct['timeline'] = array();
+        $construct['tfeeds'] = $this->tfeeds;
+
+        // Feed
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+         array('rss' => '<a href="rss/users/dashboard'.$this->tlink.'">'.
+                        i18n('RSS').'</a>',
+               'atom' => '<a href="atom/users/dashboard'.$this->tlink.'">'.
+                         i18n('Atom').'</a>'));
+
+        // Translation
+        $types = array('download'      => i18n('download'),
+                       'bugs'          => i18n('bugs'),
+                       'news'          => i18n('news'),
+                       'doc'           => i18n('documentation'),
+                       'browse'        => i18n('source code'),
+                       'forum'         => i18n('forum'));
+
+        // Get a timeline
+        $construct['timeline'] = array();
+        krsort($this->timeline);
+        foreach ($this->timeline as $date)
+        {
+            $items = array(i18nDate($date[0], $this->lang), array());
+
+            $date_entries = $this->timeline[$date[0]];
+            krsort($date_entries[1], SORT_NUMERIC);
+
+            foreach ($date_entries[1] as $timestamp_entries)
+            {
+                foreach ($timestamp_entries as $item)
+                {
+                    if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
+                        $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
+                    else
+                        $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
+
+                    $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
+                    $type = '<a href="project/'.$item['prj_dbname'].'/'.$item['type'].'">'.$types[$item['type']].'</a>';
+                    $text = htmlspecialchars($item['text']);
+
+                    array_push($items[1],
+                               array('nick'       => $nick,
+                                     'time'       => $item['time'],
+                                     'title'      => $title,
+                                     'type'       => $type,
+                                     '_type'      => $item['type'],
+                                     'text'       => $text,
+                                     'prj_dbname' => $item['prj_dbname'],
+                                     'prj_name'   => $item['prj_name']));
+                }
+            }
+
+            array_push($construct['timeline'], $items);
+        }
+
+        return $construct;
+    }
+}
+?>

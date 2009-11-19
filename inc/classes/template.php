@@ -274,10 +274,14 @@ class Template {
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
                 unlink(reset($cache_files));
 
-            // Write in the cache
-            $filec = fopen($cachenamefile, 'w');
-            fwrite($filec, $tpl_show);
-            fclose($filec);
+            if (mb_substr(getURLbyTags($this->page), 0, 15) !=
+                'users/dashboard')
+            {
+                // Write in the cache
+                $filec = fopen($cachenamefile, 'w');
+                fwrite($filec, $tpl_show);
+                fclose($filec);
+            }
         }
         else
             $tpl_show = file_get_contents($cachenamefile);
@@ -421,10 +425,14 @@ class Template {
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
                 unlink(reset($cache_files));
 
-            // Write in the cache
-            $filec = fopen($cachenamefile, 'w');
-            fwrite($filec, $tpl_show);
-            fclose($filec);
+            if (mb_substr(getURLbyTags($this->page), 0, 15) !=
+                'users/dashboard')
+            {
+                // Write in the cache
+                $filec = fopen($cachenamefile, 'w');
+                fwrite($filec, $tpl_show);
+                fclose($filec);
+            }
         }
         else
             $tpl_show = file_get_contents($cachenamefile);
