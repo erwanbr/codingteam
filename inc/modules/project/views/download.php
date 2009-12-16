@@ -188,6 +188,10 @@ class View {
                 }
                 elseif (count($_POST) >= 4 && isset($_POST['edit']))
                 {
+                    $load = $this->project_downloads->load($this->page[5]);
+                    if (!$load)
+                        exit('Error.');
+
                     $this->form_filename = $this->ct_db->cleanentry($_POST['filename'], TRUE);
                     $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
                     $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
@@ -226,9 +230,10 @@ class View {
                         if (!is_dir($content_dir))
                             mkdir($content_dir, 0755, TRUE);
 
-                        if (file_exists($content_dir.$filename))
-                            $this->form_error = i18n('This file already exists!');
-                
+                        if ($this->project_downloads->getFile() != $filename)
+                            if (file_exists($content_dir.$filename))
+                                $this->form_error = i18n('This file already exists!');
+
                         if (!$this->form_error)
                         {
                             if(!move_uploaded_file($tmp_file, $content_dir.$filename))
@@ -244,13 +249,9 @@ class View {
 
                     if (!$this->form_error)
                     {
-                        $load = $this->project_downloads->load($this->page[5]);
-                        if (!$load)
-                            exit('Error.');
-
                         if ($this->form_file_)
                         {
-                            $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/'.$this->project_downloads->getFile();
+                            $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
         
                             if (file_exists($file) && is_file($file))
                                 unlink($file);

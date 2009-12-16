@@ -55,7 +55,7 @@ class View {
                 $i ++;
             }
 
-            $file = CT_BASEDIR.'/public'.$request;
+            $file = CT_BASEDIR.'/public'.urldecode($request);
 
             if (is_file($file) && is_writable($file))
                 unlink($file);

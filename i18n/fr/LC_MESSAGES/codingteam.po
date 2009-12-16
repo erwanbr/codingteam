@@ -3026,7 +3026,7 @@ msgstr "Que faire si vous pouvez reproduire cette anomalie"
 
 #: ../../inc/classes/error.php:346
 msgid "Contact your server admin"
-msgstr "Contacter votre admin serveur."
+msgstr "Contacter votre admin serveur"
 
 #: ../../inc/classes/error.php:347
 msgid "It is the first thing to do when you see a bug on your forge."
