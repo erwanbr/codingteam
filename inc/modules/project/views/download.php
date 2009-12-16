@@ -278,9 +278,6 @@ class View {
                     $this->form_description = $this->ct_db->cleanentry($_POST['description'], TRUE);
                     $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
 
-                    if (empty($this->form_filename))
-                        $this->form_error = i18n('You should write a download name!');
-
                     if (!$this->project_versions->versionExist($this->id, $this->form_version))
                         exit('Error.');
 
@@ -291,6 +288,10 @@ class View {
                         $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
                         if (empty($this->form_file_))
                             $this->form_error = i18n('You should choose the URL of the file.');
+
+                        $str = explode('/', $this->form_file_);
+                        if (empty($this->form_filename))
+                            $this->form_filename = $str[count($str) - 1];
                         break;
             
                     case 'upload':
@@ -317,12 +318,18 @@ class View {
                                 $this->form_error = i18n('Error when trying to upload file.');
                             
                             $this->form_file_ = $filename;
+
+                            if (empty($this->form_filename))
+                                $this->form_filename = $filename;
                         }
                         break;
 
                     default:
                         exit('Error.');
                     }
+
+                    if (empty($this->form_filename))
+                        $this->form_error = i18n('You should write a download name!');
 
                     if (!$this->form_error)
                     {

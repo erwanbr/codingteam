@@ -65,7 +65,7 @@
 
       <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
         <p style="position: absolute;">
-          <strong><?=i18n('Download name: ');?><span style="color: red;">&nbsp;*</span></strong><br />
+          <strong><?=i18n('Download name: ');?></strong><br />
           &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
 
           <strong><?=i18n('Small description of the download: ');?></strong><br />

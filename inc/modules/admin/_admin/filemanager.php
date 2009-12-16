@@ -156,7 +156,8 @@ class View {
             if (!in_array($file, array('.', '..', '.svn', 'svn',
                                        'images', 'muclogs',
                                        'textview-func.js', 'textview-buttons.js',
-                                       'fortunes-vote.js', 'timeline-hideshow.js')))
+                                       'fortunes-vote.js', 'timeline-hideshow.js',
+                                       'projectadmins.js')))
             {
                 if (is_dir(CT_BASEDIR.'/public'.$request.$file))
                 {
