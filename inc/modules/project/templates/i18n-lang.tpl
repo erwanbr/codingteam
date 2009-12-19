@@ -14,36 +14,36 @@
   </p>
 </form>
 
+<h4><?=i18n('%(nb)d contributors are working on this language.', array('nb' => $contribs_number));?></h4>
+<p><?=$contribs_users;?></p>
+
+<p>&nbsp;</p>
+<h3><?=i18n('Browsing translation');?></h3>
+<p>&nbsp;</p>
+
 <? foreach ($strings as $string): ?>
   <div class="translate" id="msgid-<?=$string['id'];?>">
+    <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
+      <span class="head"><?=i18n('String #%(id)d', array('id' => $string['id']));?></span></a>
 
     <span class="string"><?=$string['string'];?></span>
 
     <hr />
 
-    <? foreach ($string['props'] as $prop): ?>
+    <? if ($string['cur'] > 0): ?>
+      <span class="head"><?=i18n('Current translation:');?></span>
+
       <div class="proposal">
-        <strong><?=$prop['type'];?></strong> <?=$prop['txt'];?>
+        <strong><?=$string['cur']['type'];?></strong>
+        <span class="text_normal"><?=$string['cur']['txt'];?></span>
 
-        <span class="string"><?=$prop['string'];?></span>
+        <span class="string prop"><?=$string['cur']['string'];?></span>
       </div>
-    <? endforeach; ?>
-
-    <? if ($is_logged): ?>
-      <form action="<?=getURLbyTags($this->page);?>" method="post" />
-        <p>
-          <input type="hidden" name="translation_id" value="<?=$string['id'];?>" />
-          <input type="hidden" name="lang_page" value="<?=$pagination['current'];?>" />
-          <label><input type="radio" name="what" value="translation" <?=(($string['nprops'] == 0) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Translation');?></label>
-          <label><input type="radio" name="what" value="correction" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : 'checked="checked"');?> />&nbsp;<?=i18n('Correction');?></label>
-          <label><input type="radio" name="what" value="reformulation" <?=(($string['nprops'] == 0) ? 'disabled="disabled"' : '');?> />&nbsp;<?=i18n('Reformulation');?></label><br />
-          <input type="text" name="prop" value="" /><br />
-
-          <input class="submit" type="submit" value="<?=i18n('Translate this text');?>" />
-        </p>
-      </form>
+    <? else: ?>
+      <span class="head"><?=i18n('Not translated yet.');?></span>
+      <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
+        <?=i18n('Translate it.');?></a>
     <? endif; ?>
-
   </div>
 <? endforeach; ?>
 

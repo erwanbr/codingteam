@@ -241,6 +241,40 @@ class I18n {
 
 
     /**
+     * Get contributors number
+     *
+     * Get the number of contributors for a given language in a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $lang
+     *   The lang.
+     * @return
+     *   The number of contributors.
+     */
+    public function getContributorsNumber($projectid, $lang)
+    {
+        $authors = array();
+
+        $req = $this->ct_db->select('projects_i18n',
+                                    array('projectid' => $projectid), '*');
+
+        foreach ($req as $item)
+        {
+            $props = $this->ct_db->select('projects_i18n_proposals',
+                                          array('text_id' => $item['id'],
+                                                'lang'    => $lang),
+                                          'authorid');
+
+            foreach ($props as $prop)
+                array_push($authors, $prop['authorid']);
+        }
+
+        $total = array_values(array_unique($authors));
+        return array($total, count($total));
+    }
+
+
+    /**
      * Submit proposal
      *
      * Submit a translation proposal.
@@ -306,6 +340,47 @@ class I18n {
             return $istxt[0]['baselang'];
         else
             return FALSE;
+    }
+
+
+    /**
+     * Delete proposal
+     *
+     * Delete a proposal translation string (for moderation purposes).
+     * @param $lang
+     *   The lang.
+     * @param $stringid
+     *   The original string identifier.
+     * @param $id
+     *   The identifier.
+     */
+    public function deleteProposal($lang, $stringid, $id)
+    {
+        // Delete the proposal translation
+        $this->ct_db->delete('projects_i18n_proposals',
+                             array('lang' => $lang, 'id' => $id));
+
+        // Update the original translation status if needed
+        $istxt = $this->ct_db->select('projects_i18n_proposals',
+                                      array('text_id' => $stringid));
+
+        if (count($istxt) == 0)
+        {
+            $orig = $this->ct_db->select('projects_i18n',
+                                         array('id' => $stringid));
+
+            $translated = $orig[0]['is_translated'];
+            $etrans = explode('-', $translated);
+
+                $ntrans = '';
+                foreach ($etrans as $lng)
+                    if (!empty($lng) && $lng != $lang)
+                        $ntrans .= $lng.'-';
+
+                $this->ct_db->update('projects_i18n',
+                                     array('is_translated' => $ntrans),
+                                     array('id'            => $stringid));
+        }
     }
 
 

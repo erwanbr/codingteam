@@ -1104,7 +1104,9 @@ a.pheader:hover {
   margin-top: 10px;
   margin-bottom: 30px;
   padding: 10px;
-  border: 1px #f0f0f0 solid;
+  border: 1px #666666 solid;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
 }
 
 #content div.translate span.string {
@@ -1112,6 +1114,17 @@ a.pheader:hover {
   background-color: #f4f4f4;
   display: block;
   padding: 5px;
+  margin-top: 10px;
+}
+
+#content div.translate span.prop {
+  border-left: 1px #698B22 solid;
+  background-color: #FDF5E6;
+}
+
+#content div.translate span.head {
+  font-weight: bold;
+  color: #4F4F4F;
 }
 
 #content div.translate hr {
@@ -1119,7 +1132,7 @@ a.pheader:hover {
 }
 
 #content div.translate div.proposal {
-  margin-bottom: 10px;
+  margin-top: 10px;
   padding: 10px;
   border: 1px #ccc solid;
 }

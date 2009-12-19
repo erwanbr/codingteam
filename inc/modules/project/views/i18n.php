@@ -175,6 +175,31 @@ class View {
                     else
                         $this->error->displayError(i18n('Insufficient granted powers.'), 0);
                 }
+                elseif (isset($_POST['delete-proposal']))
+                {
+                    $tid = $_POST['delete-proposal'];
+                    if (!is_numeric($tid))
+                        exit('Error.');
+
+                    if (isset($this->page[5]))
+                    {
+                        $lang = $this->page[5];
+                        if (!array_key_exists($lang, $this->i18n))
+                            exit('Error.');
+                    }
+                    else
+                        exit('Error.');
+
+                    if (isset($this->page[6]))
+                        if (is_numeric($this->page[6]))
+                            $stringid = (int)$this->page[6];
+                        else
+                            exit('Error.');
+                    else
+                        exit('Error.');
+
+                    $this->project_i18n->deleteProposal($lang, $stringid, $tid);
+                }
             }
 
             if (isset($_POST['translation_id']))
@@ -205,14 +230,9 @@ class View {
                                            'author' => $_SESSION['id'],
                                            'lang'   => $lang));
 
-                $p = '';
-                if (isset($_POST['lang_page']))
-                    if (is_numeric($_POST['lang_page']))
-                        if ($_POST['lang_page'] != 0)
-                            $p = '/'.((int)$_POST['lang_page'] + 1);
-
-                deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/fr', TRUE);
-                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/i18n/lang/'.$lang.$p.'#msgid-'.$tid);
+                deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/'.$lang, TRUE);
+                deleteCacheVersion('/project/'.$this->dbname.'/i18n/translate/'.$lang.'/'.$tid);
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/i18n/translate/'.$lang.'/'.$tid);
             }
         }
     }
@@ -265,12 +285,15 @@ class View {
                      array('done'  => '<strong>'.$stats['netproposals'].'</strong>',
                            'total' => '<strong>'.$stats['translate'].'</strong>'));
 
+                    $contribs = $this->project_i18n->getContributorsNumber($this->id, $lang);
+
                     array_push($construct['langs'], array($lang,
                                                           $this->i18n[$lang],
                                                           (int)($siza * 4),
                                                           (int)($sizb * 4),
                                                           $size,
-                                                          $txt));
+                                                          $txt,
+                                                          $contribs[1]));
                 }
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'admin')
@@ -303,6 +326,8 @@ class View {
         {
             $construct['__tpl__'] = 'i18n-lang.tpl';
 
+            $construct['_prjname'] = $this->dbname;
+
             $construct['is_logged'] = FALSE;
             if ($this->ct_session->isLogged())
                 $construct['is_logged'] = TRUE;
@@ -324,6 +349,7 @@ class View {
                 exit('Error.');
 
             $construct['langname'] = $this->i18n[$lang];
+            $construct['_lang'] = $lang;
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $page = ($this->page[6] - 1);
@@ -453,12 +479,130 @@ class View {
                                                'txt'    => $txt));
                 }
 
+                if (count($arprops) > 0)
+                    $cur = $arprops[count($arprops)-1];
+                else
+                    $cur = -1;
+
                 array_push($construct['strings'],
                            array('string' => $string,
                                  'id'     => $item['id'],
                                  'nprops' => count($arprops),
-                                 'props'  => $arprops));
+                                 'props'  => $arprops,
+                                 'cur'    => $cur));
             }
+
+            $contribs = $this->project_i18n->getContributorsNumber($this->id, $lang);
+            $users = array();
+            foreach ($contribs[0] as $us)
+            {
+                $user = getUser($us, $this->ct_db);
+                $nickname = htmlspecialchars($user->getNickname());
+                $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
+
+                array_push($users, $nick);
+            }
+            natcasesort($users);
+
+            $construct['contribs_number'] = $contribs[1];
+            $construct['contribs_users'] = implode(', ', $users);
+        }
+        elseif (isset($this->page[4]) && $this->page[4] == 'translate')
+        {
+            $construct['__tpl__'] = 'i18n-translate.tpl';
+
+            $construct['_prjname'] = $this->dbname;
+
+            $construct['_is_projectadmin'] = FALSE;
+            if ($this->ct_session->isLogged())
+                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+                    $construct['_is_projectadmin'] = TRUE;
+
+            $construct['is_logged'] = FALSE;
+            if ($this->ct_session->isLogged())
+                $construct['is_logged'] = TRUE;
+
+            if (isset($this->page[5]))
+            {
+                $lang = $this->page[5];
+                if (!array_key_exists($lang, $this->i18n))
+                    exit('Error.');
+
+                if ($this->baselang && $lang == $this->baselang)
+                    $this->error->displayError(i18n('This is already translated!'), 0);
+
+                $i18n_list = explode(' ', $this->translations);
+                if (!in_array($lang, $i18n_list))
+                    $this->error->displayError(i18n('This language is not available.'), 0);
+            }
+            else
+                exit('Error.');
+
+            $construct['langname'] = $this->i18n[$lang];
+            $construct['_lang'] = $lang;
+
+            if (isset($this->page[6]))
+                if (is_numeric($this->page[6]))
+                    $stringid = (int)$this->page[6];
+                else
+                    exit('Error.');
+            else
+                exit('Error.');
+
+            $strings = $this->project_i18n->getStrings($this->id, $lang, array('id' => $stringid));
+
+            $h = array('translation'   => i18n('Translation'),
+                       'reformulation' => i18n('Reformulation'),
+                       'correction'    => i18n('Correction'));
+
+            $iter = $strings[0];
+            $item = $iter[0];
+            $props = $iter[1];
+
+            $string = htmlspecialchars($item['text']);
+
+            $arprops = array();
+            $i = 0;
+            foreach ($props as $prop)
+            {
+                $i ++;
+                $stxt = htmlspecialchars($prop['text']);
+
+                $user = getUser($prop['authorid'], $this->ct_db);
+                $nickname = htmlspecialchars($user->getNickname());
+                $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
+
+                $date = i18nDate($prop['datetime'], $this->lang);
+
+                $txt = i18n('Revision #%(r)d by %(author)s on %(date)s.',
+                            array('r'      => $i,
+                                  'author' => $nick,
+                                  'date'   => $date));
+
+                array_push($arprops, array('string' => $stxt,
+                                           'type'   => $h[$prop['type']],
+                                           'author' => $nick,
+                                           'date'   => $date,
+                                           'txt'    => $txt,
+                                           'id'     => $prop['id']));
+            }
+            krsort($arprops);
+
+            if (count($arprops) > 0)
+                $cur = $arprops[count($arprops)-1];
+            else
+                $cur = -1;
+
+            $refs = htmlspecialchars($item['references']);
+            $refs = str_replace(' ', '<br />', $refs);
+
+            $construct['string']['string'] = $string;
+            $construct['string']['id'] = $item['id'];
+            $construct['string']['nprops'] = count($arprops);
+            $construct['string']['props'] = $arprops;
+            $construct['string']['cur'] = $cur;
+            $construct['string']['refs'] = $refs;
         }
 
         return $construct;

@@ -4624,7 +4624,7 @@ msgstr "Éditer les schémas de données"
 
 #: ../../inc/modules/admin/templates/admin-data.tpl:7
 msgid "Warning! These values are a critical part of your forge."
-msgstr "Attention ! Ces values sont une partie critique de votre forge."
+msgstr "Attention ! Ces valeurs sont une partie critique de votre forge."
 
 #: ../../inc/modules/admin/templates/admin-data.tpl:8
 msgid "Edit them with caution."
