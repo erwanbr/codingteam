@@ -113,6 +113,10 @@ blockquote p {
   border-top: 1px #f0f0f0 solid;
 }
 
+.border_top_big {
+  border-top: 3px #696969 solid;
+}
+
 .border_bottom {
   border-bottom: 1px #ccc solid;
 }

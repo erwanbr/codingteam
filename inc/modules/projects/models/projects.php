@@ -162,6 +162,12 @@ class Projects {
      */
     function addProject($project_array)
     {    
+        $content_dir = CT_BASEDIR.'/public/upload/projects/'.
+                       strtolower($project_array['dbname']).'/';
+
+        if (!is_dir($content_dir))
+            mkdir($content_dir, 0755);
+
         return $this->db->insert('projects',
                       array('name'         => $project_array['name'],
                             'dbname'       => $project_array['dbname'],

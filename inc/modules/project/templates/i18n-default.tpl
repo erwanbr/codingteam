@@ -24,6 +24,23 @@
       <th style="width: 20%;"><?=i18n('Contributors');?></th>
     </tr>
   </thead>
+  <tfoot>
+    <tr>
+      <td class="border_top_big"><strong><?=i18n('Overall status:');?></strong></td>
+      <td style="padding-left: 2px;" class="border_top_big">
+        <div style="float: left;">
+          <div class="translationprogressbar progressbar_left" style="background-color: #C1FFC1;width: <?=$global_bar_siza;?>px;"></div>
+          <div class="translationprogressbar progressbar_right" style="background-color: #FFDAB9;width: <?=$global_bar_sizb;?>px;"></div>
+          <br /><?=$global_text;?>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <span style="padding-left: 20px;font-weight: bold;"><?=$global_size;?>%</span>
+        </div>
+      </td>
+      <td class="border_top_big center"><strong><?=$global_contribs;?></strong></td>
+    </tr>
+  </tfoot>
   <tbody>
   <? $i=0; ?>
   <? foreach ($langs as $lang): ?>

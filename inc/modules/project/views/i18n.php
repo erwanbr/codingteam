@@ -253,6 +253,10 @@ class View {
                     is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                     $construct['is_admin'] = TRUE;
 
+            $global_siza = 0;
+            $global_sizb = 0;
+            $global_contribs = 0;
+
             $construct['langs'] = array();
             $i18n_list = explode(' ', $this->translations);
             $where = array('is_active' => TRUE);
@@ -287,6 +291,10 @@ class View {
 
                     $contribs = $this->project_i18n->getContributorsNumber($this->id, $lang);
 
+                    $global_siza += $stats['netproposals'];
+                    $global_sizb += $stats['translate'];
+                    $global_contribs += $contribs[1];
+
                     array_push($construct['langs'], array($lang,
                                                           $this->i18n[$lang],
                                                           (int)($siza * 4),
@@ -295,6 +303,28 @@ class View {
                                                           $txt,
                                                           $contribs[1]));
                 }
+
+            $construct['global_contribs'] = $global_contribs;
+            $construct['global_text'] = i18n('%(done)s string(s) on %(total)s are translated.',
+                     array('done'  => '<strong>'.$global_siza.'</strong>',
+                           'total' => '<strong>'.$global_sizb.'</strong>'));
+
+            if ($global_sizb > 0)
+            {
+                $gsiza = ($global_siza * 100 / $global_sizb);
+                $gsizb = ($global_sizb * 100 / $global_sizb) - $gsiza;
+
+                $construct['global_size'] = round($global_siza / $global_sizb * 100, 2);
+
+                $construct['global_bar_siza'] = (int)($gsiza * 4);
+                $construct['global_bar_sizb'] = (int)($gsizb * 4);
+            }
+            else
+            {
+                $construct['global_size'] = 0;
+                $construct['global_bar_siza'] = 0;
+                $construct['global_bar_sizb'] = 400;
+            }
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'admin')
         {
