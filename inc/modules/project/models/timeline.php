@@ -351,6 +351,23 @@ class Timeline {
                 }
                 break;
 
+            case 'i18n':
+                $cli18n = getClass('project.i18n', $this->ct_db);
+                $latest = $cli18n->getTranslationsByInterval($projectid, $date, $days);
+
+                foreach ($latest[0] as $item)
+                {
+                    $link = CT_BASEURL.'project/'.$dbname.'/i18n/log/'.$item['date'];
+
+                    array_push($return, array('title'  => $item['title'],
+                                              'time'   => $item['datetime'],
+                                              'link'   => $link,
+                                              'author' => $dbname,
+                                              'text'   => $item['text'],
+                                              'type'   => 'i18n'));
+                }
+                break;
+
             default:
                 exit('Error.');
         }

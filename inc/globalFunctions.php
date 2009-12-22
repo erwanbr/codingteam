@@ -442,7 +442,7 @@ function sendmail($subject, $text, $to, $db)
 /**
  * Verifiy the level of the user
  *
- * Exit with a 401 HTPP code if the level of the user is not the wished one. 
+ * Exit with a 401 HTTP code if the level of the user is not the wished one. 
  *
  * @param $user_id
  *   The database id of the user.
@@ -771,13 +771,21 @@ function invertedvsort($a, $b)
  *
  * @param $userinput
  *   The input text.
+ * @param $ct_db
+ *   The instance of the database class.
  * @return
  *   TRUE if this message would be a SPAM.
  */
-function spamfilter($userinput)
+function spamfilter($userinput, $ct_db)
 {
     $text = strtolower($userinput);
     $score = 0;
+
+    // Anonymous users can post something?
+    $config = getClass('config', $ct_db);
+    $authorized = $config->get('global', 'authorize-anonymous-posts');
+    if (!$authorized)
+        $score += 5;
 
     // One 'http://' equals one point
     $score += substr_count($text, 'http://');
@@ -800,7 +808,7 @@ function spamfilter($userinput)
                   'russia', 'girl', 'customer', 'invoice', 'low prices',
                   'price', 'income', 'revenue', 'purchase', 'vegas', 'club',
                   'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com',
-                  '. , ');
+                  '. , ', 'site', 'nice', 'congrat', 'good', 'photo', 'pic');
     foreach ($list as $word)
         $score += substr_count($text, $word) * 2;
 

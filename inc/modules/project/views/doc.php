@@ -114,7 +114,7 @@ class View {
                 exit('Error.');
 
             if (!$this->project_doc->load($this->id, $this->page_name))
-                exit('Error.');
+                $this->error->displayError(i18n('No content available.'), 0);
 
             $title = i18n('%(title)s - Revision history - Documentation - %(name)s',
                           array('title' => $this->page_name,
@@ -318,7 +318,7 @@ class View {
                     $this->form_error = i18n('Please verify the captcha.');
 
                 // Filter
-                if (spamfilter($this->form_text))
+                if (spamfilter($this->form_text, $this->ct_db))
                     $this->form_error = i18n('<strong>Post refused!</strong>'.
                                         ' You are an anonymous user. If you '.
                                         'want to post content without any '.
@@ -451,11 +451,10 @@ class View {
                     $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
                 }
 
-
                 array_push($construct['log'],
                     array('date' => $date[0],
                           'time' => $time,
-                          'nick' => $nick,
+                          'nick' => $nickname,
                           'log'  => htmlspecialchars($item['log'])));
             }
         }

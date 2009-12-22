@@ -274,6 +274,76 @@ class I18n {
     }
 
 
+    /*
+     * Get translations by interval
+     *
+     * Get all translations made for a project in a given date interval.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $date
+     *   The date to start from.
+     * @param $days
+     *   The number of days to go back.
+     * @return
+     *   An array.
+     */
+    public function getTranslationsByInterval($projectid, $date, $days)
+    {
+        $date_up = strtotime($date);
+        $date_down = ($date_up - (86400 * $days));
+
+        $l = date('Y-m-d H:i:s', $date_up);
+        $f = date('Y-m-d H:i:s', $date_down);
+        $s = date('Y-m-d H:i:s', 0);
+
+        $sql = $this->ct_db->select('projects_i18n, projects_i18n_proposals',
+array('projects_i18n.projectid'        => $projectid,
+      'projects_i18n_proposals.datetime' => array($f, $l, 'BETWEEN'),
+      'projects_i18n_proposals.text_id'   => array('projects_i18n.id', 'FIELD')),
+      'projects_i18n_proposals.text_id, projects_i18n_proposals.text, '.
+      'projects_i18n_proposals.datetime, projects_i18n_proposals.lang, '.
+      'projects_i18n_proposals.authorid, projects_i18n.text as base_text, '.
+      'projects_i18n_proposals.id',
+      'ORDER BY projects_i18n_proposals.id DESC');
+
+        $props_by_date = array();
+        foreach ($sql as $item)
+        {
+            $d = explode(' ', $item['datetime']);
+            $date = $d[0];
+
+            if (!array_key_exists($date, $props_by_date))
+                $props_by_date[$date] = 1;
+            else
+                $props_by_date[$date] ++;
+        }
+
+        $timeline = array();
+        $_tdt = array();
+
+        foreach ($sql as $item)
+        {
+            $d = explode(' ', $item['datetime']);
+            $date = $d[0];
+
+            if (!in_array($date, $_tdt))
+            {
+                $title = i18n('New translations proposed');
+                $text = i18n('At least %(nb)d new string(s) translated.',
+                             array('nb' => $props_by_date[$date]));
+
+                array_push($timeline, array('title'    => $title,
+                                            'text'     => $text,
+                                            'datetime' => $item['datetime'],
+                                            'date'     => $date));
+                array_push($_tdt, $date);
+            }
+        }
+
+        return array($timeline, $sql);
+    }
+
+
     /**
      * Submit proposal
      *

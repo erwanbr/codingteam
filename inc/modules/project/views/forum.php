@@ -345,7 +345,7 @@ class View {
                     $this->form_error = i18n('Please verify the captcha.');
 
                 // Filter
-                if (spamfilter($this->form_text))
+                if (spamfilter($this->form_text, $this->ct_db))
                     $this->form_error = i18n('<strong>Post refused!</strong>'.
                                         ' You are an anonymous user. If you '.
                                         'want to post content without any '.
@@ -426,7 +426,7 @@ class View {
                     $this->form_error = i18n('Please verify the captcha.');
 
                 // Filter
-                if (spamfilter($this->form_text))
+                if (spamfilter($this->form_text, $this->ct_db))
                     $this->form_error = i18n('<strong>Post refused!</strong>'.
                                         ' You are an anonymous user. If you '.
                                         'want to post content without any '.

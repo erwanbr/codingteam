@@ -818,6 +818,10 @@ a.pheader:hover {
   list-style-image: url('../../../public/images/icons/actions/mail-reply-all.png');
 }
 
+#content .timeline li.t-i18n {
+  list-style-image: url('../../../public/images/icons/apps/preferences-desktop-locale.png');
+}
+
 #content .fstree ul {
   vertical-align: middle;
   line-height: 1.5em;

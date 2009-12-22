@@ -232,6 +232,8 @@ class View {
 
                 deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/'.$lang, TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/i18n/translate/'.$lang.'/'.$tid);
+                deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/log', TRUE);
+                deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/i18n/translate/'.$lang.'/'.$tid);
             }
         }
@@ -633,6 +635,55 @@ class View {
             $construct['string']['props'] = $arprops;
             $construct['string']['cur'] = $cur;
             $construct['string']['refs'] = $refs;
+        }
+        elseif (isset($this->page[4]) && $this->page[4] == 'log')
+        {
+            $construct['__tpl__'] = 'i18n-log.tpl';
+
+            $construct['_prjname'] = $this->dbname;
+
+            $date = htmlspecialchars($this->page['5']);
+            $exp = explode('-', $date);
+            if (count($exp) == 3 && is_numeric($exp[0]) &&
+                is_numeric($exp[1]) &&  is_numeric($exp[2]))
+                $afterdate = date('Y-m-d', mktime(0, 0, 0, $exp[1],
+                                                  $exp[2] + 1, $exp[0]));
+            else
+                exit('Error.');
+
+            $sql = $this->project_i18n->getTranslationsByInterval($this->id, $afterdate, 1);
+            $results = $sql[1];
+            if (count($results) == 0)
+                $this->error->displayError(i18n('No history available.'), 0);
+
+            $construct['date'] = i18nDate($date, $this->lang);
+
+            $langs = array();
+            foreach ($results as $item)
+            {
+                $user = getUser($item['authorid'], $this->ct_db);
+                $nick = '<a href="users/show/'.
+                        htmlspecialchars($user->getNickname()).'">'.
+                        htmlspecialchars($user->getNickname()).'</a>';
+                $nck = htmlspecialchars($user->getNickname());
+
+                if (!array_key_exists($item['lang'], $langs))
+                    $langs[$item['lang']] = array();
+
+                if (!array_key_exists($nick, $langs[$item['lang']]))
+                    $langs[$item['lang']][$nick] = array();
+
+                if (!in_array($item['id'], $langs[$item['lang']][$nick]))
+                    $langs[$item['lang']][$nick][$item['id']] = array(
+                    'text_id'  => $item['text_id'],
+                    'text'     => htmlspecialchars($item['text']),
+                    'datetime' => i18nDate($item['datetime'], $this->lang),
+                    'nickname' => $nick,
+                    'lang'     => $item['lang']);
+            }
+
+            $construct['items'] = $langs;
+            $construct['_langs'] = $this->i18n;
         }
 
         return $construct;

@@ -99,7 +99,7 @@ class View {
             $this->tdays = 30;
 
         $feed = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
-                      'code', 'forum', 'forum-answers');
+                      'code', 'forum', 'forum-answers', 'i18n');
         $this->tfeeds = array();
         $f = array();
 
@@ -123,8 +123,9 @@ class View {
                                   'doc'           => TRUE,
                                   'code'          => TRUE,
                                   'forum'         => FALSE,
-                                  'forum-answers' => FALSE);
-            $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc', 'code');
+                                  'forum-answers' => FALSE,
+                                  'i18n'          => TRUE);
+            $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc', 'code', 'i18n');
         }
 
         // Get a timeline
@@ -200,7 +201,8 @@ class View {
                        'news'          => i18n('news'),
                        'doc'           => i18n('documentation'),
                        'browse'        => i18n('source code'),
-                       'forum'         => i18n('forum'));
+                       'forum'         => i18n('forum'),
+                       'i18n'          => i18n('internationalization'));
 
         // Get a timeline
         $construct['timeline'] = array();

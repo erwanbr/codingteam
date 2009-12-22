@@ -65,10 +65,11 @@ class View {
                                   'news'          => TRUE,
                                   'doc'           => TRUE,
                                   'code'          => TRUE,
-                                  'forum'         => TRUE,
-                                  'forum-answers' => TRUE);
+                                  'forum'         => FALSE,
+                                  'forum-answers' => FALSE,
+                                  'i18n'          => TRUE,);
             $this->f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
-                             'code', 'forum', 'forum-answers');
+                             'code', 'i18n');
         }
 
         $more = '';
@@ -228,7 +229,8 @@ class View {
                        'news'          => i18n('news'),
                        'doc'           => i18n('documentation'),
                        'browse'        => i18n('source code'),
-                       'forum'         => i18n('forum'));
+                       'forum'         => i18n('forum'),
+                       'i18n'          => i18n('internationalization'));
 
         // Get a timeline
         $construct['timeline'] = array();
