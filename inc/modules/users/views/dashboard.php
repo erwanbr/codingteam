@@ -42,7 +42,7 @@ class View {
         $this->tdays = 30;
 
         $feed = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
-                      'code', 'forum', 'forum-answers');
+                      'code', 'forum', 'forum-answers', 'i18n');
         $this->tfeeds = array();
         $this->f = array();
 
@@ -67,7 +67,7 @@ class View {
                                   'code'          => TRUE,
                                   'forum'         => FALSE,
                                   'forum-answers' => FALSE,
-                                  'i18n'          => TRUE,);
+                                  'i18n'          => TRUE);
             $this->f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
                              'code', 'i18n');
         }
