@@ -60,14 +60,6 @@ class View {
         $this->project_versions = getClass('project.versions', $this->ct_db);
         $this->project_bugs = getClass('project.bugs', $this->ct_db);
 
-        if (!empty($this->page[4]))
-        {
-            $explode = explode('?', $this->page[4]);
-            $this->page[4] = $explode[0];
-        }   
-        if (!empty($this->page[4]))
-            $explode = explode(':', $this->page[4]);
-
         if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]) && ereg("^[0-9]+$", $this->page[5]))
         {
             $this->bugid = $this->page[5];
@@ -91,36 +83,12 @@ class View {
         {
             $title = i18n('Bug tracking - %(name)s', array('name' => $this->name));
         }
-        elseif (!empty($this->page[4]) && ($this->page[4] == 'version' || $this->page[4] == 'milestone') && !empty($this->page[5]))
-        {
-            $explode = explode('?', $this->page[5]);
-            $this->page[5] = $explode[0];
-            
-            if (!$this->project_versions->versionExist($this->id, $this->page[5]))
-                $this->error->displayError(i18n('No version.'), 0);
-
-            $this->version = htmlspecialchars($this->page[5]);
-
-            if ($this->page[4] == 'version')
-                $t = i18n('Bugs in version %(v)s', array('v' => $this->version));
-            else
-                $t = i18n('Bugs in milestone %(v)s', array('v' => $this->version));
-
-            $title = i18n('%(text)s - %(name)s',
-                          array('text'    => $t,
-                                'name'    => $this->name));
-        }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'all')
+        elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 3) == 'all')
         {
             $title = i18n('All bugs - %(name)s', array('name' => $this->name));
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'filtred')
-        {
-            $title = i18n('All filtred bugs - %(name)s', array('name' => $this->name));
-        }
         else
             exit('Error.');
-
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -774,13 +742,13 @@ class View {
             else
                 $construct['author_nick'] = htmlspecialchars($nick);
 
-            if ($this->project_bugs->getAssignedid() == -1 || $this->project_bugs->getAssignedid() == 0)
-                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet!').'</em>';
-            else
+            if ($this->project_bugs->getAssignedid() != 0)
             {
                 $user = getUser($this->project_bugs->getAssignedid(), $this->ct_db);
                 $construct['assigned_nick'] = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
             }
+            else
+                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet!').'</em>';
 
             $construct['_bugid'] = $this->bugid;
             $construct['_type'] = $this->type;
@@ -1077,7 +1045,7 @@ class View {
                 $this->error->displayError($mess, 0);
             }
         }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'all')
+        elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 3) == 'all')
         {
             // Browse bugs
             $construct['__tpl__'] = 'bugs-all.tpl';   
