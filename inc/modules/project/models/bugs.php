@@ -245,6 +245,34 @@ class Bugs {
 
 
     /**
+     * Get reports with filter
+     *
+     * Get an array of filtered reports.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $condition (optional)
+     *   An array of coditon (key for field and value for condition).
+     * @param $field (optional)
+     *   All requested fields.
+     * @return
+     *   An array.
+     */
+    function getBugsWithFilter($projectid, $condition=array(), $field='*',
+                               $optional=null)
+    {
+        $condition['projectid'] = $projectid;
+
+        foreach ($condition as $name => $value)
+            if (!in_array($name, array('type', 'status', 'assignedid',
+                                       'version', 'milestone', 'projectid')))
+                unset($condition[$name]);
+
+        return $this->ct_db->select('projects_bugs', $condition,
+                                                     $field, $optional);
+    }
+
+
+    /**
      * Get bugs by interval
      *
      * Get all bugs added in a given date interval.

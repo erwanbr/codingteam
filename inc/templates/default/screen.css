@@ -145,6 +145,10 @@ blockquote p {
   border-right: 1px #ccc solid;
 }
 
+.border_all_light {
+  border: 1px #f0f0f0 solid;
+}
+
 .text_title {
   color: #505050;
   font-weight: bold;

@@ -84,7 +84,8 @@ class Database
      * @return
      *   The fetched results.
      */
-    function select($_table, $where, $what='*', $optional='', $operator='AND')
+    public function select($_table, $where, $what='*', $optional='',
+                           $operator='AND')
     {
         // Trying to select data
         try
@@ -120,35 +121,36 @@ class Database
                 {
                     $pre = (count($paramArray) ? ' '.$operator.' ' : '');
 
-                    if (!is_array($value))
+                    if (is_array($value))
                     {
-                        // key = value
-                        $sql .= $pre.$o.$key.$o.' = ?';
-                        array_push($paramArray, $value);
+                        $i = 0;
+                        if ($pre == '')
+                            $sql .= '(';
+
+                        foreach ($value as $field)
+                        {
+                            $ret = $this->select_where_request($key, $field, 
+                                                               $o.$key.$o);
+
+                            if ($i)
+                                $sql .= ' OR ';
+                            elseif ($pre != '')
+                                $sql .= $pre.'(';
+
+                            $sql .= $ret['sql'];
+                            $paramArray = array_merge($paramArray,
+                                                      $ret['paramArray']);
+                            $i++;
+                        }
+                        $sql .= ')';
                     }
-                    elseif ($value[1] == 'LIKE' || $value[1] == 'NOT LIKE')
+                    else
                     {
-                        // key LIKE %value%
-                        $sql .= $pre.$o.$key.$o.' '.$value[1].' ?';
-                        array_push($paramArray, '%'.$value[0].'%');
-                    }
-                    elseif ($value[1] == 'FIELD')
-                    {
-                        // key = value (Warning: value is not escaped)
-                        $sql .= $pre.$o.$key.$o.' = '.$o.$value[0].$o;
-                    }
-                    elseif ($value[1] == '!')
-                    {
-                        // key != value
-                        $sql .= $pre.$o.$key.$o.' != ?';
-                        array_push($paramArray, $value[0]);
-                    }
-                    elseif ($value[2] == 'BETWEEN')
-                    {
-                        // key BETWEEN first_value and second_value
-                        $sql .= $pre.$o.$key.$o.' BETWEEN ? and ?';
-                        array_push($paramArray, $value[0]);
-                        array_push($paramArray, $value[1]);
+                        $ret = $this->select_where_request($key, $value,
+                                                           $pre.$o.$key.$o);
+                        $sql .= $ret['sql'];
+                        $paramArray = array_merge($paramArray,
+                                                  $ret['paramArray']);
                     }
                 }
 
@@ -187,6 +189,47 @@ class Database
     }
 
 
+    private function select_where_request($key, $value, $field)
+    {
+        $paramArray = array();
+        $sql = '';
+
+        if (!is_array($value))
+        {
+            // key = value
+            $sql .= $field.' = ?';
+            array_push($paramArray, $value);
+        }
+        elseif ($value[1] == 'LIKE' || $value[1] == 'NOT LIKE')
+        {
+            // key LIKE %value%
+            $sql .= $field.' '.$value[1].' ?';
+            array_push($paramArray, '%'.$value[0].'%');
+        }
+        elseif ($value[1] == 'FIELD')
+        {
+            // key = value (Warning: value is not escaped)
+            $sql .= $field.' = \''.$value[0].'\'';
+        }
+        elseif ($value[1] == '!')
+        {
+            // key != value
+            $sql .= $field.' != ?';
+            array_push($paramArray, $value[0]);
+        }
+        elseif ($value[2] == 'BETWEEN')
+        {
+            // key BETWEEN first_value and second_value
+            $sql .= $field.' BETWEEN ? and ?';
+            array_push($paramArray, $value[0]);
+            array_push($paramArray, $value[1]);
+        }
+
+        return array('sql'        => $sql,
+                     'paramArray' => $paramArray);
+    }
+
+
     /**
      * Insert
      *
@@ -198,7 +241,7 @@ class Database
      * @return
      *   The database id of this record.
      */
-    function insert($table, $data)
+    public function insert($table, $data)
     {
         if (!is_array($data))
             exit('Error: datas must be in an array.');
@@ -256,7 +299,7 @@ class Database
      * @param $where
      *   An array like 'field' => 'value'.
      */
-    function update($table, $data, $where)
+    public function update($table, $data, $where)
     {
         // Trying to update data
         try
@@ -321,7 +364,7 @@ class Database
      * @param $where
      *   An array like 'field' => 'value'.
      */
-    function delete($table, $where)
+    public function delete($table, $where)
     {
         // Trying to delete data
         try
@@ -374,7 +417,7 @@ class Database
      * @return
      *   The safe entry.
      */
-    function cleanentry($postval, $line)
+    public function cleanentry($postval, $line)
     {
         if ($line)
             $postval = preg_replace('[\x00-\x1f]', '', $postval);
@@ -395,7 +438,7 @@ class Database
      * @return
      *   The time.
      */
-    function getExecutionTime()
+    public function getExecutionTime()
     {
         return round($this->time, 2);
     }

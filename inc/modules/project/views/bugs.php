@@ -61,6 +61,11 @@ class View {
         $this->project_bugs = getClass('project.bugs', $this->ct_db);
 
         if (!empty($this->page[4]))
+        {
+            $explode = explode('?', $this->page[4]);
+            $this->page[4] = $explode[0];
+        }   
+        if (!empty($this->page[4]))
             $explode = explode(':', $this->page[4]);
 
         if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]) && ereg("^[0-9]+$", $this->page[5]))
@@ -88,6 +93,9 @@ class View {
         }
         elseif (!empty($this->page[4]) && ($this->page[4] == 'version' || $this->page[4] == 'milestone') && !empty($this->page[5]))
         {
+            $explode = explode('?', $this->page[5]);
+            $this->page[5] = $explode[0];
+            
             if (!$this->project_versions->versionExist($this->id, $this->page[5]))
                 $this->error->displayError(i18n('No version.'), 0);
 
@@ -106,8 +114,13 @@ class View {
         {
             $title = i18n('All bugs - %(name)s', array('name' => $this->name));
         }
+        elseif (!empty($this->page[4]) && $this->page[4] == 'filtred')
+        {
+            $title = i18n('All filtred bugs - %(name)s', array('name' => $this->name));
+        }
         else
             exit('Error.');
+
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -121,7 +134,8 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $title,
-                                'javascript' => 'public/textview-func.js');
+                                'javascript' => 'public/textview-func.js',
+                                'javascript' => 'public/timeline-hideshow.js');
 
         if (empty($this->page[4]))
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs';
@@ -395,7 +409,7 @@ class View {
                     else
                         $this->error->displayError(i18n('Insufficient granted powers.'), 0);
             }
-            elseif (count($_POST) == 6 && !isset($_POST['name']) && !isset($_POST['text']))
+            elseif (count($_POST) == 6 && !isset($_POST['name']) && !isset($_POST['text']) && !isset($_POST['nbbugs']))
             {
                 if ($this->ct_session->isLogged())
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-basic'))
@@ -695,8 +709,7 @@ class View {
                                   'type'              => $this->form_type,
                                   'datetime'          => date('Y-m-d H:i:s')));
 
-                deleteCacheVersion('/project/'.$this->dbname.'/bugs');
-                deleteCacheVersion('/project/'.$this->dbname.'/bugs/version/'.$this->form_version, TRUE);
+                deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
@@ -761,13 +774,13 @@ class View {
             else
                 $construct['author_nick'] = htmlspecialchars($nick);
 
-            if ($this->project_bugs->getAssignedid() != 0)
+            if ($this->project_bugs->getAssignedid() == -1 || $this->project_bugs->getAssignedid() == 0)
+                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet!').'</em>';
+            else
             {
                 $user = getUser($this->project_bugs->getAssignedid(), $this->ct_db);
                 $construct['assigned_nick'] = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
             }
-            else
-                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet!').'</em>';
 
             $construct['_bugid'] = $this->bugid;
             $construct['_type'] = $this->type;
@@ -1064,94 +1077,123 @@ class View {
                 $this->error->displayError($mess, 0);
             }
         }
-        elseif (!empty($this->page[4]) && ($this->page[4] == 'version' ||
-                $this->page[4] == 'milestone' || $this->page[4] == 'all'))
+        elseif (!empty($this->page[4]) && $this->page[4] == 'all')
         {
-            if ($this->page[4] == 'all')
-                $construct['__tpl__'] = 'bugs-all.tpl';
-            else
-            {
-                $construct['__tpl__'] = 'bugs-version.tpl';
-                $construct['_version'] = htmlspecialchars($this->version);
+            // Browse bugs
+            $construct['__tpl__'] = 'bugs-all.tpl';   
 
-                if ($this->page[4] == 'version')
-                    $t = i18n('Bugs in version %(v)s', array('v' => $this->version));
-                else
-                    $t = i18n('Bugs in milestone %(v)s', array('v' => $this->version));
-
-                $construct['htitle'] = $t;
-
-                $construct['what'] = (($this->page[4] == 'version') ?
-                                       'version' : 'milestone');
-            }
-
-            // Version, milestone or all: browse
             $construct['_dbname'] = $this->dbname;
             $construct['_priority'] = $this->priority;
             $construct['_status'] = $this->status;
 
-            if ($this->page[4] == 'version')
-                $mile = FALSE;
-            elseif ($this->page[4] == 'milestone')
-                $mile = TRUE;
+            if (isset($_GET['nbbugs']) && is_numeric($_GET['nbbugs']) && $_GET['nbbugs'] > 0)
+                $conf = $_GET;
+            else
+                $conf = array('nbbugs' => 30);
+
+            $filterparam = array('type'       => '',
+                                 'status'     => '',
+                                 'assignedid' => '');
+
+            if (isset($conf['withversion']) && !is_null($conf['withversion']))
+                if (isset($conf['version']) && !is_null($conf['version']))
+                    $filterparam['version'] = $conf['version'];
+
+            if (isset($conf['withmilestone']) && !is_null($conf['withmilestone']))
+                if (isset($conf['milestone']) && !is_null($conf['milestone']))
+                    $filterparam['milestone'] = $conf['milestone'];
+
+            if (isset($conf['onlybug']) && !is_null($conf['onlybug']))
+                $filterparam['type'] = array('bugreport');
+
+            if (isset($conf['onlyfeaturerequest']) && !is_null($conf['onlyfeaturerequest']))
+                $filterparam['type'] = (!is_array($filterparam['type'])) ? array('featurerequest') : array_merge($filterparam['type'], array('featurerequest'));
+
+            if (isset($conf['notassign']) && !is_null($conf['notassign']))
+                $filterparam['assignedid'] = array(0);
+
+            if (isset($conf['assignedtome']) && !is_null($conf['assignedtome']))
+                $filterparam['assignedid'] = (!is_array($filterparam['assignedid'])) ? array($_SESSION['id']) : array_merge($filterparam['assignedid'], array($_SESSION['id']));
+
+            if (isset($conf['assignedto']) && !is_null($conf['assignedto']))
+                if (isset($conf['assignedusers']) && !is_null($conf['assignedusers']))
+                    $filterparam['assignedid'] = $conf['assignedusers'];
+
+            if (isset($conf['active']) && !is_null($conf['active']))
+                $filterparam['status'] = array('confirmed', 'working');
+
+            if (isset($conf['closed']) && !is_null($conf['closed']))
+                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('rejected', 'resolved') : array_merge($filterparam['status'], array('rejected', 'resolved'));
+
+            if (isset($conf['unconfirmed']) && !is_null($conf['unconfirmed']))
+                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('unconfirmed') : array_merge($filterparam['status'], array('unconfirmed'));
+
+            if (isset($conf['waiting']) && !is_null($conf['waiting']))
+                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('needinformations', 'needcontributors', 'needtests') : array_merge($filterparam['status'], array('needinformations', 'needcontributors', 'needtests'));
+
+            foreach ($filterparam as $key => $value)
+               if (empty($filterparam[$key]))
+                  unset($filterparam[$key]);
 
             $authorize = array('id:asc', 'id:desc',
                                'name:asc', 'name:desc',
                                'priority:desc',
                                'type:asc', 'type:desc',
-                               'status:asc', 'status:desc');
+                               'status:asc', 'status:desc',
+                               'version:asc', 'version:desc');
 
-            $onlyclosed = FALSE;
-
-            if (!empty($this->page[6]) && ($this->page[6] == 'forceclosed' ||
-                                           $this->page[6] == 'onlyclosed'))
+            if(isset($_GET['order']) && in_array($_GET['order'], $authorize))
             {
-                if ($this->page[6] == 'onlyclosed')
-                    $onlyclosed = TRUE;
-
-                $showclosed = TRUE;
-
-                if (isset($this->page[7]))
-                    $arg0 = $this->page[7];
-
-                if (isset($this->page[8]))
-                    $arg1 = $this->page[8];
+                list($orderby, $rule) = explode(':', $_GET['order']);
+                $ordersql = 'ORDER BY `'.$orderby.'`'.strtoupper($rule).' ';
             }
             else
             {
-                $showclosed = FALSE;
-
-                if (isset($this->page[6]))
-                    $arg0 = $this->page[6];
-
-                if (isset($this->page[7]))
-                    $arg1 = $this->page[7];
+                $orderby = 'priority';
+                $ordersql = 'ORDER BY `priority` ASC ';
             }
 
-            if ($this->page[4] == 'all')
+            $max = ($conf['nbbugs'] > 0) ? $conf['nbbugs'] : 30;
+
+            if (!empty($_GET['page']) && ereg("^[0-9]+$", $_GET['page']))
+                $page = ($_GET['page'] - 1);
+            else
+                $page = 0;
+
+            // Some verifications before SQL work
+            $ars = array('withversion', 'version', 'withmilestone', 'milestone',
+                         'onlybug', 'onlyfeaturerequest', 'notassign',
+                         'assignedtome', 'assignedto', 'assignedusers',
+                         'active', 'closed', 'unconfirmed', 'waiting',
+                         'nbbugs', 'page', 'order');
+            foreach ($conf as $key => $value)
             {
-                array_push($authorize, 'version:asc');
-                array_push($authorize, 'version:desc');
+                if (!in_array($key, $ars))
+                    exit('Error.');
+                elseif (in_array($key, array('version', 'milestone')))
+                {
+                    if (!$this->project_versions->versionExist($this->id, $value))
+                        exit('Error.');
+                }
+                elseif (!in_array($key, array('version', 'milestone')) && $key != 'order')
+                {
+                    if (!ereg("^[0-9]+$", $value))
+                        exit ('Error.');
+                }
+                elseif ($key == 'order')
+                {
+                    $exp = explode(':', $value);
+                    if (!in_array($exp[0], array('id', 'name', 'priority', 'status', 'version')))
+                        exit('Error.');
 
-                $showclosed = TRUE;
-
-                if (isset($this->page[5]))
-                    $arg0 = $this->page[5];
-
-                if (isset($this->page[6]))
-                    $arg1 = $this->page[6];
+                    if (!in_array($exp[1], array('asc', 'desc')))
+                        exit('Error.');
+                }
             }
 
-            $construct['showclosed'] = $showclosed;
+            $bugs = $this->project_bugs->getBugsWithFilter($this->id, $filterparam);
+            $totalbugs = count($bugs);
 
-            if (!empty($arg0) && ereg("^[0-9]+$", $arg0))
-                $page = ($arg0 - 1);
-            elseif (!empty($arg1) && ereg("^[0-9]+$", $arg1))
-                $page = ($arg1 - 1);
-            elseif (!isset($page))
-                $page = FALSE; 
-
-            $max = 30;
             if(!$page)
             {
                 $start = 0;
@@ -1160,87 +1202,40 @@ class View {
             else
                 $start = $page * $max;
 
-            if (empty($arg0) || ereg("^[0-9]+$", $arg0))
-                list($orderby, $rule) = array('priority', 'asc');
-            else
-                list($orderby, $rule) = explode(':', $arg0);
+            $bugs = $this->project_bugs->getBugsWithFilter($this->id, $filterparam, '*',
+                                                           $ordersql.'LIMIT '.$start.','.$max);
 
-            if (!$showclosed)
+            $linkstr = '';
+            $construct['linkstr'] = '';
+            foreach ($_GET as $key => $value)
             {
-                $mode = 0;
-                $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
-                       ', datetime DESC LIMIT '.$start.','.$max;
-            }
-            elseif ($onlyclosed)
-            {
-                $mode = 1;
-                $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
-                       ', datetime DESC LIMIT '.$start.','.$max;
-            }
-            else
-            {
-                $mode = 2;
-                $sql = 'ORDER BY '.$orderby.' '.strtoupper($rule).
-                       ', datetime DESC LIMIT '.$start.','.$max;
-            }
-
-            if (in_array($this->page[4], array('version', 'milestone')))
-                $bugs_list = $this->project_bugs->getBugsByVersion($this->id,
-                                                                   $this->version,
-                                                                   $sql,
-                                                                   $mile,
-                                                                   $mode);
-            else
-                $bugs_list = $this->project_bugs->getBugs($this->id, $sql);
-
-            $construct['orderby'] = $orderby;
-
-            // Pagination
-            $construct['pagination'] = array();
-            $str = '';
-
-            if (in_array($this->page[4], array('version', 'milestone')))
-            {
-                if (!$showclosed)
-                    $totalbugs = $this->project_bugs->countReportsByMode($this->id, $this->version, $mode, $mile);
-                elseif ($onlyclosed)
-                    $totalbugs = $this->project_bugs->countReportsByMode($this->id, $this->version, $mode, $mile);
+                if ($key == 'order')
+                    $linkstr .= '&amp;'.$key.'='.$value;
+                elseif ($key == 'page')
+                    $construct['linkstr'] .= '&amp;'.$key.'='.$value;
                 else
-                    $totalbugs = $this->project_bugs->countReports($this->id, $this->version, '', $mile);
+                {
+                    $linkstr .= '&amp;'.$key.'='.$value;
+                    $construct['linkstr'] .= '&amp;'.$key.'='.$value;
+                }
             }
-            else
-                $totalbugs = $this->project_bugs->countReports($this->id);
 
             $i = 0;
+            $str = '';
 
             if($totalbugs > $max)
             {
                 while($i < ($totalbugs / $max))
                 {
                     if($i != $page)
-                    {
-                        if (isset($this->version))
-                            $sup = $this->page[4].'/'.$this->version;
-                        else
-                            $sup = 'all';
-                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/'.$sup;
-                        if ($showclosed && in_array($this->page[4], array('version', 'milestone')))
-                            $str .= '/forceclosed';
-                        if ((isset($arg0) && in_array($arg0, $authorize)))
-                            $str .= '/'.$arg0;
-                        if ($i != 0)
-                            $str .= '/'.($i + 1);
-                        $str .= '">'.($i + 1).'</a>';
-                    }
+                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/all?page='.($i + 1).
+                                $linkstr.'">'.($i + 1).'</a>';
                     else
-                    {
                         $str .= '&nbsp;<b>'.($i + 1).'</b>';
-                    }
 
                     $i++;
                 }
             }
-
             $construct['pagination']['links'] = $str;
 
             if ($i > ($page + 1))
@@ -1258,9 +1253,10 @@ class View {
                                                            'max'   => $total,
                                                            'total' => $totalbugs));
 
-            // Bugs
+            $construct['versions'] = $this->project_versions->getVersions($this->id);
+
             $construct['bugs'] = array();
-            foreach ($bugs_list as $bug)
+            foreach ($bugs as $bug)
             {
                 $has_attachements = $this->project_bugs->bugHasAttachement($bug['id']);
 
@@ -1303,6 +1299,23 @@ class View {
                                'pr_color'         => $colors[$bug['priority']],
                                'st_color'         => $st_color));
             }
+
+            $construct['orderby'] = $orderby;
+            $construct['filter'] = $conf;
+
+            $prjadmins = getClass('project.admins', $this->ct_db);
+            $admins = $prjadmins->getAdmins($this->id, 'project');
+            array_push($admins, array('userid' => $this->userid));
+
+            $adms = array();
+            foreach ($admins as $item)
+            {
+                $user = getUser($item['userid'], $this->ct_db);
+                $nick = htmlspecialchars($user->getNickname());
+
+                $adms[$item['userid']] = $nick;
+            }
+            $construct['adminslist'] = $adms;
         }
         elseif (empty($this->page[4]))
         {
@@ -1399,6 +1412,8 @@ class View {
                                  'tx' => $txt));
             }
         }
+        else
+            $this->error->displayError(i18n('Wrong request.'), 0);
 
         return $construct;
     }

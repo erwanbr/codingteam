@@ -1,4 +1,73 @@
 <h1><?=i18n('Bug tracking');?></h1>
+
+<form method="get" action="<?=getURLbyTags($this->page);?>">
+  <div class="evidence">
+    <h4 onclick="javascript:hideorshow();"><?=i18n('Filter these bugs');?></h4>
+    <div id="formconf">
+      <table style="width: 80%;" class="border_top border_bottom border_left border_right">
+        <tr>
+          <td style="width: 50%;vertical-align: top;" class="border_all_light">
+            <?=i18n('Number of visible bugs:');?>
+            <input type="text" name="nbbugs" value="<?=((!is_null($filter['nbbugs'])) ? $filter['nbbugs'] : '100');?>" size="4" />
+          </td>
+          <td style="vertical-align: top;" class="border_all_light">
+            <strong><?=i18n('By type:');?></strong><br />
+            <label><input type="checkbox" name="onlybug" value="1" <?=((isset($filter['onlybug'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show bugs');?></label>
+            <label><input type="checkbox" name="onlyfeaturerequest" value="1" <?=((isset($filter['onlyfeaturerequest'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show feature requests');?></label>
+          </td>
+        </tr>
+        <tr>
+          <td style="vertical-align: top;" class="border_all_light">
+            <strong><?=i18n('By status:');?></strong><br />
+            <label><input type="checkbox" name="active" value="1" <?=((isset($filter['active'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show active bugs');?></label>
+            <label><input type="checkbox" name="closed" value="1" <?=((isset($filter['closed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show closed bugs');?></label>
+            <label><input type="checkbox" name="waiting" value="1" <?=((isset($filter['waiting'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show waiting bugs');?></label>
+            <label><input type="checkbox" name="unconfirmed" value="1" <?=((isset($filter['unconfirmed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show unconfirmed bugs');?></label>
+          </td>
+          <td style="vertical-align: top;" class="border_all_light">
+            <strong><?=i18n('By assigning:');?></strong><br />
+            <label><input type="checkbox" name="assignedtome" value="1" <?=((isset($filter['assignedtome'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Assigned to me');?></label>
+            <label><input type="checkbox" name="notassign" value="1" <?=((isset($filter['notassign'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show bugs not assigned');?></label>
+
+            <label><input type="checkbox" name="assignedto" value="1" <?=((isset($filter['assignedto'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Assigned to:');?></label>
+            <select name="assignedusers" style="width: 150px;">
+              <? foreach ($adminslist as $key => $value): ?>
+                <option <?=((isset($filter['assignedusers']) && $key == $filter['assignedusers']) ? 'selected="selected"' : '');?> value="<?=$key;?>" >&nbsp;<?=$value;?></option>
+              <? endforeach; ?>
+            </select>
+          </td>
+        </tr>
+        <? if(!empty($versions)): ?>
+          <tr>
+            <td style="vertical-align: top;" class="border_all_light">
+              <strong><?=i18n('Version:');?></strong><br />
+              <label><input type="checkbox" name="withversion" value="1" <?=((isset($filter['withversion'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show only version:');?></label>
+              <select name="version">
+                <? foreach ($versions as $version): ?>
+                  <option <?=((isset($filter['version']) && $version['version'] == $filter['version']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
+                <? endforeach; ?>
+              </select>
+            </td>
+            <td style="vertical-align: top;" class="border_all_light">
+              <strong><?=i18n('Milestone:');?></strong><br />
+              <label><input type="checkbox" name="withmilestone" value="1" <?=((isset($filter['withmilestone'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show only milestone:');?></label>
+              <select name="milestone">
+                <? foreach ($versions as $version) : ?>
+                  <option <?=((isset($filter['milestone']) && $version['version'] == $filter['milestone']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
+                <? endforeach; ?>
+              </select>
+            </td>
+          </tr>
+        <? endif; ?>
+      </table>
+
+      <p>
+        <input type="submit" value="<?=i18n('Update');?>" class="submit" />
+      </p>
+    </div>
+  </div>
+</form>
+
 <p><a href="project/<?=$_dbname;?>/bugs/add"><?=i18n('» Click here to report a bug on this project.');?></a></p>
 
 <h2><?=i18n('All reported bugs');?></h2>
@@ -7,50 +76,50 @@
   <thead>
     <tr>
       <th style="width: 5%;" <?=(($orderby == 'id') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/all/id:asc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=id:asc<?=$linkstr;?>">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/all/id:desc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=id:desc<?=$linkstr;?>">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('ID');?>
       </th>
 
       <th <?=(($orderby == 'name') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/all/name:asc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=name:asc<?=$linkstr;?>">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/all/name:desc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=name:desc<?=$linkstr;?>">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Name');?>
       </th>
 
       <th style="width: 10%;" <?=(($orderby == 'priority') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/all/priority:asc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=priority:asc<?=$linkstr;?>">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/all/priority:desc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=priority:desc<?=$linkstr;?>">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Priority');?>
       </th>
 
       <th style="width: 10%;" <?=(($orderby == 'status') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/all/status:asc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=status:asc<?=$linkstr;?>">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/all/status:desc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=status:desc<?=$linkstr;?>">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Status');?>
       </th>
 
       <th style="width: 10%;" <?=(($orderby == 'version') ? 'class="current-th"' : '');?>>
-        <a href="project/<?=$_dbname;?>/bugs/all/version:asc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=version:asc<?=$linkstr;?>">
           <img src="public/images/sort-asc.gif" alt="sort" /></a>
 
-        <a href="project/<?=$_dbname;?>/bugs/all/version:desc">
+        <a href="project/<?=$_dbname;?>/bugs/all?order=version:desc<?=$linkstr;?>">
           <img src="public/images/sort-desc.gif" alt="sort" /></a>
 
         <?=i18n('Version');?>
@@ -90,7 +159,7 @@
           <? endif; ?>
 
           <? if (in_array($bugs[$i]['priority'], array('blocker', 'critical'))): ?>
-            <img src="public/images/important.png" title="<?=$_priority[$bugs[$i]['priority']];?>" alt="<?=$_priority[$bugs[$i]['priority']];?>" style="float: right;padding-left: 5px;" />
+            <img src="public/images/important.png" title="<?=$_priority[$bugs[$i]['priority']];?>" alt="<?=$bugs[$i]['priority'];?>" style="float: right;padding-left: 5px;" />
           <? endif; ?>
 
           <a href="project/<?=$_dbname;?>/bugs/show/<?=$bugs[$i]['id'];?>" style="display: block;"><?=$bugs[$i]['name'];?></a>
@@ -102,7 +171,7 @@
           <?=$_status[$bugs[$i]['status']];?>
         </td>
         <td style="color: #<?=$bugs[$i]['st_color'];?>;" class="center <?=$cl;?>">
-          <a href="project/<?=$_dbname;?>/bugs/version/<?=$bugs[$i]['version'];?>/forceclosed">
+          <a href="project/<?=$_dbname;?>/bugs/all?nbbugs=30&amp;withversion=1&amp;version=<?=$bugs[$i]['version'];?>">
             <?=$bugs[$i]['version'];?></a>
         </td>
       </tr>

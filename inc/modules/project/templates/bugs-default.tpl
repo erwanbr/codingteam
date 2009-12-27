@@ -61,8 +61,8 @@
       <td class="border_bottom_dotted" style="width: 2%;background: #<?=$version['bg'];?>;" title="<?=$version['st'];?>">&nbsp;</td>
       <td class="border_bottom_dotted" style="width: 15%;"><strong><?=$version['vn'];?></strong></td>
       <td class="border_bottom_dotted" style="width: 63%;">
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$version['vn'];?>"><?=i18n('view only active bugs');?></a> -
-        <a href="project/<?=$_dbname;?>/bugs/version/<?=$version['vn'];?>/forceclosed"><?=i18n('view all bugs (including closed)');?></a>
+        <a href="project/<?=$_dbname;?>/bugs/all?nbbugs=30&amp;withversion=1&amp;version=<?=$version['vn'];?>&amp;active=1&amp;waiting=1&amp;unconfirmed=1"><?=i18n('view only active bugs');?></a> -
+        <a href="project/<?=$_dbname;?>/bugs/all?nbbugs=30&amp;withversion=1&amp;version=<?=$version['vn'];?>"><?=i18n('view all bugs (including closed)');?></a>
       </td>
       <td class="border_bottom_dotted" style="width: 20%;"><?=$version['tx'];?></td>
     </tr>
