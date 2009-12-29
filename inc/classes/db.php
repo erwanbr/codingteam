@@ -121,36 +121,47 @@ class Database
                 {
                     $pre = (count($paramArray) ? ' '.$operator.' ' : '');
 
-                    if (is_array($value))
+                    switch ($value)
                     {
-                        $i = 0;
-                        if ($pre == '')
-                            $sql .= '(';
+                        case (!is_array($value)):
+                        case (isset($value[1]) && $value[1] == 'LIKE'):
+                        case (isset($value[1]) && $value[1] == 'NOT LIKE'):
+                        case (isset($value[1]) && $value[1] == 'FIELD'):
+                        case (isset($value[1]) && $value[1] == '!'):
+                        case (isset($value[2]) && $value[2] == 'BETWEEN'):
 
-                        foreach ($value as $field)
-                        {
-                            $ret = $this->select_where_request($key, $field, 
-                                                               $o.$key.$o);
-
-                            if ($i)
-                                $sql .= ' OR ';
-                            elseif ($pre != '')
-                                $sql .= $pre.'(';
-
+                            $ret = $this->select_where_request($key, $value,
+                                                               $pre.$o.$key.$o,
+                                                               $o);
                             $sql .= $ret['sql'];
                             $paramArray = array_merge($paramArray,
                                                       $ret['paramArray']);
-                            $i++;
-                        }
-                        $sql .= ')';
-                    }
-                    else
-                    {
-                        $ret = $this->select_where_request($key, $value,
-                                                           $pre.$o.$key.$o);
-                        $sql .= $ret['sql'];
-                        $paramArray = array_merge($paramArray,
-                                                  $ret['paramArray']);
+                        break;
+
+                        case (is_array($value)):
+
+                            $i = 0;
+                            if ($pre == '')
+                                $sql .= '(';
+
+                            foreach ($value as $field)
+                            {
+                                $ret = $this->select_where_request($key, $field,
+                                                                   $o.$key.$o,
+                                                                   $o);
+
+                                if ($i)
+                                    $sql .= ' OR ';
+                                elseif ($pre != '')
+                                    $sql .= $pre.'(';
+
+                                $sql .= $ret['sql'];
+                                $paramArray = array_merge($paramArray,
+                                                          $ret['paramArray']);
+                                $i++;
+                            }
+                            $sql .= ')';
+                        break;
                     }
                 }
 
@@ -189,7 +200,7 @@ class Database
     }
 
 
-    private function select_where_request($key, $value, $field)
+    private function select_where_request($key, $value, $field, $o)
     {
         $paramArray = array();
         $sql = '';
@@ -209,7 +220,7 @@ class Database
         elseif ($value[1] == 'FIELD')
         {
             // key = value (Warning: value is not escaped)
-            $sql .= $field.' = \''.$value[0].'\'';
+            $sql .= $field.' = '.$o.$value[0].$o;
         }
         elseif ($value[1] == '!')
         {
