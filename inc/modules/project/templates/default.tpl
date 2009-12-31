@@ -123,61 +123,79 @@
 
       <? foreach ($adm_versions as $version): ?>
         <form action="<?=getURLbyTags($this->page);?>" method="post">
-          <p style="width: 150px;float: left;padding-top: 8px;font-weight: bold;"><?=$version['version'];?></p>
-          <p>
-            <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
-            &nbsp;&nbsp;&nbsp;
-            <select name="status" style="width: 150px;">
-              <? foreach ($available_status as $key => $value): ?>
-                <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
-              <? endforeach; ?>
-            </select>
-            &nbsp;&nbsp;&nbsp;
-            <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
-            &nbsp;&nbsp;&nbsp;
-            <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
-            <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"
-              onclick="javascript: return confirm('<?=i18n('Do you really want to delete this version?\n'.
-              'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
-              'some of your content will be broken.');?>');" />
-          </p>
+          <table style="width: 60%;">
+            <tr>
+              <td style="width: 20%;"><?=$version['version'];?></td>
+              <td style="width: 200px;">
+                <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
+                <select name="status" style="width: 150px;">
+                  <? foreach ($available_status as $key => $value): ?>
+                    <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
+                  <? endforeach; ?>
+                </select>
+              </td>
+              <td style="width: 75px;">
+                <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
+              </td>
+              <td>
+                <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
+                <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"
+                  onclick="javascript: return confirm('<?=i18n('Do you really want to delete this version?\n'.
+                  'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
+                  'some of your content will be broken.');?>');" />
+              </td>
+            </tr>
+          </table>
         </form>
       <? endforeach; ?>
     <? endif; ?>
 
     <h3><?=i18n('Add a version');?></h3>
     <form action="<?=getURLbyTags($this->page);?>" method="post">
-      <p style="position: absolute;">
-        <strong><?=i18n('Version: ');?></strong><br />&nbsp;
-        <input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" />
-      </p>
-      <p style="position: relative;margin-left: 250px;">
-        <strong><?=i18n('Status: ');?></strong><br />&nbsp;
-        <select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">
-          <? foreach ($available_status as $key => $value): ?>
-            <option value="<?=$key;?>"><?=$value;?></option>
-          <? endforeach; ?>
-        </select>
-        <input style="position: absolute;width: 200px;" class="submit" type="submit" value="<?=i18n('Add this version');?>" />
-      </p>
+      <table style="width: 60%;">
+        <tr>
+          <td>
+            <strong><?=i18n('Version: ');?></strong><br />&nbsp;
+            <input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" />
+          </td>
+          <td>
+            <strong><?=i18n('Status: ');?></strong><br />&nbsp;
+            <select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">
+              <? foreach ($available_status as $key => $value): ?>
+                <option value="<?=$key;?>"><?=$value;?></option>
+              <? endforeach; ?>
+            </select>
+          </td>
+          <td>
+            &nbsp;<br />&nbsp;
+            <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this version');?>" />
+          </td>
+        </tr>
+      </table>
     </form>
 
     <h3><?=i18n('Add an administrator');?></h3>
     <form action="<?=getURLbyTags($this->page);?>" method="post">
-      <p style="position: absolute;">
-        <strong><?=i18n('Nickname: ');?></strong><br />&nbsp;
-        <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" />
-      </p>
-
-      <p style="position: relative;margin-left: 250px;">
-        <strong><?=i18n('Role: ');?></strong><br />&nbsp;
-        <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
-          <? foreach ($working as $key => $value): ?>
-            <option value="<?=$key;?>"><?=$value;?></option>
-          <? endforeach; ?>
-        </select>
-        <input style="position: absolute;width: 200px;" class="submit" type="submit" value="<?=i18n('Add this admin');?>" />
-      </p>
+      <table style="width: 60%;">
+        <tr>
+          <td>
+            <strong><?=i18n('Nickname: ');?></strong><br />&nbsp;
+            <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" />
+          </td>
+          <td>
+            <strong><?=i18n('Role: ');?></strong><br />&nbsp;
+            <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
+              <? foreach ($working as $key => $value): ?>
+                <option value="<?=$key;?>"><?=$value;?></option>
+              <? endforeach; ?>
+            </select>
+          </td>
+          <td>
+            &nbsp;<br />&nbsp;
+            <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this admin');?>" />
+          </td>
+        </tr>
+      </table>
 
       <div class="timelineconf" style="width: 65em;">
         <p>
