@@ -808,7 +808,8 @@ function spamfilter($userinput, $ct_db)
                   'russia', 'girl', 'customer', 'invoice', 'low prices',
                   'price', 'income', 'revenue', 'purchase', 'vegas', 'club',
                   'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com',
-                  '. , ', 'site', 'nice', 'congrat', 'good', 'photo', 'pic');
+                  '. , ', 'site', 'nice', 'congrat', 'good', 'photo', 'pic',
+                  'diet', 'drug');
     foreach ($list as $word)
         $score += substr_count($text, $word) * 2;
 

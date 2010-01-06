@@ -98,14 +98,9 @@ class View {
                 $new = $this->downloads + 1;
                 $this->project->setDownloads($new);
             }
-    
+
             if (file_exists($file))
-            {
-                Header('Content-Type: application/force-download');
-                Header('Content-Type: '.mime_content_type($file));
-                Header('Content-Disposition: attachment; filename="'.urldecode($this->page[5]).'"');
-                echo file_get_contents($file);
-            }
+                Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/upload/releases/'.urldecode($this->page[5]));
             else
                 exit('Error.');
 
