@@ -186,7 +186,7 @@ class View {
                 $this->form_nickname = $this->user->getNickname();
 
             // Website URL
-            if (!preg_match('/^(https?:\/\/).*$/', $this->form_website))
+            if (!empty($this->form_website) && !preg_match('/^(https?:\/\/).*$/', $this->form_website))
                 $this->form_error = i18n('Website address should start with http:// or https://.');
 
             // Avatars

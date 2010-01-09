@@ -888,11 +888,13 @@ class Template {
         }
 
         // Get page menu
-        if (!isset($menu))
-            exit('Error.'); 
-
-        $basemenu = $menu->getPageMenu();
-        $temp['view:pagemenu'] = $basemenu;
+        if (isset($menu))
+        {
+            $basemenu = $menu->getPageMenu();
+            $temp['view:pagemenu'] = $basemenu;
+        }
+        else
+            $temp['view:pagemenu'] = '';
 
        // Add infos links
         $temp['view:infos'] = '<ul>';
