@@ -762,7 +762,6 @@ class Template {
 
             if (is_file($xmlfile))
             {
-
                 $modxml = simplexml_load_file($xmlfile);
                 $is_active = $modxml['active'];
 
@@ -776,6 +775,10 @@ class Template {
                                               $this->ct_session, $this->page,
                                               $modxml->views->view);
                     $mmenu = $modmenu->getNotepadMenu();
+
+                    if (is_array($mmenu) && $mmenu['force_login'] &&
+                        !$this->ct_session->isLogged())
+                        continue;
 
                     if ($module_ == $module)
                         $menu = $modmenu;

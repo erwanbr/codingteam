@@ -35,7 +35,8 @@ class PasteMenu {
         $this->notepadmenu = array('module' => 'paste',
                                    'link' => 'paste',
                                    'title' => i18n('Notepad'),
-                                   'position' => 3);
+                                   'position' => 4,
+                                   'force_login' => FALSE);
 
         // Page menu
         $this->pagemenu = '<ul id="rootmenu">';

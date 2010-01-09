@@ -32,7 +32,11 @@ class ProjectsMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'projects', 'link' => 'projects', 'title' => i18n('Projects'), 'position' => 1);
+        $this->notepadmenu = array('module' => 'projects',
+                                   'link' => 'projects',
+                                   'title' => i18n('Projects'),
+                                   'position' => 1,
+                                   'force_login' => FALSE);
 
         // Page menu
         $this->pagemenu = '<ul id="rootmenu">';

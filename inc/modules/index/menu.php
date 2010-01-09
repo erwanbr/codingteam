@@ -35,7 +35,8 @@ class IndexMenu {
         $this->notepadmenu = array('module' => 'index',
                                    'link' => 'index',
                                    'title' => 'CodingTeam',
-                                   'position' => 0);
+                                   'position' => 0,
+                                   'force_login' => FALSE);
 
         // Page menu
         $this->pagemenu = '';

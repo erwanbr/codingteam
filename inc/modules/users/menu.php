@@ -35,7 +35,8 @@ class UsersMenu {
         $this->notepadmenu = array('module' => 'users',
                                    'link' => 'users/dashboard',
                                    'title' => i18n('Dashboard'),
-                                   'position' => 4);
+                                   'position' => 2,
+                                   'force_login' => TRUE);
 
         // Page menu
         $this->pagemenu = '';

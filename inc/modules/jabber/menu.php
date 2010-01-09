@@ -35,7 +35,8 @@ class JabberMenu {
         $this->notepadmenu = array('module' => 'jabber',
                                    'link' => 'jabber/default/nbuser:desc',
                                    'title' => i18n('Jabber'),
-                                   'position' => 2);
+                                   'position' => 3,
+                                   'force_login' => FALSE);
 
         // Page menu
         if ($views['default'] == 'TRUE' && $views['fortunes'] == 'TRUE')

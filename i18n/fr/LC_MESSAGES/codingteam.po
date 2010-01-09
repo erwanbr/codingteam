@@ -4627,7 +4627,7 @@ msgstr "Voulez-vous vraiment supprimer cette traduction ?"
 
 #: ../../inc/modules/project/templates/i18n-log.tpl:3
 msgid "History for %(date)s"
-msgstr "Historique pour %(date)s."
+msgstr "Historique pour %(date)s"
 
 #: ../../inc/modules/project/templates/i18n-log.tpl:11
 msgid "%(nick)s (%(nb)d contributions)"
