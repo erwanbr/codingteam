@@ -29,8 +29,29 @@ class View {
         $this->lang = $lang;
 
         // Security
-        if (!$this->ct_session->isLogged())
+        if (isset($_GET['hashkey']))
+        {
+            $split = explode('-', $_GET['hashkey']);
+            if (count($split) != 2 || !is_numeric($split[0]))
+                exit('Error.');
+
+            $this->cuser = getUser((int)$split[0], $this->ct_db);
+            if (!$this->cuser)
+                exit('Error.');
+
+            $user_keyid = md5($this->cuser->getKeyid());
+            if ($user_keyid != $split[1])
+                exit('Error.');
+        }
+        elseif (!$this->ct_session->isLogged())
             $this->error->displayError(i18n('Please log-in…'), 0);
+
+        // Create user
+        if (!isset($this->cuser))
+            $this->cuser = getUser($_SESSION['id'], $this->ct_db);
+
+        $finallink = '&amp;hashkey='.$this->cuser->getId().'-'.
+                                     md5($this->cuser->getKeyid());
 
         // Meta tags
         $this->metatags = array('title' => i18n('Dashboard'));
@@ -79,11 +100,9 @@ class View {
             else
                 $more .= '&amp;'.$key.'=0';
 
-        $this->tlink = '/?vars=yes'.$more;
+        $this->tlink = '/?vars=yes'.$more.$finallink;
 
         // Get the global timeline
-        $this->cuser = getUser($_SESSION['id'], $this->ct_db);
-
         $this->classadm = getClass('project.admins', $this->ct_db);
         $this->classprj = getClass('projects.projects', $this->ct_db);
 
@@ -210,8 +229,15 @@ class View {
                     $this->classprj->unload();
                 }
         }
-        sort($construct['own_projects']);
-        sort($construct['contrib_projects']);
+        function dashboard_prjcmp($a, $b)
+        {
+            if (strtoupper($a['name']) == strtoupper($b['name']))
+                return 0;
+
+            return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
+        }
+        uasort($construct['own_projects'], 'dashboard_prjcmp');
+        uasort($construct['contrib_projects'], 'dashboard_prjcmp');
 
         $construct['timeline'] = array();
         $construct['tfeeds'] = $this->tfeeds;
