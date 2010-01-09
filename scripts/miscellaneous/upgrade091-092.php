@@ -20,8 +20,7 @@
  * This script add new SQL configuration keys to the database and update the
  * SQL tables schema.
  *
- * Once this script is executed, you just have to follow the steps described
- * on the wiki: http://codingteam.net/project/codingteam/doc/HowToUpgrade
+ * http://codingteam.net/project/codingteam/doc/HowToUpgrade
  */
 
 // But where are we?
