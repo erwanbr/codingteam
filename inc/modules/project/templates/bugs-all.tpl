@@ -4,7 +4,7 @@
   <div class="evidence">
     <h4 onclick="javascript:hideorshow();"><?=i18n('Filter these bugs');?></h4>
     <div id="formconf">
-      <table style="width: 90%;" class="border_top border_bottom border_left border_right">
+      <table style="width: 100%;" class="border_top border_bottom border_left border_right">
         <tr>
           <td style="width: 50%;vertical-align: top;" class="border_all_light">
             <?=i18n('Number of visible bugs:');?>

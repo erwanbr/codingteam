@@ -116,7 +116,7 @@ class View {
             {
                 $version = htmlspecialchars($_version['version']);
             
-                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/milestone/'.$version.'/forceclosed">'.$version.'</a></h2>';
+                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/all?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h2>';
 
                 $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
 
