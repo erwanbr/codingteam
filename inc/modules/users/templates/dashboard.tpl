@@ -5,7 +5,7 @@
 
 <table style="width: 100%;">
   <tr>
-    <td style="vertical-align: top;width: 30%;">
+    <td style="vertical-align: top;width: 32%;">
 
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
@@ -102,7 +102,7 @@
         <?=$feed;?></div>
 
     </td>
-    <td style="vertical-align: top;width: 70%;">
+    <td style="vertical-align: top;width: 68%;">
 
       <table style="width: 100%;">
         <thead>

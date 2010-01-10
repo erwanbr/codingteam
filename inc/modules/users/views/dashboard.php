@@ -86,11 +86,11 @@ class View {
                                   'news'          => TRUE,
                                   'doc'           => TRUE,
                                   'code'          => TRUE,
-                                  'forum'         => FALSE,
-                                  'forum-answers' => FALSE,
+                                  'forum'         => TRUE,
+                                  'forum-answers' => TRUE,
                                   'i18n'          => TRUE);
             $this->f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
-                             'code', 'i18n');
+                             'code', 'forum', 'forum-answers', 'i18n');
         }
 
         $more = '';
@@ -201,7 +201,7 @@ class View {
                     if ($this->classprj->getValidity())
                     {
                         $prj['name'] = htmlspecialchars($this->classprj->getName());
-                        $prj['lname'] = map_str(htmlspecialchars($this->classprj->getName()), 20);
+                        $prj['lname'] = map_str(htmlspecialchars($this->classprj->getName()), 25);
                         $prj['dbname'] = htmlspecialchars($this->classprj->getDbname());
                         $logo = htmlspecialchars($this->classprj->getLogo());
                         $prj['downloads'] = $this->classprj->getDownloads();

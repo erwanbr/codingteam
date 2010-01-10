@@ -257,7 +257,7 @@ class View {
 
             $global_siza = 0;
             $global_sizb = 0;
-            $global_contribs = 0;
+            $global_contribs = array();
 
             $construct['langs'] = array();
             $i18n_list = explode(' ', $this->translations);
@@ -295,7 +295,9 @@ class View {
 
                     $global_siza += $stats['netproposals'];
                     $global_sizb += $stats['translate'];
-                    $global_contribs += $contribs[1];
+
+                    foreach ($contribs[0] as $ctrib)
+                        array_push($global_contribs, $ctrib);
 
                     array_push($construct['langs'], array($lang,
                                                           $this->i18n[$lang],
@@ -306,7 +308,9 @@ class View {
                                                           $contribs[1]));
                 }
 
-            $construct['global_contribs'] = $global_contribs;
+            $global_contribs_unique = array_unique($global_contribs);
+
+            $construct['global_contribs'] = count($global_contribs_unique);
             $construct['global_text'] = i18n('%(done)s string(s) on %(total)s are translated.',
                      array('done'  => '<strong>'.$global_siza.'</strong>',
                            'total' => '<strong>'.$global_sizb.'</strong>'));

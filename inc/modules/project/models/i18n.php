@@ -246,12 +246,12 @@ class I18n {
      * Get the number of contributors for a given language in a project.
      * @param $projectid
      *   The project's identifier.
-     * @param $lang
+     * @param $lang (optional)
      *   The lang.
      * @return
      *   The number of contributors.
      */
-    public function getContributorsNumber($projectid, $lang)
+    public function getContributorsNumber($projectid, $lang=FALSE)
     {
         $authors = array();
 
@@ -260,10 +260,12 @@ class I18n {
 
         foreach ($req as $item)
         {
+            $where = array('text_id' => $item['id']);
+            if ($lang)
+                $where['lang'] = $lang;
+
             $props = $this->ct_db->select('projects_i18n_proposals',
-                                          array('text_id' => $item['id'],
-                                                'lang'    => $lang),
-                                          'authorid');
+                                          $where, 'authorid');
 
             foreach ($props as $prop)
                 array_push($authors, $prop['authorid']);
