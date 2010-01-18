@@ -57,6 +57,7 @@ class ProjectMenu {
             $txt = htmlspecialchars($project->getOneline());
             $this->oneline = map_str($txt, 120);
             $this->logo = htmlspecialchars($project->getLogo());
+            $this->scm = $project->getSCM();
         }
         else
             exit('Error.');
@@ -111,7 +112,7 @@ class ProjectMenu {
                                'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
-                                    <li><a href="'.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$this->dbname.'">'.i18n('Repository').'</a></li>
+                                    <li><a href="'.( ($this->scm == 'mercurial') ? CT_HG_SUBDOMAIN.CT_HG_LOCATION : CT_SVN_SUBDOMAIN.CT_SVN_LOCATION ).$this->dbname.'">'.i18n('Repository').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/browse"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';

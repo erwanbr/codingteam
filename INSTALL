@@ -3,10 +3,11 @@ own server. Before read this document, you should install all dependencies
 listed in the README file.
 
  *****************************
-   1. Apache configuration
+   1. Apache HTTPD configuration
  *****************************
 
 You have to set up a VirtualHost for CodingTeam like this example:
+
   NameVirtualHost *:80
 
   <VirtualHost *:80>
@@ -38,6 +39,13 @@ Now, you have to set up another VirtualHost for SVN repositories like this one:
 
   <VirtualHost *:80>
     ServerName svn.example.org
+
+    <Location />
+      DAV svn
+      DavDepthInfinity on
+      SVNParentPath /path/to/codingteam/public/svn
+    </Location>
+
     include /path/to/codingteam/public/svn/_apache/*
 
     ErrorLog /var/log/apache2/error.log
@@ -46,10 +54,40 @@ Now, you have to set up another VirtualHost for SVN repositories like this one:
     CustomLog /var/log/apache2/access.log combined
   </VirtualHost>
 
-This means that the configuration for subversion repositories will be loaded
-automatically at each reboot of the HTTPD server (see the section 4).
+And now, another VirtualHost for HG repositories:
+
+  <VirtualHost *:80>
+    ServerName hg.example.org
+    include /path/to/codingteam/public/hg/_apache/*
+
+    RewriteEngine on
+    RewriteRule (.*) /path/to/codingteam/scripts/hg/hgwebdir.cgi/$1
+
+    DocumentRoot /path/to/codingteam/scripts/hg
+    <Directory "/path/to/codingteam">
+      AllowOverride None
+    </Directory>
+
+    <Directory "/path/to/codingteam/scripts/hg">
+      Order allow,deny
+      Allow from all
+      AllowOverride All
+      Options ExecCGI FollowSymLinks SymLinksIfOwnerMatch
+      AddHandler cgi-script .cgi
+    </Directory>
+
+    ErrorLog /var/log/apache2/error.log
+    LogLevel warn
+
+    CustomLog /var/log/apache2/access.log combined
+  </VirtualHost>
 
 Also, please be sure that mod_rewrite is activated.
+
+To get Mercurial repositories working, you should create a configuration file
+in scripts/hg/hgweb.config:
+
+  $ mv hgweb.config-example hgweb.config
 
  *****************************
    2. Folders owners and rights
@@ -64,7 +102,8 @@ Basically, you can do a:
   $ chown www-data:root inc/data/*
 
 Now, you have to create some directories in the public/ one.
-All have to be writable by PHP, so, you must do a chmod 770 and set the
+
+The firsts have to be writable by PHP, so, you must do a chmod 770 and set the
 owner www-data:root:
 
   public/cache
@@ -77,15 +116,19 @@ owner www-data:root:
     → public/upload/briefcase
     → public/upload/projects
 
-For Subversion integration, you must create following directories. This allows
-CodingTeam to create subversion repositories in the public/svn paths. Apache
-configurations are stored in public/svn/_apache and authentification files in
-public/svn/_authz.
-Just recursively set the owner www-data:root on this directory.
+For DVCS/VCS integration, you must create following directories. This allows
+CodingTeam to create DVCS/VCS repositories in the public/svn paths. Apache
+configurations are stored in public/*/_apache and authentification files in
+public/*/_authz.
+Just recursively set the owner www-data:root on these directory.
 
   public/svn
     → public/svn/_apache
     → public/svn/_authz
+
+  public/hg
+    → public/hg/_apache
+    → public/hg/_authz
 
 If you want, you can create a folder for the logs of all Jabber rooms. This
 folder must be readable by Apache, but not writable.
@@ -118,8 +161,11 @@ Here a little explanations of the possibles values:
   svn->subdomain:          Subdomain for SVNs (second VirtualHost example)
   svn->location:           Text between subdomain and project name (default: /)
 
+  hg->subdomain:           Subdomain for HGs (third VirtualHost example)
+  hg->location:            Text between subdomain and project name (default: /)
+
   auth->method:            The method used by users to login
-                           There are 3 methods supported:
+                           There are 2 methods supported:
                                * by username/password:    `sql`
                                * by XMPP (XEP-0070):      `xmpp`   EXPERIMENTAL
 
@@ -224,18 +270,3 @@ launch:
 It will prompt you the language you want to construct (only french is available
 at the moment) and it will create the codingteam.mo file for this language.
 That's all you need to do to translate your forge.
-
- *****************************
-   5. CodingTeam maintenance
- *****************************
-
-At this step, CodingTeam is ready to work on your server.
-
-You need to reload the configuration of the HTTPD server each time you add a
-subversion repository. That's why scripts/miscellaneous/ contains the
-server-maintenance Shell script.
-
-CodingTeam propose to reload HTTPD server configuration each day at midnight.
-You can add a similar rule to your crontab (as root):
-
-  0 0 * * * /path/to/codingteam/scripts/miscellaneous/server-maintenance

@@ -113,9 +113,10 @@ class View {
                                 $id = $project['id'];
 
                             $classprj->load($id);
-                            $dbname = $classprj->getDbname(); 
+                            $dbname = $classprj->getDbname();
+                            $scm = $classprj->getSCM();
 
-                            $classsvnadm = getClass('project.svnadmin', $dbname); 
+                            $classsvnadm = getClass('project.scmadmin', array($scm, $dbname));
                             $classsvnadm->deleteUser($user->getNickname());
                             $classsvnadm->addUser($user->getNickname(), $line[1]);
 

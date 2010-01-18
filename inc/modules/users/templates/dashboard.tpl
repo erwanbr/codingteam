@@ -77,7 +77,7 @@
 
       <h4><?=i18n('Configure this timeline');?></h4>
 
-      <div class="evidence">
+      <div class="evidence" style="width: 100%;">
         <form action="<?=getURLbyTags($this->page);?>/" method="get">
           <p>
             <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label>

@@ -28,7 +28,7 @@ class Projects {
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms,
               $languages, $translations, $category, $license, $text,
               $allow_nl2br, $oneline, $date, $userid, $validity, $is_private,
-              $paypal, $currency, $downloads, $popularity;
+              $paypal, $currency, $downloads, $popularity, $scm;
 
     function __construct($db)
     {
@@ -187,7 +187,8 @@ class Projects {
                             'is_valid'     => $project_array['is_valid'],
                             'is_private'   => $project_array['is_private'],
                             'mail_paypal'  => $project_array['mail_paypal'],
-                            'cur_paypal'   => $project_array['cur_paypal']));
+                            'cur_paypal'   => $project_array['cur_paypal'],
+                            'scm'          => $project_array['scm']));
     }
 
 
@@ -264,7 +265,7 @@ class Projects {
               $this->text, $this->allow_nl2br, $this->oneline, $this->date,
               $this->userid, $this->validity, $this->is_private,
               $this->paypal, $this->currency, $this->downloads,
-              $this->popularity);
+              $this->popularity, $this->scm);
     }
 
     function load($project_id, $loadby='id')
@@ -300,6 +301,7 @@ class Projects {
                 $this->currency = $req[0]['cur_paypal'];
                 $this->downloads = $req[0]['downloads'];
                 $this->popularity = $req[0]['popularity'];
+                $this->scm = $req[0]['scm'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -610,6 +612,21 @@ class Projects {
 
             return $req[0]['position'];
          }   
+    }
+
+    function getSCM()
+    {
+        if ($this->loaded)
+            if (!empty($this->scm))
+                return $this->scm;
+            else
+                return 'subversion';
+    }
+
+    function setSCM($scm)
+    {
+        $this->updateField('scm', $scm);
+        $this->scm = $scm;
     }
 }
 ?>

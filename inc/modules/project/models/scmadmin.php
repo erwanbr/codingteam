@@ -1,0 +1,148 @@
+<?php
+# ***** BEGIN LICENSE BLOCK *****
+#
+#    This file is a part of CodingTeam. See <http://www.codingteam.net>.
+#    Copyright (C) 2007-2010 CodingTeam (See AUTHORS and THANKS for details)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, version 3 only.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# ***** END LICENSE BLOCK *****
+
+class Scmadmin {
+    private $project, $basedir, $command_svn, $apache_conf;
+
+    function __construct($infos)
+    {
+        $this->scm = $infos[0];
+        $this->project = $infos[1];
+
+        $this->basedir = CT_BASEDIR;
+
+        $this->command = array('subversion' => 'svnadmin create',
+                               'mercurial'  => 'hg init');
+
+        $this->apache_conf = "<Location ".( ($this->scm == 'mercurial') ? CT_HG_LOCATION : CT_SVN_LOCATION ).$this->project.">
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/".( ($this->scm == 'mercurial') ? 'hg' : 'svn' )."/_authz/".$this->project.".passwd
+  <LimitExcept GET PROPFIND OPTIONS REPORT>
+    Require valid-user
+  </LimitExcept>
+</Location>";
+    }
+
+    function deleteRepository()
+    {
+        if ($this->scm == 'subversion')
+            $p = 'svn';
+        elseif ($this->scm == 'mercurial')
+            $p = 'hg';
+        else
+            exit('Error.');
+
+        if (!empty($this->project))
+        {
+            if (is_dir($this->basedir.'/public/'.$p.'/'.$this->project))
+                exec('rm -rf '.$this->basedir.'/public/'.$p.'/'.$this->project);
+
+            if (is_file($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd'))
+                unlink($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd');
+
+            if (is_file($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf'))
+                unlink($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf');
+        }
+    }
+
+    function createRepository()
+    {
+        $result = FALSE;
+
+        if ($this->scm == 'subversion' && !is_dir($this->basedir.'/public/svn/'.$this->project))
+        {
+            mkdir($this->basedir.'/public/svn/'.$this->project, 0755);
+            exec($this->command['subversion'].' '.$this->basedir.'/public/svn/'.$this->project);
+            exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
+            file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
+            
+            return TRUE;
+        }
+        elseif ($this->scm == 'mercurial' && !is_dir($this->basedir.'/public/hg/'.$this->project))
+        {
+            mkdir($this->basedir.'/public/hg/'.$this->project, 0755);
+            exec($this->command['mercurial'].' '.$this->basedir.'/public/hg/'.$this->project);
+            exec('cd '.$this->basedir.'/public/hg/'.$this->project.'/.hg && ln -s ../../../../scripts/hg/hgrc ./hgrc');
+            file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf);
+            
+            return TRUE;
+        }
+        else
+            exit('Error.');
+    }
+
+    function addUser($svnuser, $svnpass, $sha=TRUE)
+    {
+        if ($this->scm == 'subversion')
+            $p = 'svn';
+        elseif ($this->scm == 'mercurial')
+            $p = 'hg';
+        else
+            exit('Error.');
+
+        if (is_dir($this->basedir.'/public/'.$p.'/'.$this->project))
+        {
+            $file = fopen($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd', 'a');
+            fwrite($file, $svnuser.':'.$svnpass."\n");
+            fclose($file);
+        
+            return TRUE;
+        }
+    }
+
+    function deleteUser($svnuser)
+    {
+        if ($this->scm == 'subversion')
+            $p = 'svn';
+        elseif ($this->scm == 'mercurial')
+            $p = 'hg';
+        else
+            exit('Error.');
+
+        if (is_dir($this->basedir.'/public/'.$p.'/'.$this->project))
+        {
+            $file = fopen($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd', 'r');
+            $access = array();
+
+            while (!feof($file))
+            {
+                $line = fgets($file, 1024);
+                $auth = explode(':', $line);
+                if (isset($auth[0]) && isset($auth[1]))
+                    array_push($access, $auth);
+            }
+            fclose($file);
+
+            unlink($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd');
+            foreach ($access as $key => $value)
+            {
+                $user = $value[0];
+                $pass = $value[1];
+
+                if ($user != $svnuser)
+                    $this->addUser($user, $pass, FALSE);
+            }
+
+            return TRUE;
+        }
+    }
+}
+?>

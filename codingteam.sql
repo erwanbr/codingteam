@@ -85,6 +85,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',
   `popularity` int(11) NOT NULL default '0',
+  `scm` enum('mercurial','subversion') collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;

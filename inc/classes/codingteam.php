@@ -52,9 +52,12 @@ class CodingTeam
         // Import configuration
         $xml = simplexml_load_file(CT_BASEDIR.'/inc/codingteam.cfg');
 
-        // Define constants for Subversion
+        // Define constants for SCMs
         define('CT_SVN_SUBDOMAIN', $xml->svn->subdomain);
         define('CT_SVN_LOCATION', $xml->svn->location);
+
+        define('CT_HG_SUBDOMAIN', $xml->hg->subdomain);
+        define('CT_HG_LOCATION', $xml->hg->location);
 
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')

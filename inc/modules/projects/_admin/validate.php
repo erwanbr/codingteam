@@ -48,6 +48,7 @@ class View {
 
             $userid = $this->projects->getUserid();
             $dbname = $this->projects->getDbname();
+            $scm = $this->projects->getSCM();
             $user = getUser($userid, $this->ct_db);
 
             if ($this->page[4] == 'approval')
@@ -58,8 +59,8 @@ class View {
 
                 $this->projects->updateField('is_valid', TRUE);
 
-                $this->svnadmin = getClass('project.svnadmin',
-                                            strtolower($dbname));
+                $this->svnadmin = getClass('project.scmadmin',
+                                            array($scm, strtolower($dbname)));
                 if ($this->svnadmin->createRepository())
                     $this->svnadmin->addUser($user->getNickname(),
                                              $user->getApache_password());
@@ -94,12 +95,12 @@ class View {
                 $user = getUser($prj['userid'], $this->ct_db);
 
                 array_push($construct['projects'],
-                           array('name' => htmlspecialchars($prj['name']),
-                                 'dbname' => htmlspecialchars($prj['dbname']),
+                           array('name'    => htmlspecialchars($prj['name']),
+                                 'dbname'  => htmlspecialchars($prj['dbname']),
                                  'website' => htmlspecialchars($prj['website']),
-                                 'nick' => htmlspecialchars($user->getNickname()),
-                                 'date' => i18nDate($prj['date'], $this->lang),
-                                 'id' => $prj['id']));
+                                 'nick'    => htmlspecialchars($user->getNickname()),
+                                 'date'    => i18nDate($prj['date'], $this->lang),
+                                 'id'      => $prj['id']));
             }
         }
 

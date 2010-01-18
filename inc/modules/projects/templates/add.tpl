@@ -46,6 +46,12 @@
           <option value="<?=$key;?>" <?=(($key == $form_lic) ? 'selected="selected"' : '');?>><?=$value;?></option>
         <? endforeach; ?>
       </select><br />
+
+      <? if ($form_action == 'add'): ?>
+        <strong><?=i18n('Source Code Management:');?><span style="color: red;">&nbsp;*</span></strong><br />
+        <label><input type="radio" name="scm" value="subversion" <?=(($form_scm == 'subversion') ? 'checked="checked"' : '');?> />&nbsp;<em>Subversion</em></label><br />
+        <label><input type="radio" name="scm" value="mercurial" <?=(($form_scm == 'mercurial') ? 'checked="checked"' : '');?> />&nbsp;<em>Mercurial</em></label><br />
+      <? endif; ?>
     </p>
 
     <p>

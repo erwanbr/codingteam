@@ -462,6 +462,11 @@ class Template {
      */
     function parseXHTML ()
     {
+        // Change the path to the .tpl file
+        $wtpl = CT_BASEDIR.'/inc/templates/'.CT_TEMPLATE_THEME.'/main.tpl';
+        if (file_exists($wtpl))
+            $this->tpl = $wtpl;
+
         // Test if URL contains _GET datas and delete them from the page array
         $_page_ = array();
         $back = $this->page;

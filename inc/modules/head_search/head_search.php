@@ -57,7 +57,7 @@ class head_search {
             $prj->load($this->page[2], 'dbname');
             $prjname = htmlspecialchars($prj->getName());
             $text = i18n('Search in %(project)s',
-                         array('project' => $prjname));
+                         array('project' => map_str($prjname, 15)));
         }
         else
             $text = i18n('Search');

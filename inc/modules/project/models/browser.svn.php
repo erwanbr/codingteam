@@ -20,7 +20,11 @@
  */
 
 
-class Svnbrowser {
+// Require the CodeBrowser abstract class.
+require(CT_BASEDIR.'/inc/modules/project/models/browser.php');
+
+
+class Svnbrowser extends CodeBrowser {
     public $svn, $error;
 
     function __construct($arg)
@@ -46,11 +50,9 @@ class Svnbrowser {
      * @return
      *   A SimpleXML or the raw output of the command.
      */
-    private function cmdlaunch($cmd, $simplexml=TRUE)
+    protected function cmdlaunch($cmd, $simplexml=TRUE)
     {
-        ob_start();
-        passthru(escapeshellcmd($cmd));
-        $output = ob_get_clean();
+        $output = parent::cmdlaunch($cmd);
 
         if ($simplexml)
         {
@@ -92,7 +94,34 @@ class Svnbrowser {
         else
             $xml = self::cmdlaunch('svn info --xml '.$p);
 
-        return $xml;
+        $attr = $xml->entry->attributes();
+        $type = (string)$attr['kind'];
+        $rev = (int)$attr['revision'];
+
+        if (isset($xml->entry->commit->author))
+        {
+            $author = (string)$xml->entry->commit->author;
+            $commit_author = htmlspecialchars($author);
+
+            $log = self::getLog('/', $rev);
+            $msg = $log[0]['msg'];
+            $commit_msg = nl2br(htmlspecialchars($msg));
+
+            $date = (string)$xml->entry->commit->date;
+            $commit_date = convertDate($date, 'svn', 'datetime');
+
+            $more = array('a' => $commit_author,
+                          'm' => $commit_msg,
+                          'd' => $commit_date);
+        }
+        else
+            $more = FALSE;
+
+        $infos = array('type'     => $type,
+                       'revision' => $rev,
+                       'more'     => $more);
+
+        return $infos;
     }
 
 
@@ -116,7 +145,23 @@ class Svnbrowser {
         else
             $xml = self::cmdlaunch('svn log --xml '.$p);
 
-        return $xml;
+        $log = array();
+
+        foreach ($xml as $item)
+        {
+            $attr = $item->attributes();
+            $rev = (int)$attr['revision'];
+            $author = htmlspecialchars((string)$item->author);
+            $msg = htmlspecialchars((string)$item->msg);
+            $date = convertDate((string)$item->date, 'svn', 'datetime');
+
+            array_push($log, array('revision' => $rev,
+                                   'author'   => $author,
+                                   'msg'      => $msg,
+                                   'date'     => $date));
+        }
+
+        return $log;
     }
 
 
@@ -256,7 +301,7 @@ class Svnbrowser {
                ' --summarize --xml';
         $sum = self::cmdlaunch($cmd);
 
-        return $sum;
+        return $sum->paths->path;
     }
 
 
@@ -307,60 +352,6 @@ class Svnbrowser {
 
         array_shift($return);
         return $return;
-    }
-
-
-    /**
-     * Get icons
-     *
-     * Retrieve an array extension => mimetype icon.
-     * @return
-     *   An array.
-     */
-    public function getIcons()
-    {
-        $icons = array('html'     => 'mimetypes/text-html.png',
-                       'xhtml'    => 'mimetypes/text-html.png',
-                       'htm'      => 'mimetypes/text-html.png',
-                       'php'      => 'mimetypes/text-html.png',
-                       'php3'     => 'mimetypes/text-html.png',
-                       'php4'     => 'mimetypes/text-html.png',
-                       'php5'     => 'mimetypes/text-html.png',
-                       'php6'     => 'mimetypes/text-html.png',
-                       'py'       => 'mimetypes/text-x-script.png',
-                       'pl'       => 'mimetypes/text-x-script.png',
-                       'rb'       => 'mimetypes/text-x-script.png',
-                       'sh'       => 'mimetypes/text-x-script.png',
-                       'c'        => 'mimetypes/text-x-script.png',
-                       'cpp'      => 'mimetypes/text-x-script.png',
-                       'h'        => 'mimetypes/text-x-script.png',
-                       'png'      => 'mimetypes/image-x-generic.png',
-                       'gif'      => 'mimetypes/image-x-generic.png',
-                       'jpg'      => 'mimetypes/image-x-generic.png',
-                       'jpeg'     => 'mimetypes/image-x-generic.png',
-                       'ico'      => 'mimetypes/image-x-generic.png',
-                       'sql'      => 'mimetypes/text-x-generic-template.png',
-                       'xml'      => 'mimetypes/text-x-generic-template.png',
-                       'xsd'      => 'mimetypes/text-x-generic-template.png',
-                       'cfg'      => 'mimetypes/text-x-generic-template.png',
-                       'htaccess' => 'mimetypes/text-x-generic-template.png',
-                       'htpasswd' => 'mimetypes/text-x-generic-template.png',
-                       'js'       => 'mimetypes/text-x-generic-template.png',
-                       'tpl'      => 'mimetypes/text-x-generic-template.png',
-                       'mp3'      => 'mimetypes/audio-x-generic.png',
-                       'ogg'      => 'mimetypes/audio-x-generic.png',
-                       'wav'      => 'mimetypes/audio-x-generic.png',
-                       'flac'     => 'mimetypes/audio-x-generic.png',
-                       'tar'      => 'mimetypes/package-x-generic.png',
-                       'gz'       => 'mimetypes/package-x-generic.png',
-                       'rar'      => 'mimetypes/package-x-generic.png',
-                       'zip'      => 'mimetypes/package-x-generic.png',
-                       'bz2'      => 'mimetypes/package-x-generic.png',
-                       'crt'      => 'mimetypes/application-certificate.png',
-                       'ssl'      => 'mimetypes/application-certificate.png',
-                       'pub'      => 'mimetypes/application-certificate.png');
-
-        return $icons;
     }
 }
 ?>

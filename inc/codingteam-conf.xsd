@@ -22,6 +22,14 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name='hg'>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name='subdomain' type='xs:string'/>
+                            <xs:element name='location' type='xs:string'/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
                 <xs:element name='auth'>
                     <xs:complexType>
                         <xs:sequence>

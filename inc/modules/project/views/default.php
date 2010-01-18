@@ -68,6 +68,7 @@ class View {
         $this->downloads = $this->project->getDownloads();
         $this->popularity = $this->project->getPopularity();
         $this->position = $this->project->getPopularityPosition();
+        $this->scm = $this->project->getSCM();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
@@ -259,7 +260,7 @@ class View {
                     // Remove administrator rights
                     $project_admins->removeAdmin($this->id, $userid);
                 
-                    $svnadmin = getClass('project.svnadmin', $this->dbname);
+                    $svnadmin = getClass('project.scmadmin', array($this->scm, $this->dbname));
                     if ($svnadmin)
                         $svnadmin->deleteUser($exadmin->getNickname());
                 }
@@ -310,7 +311,7 @@ class View {
 
                         if (in_array('commit', $granted_powers))
                         {
-                            $svnadmin = getClass('project.svnadmin', $this->dbname);
+                            $svnadmin = getClass('project.scmadmin', array($this->scm, $this->dbname));
                             if ($svnadmin)
                             {
                                 $svnadmin->deleteUser($newadmin->getNickname());

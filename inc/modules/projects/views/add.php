@@ -183,6 +183,10 @@ class View {
             if (!array_key_exists($this->form_category, $this->datas_category) && !empty($this->form_license))
                 exit('Error.');
 
+            $this->form_scm = $this->ct_db->cleanentry($_POST['scm'], TRUE);
+            if (!in_array($this->form_scm, array('subversion', 'mercurial')))
+                exit('Error.');
+
             if (!isset($_POST['translations']))
                 $this->form_error = i18n('You should choose the available '.
                                          'translations for your project.');
@@ -337,7 +341,8 @@ class View {
                     else
                     {
                         $user = getUser($_SESSION['id'], $this->ct_db);
-                        $this->svnadmin = getClass('project.svnadmin', strtolower($this->form_dbname));
+
+                        $this->svnadmin = getClass('project.scmadmin', array($this->form_scm, strtolower($this->form_dbname)));
                         if ($this->svnadmin->createRepository())
                             $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
     
@@ -363,8 +368,8 @@ class View {
                                                 'is_valid' => $project_validity,
                                                 'is_private' => $this->form_private,
                                                 'mail_paypal' => $this->form_paypal,
-                                                'cur_paypal' => $this->form_currency
-                                               ));
+                                                'cur_paypal' => $this->form_currency,
+                                                'scm' => $this->form_scm));
 
                     deleteCacheVersion('/index');
                     deleteCacheVersion('/projects/browse', TRUE);
@@ -472,6 +477,11 @@ class View {
             $construct['form_lic'] = $this->project_license;
         else
             $construct['form_lic'] = '';
+
+        if (!empty($this->form_scm))
+            $construct['form_scm'] = $this->form_scm;
+        else
+            $construct['form_scm'] = 'subversion';
 
         $construct['form_select'] = '';
         if (!empty($this->form_logo))

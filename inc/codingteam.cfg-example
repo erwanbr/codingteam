@@ -11,6 +11,10 @@
         <subdomain>http://svn.example.org</subdomain>
         <location>/</location>
     </svn>
+    <hg>
+        <subdomain>http://hg.example.org</subdomain>
+        <location>/</location>
+    </hg>
     <auth>
         <method>sql</method>
     </auth>

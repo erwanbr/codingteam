@@ -45,6 +45,7 @@ class View {
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
+        $this->scm = $this->project->getSCM();
 
         // Exit if not logged
         if (!$this->ct_session->isLogged())
@@ -82,7 +83,7 @@ class View {
                 if (empty($this->dbname))
                     exit('Error: empty.');
 
-                $svnadmin = getClass('project.svnadmin', $this->dbname);
+                $svnadmin = getClass('project.scmadmin', array($this->scm, $this->dbname));
                 $svnadmin->deleteRepository();
 
                 exec('rm -rf '.CT_BASEDIR.'/public/upload/projects/'.$this->dbname);

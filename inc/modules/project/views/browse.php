@@ -71,8 +71,14 @@ class View {
                                                 array('prj' => $this->name)));
 
         // Die if no repository
-        if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname))
+        if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname) &&
+            !is_dir(CT_BASEDIR.'/public/hg/'.$this->dbname))
             $this->error->displayError(i18n('Repository not available.'), 0);
+
+        $tg = array();
+        foreach ($this->page as $item)
+            array_push($tg, urldecode($item));
+        $this->page = $tg;
 
         // Repository browse
         if (isset($this->page[4]) && $this->page[4] == 'diff')
@@ -229,17 +235,29 @@ class View {
     {
         $construct = array();
 
-        $svn = getClass('project.svnbrowser', array($this->dbname, $this->error));
-        $icons = $svn->getIcons();
+        // Get the (D)VCS code browsers
+        if (file_exists(CT_BASEDIR.'/public/svn/'.$this->dbname))
+        {
+            require_once(CT_BASEDIR.'/inc/modules/project/models/browser.svn.php');
+            $browse = new Svnbrowser(array($this->dbname, $this->error));
+        }
+        elseif (file_exists(CT_BASEDIR.'/public/hg/'.$this->dbname))
+        {
+            require_once(CT_BASEDIR.'/inc/modules/project/models/browser.hg.php');
+            $browse = new Hgbrowser(array($this->dbname, $this->error));
+        }
+        else
+            exit('Error.');
+
+        $icons = $browse->getIcons();
 
         if ($this->mode == 'explore')
         {
-            $infos = $svn->getInfos($this->path, $this->rev);
+            $infos = $browse->getInfos($this->path, $this->rev);
             if (count($infos) == 0)
                 $this->error->displayError(i18n('There is nothing here.'), 0);
 
-            $attr = $infos->entry->attributes();
-            $type = $attr['kind'];
+            $type = $infos['type'];
 
             /* Browse - Explore - Dir
              * List a directory.
@@ -250,16 +268,12 @@ class View {
                 $construct['links'] = $this->links;
                 $construct['linkr'] = $this->linkr;
 
-                $construct['rev'] = (int)$attr['revision'];
+                $construct['rev'] = $infos['revision'];
 
-                if (isset($infos->entry->commit->author))
+                if ($infos['more'])
                 {
-                    $author = (string)$infos->entry->commit->author;
-                    $construct['l_author'] = htmlspecialchars($author);
-
-                    $log = $svn->getLog('/', $construct['rev']);
-                    $msg = (string)$log->logentry->msg;
-                    $construct['l_msg'] = nl2br(htmlspecialchars($msg));
+                    $construct['l_author'] = $infos['more']['a'];
+                    $construct['l_msg'] = $infos['more']['m'];
                 }
 
                 $construct['dbname'] = $this->dbname;
@@ -276,7 +290,7 @@ class View {
                 }
                 $construct['tags'] = $_t;
 
-                $ls = $svn->listDirectory($this->path, $this->rev);
+                $ls = $browse->listDirectory($this->path, $this->rev);
 
                 if (count($ls) > 0)
                 {
@@ -337,22 +351,18 @@ class View {
                 $construct['dbname'] = $this->dbname;
 
                 $construct['links'] = $this->links;
-                $construct['rev'] = (int)$attr['revision'];
+                $construct['rev'] = $infos['revision'];
 
-                if (isset($infos->entry->commit->author))
+                if ($infos['more'])
                 {
-                    $author = (string)$infos->entry->commit->author;
-                    $construct['l_author'] = htmlspecialchars($author);
-
-                    $log = $svn->getLog('/', $construct['rev']);
-                    $msg = (string)$log->logentry->msg;
-                    $construct['l_msg'] = nl2br(htmlspecialchars($msg));
+                    $construct['l_author'] = $infos['more']['a'];
+                    $construct['l_msg'] = $infos['more']['m'];
                 }
 
-                if (!$svn->isBinary($this->path, $this->rev))
+                if (!$browse->isBinary($this->path, $this->rev))
                 {
                     $construct['is_binary'] = FALSE;
-                    $content = $svn->getFile($this->path, $this->rev);
+                    $content = $browse->getFile($this->path, $this->rev);
 
                     $tbl = explode('.', $this->path);
                     $ext = $tbl[count($tbl) - 1];
@@ -387,12 +397,11 @@ class View {
          */
         elseif ($this->mode == 'download')
         {
-            $infos = $svn->getInfos($this->path, $this->rev);
+            $infos = $browse->getInfos($this->path, $this->rev);
             if (count($infos) == 0)
                 $this->error->displayError(i18n('There is nothing here.'), 0);
 
-            $attr = $infos->entry->attributes();
-            $type = $attr['kind'];
+            $type = $infos['type'];
 
             if ($type == 'file')
             {
@@ -402,7 +411,7 @@ class View {
                 Header('Content-Type: application/force-download');
                 Header('Content-Disposition: attachment; filename="'.urldecode($name).'"');
 
-                echo $svn->getFile($this->path, $this->rev);
+                echo $browse->getFile($this->path, $this->rev);
                 exit();
             }
 
@@ -435,18 +444,15 @@ class View {
             else
                 $construct['type'] = 'dir';
 
-            $log = $svn->getLog($this->path, $this->rev);
+            $log = $browse->getLog($this->path, $this->rev);
 
             $construct['log'] = array();
             foreach ($log as $item)
             {
-                $attr = $item->attributes();
-                $rev = (int)$attr['revision'];
-                $author = htmlspecialchars((string)$item->author);
-                $msg = nl2br(htmlspecialchars((string)$item->msg));
-
-                $date_ = convertDate((string)$item->date, 'svn', 'datetime');
-                $date = i18nDate($date_, $this->lang);
+                $rev = $item['revision'];
+                $author = $item['author'];
+                $msg = nl2br($item['msg']);
+                $date = i18nDate($item['date'], $this->lang);
 
                 array_push($construct['log'], array('rev'    => $rev,
                                                     'author' => $author,
@@ -474,36 +480,45 @@ class View {
             else
                 $construct['type'] = 'dir';
 
-            $sum = $svn->getDifferencesSummary($this->path, $this->prev_rev, $this->next_rev);
+            $sum = $browse->getDifferencesSummary($this->path, $this->prev_rev, $this->next_rev);
 
-            $added = array();
-            $deleted = array();
-            $modified = array();
-
-            foreach ($sum->paths->path as $item)
+            if (is_array($sum))
             {
-                $attr = $item->attributes();
-
-                $kind = (string)$attr['kind'];
-                $action = (string)$attr['item'];
-
-                $len = mb_strlen($svn->svn);
-                $name = mb_substr($item, $len, mb_strlen($item));
-
-                if ($kind == 'file')
-                {
-                    if ($action == 'deleted')
-                        array_push($deleted, $name);
-                    elseif ($action == 'added')
-                        array_push($added, $name);
-                    elseif ($action == 'modified')
-                        array_push($modified, $name);
-                }
+                $added = array();
+                $deleted = array();
+                $modified = $sum;
             }
+            else
+            {
+                $added = array();
+                $deleted = array();
+                $modified = array();
 
-            sort($added);
-            sort($deleted);
-            sort($modified);
+                foreach ($sum as $item)
+                {
+                    $attr = $item->attributes();
+
+                    $kind = (string)$attr['kind'];
+                    $action = (string)$attr['item'];
+
+                    $len = mb_strlen($browse->svn);
+                    $name = mb_substr($item, $len, mb_strlen($item));
+
+                    if ($kind == 'file')
+                    {
+                        if ($action == 'deleted')
+                            array_push($deleted, $name);
+                        elseif ($action == 'added')
+                            array_push($added, $name);
+                        elseif ($action == 'modified')
+                            array_push($modified, $name);
+                    }
+                }
+
+                sort($added);
+                sort($deleted);
+                sort($modified);
+            }
 
             $construct['sum'] = array($added, $deleted, $modified);
             $construct['nb'] = count($deleted) + count($added) + count($modified);
@@ -512,18 +527,11 @@ class View {
             {
                 $construct['is_commit'] = TRUE;
 
-                $infos = $svn->getInfos($this->path, $this->next_rev);
+                $infos = $browse->getInfos($this->path, $this->next_rev);
 
-                $author = (string)$infos->entry->commit->author;
-                $construct['c_author'] = htmlspecialchars($author);
-
-                $date_ = (string)$infos->entry->commit->date;
-                $date = convertDate($date_, 'svn', 'datetime');
-                $construct['c_date'] = i18nDate($date, $this->lang);
-
-                $log = $svn->getLog($this->path, $this->next_rev);
-                $msg = (string)$log->logentry->msg;
-                $construct['c_msg'] = nl2br(htmlspecialchars($msg));
+                $construct['c_author'] = htmlspecialchars($infos['more']['a']);
+                $construct['c_date'] = i18nDate($infos['more']['d'], $this->lang);
+                $construct['c_msg'] = $infos['more']['m'];
             }
             else
                 $construct['is_commit'] = FALSE;
@@ -532,7 +540,7 @@ class View {
             $construct['tags'] = array();
             foreach ($modified as $item)
             {
-                $diff = $svn->getDifferences($item, $this->prev_rev, $this->next_rev);
+                $diff = $browse->getDifferences($item, $this->prev_rev, $this->next_rev);
 
                 $_t = array();
                 $_r = explode('/', $item);
