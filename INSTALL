@@ -39,13 +39,6 @@ Now, you have to set up another VirtualHost for SVN repositories like this one:
 
   <VirtualHost *:80>
     ServerName svn.example.org
-
-    <Location />
-      DAV svn
-      DavDepthInfinity on
-      SVNParentPath /path/to/codingteam/public/svn
-    </Location>
-
     include /path/to/codingteam/public/svn/_apache/*
 
     ErrorLog /var/log/apache2/error.log
@@ -270,3 +263,34 @@ launch:
 It will prompt you the language you want to construct (only french is available
 at the moment) and it will create the codingteam.mo file for this language.
 That's all you need to do to translate your forge.
+
+ *****************************
+   5. CodingTeam maintenance
+ *****************************
+
+At this step, CodingTeam is ready to work on your server.
+
+You need to reload the configuration of the HTTPD server each time you add a
+DVCS/VCS repository. That's why scripts/miscellaneous/ contains the
+apache-reload.sh Shell script.
+
+There are two methods to use this script, with cron and incron. The second way,
+by using incron, is highly recommanded.
+
+You can add a similar rule to your crontab:
+
+  0 0 * * * /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
+
+But this has a security issue. While the server hasn't be reloaded, the new
+configuration file created with the new repository isn't read and thus
+everyone have write access on them.
+
+The solution is to use incron (packaged in a lot of GNU/Linux distributions).
+<http://inotify.aiken.cz/?section=incron&page=about&lang=en>
+
+Here are the rules that you can write in your incrontab:
+
+  /path/to/codingteam/public/svn/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
+  /path/to/codingteam/public/hg/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
+
+Once you did that, everything should work fine.

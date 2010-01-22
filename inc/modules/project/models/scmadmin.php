@@ -31,14 +31,25 @@ class Scmadmin {
         $this->command = array('subversion' => 'svnadmin create',
                                'mercurial'  => 'hg init');
 
-        $this->apache_conf = "<Location ".( ($this->scm == 'mercurial') ? CT_HG_LOCATION : CT_SVN_LOCATION ).$this->project.">
+        $this->apache_conf = array('subversion' => "<Location ".CT_SVN_LOCATION.$this->project.">
+  DAV svn
+  DavDepthInfinity on
+  SVNPath ".CT_BASEDIR."/public/svn/".$this->project."
   AuthType Basic
   AuthName '[CodingTeam] ".$this->project."'
-  AuthUserFile ".CT_BASEDIR."/public/".( ($this->scm == 'mercurial') ? 'hg' : 'svn' )."/_authz/".$this->project.".passwd
+  AuthUserFile ".CT_BASEDIR."/public/svn/_authz/".$this->project.".passwd
   <LimitExcept GET PROPFIND OPTIONS REPORT>
     Require valid-user
   </LimitExcept>
-</Location>";
+</Location>",
+                                   'mercurial' => "<Location ".CT_HG_LOCATION.$this->project.">
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/hg/_authz/".$this->project.".passwd
+  <LimitExcept GET PROPFIND OPTIONS REPORT>
+    Require valid-user
+  </LimitExcept>
+</Location>");
     }
 
     function deleteRepository()
@@ -65,14 +76,12 @@ class Scmadmin {
 
     function createRepository()
     {
-        $result = FALSE;
-
         if ($this->scm == 'subversion' && !is_dir($this->basedir.'/public/svn/'.$this->project))
         {
             mkdir($this->basedir.'/public/svn/'.$this->project, 0755);
             exec($this->command['subversion'].' '.$this->basedir.'/public/svn/'.$this->project);
             exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
-            file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf);
+            file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf['subversion']);
             
             return TRUE;
         }
@@ -81,7 +90,7 @@ class Scmadmin {
             mkdir($this->basedir.'/public/hg/'.$this->project, 0755);
             exec($this->command['mercurial'].' '.$this->basedir.'/public/hg/'.$this->project);
             exec('cd '.$this->basedir.'/public/hg/'.$this->project.'/.hg && ln -s ../../../../scripts/hg/hgrc ./hgrc');
-            file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf);
+            file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf['mercurial']);
             
             return TRUE;
         }

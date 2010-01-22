@@ -183,9 +183,12 @@ class View {
             if (!array_key_exists($this->form_category, $this->datas_category) && !empty($this->form_license))
                 exit('Error.');
 
-            $this->form_scm = $this->ct_db->cleanentry($_POST['scm'], TRUE);
-            if (!in_array($this->form_scm, array('subversion', 'mercurial')))
-                exit('Error.');
+            if ($this->action == 'add')
+            {
+                $this->form_scm = $this->ct_db->cleanentry($_POST['scm'], TRUE);
+                if (!in_array($this->form_scm, array('subversion', 'mercurial')))
+                    exit('Error.');
+            }
 
             if (!isset($_POST['translations']))
                 $this->form_error = i18n('You should choose the available '.
