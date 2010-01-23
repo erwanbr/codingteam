@@ -177,6 +177,38 @@ function getUser($id, $db, $loadby=FALSE)
 
 
 /**
+ * Get DVCS user
+ *
+ * Try to get a CodingTeam user with a commit author from a DVCS.
+ *
+ * @param $author
+ *   The author.
+ * @param $db
+ *   The instance of the database class.
+ * @return
+ *   An instance of User class.
+ */
+function getDVCSUser($author, $db)
+{
+    $user = FALSE;
+
+    $user = getUser($author, $db, 'nickname');
+    if (!$user)
+    {
+        $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
+        if ($c = preg_match_all("/".$re."/is", $author, $matches))
+        {
+            $email = $matches[1][0];
+            $user = getUser($email, $db, 'email');
+        }
+    }
+
+    return $user;
+}
+
+
+
+/**
  * Get a class
  *
  * Require a file, load the class and return the class instance.
@@ -353,6 +385,16 @@ function convertDate($date, $in, $out)
             return preg_replace(
                     "/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}).(.*)Z/",
                     "$1-$2-$3 $4:$5:$6", $date);
+        }
+    }
+    // Input date is format used by Mercurial
+    elseif ($in == 'hg')
+    {
+        // Output date is datetime
+        if ($out == 'datetime')
+        {
+            $_date = convertDate($date, 'datetime', 'timestamp');
+            return date("Y-m-d H:i:s", $_date);
         }
     }
 }

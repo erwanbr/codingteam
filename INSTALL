@@ -75,7 +75,7 @@ And now, another VirtualHost for HG repositories:
     CustomLog /var/log/apache2/access.log combined
   </VirtualHost>
 
-Also, please be sure that mod_rewrite is activated.
+Also, please be sure that mod_rewrite and mod_cgi are activated.
 
 To get Mercurial repositories working, you should create a configuration file
 in scripts/hg/hgweb.config:

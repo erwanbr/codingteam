@@ -89,9 +89,15 @@ class Scmadmin {
         {
             mkdir($this->basedir.'/public/hg/'.$this->project, 0755);
             exec($this->command['mercurial'].' '.$this->basedir.'/public/hg/'.$this->project);
-            exec('cd '.$this->basedir.'/public/hg/'.$this->project.'/.hg && ln -s ../../../../scripts/hg/hgrc ./hgrc');
             file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf['mercurial']);
-            
+            file_put_contents($this->basedir.'/public/hg/'.$this->project.'/.hg/hgrc', "[web]
+allow_push = *
+push_ssl = false
+hidden = true
+
+[hooks]
+incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project);
+
             return TRUE;
         }
         else

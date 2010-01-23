@@ -15,9 +15,25 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-// Handle args
-if (empty($argv[1]) || empty($argv[2]))
-    exit('Error.'); 
+// Handle args and find SCM
+if (!empty($argv[1]) && !empty($argv[2]))
+{
+    define('SCM', 'svn');
+
+    $var = explode('/', $argv[1]);
+    $project = $var[ count($var) - 1 ];
+    $rev = $argv[2];
+    $prev_rev = $rev - 1;
+}
+elseif (!empty($_ENV['HG_NODE']) && !empty($argv[1]))
+{
+    define('SCM', 'hg');
+
+    $project = $argv[1];
+    $node = getenv('HG_NODE');
+}
+else
+    exit('Error.');
 
 // Find were we are
 $base = dirname(__FILE__);
@@ -30,12 +46,6 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $basedir = mb_substr($base, 0, $length);
     define('CT_BASEDIR', $basedir);
     require($basedir.'/inc/globalFunctions.php');
-
-    // Treatment for args
-    $var = explode('/', $argv[1]);
-    $project = $var[ count($var) - 1 ];
-    $rev = $argv[2];
-    $prev_rev = $rev - 1;
 
     // Check if the configuration file exist
     if (!file_exists($basedir.'/inc/codingteam.cfg'))
@@ -68,22 +78,50 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     else
         exit('POST-COMMIT HOOK FAILED');
 
-    // Construct URL
+    // Get project's dbname
     $dbname = htmlspecialchars($prj_class->getDbname());
-    $url = 'project/'.$dbname.'/browse/diff/'.$prev_rev.'/'.$rev;
 
     // Get commits information
-    $author = exec(escapeshellcmd('svnlook author '.$argv[1].' -r'.$rev));
-    $date = exec(escapeshellcmd('svnlook date '.$argv[1].' -r'.$rev));
-    $datetime = mb_substr($date, 0, 19);
+    if (SCM == 'svn')
+    {
+        $author = exec(escapeshellcmd('svnlook author '.$argv[1].' -r'.$rev));
+        $date = exec(escapeshellcmd('svnlook date '.$argv[1].' -r'.$rev));
+        $datetime = mb_substr($date, 0, 19);
 
-    $cmd = escapeshellcmd('svnlook log '.$argv[1].' -r'.$rev);
-    ob_start();
-    passthru($cmd);
-    $log = ob_get_clean();
+        $cmd = escapeshellcmd('svnlook log '.$argv[1].' -r'.$rev);
+        ob_start();
+        passthru($cmd);
+        $log = ob_get_clean();
+    }
+    elseif (SCM == 'hg')
+    {
+        $path = CT_BASEDIR.'/public/hg/'.$dbname;
+
+        (int)$rev = exec('hg --cwd '.$path.' log -r '.$node.' -q '.
+                         '| head -n 1 | cut -f1 -d\':\'');
+        $prev_rev = ($rev - 1);
+
+        ob_start();
+        passthru('hg --cwd '.$path.' log -r '.$rev.' --template \'{rev}\n'.
+                 '{author}\n{date|isodate}\n{desc}\n\'');
+        $output = ob_get_clean();
+
+        $exp = explode("\n", $output, 4);
+
+        $author = (string)$exp[1];
+        $datetime = convertDate((string)$exp[2], 'hg', 'datetime');
+        $log = (string)$exp[3];
+    }
+
+    // Construct URL
+    $url = 'project/'.$dbname.'/browse/diff/'.$prev_rev.'/'.$rev;
 
     // Get user identifier
-    $user = getUser($author, $ct_db, 'nickname');
+    if (SCM == 'svn')
+        $user = getUser($author, $ct_db, 'nickname');
+    elseif (SCM == 'hg')
+        $user = getDVCSUser($author, $ct_db);
+
     if ($user)
     {
         $user_id = $user->getId();
@@ -156,7 +194,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $cmt_class = getClass('projects.commits', $ct_db);
     $cmt_class->push($prj_id, $rev, $prev_rev, $log, $author, $datetime);
 
-    // Delete cache for subversion browser
+    // Delete cache for source code browser
     deleteCacheVersion('/project/'.$project.'/browse', TRUE);
     deleteCacheVersion('/project/'.$project.'/timeline', TRUE);
     deleteCacheVersion('/index');
