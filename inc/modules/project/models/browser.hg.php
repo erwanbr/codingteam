@@ -177,7 +177,7 @@ class Hgbrowser extends CodeBrowser {
 
         if (count($exp) == 4)
         {
-            $commit_author = htmlspecialchars((string)$exp[1]);
+            $commit_author = (string)$exp[1];
             $commit_msg = nl2br(htmlspecialchars((string)$exp[3]));
             $commit_date = convertDate((string)$exp[2], 'svn', 'datetime');
 
@@ -229,7 +229,7 @@ class Hgbrowser extends CodeBrowser {
         {
             $exp = explode("\n", $commit, 4);
 
-            $commit_author = htmlspecialchars((string)$exp[1]);
+            $commit_author = (string)$exp[1];
             $commit_msg = htmlspecialchars((string)$exp[3]);
             $commit_date = convertDate((string)$exp[2], 'svn', 'datetime');
 
@@ -294,9 +294,15 @@ class Hgbrowser extends CodeBrowser {
                 $item = $key;
             }
 
-            $revision = 0;
-            $date = '2010-11-11 02:05:25';
+            $infos = self::getInfos($path.$item, $rev);
+
+            $revision = $infos['revision'];
             $name = $item;
+
+            if ($infos['more'])
+                $date = $infos['more']['d'];
+            else
+                $date = '';
 
             if ($kind == 'dir')
                 array_push($folders_sort, $name);
@@ -305,9 +311,9 @@ class Hgbrowser extends CodeBrowser {
 
             $content[$name] = array('type'     => $kind,
                                     'name'     => $name,
-                                    'size'     => 42,
+                                    'size'     => 0,
                                     'revision' => $revision,
-                                    'author'   => 'lol',
+                                    'author'   => $infos['more']['a'],
                                     'date'     => $date);
 
 
@@ -342,6 +348,7 @@ class Hgbrowser extends CodeBrowser {
     public function isBinary($path, $rev=FALSE)
     {
         // Hu?
+        return FALSE;
     }
 
 

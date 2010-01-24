@@ -207,6 +207,32 @@ function getDVCSUser($author, $db)
 }
 
 
+/**
+ * Get DVCS username
+ *
+ * Get an username from a "John Doe <john.doe@domain.tld>" string. For use
+ * only with non-existing accounts on the forge. It removes the mail from the
+ * username.
+ *
+ * @param $author
+ *   The author.
+ * @return
+ *   An username.
+ */
+function getDVCSUserName($author)
+{
+    $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
+    if ($c = preg_match_all("/".$re."/is", $author, $matches))
+    {
+        $email = $matches[1][0];
+
+        if (strstr($author, ' <'.$email.'>'))
+            $author = mb_substr($author, 0, -mb_strlen(' <'.$email.'>'));
+    }
+
+    return $author;
+}
+
 
 /**
  * Get a class

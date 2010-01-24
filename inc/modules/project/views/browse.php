@@ -272,7 +272,13 @@ class View {
 
                 if ($infos['more'])
                 {
-                    $construct['l_author'] = $infos['more']['a'];
+                    $user = getDVCSUser($infos['more']['a'], $this->ct_db);
+                    if ($user)
+                        $u = $user->getNickname();
+                    else
+                        $u = getDVCSUserName($infos['more']['a']);
+
+                    $construct['l_author'] = htmlspecialchars($u);
                     $construct['l_msg'] = $infos['more']['m'];
                 }
 
@@ -302,7 +308,13 @@ class View {
                         $date_ = convertDate($item['date'], 'svn', 'datetime');
                         $date = i18nDate($date_, $this->lang);
                         $name = htmlspecialchars($item['name']);
-                        $author = htmlspecialchars($item['author']);
+
+                        $user = getDVCSUser($item['author'], $this->ct_db);
+                        if ($user)
+                            $u = $user->getNickname();
+                        else
+                            $u = getDVCSUserName($item['author']);
+                        $author = htmlspecialchars($u);
 
                         $tbl = explode('.', $name);
                         $ext = $tbl[count($tbl) - 1];
@@ -355,7 +367,13 @@ class View {
 
                 if ($infos['more'])
                 {
-                    $construct['l_author'] = $infos['more']['a'];
+                    $user = getDVCSUser($infos['more']['a'], $this->ct_db);
+                    if ($user)
+                        $u = $user->getNickname();
+                    else
+                        $u = getDVCSUserName($infos['more']['a']);
+
+                    $construct['l_author'] = htmlspecialchars($u);
                     $construct['l_msg'] = $infos['more']['m'];
                 }
 
@@ -450,9 +468,16 @@ class View {
             foreach ($log as $item)
             {
                 $rev = $item['revision'];
-                $author = $item['author'];
                 $msg = nl2br($item['msg']);
                 $date = i18nDate($item['date'], $this->lang);
+
+                $user = getDVCSUser($item['author'], $this->ct_db);
+                if ($user)
+                    $u = $user->getNickname();
+                else
+                    $u = getDVCSUserName($item['author']);
+
+                $author = htmlspecialchars($u);
 
                 array_push($construct['log'], array('rev'    => $rev,
                                                     'author' => $author,
@@ -529,7 +554,13 @@ class View {
 
                 $infos = $browse->getInfos($this->path, $this->next_rev);
 
-                $construct['c_author'] = htmlspecialchars($infos['more']['a']);
+                $user = getDVCSUser($infos['more']['a'], $this->ct_db);
+                if ($user)
+                    $u = $user->getNickname();
+                else
+                    $u = getDVCSUserName($infos['more']['a']);
+
+                $construct['c_author'] = htmlspecialchars($u);
                 $construct['c_date'] = i18nDate($infos['more']['d'], $this->lang);
                 $construct['c_msg'] = $infos['more']['m'];
             }

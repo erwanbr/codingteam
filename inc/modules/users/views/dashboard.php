@@ -275,7 +275,7 @@ class View {
                     if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
                         $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
                     else
-                        $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
+                        $nick = '<em>'.map_str(htmlspecialchars($item['author']), 20).'</em>';
 
                     $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
                     $type = '<a href="project/'.$item['prj_dbname'].'/'.$item['type'].'">'.$types[$item['type']].'</a>';

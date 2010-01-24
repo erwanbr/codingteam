@@ -101,7 +101,7 @@ class Svnbrowser extends CodeBrowser {
         if (isset($xml->entry->commit->author))
         {
             $author = (string)$xml->entry->commit->author;
-            $commit_author = htmlspecialchars($author);
+            $commit_author = $author;
 
             $log = self::getLog('/', $rev);
             $msg = $log[0]['msg'];
@@ -151,7 +151,7 @@ class Svnbrowser extends CodeBrowser {
         {
             $attr = $item->attributes();
             $rev = (int)$attr['revision'];
-            $author = htmlspecialchars((string)$item->author);
+            $author = (string)$item->author;
             $msg = htmlspecialchars((string)$item->msg);
             $date = convertDate((string)$item->date, 'svn', 'datetime');
 

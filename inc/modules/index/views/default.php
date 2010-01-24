@@ -91,7 +91,22 @@ class View {
                 break;
             }
 
-            $user_name = htmlspecialchars($commit['author']);
+            if ($this->project->getSCM() == 'mercurial')
+            {
+                $user = getDVCSUser($commit['author'], $this->ct_db);
+
+                if ($user)
+                    $user_name = '<a href="users/show/'.
+                                 htmlspecialchars($user->getNickname()).'">'.
+                                 htmlspecialchars($user->getNickname()).'</a>';
+                else
+                    $user_name = htmlspecialchars(getDVCSUserName(
+                                                           $commit['author']));
+            }
+            else
+                $user_name = '<a href="users/show/'.
+                             htmlspecialchars($commit['author']).'">'.
+                             htmlspecialchars($commit['author']).'</a>';
 
             $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.
                                $commit['prev_rev'].'/'.$commit['new_rev'];
@@ -101,13 +116,12 @@ class View {
 
             $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s'.
                                      ' on %(project)s',
-                                array('rev' => (int)$commit['new_rev'],
-                                      'author' => '<a href="users/show/'.
-                                                  $user_name.'">'.$user_name.
-                                                  '</a>',
+                                array('rev'     => (int)$commit['new_rev'],
+                                      'author'  => $user_name,
                                       'project' => '<a href="project/'.
                                                    $project_dbname.'">'.
-                                                   $project_name.'</a>.'));
+                                                   map_str($project_name, 30).
+                                                   '</a>.'));
 
             array_push($commits, $_commit);
             $this->project->unload();

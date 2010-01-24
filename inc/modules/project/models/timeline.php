@@ -273,11 +273,18 @@ class Timeline {
 
                 foreach ($latest as $item)
                 {
+                    $author_cls = getDVCSUser($item['author'], $this->ct_db);
+
+                    if ($author_cls)
+                        $author = $author_cls->getNickname();
+                    else
+                        $author = getDVCSUserName($item['author']);
+
                     $link = CT_BASEURL.'project/'.$dbname.'/browse/diff/'.$item['prev_rev'].'/'.$item['new_rev'];
                     array_push($return, array('title'  => 'r'.$item['new_rev'],
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
-                                              'author' => $item['author'],
+                                              'author' => $author,
                                               'text'   => $item['log'],
                                               'type'   => 'browse'));
                 }
