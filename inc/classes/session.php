@@ -124,7 +124,7 @@ abstract class BaseSession
             $cookieb = $cookie[1];
 
             // Check if cookie data are good
-            if (!ereg('^([0-9]*)$', $cookiea))
+            if (!mb_ereg('^([0-9]*)$', $cookiea))
             {
                 $this->unsetcookie('ctcookieautoc');
                 exit('Error.');            

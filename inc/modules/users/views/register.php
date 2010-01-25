@@ -100,7 +100,7 @@ class View {
                 exit('Error.');
 
             // Check captcha
-            if (!ereg("^([0-9a-z]{40})$" , $captcha_))
+            if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
                 exit('Error.');
             if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                 $this->form_error = i18n('Please verify the captcha.');
@@ -134,7 +134,7 @@ class View {
             if ($this->method == 'add')
             {
                 // No special chars in the nickname
-                if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
+                if (!mb_ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
                     $this->form_error = i18n('No special characters in '.
                     'nickname (Authorized characters are 0-9, A-Z and a-z, '.
                     '- and _).');

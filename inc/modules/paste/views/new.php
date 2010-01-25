@@ -87,7 +87,7 @@ class View {
             else
             {
                 // No special chars in the nickname
-                if (!ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
+                if (!mb_ereg("^[0-9A-Za-z_-]+$", $this->form_nickname))
                     $this->form_error = i18n('No special characters in '.
                                              'nickname (Authorized characters '.
                                              'are 0-9, A-Z and a-z).');
@@ -106,7 +106,7 @@ class View {
                                              'have to enter the text to paste.');
     
                 // Check captcha
-                if (!ereg("^([0-9a-z]{40})$" , $captcha_))
+                if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
                     exit('Error.');
                 if (sha1($captcha + $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
@@ -162,7 +162,7 @@ class View {
         $construct['form_nickname'] = $this->form_nickname;
         $construct['form_time'] = $this->form_time;
 
-        if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
+        if (!empty($this->page[3]) AND mb_ereg("^([0-9]+)$" , $this->page[3]))
         {
             $object = $this->paste->load_by_id($this->page[3]);
             if ($object)
@@ -175,9 +175,9 @@ class View {
                 $this->error->displayError((i18n('Error: paste not found.')), 0);
         }
 
-        if (!empty($this->page[4]) AND ereg("^([0-9]+)$" , $this->page[4]))
+        if (!empty($this->page[4]) AND mb_ereg("^([0-9]+)$" , $this->page[4]))
             $construct['pid'] = $this->page[4];
-        elseif (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
+        elseif (!empty($this->page[3]) AND mb_ereg("^([0-9]+)$" , $this->page[3]))
             $construct['pid'] = $this->page[3];
         else
             $construct['pid'] = '';
@@ -218,7 +218,7 @@ class View {
 
         $construct['is_logged'] = $this->ct_session->isLogged();
 
-        if (!empty($this->page[3]) AND ereg("^([0-9]+)$" , $this->page[3]))
+        if (!empty($this->page[3]) AND mb_ereg("^([0-9]+)$" , $this->page[3]))
             $construct['ask_time'] = FALSE;
         else
             $construct['ask_time'] = TRUE;

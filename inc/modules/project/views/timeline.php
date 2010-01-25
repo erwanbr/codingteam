@@ -35,7 +35,7 @@ class View {
             exit(); 
         }
 
-        if (!ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
             exit('Error.');
 
         // Load project informations

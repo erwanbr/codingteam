@@ -40,7 +40,7 @@ class View {
         else
             $project_to_show = $this->page[2];
 
-        if (!ereg("^[0-9a-z_-]+$", $project_to_show))
+        if (!mb_ereg("^[0-9a-z_-]+$", $project_to_show))
             exit('Error.');
 
         // Load project informations
@@ -249,7 +249,7 @@ class View {
                     $admin = $this->ct_db->cleanentry($_POST['delete-admin'], TRUE);
 
                     // Get exadmin
-                    if (!ereg("^[0-9A-Za-z_-]+$", $admin))
+                    if (!mb_ereg("^[0-9A-Za-z_-]+$", $admin))
                         exit('Error.');
 
                     $exadmin = getUser($admin, $this->ct_db, 'nickname');
@@ -352,7 +352,7 @@ class View {
                     if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
                         exit('Error.');
 
-                    if (!ereg("^[0-9A-Za-z._-]+$", $version))
+                    if (!mb_ereg("^[0-9A-Za-z._-]+$", $version))
                         $this->form_error = i18n('No special characters in version number!');
 
                     if (!$this->form_error)

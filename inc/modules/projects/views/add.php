@@ -34,7 +34,7 @@ class View {
                                             'your registration.'), 0);
 
         // Check if ADD or EDIT
-        if (!empty($this->page[3]) && ereg("^[0-9a-z_-]+$", $this->page[3]))
+        if (!empty($this->page[3]) && mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
         {
             // Load project informations
             $this->project = getClass('projects.projects', $this->ct_db);
@@ -142,7 +142,7 @@ class View {
                 $this->form_dbname = $this->ct_db->cleanentry($_POST['dbname'], TRUE);
                 if (empty($this->form_dbname) && $this->action == 'add')
                     $this->form_error = i18n('You should write the URL name of your project.');
-                if (!ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
+                if (!mb_ereg("^[0-9a-z_-]+$", $this->form_dbname) && $this->action == 'add')
                     $this->form_error = i18n('No special characters in URL name '.
                                              '(Authorized characters are 0-9, a-z and _-).');
                 if ($this->action == 'add' && $projects->ProjectExist($this->form_dbname, 'dbname'))

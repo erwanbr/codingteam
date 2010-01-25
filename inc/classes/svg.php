@@ -37,7 +37,7 @@ class SVG {
         if ($page[2] == 'project')
         {
             // Security test
-            if (!ereg("^[0-9a-z_-]+$", $this->page[3]))
+            if (!mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
                 exit('Error.');
 
             // Load project informations
