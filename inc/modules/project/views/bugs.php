@@ -283,7 +283,7 @@ class View {
                         mkdir($content_dir, 0755, TRUE);
 
                     if (file_exists($content_dir.$filename))
-                        unlink($content_dir.$filename);
+                        $this->error->displayError(i18n('This file already exists.'), 0);
 
                     if(!move_uploaded_file($tmp_file, $content_dir.$filename))
                         exit('Error.');
