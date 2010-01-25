@@ -64,6 +64,26 @@ class View {
                 if ($this->svnadmin->createRepository())
                     $this->svnadmin->addUser($user->getNickname(),
                                              $user->getApache_password());
+
+                $pname = $this->projects->getName();
+                $user = getUser($userid, $this->ct_db);
+                $uname = $user->getNickname();
+                $to = $user->getEmail();
+
+                // Change locale settings
+                setlocale(LC_ALL, $user->getLang().'.UTF-8');
+
+                $subject = i18n('%(prj)s has been approved!',
+                                array('prj' => $pname));
+                $text = i18n("Hi, %(u)s.\n\n".
+                             "Your project %(prj)s has been approved.\n",
+                             array('prj' => $pname, 'u' => $uname)).
+                             CT_BASEURL."project/".$dbname;
+
+                sendmail($subject, $text, $to, $this->ct_db);
+
+                // Restore local settings
+                setlocale(LC_ALL, $this->lang.'.UTF-8');
             }
 
             Header('Location: '.CT_BASEURL.'admin/projects/validate');

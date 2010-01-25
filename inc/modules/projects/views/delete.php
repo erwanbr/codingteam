@@ -90,6 +90,11 @@ class View {
 
                 deleteCacheVersion('/project/'.$this->dbname, TRUE);
 
+                $userid = $this->project->getUserid();
+                $dbname = $this->project->getDbname();
+                $pname = $this->project->getName();
+                $pstate = (bool)$this->project->getValidity();
+
                 $this->project->deleteProject();
                 $this->form_info = i18n('%(project)s has been deleted!',
                                         array('project' => $this->name));
@@ -97,6 +102,27 @@ class View {
                 unset($_SESSION['delete_prj_token']);
                 unset($_SESSION['delete_prj_token_time']);
                 unset($_SESSION['delete_prj_token_project']);
+
+                if (!$pstate)
+                {
+                    $user = getUser($userid, $this->ct_db);
+                    $uname = $user->getNickname();
+                    $to = $user->getEmail();
+
+                    // Change locale settings
+                    setlocale(LC_ALL, $user->getLang().'.UTF-8');
+
+                    $subject = i18n('%(prj)s has been rejected!',
+                                    array('prj' => $pname));
+                    $text = i18n("Hi, %(u)s.\n\n".
+                                 "Your project %(prj)s has been rejected.\n",
+                                 array('prj' => $pname, 'u' => $uname));
+
+                    sendmail($subject, $text, $to, $this->ct_db);
+
+                    // Restore local settings
+                    setlocale(LC_ALL, $this->lang.'.UTF-8');
+                }
             }
             else
             {
