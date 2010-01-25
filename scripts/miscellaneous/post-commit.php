@@ -129,7 +129,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         // Advanced hook
         $lines = explode("\n", $log);
         foreach ($lines as $line)
-            if (eregi('.*fixe[d|s] #([0-9]+).*', $line, $ret))
+            if (mb_eregi('.*fixe[d|s] #([0-9]+).*', $line, $ret))
                 if (isset($ret[1]))
                 {
                     $bugid = $ret[1];

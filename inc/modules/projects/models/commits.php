@@ -51,10 +51,10 @@ class Commits {
         if ($projectid)
             return $this->db->select('projects_commits',
                                      array('projectid' => $projectid), '*',
-                                     'ORDER BY datetime DESC LIMIT '.$limit);
+                                     'ORDER BY id DESC LIMIT '.$limit);
         else
             return $this->db->select('projects_commits', FALSE, '*',
-                                     'ORDER BY datetime DESC LIMIT '.$limit);
+                                     'ORDER BY id DESC LIMIT '.$limit);
     }
 
 
