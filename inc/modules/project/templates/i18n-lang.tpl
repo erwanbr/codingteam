@@ -21,6 +21,9 @@
 <h3><?=i18n('Browsing translation');?></h3>
 <p>&nbsp;</p>
 
+<form action="" method="post" />
+<input type="hidden" name="quicksubmit" value="yes" />
+
 <? foreach ($strings as $string): ?>
   <div class="translate" id="msgid-<?=$string['id'];?>">
     <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
@@ -31,7 +34,11 @@
     <hr />
 
     <? if ($string['cur'] > 0): ?>
-      <span class="head"><?=i18n('Current translation:');?></span>
+      <? if ($is_logged): ?>
+        <label><input type="radio" name="whattodo-<?=$string['id'];?>" value="nothing" checked="checked" />&nbsp;<span class="head"><?=i18n('Current translation:');?></span></label>
+      <? else: ?>
+        <span class="head"><?=i18n('Current translation:');?></span>      
+      <? endif; ?>
 
       <div class="proposal">
         <strong><?=$string['cur']['type'];?></strong>
@@ -44,8 +51,26 @@
       <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
         <?=i18n('Translate it.');?></a>
     <? endif; ?>
+
+    <? if ($is_logged): ?>
+      <p>
+        <label><input type="radio" name="whattodo-<?=$string['id'];?>" value="submit" />&nbsp;<span class="head"><?=i18n('Quick submit:');?></span></label>
+      </p>
+
+      <div style="padding: 5px;">
+        <input type="text" name="prop-<?=$string['id'];?>" value="" /><br />
+      </div>
+    <? endif; ?>
+
   </div>
 <? endforeach; ?>
+
+  <? if ($is_logged): ?>
+    <div class="info box center">
+      <input class="submit" type="submit" value="<?=i18n('Translate');?>" />
+    </div>
+  <? endif; ?>
+</form>
 
 <table style="width: 100%;">
   <tfoot>

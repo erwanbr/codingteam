@@ -202,7 +202,50 @@ class View {
                 }
             }
 
-            if (isset($_POST['translation_id']))
+            if (isset($_POST['quicksubmit']))
+            {
+                if (isset($this->page[5]))
+                {
+                    $lang = $this->page[5];
+                    if (!array_key_exists($lang, $this->i18n))
+                        exit('Error.');
+                }
+                else
+                    exit('Error.');
+
+                array_shift($_POST);
+                foreach ($_POST as $key => $value)
+                {
+                    if (mb_substr($key, 0, 8) == 'whattodo')
+                    {
+                        $keyexp = explode('-', $key);
+                        if (count($keyexp) != 2 && !is_numeric($keyexp[1]))
+                            exit('Error.');
+
+                        $stringid = (int)$keyexp[1];
+
+                        if ($value == 'submit' && isset($_POST['prop-'.$stringid]))
+                        {
+                            $prop = $_POST['prop-'.$stringid];
+                            $string = $this->ct_db->cleanentry($prop, TRUE);
+                            $type = 'translation';
+
+                            $this->project_i18n->pushProposal($this->id,
+                              $stringid, array('string' => $string,
+                                               'type'   => $type,
+                                               'date'   => date('Y-m-d H:i:s'),
+                                               'author' => $_SESSION['id'],
+                                               'lang'   => $lang));
+
+                            deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/'.$lang, TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/i18n/translate/'.$lang.'/'.$stringid);
+                            deleteCacheVersion('/project/'.$this->dbname.'/i18n/lang/log', TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
+                        }
+                    }
+                }
+            }
+            elseif (isset($_POST['translation_id']))
             {
                 if (isset($this->page[5]))
                 {
