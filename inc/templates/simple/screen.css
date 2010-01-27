@@ -585,12 +585,14 @@ a.pheader:hover {
   padding-top: 2.2px;
   padding-bottom: 2.2px;
   display: block;
+  font-size: 1.0em;
 }
 
 #content div.code span.line {
   padding-top: 2.2px;
   padding-bottom: 2.2px;
   display: block;
+  font-size: 1.0em;
 }
 
 #content .center {

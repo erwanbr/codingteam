@@ -102,8 +102,8 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $title,
-                                'javascript' => 'public/textview-func.js',
-                                'javascript' => 'public/timeline-hideshow.js');
+                                'javascript' => array('public/textview-func.js',
+                                                      'public/timeline-hideshow.js'));
 
         if (empty($this->page[4]))
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs';
@@ -276,8 +276,9 @@ class View {
 
                     if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['upload']['name']))
                         exit('Error: Unidentified error occurred.');
-    
-                    $filename = strtolower($_FILES['upload']['name']);
+
+                    $hash = '.'.mb_substr(sha1($this->bugid.time()), 0, 5);
+                    $filename = strtolower($_FILES['upload']['name']).$hash;
 
                     if (!is_dir($content_dir))
                         mkdir($content_dir, 0755, TRUE);

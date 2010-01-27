@@ -149,11 +149,14 @@ class View {
         }
 
         $handle = opendir($dir);
-        $construct['filelist'] = array();
+        $dircontent = array();
+
+        $folders_sort = array();
+        $files_sort = array();
 
         while ($file = readdir($handle))
         {
-            if (!in_array($file, array('.', '..', '.svn', 'svn',
+            if (!in_array($file, array('.', '..', '.svn', 'svn', 'hg',
                                        'images', 'muclogs',
                                        'textview-func.js', 'textview-buttons.js',
                                        'fortunes-vote.js', 'timeline-hideshow.js',
@@ -161,29 +164,42 @@ class View {
             {
                 if (is_dir(CT_BASEDIR.'/public'.$request.$file))
                 {
-                    array_push($construct['filelist'], array(
-                               'type' => 'dir',
-                               'name' => htmlspecialchars($file),
-                               'place' => $request.htmlspecialchars($file),
-                               'size' => '-',
-                               'delete' => '-'));
+                    array_push($folders_sort, $file);
+                    $dircontent[$file] = array(
+                               'type'   => 'dir',
+                               'name'   => htmlspecialchars($file),
+                               'place'  => $request.htmlspecialchars($file),
+                               'size'   => '-',
+                               'delete' => '-');
                 }
                 else
                 {
-                    array_push($construct['filelist'], array(
-                               'type' => 'file',
-                               'name' => htmlspecialchars($file),
-                               'place' => $request.htmlspecialchars($file),
-                               'size' => format_size(filesize(CT_BASEDIR.
-                                              '/public'.$request.$file)),
+                    array_push($files_sort, $file);
+                    $dircontent[$file] = array(
+                               'type'   => 'file',
+                               'name'   => htmlspecialchars($file),
+                               'place'  => $request.htmlspecialchars($file),
+                               'size'   => format_size(filesize(CT_BASEDIR.
+                                           '/public'.$request.$file)),
                                'delete' => '<a href="admin/admin/filemanager/'.
                                            'delete'.$request.
                                            htmlspecialchars($file).'">'.
-                                           i18n('Delete').'</a>'));
+                                           i18n('Delete').'</a>');
                 }
             }
         }
         closedir($handle);
+
+        natcasesort($folders_sort);
+        natcasesort($files_sort);
+
+        $construct['filelist'] = array();
+
+        foreach ($folders_sort as $item)
+            array_push($construct['filelist'], $dircontent[$item]);
+
+        foreach ($files_sort as $item)
+            array_push($construct['filelist'], $dircontent[$item]);
 
         return $construct;
     }

@@ -871,8 +871,12 @@ class Template {
                 break;
 
             case 'javascript':
-                $meta .= "<script type='text/javascript' ".
-                         "src='".$value."'></script>\n";
+                if (is_string($value))
+                    $value = array($value);
+
+                foreach ($value as $item)
+                    $meta .= "<script type='text/javascript' ".
+                             "src='".$item."'></script>\n";
                 break;
 
             default:

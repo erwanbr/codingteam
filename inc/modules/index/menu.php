@@ -34,7 +34,7 @@ class IndexMenu {
         // Notepad menu
         $this->notepadmenu = array('module' => 'index',
                                    'link' => 'index',
-                                   'title' => 'CodingTeam',
+                                   'title' => i18n('Home'),
                                    'position' => 0,
                                    'force_login' => FALSE);
 
