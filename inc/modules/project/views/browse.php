@@ -81,9 +81,12 @@ class View {
         $this->page = $tg;
 
         // Repository browse
-        if (isset($this->page[4]) && $this->page[4] == 'diff')
+        if (isset($this->page[4]) && ($this->page[4] == 'diff' || $this->page[4] == 'downloaddiff'))
         {
-            $this->mode = 'diff';
+            if ($this->page[4] == 'diff')
+                $this->mode = 'diff';
+            else
+                $this->mode = 'downloaddiff';
 
             if (isset($this->page[5]) && is_numeric($this->page[5]))
                 $this->prev_rev = (int)$this->page[5];
@@ -484,6 +487,23 @@ class View {
                                                     'date'   => $date,
                                                     'msg'    => $msg));
             }
+        }
+        /* Browse - Download diff
+         * Download a patch.
+         */
+        elseif ($this->mode == 'downloaddiff')
+        {
+            $name_e = explode('/', $this->path);
+            $name = $name_e[count($name_e) - 1];
+
+            if ($name == '')
+                $name = 'diff';
+
+            Header('Content-Type: application/force-download');
+            Header('Content-Disposition: attachment; filename="'.urldecode($name).'.patch"');
+
+            echo $browse->getRawDiff($this->path, $this->prev_rev, $this->next_rev);
+            exit();
         }
         /* Browse - Diff
          * Show differences between two revisions of a path.

@@ -405,7 +405,7 @@ class Hgbrowser extends CodeBrowser {
         $exp = explode("\n", $output, -1);
 
         foreach ($exp as $item)
-            array_push($modified, mb_substr($item, 1, -1));
+            array_push($modified, '/'.mb_substr($item, 1, -1));
 
         return $modified;
     }
@@ -414,7 +414,7 @@ class Hgbrowser extends CodeBrowser {
     /**
      * Get differences
      *
-     * Retrieve of differences between two revisions of a path.
+     * Retrieve differences between two revisions of a path.
      * @param $path
      *   The path inside the repository.
      * @param $prev_rev
@@ -426,12 +426,7 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getDifferences($path, $prev_rev, $next_rev)
     {
-        $path = str_replace(' ', '\ ', $path);
-
-        $cmd = 'hg diff --cwd '.$this->hg.' -r '.$prev_rev.':'.$next_rev.
-                                                               ' '.$path;
-
-        $output = self::cmdlaunch($cmd, FALSE);
+        $output = self::getRawDiff($path, $prev_rev, $next_rev);
 
         $return = array();
         $diff = explode("\n", $output);
@@ -460,6 +455,32 @@ class Hgbrowser extends CodeBrowser {
 
         array_shift($return);
         return $return;
+    }
+
+
+    /**
+     * Get differences raw
+     *
+     * Get the diff.
+     * @param $path
+     *   The path inside the repository.
+     * @param $prev_rev
+     *   The previous revision.
+     * @param $next_rev
+     *   The newer revision.
+     * @return
+     *   The diff (raw text).
+     */
+    public function getRawDiff($path, $prev_rev, $next_rev)
+    {
+        $path = str_replace(' ', '\ ', $path);
+        $path = mb_substr($path, 1);
+
+        $cmd = 'hg diff --cwd '.$this->hg.' -r '.$prev_rev.':'.$next_rev.
+                                                               ' '.$path;
+
+        $output = self::cmdlaunch($cmd, FALSE);
+        return $output;
     }
 }
 ?>

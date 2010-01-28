@@ -1,3 +1,7 @@
+<div class="toolbuttons">
+  <a href="project/<?=$dbname;?>/browse/downloaddiff/<?=$prev_rev;?>/<?=$next_rev;?><?=$path;?>" class="tdown"><?=i18n('Download a patch');?></a>
+</div>
+
 <h1><?=i18n('Browse the code');?></h1>
 
 <table style="width: 95%;margin-left: auto;margin-right: auto;margin-top: 10px;" class="border_left border_right border_top border_bottom">
