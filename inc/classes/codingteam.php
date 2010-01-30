@@ -233,12 +233,37 @@ class CodingTeam
         // Hey, wait a minute, is this forge public?
         $cfg = new Config($ct_db);
         $force_login = $cfg->get('global', 'force-login');
-        if ($force_login && !$ct_session->isLogged() &&
-            $ct_get_uri != '/users/register' &&
-            $ct_get_uri != '/users/password')
-            $error->displayError(array(i18n('Please log in.'),
-                                       $ct_session, $ct_db), -1,
-                                       '401 Unauthorized');
+
+        if ($force_login && !$ct_session->isLogged())
+        {
+            if ($auth_type == 'sql')
+            {
+                if (mb_substr($ct_get_uri, 0, 4) == '/rss' ||
+                    mb_substr($ct_get_uri, 0, 5) == '/atom')
+                {
+                        if (isset($_SERVER['PHP_AUTH_USER']) &&
+                            isset($_SERVER['PHP_AUTH_PW']))
+                        {
+                            $nick = $_SERVER['PHP_AUTH_USER'];
+                            $pass = $_SERVER['PHP_AUTH_PW'];
+                            $ct_session->login($nick, $pass, FALSE, '!feed!');
+                        }
+                        else
+                        {
+                            Header('WWW-Authenticate: Basic realm="Feed"');
+                            Header('HTTP/1.0 401 Unauthorized');
+                            exit();
+                        }
+                }
+            }
+
+            if (!$ct_session->isLogged())
+                if ($ct_get_uri != '/users/register' &&
+                    $ct_get_uri != '/users/password')
+                    $error->displayError(array(i18n('Please log in.'),
+                                         $ct_session, $ct_db), -1,
+                                         '401 Unauthorized');
+        }
 
         // Class: Template
         require(CT_BASEDIR.'/inc/classes/template.php');

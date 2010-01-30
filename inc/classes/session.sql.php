@@ -114,7 +114,14 @@ class Session extends BaseSession
             if ($user->getPassword() == $hash)
             {
                 if (in_array($user->getLevel(), array('banned', 'deleted')))
-                    $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
+                    if ($referer == '!feed!')
+                    {
+                        Header('WWW-Authenticate: Basic realm="Feed"');
+                        Header('HTTP/1.0 401 Unauthorized');
+                        exit();
+                    }
+                    else
+                        $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
                 else
                 {
                     $_SESSION['id'] = $user->getId();
@@ -135,16 +142,33 @@ class Session extends BaseSession
                     // Relocate the user
                     if (!is_null($referer))
                     {
-                        Header('Location: '.$referer);
-                        exit();
+                        if ($referer != '!feed!')
+                        {
+                            Header('Location: '.$referer);
+                            exit();
+                        }
                     }
                 }
             }
             else
-                $this->error->displayError(i18n('Authentification error! Please verify your password (case-sensitive).'), 0);
+                if ($referer == '!feed!')
+                {
+                    Header('WWW-Authenticate: Basic realm="Feed"');
+                    Header('HTTP/1.0 401 Unauthorized');
+                    exit();
+                }
+                else
+                    $this->error->displayError(i18n('Authentification error! Please verify your password (case-sensitive).'), 0);
         }
         else
-            $this->error->displayError(i18n('Authentification error! Please verify your nickname (case-sensitive).'), 0);
+            if ($referer == '!feed!')
+            {
+                Header('WWW-Authenticate: Basic realm="Feed"');
+                Header('HTTP/1.0 401 Unauthorized');
+                exit();
+            }
+            else
+                $this->error->displayError(i18n('Authentification error! Please verify your nickname (case-sensitive).'), 0);
     }
 
 
