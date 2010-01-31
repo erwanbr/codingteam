@@ -26,11 +26,11 @@
  * Texts class
  */
 class Texts {
-    private $db;
+    private $ct_db;
     
     function __construct ($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
     }
 
     /**
@@ -52,9 +52,9 @@ class Texts {
      */
     function update ($page, $title, $text, $allow_nl2br, $nickname, $date)
     {
-        $idn = count($this->db->select('texts', array('page' => $page), 'page'));
+        $idn = count($this->ct_db->select('texts', array('page' => $page), 'page'));
         if ($idn === 0)
-            $this->db->insert('texts', array('page' => $page,
+            $this->ct_db->insert('texts', array('page' => $page,
                                              'title' => $title,
                                              'text' => $text,
                                              'allow_nl2br' => $allow_nl2br,
@@ -62,7 +62,7 @@ class Texts {
                                              'author' => $nickname,
                                             ));
         else
-            $this->db->update('texts', array('title' => $title,
+            $this->ct_db->update('texts', array('title' => $title,
                                              'text' => $text,
                                              'allow_nl2br' => $allow_nl2br,
                                              'date' => $date,
@@ -85,7 +85,7 @@ class Texts {
      */
     function get ($page)
     {
-        $req = $this->db->select('texts', array('page' => $page),
+        $req = $this->ct_db->select('texts', array('page' => $page),
                                  'page, title, text, allow_nl2br, date, author');
         if (count($req) == 1) 
             return array('title' => $req[0]['title'],

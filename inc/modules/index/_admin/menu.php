@@ -15,13 +15,13 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 class IndexAdminMenu {
-    private $db, $lang;
+    private $ct_db, $lang;
     public $adminmenu;
     
     function __construct($db, $lang)
     {
         // Acces to database
-        $this->db = $db;
+        $this->ct_db = $db;
         $this->lang = $lang;
         
         // Outputs

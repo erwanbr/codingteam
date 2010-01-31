@@ -15,7 +15,7 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 class JabberMenu {
-    private $db, $lang, $session, $page, $xmlmodule;
+    private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
     
     function __construct($db, $lang, $session, $page, $xmlmodule)
@@ -23,7 +23,7 @@ class JabberMenu {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        $this->session = $session;
+        $this->ct_session = $session;
         $this->page = $page;
         $this->xmlmodule = $xmlmodule;
 

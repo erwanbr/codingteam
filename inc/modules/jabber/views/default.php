@@ -15,7 +15,7 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 class View {
-    private $session, $db, $page, $error, $langlist, $lang;
+    private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
 
     function __construct($session, $db, $page, $error, $langlist, $lang)

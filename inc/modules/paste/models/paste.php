@@ -22,13 +22,13 @@
  */
 
 class Paste {
-    private $db;
+    private $ct_db;
     protected $id, $pid, $title, $unregistered_nick, $registered_id,
               $author_ip, $language, $source, $code, $time, $date;
 
     function __construct($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
         $this->loaded = FALSE;
     }
 
@@ -42,7 +42,7 @@ class Paste {
      */
     function getAllPaste()
     {
-        $req = $this->db->select('notepad', FALSE, 'id, time, date');
+        $req = $this->ct_db->select('notepad', FALSE, 'id, time, date');
         $paste_list = array();
 
         foreach ($req as $item)
@@ -63,12 +63,12 @@ class Paste {
      */
     function removePaste($id)
     {
-        $this->db->delete('notepad', array('id' => $id));
-        $req = $this->db->select('notepad', array('pid' => $id), 'id');
+        $this->ct_db->delete('notepad', array('id' => $id));
+        $req = $this->ct_db->select('notepad', array('pid' => $id), 'id');
         $i = 0;
         while ($i < count($req))
         {
-            $this->db->delete('notepad', array('id' => $req[$i]['id']));
+            $this->ct_db->delete('notepad', array('id' => $req[$i]['id']));
             $i++;
         }
     }
@@ -86,7 +86,7 @@ class Paste {
     function getLastPaste($paste_number)
     {
         $paste_list = array();
-        $req = $this->db->select('notepad', FALSE, 'title, id, registered_id,'.
+        $req = $this->ct_db->select('notepad', FALSE, 'title, id, registered_id,'.
                                  ' unregistered_nick, language, date, source',
                                  'ORDER BY id DESC LIMIT '.$paste_number);
 
@@ -108,7 +108,7 @@ class Paste {
      */
     function addPaste($paste_array)
     {
-        return $this->db->insert('notepad', array('pid' => $paste_array['pid'],
+        return $this->ct_db->insert('notepad', array('pid' => $paste_array['pid'],
                       'title' => $paste_array['title'],
                       'registered_id' => $paste_array['registered_id'],
                       'unregistered_nick' => $paste_array['unregistered_nick'],
@@ -150,7 +150,7 @@ class Paste {
             return TRUE;
         else
         {
-            $req = $this->db->select('notepad', array('id' => $paste_id), '*',
+            $req = $this->ct_db->select('notepad', array('id' => $paste_id), '*',
                                      'LIMIT 1');
 
             if (count($req) == 1)
@@ -236,7 +236,7 @@ class Paste {
 
     function setTime($time)
     {
-        $this->db->update('notepad', array('time' => $time),
+        $this->ct_db->update('notepad', array('time' => $time),
                                      array('id' => $this->id));
         $this->time = $time;
     }
@@ -261,7 +261,7 @@ class Paste {
         {
             if ($this->pid != 0)
             {
-                $req = $this->db->select('notepad', array('id' => $this->pid),
+                $req = $this->ct_db->select('notepad', array('id' => $this->pid),
                                          'id, title', 'LIMIT 1');
                 if (count($req))
                     return array('id' => $req[0]['id'],
@@ -290,10 +290,10 @@ class Paste {
         if($this->loaded)
         {
             if ($this->pid != 0)
-                $req = $this->db->select('notepad', array('pid' => $this->pid),
+                $req = $this->ct_db->select('notepad', array('pid' => $this->pid),
                                   'id, pid, title', 'OR `pid` = '.$this->id);
             else
-                $req = $this->db->select('notepad', array('pid' => $this->id),
+                $req = $this->ct_db->select('notepad', array('pid' => $this->id),
                                          'id, pid, title');
 
             if (count($req))

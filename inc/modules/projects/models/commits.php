@@ -25,12 +25,12 @@
 
 
 class Commits {
-    private $db;
+    private $ct_db;
     protected $id, $projectid, $prev_rev, $new_rev, $log, $author, $datetime;
 
     function __construct($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
     }
 
 
@@ -49,11 +49,11 @@ class Commits {
     function getLatests($projectid=FALSE, $limit=5)
     {
         if ($projectid)
-            return $this->db->select('projects_commits',
+            return $this->ct_db->select('projects_commits',
                                      array('projectid' => $projectid), '*',
                                      'ORDER BY id DESC LIMIT '.$limit);
         else
-            return $this->db->select('projects_commits', FALSE, '*',
+            return $this->ct_db->select('projects_commits', FALSE, '*',
                                      'ORDER BY id DESC LIMIT '.$limit);
     }
 
@@ -79,7 +79,7 @@ class Commits {
         $l = date('Y-m-d H:i:s', $date_up);
         $f = date('Y-m-d H:i:s', $date_down);
 
-        return $this->db->select('projects_commits',
+        return $this->ct_db->select('projects_commits',
                                  array('projectid' => $projectid,
                                        'datetime' => array($f, $l, 'BETWEEN')),
                                  '*', 'ORDER BY id DESC');
@@ -98,7 +98,7 @@ class Commits {
      */
     function getProjectHistory($projectid)
     {
-        $sql = $this->db->select('projects_commits',
+        $sql = $this->ct_db->select('projects_commits',
                                  array('projectid' => $projectid),
                                  'datetime', 'ORDER BY author DESC');
 
@@ -129,7 +129,7 @@ class Commits {
      */
     function getProjectContributors($projectid)
     {
-        $sql = $this->db->select('projects_commits',
+        $sql = $this->ct_db->select('projects_commits',
                                  array('projectid' => $projectid),
                                  'author', 'ORDER BY author DESC');
 
@@ -170,7 +170,7 @@ class Commits {
      */
     function push($projectid, $new_rev, $prev_rev, $log, $author, $datetime)
     {
-        return $this->db->insert('projects_commits',
+        return $this->ct_db->insert('projects_commits',
                                  array('projectid' => $projectid,
                                        'prev_rev' => $prev_rev,
                                        'new_rev' => $new_rev,

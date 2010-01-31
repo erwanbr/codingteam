@@ -26,11 +26,11 @@
  * Config class
  */
 class Config {
-    private $db;
+    private $ct_db;
     
     function __construct ($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
     }
 
 
@@ -73,14 +73,14 @@ class Config {
      */
     public function update($group, $field, $value)
     {
-        $idn = count($this->db->select('config', array('group' => $group,
+        $idn = count($this->ct_db->select('config', array('group' => $group,
                                                        'field' => $field)));
         if ($idn == 0)
-            $insert = $this->db->insert('config', array('group' => $group,
+            $insert = $this->ct_db->insert('config', array('group' => $group,
                                                         'field' => $field,
                                                         'value' => $value));
         else
-            $insert = $this->db->update('config', array('value' => $value),
+            $insert = $this->ct_db->update('config', array('value' => $value),
                                                   array('group' => $group,
                                                         'field' => $field));
     }

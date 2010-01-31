@@ -16,7 +16,7 @@
 
 class View {
     public $metatags, $maincontent;
-    public $session, $db, $page, $error, $langlist, $lang, $URI, $svnsurf;
+    private $ct_session, $ct_db, $page, $error, $langlist, $lang, $URI, $svnsurf;
 
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {

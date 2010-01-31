@@ -28,11 +28,11 @@
 class User {
     protected $id, $nickname, $surname, $name, $date, $email,
               $jid, $url, $avatar, $level, $lang;
-    private $password, $apache_password, $keyid, $db;
+    private $password, $apache_password, $keyid, $ct_db;
 
     function __construct($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
     }
 
 
@@ -44,8 +44,8 @@ class User {
      */
     function getUsersList($where, $limit)
     {
-        $req0 = $this->db->select('users', $where, 'id');
-        $req1 = $this->db->select('users', $where, '*', 'ORDER BY date DESC '.
+        $req0 = $this->ct_db->select('users', $where, 'id');
+        $req1 = $this->ct_db->select('users', $where, '*', 'ORDER BY date DESC '.
                                                         $limit);
 
         return array(count($req0), $req1);
@@ -60,7 +60,7 @@ class User {
      */
     function getUsersNumber()
     {
-        return count($this->db->select('users', FALSE));
+        return count($this->ct_db->select('users', FALSE));
     }
 
 
@@ -98,7 +98,7 @@ class User {
                      $name, $mail, $jabberid, $website, $avatar, $level,
                      $hash, $lang)
     {
-        return $this->db->insert('users',
+        return $this->ct_db->insert('users',
                                   array('nickname' => $nickname,
                                         'password' => md5($password),
                                         'apache_password' => $apache_password,
@@ -131,7 +131,7 @@ class User {
             return TRUE;
         else
         {
-            $req = $this->db->select('users', array($where => $id),
+            $req = $this->ct_db->select('users', array($where => $id),
                                      '*', 'LIMIT 1');
             if (count($req) == 1)
             {
@@ -163,13 +163,13 @@ class User {
     function removeUser()
     {
         if (isset($this->id))
-            $this->db->delete('users', array('id' => $this->id));
+            $this->ct_db->delete('users', array('id' => $this->id));
     }
 
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->db->update('users', array($field => $value),
+            $this->ct_db->update('users', array($field => $value),
                                        array('id' => $this->id));
     }
 

@@ -24,7 +24,7 @@
 
 
 class Projects {
-    private $db;
+    private $ct_db;
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms,
               $languages, $translations, $category, $license, $text,
               $allow_nl2br, $oneline, $date, $userid, $validity, $is_private,
@@ -32,7 +32,7 @@ class Projects {
 
     function __construct($db)
     {
-        $this->db = $db;
+        $this->ct_db = $db;
         $this->loaded = FALSE;
     }
 
@@ -60,8 +60,8 @@ class Projects {
         else
             $order = $orderby;
 
-        $req0 = $this->db->select('projects', $where, 'id');
-        $req1 = $this->db->select('projects', $where, '*', 'ORDER BY '.
+        $req0 = $this->ct_db->select('projects', $where, 'id');
+        $req1 = $this->ct_db->select('projects', $where, '*', 'ORDER BY '.
                                    $order.' '.$rule.' '.$limit);
         
         return array(count($req0), $req1);
@@ -91,12 +91,12 @@ class Projects {
         else
             $order = $orderby;
 
-        $req0 = $this->db->select('projects',
+        $req0 = $this->ct_db->select('projects',
                                    array('tags' => array($tag.' ', 'LIKE'),
                                          'is_valid' => TRUE,
                                          'is_private' => FALSE), 'id');
 
-        $req1 = $this->db->select('projects',
+        $req1 = $this->ct_db->select('projects',
                                    array('tags' => array($tag.' ', 'LIKE'),
                                          'is_valid' => TRUE,
                                          'is_private' => FALSE), '*',
@@ -117,7 +117,7 @@ class Projects {
      */
     function getTagsArray()
     {
-        $req = $this->db->select('projects', array('is_valid' => TRUE,
+        $req = $this->ct_db->select('projects', array('is_valid' => TRUE,
                                                    'is_private' => FALSE),
                                                    'tags');
 
@@ -140,7 +140,7 @@ class Projects {
         $tags_final = array();
         foreach ($newtags as $key => $value)
         {
-            $number = $this->db->select('projects', array('tags' =>
+            $number = $this->ct_db->select('projects', array('tags' =>
                       array($value.' ', 'LIKE'), 'is_valid' => TRUE,
                                                  'is_private' => FALSE),
                                                  'tags');
@@ -168,7 +168,7 @@ class Projects {
         if (!is_dir($content_dir))
             mkdir($content_dir, 0755);
 
-        return $this->db->insert('projects',
+        return $this->ct_db->insert('projects',
                       array('name'         => $project_array['name'],
                             'dbname'       => $project_array['dbname'],
                             'website'      => $project_array['website'],
@@ -202,7 +202,7 @@ class Projects {
      */
     function countProjects()
     {
-        return count($this->db->select('projects', FALSE, 'id'));
+        return count($this->ct_db->select('projects', FALSE, 'id'));
     }
 
 
@@ -227,7 +227,7 @@ class Projects {
         else
             $limit_ = '';
 
-        $req = $this->db->select('projects', $where, '*',
+        $req = $this->ct_db->select('projects', $where, '*',
                                  'ORDER BY '.$rule.$limit_);
 
         return $req;
@@ -248,7 +248,7 @@ class Projects {
      */
     function ProjectExist($keyword, $field)
     {
-        $req = $this->db->select('projects', array($field => $keyword), '*');
+        $req = $this->ct_db->select('projects', array($field => $keyword), '*');
         if (count($req))
             return TRUE;
         else
@@ -274,7 +274,7 @@ class Projects {
             return TRUE;
         else
         {
-            $req = $this->db->select('projects', array($loadby => $project_id),
+            $req = $this->ct_db->select('projects', array($loadby => $project_id),
                                                                '*', 'LIMIT 1');
 
             if (count($req) == 1)
@@ -315,7 +315,7 @@ class Projects {
     {
         if (isset($this->id))
         {
-            $this->db->delete('projects', array('id' => $this->id));
+            $this->ct_db->delete('projects', array('id' => $this->id));
             $this->unload();
         }
     }
@@ -323,7 +323,7 @@ class Projects {
     function updateField($field, $value)
     {
         if (isset($this->id))
-            $this->db->update('projects', array($field => $value),
+            $this->ct_db->update('projects', array($field => $value),
                                           array('id' => $this->id));
     }
 
@@ -604,7 +604,7 @@ class Projects {
             if ($id == 0)
                 exit('Error.');
 
-            $req = $this->db->select('projects',
+            $req = $this->ct_db->select('projects',
               'AS a WHERE a.id='.$id.' ORDER BY position ASC',
               'a.id, (SELECT COUNT(DISTINCT b.popularity) FROM projects '.
               'as b WHERE b.popularity >= a.popularity) AS `position`',
