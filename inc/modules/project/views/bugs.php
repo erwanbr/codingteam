@@ -253,6 +253,10 @@ class View {
 
             if (isset($_FILES['upload']) || isset($_POST['pasteid']))
             {
+                // Exif if bug is rejected
+                if ($this->project_bugs->getStatus() == 'rejected')
+                    $this->error->displayError(i18n('This bug has been rejected.'), 0);
+
                 if (isset($_POST['pasteid']))
                 {
                     $paste = $this->ct_db->cleanentry($_POST['pasteid'], TRUE);
@@ -516,7 +520,7 @@ class View {
                 if (!is_scalar($value))
                     exit('Error.');
 
-            if (in_array($this->project_bugs->getStatus(), array('resolved', 'rejected')))
+            if ($this->project_bugs->getStatus() == 'rejected')
                 exit('Error.');
 
             $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);

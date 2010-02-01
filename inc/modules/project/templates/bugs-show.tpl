@@ -58,7 +58,7 @@
 
     <td style="padding-left: 5px;width: 20%;vertical-align: top;" class="background_title text_title"><?=i18n('Attachements:');?></td>
     <td style="padding-left: 5px;width: 30%;font-size: 0.80em;vertical-align: top;" class="border_top_light">
-      <? if ($is_logged): ?>
+      <? if ($is_logged && $bugstatus != 'rejected'): ?>
         <form action="<?=getURLbyTags($this->page);?>" enctype="multipart/form-data" method="post">
           <p>
             <strong><?=i18n('Add a file:');?></strong><br />
@@ -238,11 +238,11 @@
   </table>
 <? endforeach; ?>
 
-<? if (in_array($bugstatus, array('resolved', 'rejected'))): ?>
+<? if ($bugstatus == 'rejected'): ?>
   <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
     <tr>
       <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
-        <strong><?=i18n('This bug is closed.');?></strong>
+        <strong><?=i18n('This bug has been rejected.');?></strong>
       </td>
     </tr>
   </table>
