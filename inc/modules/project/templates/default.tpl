@@ -11,24 +11,11 @@
     <tr>
       <td style="width: 65%;" class="background_minor <?=$admin_css;?>"><a href="users/show/<?=$_username;?>"><?=$_username;?></a></td>
       <td class="background_minor <?=$admin_css;?>"><?=i18n('Project leader');?></td>
-      <? if ($_is_projectadmin): ?>
-        <td style="width: 10%;" class="background_minor <?=$admin_css;?>">&nbsp;</td>
-      <? endif; ?>
     </tr>
     <? foreach ($admins as $admin): ?>
       <tr>
-        <td class="background_minor <?=$admin['css'];?>"><a href="users/show/<?=$admin['nick'];?>"><?=$admin['nick'];?></a></td>
-        <td class="background_minor <?=$admin['css'];?>"><?=$admin['role'];?></td>
-        <? if ($_is_projectadmin): ?>
-          <td class="background_minor <?=$admin['css'];?>">
-            <form action="<?=getURLbyTags($this->page);?>" method="post">
-              <p style="padding:0;margin:0;">
-                <input type="hidden" name="delete-admin" value="<?=$admin['nick'];?>" />
-                <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;" />
-              </p>
-            </form>
-          </td>
-        <? endif; ?>
+        <td class="background_minor border_bottom_dotted"><a href="users/show/<?=$admin['nick'];?>"><?=$admin['nick'];?></a></td>
+        <td class="background_minor border_bottom_dotted"><?=$admin['role'];?></td>
       </tr>
     <? endforeach; ?>
   </table>
@@ -89,6 +76,7 @@
   <? if ($_is_projectadmin): ?>
     <li><strong><?=i18n('Project administration:');?></strong>
       <a href="projects/add/<?=$_dbname;?>"><?=i18n('Edit');?></a> -
+      <a href="project/<?=$_dbname;?>/accessrights"><?=i18n('Access rights');?></a> -
       <a href="projects/delete/<?=$_dbname;?>"><?=i18n('Delete');?></a>
     </li>
   <? endif; ?>
@@ -111,6 +99,9 @@
     '<a href="project/'.$_dbname.'/bugs/all?nbbugs=30&withversion=1&version='.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>'));?>
   <? endif; ?>
 </div>
+
+<h2><?=i18n('Description of the project');?></h2>
+<?=$_text;?>
 
 <? if ($_is_projectadmin): ?>
   <div class="adminbox">
@@ -173,53 +164,5 @@
         </tr>
       </table>
     </form>
-
-    <h3><?=i18n('Add an administrator');?></h3>
-    <form action="<?=getURLbyTags($this->page);?>" method="post">
-      <table style="width: 60%;">
-        <tr>
-          <td>
-            <strong><?=i18n('Nickname: ');?></strong><br />&nbsp;
-            <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" />
-          </td>
-          <td>
-            <strong><?=i18n('Role: ');?></strong><br />&nbsp;
-            <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
-              <? foreach ($working as $key => $value): ?>
-                <option value="<?=$key;?>"><?=$value;?></option>
-              <? endforeach; ?>
-            </select>
-          </td>
-          <td>
-            &nbsp;<br />&nbsp;
-            <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this admin');?>" />
-          </td>
-        </tr>
-      </table>
-
-      <div class="timelineconf" style="width: 65em;">
-        <p>
-          <strong><?=i18n('Granted powers:');?></strong><br />
-
-          <label><input type="checkbox" id="adm_chk_project" name="project" checked="checked" />&nbsp;<?=i18n('Edit/delete the project');?></label>
-          <label><input type="checkbox" id="adm_chk_commit" name="commit" checked="checked" />&nbsp;<?=i18n('Code commits');?></label>
-          <label><input type="checkbox" id="adm_chk_version" name="version" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a version');?></label>
-          <label><input type="checkbox" id="adm_chk_download" name="download" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a download');?></label>
-          <label><input type="radio" id="adm_chk_bug_f" name="bug" value="full" checked="checked" />&nbsp;<?=i18n('Edit/delete a bug report');?></label>
-          <label><input type="radio" id="adm_chk_bug_b" name="bug" value="basic" />&nbsp;<?=i18n('Edit a bug report');?></label>
-          <label><input type="checkbox" id="adm_chk_translate" name="translate" checked="checked" />&nbsp;<?=i18n('Import/export translation files');?></label>
-          <label><input type="checkbox" id="adm_chk_translatereset" name="translate-reset" checked="checked" />&nbsp;<?=i18n('Delete all translated files');?></label>
-          <label><input type="radio" id="adm_chk_news_f" name="news" value="full" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a news');?></label>
-          <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" />&nbsp;<?=i18n('Add/edit a news');?></label>
-          <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" checked="checked" />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
-          <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" />&nbsp;<?=i18n('Edit a topic');?></label>
-          <label><input type="checkbox" id="adm_chk_chatroom" name="chatroom" checked="checked" />&nbsp;<?=i18n('Add/delete a chatroom');?></label>
-          <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" checked="checked" />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
-        </p>
-      </div>
-    </form>
   </div>
 <? endif; ?>
-
-<h2><?=i18n('Description of the project');?></h2>
-<?=$_text;?>

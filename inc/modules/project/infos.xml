@@ -8,6 +8,7 @@
   <dependencies/>
 
   <views>
+    <view name="accessrights" active="TRUE"/>
     <view name="bugs" active="TRUE"/>
     <view name="default" active="TRUE"/>
     <view name="doc" active="TRUE"/>

@@ -105,8 +105,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $this->name,
-                                'feed'       => 'project/'.$this->dbname.'/timeline',
-                                'javascript' => 'public/projectadmins.js');
+                                'feed'       => 'project/'.$this->dbname.'/timeline');
     }
 
     function showAPI()
@@ -244,83 +243,7 @@ class View {
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
                 is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version'))
             {
-                if (isset($_POST['delete-admin']))
-                {
-                    $admin = $this->ct_db->cleanentry($_POST['delete-admin'], TRUE);
-
-                    // Get exadmin
-                    if (!mb_ereg("^[0-9A-Za-z_-]+$", $admin))
-                        exit('Error.');
-
-                    $exadmin = getUser($admin, $this->ct_db, 'nickname');
-                    $userid = $exadmin->getId();
-
-                    $project_admins = getClass('project.admins', $this->ct_db);
-
-                    // Remove administrator rights
-                    $project_admins->removeAdmin($this->id, $userid);
-                
-                    $svnadmin = getClass('project.scmadmin', array($this->scm, $this->dbname));
-                    if ($svnadmin)
-                        $svnadmin->deleteUser($exadmin->getNickname());
-                }
-                if (isset($_POST['nickname']) && isset($_POST['role']))
-                {
-                    $projectid = $this->id;
-                    $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-                    $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
-            
-                    if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
-                        exit('Error.');
-
-                    $newadmin = getUser($usernick, $this->ct_db, 'nickname');
-                    if (!$newadmin)
-                        $this->form_error = i18n('This member was not found!');
-                    else
-                    {
-                        $userid = $newadmin->getId();
-                        if ($userid == $this->userid)
-                            $this->form_error = i18n('You cannot add the project initiator as administrator!');
-                    }
-
-                    $available_powers = array('project', 'commit', 'version',
-                    'download', 'bug', 'translate', 'translate-reset', 'news',
-                    'forum', 'chatroom', 'screenshot');
-                    $granted_powers = array();
-
-                    foreach ($available_powers as $power)
-                    {
-                        if (isset($_POST[$power]))
-                            if (in_array($power, array('bug', 'news', 'forum')))
-                            {
-                                if (in_array($_POST[$power], array('full', 'basic')))
-                                    array_push($granted_powers, $power.'-'.$_POST[$power]);
-                                else
-                                    exit('Error.');
-                            }
-                            else
-                                array_push($granted_powers, $power);
-                    }
-
-                    $powers = implode('_', $granted_powers);
-
-                    if (!$this->form_error)
-                    {
-                        $apache_password = $newadmin->getApache_password();
-                        $this->project_admins->addAdmin($projectid, $newadmin->getId(), $role, $powers);
-
-                        if (in_array('commit', $granted_powers))
-                        {
-                            $svnadmin = getClass('project.scmadmin', array($this->scm, $this->dbname));
-                            if ($svnadmin)
-                            {
-                                $svnadmin->deleteUser($newadmin->getNickname());
-                                $svnadmin->addUser($newadmin->getNickname(), $apache_password);
-                            }
-                        }
-                    }
-                }
-                elseif (isset($_POST['version-currentname']))
+                if (isset($_POST['version-currentname']))
                 {
                     $version = $this->ct_db->cleanentry($_POST['version-currentname'], TRUE);
                     $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
@@ -348,7 +271,7 @@ class View {
                     $projectid = $this->id;
                     $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
                     $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
-            
+
                     if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
                         exit('Error.');
 
@@ -426,14 +349,20 @@ class View {
             $onenewadmin = getUser($admin['userid'], $this->ct_db);
             $nick = htmlspecialchars($onenewadmin->getNickname());
 
-            $css = ( (sizeof($admins) > $i) ? 'border_bottom_dotted' : '' );
-
             array_push($construct['admins'],
                         array('nick' => $nick,
-                              'css'  => $css,
                               'role' => $working[$admin['role']]));
             $i++;
         }
+
+        function adminssort($a, $b)
+        {
+            if (strtoupper($a['nick']) == strtoupper($b['nick']))
+                return 0;
+
+            return (strtoupper($a['nick']) < strtoupper($b['nick'])) ? -1 : 1;
+        }
+        usort($construct['admins'], 'adminssort');
 
         $catarray = explode('-', $this->category);
         $construct['_categories'] = '';

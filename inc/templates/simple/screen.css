@@ -1183,6 +1183,12 @@ a.pheader:hover {
   padding: 5px;
 }
 
+#content img.powersbuttons {
+  padding-right: 1px;
+  margin-right: 10px;
+  width: 16px;
+}
+
 
 /* FOOTER */
 #footer {

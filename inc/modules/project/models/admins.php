@@ -22,23 +22,57 @@ class Admins {
         $this->ct_db = $db;
     }
 
-    function addAdmin($projectid, $userid, $role, $powers)
+    public function getAvailablePowers()
     {
-        return $this->ct_db->insert('projects_admins',
-                                    array('projectid' => $projectid,
-                                          'userid'    => $userid,
-                                          'role'      => $role,
-                                          'powers'    => $powers));
+        $powers = array('project', 'commit', 'version', 'download', 'bug-full',
+        'bug-basic', 'translate', 'translate-reset', 'news-full', 'news-basic',
+        'forum-full', 'forum-basic', 'chatroom', 'screenshot');
+
+        $bpowers = array(
+            'projectleader'   => array('project', 'commit', 'version',
+                                       'download', 'bug-full', 'translate',
+                                       'translate-reset', 'news-full',
+                                       'forum-full', 'chatroom', 'screenshot'),
+            'graphicdesigner' => array('screenshot'),
+            'developer'       => array('commit', 'version', 'download',
+                                       'bug-basic', 'screenshot'),
+            'translater'      => array('translate'),
+            'packager'        => array('download'),
+            'contributer'     => array('commit', 'bug-basic', 'news-basic',
+                                       'forum-basic', 'chatroom', 'screenshot')
+        );
+
+        return array($powers, $bpowers);
     }
 
-    function removeAdmin($projectid, $userid)
+    public function addAdmin($projectid, $userid, $role, $powers)
+    {
+        $exists = $this->ct_db->select('projects_admins',
+                                       array('userid'    => $userid,
+                                             'projectid' => $projectid));
+
+        if (count($exists) == 1)
+            $this->ct_db->update('projects_admins',
+                                 array('role'   => $role,
+                                       'powers' => $powers),
+                                 array('userid'    => $userid,
+                                       'projectid' => $projectid));
+        else
+            $this->ct_db->insert('projects_admins',
+                                 array('projectid' => $projectid,
+                                       'userid'    => $userid,
+                                       'role'      => $role,
+                                       'powers'    => $powers));
+    }
+
+    public function removeAdmin($projectid, $userid)
     {
         return $this->ct_db->delete('projects_admins',
                                     array('projectid' => $projectid,
                                           'userid'    => $userid));
     }
 
-    function getAdmins($keyword, $by, $table='projects_admins')
+    public function getAdmins($keyword, $by, $table='projects_admins')
     {
         switch ($by)
         {
@@ -62,7 +96,7 @@ class Admins {
         return $this->ct_db->select($table, $array, '*', $sql);
     }
 
-    function getRole($projectid, $userid)
+    public function getRole($projectid, $userid)
     {
         $sql = $this->ct_db->select('projects_admins',
                                     array('projectid' => $projectid,

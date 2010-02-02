@@ -640,24 +640,6 @@ function is_level($user_id, $wished_level, $db)
  */
 function is_affiliation($user_id, $project_id, $db, $power=NULL)
 {
-    $powers = array('project', 'commit', 'version', 'download', 'bug-full',
-    'bug-basic', 'translate', 'translate-reset', 'news-full', 'news-basic',
-    'forum-full', 'forum-basic', 'chatroom', 'screenshot');
-
-    $bpowers = array(
-        'projectleader'   => array('project', 'commit', 'version', 'download',
-                                   'bug-full', 'translate', 'translate-reset',
-                                   'news-full', 'forum-full', 'chatroom',
-                                   'screenshot'),
-        'graphicdesigner' => array('screenshot'),
-        'developer'       => array('commit', 'version', 'download',
-                                   'bug-basic', 'screenshot'),
-        'translater'      => array('translate'),
-        'packager'        => array('download'),
-        'contributer'     => array('commit', 'bug-basic', 'news-basic',
-                                   'forum-basic', 'chatroom', 'screenshot')
-    );
-
     $project = getClass('projects.projects', $db);
     $iffound = $project->load($project_id);
 
@@ -672,6 +654,10 @@ function is_affiliation($user_id, $project_id, $db, $power=NULL)
             // Project administrator
             $admins = getClass('project.admins', $db);
             $admins_list = $admins->getAdmins($project_id, 'project');
+
+            $_p = $admins->getAvailablePowers();
+            $powers = $_p[0];
+            $bpowers = $_p[1];
 
             if (sizeof($admins_list) > 0)
                 foreach ($admins_list as $admin)
