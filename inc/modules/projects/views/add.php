@@ -230,10 +230,15 @@ class View {
                                              'languages for your project.');
             }
 
-            if (isset($_POST['is_private']))
-                $this->form_private = TRUE;
+            if ($this->aprivate)
+            {
+                if (isset($_POST['is_private']))
+                    $this->form_private = TRUE;
+                else
+                    $this->form_private = FALSE;
+            }
             else
-                $this->form_private = FALSE;
+                $this->form_private = NULL;
 
             $this->form_logo = $this->ct_db->cleanentry($_POST['logo'], TRUE);
             switch ($this->form_logo)
@@ -353,6 +358,9 @@ class View {
                         $project_validity = TRUE;
                     }
 
+                    if (is_null($this->form_private))
+                        $this->form_private = FALSE;
+
                     $projects->addProject(array('name' => $this->form_name,
                                                 'dbname' => strtolower($this->form_dbname),
                                                 'website' => $this->form_website,
@@ -400,7 +408,9 @@ class View {
                     $this->project->setOneline($this->form_oneline);
                     $this->project->setPaypal($this->form_paypal);
                     $this->project->setCurrency($this->form_currency);
-                    $this->project->setPrivacy($this->form_private);
+
+                    if (!is_null($this->form_private))
+                        $this->project->setPrivacy($this->form_private);
 
                     deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags', TRUE);
