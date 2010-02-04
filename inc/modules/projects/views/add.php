@@ -73,6 +73,7 @@ class View {
             $this->project_logo = $this->project->getLogo();
             $this->project_oneline = htmlspecialchars($this->project->getOneline());
             $this->project_private = $this->project->getPrivacy();
+            $this->project_scm = $this->project->getSCM();
 
             $this->action = 'edit';
         }
@@ -352,7 +353,12 @@ class View {
 
                         $this->svnadmin = getClass('project.scmadmin', array($this->form_scm, strtolower($this->form_dbname)));
                         if ($this->svnadmin->createRepository())
+                        {
                             $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
+
+                            if (!is_null($this->form_private))
+                                $scmadmin->togglePrivate($this->form_private);
+                        }
     
                         $this->form_info = i18n('Your project have been added to CodingTeam!');
                         $project_validity = TRUE;
@@ -410,7 +416,15 @@ class View {
                     $this->project->setCurrency($this->form_currency);
 
                     if (!is_null($this->form_private))
+                    {
+                        $scmadmin = getClass('project.scmadmin',
+                                             array($this->project_scm,
+                                                   $this->project_dbname));
+
+                        $scmadmin->togglePrivate($this->form_private);
+
                         $this->project->setPrivacy($this->form_private);
+                    }
 
                     deleteCacheVersion('/projects/browse', TRUE);
                     deleteCacheVersion('/projects/tags', TRUE);

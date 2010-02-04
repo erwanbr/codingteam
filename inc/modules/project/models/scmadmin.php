@@ -52,7 +52,7 @@ class Scmadmin {
 </Location>");
     }
 
-    function deleteRepository()
+    public function deleteRepository()
     {
         if ($this->scm == 'subversion')
             $p = 'svn';
@@ -74,7 +74,7 @@ class Scmadmin {
         }
     }
 
-    function createRepository()
+    public function createRepository()
     {
         if ($this->scm == 'subversion' && !is_dir($this->basedir.'/public/svn/'.$this->project))
         {
@@ -104,7 +104,7 @@ incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project
             exit('Error.');
     }
 
-    function addUser($svnuser, $svnpass, $sha=TRUE)
+    public function addUser($svnuser, $svnpass, $sha=TRUE)
     {
         if ($this->scm == 'subversion')
             $p = 'svn';
@@ -123,7 +123,7 @@ incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project
         }
     }
 
-    function deleteUser($svnuser)
+    public function deleteUser($svnuser)
     {
         if ($this->scm == 'subversion')
             $p = 'svn';
@@ -158,6 +158,30 @@ incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project
 
             return TRUE;
         }
+    }
+
+    public function togglePrivate($private=TRUE)
+    {
+        if ($this->scm == 'subversion')
+            $p = 'svn';
+        elseif ($this->scm == 'mercurial')
+            $p = 'hg';
+        else
+            exit('Error.');
+
+        $conf = array(FALSE => '<LimitExcept GET PROPFIND OPTIONS REPORT>
+    Require valid-user
+  </LimitExcept>',
+                      TRUE => 'Require valid-user');
+
+        $old = file_get_contents($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf');
+
+        if ($private)
+            $content = str_replace($conf[FALSE], $conf[$private], $old);
+        else
+            $content = str_replace($conf[TRUE], $conf[$private], $old);
+
+        file_put_contents($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf', $content);
     }
 }
 ?>

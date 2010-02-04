@@ -62,8 +62,12 @@ class View {
                 $this->svnadmin = getClass('project.scmadmin',
                                             array($scm, strtolower($dbname)));
                 if ($this->svnadmin->createRepository())
+                {
                     $this->svnadmin->addUser($user->getNickname(),
                                              $user->getApache_password());
+
+                    $this->svnadmin->togglePrivate($this->projects->getPrivacy());
+                }
 
                 $pname = $this->projects->getName();
                 $user = getUser($userid, $this->ct_db);
