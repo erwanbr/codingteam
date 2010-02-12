@@ -200,7 +200,7 @@ class Template {
                                         urlencode(getURLByTags($this->page))));
             $atom->appendChild($xml->createElement('title',
                                                   $atom_array['title']));
-            $atom->appendChild($xml->createElement('tagline',
+            $atom->appendChild($xml->createElement('subtitle',
                                                   $atom_array['description']));
             $atom->appendChild($xml->createElement('updated',
                                convertDate(time(), 'timestamp', 'rfc.3339')));
@@ -224,7 +224,7 @@ class Template {
                     $time = convertDate($thread['pubDate'],
                                         'datetime', 'timestamp');
                     $tim = convertDate($time, 'timestamp', 'rfc.3339');
-                    $item->appendChild($xml->createElement('published', $tim));
+                    $item->appendChild($xml->createElement('updated', $tim));
 
                     $item->appendChild($xml->createElement('id',
                                                            $thread['guid']));
