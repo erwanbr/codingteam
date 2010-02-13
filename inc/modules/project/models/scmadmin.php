@@ -176,7 +176,11 @@ incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project
 
         $old = file_get_contents($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf');
 
-        if ($private)
+        $current = mb_strstr($old, 'LimitExcept GET PROPFIND OPTIONS REPORT');
+
+        if (is_string($current) && !$private)
+            $content = $old;
+        elseif ($private)
             $content = str_replace($conf[FALSE], $conf[$private], $old);
         else
             $content = str_replace($conf[TRUE], $conf[$private], $old);
