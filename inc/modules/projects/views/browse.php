@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -245,7 +245,7 @@ class View {
                     if($i != $page)
                     {
                         $p_list .= '&nbsp;<a href="projects/browse'.$link;
-                        if ($order != 'date:asc')
+                        if ($order != 'date:desc')
                             $p_list .= '/'.$order;
                         if ($i != 0)
                             $p_list .= '/'.($i + 1);
