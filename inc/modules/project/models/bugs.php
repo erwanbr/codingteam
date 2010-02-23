@@ -264,7 +264,8 @@ class Bugs {
 
         foreach ($condition as $name => $value)
             if (!in_array($name, array('type', 'status', 'assignedid',
-                                       'version', 'milestone', 'projectid')))
+                                       'version', 'milestone', 'projectid',
+                                       'priority', 'name', 'text')))
                 unset($condition[$name]);
 
         return $this->ct_db->select('projects_bugs', $condition,

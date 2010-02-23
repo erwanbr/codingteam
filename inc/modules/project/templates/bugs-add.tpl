@@ -14,6 +14,7 @@
 
     <strong><?=i18n('Affected version:');?></strong><br />
     <select style="width:205px;margin-bottom: 10px;" name="version">
+      <option value="" <?=(($sel_version == '') ? 'selected="selected"' : '');?>>&nbsp;<?=_('No version')?></option>
       <? foreach ($versions as $version): ?>
         <option value="<?=$version['version'];?>" <?=(($sel_version == $version['version']) ? 'selected="selected"' : '');?>><?=$version['version'];?> (<?=$available_status[$version['status']];?>)</option>
       <? endforeach; ?>

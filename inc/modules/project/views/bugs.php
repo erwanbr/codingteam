@@ -191,8 +191,11 @@ class View {
                 if ($log_list[$i]['status'] != '!nochange!')
                     $editlist .= '<br />'.i18n('Status changed to %(status)s', array('status' => '<strong>'.$this->status[$log_list[$i]['status']].'</strong>'));
 
-                if ($log_list[$i]['version'] != '!nochange!')
-                    $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$log_list[$i]['version'].'</strong>'));
+                if ($log_list[$i]['version'] != '!nochange!' && $log_list[$i]['version'] != '')
+                {
+                    $ver = ((!empty($log_list[$i]['version']) && $log_list[$i]['version'] != 'No Version') ? $log_list[$i]['version'] : 'n/a');
+                    $editlist .= '<br />'.i18n('Version changed to %(version)s', array('version' => '<strong>'.$ver.'</strong>'));
+                }
 
                 if ($log_list[$i]['milestone'] != '!nochange!' && $log_list[$i]['milestone'] != '')
                 {
@@ -411,7 +414,8 @@ class View {
                         $new_assignto = $this->ct_db->cleanentry($_POST['assignto'], TRUE);
 
                         $new_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
-                        if (!$this->project_versions->versionExist($this->id, $new_version))
+                        if (!$this->project_versions->versionExist($this->id, $new_version) &&
+                            $new_version != 'No Version')
                             exit('Error.');
 
                         $new_milestone = $this->ct_db->cleanentry($_POST['milestone'], TRUE);
@@ -463,10 +467,18 @@ class View {
                             array_push($edited_values, array('assignedid' => 0));
 
                         $previous_version = $this->project_bugs->getVersion();
+                        if ($new_version == 'No Version')
+                        {
+                            $new_version = '';
+                            $log_version = 'No Version';
+                        }
+                        else
+                            $log_version = $new_version;
+
                         if ($this->project_bugs->getVersion() != $new_version)
                         {
                             $this->project_bugs->setVersion($new_version);
-                            array_push($edited_values, array('version' => $new_version));
+                            array_push($edited_values, array('version' => $log_version));
                             $nb_edit ++;
                         }
                         else
@@ -629,7 +641,8 @@ class View {
 
             $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
             if (!$this->project_versions->versionExist($this->id, $this->form_version))
-                exit('Error.');
+                if (!empty($this->form_version))
+                    exit('Error.');
 
             $this->form_type = $this->ct_db->cleanentry($_POST['type'], TRUE);
             if (!in_array($this->form_type, array('bugreport', 'featurerequest')))
@@ -704,7 +717,8 @@ class View {
                                   'beta'        => i18n('Beta'),
                                   'stable'      => i18n('Stable'),
                                   'abandonned'  => i18n('Abandonned'),
-                                  'none'        => i18n('Do not shedule a bug fix in a milestone'));
+                                  'none'        => i18n('Do not shedule a bug fix in a milestone'),
+                                  'nonebis'     => i18n('No version matches'));
 
         $colors = array('blocker'  => 'CD2626',
                         'critical' => 'FFA500',
@@ -793,9 +807,12 @@ class View {
                     $editlist .= '<br />'.i18n('Status changed to %(status)s',
                         array('status' => '<strong>'.$this->status[$log_item['status']].'</strong>'));
 
-                if ($log_item['version'] != '!nochange!')
+                if ($log_item['version'] != '!nochange!' && $log_item['version'] != '')
+                {
+                    $ver = ((!empty($log_item['version']) && $log_item['version'] != 'No Version') ? $log_item['version'] : 'n/a');
                     $editlist .= '<br />'.i18n('Version changed to %(version)s',
-                        array('version' => '<strong>'.$log_item['version'].'</strong>'));
+                        array('version' => '<strong>'.$ver.'</strong>'));
+                }
 
                 if ($log_item['milestone'] != '!nochange!' && $log_item['milestone'] != '')
                 {
@@ -909,13 +926,16 @@ class View {
 
                     $construct['_type'] = $this->type;
                     $construct['_priority'] = $this->priority;
-                    $construct['versions'] = $versions;
                     $construct['available_status'] = $available_status;
                     $construct['_status'] = $this->status;
 
                     $construct['adm_milestone'] = $construct['milestone'];
                     if ($construct['milestone'] == '')
                         $construct['adm_milestone'] = 'No Milestone';
+
+                    $construct['adm_version'] = $construct['version'];
+                    if ($construct['version'] == '')
+                        $construct['adm_version'] = 'No Version';
 
                     $milestones = $versions;
                     array_push($milestones,
@@ -924,6 +944,14 @@ class View {
                                      'version'   => 'No Milestone',
                                      'status'    => 'none'));
                     $construct['milestones'] = $milestones;
+
+                    $public_versions = $versions;
+                    array_push($public_versions,
+                               array('id'        => 0,
+                                     'projectid' => $this->id,
+                                     'version'   => 'No Version',
+                                     'status'    => 'nonebis'));
+                    $construct['versions'] = $public_versions;
 
                     $construct['curassign'] = $this->project_bugs->getAssignedid();
                     $construct['_admins'] = array();
@@ -1050,7 +1078,7 @@ class View {
                 $this->error->displayError($mess, 0);
             }
         }
-        elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 3) == 'all')
+        elseif (empty($this->page[4]))
         {
             // Browse bugs
             $construct['__tpl__'] = 'bugs-all.tpl';   
@@ -1066,14 +1094,15 @@ class View {
 
             $filterparam = array('type'       => '',
                                  'status'     => '',
-                                 'assignedid' => '');
+                                 'assignedid' => '',
+                                 'priority'   => '');
 
             if (isset($conf['withversion']) && !is_null($conf['withversion']))
-                if (isset($conf['version']) && !is_null($conf['version']))
+                if (isset($conf['version']))
                     $filterparam['version'] = $conf['version'];
 
             if (isset($conf['withmilestone']) && !is_null($conf['withmilestone']))
-                if (isset($conf['milestone']) && !is_null($conf['milestone']))
+                if (isset($conf['milestone']))
                     $filterparam['milestone'] = $conf['milestone'];
 
             if (isset($conf['onlybug']) && !is_null($conf['onlybug']))
@@ -1092,6 +1121,7 @@ class View {
                 if (isset($conf['assignedusers']) && !is_null($conf['assignedusers']))
                     $filterparam['assignedid'] = $conf['assignedusers'];
 
+            // Status
             if (isset($conf['active']) && !is_null($conf['active']))
                 $filterparam['status'] = array('confirmed', 'working');
 
@@ -1104,8 +1134,36 @@ class View {
             if (isset($conf['waiting']) && !is_null($conf['waiting']))
                 $filterparam['status'] = (!is_array($filterparam['status'])) ? array('needinformations', 'needcontributors', 'needtests') : array_merge($filterparam['status'], array('needinformations', 'needcontributors', 'needtests'));
 
+            // Priority
+            if (isset($conf['blocker']) && !is_null($conf['blocker']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('blocker') : array_merge($filterparam['priority'], array('blocker'));
+
+            if (isset($conf['critical']) && !is_null($conf['critical']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('critical') : array_merge($filterparam['priority'], array('critical'));
+
+            if (isset($conf['major']) && !is_null($conf['major']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('major') : array_merge($filterparam['priority'], array('major'));
+
+            if (isset($conf['normal']) && !is_null($conf['normal']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('normal') : array_merge($filterparam['priority'], array('normal'));
+
+            if (isset($conf['minor']) && !is_null($conf['minor']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('minor') : array_merge($filterparam['priority'], array('minor'));
+
+            if (isset($conf['trivial']) && !is_null($conf['trivial']))
+                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('trivial') : array_merge($filterparam['priority'], array('trivial'));
+
+            // Keywords
+            if (isset($conf['withtitle']) && !is_null($conf['withtitle']))
+                if (isset($conf['title']) && !is_null($conf['title']))
+                    $filterparam['name'] = array($conf['title'], 'LIKE');
+
+            if (isset($conf['withtext']) && !is_null($conf['withtext']))
+                if (isset($conf['text']) && !is_null($conf['text']))
+                    $filterparam['text'] = array($conf['text'], 'LIKE');
+
             foreach ($filterparam as $key => $value)
-               if (empty($filterparam[$key]))
+               if (empty($filterparam[$key]) && !in_array($key, array('version', 'milestone')))
                   unset($filterparam[$key]);
 
             $authorize = array('id:asc', 'id:desc',
@@ -1138,7 +1196,9 @@ class View {
                          'onlybug', 'onlyfeaturerequest', 'notassign',
                          'assignedtome', 'assignedto', 'assignedusers',
                          'active', 'closed', 'unconfirmed', 'waiting',
-                         'nbbugs', 'page', 'order');
+                         'nbbugs', 'page', 'order', 'blocker', 'critical',
+                         'major', 'normal', 'minor', 'trivial', 'title', 'text',
+                         'withtitle', 'withtext', 'title', 'text');
             foreach ($conf as $key => $value)
             {
                 if (!in_array($key, $ars))
@@ -1146,9 +1206,10 @@ class View {
                 elseif (in_array($key, array('version', 'milestone')))
                 {
                     if (!$this->project_versions->versionExist($this->id, $value))
-                        exit('Error.');
+                        if (!empty($value))
+                            exit('Error.');
                 }
-                elseif (!in_array($key, array('version', 'milestone')) && $key != 'order')
+                elseif (!in_array($key, array('version', 'milestone', 'title', 'text')) && $key != 'order')
                 {
                     if (!mb_ereg("^[0-9]+$", $value))
                         exit ('Error.');
@@ -1201,7 +1262,7 @@ class View {
                 while($i < ($totalbugs / $max))
                 {
                     if($i != $page)
-                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/all?page='.($i + 1).
+                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/?page='.($i + 1).
                                 $linkstr.'">'.($i + 1).'</a>';
                     else
                         $str .= '&nbsp;<b>'.($i + 1).'</b>';
@@ -1289,101 +1350,6 @@ class View {
                 $adms[$item['userid']] = $nick;
             }
             $construct['adminslist'] = $adms;
-        }
-        elseif (empty($this->page[4]))
-        {
-            // Default
-            $construct['__tpl__'] = 'bugs-default.tpl';
-
-            $construct['_dbname'] = $this->dbname;
-            $construct['_priority'] = $this->priority;
-            $construct['_colors'] = $colors;
-            $construct['_status'] = $this->status;
-
-            $construct['bugs'] = array();
-            $bugs_list = $this->project_bugs->getLatestBugs($this->id, 'ORDER BY id DESC LIMIT 5');
-
-            foreach ($bugs_list as $bug)
-            {
-                $has_attachements = $this->project_bugs->bugHasAttachement($bug['id']);
-
-                if (in_array($bug['status'], array('resolved', 'rejected')))
-                    $title = '<span style="text-decoration: line-through;">'.
-                             map_str(htmlspecialchars($bug['name']), 90).'</span>';
-                else
-                    $title = map_str(htmlspecialchars($bug['name']), 90);
-
-                switch ($bug['status'])
-                {
-                    case 'unconfirmed':
-                    case 'needinformations':
-                    case 'needcontributors':
-                    case 'needtests':
-                        $color = '#696969';
-                    break;
-
-                    case 'working':
-                    case 'confirmed':
-                        $color = '#5F9EA0';
-                    break;                        
-
-                    case 'resolved':
-                        $color = '#228B22';
-                    break;
-
-                    case 'rejected':
-                        $color = '#FF6347';
-                    break;
-                }
-
-                array_push($construct['bugs'],
-                           array('id'               => $bug['id'],
-                                 'title'            => $title,
-                                 'type'             => $bug['type'],
-                                 'status'           => $bug['status'],
-                                 'priority'         => $bug['priority'],
-                                 'has_attachements' => $has_attachements,
-                                 'status_color'     => $color));
-            }
-
-            // Feed
-            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-                                      array('rss' => '<a href="rss/project/'.$this->dbname.'/bugs">'.
-                                                     i18n('RSS').'</a>',
-                                            'atom' => '<a href="atom/project/'.$this->dbname.'/bugs">'.
-                                                      i18n('Atom').'</a>'));
-
-            // Versions
-            $colors = array('planned'     => 'AFEEEE',
-                            'development' => 'E0FFFF',
-                            'testing'     => 'FAEBD7',
-                            'alpha'       => 'EEE9BF',
-                            'beta'        => 'FFFACD',
-                            'stable'      => 'C1FFC1',
-                            'abandonned'  => 'EEE8AA');
-
-            $construct['versions'] = array();
-            $classed = $versions;
-            usort($classed, 'invertedvsort');
-            foreach ($classed as $version)
-            {
-                $has_bugs = $this->project_bugs->getBugsByVersion($this->id, $version['version']);
-                if (!$has_bugs)
-                    continue;
-
-                $bg = $colors[$version['status']];
-                $vname = htmlspecialchars($version['version']);
-                $txt = i18n('%(n)s bug(s) reported',
-                            array('n' => '<strong>'.
-                                         $this->project_bugs->countReports($this->id, $vname).
-                                         '</strong>'));
-
-                array_push($construct['versions'],
-                           array('bg' => $bg,
-                                 'st' => $available_status[$version['status']],
-                                 'vn' => $vname,
-                                 'tx' => $txt));
-            }
         }
         else
             $this->error->displayError(i18n('Wrong request.'), 0);
