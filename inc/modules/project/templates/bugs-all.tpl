@@ -151,7 +151,7 @@
     <tr>
       <td colspan="4">
         <?=$pagination['links'];?>
-      &nbsp;</td>
+      </td>
       <td style="text-align: right;">
         <?=$pagination['infos'];?>
       </td>

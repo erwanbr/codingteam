@@ -163,14 +163,14 @@ class View {
                       'popularity:desc', 'downloads:asc', 'downloads:desc')))
                 $order = $this->checkone;
             elseif (!empty($this->checkone) && mb_ereg("^[0-9]+$", $this->checkone))
-                $page = ($this->checkone - 1);
+                $page = $this->checkone;
 
             if (!isset($order))
                 $order = 'date:desc';
 
             if (!isset($page) && !empty($this->checktwo) &&
                 mb_ereg("^[0-9]+$", $this->checktwo))
-                $page = ($this->checktwo - 1);
+                $page = $this->checktwo;
             elseif (!isset($page))
                 $page = FALSE; 
 
@@ -181,7 +181,7 @@ class View {
                 $page = 0;
             }
             else
-                $start = $page * $max;
+                $start = ($page-1) * $max;
 
             if ($this->listby == 'language')
                 $field = 'languages';
@@ -230,14 +230,15 @@ class View {
             $construct['subtitle'] = sprintf($this->header, $projects_list[0]);
 
             // Pagination
-            $i = 0;
-            $p_list = '';
+//            $i = 0;
+//            $p_list = '';
 
             if ($this->listby != 'all' && !empty($this->keyword))
                 $link = '/'.$this->listby.'/'.$this->keyword;
             else
                 $link = '';
 
+/*
             if($projects_list[0] > $max)
             {
                 while($i < ($projects_list[0] / $max))
@@ -269,7 +270,12 @@ class View {
                 $write = $start;
             else
                 $write = ($start + 1);
-            
+            */
+
+            $pagination = generate_pagination($projects_list[0], $max, $page, 'projects/browse'.$link.(($order != 'date:desc') ? '/'.$order : '').'/');
+            $write = $pagination[1]['write'];
+            $total = $pagination[1]['total'];
+            $p_list = $pagination[0];
             $p_infos = i18n('%(start)d → %(max)d of %(total)d',
                             array('start' => $write,
                                   'max'   => $total,

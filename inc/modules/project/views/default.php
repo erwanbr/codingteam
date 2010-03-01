@@ -69,12 +69,13 @@ class View {
         $this->popularity = $this->project->getPopularity();
         $this->position = $this->project->getPopularityPosition();
         $this->scm = $this->project->getSCM();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'default');
 
         $user = getUser($this->userid, $this->ct_db);
         $this->username = htmlspecialchars($user->getNickname());
@@ -231,59 +232,6 @@ class View {
 
     function treatForms()
     {
-        // Start error handler
-        $this->form_error = 0;
-
-        // Clean POST values
-        foreach ($_POST as $key => $value)
-            if (!is_scalar($value))
-                exit('Error.');
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version'))
-            {
-                if (isset($_POST['version-currentname']))
-                {
-                    $version = $this->ct_db->cleanentry($_POST['version-currentname'], TRUE);
-                    $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
-
-                    if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
-                        exit('Error.');
-
-                    $posid = 0;
-                    if (isset($_POST['posid']))
-                        if (!empty($_POST['posid']) && !is_numeric($_POST['posid']))
-                            $this->form_error = i18n('A position identifier should be an integer.');
-                        else
-                            $posid = (int)$_POST['posid'];
-
-                    if (!$this->form_error && $this->project_versions->versionExist($this->id, $version))
-                    {
-                        if (isset($_POST['delete']))
-                            $this->project_versions->deleteVersion($this->id, $version);
-                        else
-                            $this->project_versions->editVersion($this->id, $version, $status, $posid);
-                    }
-                }
-                elseif (isset($_POST['version']) && isset($_POST['status']))
-                {
-                    $projectid = $this->id;
-                    $version = $this->ct_db->cleanentry($_POST['version'], TRUE);
-                    $status = $this->ct_db->cleanentry($_POST['status'], TRUE);
-
-                    if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
-                        exit('Error.');
-
-                    if (!mb_ereg("^[0-9A-Za-z._-]+$", $version))
-                        $this->form_error = i18n('No special characters in version number!');
-
-                    if (!$this->form_error)
-                        $this->project_versions->addVersion($projectid, $version, $status);
-                }
-            }
-
-        deleteCacheVersion('/project/'.$this->dbname);
     }
 
     function constructView()
@@ -439,31 +387,6 @@ class View {
 
         $construct['laststable'] = $this->project_versions->getLastVersion($this->id, 'stable');
         $construct['lastdev'] = $this->project_versions->getLastVersion($this->id, 'development');
-
-        if ($construct['_is_projectadmin'])
-        {
-            // Project administration
-            $construct['form_error'] = $this->form_error;
-
-            // Data
-            $construct['available_status'] =
-                                array('planned'     => i18n('Planned'),
-                                      'development' => i18n('Development'),
-                                      'testing'     => i18n('Testing'),
-                                      'alpha'       => i18n('Alpha'),
-                                      'beta'        => i18n('Beta'),
-                                      'stable'      => i18n('Stable'),
-                                      'abandonned'  => i18n('Abandonned'));
-
-            if ($this->project_versions->getLastVersion($this->id))
-            {
-                $construct['has_versions'] = TRUE;
-                $construct['adm_versions'] = $this->project_versions->getVersions($this->id);
-
-            }
-            else
-                $construct['has_versions'] = FALSE;
-        }
 
         $textview = getClass('textview');
         $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);

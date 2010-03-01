@@ -28,7 +28,7 @@ class Projects {
     protected $id, $name, $dbname, $website, $logo, $tags, $platforms,
               $languages, $translations, $category, $license, $text,
               $allow_nl2br, $oneline, $date, $userid, $validity, $is_private,
-              $paypal, $currency, $downloads, $popularity, $scm;
+              $paypal, $currency, $downloads, $popularity, $scm, $features;
 
     function __construct($db)
     {
@@ -265,7 +265,7 @@ class Projects {
               $this->text, $this->allow_nl2br, $this->oneline, $this->date,
               $this->userid, $this->validity, $this->is_private,
               $this->paypal, $this->currency, $this->downloads,
-              $this->popularity, $this->scm);
+              $this->popularity, $this->scm, $this->features);
     }
 
     function load($project_id, $loadby='id')
@@ -302,6 +302,7 @@ class Projects {
                 $this->downloads = $req[0]['downloads'];
                 $this->popularity = $req[0]['popularity'];
                 $this->scm = $req[0]['scm'];
+                $this->features = $req[0]['features'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -627,6 +628,18 @@ class Projects {
     {
         $this->updateField('scm', $scm);
         $this->scm = $scm;
+    }
+
+    function getFeatures()
+    {
+        if ($this->loaded)
+            return $this->features;
+    }
+
+    function setFeatures($features)
+    {
+        $this->updateField('features', $features);
+        $this->features = $features;
     }
 }
 ?>

@@ -49,15 +49,16 @@ class View {
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->userid = $this->project->getUserid();
         $this->scm = $this->project->getSCM();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'accessrights');
 
         // Only project leaders can see that
-        if (!is_affiliation($this->userid, $this->id, $this->ct_db, 'project'))
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
         // Meta tags

@@ -48,12 +48,13 @@ class View {
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->userid = $this->project->getUserid();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'statistics');
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();

@@ -50,12 +50,13 @@ class View {
         $this->downloads = $this->project->getDownloads();
         $this->userid = $this->project->getUserid();
         $this->translations = $this->project->getTranslations();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'i18n');
 
         $this->project_i18n = getClass('project.i18n', $this->ct_db);
         $this->baselang = $this->project_i18n->getBaseLang($this->id);
@@ -431,7 +432,7 @@ class View {
             $construct['_lang'] = $lang;
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
-                $page = ($this->page[6] - 1);
+                $page = $this->page[6];
             else
                 $page = FALSE;
 
@@ -442,7 +443,7 @@ class View {
                 $page = 0;
             }
             else
-                $start = $page * $max;
+                $start = ($page-1) * $max;
 
             if (isset($_GET['filter']))
             {
@@ -477,37 +478,10 @@ class View {
             $nb_strings = $stats['translate'];
             $i = 0;
 
-            $construct['pagination']['links'] = '';
-            if($nb_strings > $max)
-            {
-                while($i < ($nb_strings / $max))
-                {
-                    if($i != $page)
-                    {
-                        $construct['pagination']['links'] .= '&nbsp;<a href="project/'.$this->dbname.'/i18n/lang/'.$this->page[5];
-                        if ($i != 0)
-                            $construct['pagination']['links'] .= '/'.($i + 1);
-                        $construct['pagination']['links'] .= $f.'">'.($i + 1).'</a>';
-                    }
-                    else
-                    {
-                        $construct['pagination']['links'] .= '&nbsp;<b>'.($i + 1).'</b>';
-                    }
-
-                    $i++;
-                }
-            }
-
-            if ($i > ($page + 1))
-                $total = $max * ($page + 1);
-            else
-                $total = $nb_strings;
-
-            if ($nb_strings == 0)
-                $write = $start;
-            else
-                $write = ($start + 1);
-
+            $pagination = generate_pagination($nb_strings, $max, $page, 'project/'.$this->dbname.'/i18n/lang/'.$this->page[5].'/', $f);
+            $write = $pagination[1]['write'];
+            $total = $pagination[1]['total'];
+            $construct['pagination']['links'] = $pagination[0];
             $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                                      array('start' => $write,
                                                            'max'   => $total,

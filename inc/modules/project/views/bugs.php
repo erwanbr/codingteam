@@ -49,12 +49,13 @@ class View {
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->downloads = $this->project->getDownloads();
         $this->userid = $this->project->getUserid();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'bugs');
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_versions = getClass('project.versions', $this->ct_db);
@@ -1187,7 +1188,7 @@ class View {
             $max = ($conf['nbbugs'] > 0) ? $conf['nbbugs'] : 30;
 
             if (!empty($_GET['page']) && mb_ereg("^[0-9]+$", $_GET['page']))
-                $page = ($_GET['page'] - 1);
+                $page = $_GET['page'];
             else
                 $page = 0;
 
@@ -1234,7 +1235,7 @@ class View {
                 $page = 0;
             }
             else
-                $start = $page * $max;
+                $start = ($page-1) * $max;
 
             $bugs = $this->project_bugs->getBugsWithFilter($this->id, $filterparam, '*',
                                                            $ordersql.'LIMIT '.$start.','.$max);
@@ -1254,34 +1255,10 @@ class View {
                 }
             }
 
-            $i = 0;
-            $str = '';
-
-            if($totalbugs > $max)
-            {
-                while($i < ($totalbugs / $max))
-                {
-                    if($i != $page)
-                        $str .= '&nbsp;<a href="project/'.$this->dbname.'/bugs/?page='.($i + 1).
-                                $linkstr.'">'.($i + 1).'</a>';
-                    else
-                        $str .= '&nbsp;<b>'.($i + 1).'</b>';
-
-                    $i++;
-                }
-            }
-            $construct['pagination']['links'] = $str;
-
-            if ($i > ($page + 1))
-                $total = $max * ($page + 1);
-            else
-                $total = $totalbugs;
-
-            if ($totalbugs == 0)
-                $write = $start;
-            else
-                $write = ($start + 1);
-
+            $pagination = generate_pagination($totalbugs, $max, $page, 'project/'.$this->dbname.'/bugs/?page=', $linkstr, TRUE);
+            $write = $pagination[1]['write'];
+            $total = $pagination[1]['total'];
+            $construct['pagination']['links'] = $pagination[0];
             $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                                      array('start' => $write,
                                                            'max'   => $total,

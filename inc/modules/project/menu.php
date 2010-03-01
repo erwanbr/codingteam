@@ -58,6 +58,18 @@ class ProjectMenu {
             $this->oneline = map_str($txt, 120);
             $this->logo = htmlspecialchars($project->getLogo());
             $this->scm = $project->getSCM();
+            $this->features = $project->getFeatures();
+
+            foreach ($this->views as $key => $value)
+            {
+                if (!empty($this->features))
+                {
+                    $exp = explode('_', $this->features);
+
+                    if (!in_array($key, $exp))
+                        $this->views[$key] = 'USERFALSE';
+                }
+            }
         }
         else
             exit('Error.');

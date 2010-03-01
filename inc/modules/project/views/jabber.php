@@ -49,12 +49,13 @@ class View {
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->downloads = $this->project->getDownloads();
         $this->userid = $this->project->getUserid();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'jabber');
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_jabber = getClass('project.jabber', $this->ct_db);

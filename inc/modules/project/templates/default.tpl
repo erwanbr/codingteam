@@ -74,10 +74,12 @@
   </li>
 
   <? if ($_is_projectadmin): ?>
-    <li><strong><?=i18n('Project administration:');?></strong>
-      <a href="projects/add/<?=$_dbname;?>"><?=i18n('Edit');?></a> -
+    <li>
+      <strong><?=i18n('Project administration:');?></strong>
+      <a href="project/<?=$_dbname;?>/admin"><?=i18n('Versions/Features');?></a> -
       <a href="project/<?=$_dbname;?>/accessrights"><?=i18n('Access rights');?></a> -
-      <a href="projects/delete/<?=$_dbname;?>"><?=i18n('Delete');?></a>
+      <a href="projects/add/<?=$_dbname;?>"><?=i18n('Edit the project');?></a> -
+      <a href="projects/delete/<?=$_dbname;?>"><?=i18n('Delete the project');?></a>
     </li>
   <? endif; ?>
 </ul>
@@ -102,67 +104,3 @@
 
 <h2><?=i18n('Description of the project');?></h2>
 <?=$_text;?>
-
-<? if ($_is_projectadmin): ?>
-  <div class="adminbox">
-    <? if (is_string($form_error)): ?>
-      <em><?=$form_error;?></em>
-    <? endif; ?>
-
-    <? if ($has_versions): ?>
-      <h3><?=i18n('Versions');?></h3>
-
-      <? foreach ($adm_versions as $version): ?>
-        <form action="<?=getURLbyTags($this->page);?>" method="post">
-          <table style="width: 60%;">
-            <tr>
-              <td style="width: 20%;"><?=$version['version'];?></td>
-              <td style="width: 200px;">
-                <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
-                <select name="status" style="width: 150px;">
-                  <? foreach ($available_status as $key => $value): ?>
-                    <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
-                  <? endforeach; ?>
-                </select>
-              </td>
-              <td style="width: 75px;">
-                <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
-              </td>
-              <td>
-                <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
-                <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"
-                  onclick="javascript: return confirm('<?=i18n('Do you really want to delete this version?\n'.
-                  'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
-                  'some of your content will be broken.');?>');" />
-              </td>
-            </tr>
-          </table>
-        </form>
-      <? endforeach; ?>
-    <? endif; ?>
-
-    <h3><?=i18n('Add a version');?></h3>
-    <form action="<?=getURLbyTags($this->page);?>" method="post">
-      <table style="width: 60%;">
-        <tr>
-          <td>
-            <strong><?=i18n('Version: ');?></strong><br />&nbsp;
-            <input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" />
-          </td>
-          <td>
-            <strong><?=i18n('Status: ');?></strong><br />&nbsp;
-            <select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">
-              <? foreach ($available_status as $key => $value): ?>
-                <option value="<?=$key;?>"><?=$value;?></option>
-              <? endforeach; ?>
-            </select>
-          </td>
-          <td>
-            &nbsp;<br />&nbsp;
-            <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this version');?>" />
-          </td>
-        </tr>
-      </table>
-    </form>
-  </div>
-<? endif; ?>

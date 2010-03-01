@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `downloads` int(11) NOT NULL default '0',
   `popularity` int(11) NOT NULL default '0',
   `scm` enum('mercurial','subversion') collate utf8_bin NOT NULL,
+  `features` tinytext NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;

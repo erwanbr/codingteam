@@ -557,12 +557,31 @@ function verify_user_level($user_id, $wished_level, $session, $error, $db)
  *   The instance of the Database class.
  * @param $e
  *   The instance of the Error class.
+ * @param $features
+ *   The list of enabled features.
+ * @param $view
+ *   The name of the current view.
  */
-function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e)
+function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e,
+                               $features, $view)
 {
     // Validity
     if (!$valid)
         $e->displayError(i18n('This project have to be validated.'), 0);
+
+    // Features
+    $views = array('screenshots', 'statistics', 'timeline', 'download',
+                   'browse', 'bugs', 'roadmap', 'i18n', 'doc', 'news', 'forum',
+                   'jabber');
+
+    if (!empty($features) && in_array($view, $views))
+    {
+        $expfeat = explode('_', $features);
+
+        if (!in_array($view, $expfeat))
+            $e->displayError(i18n('This feature has been disabled by an '.
+                                  'administrator.'), 0);
+    }
 
     // Privacy
     if ($private)
@@ -954,6 +973,137 @@ function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
 
     $code .= '</div><div class="src"><pre>'.$code_future.'</pre></div></div>';
     return $code;
+}
+
+
+/**
+ * Generate the pagination
+ *
+ * Generate the pagination in a fancy way.
+ *
+ * @param $total
+ *   The total number of items.
+ * @param $max
+ *   The maximum number of items by page.
+ * @param $page
+ *   The page that is currently viewed.
+ * @param $plink
+ *   A prefix for the links.
+ * @param $slink (optional)
+ *   A suffix for the links.
+ * @param $f (optional)
+ *   TRUE to force pagenum even if it's 1.
+ * @return
+ *   The HTML-formed pagination.
+ */
+function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
+{
+    $str = '';
+
+    global $generate_pagination_infos_links;
+    $generate_pagination_infos_links = array($plink, $slink, $f);
+
+    // Construct link
+    function crtlnk($i)
+    {
+        global $generate_pagination_infos_links;
+        list($plink, $slink, $f) = $generate_pagination_infos_links;
+
+        $lnk = $plink.(($i != 1 || $f) ? $i : '' ).$slink;
+        return str_replace('//', '/', $lnk);
+    }
+
+    // Calculate
+    if ($total > $max)
+    {
+        $str = '<div style="float: left;padding-right: 15px;">';
+
+        $first_page = 1;
+        $last_page = ceil($total/$max);
+
+        $current_page = $page;
+        if ($current_page == 0)
+            $current_page = 1;
+
+        // Javascript combobox
+        $str .= '<form><select id="jscboxurl" name="sel" onChange="window.'.
+        'location=document.getElementById(\'jscboxurl\').value" '.
+        'style="padding:0;margin:0;">{links}</select></form>'.
+        '</div><div style="line-height: 1.5em;">';
+
+        $content = '';
+        for ($j=1; $j<=$last_page; $j++)
+        {
+            $content .= '<option value="'.crtlnk($j).'" '.
+                        (($j == $current_page) ? 'selected="selected"' : '').
+                        '>'.i18n('Page %(n)d on %(t)d',
+                                 array('n' => $j, 't' => $last_page)).
+                        '</option>';
+        }
+
+        $str = str_replace('{links}', $content, $str);
+
+        // Links
+        if ($current_page != $first_page)
+            $str .= '<a href="'.crtlnk($first_page).'">'.
+                    i18n('First (%(n)d)', array('n' => $first_page)).
+                    '</a>&nbsp;-&nbsp;';
+        else
+            $str .= i18n('First (%(n)d)',
+                         array('n' => $first_page)).'&nbsp;-&nbsp;';
+
+        if ($current_page - 4 > $first_page)
+            $str .= '…&nbsp;';
+
+        for ($i=($current_page - 4); $i<($current_page + 5); $i++)
+        {
+            if ($i > 0 && $i <= $last_page)
+            {
+                if ($current_page == $i)
+                    $str .= '<strong>'.$i.'</strong>&nbsp;';
+                else
+                    $str .= '<a href="'.crtlnk($i).'">'.$i.'</a>&nbsp;';
+
+                $final_i = $i;
+            }
+        }
+
+        if ($final_i < $last_page)
+            $str .= '…&nbsp;';
+
+        if ($current_page != $last_page)
+            $str .= '-&nbsp;<a href="'.crtlnk($last_page).'">'.
+                    i18n('Last (%(n)d)', array('n' => $last_page)).'</a>';
+        else
+            $str .= '-&nbsp;'.i18n('Last (%(n)d)',
+                                array('n' => $last_page));
+
+        $str .= '</div>';
+    }
+    else
+    {
+        $current_page = $page;
+        $final_i = 0;
+    }
+
+    // Statistics
+    if ($page == 0)
+        $st_start = 0;
+    else
+        $st_start = ($current_page - 1) * $max;
+
+    if ($final_i > $page)
+        $st_total = $max * $current_page;
+    else
+        $st_total = $total;
+
+    if ($page == 0)
+        $st_write = 1;
+    else
+        $st_write = $st_start + 1;
+
+    return array($str, array('total' => $st_total,
+                             'write' => $st_write));
 }
 
 

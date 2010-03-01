@@ -49,12 +49,13 @@ class View {
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->downloads = $this->project->getDownloads();
         $this->userid = $this->project->getUserid();
+        $this->features = $this->project->getFeatures();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error);
+                              $this->error, $this->features, 'forum');
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_versions = getClass('project.versions', $this->ct_db);
@@ -559,44 +560,18 @@ class View {
                 $page = 0;
             }
             else
-                $start = $page * $max;
+                $start = ($page-1) * $max;
 
             $topics = $this->project_forum->getTopics($this->page[5], $this->id,
                                                      ' LIMIT '.$start.','.$max);
 
             $i = 0;
             $nb_topics = $this->project_forum->countTopics($this->page[5], $this->id);
-            $construct['pagination']['links'] = '';
-            if($nb_topics > $max)
-            {
-                while($i < ($nb_topics / $max))
-                {
-                    if($i != $page)
-                    {
-                        $construct['pagination']['links'] .= '&nbsp;<a href="project/'.$this->dbname.'/forum/category/'.$this->page[5];
-                        if ($i != 0)
-                            $construct['pagination']['links'] .= '/'.($i + 1);
-                        $construct['pagination']['links'] .= '">'.($i + 1).'</a>';
-                    }
-                    else
-                    {
-                        $construct['pagination']['links'] .= '&nbsp;<b>'.($i + 1).'</b>';
-                    }
 
-                    $i++;
-                }
-            }
-
-            if ($i > ($page + 1))
-                $total = $max * ($page + 1);
-            else
-                $total = $nb_topics;
-
-            if ($nb_topics == 0)
-                $write = $start;
-            else
-                $write = ($start + 1);
-
+            $pagination = generate_pagination($nb_topics, $max, $page, 'project/'.$this->dbname.'/forum/category/'.$this->page[5].'/');
+            $write = $pagination[1]['write'];
+            $total = $pagination[1]['total'];
+            $construct['pagination']['links'] = $pagination[0];
             $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                                      array('start' => $write,
                                                            'max'   => $total,

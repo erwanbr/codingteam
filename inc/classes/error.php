@@ -70,7 +70,7 @@ class ErrorHandler
      *          (only if the forge is not public, force login)
      *    - 0: Banal, in warning.tpl
      *         (eg. 404, 403, 401, non-existing resource…)
-     *    - 1: Important,in error.tpl
+     *    - 1: Important, in error.tpl
      *         (eg. database request error…)
      *    - 2: Critical, in error.tpl
      *         (eg. database connection error…)
