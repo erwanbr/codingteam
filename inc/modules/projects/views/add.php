@@ -351,10 +351,10 @@ class View {
                     {
                         $user = getUser($_SESSION['id'], $this->ct_db);
 
-                        $this->svnadmin = getClass('project.scmadmin', array($this->form_scm, strtolower($this->form_dbname)));
-                        if ($this->svnadmin->createRepository())
+                        $scmadmin = getClass('project.scmadmin', array($this->form_scm, strtolower($this->form_dbname)));
+                        if ($scmadmin->createRepository())
                         {
-                            $this->svnadmin->addUser($user->getNickname(), $user->getApache_password());
+                            $scmadmin->addUser($user->getNickname(), $user->getApache_password());
 
                             if (!is_null($this->form_private))
                                 $scmadmin->togglePrivate($this->form_private);

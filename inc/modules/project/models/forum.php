@@ -276,35 +276,14 @@ array('projects_forum.projectid'        => $projectid,
      */
     function getTopics($category, $projectid, $sql='')
     {
-        $results =  $this->ct_db->select('projects_forum',
-                     array('projectid' => $projectid,
-                           'category'  => $category), '*', $sql);
+        $req = $this->ct_db->select('projects_forum',
+        'AS a WHERE a.projectid='.$projectid.' AND a.category="'.$category.'"'.
+        ' ORDER BY IFNULL(last_answer_datetime, UNIX_TIMESTAMP(a.datetime)) '.
+        'DESC '.$sql,
+        '*, (SELECT UNIX_TIMESTAMP(datetime) FROM `projects_forum_answers` '.
+        'AS b WHERE b.id=a.last_answer_id) AS last_answer_datetime');
 
-        for ($i=0; $i<count($results); $i++)
-        {
-            if ($results[$i]['answers'] > 0)
-            {
-                $answer = self::loadAnswer($results[$i]['last_answer_id']);
-                $date = $answer['datetime'];
-            }
-            else
-            {
-                $date = $results[$i]['datetime'];
-            }
-
-            $results[$i]['timestamp'] = convertDate($date, 'datetime', 'timestamp');
-        }
-
-        function cmp($a, $b)
-        {
-            if ($a['timestamp'] == $b['timestamp'])
-                return 0;
-
-            return ($a['timestamp'] > $b['timestamp']) ? -1 : 1;
-        }
-        usort($results, 'cmp');
-
-        return $results;
+        return $req;
     }
 
 
