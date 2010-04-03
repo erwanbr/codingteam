@@ -47,11 +47,13 @@ class Textview {
      * @param $check
      *   If TRUE, allow_nl2br is checked.
      * @param $serious (optional)
-     *   If TRUE, don't show the toolbar
+     *   If TRUE, don't show the toolbar.
+     * @param $tiny (optional)
+     *   If TRUE, show a tiny textarea.
      * @return
      *   The pretty textarea.
      */
-    function loadView ($value, $check=TRUE, $serious=FALSE)
+    function loadView ($value, $check=TRUE, $serious=FALSE, $tiny=FALSE)
     {
         $this->value = $value;
         $this->id = 'text';
@@ -69,8 +71,8 @@ class Textview {
         $view .= "</select>');
                   </script>
                   <label style=\"display: inline-block;\"><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
-                  <textarea name=\"".$this->id."\" cols=\"100\" rows=\"20\" style=\"width: 98%;\">".$this->value."</textarea>
-                  <br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, span, div, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'));
+                  <textarea name=\"".$this->id."\" cols=\"100\" ".(($tiny) ? 'rows="5"' : 'rows="20"')." style=\"width: 98%;\">".$this->value."</textarea>
+                  ".(($tiny) ? '' : "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, span, div, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>')));
 
         return $view;
     }

@@ -12,6 +12,7 @@
     <view name="dashboard" active="TRUE"/>
     <view name="edit" active="TRUE"/>
     <view name="logout" active="TRUE"/>
+    <view name="messages" active="TRUE"/>
     <view name="password" active="TRUE"/>
     <view name="register" active="TRUE"/>
     <view name="show" active="TRUE"/>

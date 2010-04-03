@@ -27,7 +27,7 @@
  */
 class User {
     protected $id, $nickname, $surname, $name, $date, $email,
-              $jid, $url, $avatar, $level, $lang;
+              $jid, $url, $avatar, $level, $lang, $unread_messages;
     private $password, $apache_password, $keyid, $ct_db;
 
     function __construct($db)
@@ -45,8 +45,8 @@ class User {
     function getUsersList($where, $limit)
     {
         $req0 = $this->ct_db->select('users', $where, 'id');
-        $req1 = $this->ct_db->select('users', $where, '*', 'ORDER BY date DESC '.
-                                                        $limit);
+        $req1 = $this->ct_db->select('users', $where, '*',
+                                     'ORDER BY date DESC '.$limit);
 
         return array(count($req0), $req1);
     }
@@ -147,6 +147,7 @@ class User {
                 $this->avatar = $user['avatar'];
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
+                $this->unread_messages = $user['unread_messages'];
 
                 $this->password = $user['password'];
                 $this->apache_password = $user['apache_password'];
@@ -303,6 +304,18 @@ class User {
     {
         $this->updateField('lang', $lang);
         $this->lang = $lang;
+    }
+
+    function getUnread_messages()
+    {
+        if ($this->loaded)
+            return $this->unread_messages;
+    }
+
+    function setUnread_messages($unread_messages)
+    {
+        $this->updateField('unread_messages', $unread_messages);
+        $this->unread_messages = $unread_messages;
     }
 
     function getPassword()

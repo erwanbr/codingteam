@@ -41,6 +41,40 @@ CREATE TABLE IF NOT EXISTS `jabber_fortunes` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- messages
+--
+
+CREATE TABLE IF NOT EXISTS `messages` (
+  `id` int(11) NOT NULL auto_increment,
+  `sender_id` int(11) NOT NULL,
+  `recipient_id` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  `subject` tinytext NOT NULL,
+  `message` text NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `read_sender` tinyint(1) NOT NULL,
+  `read_recipient` tinyint(1) NOT NULL,
+  PRIMARY KEY ( `id` )
+) ENGINE = InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
+-- messages_answers
+--
+
+CREATE TABLE IF NOT EXISTS `messages_answers` (
+  `id` int(11) NOT NULL auto_increment,
+  `pid` int(11) NOT NULL,
+  `sender_id` int(11) NOT NULL,
+  `recipient_id` int(11) NOT NULL,
+  `datetime` datetime NOT NULL,
+  `message` text NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `read_sender` tinyint(1) NOT NULL,
+  `read_recipient` tinyint(1) NOT NULL,
+  PRIMARY KEY ( `id` )
+) ENGINE = InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- notepad
 --
 
@@ -384,6 +418,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `level` enum('administrator','member','banned','deleted') collate utf8_bin NOT NULL,
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
+  `unread_messages` int(11) NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`)

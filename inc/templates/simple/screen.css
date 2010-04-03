@@ -261,10 +261,15 @@ input.jabberid {
   margin-top: 5px;
 }
 
-#header #member img {
+#header #member img.avatar {
   float: right;
   width: 80px;
   height: 80px;
+}
+
+#header #member img.mess {
+  float: left;
+  padding-right: 5px;
 }
 
 #header #navcontainer {
@@ -1187,6 +1192,29 @@ a.pheader:hover {
   padding-right: 1px;
   margin-right: 10px;
   width: 16px;
+}
+
+#content td.message_2 {
+  background-color: #F8F8FF;
+  border: 1px #F5F5DC solid;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
+  padding: 10px;
+}
+
+#content td.message_1 {
+  border: 1px #F5F5DC solid;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
+  padding: 10px;
+}
+
+#content td.message_0 {
+  background-color: #FFFFF0;
+  border: 1px #F5F5DC solid;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
+  padding: 10px;
 }
 
 

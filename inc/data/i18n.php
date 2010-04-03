@@ -185,4 +185,5 @@
   'za' => i18n('Zhuang'),
   'zh' => i18n('Chinese'),
   'zu' => i18n('Zulu'),
+  'pt_BR' => i18n('Brazilian Portuguese'),
 ); ?>

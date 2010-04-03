@@ -135,7 +135,15 @@ class head_member {
             elseif (file_exists(CT_BASEDIR.'/'.$file))
                 $logourl = 'users/avatar/'.$nickname;
 
-            echo '<img src="'.$logourl.'" alt="avatar" />
+            if ($user->getUnread_messages() > 0)
+                $mess = TRUE;
+            else
+                $mess = FALSE;
+
+            echo '<img src="'.$logourl.'" alt="avatar" class="avatar" />
+            <a href="users/messages">
+              <img src="public/images/icons/stock/net/stock_mail'.
+                (($mess) ? '-unread' : '').'.png" class="mess" /></a>
             <a href="users/show/'.$nickname.'"><strong>'.
             map_str($nickname, 16).'</strong></a><br />
             <ul>
