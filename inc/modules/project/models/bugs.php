@@ -508,6 +508,25 @@ class Bugs {
         return $this->ct_db->insert('projects_bugs_log', $array);
     }
 
+    function getInvolvedUsers()
+    {
+        $involved = array();
+
+        if ($this->registered_id != 0)
+            array_push($involved, $this->registered_id);
+
+        $logs = self::getLog();
+        foreach ($logs as $log)
+        {
+            $registeredid = $log['registered_id'];
+
+            if ($registeredid != 0)
+                array_push($involved, $registeredid);
+        }
+
+        return array_unique($involved);
+    }
+
     function updateField($field, $value)
     {
         if (isset($this->id))

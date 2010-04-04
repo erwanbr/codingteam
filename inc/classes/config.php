@@ -101,6 +101,9 @@ class Config {
     {
         global $ct_dbconfig;
 
+        if (is_null($ct_dbconfig))
+            $ct_dbconfig = Config::listkeys($this->ct_db);
+
         if (array_key_exists($group, $ct_dbconfig))
         {
             $group = $ct_dbconfig[$group];

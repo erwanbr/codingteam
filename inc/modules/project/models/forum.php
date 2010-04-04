@@ -408,6 +408,25 @@ array('projects_forum.projectid'        => $projectid,
         return array($req0, $req1);
     }
 
+    function getInvolvedUsers()
+    {
+        $involved = array();
+
+        if ($this->registered_id != 0)
+            array_push($involved, $this->registered_id);
+
+        $answers = self::getAnswersList();
+        foreach ($answers[1] as $answer)
+        {
+            $registeredid = $answer['registered_id'];
+
+            if ($registeredid != 0)
+                array_push($involved, $registeredid);
+        }
+
+        return array_unique($involved);
+    }
+
     function updateField($field, $value)
     {
         if (isset($this->id))

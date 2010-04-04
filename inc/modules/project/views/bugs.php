@@ -255,6 +255,10 @@ class View {
                 if (!is_scalar($value))
                     exit('Error.');
 
+            // Notifications
+            $notif = getClass('notifications', $this->ct_db);
+            $involved = $this->project_bugs->getInvolvedUsers();
+
             if (isset($_FILES['upload']) || isset($_POST['pasteid']))
             {
                 // Exif if bug is rejected
@@ -336,6 +340,22 @@ class View {
 
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
+
+                // Send notifications
+                foreach ($involved as $userid)
+                {
+                    if ($userid == $_SESSION['id'])
+                        continue;
+
+                    $subject = array('[Bug #%(id)d] An attachement has been added', array('id' => $this->bugid));
+                    $message = array('An attachement has been added on the '.
+                                     'bug report: %(title)s. Click here: '.
+                                     CT_BASEURL.'project/'.$this->dbname.'/'.
+                                     'bugs/show/'.$this->bugid,
+                                     array('title' => htmlspecialchars($this->project_bugs->getName())));
+
+                    $notif->send($userid, $subject, $message);
+                }
 
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
             }
@@ -515,6 +535,22 @@ class View {
                             deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
+                            // Send notifications
+                            foreach ($involved as $userid)
+                            {
+                                if ($userid == $_SESSION['id'])
+                                    continue;
+
+                                $subject = array('[Bug #%(id)d] Properties have been edited', array('id' => $this->bugid));
+                                $message = array('The properties have been edited on the '.
+                                                 'bug report: %(title)s. Click here: '.
+                                                 CT_BASEURL.'project/'.$this->dbname.'/'.
+                                                 'bugs/show/'.$this->bugid,
+                                                 array('title' => htmlspecialchars($this->project_bugs->getName())));
+
+                                $notif->send($userid, $subject, $message);
+                            }
+
                             Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                         }
                     }
@@ -618,6 +654,22 @@ class View {
 
                 deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
+
+                // Send notifications
+                foreach ($involved as $userid)
+                {
+                    if ($userid == $_SESSION['id'])
+                        continue;
+
+                    $subject = array('[Bug #%(id)d] An answer has been posted', array('id' => $this->bugid));
+                    $message = array('An answer has been posted on the '.
+                                     'bug report: %(title)s. Click here: '.
+                                     CT_BASEURL.'project/'.$this->dbname.'/'.
+                                     'bugs/show/'.$this->bugid,
+                                     array('title' => htmlspecialchars($this->project_bugs->getName())));
+
+                    $notif->send($userid, $subject, $message);
+                }
 
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid.'#a'.$lastid);
             }

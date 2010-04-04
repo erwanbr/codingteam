@@ -26,8 +26,8 @@
  * User class
  */
 class User {
-    protected $id, $nickname, $surname, $name, $date, $email,
-              $jid, $url, $avatar, $level, $lang, $unread_messages;
+    protected $id, $nickname, $surname, $name, $date, $email, $jid, $url,
+              $avatar, $level, $lang, $unread_messages, $notifs;
     private $password, $apache_password, $keyid, $ct_db;
 
     function __construct($db)
@@ -91,12 +91,14 @@ class User {
      *   Unique hash of the user.
      * @param $lang
      *   Speaking-language of the user.
+     * @param $notifs
+     *   Wanted type of notifications.
      * @return
      *   The identifier of the new member.
      */
     function addUser($nickname, $password, $apache_password, $surname,
                      $name, $mail, $jabberid, $website, $avatar, $level,
-                     $hash, $lang)
+                     $hash, $lang, $notifs)
     {
         return $this->ct_db->insert('users',
                                   array('nickname' => $nickname,
@@ -111,7 +113,8 @@ class User {
                                         'avatar' => $avatar,
                                         'level' => $level,
                                         'keyid' => $hash,
-                                        'lang' => $lang));
+                                        'lang' => $lang,
+                                        'notifs' => $notifs));
     }
 
 
@@ -148,6 +151,7 @@ class User {
                 $this->level = $user['level'];
                 $this->lang = $user['lang'];
                 $this->unread_messages = $user['unread_messages'];
+                $this->notifs = $user['notifs'];
 
                 $this->password = $user['password'];
                 $this->apache_password = $user['apache_password'];
@@ -316,6 +320,18 @@ class User {
     {
         $this->updateField('unread_messages', $unread_messages);
         $this->unread_messages = $unread_messages;
+    }
+
+    function getNotifs()
+    {
+        if ($this->loaded)
+            return $this->notifs;
+    }
+
+    function setNotifs($notifs)
+    {
+        $this->updateField('notifs', $notifs);
+        $this->notifs = $notifs;
     }
 
     function getPassword()

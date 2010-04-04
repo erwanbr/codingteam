@@ -174,6 +174,8 @@ class Messages {
         $user = getUser($array['recipient'], $this->ct_db);
         $unreads = (int)($user->getUnread_messages() + 1);
         $user->setUnread_messages($unreads);
+
+        self::notification($user, $array['pid'], $array['recipient']);
     }
 
 
@@ -198,6 +200,20 @@ class Messages {
         $user = getUser($array['recipient'], $this->ct_db);
         $unreads = (int)($user->getUnread_messages() + 1);
         $user->setUnread_messages($unreads);
+
+        self::notification($user, $array['pid'], $array['recipient']);
+    }
+
+
+    private function notification($user, $pid, $recipient)
+    {
+        $notif = getClass('notifications', $this->ct_db);
+
+        $subject = array('You received a new message', array());
+        $message = array('You just received a new message. Click here: '.
+                         CT_BASEURL.'users/messages/show/'.$pid, array());
+
+        $notif->send($recipient, $subject, $message);
     }
 }
 ?>

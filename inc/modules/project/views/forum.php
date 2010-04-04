@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -163,6 +163,9 @@ class View {
 
             if (!$this->project_forum->getIs_open())
                 $this->error->displayError(i18n('Topic is closed.'), 0);
+
+            $this->post_title = htmlspecialchars($this->project_forum->getTitle());
+            $this->post_id = $this->project_forum->getId();
 
             if (isset($this->page[6]))
             {
@@ -473,6 +476,25 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->project_forum->getCategory());
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+
+                // Notifications
+                $notif = getClass('notifications', $this->ct_db);
+                $involved = $this->project_forum->getInvolvedUsers();
+
+                foreach ($involved as $userid)
+                {
+                    if ($userid == $_SESSION['id'])
+                        continue;
+
+                    $subject = array('A new answer has been posted', array());
+                    $message = array('A new answer has been posted on the '.
+                                     'topic: %(title)s. Click here: '.
+                                     CT_BASEURL.'project/'.$this->dbname.'/'.
+                                     'forum/show/'.$this->post_id,
+                                     array('title' => $this->post_title));
+
+                    $notif->send($userid, $subject, $message);
+                }
 
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->page[5].$link.'#answer'.$id);
             }

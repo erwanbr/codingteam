@@ -215,6 +215,7 @@ minimal configuration for CodingTeam:
   ('jabber', 'username', 'username', 'The username of the bot.'),
   ('jabber', 'password', 'password', 'The password of the bot.'),
   ('jabber', 'nickname', 'nickname', 'The nickname of the bot.'),
+  ('jabber', 'allow-notifications', 'false', 'true or false if you don\t want to allow notifications over XMPP.'),
 
   ('openforge', 'esearch-active', 'false', 'true or false if you want to disable external search.'),
   ('openforge', 'esearch-servers', '', 'A list of external servers, separated by a ";".'),
@@ -268,7 +269,19 @@ That's all you need to do to translate your forge.
    5. CodingTeam maintenance
  *****************************
 
-At this step, CodingTeam is ready to work on your server.
+At this step, CodingTeam is ready to work on your server. You just have to
+configure a few recurring tasks.
+
+1) XMPP notifications.
+
+If you want your users to use XMPP notifications, you have to set the key
+jabber.allow-notifications to TRUE in the configuration keys editor.
+
+You also have to add a cron rule:
+
+  0,15 * * * * /path/to/codingteam/scripts/miscellaneous/xmpp-notifications.php
+
+2) Apache HTTP reload for SCM.
 
 You need to reload the configuration of the HTTPD server each time you add a
 DVCS/VCS repository. That's why scripts/miscellaneous/ contains the
@@ -293,4 +306,9 @@ Here are the rules that you can write in your incrontab:
   /path/to/codingteam/public/svn/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
   /path/to/codingteam/public/hg/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
 
-Once you did that, everything should work fine.
+ *****************************
+   6. Drink a beer!
+ *****************************
+
+Ok, you finished!
+Once you did everything that comes before, CodingTeam should work fine.

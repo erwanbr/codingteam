@@ -93,6 +93,18 @@ CREATE TABLE IF NOT EXISTS `notepad` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
 
 --
+-- notifications
+--
+
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `id` int(11) NOT NULL auto_increment,
+  `jabberid` tinytext collate utf8_bin NOT NULL,
+  `subject` tinytext collate utf8_bin NOT NULL,
+  `notification` text collate utf8_bin NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;
+
+--
 -- projects
 --
 
@@ -419,6 +431,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `keyid` varchar(42) collate utf8_bin NOT NULL,
   `lang` varchar(2) collate utf8_bin NOT NULL,
   `unread_messages` int(11) NOT NULL,
+  `notifs` enum('mail','xmpp','no') collate utf8_bin NOT NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `uninc0` (`nickname`),
   UNIQUE KEY `uninc1` (`keyid`)

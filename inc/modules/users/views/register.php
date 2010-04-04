@@ -189,6 +189,11 @@ class View {
             if (!empty($this->form_website) && !preg_match('/^(https?:\/\/).*$/', $this->form_website))
                 $this->form_error = i18n('Website address should start with http:// or https://.');
 
+            // Notifications
+            $this->form_notifs = $this->ct_db->cleanentry($_POST['notifs'], TRUE);
+            if(!in_array($this->form_notifs, array('mail', 'xmpp', 'no')))
+                exit('Error.');
+
             // Avatars
             if (!in_array($_POST['avatar'], array('jabber', 'upload',
                                                   'no', 'nochange')))
@@ -258,7 +263,7 @@ class View {
                                    $this->form_name, $this->form_mail,
                                    $this->form_jabberid, $this->form_website,
                                    $this->form_avatar, $level, $hash,
-                                   $this->form_lang))
+                                   $this->form_lang, $this->form_notifs))
                 {
                     if (CT_AUTHENTIFICATION_METHOD == 'sql')
                         // Log in with nickname/password
@@ -279,6 +284,7 @@ class View {
                 $this->user->setJid($this->form_jabberid);
                 $this->user->setUrl($this->form_website);
                 $this->user->setLang($this->form_lang);
+                $this->user->setNotifs($this->form_notifs);
 
                 if ($this->form_avatar != '!nochange!')
                     $this->user->setAvatar($this->form_avatar);
@@ -363,6 +369,13 @@ class View {
             $construct['form_website'] = htmlspecialchars($this->user->getUrl());
         else
             $construct['form_website'] = '';
+
+        if (!empty($this->form_notifs))
+            $construct['form_notifs'] = $this->form_notifs;
+        elseif ($this->method == 'edit')
+            $construct['form_notifs'] = $this->user->getNotifs();
+        else
+            $construct['form_notifs'] = 'mail';
 
         // Avatar
         if ($this->method == 'edit')

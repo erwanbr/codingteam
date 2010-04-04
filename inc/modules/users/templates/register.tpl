@@ -89,8 +89,15 @@
       <br /><br /><strong><?=i18n('Jabber ID:');?></strong><br />
       <input type="text" style="width:250px;" name="jabberid" value="<?=$form_jabberid;?>" />
     <? endif; ?>
-  <br /><br /><strong><?=i18n('Website:');?></strong><br />
-  <input type="text" style="width:250px;" name="website" value="<?=$form_website;?>" />
+    <br /><br /><strong><?=i18n('Website:');?></strong><br />
+    <input type="text" style="width:250px;" name="website" value="<?=$form_website;?>" />
+    <br /><br /><strong><?=i18n('Notifications:');?></strong><br />
+    <select style="width:255px;" name="notifs" class="required-input">
+      <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
+      <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+      <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
+    </select>
+  </p>
 <? endif; ?>
 
   <p>
