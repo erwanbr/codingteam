@@ -248,9 +248,10 @@ class View {
                         if ($this->form_file_)
                         {
                             $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
-        
-                            if (file_exists($file) && is_file($file))
-                                unlink($file);
+
+                            if ($this->project_downloads->getFile() != $filename)
+                                if (file_exists($file) && is_file($file))
+                                    unlink($file);
 
                             $this->project_downloads->setFile($this->form_file_);
                         }

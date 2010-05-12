@@ -230,6 +230,8 @@ class ErrorHandler
                     $hlline = array($lines, $error[3]);
                     $code = HTMLSourceView($output, 'php', $hlline);
                 }
+                else
+                    $code = '';
 
                 $dbimg = 'public/images/icons/emblems/emblem-important.png';
                 $debug_output = '<table style="width: 100%;">
