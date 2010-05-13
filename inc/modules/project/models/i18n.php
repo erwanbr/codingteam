@@ -621,7 +621,7 @@ class Gettext {
             if ($totranslate['is_active'])
                 $s = '';
             else
-                $s = '#| ';
+                $s = '#~ ';
 
             $refs = "";
             $_r = explode(' ', $totranslate['references']);

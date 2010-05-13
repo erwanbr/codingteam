@@ -188,20 +188,20 @@ class Messages {
      */
     public function send($array)
     {
-        $this->ct_db->insert('messages',
-                             array('sender_id'    => $array['sender'],
-                                   'recipient_id' => $array['recipient'],
-                                   'datetime'     => $array['datetime'],
-                                   'subject'      => $array['subject'],
-                                   'message'      => $array['message'],
-                                   'allow_nl2br'  => $array['nl2br'],
-                                   'read_sender'  => 1));
+        $a = $this->ct_db->insert('messages',
+                                  array('sender_id'    => $array['sender'],
+                                        'recipient_id' => $array['recipient'],
+                                        'datetime'     => $array['datetime'],
+                                        'subject'      => $array['subject'],
+                                        'message'      => $array['message'],
+                                        'allow_nl2br'  => $array['nl2br'],
+                                        'read_sender'  => 1));
 
         $user = getUser($array['recipient'], $this->ct_db);
         $unreads = (int)($user->getUnread_messages() + 1);
         $user->setUnread_messages($unreads);
 
-        self::notification($user, $array['pid'], $array['recipient']);
+        self::notification($user, $a, $array['recipient']);
     }
 
 
