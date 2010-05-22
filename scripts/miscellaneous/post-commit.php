@@ -1,4 +1,4 @@
-#!/usr/bin/php
+#!/usr/bin/env php
 <?php
 //   This file is a part of CodingTeam. Take a look at <http://codingteam.org>.
 //   Copyright © 2007-2010 Erwan Briand <erwan@codingteam.net>

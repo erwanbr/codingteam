@@ -515,13 +515,17 @@ class Bugs {
         if ($this->registered_id != 0)
             array_push($involved, $this->registered_id);
 
-        $logs = self::getLog();
-        foreach ($logs as $log)
+        if ($this->loaded)
         {
-            $registeredid = $log['registered_id'];
+            $logs = self::getLog();
 
-            if ($registeredid != 0)
-                array_push($involved, $registeredid);
+            foreach ($logs as $log)
+            {
+                $registeredid = $log['registered_id'];
+
+                if ($registeredid != 0)
+                    array_push($involved, $registeredid);
+            }
         }
 
         return array_unique($involved);
