@@ -173,7 +173,7 @@ class View {
     function constructView()
     {
         $construct = array();
-        $construct['__tpl__'] = 'dashboard.tpl';
+        $construct['__tpl__'] = 'default.tpl';
 
         $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
 

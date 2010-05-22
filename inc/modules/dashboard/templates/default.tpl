@@ -1,11 +1,10 @@
 <h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
 
-
 <h2><?=i18n('Personal timeline');?></h2>
 
 <table style="width: 100%;">
   <tr>
-    <td style="vertical-align: top;width: 32%;">
+    <td style="vertical-align: top;width: 22%;">
 
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
@@ -24,10 +23,11 @@
           <? if (count($own_projects) > 0): ?>
             <? foreach ($own_projects as $project): ?>
               <tr>
-                <td style="width: 65%;"><a href="project/<?=$project['dbname'];?>"><?=$project['lname'];?></a></td>
-                <td><span class="text_special"><?=$project['popularity'];?>%</span></td>
-                <td><strong><?=$project['downloads'];?></strong></td>
-                <td><a href="project/<?=$project['dbname'];?>/timeline">»</a></td>
+                <td style="width: 65%;">
+                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
+                  <a href="project/<?=$project['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
+                  <strong><?=$project['lname'];?></strong>
+                </td>
               </tr>
             <? endforeach; ?>
           <? else: ?>
@@ -57,10 +57,11 @@
           <? if (count($contrib_projects) > 0): ?>
             <? foreach ($contrib_projects as $project): ?>
               <tr>
-                <td style="width: 65%;"><a href="project/<?=$project['dbname'];?>"><?=$project['lname'];?></a></td>
-                <td><span class="text_special"><?=$project['popularity'];?>%</span></td>
-                <td><strong><?=$project['downloads'];?></strong></td>
-                <td><a href="project/<?=$project['dbname'];?>/timeline">»</a></td>
+                <td style="width: 65%;">
+                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
+                  <a href="project/<?=$project['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
+                  <strong><?=$project['lname'];?></strong>
+                </td>
               </tr>
             <? endforeach; ?>
           <? else: ?>
@@ -73,28 +74,26 @@
         </tbody>
       </table>
 
-      <hr />
-
       <h4><?=i18n('Configure this timeline');?></h4>
 
-      <div class="evidence" style="width: 100%;">
+      
         <form action="<?=getURLbyTags($this->page);?>/" method="get">
           <p>
-            <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label>
-            <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label>
-            <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label>
-            <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label>
-            <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label>
-            <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label>
-            <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label>
-            <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label>
-            <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label>
+            <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label><br />
+            <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label><br />
+            <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label><br />
+            <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label><br />
+            <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label><br />
+            <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label><br />
+            <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label><br />
+            <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label><br />
+            <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label><br />
           </p>
           <p>
             <input type="submit" value="<?=i18n('Update');?>" class="submit" />
           </p>
         </form>
-      </div>
+      
 
       <hr />
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name name="Dashboard"/>
+  <description>
+    A module allowing users to manage their projects.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="default" active="TRUE"/>
+    <view name="edit" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="2"/>
+</module>
