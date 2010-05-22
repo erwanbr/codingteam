@@ -295,6 +295,8 @@ class View {
 
             if (isset($this->form_nickname))
                 $construct['form_nickname'] = htmlspecialchars($this->form_nickname);
+            elseif (isset($this->page[4]))
+                $construct['form_nickname'] = htmlspecialchars($this->page[4]);
             else
                 $construct['form_nickname'] = '';
 

@@ -1208,6 +1208,12 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang,
                 $return .= '<div class="background_important" '.
                            'style="width: 100%;padding: 5px;display: block;'.
                            'clear: left;margin-top: 15px;">'.
+                           '<a href="users/messages/new/'.$nickname.'" '.
+                           'title="'.i18n('Send a private message').
+                           '"><img src="public/images/icons/stock/net/'.
+                           'stock_mail-send.png" alt="'.
+                           i18n('Send a private message').'" '.
+                           'style="margin-right: 5px;" /></a>'.
                            '<a href="mailto:'.
                            cryptmail(htmlspecialchars($user->getEmail())).
                            '" title="'.i18n('Send a mail to this user').

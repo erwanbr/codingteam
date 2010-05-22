@@ -62,8 +62,8 @@ class head_search {
         else
             $text = i18n('Search');
 
-        echo '<input type="text" size="15" maxlength="255" name="keyword" '.
-             'style="width: 200px;" />
+        echo '<input type="text" size="10" maxlength="255" name="keyword" '.
+             'style="width: 150px;" />
              <select name="in" style="width: 140px;">';
 
         foreach ($this->in_array as $key => $value)
