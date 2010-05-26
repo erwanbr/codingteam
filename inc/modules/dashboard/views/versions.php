@@ -15,9 +15,9 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class View {
-    private $ct_session, $ct_db, $page, $error, $langlist, $lang;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -28,19 +28,18 @@ class View {
         $this->langlist = $langlist;
         $this->lang = $lang;
 
-        if (empty($this->page[2]))
-        {
-            Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.CT_BASEURL.'projects');
-            exit(); 
-        }
+        // Security
+        if (!$this->ct_session->isLogged())
+            $this->error->displayError(i18n('Please log-in…'), 0);
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        $this->cuser = getUser($_SESSION['id'], $this->ct_db);
+
+        // Project
+        if (!isset($this->page[3]) || !mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
             exit('Error.');
 
-        // Load project informations
         $this->project = getClass('projects.projects', $this->ct_db);
-        $projects = $this->project->load($this->page[2], 'dbname');
+        $projects = $this->project->load($this->page[3], 'dbname');
         if (!$projects)
             $this->error->displayError(i18n('Project not found.'), 0);
 
@@ -48,26 +47,25 @@ class View {
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->userid = $this->project->getUserid();
-        $this->scm = $this->project->getSCM();
         $this->features = $this->project->getFeatures();
+        $this->logo = $this->project->getLogo();
+        $this->downloads = $this->project->getDownloads();
+        $this->popularity = $this->project->getPopularity();
+        $this->position = $this->project->getPopularityPosition();
+        $this->tags = htmlspecialchars($this->project->getTags());
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error, $this->features, 'admin');
+                              $this->error, $this->features, 'dashboard');
 
-        // Only project admins can see that
-        $first = is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version');
-        $second = is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project');
-
-        if (!$first || !$second)
+        // Only authorized project admins can see that
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version'))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Versions/Features - %(name)s', 
-                                                array('name' => $this->name)),
-                                'javascript' => 'public/projectadmins.js');
+        $this->metatags = array('title' => i18n('Edit a project - Dashboard'));
 
         $this->project_versions = getClass('project.versions', $this->ct_db);
     }
@@ -130,39 +128,6 @@ class View {
                         $this->project_versions->addVersion($projectid, $version, $status);
                 }
             }
-
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
-            {
-                if (isset($_POST['chk']))
-                {
-                    $has_deactivated = FALSE;
-                    $nviews = array();
-                    $views = array('screenshots', 'statistics', 'timeline',
-                                   'download', 'browse', 'bugs', 'roadmap',
-                                   'i18n', 'doc', 'news', 'forum', 'jabber');
-
-                    foreach($_POST as $key => $value)
-                        if (in_array($key, $views))
-                            $nviews[$key] = TRUE;
-
-                    foreach ($views as $view)
-                        if (!array_key_exists($view, $nviews))
-                            $has_deactivated = TRUE;
-
-                    if ($has_deactivated)
-                    {
-                        $knviews = array_keys($nviews);
-                        $features = implode('_', $knviews);
-                    }
-                    else
-                        $features = '';
-
-                    $this->project->setFeatures($features);
-
-                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/admin');
-                }
-            }
         }
 
         deleteCacheVersion('/project/'.$this->dbname);
@@ -171,9 +136,11 @@ class View {
     function constructView()
     {
         $construct = array();
-        $construct['__tpl__'] = 'admin.tpl';
+        $construct['__tpl__'] = 'versions.tpl';
 
-        $construct['_dbname'] = $this->dbname;
+        $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
+        $construct['prjname'] = $this->name;
+        $construct['dbname'] = $this->dbname;
 
         // Project administration
         $construct['form_error'] = $this->form_error;
@@ -195,25 +162,6 @@ class View {
         }
         else
             $construct['has_versions'] = FALSE;
-
-        // Features
-        $xmlfile = CT_BASEDIR.'/inc/modules/project/infos.xml';
-        $xmlmodule = simplexml_load_file($xmlfile);
-
-        $construct['views'] = array();
-        foreach ($xmlmodule->views->view as $view)
-            $construct['views'][(string)$view['name']] = (bool)$view['active'];
-
-        foreach ($construct['views'] as $key => $value)
-        {
-            if (!empty($this->features))
-            {
-                $exp = explode('_', $this->features);
-
-                if (!in_array($key, $exp))
-                    $construct['views'][$key] = FALSE;
-            }
-        }
 
         return $construct;
     }

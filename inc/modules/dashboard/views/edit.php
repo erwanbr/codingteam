@@ -32,6 +32,41 @@ class View {
         if (!$this->ct_session->isLogged())
             $this->error->displayError(i18n('Please log-in…'), 0);
 
+        $this->cuser = getUser($_SESSION['id'], $this->ct_db);
+
+        // Project
+        if (!isset($this->page[3]) || !mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
+            exit('Error.');
+
+        $this->project = getClass('projects.projects', $this->ct_db);
+        $projects = $this->project->load($this->page[3], 'dbname');
+        if (!$projects)
+            $this->error->displayError(i18n('Project not found.'), 0);
+
+        $this->id = $this->project->getId();
+        $this->name = htmlspecialchars($this->project->getName());
+        $this->dbname = htmlspecialchars($this->project->getDbname());
+        $this->userid = $this->project->getUserid();
+        $this->features = $this->project->getFeatures();
+        $this->logo = $this->project->getLogo();
+        $this->downloads = $this->project->getDownloads();
+        $this->popularity = $this->project->getPopularity();
+        $this->position = $this->project->getPopularityPosition();
+        $this->tags = htmlspecialchars($this->project->getTags());
+        $this->onedesc = htmlspecialchars($this->project->getOneline());
+
+        $this->isvalid = $this->project->getValidity();
+        $this->isprivate = $this->project->getPrivacy();
+        check_can_see_project($this->isvalid, $this->isprivate, $this->id,
+                              $this->userid, $this->ct_session, $this->ct_db,
+                              $this->error, $this->features, 'dashboard');
+
+        // Only authorized project admins can see that
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
+            $this->error->displayError(i18n('Insufficient granted powers.'), 0);
+
+        $this->config = getClass('config', $this->ct_db);
+
         // Meta tags
         $this->metatags = array('title' => i18n('Edit a project - Dashboard'));
     }
@@ -49,7 +84,36 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'edit.tpl';
 
+        $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
+        $construct['prjname'] = $this->name;
+        $construct['dbname'] = $this->dbname;
 
+        $construct['_downloads'] = $this->downloads;
+        $overall = $this->config->get('projects', 'overall-popularity');
+        if ($overall > 0)
+            $pop = number_format(($this->popularity / $overall * 100), 2);
+        else
+            $pop = 0;
+        $construct['_popcon_pop'] = $pop;
+        $construct['_popcon_pos'] = $this->position;
+
+        $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
+        if ($this->logo == '!none!')
+            $construct['logourl'] = 'public/images/icons/mimetypes/application-x-executable_big.png';
+        elseif (file_exists(CT_BASEDIR.'/'.$file))
+            $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
+        else
+            $construct['logourl'] = $this->logo;
+
+        $construct['desc'] = $this->onedesc;
+
+        $construct['_tags'] = array();
+        $tags_list = explode(' ', $this->tags);
+        for($i=0; $i<sizeof($tags_list); $i++)
+            if (!empty($tags_list[$i]))
+                array_push($construct['_tags'],
+                           array(urlencode($tags_list[$i]),
+                                 $tags_list[$i]));
 
         return $construct;
     }

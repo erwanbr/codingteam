@@ -15,9 +15,9 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class View {
-    private $ct_session, $ct_db, $page, $error, $langlist, $lang;
+    private $session, $db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -28,19 +28,18 @@ class View {
         $this->langlist = $langlist;
         $this->lang = $lang;
 
-        if (empty($this->page[2]))
-        {
-            Header ('Status: 301 Moved Permanently', false, 301);
-            Header ('Location: '.CT_BASEURL.'projects');
-            exit(); 
-        }
+        // Security
+        if (!$this->ct_session->isLogged())
+            $this->error->displayError(i18n('Please log-in…'), 0);
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        $this->cuser = getUser($_SESSION['id'], $this->ct_db);
+
+        // Project
+        if (!isset($this->page[3]) || !mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
             exit('Error.');
 
-        // Load project informations
         $this->project = getClass('projects.projects', $this->ct_db);
-        $projects = $this->project->load($this->page[2], 'dbname');
+        $projects = $this->project->load($this->page[3], 'dbname');
         if (!$projects)
             $this->error->displayError(i18n('Project not found.'), 0);
 
@@ -48,26 +47,27 @@ class View {
         $this->name = htmlspecialchars($this->project->getName());
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->userid = $this->project->getUserid();
-        $this->scm = $this->project->getSCM();
         $this->features = $this->project->getFeatures();
+        $this->logo = $this->project->getLogo();
+        $this->downloads = $this->project->getDownloads();
+        $this->popularity = $this->project->getPopularity();
+        $this->position = $this->project->getPopularityPosition();
+        $this->tags = htmlspecialchars($this->project->getTags());
+        $this->scm = $this->project->getSCM();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
                               $this->userid, $this->ct_session, $this->ct_db,
-                              $this->error, $this->features, 'accessrights');
+                              $this->error, $this->features, 'dashboard');
 
-        // Only project leaders can see that
+        // Only authorized project admins can see that
         if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Access rights - %(name)s', 
-                                                array('name' => $this->name)),
+        $this->metatags = array('title'      => i18n('Edit a project - Dashboard'),
                                 'javascript' => 'public/projectadmins.js');
-
-        $user = getUser($this->userid, $this->ct_db);
-        $this->username = htmlspecialchars($user->getNickname());
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
 
@@ -177,7 +177,7 @@ class View {
                                 $scmadmin->deleteUser($this->edit);
                         }
 
-                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/accessrights');
+                        Header('Location: '.CT_BASEURL.'dashboard/accessrights/'.$this->dbname.'');
                     }
                 }
                 elseif (isset($_POST['delete-admin']))
@@ -262,6 +262,12 @@ class View {
     function constructView()
     {
         $construct = array();
+        $construct['__tpl__'] = 'accessrights.tpl';
+
+        $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
+        $construct['prjname'] = $this->name;
+        $construct['_dbname'] = $this->dbname;
+        $construct['_username'] = htmlspecialchars($this->cuser->getNickname());
 
         $access = array(
                   'project'         => i18n('Edit/delete the project'),
@@ -282,7 +288,7 @@ class View {
 
         if ($this->edit)
         {
-            $construct['__tpl__'] = 'accessrights-edit.tpl';
+            $construct['_view'] = 'edit';
 
             $construct['nick'] = htmlspecialchars($this->edit);
 
@@ -300,10 +306,7 @@ class View {
         }
         else
         {
-            $construct['__tpl__'] = 'accessrights.tpl';
-
-            $construct['_dbname'] = $this->dbname;
-            $construct['_username'] = $this->username;
+            $construct['_view'] = 'list';
 
             $construct['_access'] = $access;
 

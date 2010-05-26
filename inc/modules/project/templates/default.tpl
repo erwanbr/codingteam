@@ -75,11 +75,7 @@
 
   <? if ($_is_projectadmin): ?>
     <li>
-      <strong><?=i18n('Project administration:');?></strong>
-      <a href="project/<?=$_dbname;?>/admin"><?=i18n('Versions/Features');?></a> -
-      <a href="project/<?=$_dbname;?>/accessrights"><?=i18n('Access rights');?></a> -
-      <a href="projects/add/<?=$_dbname;?>"><?=i18n('Edit the project');?></a> -
-      <a href="projects/delete/<?=$_dbname;?>"><?=i18n('Delete the project');?></a>
+      <a href="dashboard/edit/<?=$_dbname;?>"><strong><?=i18n('Project administration');?></strong></a>
     </li>
   <? endif; ?>
 </ul>
