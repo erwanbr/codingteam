@@ -112,6 +112,13 @@
             <td class="reportbox">
 
               <? if ($has_versions): ?>
+
+                <p><?=i18n('Versions and milestones have to be created in order to add versioned content on your project (releases, screenshots…).');?></p>
+
+                <p>&nbsp;</p>
+
+                <h2><?=i18n('Current versions');?></h2>
+
                 <table style="width: 100%;">
                   <thead>
                     <tr>
@@ -122,11 +129,13 @@
                     </tr>
                   </thead>
                   <tbody>
+                  <? $i = 0; ?>
                   <? foreach ($adm_versions as $version): ?>
+                    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                     <form action="<?=getURLbyTags($this->page);?>" method="post">
                       <tr>
-                        <td style="width: 25%;" class="current-td"><?=$version['version'];?></td>
-                        <td style="width: 25%;">
+                        <td class="<?=$cl;?>"><strong><?=$version['version'];?></strong></td>
+                        <td style="width: 160px;background-color: #<?=$colors[$version['status']];?>;" class="center">
                           <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
                           <select name="status" style="width: 150px;">
                             <? foreach ($available_status as $key => $value): ?>
@@ -134,10 +143,10 @@
                             <? endforeach; ?>
                           </select>
                         </td>
-                        <td>
+                        <td class="<?=$cl;?> center" style="width: 100px;">
                           <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
                         </td>
-                        <td>
+                        <td class="<?=$cl;?> center" style="width: 150px;">
                           <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
                           <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"
                             onclick="javascript: return confirm('<?=i18n('Do you really want to delete this version?\n'.
@@ -146,6 +155,7 @@
                         </td>
                       </tr>
                     </form>
+                    <? $i ++; ?>
                   <? endforeach; ?>
                   </tbody>
                 </table>

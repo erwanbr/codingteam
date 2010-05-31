@@ -114,7 +114,7 @@
                   <?=i18n('You project is currently %(st)s.', array('st' => '<strong>'.$_state.'</strong>'));?>
                 </p>
 
-                <p><br /></p>
+                <p>&nbsp;</p>
 
                 <h2><?=i18n('Project administrators');?></h2>
 
@@ -152,7 +152,7 @@
                   <? endforeach; ?>
                 </table>
 
-                <p><br /></p>
+                <p>&nbsp;</p>
 
                 <h2><?=i18n('Add an administrator');?></h2>
 
@@ -237,7 +237,7 @@
                   </p>
                 </form>
 
-                <p><br /></p>
+                <p>&nbsp;</p>
 
                 <h2><?=i18n('Current rights');?></h2>
 

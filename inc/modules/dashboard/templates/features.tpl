@@ -111,152 +111,194 @@
           <tr>
             <td class="reportbox">
 
+              <p><?=i18n('You can enable or disable the features you do not want to use for this project.');?></p>
 
+              <p>&nbsp;</p>
 
+              <h2><?=i18n('Features');?></h2>
 
-<form action="<?=getURLbyTags($this->page);?>" method="post">
-<input type="hidden" name="chk" value="fuckyeah" />
+              <form action="<?=getURLbyTags($this->page);?>" method="post">
+                <input type="hidden" name="chk" value="fuckyeah" />
 
-<table style="width: 100%;">
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/places/user-desktop.png" alt="default" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="default" value="1" id="chk_default" checked="checked" disabled="disabled" />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_default"><strong><?=i18n('Project');?></strong></label>
-    </td>
-  </tr>
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="screenshots" value="1" id="chk_screenshots" <?=(($views['screenshots']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom">
-      <label for="chk_screenshots"><strong><?=i18n('Screenshots');?></strong></label>
-    </td>
-  </tr>
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="statistics" value="1" id="chk_statistics" <?=(($views['statistics']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom">
-      <label for="chk_statistics"><strong><?=i18n('Statistics');?></strong></label>
-    </td>
+                <table style="width: 100%;">
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/places/user-desktop.png" alt="default" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="default" value="1" id="chk_default" checked="checked" disabled="disabled" />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_default"><strong><?=i18n('Project');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Homepage for your project.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/stock/form/stock_form-time-field.png" alt="timeline" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="timeline" value="1" id="chk_timeline" <?=(($views['timeline']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_timeline"><strong><?=i18n('Timeline');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="screenshots" value="1" id="chk_screenshots" <?=(($views['screenshots']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom">
+                      <label for="chk_screenshots"><strong><?=i18n('Screenshots');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Versioned screenshots of your project.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/actions/go-bottom.png" alt="download" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="download" value="1" id="chk_download" <?=(($views['download']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_download"><strong><?=i18n('Download');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="statistics" value="1" id="chk_statistics" <?=(($views['statistics']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom">
+                      <label for="chk_statistics"><strong><?=i18n('Statistics');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Automatically generated statistics of the activity.');?></em>
+                    </td>
+                   </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/places/folder-remote.png" alt="code" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="browse" value="1" id="chk_browse" <?=(($views['browse']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_browse"><strong><?=i18n('Code');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/stock/form/stock_form-time-field.png" alt="timeline" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="timeline" value="1" id="chk_timeline" <?=(($views['timeline']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_timeline"><strong><?=i18n('Timeline');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Gather all the recents done tasks in only one place.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/categories/preferences-system.png" alt="tracker" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="bugs" value="1" id="chk_bugs" <?=(($views['bugs']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_bugs"><strong><?=i18n('Tracker');?></strong></label>
-    </td>
-  </tr>
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="roadmap" value="1" id="chk_roadmap" <?=(($views['roadmap']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom">
-      <label for="chk_roadmap"><strong><?=i18n('Roadmap');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/actions/go-bottom.png" alt="download" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="download" value="1" id="chk_download" <?=(($views['download']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_download"><strong><?=i18n('Download');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n("Download project releases.");?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/preferences-desktop-locale.png" alt="i18n" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="i18n" value="1" id="chk_i18n" <?=(($views['i18n']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_i18n"><strong><?=i18n('Internationalization');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/places/folder-remote.png" alt="code" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="browse" value="1" id="chk_browse" <?=(($views['browse']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_browse"><strong><?=i18n('Code');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('View and explore the versioned source code.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/accessories-dictionary.png" alt="doc" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="doc" value="1" id="chk_doc" <?=(($views['doc']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_doc"><strong><?=i18n('Documentation');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/categories/preferences-system.png" alt="tracker" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="bugs" value="1" id="chk_bugs" <?=(($views['bugs']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_bugs"><strong><?=i18n('Tracker');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('View, follow and submit new reports (bugs or features requests).');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/stock/generic/stock_news.png" alt="news" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="news" value="1" id="chk_news" <?=(($views['news']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_news"><strong><?=i18n('News');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom" style="width: 20px;">&nbsp;</td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="roadmap" value="1" id="chk_roadmap" <?=(($views['roadmap']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom">
+                      <label for="chk_roadmap"><strong><?=i18n('Roadmap');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Automatically generated charts of the project progression.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/actions/mail-reply-all.png" alt="forum" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="forum" value="1" id="chk_forum" <?=(($views['forum']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_forum"><strong><?=i18n('Forum');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/preferences-desktop-locale.png" alt="i18n" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="i18n" value="1" id="chk_i18n" <?=(($views['i18n']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_i18n"><strong><?=i18n('Internationalization');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Translate the project online.');?></em>
+                    </td>
+                  </tr>
 
-  <tr style="height: 30px;">
-    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/im-jabber.png" alt="chatrooms" /></td>
-    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
-      <input type="checkbox" name="jabber" value="1" id="chk_jabber" <?=(($views['jabber']) ? 'checked="checked"' : '');?> />
-    </td>
-    <td class="border_bottom" colspan="2">
-      <label for="chk_jabber"><strong><?=i18n('Chatrooms');?></strong></label>
-    </td>
-  </tr>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/accessories-dictionary.png" alt="doc" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="doc" value="1" id="chk_doc" <?=(($views['doc']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_doc"><strong><?=i18n('Documentation');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Based on the wiki model, it provides documentation facilities.');?></em>
+                    </td>
+                  </tr>
 
-  </tr>
-</table>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/stock/generic/stock_news.png" alt="news" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="news" value="1" id="chk_news" <?=(($views['news']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_news"><strong><?=i18n('News');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('News facilities, to inform people of the project advancement.');?></em>
+                    </td>
+                  </tr>
 
-<p><input type="submit" class="submit" value="<?=i18n('Update');?>" /></p>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/actions/mail-reply-all.png" alt="forum" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="forum" value="1" id="chk_forum" <?=(($views['forum']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_forum"><strong><?=i18n('Forum');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Talk and debate with project users.');?></em>
+                    </td>
+                  </tr>
 
-</form>
+                  <tr style="height: 30px;">
+                    <td class="border_bottom" style="width: 20px;"><img src="public/images/icons/apps/im-jabber.png" alt="chatrooms" /></td>
+                    <td class="border_bottom center" style="width: 15px;vertical-align: top;">
+                      <input type="checkbox" name="jabber" value="1" id="chk_jabber" <?=(($views['jabber']) ? 'checked="checked"' : '');?> />
+                    </td>
+                    <td class="border_bottom" colspan="2">
+                      <label for="chk_jabber"><strong><?=i18n('Chatrooms');?></strong></label>
+                    </td>
+                    <td class="border_bottom">
+                      <em><?=i18n('Discuss online and instantly.');?></em>
+                    </td>
+                  </tr>
 
+                  </tr>
+                </table>
 
+                <p><input type="submit" class="submit" value="<?=i18n('Update');?>" /></p>
 
-
+              </form>
             </td>
           </tr>
         </tbody>

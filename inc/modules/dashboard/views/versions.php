@@ -155,6 +155,14 @@ class View {
                                           'stable'      => i18n('Stable'),
                                           'abandonned'  => i18n('Abandonned'));
 
+        $construct['colors'] = array('planned'     => 'AFEEEE',
+                                     'development' => 'E0FFFF',
+                                     'testing'     => 'FAEBD7',
+                                     'alpha'       => 'EEE9BF',
+                                     'beta'        => 'FFFACD',
+                                     'stable'      => 'C1FFC1',
+                                     'abandonned'  => 'EEE8AA');
+
         if ($this->project_versions->getLastVersion($this->id))
         {
             $construct['has_versions'] = TRUE;
