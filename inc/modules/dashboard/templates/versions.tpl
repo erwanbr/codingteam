@@ -151,7 +151,9 @@
                 </table>
               <? endif; ?>
 
-          <h3><?=i18n('Add a version');?></h3>
+          <p>&nbsp;</p>
+
+          <h2><?=i18n('Add a version');?></h2>
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <table style="width: 60%;">
               <tr>

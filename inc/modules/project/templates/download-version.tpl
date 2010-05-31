@@ -17,9 +17,6 @@
       <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
         <tr>
           <td class="<?=$cl;?>"><a href="<?=$downloads[$i]['url'];?>"><strong><?=$downloads[$i]['title'];?></strong></a>
-            <? if ($is_project_admin): ?>
-              &nbsp;&nbsp;-&nbsp;&nbsp;<a href="project/<?=$_dbname;?>/download/edit/<?=$downloads[$i]['id'];?>"><?=i18n('Edit');?></a>
-            <? endif; ?>
             <br />
             <em><?=$downloads[$i]['text'];?></em>
           </td>
@@ -50,57 +47,4 @@
       </tr>
     <? endforeach; ?>
   </table>
-<? endif; ?>
-
-<? if ($is_project_admin && $add_down): ?>
-  <? if (is_string($form_error)): ?>
-    <div class="box error"><?=$form_error;?></div>
-  <? endif; ?>
-
-  <? if (is_string($form_info)): ?>
-    <div class="box info"><?=$form_info;?></div>
-  <? else: ?>
-    <div class="adminbox">
-      <h3><?=i18n('Add a file to download');?></h3>
-
-      <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
-        <table style="width: 55%;">
-          <tr>
-            <td>
-              <strong><?=i18n('Download name: ');?></strong><br />
-              &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
-
-              <strong><?=i18n('Small description of the download: ');?></strong><br />
-              &nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" /><br />
-
-              <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-              &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                <? foreach ($add_down_array as $key => $value): ?>
-                  <option value="<?=$key;?>"><?=$value;?></option>
-                <? endforeach; ?>
-              </select>
-            </td>
-            <td>
-              <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
-
-              <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                <label><input type="radio" name="file" value="upload" checked="checked" />
-                  <strong>&nbsp;<?=('By upload:');?></strong></label><br />
-                <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                <label><input type="radio" name="file" value="url" />
-                  <strong>&nbsp;<?=('By URL:');?></strong></label><br />
-                <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-              </span><br />
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this file');?>" />
-            </td>
-          </tr>
-        </table>
-      </form>
-    </div>
-  <? endif; ?>
 <? endif; ?>

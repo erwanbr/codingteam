@@ -12,6 +12,7 @@
 
 
     <view name="default" active="TRUE"/>
+    <view name="downloads" active="TRUE"/>
 
     <view name="edit" active="TRUE"/>
 
