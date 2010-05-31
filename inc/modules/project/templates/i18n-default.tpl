@@ -1,9 +1,4 @@
 <h1><?=i18n('Internationalization');?></h1>
-<? if ($is_admin): ?>
-  <p>
-    <a href="project/<?=$_dbname;?>/i18n/admin"><?=i18n('Administration');?></a>
-  </p>
-<? endif; ?>
 
 <table class="legends" style="margin-bottom: 20px;">
   <tr>

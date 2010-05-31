@@ -18,6 +18,8 @@
 
     <view name="features" active="TRUE"/>
 
+    <view name="i18n" active="TRUE"/>
+
     <view name="versions" active="TRUE"/>
 
 

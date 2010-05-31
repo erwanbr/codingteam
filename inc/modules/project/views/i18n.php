@@ -97,86 +97,7 @@ class View {
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
                 is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'translate'))
             {
-                if (isset($_POST['type']) && ($_POST['type'] == 'import-pot' ||
-                    $_POST['type'] == 'import-po'))
-                {
-                    $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-                    if (!array_key_exists($lang, $this->i18n))
-                        exit('Error.');
-
-                    if ($_POST['type'] == 'import-pot')
-                    {
-                        $type = 'pot';
-
-                        if ($this->baselang && $lang != $this->baselang)
-                            $this->error->displayError(i18n('This lang is not your current base language.'), 0);
-                    }
-                    else
-                    {
-                        $type = 'po';
-
-                        if ($this->baselang && $lang == $this->baselang)
-                            $this->error->displayError(i18n('This lang is your current base language.'), 0);
-                    }
-
-                    $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/i18n/';
-                    $tmp_file = $_FILES['file_upload']['tmp_name'];
-
-                    if(!is_uploaded_file($tmp_file))
-                        $this->form_error = i18n('File not found.');
-
-                    if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
-                        exit('Error: Unidentified error occurred.');
-
-                    $filename = strtolower($_FILES['file_upload']['name']);
-
-                    if (!is_dir($content_dir))
-                        mkdir($content_dir, 0755);
-
-                    if(!move_uploaded_file($tmp_file, $content_dir.$filename))
-                        $this->form_error = i18n('Error when trying to upload file.');
-
-                    $pot = Gettext::import($content_dir.$filename);
-                    $this->project_i18n->import($this->id, $pot, $lang, $type);
-
-                    unlink($content_dir.$filename);
-                    deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
-                }
-                elseif (isset($_POST['type']) && ($_POST['type'] == 'export-po'))
-                {
-                    if (!isset($_POST['lang']))
-                        $this->error->displayError(i18n('You have to select a language to export.'), 0);
-
-                    $lang = $this->ct_db->cleanentry($_POST['lang'], TRUE);
-                    if (!array_key_exists($lang, $this->i18n))
-                        exit('Error.');
-
-                    if ($this->baselang && $lang == $this->baselang)
-                        $this->error->displayError(i18n('This lang is your current base language.'), 0);
-
-                    $phpstruct = $this->project_i18n->export($this->id, $lang);
-                    $po = Gettext::export($phpstruct, $lang, $this->name);
-                    $name = $this->dbname.'-'.$lang.'.po';
-
-                    Header('Content-Type: application/force-download');
-                    Header('Content-Type: text/plain');
-                    Header('Content-Disposition: attachment; filename="'.$name.'"');
-                    echo $po;
-                    exit();
-                }
-                elseif (isset($_POST['type']) && ($_POST['type'] == 'clear-db'))
-                {
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                        is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'translate-reset'))
-                    {
-                        // Fuck yeah.
-                        $this->project_i18n->clean($this->id);
-                        deleteCacheVersion('/project/'.$this->dbname.'/i18n', TRUE);
-                    }
-                    else
-                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
-                }
-                elseif (isset($_POST['delete-proposal']))
+                if (isset($_POST['delete-proposal']))
                 {
                     $tid = $_POST['delete-proposal'];
                     if (!is_numeric($tid))
@@ -375,32 +296,6 @@ class View {
                 $construct['global_bar_siza'] = 0;
                 $construct['global_bar_sizb'] = 400;
             }
-        }
-        elseif (isset($this->page[4]) && $this->page[4] == 'admin')
-        {
-            $construct['__tpl__'] = 'i18n-admin.tpl';
-
-            $is_admin = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $is_admin = TRUE;
-
-            if (!$is_admin)
-                $this->error->displayError(i18n('Access denied.'), 0);
-
-            $construct['langs'] = array();
-            $i18n_list = explode(' ', $this->translations);
-            foreach ($i18n_list as $lang)
-                if (!empty($lang))
-                    $construct['langs'][$lang] = $this->i18n[$lang];
-
-            $construct['exportlangs'] = array();
-            foreach ($construct['langs'] as $key => $value)
-                if ($this->baselang && $key != $this->baselang)
-                    $construct['exportlangs'][$key] = $value;
-
-            $construct['form_error'] = $this->form_error;
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'lang')
         {
@@ -706,6 +601,8 @@ class View {
             $construct['items'] = $langs;
             $construct['_langs'] = $this->i18n;
         }
+        else
+            exit('Error.');
 
         return $construct;
     }
