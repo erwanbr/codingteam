@@ -1,7 +1,4 @@
 <h1><?=i18n('News');?></h1>
-<? if (is_string($admlink)): ?>
-  <a href="project/<?=$_dbname;?>/news/add"><?=i18n('Add a new post');?></a>
-<? endif; ?>
 
 <div class="feed" style="background-image: url('public/images/feed.png');">
   <?=$feed;?></div>

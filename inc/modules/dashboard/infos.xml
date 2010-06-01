@@ -20,6 +20,8 @@
 
     <view name="i18n" active="TRUE"/>
 
+    <view name="news" active="TRUE"/>
+
     <view name="versions" active="TRUE"/>
 
 

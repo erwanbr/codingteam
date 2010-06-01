@@ -134,7 +134,7 @@
                             <form action="<?=getURLbyTags($this->page);?>" method="post">
                               <p style="padding:0;margin:0;">
                                 <input type="hidden" name="downid" value="<?=$v['id'];?>" />
-                                <input type="hidden" name="delete" value"1" />
+                                <input type="hidden" name="delete" value="1" />
                                 <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
                                   onclick="javascript: return confirm('<?=i18n('Do you really want to delete this donwload?');?>');" />
                               </p>

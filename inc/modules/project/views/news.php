@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -60,46 +60,7 @@ class View {
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_news = getClass('project.news', $this->ct_db);
 
-        if (!empty($this->page[4]) && $this->page[4] == 'add')
-        {
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $title = i18n('Add -');
-                else
-                    $this->error->displayError(i18n('You are not an admin of this project.'), 0);
-            else
-                $this->error->displayError(i18n('You have to be logged.'), 0);
-        }
-        elseif (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
-        {
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                {
-                    $arr = explode('-', $this->page[5]);
-
-                    if ($this->project_news->load(array($arr[0], $arr[1])))
-                    {
-                        if ($this->project_news->getProjectid() != $this->id)
-                            exit('Error.');
-
-                        $this->news_id = $this->project_news->getId();
-                        $this->news_link = htmlspecialchars($this->project_news->getLink());
-                        $this->news_title = htmlspecialchars($this->project_news->getTitle());
-                        $this->news_text = htmlspecialchars($this->project_news->getText());
-                        $this->allow_nl2br = $this->project_news->getAllownl2br();
-                    }
-                    else
-                        $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
-
-                    $title = i18n('Edit %(title)s - ', array('title' => $this->news_title));        
-                }
-                else
-                    $this->error->displayError(i18n('You are not an admin of this project.'), 0);
-            else
-                $this->error->displayError(i18n('You have to be logged.'), 0);
-        }
-        elseif (!empty($this->page[4]) && in_array($this->page[4], array('delete', 'show')) && !empty($this->page[5]))
+        if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
             $arr = explode('-', $this->page[5]);
 
@@ -175,130 +136,11 @@ class View {
 
     function treatForms()
     {
-        if (isset($_POST['delete-post']))
-        {
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-full'))
-                {
-                    $this->project_news->delete();
-                    deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
-                    deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
-                }
-
-            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news');
-        }
-        if (count($_POST) >= 2)
-        {
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-basic'))
-                {
-                    // Clean POST values
-                    foreach ($_POST as $key => $value)
-                        if (!is_scalar($value))
-                            exit('Error.');
-
-                    if (isset($_POST['title']) && isset($_POST['text']))
-                    {
-                        if (isset($_POST['allow_nl2br']))
-                            $this->form_allow_nl2br = TRUE;
-                        else
-                            $this->form_allow_nl2br = FALSE;
-
-                        $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
-                        $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
-
-                        if (isset($_POST['edit']))
-                        {
-                            $this->project_news->setTitle($this->form_title);
-                            $this->project_news->setText($this->form_text);
-                            $this->project_news->setAllownl2br($this->form_allow_nl2br);
-                        
-                            $lastid = $this->project_news->getId();
-                            $link = $this->news_link;
-
-                            deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
-                        }
-                        else
-                        {
-                            $search = array('@[éèêë]@i',
-                                            '@[àâä]@i',
-                                            '@[îï]@i',
-                                            '@[ûùü]@i',
-                                            '@[ôö]@i',
-                                            '@[ç]@i',
-                                            '@[ ]@i',
-                                            '@[^a-zA-Z0-9_]@'
-                                           );
-                            $replace = array('e', 'a', 'i', 'u', 'o', 'c', '_', '');
-                            $link = strtolower(preg_replace($search, $replace, mb_strtoupper($this->form_title)));
-
-                            $lastid = $this->project_news->addNews($this->id,
-                                array('link' => $link,
-                                      'title' => $this->form_title,
-                                      'text' => $this->form_text,
-                                      'allow_nl2br' => $this->form_allow_nl2br,
-                                      'authorid' => $_SESSION['id'],
-                                      'datetime' => date('Y-m-d H:i:s')));
-                        }
-
-                        deleteCacheVersion('/index');
-                        deleteCacheVersion('/project/'.$this->dbname.'/news', TRUE);
-                        deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
-
-                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/news/show/'.$lastid.'-'.$link);
-                    }
-                }
-                else
-                    $this->error->displayError(i18n('Insufficient granted powers.'), 0);
-            else
-                exit('Error.');
-        }
     }
 
     function constructView()
     {
         $construct = array();
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                if (!empty($this->page[4]) && ($this->page[4] == 'add' ||
-                    $this->page[4] == 'edit'))
-                {
-                    $construct['__tpl__'] = 'news-add.tpl';
-
-                    $construct['action'] = $this->page[4];
-                    if ($this->page[4] == 'edit')
-                        $construct['edit_id'] = $this->news_id.'-'.$this->news_link;
-
-                    if (!empty($this->form_title))
-                        $construct['title'] = htmlspecialchars($this->form_title);
-                    elseif (!empty($this->news_title))
-                        $construct['title'] = $this->news_title;
-                    else
-                        $construct['title'] = '';
-
-                    if (!empty($this->form_text))
-                        $value = htmlspecialchars($this->form_text);
-                    elseif (!empty($this->news_text))
-                        $value = $this->news_text;
-                    else
-                        $value = '';
-
-                    if (isset($this->form_allow_nl2br))
-                        $check = $this->form_allow_nl2br;
-                    elseif (isset($this->allow_nl2br))
-                        $check = $this->allow_nl2br;
-                    else
-                        $check = TRUE;
-
-                    require_once(CT_BASEDIR.'/inc/classes/textview.php');    
-                    $textview = new TextView();
-                    $construct['textview'] = $textview->loadView($value, $check);
-                }
-
 
         if (!empty($this->page[4]) && $this->page[4] == 'show' &&
             !empty($this->page[5]))
@@ -306,11 +148,6 @@ class View {
             $construct['__tpl__'] = 'news-show.tpl';
 
             $construct['_dbname'] = $this->dbname;
-            $construct['admlink'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['admlink'] = $this->dbname;
 
             require_once(CT_BASEDIR.'/inc/classes/textview.php');    
             $textview = new Textview();
@@ -324,13 +161,6 @@ class View {
                           array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
                                 'date' => i18nDate($this->news_datetime, $this->lang)));
 
-            $construct['more'] = '';
-
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['more'] = ' <a href="project/'.$this->dbname.'/news/edit/'.$this->news_id.'-'.$this->news_link.'">'.i18n('Edit this post').'</a>';
-
             $construct['link']  = 'project/'.$this->dbname.'/news/show/'.$this->news_id.'-'.$this->news_link;
             $construct['title'] = htmlspecialchars($this->news_title);
             $construct['text']  = $txt;
@@ -341,11 +171,6 @@ class View {
             $construct['__tpl__'] = 'news-list.tpl';
 
             $construct['_dbname'] = $this->dbname;
-            $construct['admlink'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['admlink'] = $this->dbname;
 
             // Feed
             $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
