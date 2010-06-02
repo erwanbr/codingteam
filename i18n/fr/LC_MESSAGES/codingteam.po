@@ -1779,7 +1779,7 @@ msgid ""
 "assumed to be highlightable with GeSHi."
 msgstr ""
 "Ce fichier contient la liste de tous les langages autorisés sur la forge."
-"<br />Merci de noter avant d'éditer cette liste que chaque langage lisé ici "
+"<br />Merci de noter avant d'éditer cette liste que chaque langage listé ici "
 "est considéré comme coloriable avec GeSHi."
 
 #: ../../inc/modules/admin/_admin/data.php:185

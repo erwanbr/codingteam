@@ -1999,9 +1999,9 @@ class CJP_StandardConnector
 
 	function ReadFromSocket($chunksize)
 	{
-		set_magic_quotes_runtime(0);
+		//set_magic_quotes_runtime(0);
 		$buffer = fread($this->active_socket, $chunksize);
-		set_magic_quotes_runtime(get_magic_quotes_gpc());
+		//set_magic_quotes_runtime(get_magic_quotes_gpc());
 
 		return $buffer;
 	}
