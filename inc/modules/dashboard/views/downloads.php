@@ -311,7 +311,7 @@ class View {
         $construct['form_info'] = $this->form_info;
 
         // Versions
-        $available_status =$construct['available_status'] =
+        $available_status = $construct['available_status'] =
                                     array('planned'     => i18n('Planned'),
                                           'development' => i18n('Development'),
                                           'testing'     => i18n('Testing'),

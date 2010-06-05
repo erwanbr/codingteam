@@ -81,89 +81,6 @@ class View {
 
     function treatForms()
     {
-        // Start error handler
-        $this->form_error = 0;
-        $this->form_info = 0;
-
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'screenshot'))
-            {
-                // Clean POST values
-                foreach ($_POST as $key => $value)
-                    if (!is_scalar($value))
-                        exit('Error.');
-
-                if (isset($_POST['delete-screenshot']))
-                {
-                    $screenshot = $this->ct_db->cleanentry($_POST['delete-screenshot'], TRUE);
-
-                    $this->project_screenshots->deleteScreenshot($this->id, $screenshot, $this->dbname);
-                    deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
-                }
-                elseif (count($_POST) >= 3)
-                {
-                    $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
-                    $this->form_version = $this->ct_db->cleanentry($_POST['version'], TRUE);
-
-                    if (empty($this->form_name))
-                        $this->form_error = i18n('You should write a name!');
-
-                    if (!$this->project_versions->versionExist($this->id, $this->form_version))
-                        exit('Error.');
-
-                    $this->form_file = $this->ct_db->cleanentry($_POST['file'], TRUE);
-                    switch ($this->form_file)
-                    {
-                    case 'url':
-                        $this->form_file_ = $this->ct_db->cleanentry($_POST['file_url'], TRUE);
-                        if (empty($this->form_file_))
-                            $this->form_error = i18n('You should choose the URL of the file.');
-                        break;
-            
-                    case 'upload':
-                        $content_dir = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/screenshots/';
-                        $tmp_file = $_FILES['file_upload']['tmp_name'];
-
-                        if(!is_uploaded_file($tmp_file))
-                            $this->form_error = i18n('File not found.');
-
-                        if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['file_upload']['name']))
-                            exit('Error: Unidentified error occurred.');
-
-                        $filename = strtolower($_FILES['file_upload']['name']);
-
-                        if (!is_dir($content_dir))
-                            mkdir($content_dir, 0755, TRUE);
-
-                        if (file_exists($content_dir.$filename))
-                            $this->form_error = i18n('This file already exists!');
-                
-                        if (!$this->form_error)
-                        {
-                            if(!move_uploaded_file($tmp_file, $content_dir.$filename))
-                                $this->form_error = i18n('Error when trying to upload file.');
-                            
-                            $this->form_file_ = $filename;
-                        }
-                        break;
-
-                    default:
-                        exit('Error.');
-                    }
-
-                    if (!$this->form_error)
-                    {
-                        $this->project_screenshots->addScreenshot($this->id,
-                                    array('name' => $this->form_name,
-                                          'version' => $this->form_version,
-                                          'file' => $this->form_file_));
-
-                        $this->form_info = i18n('Your screenshot have been added!');
-                        deleteCacheVersion('/project/'.$this->dbname.'/screenshots');
-                    }
-                }
-            }
     }
 
     function constructView()
@@ -179,12 +96,6 @@ class View {
                                   'beta'        => i18n('Beta'),
                                   'stable'      => i18n('Stable'),
                                   'abandonned'  => i18n('Abandonned'));
-
-        $construct['_is_projectadmin'] = FALSE;
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                $construct['_is_projectadmin'] = TRUE;
 
         $construct['screenshots'] = array();
 
@@ -226,23 +137,6 @@ class View {
         }
         else
             $construct['has_versions'] = FALSE;
-
-        // Administration
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-            {
-                if (count($versions) >= 1)
-                {
-                    $construct['form_error'] = $this->form_error;
-                    $construct['form_info'] = $this->form_info;
-
-                    $construct['versions'] = array();
-                    foreach ($versions as $version)
-                        array_push($construct['versions'],
-                                   array('key'   => htmlspecialchars($version['version']),
-                                         'value' => $available_status[$version['status']]));
-                }
-            }
 
         return $construct;
     }

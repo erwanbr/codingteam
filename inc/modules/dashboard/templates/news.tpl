@@ -118,10 +118,10 @@
                   <? foreach ($news as $v): ?>
                     <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                     <tr>
-                      <td class="background_minor border_bottom_dotted <?=$cl;?>" style="width: 60%;"><a href="<?=$v['link'];?>"><strong><?=$v['title'];?></strong></a></td>
-                      <td class="background_minor border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><a href="users/show/<?=$v['author'];?>"><?=$v['author'];?></a></td>
-                      <td class="background_minor border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><?=$v['date'];?></td>
-                      <td class="background_minor border_bottom_dotted <?=$cl;?>">
+                      <td class="border_bottom_dotted <?=$cl;?>" style="width: 60%;"><a href="<?=$v['link'];?>"><strong><?=$v['title'];?></strong></a></td>
+                      <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><a href="users/show/<?=$v['author'];?>"><?=$v['author'];?></a></td>
+                      <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><?=$v['date'];?></td>
+                      <td class="border_bottom_dotted <?=$cl;?>">
                         <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
                           <form action="<?=getURLbyTags($this->page);?>/" method="get">
                             <p style="padding:0;margin:0;float:left;padding-right:5px;">

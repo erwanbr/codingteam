@@ -9,23 +9,15 @@
 
   <views>
     <view name="accessrights" active="TRUE"/>
-
-
+    <view name="chatrooms" active="TRUE"/>
     <view name="default" active="TRUE"/>
     <view name="downloads" active="TRUE"/>
-
     <view name="edit" active="TRUE"/>
-
     <view name="features" active="TRUE"/>
-
     <view name="i18n" active="TRUE"/>
-
     <view name="news" active="TRUE"/>
-
+    <view name="screenshots" active="TRUE"/>
     <view name="versions" active="TRUE"/>
-
-
-
   </views>
 
   <behavior module-position="1" view-position="2"/>
