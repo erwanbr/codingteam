@@ -18,10 +18,6 @@
           </td>
           <td>
             <?=$room['desc'];?>
-
-            <? if ($_is_projectadmin): ?>
-              <a href="project/<?=$_dbname;?>/jabber/delete/<?=$room['jid'];?>"><?=i18n('(delete)');?></a>
-            <? endif; ?>
           </td>
           <td class="current-td center">
             <?=$room['nbuser'];?>
@@ -47,17 +43,3 @@
     <? endif; ?>
   </tbody>
 </table>
-
-<? if ($_is_projectadmin): ?>
-  <div style="clear: left;" class="adminbox">
-    <h3><?=i18n('Add a room');?></h3>
-
-    <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
-      <p>
-        <strong><?=i18n('Jabber ID: ');?></strong>&nbsp;
-        <input type="text" name="jid" style="width: 200px;" />@<?=$mucserver;?><br /><br />
-        <input class="submit" type="submit" value="<?=i18n('Add this room');?>" />
-      </p>
-    </form>
-  </div>
-<? endif; ?>

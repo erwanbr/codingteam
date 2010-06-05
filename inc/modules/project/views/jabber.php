@@ -80,41 +80,11 @@ class View {
 
     function treatForms()
     {
-        if ($this->ct_session->isLogged())
-            if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'chatroom'))
-            {
-                // Clean POST values
-                foreach ($_POST as $key => $value)
-                    if (!is_scalar($value))
-                        exit('Error.');
-
-                if (count($_POST) == 1)
-                {
-                    $this->form_jid = $this->ct_db->cleanentry($_POST['jid'], TRUE);
-
-                    if (empty($this->form_jid))
-                        exit('Error.');
-
-                    $this->project_jabber->addRoom($this->id, array('jid' => $this->form_jid));
-                    deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
-                    Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/jabber');
-                }
-            }
     }
 
     function constructView()
     {
         $construct = array();
-
-        if (!empty($this->page[4]) && $this->page[4] == 'delete' && !empty($this->page[5])) 
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'chatroom'))
-                {
-                    $this->project_jabber->deleteRoom($this->id, $this->page[5], $this->dbname);
-                    deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
-                }
 
         $cfg = getClass('config', $this->ct_db);
         $mucserver = $cfg->get('jabber', 'muc');
@@ -173,12 +143,6 @@ class View {
             }
             else
                 $construct['rooms'] = FALSE;
-
-            $construct['_is_projectadmin'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['_is_projectadmin'] = TRUE;
         }
 
         return $construct;
