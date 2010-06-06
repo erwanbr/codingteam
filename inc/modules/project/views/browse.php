@@ -125,6 +125,9 @@ class View {
                 $this->path = '/'.getURLbyTags($tags);
                 $this->tags = $tags;
             }
+
+            // Feed
+            $this->metatags['feed'] = 'project/'.htmlspecialchars($this->dbname).'/browse';
         }
         elseif (isset($this->page[4]) && $this->page[4] == 'download')
         {
@@ -239,7 +242,7 @@ class View {
     {
         $construct = array();
 
-        // Get the (D)VCS code browsers
+        // Get the (D)VCS code browser
         if (file_exists(CT_BASEDIR.'/public/svn/'.$this->dbname))
         {
             require_once(CT_BASEDIR.'/inc/modules/project/models/browser.svn.php');
@@ -445,6 +448,18 @@ class View {
         elseif ($this->mode == 'log')
         {
             $construct['__tpl__'] = 'browse-log.tpl';
+
+            // Feed
+            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+             array('rss' => '<a href="rss/project/'.$this->dbname.'/browse">'.
+                            i18n('RSS').'</a>',
+                   'atom' => '<a href="atom/project/'.$this->dbname.'/browse">'.
+                             i18n('Atom').'</a>'));
+
+            if ($this->path == '/')
+                $construct['root'] = TRUE;
+            else
+                $construct['root'] = FALSE;
 
             $_t = array();
             foreach ($this->tags as $key)
