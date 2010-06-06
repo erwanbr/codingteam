@@ -153,7 +153,7 @@ class View {
                 foreach ($timestamp_entries as $item)
                 {
                         array_push($feed_array['threads'],
-                          array('title' => htmlspecialchars($item['title']),
+                          array('title' => '['.$item['prj_name'].'] '.htmlspecialchars($item['title']),
                                 'pubDate' => $date[0].' '.$item['time'],
                                 'guid' => $date[0].' '.$item['time'].'//'.htmlspecialchars($item['link']),
                                 'link' => htmlspecialchars($item['link']),
@@ -244,9 +244,9 @@ class View {
 
         // Feed
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-         array('rss' => '<a href="rss/users/dashboard'.$this->tlink.'">'.
+         array('rss' => '<a href="rss/dashboard/default'.$this->tlink.'">'.
                         i18n('RSS').'</a>',
-               'atom' => '<a href="atom/users/dashboard'.$this->tlink.'">'.
+               'atom' => '<a href="atom/dashboard/default'.$this->tlink.'">'.
                          i18n('Atom').'</a>'));
 
         // Translation

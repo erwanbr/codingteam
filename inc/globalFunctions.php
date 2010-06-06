@@ -371,9 +371,9 @@ function convertDate($date, $in, $out)
         // Ouput date is RFC-822 compliant 
         if ($out == 'rfc')
         {
-            list($date, $hours) = split(' ', $date);
-            list($year, $month, $day) = split('-',$date);
-            list($hour, $min, $sec) = split(':',$hours);
+            list($date, $hours) = explode(' ', $date);
+            list($year, $month, $day) = explode('-', $date);
+            list($hour, $min, $sec) = explode(':', $hours);
             return date('r', mktime($hour, $min, $sec, $month, $day, $year));
         }
         // Output date is a Unix timestamp
