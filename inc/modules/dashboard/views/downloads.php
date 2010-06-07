@@ -367,10 +367,10 @@ class View {
         {
             $construct['_view'] = 'default';
 
+            $construct['all_versions_array'] = array();
+
             if ($this->project_downloads->countFiles($this->id) >= 1)
             {
-                $construct['all_versions_array'] = array();
-
                 $colors = array('planned'     => 'AFEEEE',
                                 'development' => 'E0FFFF',
                                 'testing'     => 'FAEBD7',

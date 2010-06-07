@@ -124,10 +124,10 @@ class View {
         $mucserver = $cfg->get('jabber', 'muc');
         $construct['mucserver'] = $mucserver;
 
+        $construct['rooms'] = array();
+
         if (count($this->project_jabber->getRooms($this->id)) > 0)
         {
-            $construct['rooms'] = array();
-
             foreach ($this->project_jabber->getRooms($this->id) as $room)
             {
                 if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
@@ -142,8 +142,6 @@ class View {
                        'is_log' => $is_log));
             }
         }
-        else
-            $construct['rooms'] = FALSE;
 
         return $construct;
     }
