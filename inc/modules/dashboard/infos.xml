@@ -9,6 +9,7 @@
 
   <views>
     <view name="accessrights" active="TRUE"/>
+    <view name="briefcase" active="TRUE"/>
     <view name="chatrooms" active="TRUE"/>
     <view name="default" active="TRUE"/>
     <view name="downloads" active="TRUE"/>

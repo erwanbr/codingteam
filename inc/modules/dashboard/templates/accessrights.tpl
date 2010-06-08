@@ -34,9 +34,17 @@
           </tr>
 
           <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
+            <td style="width: 65%;">
               <img src="public/images/dashboard/functionalities.png" alt="func" style="float: left;padding-right: 5px;" />
               <a href="dashboard/features/<?=$_dbname;?>"><strong><?=i18n('Features');?></strong>
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
+              <img src="public/images/dashboard/briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
+              <a href="dashboard/briefcase/<?=$_dbname;?>"><strong><?=i18n('Briefcase');?></strong>
               </a>
             </td>
           </tr>
