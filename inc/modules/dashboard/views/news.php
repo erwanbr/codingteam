@@ -62,7 +62,8 @@ class View {
 
         // Only authorized project admins can see that
         if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-basic') &&
-            !is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-full'))
+            !is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'news-full') &&
+            !is_level($_SESSION['id'], 'administrator', $this->ct_db))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
         // Meta tags

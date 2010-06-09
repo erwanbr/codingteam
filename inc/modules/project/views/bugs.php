@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -1077,58 +1077,49 @@ class View {
 
             $construct['_dbname'] = $this->dbname;
 
-            if (count($versions) >= 1)
+            $textview = getClass('textview');
+
+            $construct['form_error'] = $this->form_error;
+
+            if (isset($this->form_name))
+                $construct['form_name'] = $this->form_name;
+            else
+                $construct['form_name'] = '';
+
+            $construct['versions'] = $versions;
+            $construct['available_status'] = $available_status;
+            $construct['sel_version'] = FALSE;
+
+            if (isset($this->page[5]))
             {
-                $textview = getClass('textview');
+                $arg = $this->page[5];
+                $earg = explode(':', $this->page[5]);
 
-                $construct['form_error'] = $this->form_error;
-
-                if (isset($this->form_name))
-                    $construct['form_name'] = $this->form_name;
-                else
-                    $construct['form_name'] = '';
-
-                $construct['versions'] = $versions;
-                $construct['available_status'] = $available_status;
-                $construct['sel_version'] = FALSE;
-
-                if (isset($this->page[5]))
-                {
-                    $arg = $this->page[5];
-                    $earg = explode(':', $this->page[5]);
-
-                    if (count($earg) == 2 && $earg[0] == 'version')
-                        if ($this->project_versions->versionExist($this->id,
-                                                                  $earg[1]))
-                            $construct['sel_version'] = $earg[1];
-                }
-
-                $construct['type'] = $this->type;
-
-                if (!empty($this->form_text))
-                    $construct['txt'] = $textview->loadView($this->form_text,
-                                                            TRUE, TRUE);
-                else
-                    $construct['txt'] = $textview->loadView('', TRUE, TRUE);
-
-                if ($this->ct_session->isLogged())
-                    $construct['is_logged'] = TRUE;
-                else
-                {
-                    $construct['is_logged'] = FALSE;
-                    $construct['captcha'] = generateCaptcha();
-
-                    if (!empty($this->form_nickname))
-                        $construct['form_nick'] = htmlspecialchars($this->form_nickname);
-                    else
-                        $construct['form_nick'] = '';
-                }
+                if (count($earg) == 2 && $earg[0] == 'version')
+                    if ($this->project_versions->versionExist($this->id,
+                                                              $earg[1]))
+                        $construct['sel_version'] = $earg[1];
             }
+
+            $construct['type'] = $this->type;
+
+            if (!empty($this->form_text))
+                $construct['txt'] = $textview->loadView($this->form_text,
+                                                        TRUE, TRUE);
+            else
+                $construct['txt'] = $textview->loadView('', TRUE, TRUE);
+
+            if ($this->ct_session->isLogged())
+                $construct['is_logged'] = TRUE;
             else
             {
-                $mess = i18n('This project has no version. You could not '.
-                             'report a bug on it!');
-                $this->error->displayError($mess, 0);
+                $construct['is_logged'] = FALSE;
+                $construct['captcha'] = generateCaptcha();
+
+                if (!empty($this->form_nickname))
+                    $construct['form_nick'] = htmlspecialchars($this->form_nickname);
+                else
+                    $construct['form_nick'] = '';
             }
         }
         elseif (empty($this->page[4]))

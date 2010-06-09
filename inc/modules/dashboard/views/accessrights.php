@@ -62,7 +62,8 @@ class View {
                               $this->error, $this->features, 'dashboard');
 
         // Only authorized project admins can see that
-        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project') &&
+            !is_level($_SESSION['id'], 'administrator', $this->ct_db))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
         // Meta tags
@@ -267,7 +268,9 @@ class View {
         $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
         $construct['prjname'] = $this->name;
         $construct['_dbname'] = $this->dbname;
-        $construct['_username'] = htmlspecialchars($this->cuser->getNickname());
+
+        $initiator = getUser($this->userid, $this->ct_db);
+        $construct['_username'] = htmlspecialchars($initiator->getNickname());
 
         $access = array(
                   'project'         => i18n('Edit/delete the project'),

@@ -12,17 +12,17 @@
           </td>
           <td style="vertical-align: top;" class="border_all_light">
             <strong><?=i18n('By type:');?></strong><br />
-            <label><input type="checkbox" name="onlybug" value="1" <?=((isset($filter['onlybug'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show bugs');?></label>
-            <label><input type="checkbox" name="onlyfeaturerequest" value="1" <?=((isset($filter['onlyfeaturerequest'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show feature requests');?></label>
+            <label><input type="checkbox" name="onlybug" value="1" <?=((isset($filter['onlybug'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Bugs');?></label>
+            <label><input type="checkbox" name="onlyfeaturerequest" value="1" <?=((isset($filter['onlyfeaturerequest'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Feature requests');?></label>
           </td>
         </tr>
         <tr>
           <td style="vertical-align: top;" class="border_all_light">
             <strong><?=i18n('By status:');?></strong><br />
-            <label><input type="checkbox" name="active" value="1" <?=((isset($filter['active'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show active bugs');?></label>
-            <label><input type="checkbox" name="closed" value="1" <?=((isset($filter['closed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show closed bugs');?></label>
-            <label><input type="checkbox" name="waiting" value="1" <?=((isset($filter['waiting'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show waiting bugs');?></label>
-            <label><input type="checkbox" name="unconfirmed" value="1" <?=((isset($filter['unconfirmed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show unconfirmed bugs');?></label>
+            <label><input type="checkbox" name="active" value="1" <?=((isset($filter['active'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Active bugs');?></label>
+            <label><input type="checkbox" name="closed" value="1" <?=((isset($filter['closed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Closed bugs');?></label>
+            <label><input type="checkbox" name="waiting" value="1" <?=((isset($filter['waiting'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Waiting bugs');?></label>
+            <label><input type="checkbox" name="unconfirmed" value="1" <?=((isset($filter['unconfirmed'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Unconfirmed bugs');?></label>
           </td>
           <td style="vertical-align: top;" class="border_all_light">
             <strong><?=i18n('By assigning:');?></strong><br />
@@ -62,7 +62,8 @@
               <strong><?=i18n('Version:');?></strong><br />
               <label><input type="checkbox" name="withversion" value="1" <?=((isset($filter['withversion'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show only version:');?></label>
               <select name="version">
-                <option <?=((isset($filter['version']) && '' == $filter['version']) ? 'selected="selected"' : '');?> value="">&nbsp;<?=_('No version')?></option>
+                <option <?=((isset($filter['version']) && '' == $filter['version']) ? 'selected="selected"' : '');?> value=""><?=_('No version')?></option>
+                <option disabled="disabled" class="center">–</option>
                 <? foreach ($versions as $version): ?>
                   <option <?=((isset($filter['version']) && $version['version'] == $filter['version']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
                 <? endforeach; ?>
@@ -72,7 +73,8 @@
               <strong><?=i18n('Milestone:');?></strong><br />
               <label><input type="checkbox" name="withmilestone" value="1" <?=((isset($filter['withmilestone'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Show only milestone:');?></label>
               <select name="milestone">
-                <option <?=((isset($filter['milestone']) && '' == $filter['milestone']) ? 'selected="selected"' : '');?> value="">&nbsp;<?=_('No milestone')?></option>
+                <option <?=((isset($filter['milestone']) && '' == $filter['milestone']) ? 'selected="selected"' : '');?> value=""><?=_('No milestone')?></option>
+                <option disabled="disabled" class="center">–</option>
                 <? foreach ($versions as $version) : ?>
                   <option <?=((isset($filter['milestone']) && $version['version'] == $filter['milestone']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
                 <? endforeach; ?>
