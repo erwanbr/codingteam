@@ -315,6 +315,7 @@ class View {
         }
 
         $construct['omnij'] = $this->config->get('jabber', 'omnipresence-jid');
+        $construct['allow_xmpp_notifs'] = $this->config->get('jabber', 'allow-notifications');
 
         // Account
         if (!empty($this->form_nickname))

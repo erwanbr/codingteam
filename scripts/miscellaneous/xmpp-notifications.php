@@ -50,6 +50,12 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $ct_db = new Database($db_type, $db_hostname, $db_database,
                           $db_username, $db_password);
 
+    $cfg = getClass('config', $ct_db);
+    $notifs_allowed = $cfg->get('jabber', 'allow-notifications');
+    if (!$notifs_allowed)
+        exit('XMPP NOTIFICATIONS DISABLED');
+
     $notifs = getClass('notifications', $ct_db);
     $notifs->periodic_send();
 }
+?>

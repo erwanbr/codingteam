@@ -279,7 +279,7 @@ jabber.allow-notifications to TRUE in the configuration keys editor.
 
 You also have to add a cron rule:
 
-  0,15 * * * * /path/to/codingteam/scripts/miscellaneous/xmpp-notifications.php
+  0,5 * * * * /path/to/codingteam/scripts/miscellaneous/xmpp-notifications.php
 
 2) Apache HTTP reload for SCM.
 

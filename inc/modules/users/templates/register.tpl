@@ -94,7 +94,9 @@
     <br /><br /><strong><?=i18n('Notifications:');?></strong><br />
     <select style="width:255px;" name="notifs" class="required-input">
       <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
-      <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+      <? if ($allow_xmpp_notifs): ?>
+        <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+      <? endif; ?>
       <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
     </select>
   </p>
