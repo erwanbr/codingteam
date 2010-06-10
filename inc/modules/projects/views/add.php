@@ -346,6 +346,22 @@ class View {
                         $this->form_info = i18n('Your project have been added '.
                                                 'to the queue and have to be validated!');
                         $project_validity = FALSE;
+
+                        // Global administrators notification
+                        $notif = getClass('notifications', $this->ct_db);
+                        $usercl = getClass('users.user', $this->ct_db);
+                        $admins = $usercl->getAdministrators();
+
+                        $subject = array('A new project has been added', array());
+                        $message = array('A new project has been added and is waiting for its validation. '.
+                                         'Click here: '.CT_BASEURL.'admin/projects/validate', array());
+
+                        foreach ($admins as $admin)
+                        {
+                            $admin_id = $admin['id'];
+                            $admin_us = getUser($admin_id, $this->ct_db);
+                            $notif->send($admin_id, $subject, $message);
+                        }
                     }
                     else
                     {

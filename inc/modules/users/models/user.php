@@ -40,7 +40,7 @@ class User {
      * Get users list
      *
      * @return
-     *
+     *   An array.
      */
     function getUsersList($where, $limit)
     {
@@ -61,6 +61,21 @@ class User {
     function getUsersNumber()
     {
         return count($this->ct_db->select('users', FALSE));
+    }
+
+
+    /**
+     * Get administrators
+     *
+     * Get the list of all the forge global administrators.
+     *
+     * @return
+     *   An array with user ids.
+     */
+    function getAdministrators()
+    {
+        return $this->ct_db->select('users',
+                                    array('level' => 'administrator'), 'id');
     }
 
 
