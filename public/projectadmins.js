@@ -19,6 +19,9 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = false;
         document.getElementById('adm_chk_chatroom').checked = true;
         document.getElementById('adm_chk_screenshot').checked = true;
+        document.getElementById('adm_chk_accessright').checked = true;
+        document.getElementById('adm_chk_feature').checked = true;
+        document.getElementById('adm_chk_briefcase').checked = true;
     }
     else if (role == 'graphicdesigner')
     {
@@ -36,6 +39,9 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = false;
         document.getElementById('adm_chk_chatroom').checked = false;
         document.getElementById('adm_chk_screenshot').checked = true;    
+        document.getElementById('adm_chk_accessright').checked = false;
+        document.getElementById('adm_chk_feature').checked = false;
+        document.getElementById('adm_chk_briefcase').checked = true;
     }
     else if (role == 'developer')
     {
@@ -53,6 +59,9 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = false;
         document.getElementById('adm_chk_chatroom').checked = false;
         document.getElementById('adm_chk_screenshot').checked = true;  
+        document.getElementById('adm_chk_accessright').checked = false;
+        document.getElementById('adm_chk_feature').checked = false;
+        document.getElementById('adm_chk_briefcase').checked = true;
     }
     else if (role == 'translater')
     {
@@ -70,6 +79,9 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = false;
         document.getElementById('adm_chk_chatroom').checked = false;
         document.getElementById('adm_chk_screenshot').checked = false;    
+        document.getElementById('adm_chk_accessright').checked = false;
+        document.getElementById('adm_chk_feature').checked = false;
+        document.getElementById('adm_chk_briefcase').checked = true;
     }
     else if (role == 'packager')
     {
@@ -87,6 +99,9 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = false;
         document.getElementById('adm_chk_chatroom').checked = false;
         document.getElementById('adm_chk_screenshot').checked = false;    
+        document.getElementById('adm_chk_accessright').checked = false;
+        document.getElementById('adm_chk_feature').checked = false;
+        document.getElementById('adm_chk_briefcase').checked = true;
     }
     else if (role == 'contributer')
     {
@@ -104,5 +119,31 @@ function change_role_powers()
         document.getElementById('adm_chk_forum_b').checked = true;
         document.getElementById('adm_chk_chatroom').checked = true;
         document.getElementById('adm_chk_screenshot').checked = true;    
+        document.getElementById('adm_chk_accessright').checked = false;
+        document.getElementById('adm_chk_feature').checked = false;
+        document.getElementById('adm_chk_briefcase').checked = true;
+    }
+    else if (role == 'cur')
+    {
+        if(typeof(powers) != 'undefined')
+        {
+            document.getElementById('adm_chk_project').checked = powers['project'];
+            document.getElementById('adm_chk_commit').checked = powers['commit'];
+            document.getElementById('adm_chk_version').checked = powers['version'];
+            document.getElementById('adm_chk_download').checked = powers['download'];
+            document.getElementById('adm_chk_bug_f').checked = powers['bug_f'];
+            document.getElementById('adm_chk_bug_b').checked = powers['bug_b'];
+            document.getElementById('adm_chk_translate').checked = powers['translate'];
+            document.getElementById('adm_chk_translatereset').checked = powers['translate-reset'];
+            document.getElementById('adm_chk_news_f').checked = powers['news_f'];
+            document.getElementById('adm_chk_news_b').checked = powers['news_b'];
+            document.getElementById('adm_chk_forum_f').checked = powers['forum_f'];
+            document.getElementById('adm_chk_forum_b').checked = powers['forum_b'];
+            document.getElementById('adm_chk_chatroom').checked = powers['chatroom'];
+            document.getElementById('adm_chk_screenshot').checked = powers['screenshot'];    
+            document.getElementById('adm_chk_accessright').checked = powers['accessright'];
+            document.getElementById('adm_chk_feature').checked = powers['feature'];
+            document.getElementById('adm_chk_briefcase').checked = powers['briefcase'];
+        }
     }
 }

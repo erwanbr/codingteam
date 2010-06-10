@@ -61,7 +61,7 @@ class View {
                               $this->error, $this->features, 'dashboard');
 
         // Only authorized project admins can see that
-        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project') &&
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'feature') &&
             !is_level($_SESSION['id'], 'administrator', $this->ct_db))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
@@ -83,7 +83,7 @@ class View {
         if ($this->ct_session->isLogged())
         {
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project'))
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'feature'))
             {
                 if (isset($_POST['chk']))
                 {

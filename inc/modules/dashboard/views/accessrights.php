@@ -62,7 +62,7 @@ class View {
                               $this->error, $this->features, 'dashboard');
 
         // Only authorized project admins can see that
-        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'project') &&
+        if (!is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'accessright') &&
             !is_level($_SESSION['id'], 'administrator', $this->ct_db))
             $this->error->displayError(i18n('Insufficient granted powers.'), 0);
 
@@ -97,6 +97,7 @@ class View {
                     $exists = TRUE;                    
 
                     $this->adminid = $admin['userid'];
+                    $this->adminrole = $admin['role'];
 
                     $this->powers = explode('_', $admin['powers']);
                     if (!(count($this->powers) > 0 && $this->powers[0] != ''))
@@ -129,18 +130,27 @@ class View {
 
         if ($this->ct_session->isLogged())
             if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'version'))
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'accessright'))
             {
                 if (isset($_POST['edit-admin']) && $this->edit)
                 {
-                    $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
+                    $roles = array('projectleader', 'graphicdesigner', 'developer',
+                                   'translater', 'packager', 'contributer');
 
-                    if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
+                    $role_alp = $this->ct_db->cleanentry($_POST['role'], TRUE);
+                    $role_bis = $this->ct_db->cleanentry($_POST['role_bis'], TRUE);
+
+                    if (in_array($role_alp, $roles))
+                        $role = $role_alp;
+                    elseif (!in_array($role_alp, $roles) && in_array($role_bis, $roles))
+                        $role = $role_bis;
+                    else
                         exit('Error.');
 
                     $available_powers = array('project', 'commit', 'version',
                     'download', 'bug', 'translate', 'translate-reset', 'news',
-                    'forum', 'chatroom', 'screenshot');
+                    'forum', 'chatroom', 'screenshot', 'accessright', 'feature',
+                    'briefcase');
                     $granted_powers = array();
 
                     foreach ($available_powers as $power)
@@ -207,7 +217,9 @@ class View {
                     $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
                     $role = $this->ct_db->cleanentry($_POST['role'], TRUE);
 
-                    if (!in_array($role, array('projectleader', 'graphicdesigner', 'developer', 'translater', 'packager', 'contributer')))
+                    if (!in_array($role, array('projectleader', 'graphicdesigner',
+                                               'developer', 'translater', 'packager',
+                                               'contributer')))
                         exit('Error.');
 
                     $newadmin = getUser($usernick, $this->ct_db, 'nickname');
@@ -222,7 +234,8 @@ class View {
 
                     $available_powers = array('project', 'commit', 'version',
                     'download', 'bug', 'translate', 'translate-reset', 'news',
-                    'forum', 'chatroom', 'screenshot');
+                    'forum', 'chatroom', 'screenshot', 'accessright', 'feature',
+                    'briefcase');
                     $granted_powers = array();
 
                     foreach ($available_powers as $power)
@@ -272,6 +285,11 @@ class View {
         $initiator = getUser($this->userid, $this->ct_db);
         $construct['_username'] = htmlspecialchars($initiator->getNickname());
 
+        $available_powers = array('project', 'commit', 'version', 'download',
+                                  'bug_f', 'bug_b', 'translate', 'translate-reset', 'news_f', 'news_b',
+                                  'forum_f', 'forum_b', 'chatroom', 'screenshot', 'accessright',
+                                  'feature', 'briefcase');
+
         $access = array(
                   'project'         => i18n('Edit/delete the project'),
                   'commit'          => i18n('Code commits'),
@@ -286,7 +304,10 @@ class View {
                   'forum-full'      => i18n('Edit/close/delete a topic'),
                   'forum-basic'     => i18n('Edit a topic'),
                   'chatroom'        => i18n('Add/delete a chatroom'),
-                  'screenshot'      => i18n('Add/delete a screenshot')
+                  'screenshot'      => i18n('Add/delete a screenshot'),
+                  'accessright'     => i18n('Add/edit/delete access rights'),
+                  'feature'         => i18n('Enable/disable features'),
+                  'briefcase'       => i18n('Add/delete a file (briefcase)'),
         );
 
         if ($this->edit)
@@ -306,6 +327,27 @@ class View {
 
             $construct['_access'] = $access;
             $construct['_powers'] = $this->powers;
+
+            $txt = '{';
+            $arr = array();
+            foreach ($available_powers as $power)
+            {
+                if (in_array($power, $this->powers))
+                {
+                    $txt .= "'".$power."': true, ";
+                    $arr[$power] = TRUE;
+                }
+                else
+                {
+                    $txt .= "'".$power."': false, ";
+                    $arr[$power] = FALSE;
+                }
+            }
+            $txt .= '}';
+
+            $construct['_js_powers'] = $txt;
+            $construct['_frm_powers'] = $arr;
+            $construct['_role_bis'] = $this->adminrole;
         }
         else
         {
