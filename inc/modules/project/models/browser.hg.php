@@ -73,10 +73,10 @@ class Hgbrowser extends CodeBrowser {
         if (is_array($this->manifest))
             return $this->manifest;
 
-        if ($rev)
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' manifest -r '.$rev);
-        else
+        if (!is_numeric($rev))
             $out = self::cmdlaunch('hg --cwd '.$this->hg.' manifest -r tip');
+        else
+            $out = self::cmdlaunch('hg --cwd '.$this->hg.' manifest -r '.$rev);
 
         $exp = explode("\n", $out, -1);
         $content = array('/' => array());
@@ -155,18 +155,14 @@ class Hgbrowser extends CodeBrowser {
         else
             $kind = 'dir';
 
-        if ($path != '/' && !$rev)
-        {
-            $path = mb_substr($path, 1);
+        $path = mb_substr($path, 1);
+        if (!is_numeric($rev))
             $rev = (int)self::cmdlaunch('hg --cwd '.$this->hg.' log -q '.$path.
                                         ' | head -n 1 | cut -f1 -d\':\'');
-        }
-        else
-            $path = mb_substr($path, 1);
 
         $template = '--template \'{rev}\n{author}\n{date|isodate}\n{desc}\'';
 
-        if ($rev)
+        if (is_numeric($rev))
             $out = self::cmdlaunch('hg --cwd '.$this->hg.' log -r '.$rev.' '.
                                                           $path.' '.$template);
         else
@@ -215,7 +211,7 @@ class Hgbrowser extends CodeBrowser {
         $template = '--template \'{rev}\n{author}\n{date|isodate}\n{desc}'.
                     '\n.\n\'';
 
-        if ($rev)
+        if (is_numeric($rev))
             $out = self::cmdlaunch('hg --cwd '.$this->hg.' log -r '.$rev.' '.
                                                           $path.' '.$template);
         else
@@ -294,6 +290,9 @@ class Hgbrowser extends CodeBrowser {
                 $item = $key;
             }
 
+            if ($path == '/')
+                $path = '';
+
             $infos = self::getInfos($path.'/'.$item, $rev);
 
             $revision = $infos['revision'];
@@ -369,7 +368,7 @@ class Hgbrowser extends CodeBrowser {
 
         $path = mb_substr($path, 1);
 
-        if ($rev)
+        if (is_numeric($rev))
             $cmd = 'hg --cwd '.$this->hg.' cat -r '.$rev.' '.$path;
         else
             $cmd = 'hg --cwd '.$this->hg.' cat -r tip '.$path;

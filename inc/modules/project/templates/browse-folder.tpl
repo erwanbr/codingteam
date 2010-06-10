@@ -34,7 +34,7 @@
     <tr class="background_table_second">
       <td style="width: 23%;"><?=i18n('Author:');?></td>
       <td>
-        <? if ($rev > 0): ?>
+        <? if (isset($l_author)): ?>
           <a href="users/show/<?=$l_author;?>"><?=$l_author;?></a>
         <? else: ?>
           -
@@ -44,7 +44,7 @@
     <tr class="background_table_first">
       <td style="width: 23%;"><?=i18n('Log message:');?></td>
       <td>
-        <? if ($rev > 0): ?>
+        <? if (isset($l_msg)): ?>
           <?=$l_msg;?>
         <? else: ?>
           -
