@@ -294,7 +294,7 @@ class Hgbrowser extends CodeBrowser {
                 $item = $key;
             }
 
-            $infos = self::getInfos($path.$item, $rev);
+            $infos = self::getInfos($path.'/'.$item, $rev);
 
             $revision = $infos['revision'];
             $name = $item;
