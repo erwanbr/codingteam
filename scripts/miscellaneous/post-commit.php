@@ -25,7 +25,7 @@ if (!empty($argv[1]) && !empty($argv[2]))
     $rev = $argv[2];
     $prev_rev = $rev - 1;
 }
-elseif (!empty($_ENV['HG_NODE']) && !empty($argv[1]))
+elseif (!empty($argv[1]) && mb_ereg("^[0-9a-z_-]+$", $argv[1]))
 {
     define('SCM', 'hg');
 

@@ -14,8 +14,8 @@
   <caption><?=i18n('Available translations');?></caption>
   <thead>
     <tr>
-      <th style="width: 30%;"><?=i18n('Language');?></th>
-      <th style="width: 50%;"><?=i18n('Status');?></th>
+      <th style="width: 25%;"><?=i18n('Language');?></th>
+      <th style="width: 55%;"><?=i18n('Status');?></th>
       <th style="width: 20%;"><?=i18n('Contributors');?></th>
     </tr>
   </thead>

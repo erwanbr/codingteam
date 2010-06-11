@@ -26,20 +26,23 @@ class Admins {
     {
         $powers = array('project', 'commit', 'version', 'download', 'bug-full',
         'bug-basic', 'translate', 'translate-reset', 'news-full', 'news-basic',
-        'forum-full', 'forum-basic', 'chatroom', 'screenshot');
+        'forum-full', 'forum-basic', 'chatroom', 'screenshot', 'accessright',
+        'feature', 'briefcase');
 
         $bpowers = array(
             'projectleader'   => array('project', 'commit', 'version',
                                        'download', 'bug-full', 'translate',
                                        'translate-reset', 'news-full',
-                                       'forum-full', 'chatroom', 'screenshot'),
-            'graphicdesigner' => array('screenshot'),
+                                       'forum-full', 'chatroom', 'screenshot',
+                                       'accessright', 'feature', 'briefcase'),
+            'graphicdesigner' => array('screenshot', 'briefcase'),
             'developer'       => array('commit', 'version', 'download',
-                                       'bug-basic', 'screenshot'),
-            'translater'      => array('translate'),
-            'packager'        => array('download'),
+                                       'bug-basic', 'screenshot', 'briefcase'),
+            'translater'      => array('translate', 'briefcase'),
+            'packager'        => array('download', 'briefcase'),
             'contributer'     => array('commit', 'bug-basic', 'news-basic',
-                                       'forum-basic', 'chatroom', 'screenshot')
+                                       'forum-basic', 'chatroom', 'screenshot',
+                                       'briefcase')
         );
 
         return array($powers, $bpowers);

@@ -355,8 +355,10 @@ a.pheader:hover {
   list-style-type: none;
   position: absolute;
   width: 160px;
-  border: 1px #363636 solid;
-  background-color: #696969;
+  border-top: 1px #363636 solid;
+  border-right: 1px #363636 solid;
+  padding-right: 2px;
+  padding-top: 2px;
 }
 
 #rootmenu li {
@@ -365,44 +367,49 @@ a.pheader:hover {
   float: left;
   margin-right: 5px;
   margin-bottom: 2px;
-  background-color: #9C9C9C;
+  background-color: #f4f4f4;
 }
 
 #rootmenu li a {
   display: block;
   height: 1%;
-  color: #fff;
+  color: #000;
   padding: 5px;
   text-decoration: none;
 }
 
 #rootmenu li a:hover {
-  font-weight: bold;
-  background-color: #8B0000;
+  background-color: #f0f0f0;
 }
 
 #rootmenu li:hover > .submenu, #rootmenu li:hover > .subsubmenu {
   display: block;
 }
 
-#rootmenu .current {
-  color: #fff;
-  background-color: #1C1C1C;
+#rootmenu .current, #rootmenu .current a:hover {
+  color: #000;
+  background-color: #E8E8E8;
   background-repeat: no-repeat;
   background-position: center left;
 }
 
+#rootmenu .current > a {
+  font-weight: bold;
+}
+
+#rootmenu li img[alt="dropdown"] {
+  float: right;
+}
+
 #rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
   display: block;
-  color: #fff;
   text-decoration: none;
   font-size: 1.1em;
   -moz-opacity: .95;
 }
 
 #rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {
-  font-weight: bold;
-  background-color: #8B0000;
+  background-color: #f0f0f0;
 }
 
 #rootmenu .submenu, #rootmenu .subsubmenu {
@@ -413,7 +420,7 @@ a.pheader:hover {
   display: none;
   list-style-type: none;
   border: 1px #363636 solid;
-  background-color: #696969;
+  background-color: #f4f4f4;
 }
 
 #rootmenu .subsubmenu {
@@ -428,9 +435,8 @@ a.pheader:hover {
   font-size: 0.85em;
   float: none;
   width: 150px;
-  background-color: #9C9C9C;
+  background-color: #f4f4f4;
 }
-
 
 #rootmenu + #content {
   margin-left: 170px;
