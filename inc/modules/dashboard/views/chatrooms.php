@@ -105,7 +105,7 @@ class View {
 
                         $this->project_jabber->addRoom($this->id, array('jid' => $this->form_jid));
                         deleteCacheVersion('/project/'.$this->dbname.'/jabber', TRUE);
-                        Header('Location: '.CT_BASEURL.'dashboard/jabber/'.$this->dbname);
+                        Header('Location: '.CT_BASEURL.'dashboard/chatrooms/'.$this->dbname);
                     }
                 }
             }
