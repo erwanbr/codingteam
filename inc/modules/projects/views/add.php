@@ -101,7 +101,7 @@ class View {
 
         $this->config = getClass('config', $this->ct_db);
 
-        if (!$this->config->get('projects', 'allow-adding'))
+        if (!$this->config->get('projects', 'allow-adding') && $this->action == 'add')
             $this->error->displayError(i18n('Adding project has been '.
                                             'temporarily disabled.'), 0);
 
