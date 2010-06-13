@@ -117,7 +117,7 @@ class View {
             {
                 $version = htmlspecialchars($_version['version']);
             
-                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/all?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h2>';
+                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h2>';
 
                 $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
 
@@ -134,10 +134,10 @@ class View {
                 $construct['widget'] .= '
                 <div style="float: left;">
                   <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 7 ).'px;">
-                    <a href="project/'.$this->dbname.'/bugs/all?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
+                    <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
 
                   <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 7 ).'px;">
-                    <a href="project/'.$this->dbname.'/bugs/all?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
+                    <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
                 <div style="margin-top: 17px;">

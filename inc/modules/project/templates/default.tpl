@@ -83,7 +83,7 @@
 <div class="center">
   <? if ($laststable): ?>
     <?=i18n('Latest stable version: %(version)s', array('version' =>
-    '<a href="project/'.$_dbname.'/bugs/all?nbbugs=30&withversion=1&version='.$laststable[0]['version'].'"><strong>'.$laststable[0]['version'].'</strong></a>'));?>
+    '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&withversion=1&version='.$laststable[0]['version'].'"><strong>'.$laststable[0]['version'].'</strong></a>'));?>
   <? endif; ?>
 
   <? if ($laststable && $lastdev): ?>
@@ -94,7 +94,7 @@
 
   <? if ($lastdev): ?>
     <?=i18n('Latest development version: %(version)s', array('version' =>
-    '<a href="project/'.$_dbname.'/bugs/all?nbbugs=30&withversion=1&version='.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>'));?>
+    '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&withversion=1&version='.$lastdev[0]['version'].'"><strong>'.$lastdev[0]['version'].'</strong></a>'));?>
   <? endif; ?>
 </div>
 
