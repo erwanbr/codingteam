@@ -59,8 +59,16 @@ class Notifications {
 
         if (in_array($type, array('xmpp', 'mail')))
         {
+            // Get the locale for this language
+            $locale = getClass('locale');
+            $countries = $locale->getCountries($user->getLang());
+
+            foreach ($countries as $country)
+                if ($lcall = $locale->isSupported($user->getLang().'_'.$country))
+                    $visitor_locale = $lcall;
+
             // Change locale settings
-            setlocale(LC_ALL, $user->getLang().'.UTF-8');
+            setlocale(LC_ALL, $visitor_locale);
 
             $subject = i18n($_subject[0], $_subject[1]);
             $text = i18n($_text[0], $_text[1]);

@@ -354,7 +354,7 @@ class View {
 
                         $subject = array('A new project has been added', array());
                         $message = array('A new project has been added and is waiting for its validation. '.
-                                         'Click here: '.CT_BASEURL.'admin/projects/validate', array());
+                                         'Click here: %(link)s', array('link' => CT_BASEURL.'admin/projects/validate'));
 
                         foreach ($admins as $admin)
                         {

@@ -349,10 +349,9 @@ class View {
 
                     $subject = array('[Bug #%(id)d] An attachement has been added', array('id' => $this->bugid));
                     $message = array('An attachement has been added on the '.
-                                     'bug report: %(title)s. Click here: '.
-                                     CT_BASEURL.'project/'.$this->dbname.'/'.
-                                     'bugs/show/'.$this->bugid,
-                                     array('title' => htmlspecialchars($this->project_bugs->getName())));
+                                     'bug report: %(title)s. Click here: %(link)s',
+                                     array('title' => htmlspecialchars($this->project_bugs->getName()),
+                                           'link'  => CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid));
 
                     $notif->send($userid, $subject, $message);
                 }
@@ -543,10 +542,9 @@ class View {
 
                                 $subject = array('[Bug #%(id)d] Properties have been edited', array('id' => $this->bugid));
                                 $message = array('The properties have been edited on the '.
-                                                 'bug report: %(title)s. Click here: '.
-                                                 CT_BASEURL.'project/'.$this->dbname.'/'.
-                                                 'bugs/show/'.$this->bugid,
-                                                 array('title' => htmlspecialchars($this->project_bugs->getName())));
+                                                 'bug report: %(title)s. Click here: %(link)s',
+                                                 array('title' => htmlspecialchars($this->project_bugs->getName()),
+                                                       'link'  => CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid));
 
                                 $notif->send($userid, $subject, $message);
                             }
@@ -662,11 +660,10 @@ class View {
                         continue;
 
                     $subject = array('[Bug #%(id)d] An answer has been posted', array('id' => $this->bugid));
-                    $message = array('An answer has been posted on the '.
-                                     'bug report: %(title)s. Click here: '.
-                                     CT_BASEURL.'project/'.$this->dbname.'/'.
-                                     'bugs/show/'.$this->bugid,
-                                     array('title' => htmlspecialchars($this->project_bugs->getName())));
+                    $message = array('An answer has been posted on the bug report: %(title)s. '.
+                                     'Click here: %(link)s',
+                                     array('title' => htmlspecialchars($this->project_bugs->getName()),
+                                           'link'  => CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid));
 
                     $notif->send($userid, $subject, $message);
                 }

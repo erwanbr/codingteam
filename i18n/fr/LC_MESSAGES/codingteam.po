@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2010-05-13 15:36+0400\n"
-"PO-Revision-Date: 2010-01-08 00:29+0400\n"
+"POT-Creation-Date: 2010-06-13 21:59+0400\n"
+"PO-Revision-Date: 2010-06-13 22:12+0400\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -21,7 +21,8 @@ msgid "Users"
 msgstr "Utilisateurs"
 
 #: ../../inc/modules/users/_admin/menu.php:36
-#: ../../inc/modules/index/views/tou.php:32 ../../inc/classes/template.php:836
+#: ../../inc/modules/index/views/tou.php:32
+#: ../../inc/classes/template.php:836
 msgid "Terms of Use"
 msgstr "Conditions d'Utilisations"
 
@@ -61,11 +62,11 @@ msgstr "Gestion - Utilisateurs - Administration"
 #: ../../inc/modules/users/_admin/manage.php:167
 #: ../../inc/modules/users/views/messages.php:179
 #: ../../inc/modules/jabber/views/fortunes.php:295
-#: ../../inc/modules/project/views/news.php:428
-#: ../../inc/modules/project/views/bugs.php:1314
+#: ../../inc/modules/project/views/news.php:253
+#: ../../inc/modules/project/views/bugs.php:1305
 #: ../../inc/modules/project/views/forum.php:597
 #: ../../inc/modules/project/views/forum.php:798
-#: ../../inc/modules/project/views/i18n.php:485
+#: ../../inc/modules/project/views/i18n.php:380
 #: ../../inc/modules/projects/views/browse.php:279
 msgid "%(start)d → %(max)d of %(total)d"
 msgstr "%(start)d → %(max)d de %(total)d"
@@ -76,45 +77,45 @@ msgstr "Fermeture de session..."
 
 #: ../../inc/modules/users/views/show.php:122
 #: ../../inc/modules/project/views/default.php:285
-#: ../../inc/modules/project/views/accessrights.php:289
-#: ../../inc/modules/project/views/accessrights.php:320
-#: ../../inc/modules/project/templates/accessrights.tpl:15
+#: ../../inc/modules/dashboard/views/accessrights.php:316
+#: ../../inc/modules/dashboard/views/accessrights.php:363
 #: ../../inc/modules/project/templates/default.tpl:13
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:174
 msgid "Project leader"
 msgstr "Chef de projet"
 
 #: ../../inc/modules/users/views/show.php:123
 #: ../../inc/modules/project/views/default.php:286
-#: ../../inc/modules/project/views/accessrights.php:290
-#: ../../inc/modules/project/views/accessrights.php:321
+#: ../../inc/modules/dashboard/views/accessrights.php:317
+#: ../../inc/modules/dashboard/views/accessrights.php:364
 msgid "Graphic designer"
 msgstr "Graphiste"
 
 #: ../../inc/modules/users/views/show.php:124
 #: ../../inc/modules/project/views/default.php:287
-#: ../../inc/modules/project/views/accessrights.php:291
-#: ../../inc/modules/project/views/accessrights.php:322
+#: ../../inc/modules/dashboard/views/accessrights.php:318
+#: ../../inc/modules/dashboard/views/accessrights.php:365
 msgid "Developer"
 msgstr "Développeur"
 
 #: ../../inc/modules/users/views/show.php:125
 #: ../../inc/modules/project/views/default.php:288
-#: ../../inc/modules/project/views/accessrights.php:292
-#: ../../inc/modules/project/views/accessrights.php:323
+#: ../../inc/modules/dashboard/views/accessrights.php:319
+#: ../../inc/modules/dashboard/views/accessrights.php:366
 msgid "Translater"
 msgstr "Traducteur"
 
 #: ../../inc/modules/users/views/show.php:126
 #: ../../inc/modules/project/views/default.php:289
-#: ../../inc/modules/project/views/accessrights.php:293
-#: ../../inc/modules/project/views/accessrights.php:324
+#: ../../inc/modules/dashboard/views/accessrights.php:320
+#: ../../inc/modules/dashboard/views/accessrights.php:367
 msgid "Packager"
 msgstr "Empaqueteur"
 
 #: ../../inc/modules/users/views/show.php:127
 #: ../../inc/modules/project/views/default.php:290
-#: ../../inc/modules/project/views/accessrights.php:294
-#: ../../inc/modules/project/views/accessrights.php:325
+#: ../../inc/modules/dashboard/views/accessrights.php:321
+#: ../../inc/modules/dashboard/views/accessrights.php:368
 msgid "Contributer"
 msgstr "Contributeur"
 
@@ -128,17 +129,14 @@ msgstr "Récupérer le mot de passe"
 
 #: ../../inc/modules/users/views/password.php:36
 msgid "You cannot recover your password when you are logged."
-msgstr ""
-"Vous ne pouvez pas retrouver votre mot de passe lorsque vous êtes connectés."
+msgstr "Vous ne pouvez pas retrouver votre mot de passe lorsque vous êtes connectés."
 
 #: ../../inc/modules/users/views/password.php:62
 msgid ""
-"This is your personnal key (42 characters) for the second step of password "
-"recovering:\n"
+"This is your personnal key (42 characters) for the second step of password recovering:\n"
 "%(key)s"
 msgstr ""
-"Ceci est votre clef personnelle (42 caractères) pour la deuxième étape de la "
-"récupération de mot de passe :\n"
+"Ceci est votre clef personnelle (42 caractères) pour la deuxième étape de la récupération de mot de passe :\n"
 "%(key)s"
 
 #: ../../inc/modules/users/views/password.php:65
@@ -205,24 +203,16 @@ msgid "Please verify the captcha."
 msgstr "Merci de vérifier le captcha."
 
 #: ../../inc/modules/users/views/register.php:138
-msgid ""
-"No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
-"z, - and _)."
-msgstr ""
-"Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont "
-"0-9, A-Z et a-z, - et _)."
+msgid "No special characters in nickname (Authorized characters are 0-9, A-Z and a-z, - and _)."
+msgstr "Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont 0-9, A-Z et a-z, - et _)."
 
 #: ../../inc/modules/users/views/register.php:144
 msgid "Please confirm your password."
 msgstr "Merci de confirmer votre mot de passe."
 
 #: ../../inc/modules/users/views/register.php:149
-msgid ""
-"Nickname, mail, name and surname fields are required to proceed the account "
-"creation."
-msgstr ""
-"Les champs pseudonyme, mail, prénom et nom sont requis pour procéder à "
-"l'enregistrement du compte."
+msgid "Nickname, mail, name and surname fields are required to proceed the account creation."
+msgstr "Les champs pseudonyme, mail, prénom et nom sont requis pour procéder à l'enregistrement du compte."
 
 #: ../../inc/modules/users/views/register.php:154
 msgid "Please enter a password."
@@ -254,11 +244,12 @@ msgstr "Vous devez choisir un Jabber ID pour votre avatar."
 
 #: ../../inc/modules/users/views/register.php:226
 #: ../../inc/modules/users/views/briefcase.php:102
-#: ../../inc/modules/project/views/screenshots.php:129
-#: ../../inc/modules/project/views/download.php:219
-#: ../../inc/modules/project/views/download.php:299
-#: ../../inc/modules/project/views/i18n.php:126
 #: ../../inc/modules/projects/views/add.php:267
+#: ../../inc/modules/dashboard/views/i18n.php:125
+#: ../../inc/modules/dashboard/views/downloads.php:167
+#: ../../inc/modules/dashboard/views/downloads.php:252
+#: ../../inc/modules/dashboard/views/screenshots.php:126
+#: ../../inc/modules/dashboard/views/briefcase.php:133
 msgid "File not found."
 msgstr "Fichier non trouvé."
 
@@ -269,34 +260,58 @@ msgstr "Type de fichier non acceptable."
 
 #: ../../inc/modules/users/views/register.php:246
 #: ../../inc/modules/users/views/briefcase.php:115
-#: ../../inc/modules/project/views/screenshots.php:145
-#: ../../inc/modules/project/views/download.php:236
-#: ../../inc/modules/project/views/download.php:315
-#: ../../inc/modules/project/views/i18n.php:137
 #: ../../inc/modules/projects/views/add.php:288
+#: ../../inc/modules/dashboard/views/i18n.php:136
+#: ../../inc/modules/dashboard/views/downloads.php:184
+#: ../../inc/modules/dashboard/views/downloads.php:268
+#: ../../inc/modules/dashboard/views/screenshots.php:142
+#: ../../inc/modules/dashboard/views/briefcase.php:146
 msgid "Error when trying to upload file."
 msgstr "Erreur lors de la tentative de mise en ligne du fichier."
 
 #: ../../inc/modules/users/views/briefcase.php:33
 #: ../../inc/modules/users/views/messages.php:33
-#: ../../inc/modules/users/views/dashboard.php:47
+#: ../../inc/modules/dashboard/views/edit.php:33
+#: ../../inc/modules/dashboard/views/default.php:47
+#: ../../inc/modules/dashboard/views/features.php:33
+#: ../../inc/modules/dashboard/views/versions.php:33
+#: ../../inc/modules/dashboard/views/i18n.php:33
+#: ../../inc/modules/dashboard/views/news.php:33
+#: ../../inc/modules/dashboard/views/accessrights.php:33
+#: ../../inc/modules/dashboard/views/downloads.php:33
+#: ../../inc/modules/dashboard/views/chatrooms.php:33
+#: ../../inc/modules/dashboard/views/screenshots.php:33
+#: ../../inc/modules/dashboard/views/briefcase.php:33
 msgid "Please log-in…"
 msgstr "Merci de vous identifier…"
 
 #: ../../inc/modules/users/views/briefcase.php:68
 #: ../../inc/modules/head_member/head_member.php:155
 #: ../../inc/modules/users/templates/briefcase.tpl:1
+#: ../../inc/modules/dashboard/templates/edit.tpl:47
+#: ../../inc/modules/dashboard/templates/features.tpl:47
+#: ../../inc/modules/dashboard/templates/versions.tpl:47
+#: ../../inc/modules/dashboard/templates/i18n.tpl:47
+#: ../../inc/modules/dashboard/templates/news.tpl:47
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:47
+#: ../../inc/modules/dashboard/templates/downloads.tpl:47
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:47
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:47
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:47
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:115
 msgid "Briefcase"
 msgstr "Porte-documents"
 
 #: ../../inc/modules/users/views/briefcase.php:96
+#: ../../inc/modules/dashboard/views/briefcase.php:127
 msgid "Your quota is exceeded."
 msgstr "Votre quota est dépassé."
 
 #: ../../inc/modules/users/views/briefcase.php:110
-#: ../../inc/modules/project/views/screenshots.php:140
-#: ../../inc/modules/project/views/download.php:231
-#: ../../inc/modules/project/views/download.php:310
+#: ../../inc/modules/dashboard/views/downloads.php:179
+#: ../../inc/modules/dashboard/views/downloads.php:263
+#: ../../inc/modules/dashboard/views/screenshots.php:137
+#: ../../inc/modules/dashboard/views/briefcase.php:141
 msgid "This file already exists!"
 msgstr "Ce fichier existe déjà !"
 
@@ -309,7 +324,7 @@ msgid "Messages"
 msgstr "Messages"
 
 #: ../../inc/modules/users/views/messages.php:104
-#: ../../inc/modules/project/views/accessrights.php:214
+#: ../../inc/modules/dashboard/views/accessrights.php:227
 msgid "This member was not found!"
 msgstr "Ce membre n'a pas été trouvé !"
 
@@ -328,99 +343,6 @@ msgstr "Merci d'écrire un texte !"
 #: ../../inc/modules/users/views/messages.php:197
 msgid "[no subject]"
 msgstr "[pas d'objet]"
-
-#: ../../inc/modules/users/views/dashboard.php:57
-#: ../../inc/modules/users/menu.php:37
-msgid "Dashboard"
-msgstr "Tableau de bord"
-
-#: ../../inc/modules/users/views/dashboard.php:140
-msgid "%(nick)s's dashboard"
-msgstr "Tableau de bord de %(nick)s"
-
-#: ../../inc/modules/users/views/dashboard.php:142
-msgid "Latest events for %(nick)s."
-msgstr "Derniers évènements pour %(nick)s."
-
-#: ../../inc/modules/users/views/dashboard.php:248
-#: ../../inc/modules/jabber/views/fortunes.php:242
-#: ../../inc/modules/project/views/news.php:353
-#: ../../inc/modules/project/views/bugs.php:913
-#: ../../inc/modules/project/views/doc.php:433
-#: ../../inc/modules/project/views/doc.php:551
-#: ../../inc/modules/project/views/doc.php:557
-#: ../../inc/modules/project/views/timeline.php:195
-#: ../../inc/modules/project/views/download.php:465
-#: ../../inc/modules/project/views/forum.php:557
-#: ../../inc/modules/index/views/default.php:239
-#: ../../inc/modules/projects/views/default.php:149
-#: ../../inc/modules/paste/views/default.php:160
-msgid "RSS"
-msgstr "RSS"
-
-#: ../../inc/modules/users/views/dashboard.php:250
-#: ../../inc/modules/jabber/views/fortunes.php:244
-#: ../../inc/modules/project/views/news.php:355
-#: ../../inc/modules/project/views/bugs.php:915
-#: ../../inc/modules/project/views/doc.php:435
-#: ../../inc/modules/project/views/doc.php:553
-#: ../../inc/modules/project/views/doc.php:559
-#: ../../inc/modules/project/views/timeline.php:197
-#: ../../inc/modules/project/views/download.php:467
-#: ../../inc/modules/project/views/forum.php:559
-#: ../../inc/modules/index/views/default.php:241
-#: ../../inc/modules/projects/views/default.php:151
-#: ../../inc/modules/paste/views/default.php:162
-msgid "Atom"
-msgstr "Atom"
-
-#: ../../inc/modules/users/views/dashboard.php:246
-#: ../../inc/modules/jabber/views/fortunes.php:240
-#: ../../inc/modules/project/views/news.php:351
-#: ../../inc/modules/project/views/bugs.php:911
-#: ../../inc/modules/project/views/timeline.php:193
-#: ../../inc/modules/project/views/download.php:463
-#: ../../inc/modules/project/views/forum.php:555
-#: ../../inc/modules/index/views/default.php:237
-#: ../../inc/modules/projects/views/default.php:147
-#: ../../inc/modules/paste/views/default.php:158
-msgid "Feed subscription: %(rss)s or %(atom)s."
-msgstr "Souscription au flux : %(rss)s ou %(atom)s."
-
-#: ../../inc/modules/users/views/dashboard.php:253
-#: ../../inc/modules/project/views/timeline.php:200
-msgid "download"
-msgstr "téléchargement"
-
-#: ../../inc/modules/users/views/dashboard.php:254
-#: ../../inc/modules/project/views/timeline.php:201
-msgid "bugs"
-msgstr "anomalies"
-
-#: ../../inc/modules/users/views/dashboard.php:255
-#: ../../inc/modules/project/views/timeline.php:202
-msgid "news"
-msgstr "actualités"
-
-#: ../../inc/modules/users/views/dashboard.php:256
-#: ../../inc/modules/project/views/timeline.php:203
-msgid "documentation"
-msgstr "documentation"
-
-#: ../../inc/modules/users/views/dashboard.php:257
-#: ../../inc/modules/project/views/timeline.php:204
-msgid "source code"
-msgstr "code source"
-
-#: ../../inc/modules/users/views/dashboard.php:258
-#: ../../inc/modules/project/views/timeline.php:205
-msgid "forum"
-msgstr "forum"
-
-#: ../../inc/modules/users/views/dashboard.php:259
-#: ../../inc/modules/project/views/timeline.php:206
-msgid "internationalization"
-msgstr "internationalisation"
 
 #: ../../inc/modules/jabber/views/default.php:32
 msgid "Chat rooms list - Jabber"
@@ -457,12 +379,8 @@ msgstr "Dernières fortunes."
 #: ../../inc/modules/project/views/forum.php:339
 #: ../../inc/modules/project/views/forum.php:420
 #: ../../inc/modules/paste/views/new.php:91
-msgid ""
-"No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
-"z)."
-msgstr ""
-"Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont "
-"0-9, A-Z et a-z)."
+msgid "No special characters in nickname (Authorized characters are 0-9, A-Z and a-z)."
+msgstr "Pas de caractères spéciaux dans le pseudonyme (Les caractères autorisés sont 0-9, A-Z et a-z)."
 
 #: ../../inc/modules/jabber/views/fortunes.php:173
 #: ../../inc/modules/project/views/bugs.php:608
@@ -471,13 +389,56 @@ msgstr ""
 #: ../../inc/modules/project/views/forum.php:353
 #: ../../inc/modules/project/views/forum.php:434
 #: ../../inc/modules/paste/views/new.php:116
-msgid ""
-"<strong>Post refused!</strong> You are an anonymous user. If you want to "
-"post content without any restrictions, please register and login."
-msgstr ""
-"<strong>Envoi refusé !</strong> Vous êtes un utilisateur anonyme. Si vous "
-"voulez poster du contenu sans aucune restriction, merci de vous enregistrer "
-"et de vous connecter."
+msgid "<strong>Post refused!</strong> You are an anonymous user. If you want to post content without any restrictions, please register and login."
+msgstr "<strong>Envoi refusé !</strong> Vous êtes un utilisateur anonyme. Si vous voulez poster du contenu sans aucune restriction, merci de vous enregistrer et de vous connecter."
+
+#: ../../inc/modules/jabber/views/fortunes.php:242
+#: ../../inc/modules/project/views/news.php:178
+#: ../../inc/modules/project/views/bugs.php:913
+#: ../../inc/modules/project/views/browse.php:455
+#: ../../inc/modules/project/views/doc.php:433
+#: ../../inc/modules/project/views/doc.php:551
+#: ../../inc/modules/project/views/doc.php:557
+#: ../../inc/modules/project/views/timeline.php:195
+#: ../../inc/modules/project/views/download.php:219
+#: ../../inc/modules/project/views/forum.php:557
+#: ../../inc/modules/index/views/default.php:239
+#: ../../inc/modules/projects/views/default.php:149
+#: ../../inc/modules/paste/views/default.php:160
+#: ../../inc/modules/dashboard/views/default.php:248
+msgid "RSS"
+msgstr "RSS"
+
+#: ../../inc/modules/jabber/views/fortunes.php:244
+#: ../../inc/modules/project/views/news.php:180
+#: ../../inc/modules/project/views/bugs.php:915
+#: ../../inc/modules/project/views/browse.php:457
+#: ../../inc/modules/project/views/doc.php:435
+#: ../../inc/modules/project/views/doc.php:553
+#: ../../inc/modules/project/views/doc.php:559
+#: ../../inc/modules/project/views/timeline.php:197
+#: ../../inc/modules/project/views/download.php:221
+#: ../../inc/modules/project/views/forum.php:559
+#: ../../inc/modules/index/views/default.php:241
+#: ../../inc/modules/projects/views/default.php:151
+#: ../../inc/modules/paste/views/default.php:162
+#: ../../inc/modules/dashboard/views/default.php:250
+msgid "Atom"
+msgstr "Atom"
+
+#: ../../inc/modules/jabber/views/fortunes.php:240
+#: ../../inc/modules/project/views/news.php:176
+#: ../../inc/modules/project/views/bugs.php:911
+#: ../../inc/modules/project/views/browse.php:453
+#: ../../inc/modules/project/views/timeline.php:193
+#: ../../inc/modules/project/views/download.php:217
+#: ../../inc/modules/project/views/forum.php:555
+#: ../../inc/modules/index/views/default.php:237
+#: ../../inc/modules/projects/views/default.php:147
+#: ../../inc/modules/paste/views/default.php:158
+#: ../../inc/modules/dashboard/views/default.php:246
+msgid "Feed subscription: %(rss)s or %(atom)s."
+msgstr "Souscription au flux : %(rss)s ou %(atom)s."
 
 #: ../../inc/modules/jabber/menu.php:37
 #: ../../inc/modules/project/templates/jabber-listrooms.tpl:1
@@ -505,7 +466,8 @@ msgstr "Ajouter une fortune"
 
 #: ../../inc/modules/search/views/default.php:32
 #: ../../inc/modules/head_search/head_search.php:63
-#: ../../inc/classes/error.php:297 ../../inc/classes/error.php:299
+#: ../../inc/classes/error.php:297
+#: ../../inc/classes/error.php:299
 #: ../../inc/modules/users/templates/admin-manage.tpl:5
 #: ../../inc/modules/search/templates/default.tpl:123
 msgid "Search"
@@ -519,7 +481,7 @@ msgstr "Nom/Titre"
 #: ../../inc/modules/project/templates/doc-log.tpl:11
 #: ../../inc/modules/project/templates/forum-category.tpl:10
 #: ../../inc/modules/project/templates/browse-folder.tpl:75
-#: ../../inc/modules/project/templates/browse-log.tpl:22
+#: ../../inc/modules/project/templates/browse-log.tpl:27
 #: ../../inc/modules/paste/templates/default.tpl:12
 msgid "Author"
 msgstr "Auteur"
@@ -537,7 +499,8 @@ msgstr "Contenu"
 #: ../../inc/modules/projects/_admin/menu.php:34
 #: ../../inc/modules/projects/views/default.php:32
 #: ../../inc/modules/projects/views/default.php:38
-#: ../../inc/modules/projects/menu.php:37 ../../inc/classes/error.php:279
+#: ../../inc/modules/projects/menu.php:37
+#: ../../inc/classes/error.php:279
 #: ../../inc/modules/users/templates/show.tpl:22
 #: ../../inc/modules/projects/templates/browse.tpl:1
 #: ../../inc/modules/projects/templates/default.tpl:1
@@ -548,51 +511,65 @@ msgstr "Projets"
 #: ../../inc/modules/head_search/head_search.php:27
 #: ../../inc/modules/head_search/head_search.php:33
 #: ../../inc/classes/error.php:280
-#: ../../inc/modules/users/templates/dashboard.tpl:87
+#: ../../inc/modules/project/templates/bugs-all.tpl:15
 #: ../../inc/modules/project/templates/timeline.tpl:21
+#: ../../inc/modules/dashboard/templates/default.tpl:86
 msgid "Bugs"
 msgstr "Anomalies"
 
 #: ../../inc/modules/search/views/default.php:42
 #: ../../inc/modules/head_search/head_search.php:28
 #: ../../inc/modules/head_search/head_search.php:34
-#: ../../inc/modules/project/menu.php:150 ../../inc/data/categories.php:47
+#: ../../inc/modules/project/menu.php:150
+#: ../../inc/data/categories.php:47
 #: ../../inc/classes/error.php:281
-#: ../../inc/modules/users/templates/dashboard.tpl:89
 #: ../../inc/modules/project/templates/doc-log.tpl:1
 #: ../../inc/modules/project/templates/doc-diff.tpl:1
 #: ../../inc/modules/project/templates/doc-edit.tpl:1
 #: ../../inc/modules/project/templates/timeline.tpl:23
 #: ../../inc/modules/project/templates/doc-page.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:169
+#: ../../inc/modules/dashboard/templates/default.tpl:88
+#: ../../inc/modules/dashboard/templates/features.tpl:258
 msgid "Documentation"
 msgstr "Documentation"
 
 #: ../../inc/modules/search/views/default.php:43
 #: ../../inc/modules/head_search/head_search.php:29
 #: ../../inc/modules/head_search/head_search.php:35
-#: ../../inc/modules/project/menu.php:160 ../../inc/classes/error.php:282
-#: ../../inc/modules/users/templates/dashboard.tpl:83
+#: ../../inc/modules/project/menu.php:160
+#: ../../inc/classes/error.php:282
 #: ../../inc/modules/project/templates/forum-category.tpl:1
 #: ../../inc/modules/project/templates/forum-topic.tpl:1
 #: ../../inc/modules/project/templates/forum-default.tpl:1
 #: ../../inc/modules/project/templates/forum-add.tpl:1
 #: ../../inc/modules/project/templates/forum-answer.tpl:1
 #: ../../inc/modules/project/templates/timeline.tpl:17
-#: ../../inc/modules/project/templates/admin.tpl:189
+#: ../../inc/modules/dashboard/templates/default.tpl:82
+#: ../../inc/modules/dashboard/templates/features.tpl:284
 msgid "Forum"
 msgstr "Forum"
 
 #: ../../inc/modules/search/views/default.php:44
 #: ../../inc/modules/head_search/head_search.php:30
 #: ../../inc/modules/head_search/head_search.php:36
-#: ../../inc/modules/project/menu.php:155 ../../inc/classes/error.php:283
-#: ../../inc/modules/users/templates/dashboard.tpl:86
+#: ../../inc/modules/project/menu.php:155
+#: ../../inc/classes/error.php:283
 #: ../../inc/modules/project/templates/news-list.tpl:1
-#: ../../inc/modules/project/templates/news-add.tpl:1
 #: ../../inc/modules/project/templates/news-show.tpl:1
 #: ../../inc/modules/project/templates/timeline.tpl:20
-#: ../../inc/modules/project/templates/admin.tpl:179
+#: ../../inc/modules/dashboard/templates/edit.tpl:71
+#: ../../inc/modules/dashboard/templates/default.tpl:85
+#: ../../inc/modules/dashboard/templates/features.tpl:71
+#: ../../inc/modules/dashboard/templates/features.tpl:271
+#: ../../inc/modules/dashboard/templates/versions.tpl:71
+#: ../../inc/modules/dashboard/templates/i18n.tpl:71
+#: ../../inc/modules/dashboard/templates/news.tpl:71
+#: ../../inc/modules/dashboard/templates/news.tpl:115
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:71
+#: ../../inc/modules/dashboard/templates/downloads.tpl:71
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:71
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:71
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:71
 msgid "News"
 msgstr "Actualités"
 
@@ -600,7 +577,8 @@ msgstr "Actualités"
 #: ../../inc/modules/head_search/head_search.php:37
 #: ../../inc/modules/paste/views/default.php:32
 #: ../../inc/modules/paste/views/default.php:68
-#: ../../inc/modules/paste/menu.php:37 ../../inc/classes/error.php:284
+#: ../../inc/modules/paste/menu.php:37
+#: ../../inc/classes/error.php:284
 #: ../../inc/modules/paste/templates/default.tpl:1
 #: ../../inc/modules/paste/templates/new.tpl:1
 msgid "Notepad"
@@ -617,13 +595,13 @@ msgstr "Rapport d'anomalie"
 
 #: ../../inc/modules/project/models/timeline.php:143
 #: ../../inc/modules/project/views/bugs.php:116
-#: ../../inc/modules/project/templates/bugs-all.tpl:169
+#: ../../inc/modules/project/templates/bugs-all.tpl:171
 msgid "Feature request"
 msgstr "Demande de fonctionnalité"
 
 #: ../../inc/modules/project/models/timeline.php:145
 #: ../../inc/modules/project/views/bugs.php:118
-#: ../../inc/modules/project/templates/bugs-all.tpl:177
+#: ../../inc/modules/project/templates/bugs-all.tpl:179
 msgid "Unconfirmed"
 msgstr "Non confirmé"
 
@@ -756,12 +734,8 @@ msgid "At least %(nb)d new string(s) translated."
 msgstr "Au moins %(nb)d nouveaux texte(s) traduits."
 
 #: ../../inc/modules/project/models/browser.svn.php:68
-msgid ""
-"There is nothing here: the revision or path does not exists! Maybe you "
-"should realize that you cannot travel accross the time."
-msgstr ""
-"Il n'y a rien ici : la révision ou le chemin n'existe pas ! Peut-être que "
-"vous devriez réaliser que vous ne pouvez pas voyager à travers le temps."
+msgid "There is nothing here: the revision or path does not exists! Maybe you should realize that you cannot travel accross the time."
+msgstr "Il n'y a rien ici : la révision ou le chemin n'existe pas ! Peut-être que vous devriez réaliser que vous ne pouvez pas voyager à travers le temps."
 
 #: ../../inc/modules/project/views/statistics.php:45
 #: ../../inc/modules/project/views/news.php:45
@@ -775,11 +749,19 @@ msgstr ""
 #: ../../inc/modules/project/views/download.php:45
 #: ../../inc/modules/project/views/forum.php:45
 #: ../../inc/modules/project/views/i18n.php:45
-#: ../../inc/modules/project/views/accessrights.php:45
-#: ../../inc/modules/project/views/admin.php:45
 #: ../../inc/modules/projects/_admin/validate.php:47
 #: ../../inc/modules/projects/views/delete.php:43
 #: ../../inc/modules/projects/views/add.php:44
+#: ../../inc/modules/dashboard/views/edit.php:44
+#: ../../inc/modules/dashboard/views/features.php:44
+#: ../../inc/modules/dashboard/views/versions.php:44
+#: ../../inc/modules/dashboard/views/i18n.php:44
+#: ../../inc/modules/dashboard/views/news.php:44
+#: ../../inc/modules/dashboard/views/accessrights.php:44
+#: ../../inc/modules/dashboard/views/downloads.php:44
+#: ../../inc/modules/dashboard/views/chatrooms.php:44
+#: ../../inc/modules/dashboard/views/screenshots.php:44
+#: ../../inc/modules/dashboard/views/briefcase.php:44
 #: ../../inc/globalFunctions.php:610
 msgid "Project not found."
 msgstr "Projet non trouvé."
@@ -788,71 +770,41 @@ msgstr "Projet non trouvé."
 msgid "Statistics - %(name)s"
 msgstr "Statistiques -  %(name)s"
 
-#: ../../inc/modules/project/views/news.php:68
-msgid "Add -"
-msgstr "Ajouter -"
-
-#: ../../inc/modules/project/views/news.php:70
-#: ../../inc/modules/project/views/news.php:98
-msgid "You are not an admin of this project."
-msgstr "Vous n'êtes pas un admin de ce projet."
-
-#: ../../inc/modules/project/views/news.php:72
-#: ../../inc/modules/project/views/news.php:100
-msgid "You have to be logged."
-msgstr "Vous devez être connectés."
-
-#: ../../inc/modules/project/views/news.php:93
-#: ../../inc/modules/project/views/news.php:120
-#: ../../inc/classes/template.php:162 ../../inc/classes/template.php:183
-#: ../../inc/classes/template.php:187 ../../inc/classes/template.php:328
-#: ../../inc/classes/template.php:349 ../../inc/classes/template.php:353
-#: ../../inc/classes/template.php:646 ../../inc/classes/template.php:684
-#: ../../inc/classes/template.php:706 ../../inc/classes/template.php:710
+#: ../../inc/modules/project/views/news.php:81
+#: ../../inc/classes/template.php:162
+#: ../../inc/classes/template.php:183
+#: ../../inc/classes/template.php:187
+#: ../../inc/classes/template.php:328
+#: ../../inc/classes/template.php:349
+#: ../../inc/classes/template.php:353
+#: ../../inc/classes/template.php:646
+#: ../../inc/classes/template.php:684
+#: ../../inc/classes/template.php:706
+#: ../../inc/classes/template.php:710
 #: ../../inc/classes/template.php:727
 msgid "404 Document not found."
 msgstr "404 Document non trouvé."
 
-#: ../../inc/modules/project/views/news.php:95
-msgid "Edit %(title)s - "
-msgstr "Éditer %(title)s - "
-
-#: ../../inc/modules/project/views/news.php:122
+#: ../../inc/modules/project/views/news.php:83
 msgid " - "
 msgstr " - "
 
-#: ../../inc/modules/project/views/news.php:140
+#: ../../inc/modules/project/views/news.php:101
 msgid "%(title)s News - %(name)s"
 msgstr "%(title)s Actualités - %(name)s"
 
-#: ../../inc/modules/project/views/news.php:149
+#: ../../inc/modules/project/views/news.php:110
 msgid "%(name)s news"
 msgstr "%(name)s actualités"
 
-#: ../../inc/modules/project/views/news.php:151
+#: ../../inc/modules/project/views/news.php:112
 msgid "Latest news for %(name)s."
 msgstr "Dernières actualités pour %(name)s."
 
-#: ../../inc/modules/project/views/news.php:254
-#: ../../inc/modules/project/views/bugs.php:384
-#: ../../inc/modules/project/views/bugs.php:407
-#: ../../inc/modules/project/views/bugs.php:558
-#: ../../inc/modules/project/views/forum.php:309
-#: ../../inc/modules/project/views/i18n.php:177
-#: ../../inc/modules/project/views/accessrights.php:62
-#: ../../inc/modules/project/views/admin.php:65
-msgid "Insufficient granted powers."
-msgstr "Pouvoirs accordés insuffisants"
-
-#: ../../inc/modules/project/views/news.php:323
-#: ../../inc/modules/project/views/news.php:387
+#: ../../inc/modules/project/views/news.php:160
+#: ../../inc/modules/project/views/news.php:212
 msgid "Published by %(author)s, on %(date)s."
 msgstr "Publiée par %(author)s, le %(date)s."
-
-#: ../../inc/modules/project/views/news.php:332
-#: ../../inc/modules/project/templates/news-add.tpl:4
-msgid "Edit this post"
-msgstr "Éditer cette entrée"
 
 #: ../../inc/modules/project/views/bugs.php:69
 msgid "No bug report found for this id number."
@@ -947,63 +899,96 @@ msgstr "Cette anomalie a été rejetée."
 msgid "This file already exists."
 msgstr "Ce fichier existe déjà."
 
+#: ../../inc/modules/project/views/bugs.php:384
+#: ../../inc/modules/project/views/bugs.php:407
+#: ../../inc/modules/project/views/bugs.php:558
+#: ../../inc/modules/project/views/forum.php:309
+#: ../../inc/modules/dashboard/views/edit.php:67
+#: ../../inc/modules/dashboard/views/features.php:66
+#: ../../inc/modules/dashboard/views/versions.php:66
+#: ../../inc/modules/dashboard/views/i18n.php:67
+#: ../../inc/modules/dashboard/views/i18n.php:176
+#: ../../inc/modules/dashboard/views/news.php:67
+#: ../../inc/modules/dashboard/views/news.php:186
+#: ../../inc/modules/dashboard/views/accessrights.php:67
+#: ../../inc/modules/dashboard/views/downloads.php:66
+#: ../../inc/modules/dashboard/views/chatrooms.php:66
+#: ../../inc/modules/dashboard/views/screenshots.php:66
+#: ../../inc/modules/dashboard/views/briefcase.php:66
+msgid "Insufficient granted powers."
+msgstr "Pouvoirs accordés insuffisants"
+
 #: ../../inc/modules/project/views/bugs.php:693
 msgid "All fields are required to report a bug!"
 msgstr "Tous les champs sont requis pour signaler une anomalie !"
 
 #: ../../inc/modules/project/views/bugs.php:766
-#: ../../inc/modules/project/views/screenshots.php:175
+#: ../../inc/modules/project/views/screenshots.php:92
 #: ../../inc/modules/project/views/default.php:114
-#: ../../inc/modules/project/views/download.php:351
-#: ../../inc/modules/project/views/admin.php:183
+#: ../../inc/modules/project/views/download.php:150
+#: ../../inc/modules/dashboard/views/versions.php:151
+#: ../../inc/modules/dashboard/views/downloads.php:316
+#: ../../inc/modules/dashboard/views/screenshots.php:179
 msgid "Planned"
 msgstr "Planifiée"
 
 #: ../../inc/modules/project/views/bugs.php:767
-#: ../../inc/modules/project/views/screenshots.php:176
+#: ../../inc/modules/project/views/screenshots.php:93
 #: ../../inc/modules/project/views/default.php:115
-#: ../../inc/modules/project/views/download.php:352
-#: ../../inc/modules/project/views/admin.php:184
+#: ../../inc/modules/project/views/download.php:151
+#: ../../inc/modules/dashboard/views/versions.php:152
+#: ../../inc/modules/dashboard/views/downloads.php:317
+#: ../../inc/modules/dashboard/views/screenshots.php:180
 msgid "Development"
 msgstr "Développement"
 
 #: ../../inc/modules/project/views/bugs.php:768
-#: ../../inc/modules/project/views/screenshots.php:177
+#: ../../inc/modules/project/views/screenshots.php:94
 #: ../../inc/modules/project/views/default.php:116
-#: ../../inc/modules/project/views/download.php:353
-#: ../../inc/modules/project/views/admin.php:185
+#: ../../inc/modules/project/views/download.php:152
+#: ../../inc/modules/dashboard/views/versions.php:153
+#: ../../inc/modules/dashboard/views/downloads.php:318
+#: ../../inc/modules/dashboard/views/screenshots.php:181
 msgid "Testing"
 msgstr "En test"
 
 #: ../../inc/modules/project/views/bugs.php:769
-#: ../../inc/modules/project/views/screenshots.php:178
+#: ../../inc/modules/project/views/screenshots.php:95
 #: ../../inc/modules/project/views/default.php:117
-#: ../../inc/modules/project/views/download.php:354
-#: ../../inc/modules/project/views/admin.php:186
+#: ../../inc/modules/project/views/download.php:153
+#: ../../inc/modules/dashboard/views/versions.php:154
+#: ../../inc/modules/dashboard/views/downloads.php:319
+#: ../../inc/modules/dashboard/views/screenshots.php:182
 msgid "Alpha"
 msgstr "Alpha"
 
 #: ../../inc/modules/project/views/bugs.php:770
-#: ../../inc/modules/project/views/screenshots.php:179
+#: ../../inc/modules/project/views/screenshots.php:96
 #: ../../inc/modules/project/views/default.php:118
-#: ../../inc/modules/project/views/download.php:355
-#: ../../inc/modules/project/views/admin.php:187
+#: ../../inc/modules/project/views/download.php:154
+#: ../../inc/modules/dashboard/views/versions.php:155
+#: ../../inc/modules/dashboard/views/downloads.php:320
+#: ../../inc/modules/dashboard/views/screenshots.php:183
 msgid "Beta"
 msgstr "Bêta"
 
 #: ../../inc/modules/project/views/bugs.php:771
-#: ../../inc/modules/project/views/screenshots.php:180
+#: ../../inc/modules/project/views/screenshots.php:97
 #: ../../inc/modules/project/views/default.php:119
-#: ../../inc/modules/project/views/download.php:356
-#: ../../inc/modules/project/views/admin.php:188
+#: ../../inc/modules/project/views/download.php:155
+#: ../../inc/modules/dashboard/views/versions.php:156
+#: ../../inc/modules/dashboard/views/downloads.php:321
+#: ../../inc/modules/dashboard/views/screenshots.php:184
 msgid "Stable"
 msgstr "Stable"
 
 #: ../../inc/modules/project/views/bugs.php:772
-#: ../../inc/modules/project/views/screenshots.php:181
+#: ../../inc/modules/project/views/screenshots.php:98
 #: ../../inc/modules/project/views/default.php:120
-#: ../../inc/modules/project/views/download.php:357
-#: ../../inc/modules/project/views/admin.php:189
+#: ../../inc/modules/project/views/download.php:156
+#: ../../inc/modules/dashboard/views/versions.php:157
+#: ../../inc/modules/dashboard/views/downloads.php:322
+#: ../../inc/modules/dashboard/views/screenshots.php:185
 msgid "Abandonned"
 msgstr "Abandonné"
 
@@ -1031,33 +1016,13 @@ msgstr "%(date)s - mis à jour par %(nick)s %(modifications)s"
 msgid "Don't assign yet"
 msgstr "Ne pas assigner"
 
-#: ../../inc/modules/project/views/bugs.php:1129
-msgid "This project has no version. You could not report a bug on it!"
-msgstr ""
-"Ce projet n'a pas de version. Vous ne pouvez donc pas signaler un bug sur "
-"celui-ci !"
-
-#: ../../inc/modules/project/views/bugs.php:1384
+#: ../../inc/modules/project/views/bugs.php:1375
 msgid "Wrong request."
 msgstr "Mauvaise requête."
 
 #: ../../inc/modules/project/views/screenshots.php:75
 msgid "Screenshots - %(name)s"
 msgstr "Copies d'écran - %(name)s"
-
-#: ../../inc/modules/project/views/screenshots.php:110
-msgid "You should write a name!"
-msgstr "Vous devez écrire un nom !"
-
-#: ../../inc/modules/project/views/screenshots.php:121
-#: ../../inc/modules/project/views/download.php:211
-#: ../../inc/modules/project/views/download.php:287
-msgid "You should choose the URL of the file."
-msgstr "Vous devez choisir l'URL du fichier."
-
-#: ../../inc/modules/project/views/screenshots.php:162
-msgid "Your screenshot have been added!"
-msgstr "Votre copie d'écran a été ajoutée !"
 
 #: ../../inc/modules/project/views/browse.php:71
 msgid "Code browser - %(prj)s"
@@ -1067,24 +1032,24 @@ msgstr "Explorateur de code - %(prj)s"
 msgid "Repository not available."
 msgstr "Dépôt non disponible."
 
-#: ../../inc/modules/project/views/browse.php:211
+#: ../../inc/modules/project/views/browse.php:214
 msgid "%(name)s commits"
 msgstr "%(name)s commits"
 
-#: ../../inc/modules/project/views/browse.php:213
+#: ../../inc/modules/project/views/browse.php:216
 msgid "Latest commits for %(name)s."
 msgstr "Derniers commits pour %(name)s."
 
-#: ../../inc/modules/project/views/browse.php:262
-#: ../../inc/modules/project/views/browse.php:424
+#: ../../inc/modules/project/views/browse.php:265
+#: ../../inc/modules/project/views/browse.php:427
 msgid "There is nothing here."
 msgstr "Il n'y a rien ici."
 
-#: ../../inc/modules/project/views/browse.php:408
+#: ../../inc/modules/project/views/browse.php:411
 msgid "click here to download it."
 msgstr "cliquez ici pour le télécharger."
 
-#: ../../inc/modules/project/views/browse.php:407
+#: ../../inc/modules/project/views/browse.php:410
 msgid "This is a binary file: %(link)s"
 msgstr "Ceci est un fichier binaire : %(link)s"
 
@@ -1148,16 +1113,12 @@ msgstr "%(title)s - Différences - Documentation - %(name)s"
 #: ../../inc/modules/project/views/doc.php:169
 msgid ""
 "This page doesn't exit yet.<br /><br />\n"
-"                To make a link you have to use the !CamelCase style, for "
-"example: HomePage.<br />\n"
-"                You can also make a [wiki=HomePage link to a !CamelCase "
-"page] (by using <em>[wiki=!PageName link name]</em>)!"
+"                To make a link you have to use the !CamelCase style, for example: HomePage.<br />\n"
+"                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>[wiki=!PageName link name]</em>)!"
 msgstr ""
 "Cette page n'existe pas encore.<br /><br />\n"
-"                Pour faire un lien vous devez utiliser le style !CamelCase, "
-"par exemple: HomePage.<br />\n"
-"                Vous pouvez aussi faire un [wiki=HomePage lien vers une "
-"page !CamelCase] (en utilisant <em>[wiki=!PageName nom du lien]</em>)!"
+"                Pour faire un lien vous devez utiliser le style !CamelCase, par exemple: HomePage.<br />\n"
+"                Vous pouvez aussi faire un [wiki=HomePage lien vers une page !CamelCase] (en utilisant <em>[wiki=!PageName nom du lien]</em>)!"
 
 #: ../../inc/modules/project/views/doc.php:175
 msgid "%(title)s - Documentation - %(name)s"
@@ -1217,6 +1178,41 @@ msgstr "Chronologie de %(name)s"
 msgid "Latest events for %(name)s."
 msgstr "Derniers évènements pour %(name)s."
 
+#: ../../inc/modules/project/views/timeline.php:200
+#: ../../inc/modules/dashboard/views/default.php:253
+msgid "download"
+msgstr "téléchargement"
+
+#: ../../inc/modules/project/views/timeline.php:201
+#: ../../inc/modules/dashboard/views/default.php:254
+msgid "bugs"
+msgstr "anomalies"
+
+#: ../../inc/modules/project/views/timeline.php:202
+#: ../../inc/modules/dashboard/views/default.php:255
+msgid "news"
+msgstr "actualités"
+
+#: ../../inc/modules/project/views/timeline.php:203
+#: ../../inc/modules/dashboard/views/default.php:256
+msgid "documentation"
+msgstr "documentation"
+
+#: ../../inc/modules/project/views/timeline.php:204
+#: ../../inc/modules/dashboard/views/default.php:257
+msgid "source code"
+msgstr "code source"
+
+#: ../../inc/modules/project/views/timeline.php:205
+#: ../../inc/modules/dashboard/views/default.php:258
+msgid "forum"
+msgstr "forum"
+
+#: ../../inc/modules/project/views/timeline.php:206
+#: ../../inc/modules/dashboard/views/default.php:259
+msgid "internationalization"
+msgstr "internationalisation"
+
 #: ../../inc/modules/project/views/download.php:75
 msgid "Download - %(name)s"
 msgstr "Téléchargement - %(name)s"
@@ -1229,43 +1225,11 @@ msgstr "Téléchargement de %(name)s"
 msgid "Latest downloads for %(name)s."
 msgstr "Derniers téléchargements pour %(name)s."
 
-#: ../../inc/modules/project/views/download.php:164
-#: ../../inc/modules/project/views/download.php:369
-msgid "Download not found."
-msgstr "Téléchargement non trouvé."
-
-#: ../../inc/modules/project/views/download.php:167
-#: ../../inc/modules/project/views/download.php:373
-#: ../../inc/modules/project/views/download.php:400
-msgid "You cannot edit or delete a download that are not yours."
-msgstr ""
-"Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le "
-"vôtre."
-
-#: ../../inc/modules/project/views/download.php:196
-#: ../../inc/modules/project/views/download.php:329
-msgid "You should write a download name!"
-msgstr "Vous devez écrire un nom de téléchargement !"
-
-#: ../../inc/modules/project/views/download.php:265
-msgid "Your download has been edited!"
-msgstr "Votre téléchargement a été édité !"
-
-#: ../../inc/modules/project/views/download.php:338
-msgid "Your download have been added!"
-msgstr "Votre téléchargement a été ajouté !"
-
-#: ../../inc/modules/project/views/download.php:402
-msgid "You cannot edit or delete a download before your registration."
-msgstr ""
-"Vous ne pouvez pas éditer ou supprimer un téléchargement avant votre "
-"enregistrement."
-
-#: ../../inc/modules/project/views/download.php:482
+#: ../../inc/modules/project/views/download.php:236
 msgid "Last stable : %(version)s"
 msgstr "Dernière stable : %(version)s"
 
-#: ../../inc/modules/project/views/download.php:549
+#: ../../inc/modules/project/views/download.php:303
 msgid "%(n)s file(s) released"
 msgstr "%(n)s fichier(s) disponible(s)"
 
@@ -1363,180 +1327,49 @@ msgstr "Posté le %(date)s."
 msgid "Internationalization - %(name)s"
 msgstr "Internationalisation - %(name)s"
 
-#: ../../inc/modules/project/views/i18n.php:112
-msgid "This lang is not your current base language."
-msgstr "Cette langue n'est pas votre langue de base actuelle."
-
-#: ../../inc/modules/project/views/i18n.php:119
-#: ../../inc/modules/project/views/i18n.php:155
-msgid "This lang is your current base language."
-msgstr "Cette langue est votre langue de base actuelle."
-
-#: ../../inc/modules/project/views/i18n.php:148
-msgid "You have to select a language to export."
-msgstr "Vous devez sélectionner une langue pour l'export."
-
-#: ../../inc/modules/project/views/i18n.php:334
-#: ../../inc/modules/project/views/i18n.php:358
+#: ../../inc/modules/project/views/i18n.php:255
+#: ../../inc/modules/project/views/i18n.php:279
 msgid "%(done)s string(s) on %(total)s are translated."
 msgstr "%(done)s texte(s) sur %(total)s sont traduits."
 
-#: ../../inc/modules/project/views/i18n.php:390
-msgid "Access denied."
-msgstr "Accès refusé."
-
-#: ../../inc/modules/project/views/i18n.php:422
-#: ../../inc/modules/project/views/i18n.php:586
+#: ../../inc/modules/project/views/i18n.php:317
+#: ../../inc/modules/project/views/i18n.php:481
 msgid "This is already translated!"
 msgstr "Ceci est déjà traduit !"
 
-#: ../../inc/modules/project/views/i18n.php:426
-#: ../../inc/modules/project/views/i18n.php:590
+#: ../../inc/modules/project/views/i18n.php:321
+#: ../../inc/modules/project/views/i18n.php:485
 msgid "This language is not available."
 msgstr "Cette langue n'est pas disponible."
 
-#: ../../inc/modules/project/views/i18n.php:492
-#: ../../inc/modules/project/views/i18n.php:608
+#: ../../inc/modules/project/views/i18n.php:387
+#: ../../inc/modules/project/views/i18n.php:503
 #: ../../inc/modules/projects/menu.php:106
 #: ../../inc/modules/project/templates/i18n-translate.tpl:37
 #: ../../inc/modules/projects/templates/projectsmap.tpl:43
 msgid "Translation"
 msgstr "Traduction"
 
-#: ../../inc/modules/project/views/i18n.php:493
-#: ../../inc/modules/project/views/i18n.php:609
+#: ../../inc/modules/project/views/i18n.php:388
+#: ../../inc/modules/project/views/i18n.php:504
 #: ../../inc/modules/project/templates/i18n-translate.tpl:39
 msgid "Reformulation"
 msgstr "Reformulation"
 
-#: ../../inc/modules/project/views/i18n.php:494
-#: ../../inc/modules/project/views/i18n.php:610
+#: ../../inc/modules/project/views/i18n.php:389
+#: ../../inc/modules/project/views/i18n.php:505
 #: ../../inc/modules/project/templates/i18n-translate.tpl:38
 msgid "Correction"
 msgstr "Correction"
 
-#: ../../inc/modules/project/views/i18n.php:523
-#: ../../inc/modules/project/views/i18n.php:631
+#: ../../inc/modules/project/views/i18n.php:418
+#: ../../inc/modules/project/views/i18n.php:526
 msgid "Revision #%(r)d by %(author)s on %(date)s."
 msgstr "Révision %(r)d par %(author)s du %(date)s"
 
-#: ../../inc/modules/project/views/i18n.php:678
+#: ../../inc/modules/project/views/i18n.php:573
 msgid "No history available."
 msgstr "Historique non disponible."
-
-#: ../../inc/modules/project/views/accessrights.php:65
-msgid "Access rights - %(name)s"
-msgstr "Droits d'accès - %(name)s"
-
-#: ../../inc/modules/project/views/accessrights.php:219
-msgid "You cannot add the project initiator as administrator!"
-msgstr ""
-"Vous ne pouvez pas ajouter l'initiateur du projet comme administrateur !"
-
-#: ../../inc/modules/project/views/accessrights.php:267
-#: ../../inc/modules/project/templates/accessrights.tpl:71
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:20
-msgid "Edit/delete the project"
-msgstr "Éditer/supprimer le projet"
-
-#: ../../inc/modules/project/views/accessrights.php:268
-#: ../../inc/modules/project/templates/accessrights.tpl:72
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:21
-msgid "Code commits"
-msgstr "Commits"
-
-#: ../../inc/modules/project/views/accessrights.php:269
-#: ../../inc/modules/project/templates/accessrights.tpl:73
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:22
-msgid "Add/edit/delete a version"
-msgstr "Ajouter/éditer/supprimer une version"
-
-#: ../../inc/modules/project/views/accessrights.php:270
-#: ../../inc/modules/project/templates/accessrights.tpl:74
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:23
-msgid "Add/edit/delete a download"
-msgstr "Ajouter/éditer/supprimer un téléchargement"
-
-#: ../../inc/modules/project/views/accessrights.php:271
-#: ../../inc/modules/project/templates/accessrights.tpl:75
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:24
-msgid "Edit/delete a bug report"
-msgstr "Éditer/supprimer une anomalie"
-
-#: ../../inc/modules/project/views/accessrights.php:272
-#: ../../inc/modules/project/templates/accessrights.tpl:76
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:25
-msgid "Edit a bug report"
-msgstr "Éditer une anomalie"
-
-#: ../../inc/modules/project/views/accessrights.php:273
-#: ../../inc/modules/project/templates/accessrights.tpl:77
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:26
-msgid "Import/export translation files"
-msgstr "Importer/exporter les fichiers de traduction"
-
-#: ../../inc/modules/project/views/accessrights.php:274
-#: ../../inc/modules/project/templates/accessrights.tpl:78
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:27
-msgid "Delete all translated files"
-msgstr "Supprimer tous les fichiers de traduction"
-
-#: ../../inc/modules/project/views/accessrights.php:275
-#: ../../inc/modules/project/templates/accessrights.tpl:79
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:28
-msgid "Add/edit/delete a news"
-msgstr "Ajouter/éditer/supprimer une actualité"
-
-#: ../../inc/modules/project/views/accessrights.php:276
-#: ../../inc/modules/project/templates/accessrights.tpl:80
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:29
-msgid "Add/edit a news"
-msgstr "Ajouter/éditer une actualité"
-
-#: ../../inc/modules/project/views/accessrights.php:277
-#: ../../inc/modules/project/templates/accessrights.tpl:81
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:30
-msgid "Edit/close/delete a topic"
-msgstr "Éditer/fermer/supprimer un sujet"
-
-#: ../../inc/modules/project/views/accessrights.php:278
-#: ../../inc/modules/project/templates/accessrights.tpl:82
-#: ../../inc/modules/project/templates/forum-add.tpl:6
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:31
-msgid "Edit a topic"
-msgstr "Éditer un sujet"
-
-#: ../../inc/modules/project/views/accessrights.php:279
-#: ../../inc/modules/project/templates/accessrights.tpl:83
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:32
-msgid "Add/delete a chatroom"
-msgstr "Ajouter/supprimer un salon"
-
-#: ../../inc/modules/project/views/accessrights.php:280
-#: ../../inc/modules/project/templates/accessrights.tpl:84
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:33
-msgid "Add/delete a screenshot"
-msgstr "Ajouter/supprimer une copie d'écran"
-
-#: ../../inc/modules/project/views/accessrights.php:311
-msgid "private"
-msgstr "privé"
-
-#: ../../inc/modules/project/views/accessrights.php:313
-msgid "public"
-msgstr "public"
-
-#: ../../inc/modules/project/views/admin.php:68
-msgid "Versions/Features - %(name)s"
-msgstr "Versions/Fonctionnalités - %(name)s"
-
-#: ../../inc/modules/project/views/admin.php:105
-msgid "A position identifier should be an integer."
-msgstr "Un identifiant de position doit être un entier."
-
-#: ../../inc/modules/project/views/admin.php:127
-msgid "No special characters in version number!"
-msgstr "Pas de caractères spéciaux dans le numéro de version !"
 
 #: ../../inc/modules/project/menu.php:90
 #: ../../inc/modules/project/menu.php:106
@@ -1548,48 +1381,60 @@ msgid "Website"
 msgstr "Site web"
 
 #: ../../inc/modules/project/menu.php:104
-#: ../../inc/modules/project/templates/admin.tpl:80
+#: ../../inc/modules/dashboard/templates/features.tpl:138
 msgid "Project"
 msgstr "Projet"
 
 #: ../../inc/modules/project/menu.php:107
 #: ../../inc/modules/project/templates/screenshots.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:90
+#: ../../inc/modules/dashboard/templates/edit.tpl:87
+#: ../../inc/modules/dashboard/templates/features.tpl:87
+#: ../../inc/modules/dashboard/templates/features.tpl:152
+#: ../../inc/modules/dashboard/templates/versions.tpl:87
+#: ../../inc/modules/dashboard/templates/i18n.tpl:87
+#: ../../inc/modules/dashboard/templates/news.tpl:87
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:87
+#: ../../inc/modules/dashboard/templates/downloads.tpl:87
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:87
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:87
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:115
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:87
 msgid "Screenshots"
 msgstr "Copies d'écran"
 
 #: ../../inc/modules/project/menu.php:108
 #: ../../inc/modules/project/templates/statistics.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:100
+#: ../../inc/modules/dashboard/templates/features.tpl:166
 msgid "Statistics"
 msgstr "Statistiques"
 
 #: ../../inc/modules/project/menu.php:115
 #: ../../inc/modules/project/templates/timeline.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:109
+#: ../../inc/modules/dashboard/templates/features.tpl:179
 msgid "Timeline"
 msgstr "Chronologie"
 
 #: ../../inc/modules/project/menu.php:120
 #: ../../inc/modules/users/templates/show.tpl:43
-#: ../../inc/modules/users/templates/dashboard.tpl:85
 #: ../../inc/modules/project/templates/download-default.tpl:1
 #: ../../inc/modules/project/templates/download-version.tpl:1
 #: ../../inc/modules/project/templates/timeline.tpl:19
-#: ../../inc/modules/project/templates/admin.tpl:119
 #: ../../inc/modules/projects/templates/browse.tpl:48
 #: ../../inc/modules/projects/templates/default.tpl:39
 #: ../../inc/modules/paste/templates/show.tpl:5
 #: ../../inc/modules/paste/templates/show.tpl:34
 #: ../../inc/modules/paste/templates/show.tpl:44
+#: ../../inc/modules/dashboard/templates/default.tpl:84
+#: ../../inc/modules/dashboard/templates/features.tpl:192
 msgid "Download"
 msgstr "Téléchargement"
 
-#: ../../inc/modules/project/menu.php:125 ../../inc/classes/error.php:240
-#: ../../inc/modules/users/templates/dashboard.tpl:90
+#: ../../inc/modules/project/menu.php:125
+#: ../../inc/classes/error.php:240
 #: ../../inc/modules/project/templates/browse-diff.tpl:108
 #: ../../inc/modules/project/templates/timeline.tpl:24
-#: ../../inc/modules/project/templates/admin.tpl:129
+#: ../../inc/modules/dashboard/templates/default.tpl:89
+#: ../../inc/modules/dashboard/templates/features.tpl:205
 msgid "Code"
 msgstr "Code"
 
@@ -1607,13 +1452,13 @@ msgstr "Explorer le code"
 
 #: ../../inc/modules/project/menu.php:135
 #: ../../inc/modules/project/templates/statistics.tpl:3
-#: ../../inc/modules/project/templates/admin.tpl:139
+#: ../../inc/modules/dashboard/templates/features.tpl:218
 msgid "Tracker"
 msgstr "Gestionnaire"
 
 #: ../../inc/modules/project/menu.php:137
 #: ../../inc/modules/project/templates/roadmap.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:149
+#: ../../inc/modules/dashboard/templates/features.tpl:232
 msgid "Roadmap"
 msgstr "Feuille de route"
 
@@ -1623,15 +1468,26 @@ msgstr "Feuille de route"
 msgid "Report a bug"
 msgstr "Signaler une anomalie"
 
-#: ../../inc/modules/project/menu.php:145 ../../inc/data/categories.php:49
-#: ../../inc/modules/users/templates/dashboard.tpl:91
+#: ../../inc/modules/project/menu.php:145
+#: ../../inc/data/categories.php:49
 #: ../../inc/modules/project/templates/timeline.tpl:25
 #: ../../inc/modules/project/templates/i18n-default.tpl:1
-#: ../../inc/modules/project/templates/i18n-admin.tpl:1
 #: ../../inc/modules/project/templates/i18n-lang.tpl:1
 #: ../../inc/modules/project/templates/i18n-translate.tpl:1
 #: ../../inc/modules/project/templates/i18n-log.tpl:1
-#: ../../inc/modules/project/templates/admin.tpl:159
+#: ../../inc/modules/dashboard/templates/edit.tpl:63
+#: ../../inc/modules/dashboard/templates/default.tpl:90
+#: ../../inc/modules/dashboard/templates/features.tpl:63
+#: ../../inc/modules/dashboard/templates/features.tpl:245
+#: ../../inc/modules/dashboard/templates/versions.tpl:63
+#: ../../inc/modules/dashboard/templates/i18n.tpl:63
+#: ../../inc/modules/dashboard/templates/i18n.tpl:115
+#: ../../inc/modules/dashboard/templates/news.tpl:63
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:63
+#: ../../inc/modules/dashboard/templates/downloads.tpl:63
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:63
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:63
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:63
 msgid "Internationalization"
 msgstr "Internationalisation"
 
@@ -1667,8 +1523,7 @@ msgstr "Défaut"
 
 #: ../../inc/modules/index/views/default.php:63
 msgid "Registered projects: %(projects)s - Registered users: %(users)s"
-msgstr ""
-"Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
+msgstr "Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
 
 #: ../../inc/modules/index/views/default.php:117
 msgid "Revision %(rev)d commited by %(author)s on %(project)s"
@@ -1689,11 +1544,10 @@ msgstr "Gestionnaire de fichiers - Admin - Administration"
 #: ../../inc/modules/admin/_admin/filemanager.php:187
 #: ../../inc/modules/project/templates/forum-topic.tpl:75
 #: ../../inc/modules/project/templates/bugs-show.tpl:201
-#: ../../inc/modules/project/templates/download-edit.tpl:61
-#: ../../inc/modules/project/templates/admin.tpl:29
 #: ../../inc/modules/admin/templates/admin-data.tpl:24
 #: ../../inc/modules/projects/templates/delete.tpl:10
 #: ../../inc/modules/projects/templates/admin-validate.tpl:21
+#: ../../inc/modules/dashboard/templates/versions.tpl:159
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1709,11 +1563,8 @@ msgstr "Modules - Admin - Administration"
 #: ../../inc/modules/admin/_admin/modules.php:101
 #: ../../inc/modules/admin/_admin/modules.php:133
 #: ../../inc/modules/admin/_admin/modules.php:166
-msgid ""
-"The configuration file for this module doesn't exists or is not writable."
-msgstr ""
-"Le fichier de configuration pour ce module n'existe pas ou n'est pas "
-"modifiable."
+msgid "The configuration file for this module doesn't exists or is not writable."
+msgstr "Le fichier de configuration pour ce module n'existe pas ou n'est pas modifiable."
 
 #: ../../inc/modules/admin/_admin/modules.php:85
 msgid "This module cannot be disabled."
@@ -1725,7 +1576,7 @@ msgstr "Cette vue ne peut pas être désactivée."
 
 #: ../../inc/modules/admin/_admin/modules.php:203
 #: ../../inc/modules/admin/_admin/modules.php:252
-#: ../../inc/modules/users/templates/register.tpl:98
+#: ../../inc/modules/users/templates/register.tpl:100
 msgid "Disable"
 msgstr "Désactiver"
 
@@ -1746,12 +1597,8 @@ msgid "Categories"
 msgstr "Catégories"
 
 #: ../../inc/modules/admin/_admin/data.php:160
-msgid ""
-"This file contains the list of all authorized categories on the forge.<br /"
-">Feel free to edit this list."
-msgstr ""
-"Ce fichier contient la list de toutes les catégories autorisées sur la forge."
-"<br />N'hésitez pas à éditer cette liste."
+msgid "This file contains the list of all authorized categories on the forge.<br />Feel free to edit this list."
+msgstr "Ce fichier contient la list de toutes les catégories autorisées sur la forge.<br />N'hésitez pas à éditer cette liste."
 
 #: ../../inc/modules/admin/_admin/data.php:167
 #: ../../inc/modules/admin/menu.php:45
@@ -1759,13 +1606,8 @@ msgid "Translations"
 msgstr "Traductions"
 
 #: ../../inc/modules/admin/_admin/data.php:168
-msgid ""
-"This file contains the list of all authorized human languages on the forge."
-"<br />This list is conform to the ISO 639 (two-letter) specification."
-msgstr ""
-"Ce fichier contient la liste de tous les langages humains autorisés sur la "
-"forge.<br />Cette liste est conforme à la spécification ISO 639 (à deux "
-"lettres)."
+msgid "This file contains the list of all authorized human languages on the forge.<br />This list is conform to the ISO 639 (two-letter) specification."
+msgstr "Ce fichier contient la liste de tous les langages humains autorisés sur la forge.<br />Cette liste est conforme à la spécification ISO 639 (à deux lettres)."
 
 #: ../../inc/modules/admin/_admin/data.php:176
 #: ../../inc/modules/admin/menu.php:46
@@ -1773,14 +1615,8 @@ msgid "Languages"
 msgstr "Langages"
 
 #: ../../inc/modules/admin/_admin/data.php:177
-msgid ""
-"This file contains the list of all authorized languages on the forge.<br /"
-">Please consider before editing this list that a language listed here is "
-"assumed to be highlightable with GeSHi."
-msgstr ""
-"Ce fichier contient la liste de tous les langages autorisés sur la forge."
-"<br />Merci de noter avant d'éditer cette liste que chaque langage listé ici "
-"est considéré comme coloriable avec GeSHi."
+msgid "This file contains the list of all authorized languages on the forge.<br />Please consider before editing this list that a language listed here is assumed to be highlightable with GeSHi."
+msgstr "Ce fichier contient la liste de tous les langages autorisés sur la forge.<br />Merci de noter avant d'éditer cette liste que chaque langage listé ici est considéré comme coloriable avec GeSHi."
 
 #: ../../inc/modules/admin/_admin/data.php:185
 #: ../../inc/modules/admin/menu.php:47
@@ -1792,23 +1628,22 @@ msgid "this page"
 msgstr "cette page"
 
 #: ../../inc/modules/admin/_admin/data.php:189
-msgid ""
-"This is the list of all authorized license on the forge.<br />You can add, "
-"delete or edit all these licenses. Feel fre to edit this list if you want to "
-"edit the license's panel on your forge. If you are searching for free (as in "
-"freedom) licenses, you can take a look at %(link)s."
-msgstr ""
-"Ceci est la liste de toutes les licences autorisées sur la forge.<br />Vous "
-"pouvez ajouter, supprimer ou éditer toutes ces licences. N'hésitez pas à "
-"éditer cette liste si vous voulez changer le panel de licences sur votre "
-"forge. Si vous cherchez des licences libres, vous pouvez jetez un œil à %"
-"(link)s."
+msgid "This is the list of all authorized license on the forge.<br />You can add, delete or edit all these licenses. Feel fre to edit this list if you want to edit the license's panel on your forge. If you are searching for free (as in freedom) licenses, you can take a look at %(link)s."
+msgstr "Ceci est la liste de toutes les licences autorisées sur la forge.<br />Vous pouvez ajouter, supprimer ou éditer toutes ces licences. N'hésitez pas à éditer cette liste si vous voulez changer le panel de licences sur votre forge. Si vous cherchez des licences libres, vous pouvez jetez un œil à %(link)s."
 
 #: ../../inc/modules/admin/views/default.php:32
 #: ../../inc/classes/template.php:837
-#: ../../inc/modules/project/templates/i18n-default.tpl:4
-#: ../../inc/modules/project/templates/i18n-admin.tpl:3
 #: ../../inc/modules/admin/templates/default.tpl:1
+#: ../../inc/modules/dashboard/templates/edit.tpl:12
+#: ../../inc/modules/dashboard/templates/features.tpl:12
+#: ../../inc/modules/dashboard/templates/versions.tpl:12
+#: ../../inc/modules/dashboard/templates/i18n.tpl:12
+#: ../../inc/modules/dashboard/templates/news.tpl:12
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:12
+#: ../../inc/modules/dashboard/templates/downloads.tpl:12
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:12
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:12
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:12
 msgid "Administration"
 msgstr "Administration"
 
@@ -1868,7 +1703,8 @@ msgstr "Éditer le profil"
 
 #: ../../inc/modules/head_member/head_member.php:153
 #: ../../inc/modules/projects/views/add.php:84
-#: ../../inc/modules/projects/menu.php:120 ../../inc/classes/template.php:913
+#: ../../inc/modules/projects/menu.php:120
+#: ../../inc/classes/template.php:913
 #: ../../inc/modules/projects/templates/add.tpl:10
 msgid "Add a project"
 msgstr "Ajouter un projet"
@@ -1891,6 +1727,9 @@ msgid ""
 "\n"
 "Your project %(prj)s has been approved.\n"
 msgstr ""
+"Salut, %(u)s.\n"
+"\n"
+"Votre projet %(prj)s a été accepté.\n"
 
 #: ../../inc/modules/projects/_admin/menu.php:36
 msgid "Validation"
@@ -1911,70 +1750,48 @@ msgid "Bad request."
 msgstr "Requête invalide."
 
 #: ../../inc/modules/projects/views/browse.php:60
-msgid ""
-"Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets classés en <strong>%(category)s</"
-"strong>."
+msgid "Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets classés en <strong>%(category)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:61
 msgid "Browsing projects filed under %(category)s"
 msgstr "Exploration de de projets classés en %(category)s"
 
 #: ../../inc/modules/projects/views/browse.php:70
-msgid ""
-"Browsing <strong>%d</strong> projects published under <strong>%(license)s</"
-"strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets publiés sous <strong>%(license)s</"
-"strong>."
+msgid "Browsing <strong>%d</strong> projects published under <strong>%(license)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets publiés sous <strong>%(license)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:71
 msgid "Browsing projects published under %(license)s"
 msgstr "Exploration de projets publiés sous %(license)s"
 
 #: ../../inc/modules/projects/views/browse.php:80
-msgid ""
-"Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</"
-"strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets programmés avec <strong>%"
-"(language)s</strong>."
+msgid "Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets programmés avec <strong>%(language)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:81
 msgid "Browsing projects programmed with %(language)s"
 msgstr "Exploration de programmés avec %(language)s"
 
 #: ../../inc/modules/projects/views/browse.php:90
-msgid ""
-"Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets disponibles en <strong>%(i18n)s</"
-"strong>."
+msgid "Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets disponibles en <strong>%(i18n)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:91
 msgid "Browsing projects available in %(i18n)s"
 msgstr "Exploration de projets disponibles en %(i18n)s"
 
 #: ../../inc/modules/projects/views/browse.php:100
-msgid ""
-"Browsing <strong>%d</strong> projects available under <strong>%(platform)s</"
-"strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets disponibles sous <strong>%"
-"(platform)s</strong>."
+msgid "Browsing <strong>%d</strong> projects available under <strong>%(platform)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets disponibles sous <strong>%(platform)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:101
 msgid "Browsing projects available under %(platform)s"
 msgstr "Exploration de projets disponibles sous %(platform)s"
 
 #: ../../inc/modules/projects/views/browse.php:107
-msgid ""
-"Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</"
-"strong>."
-msgstr ""
-"Exploration de <strong>%d</strong> projets disponibles liés à <strong>%(tag)"
-"s</strong>."
+msgid "Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</strong>."
+msgstr "Exploration de <strong>%d</strong> projets disponibles liés à <strong>%(tag)s</strong>."
 
 #: ../../inc/modules/projects/views/browse.php:108
 msgid "Browsing projects available related to %(tag)s"
@@ -2063,12 +1880,8 @@ msgid "You should write the URL name of your project."
 msgstr "Vous devez écrire le nom URL de votre projet."
 
 #: ../../inc/modules/projects/views/add.php:147
-msgid ""
-"No special characters in URL name (Authorized characters are 0-9, a-z and "
-"_-)."
-msgstr ""
-"Pas de caractères spéciaux dans le nom URL (Les caractères autorisés sont 0-"
-"9, a-z et _-)."
+msgid "No special characters in URL name (Authorized characters are 0-9, a-z and _-)."
+msgstr "Pas de caractères spéciaux dans le nom URL (Les caractères autorisés sont 0-9, a-z et _-)."
 
 #: ../../inc/modules/projects/views/add.php:150
 msgid "This project already exists."
@@ -2108,7 +1921,7 @@ msgstr "Vous devez choisir les plateformes disponibles pour votre projet."
 msgid "Your project have been added to the queue and have to be validated!"
 msgstr "Votre projet a été ajouté à la queue et doit être validé !"
 
-#: ../../inc/modules/projects/views/add.php:363
+#: ../../inc/modules/projects/views/add.php:379
 msgid "Your project have been added to CodingTeam!"
 msgstr "Votre projet a été ajouté à CodingTeam !"
 
@@ -2137,7 +1950,7 @@ msgid "License"
 msgstr "Licence"
 
 #: ../../inc/modules/projects/menu.php:104
-#: ../../inc/modules/project/templates/i18n-default.tpl:22
+#: ../../inc/modules/project/templates/i18n-default.tpl:17
 #: ../../inc/modules/projects/templates/projectsmap.tpl:33
 #: ../../inc/modules/paste/templates/default.tpl:13
 msgid "Language"
@@ -2148,20 +1961,12 @@ msgid "Paste to the notepad"
 msgstr "Coller sur le bloc-notes"
 
 #: ../../inc/modules/paste/views/new.php:83
-msgid ""
-"You need to choose a title, a language and you have to enter the text to "
-"paste."
-msgstr ""
-"Vous devez choisir un titre, un langage et vous devez entrer un texte pour "
-"pouvoir le coller."
+msgid "You need to choose a title, a language and you have to enter the text to paste."
+msgstr "Vous devez choisir un titre, un langage et vous devez entrer un texte pour pouvoir le coller."
 
 #: ../../inc/modules/paste/views/new.php:104
-msgid ""
-"You need to choose a title, a nickname, a language and you have to enter the "
-"text to paste."
-msgstr ""
-"Vous devez choisir un titre, un pseudonyme, un langage et vous devez entrer "
-"un texte pour pouvoir le coller."
+msgid "You need to choose a title, a nickname, a language and you have to enter the text to paste."
+msgstr "Vous devez choisir un titre, un pseudonyme, un langage et vous devez entrer un texte pour pouvoir le coller."
 
 #: ../../inc/modules/paste/views/new.php:175
 #: ../../inc/modules/paste/views/download.php:46
@@ -2202,6 +2007,215 @@ msgstr "Dernières entrées"
 #: ../../inc/modules/paste/templates/new.tpl:63
 msgid "Paste!"
 msgstr "Coller !"
+
+#: ../../inc/modules/dashboard/menu.php:37
+#: ../../inc/modules/dashboard/views/default.php:57
+#: ../../inc/modules/dashboard/templates/edit.tpl:3
+#: ../../inc/modules/dashboard/templates/features.tpl:3
+#: ../../inc/modules/dashboard/templates/versions.tpl:3
+#: ../../inc/modules/dashboard/templates/i18n.tpl:3
+#: ../../inc/modules/dashboard/templates/news.tpl:3
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:3
+#: ../../inc/modules/dashboard/templates/downloads.tpl:3
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:3
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:3
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:3
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: ../../inc/modules/dashboard/views/edit.php:72
+#: ../../inc/modules/dashboard/views/features.php:69
+#: ../../inc/modules/dashboard/views/versions.php:69
+#: ../../inc/modules/dashboard/views/i18n.php:77
+#: ../../inc/modules/dashboard/views/news.php:70
+#: ../../inc/modules/dashboard/views/accessrights.php:70
+#: ../../inc/modules/dashboard/views/downloads.php:69
+#: ../../inc/modules/dashboard/views/chatrooms.php:69
+#: ../../inc/modules/dashboard/views/screenshots.php:69
+#: ../../inc/modules/dashboard/views/briefcase.php:99
+msgid "Edit a project - Dashboard"
+msgstr "Éditer un projet - Tableau de bord"
+
+#: ../../inc/modules/dashboard/views/default.php:140
+msgid "%(nick)s's dashboard"
+msgstr "Tableau de bord de %(nick)s"
+
+#: ../../inc/modules/dashboard/views/default.php:142
+msgid "Latest events for %(nick)s."
+msgstr "Derniers évènements pour %(nick)s."
+
+#: ../../inc/modules/dashboard/views/versions.php:104
+msgid "A position identifier should be an integer."
+msgstr "Un identifiant de position doit être un entier."
+
+#: ../../inc/modules/dashboard/views/versions.php:126
+msgid "No special characters in version number!"
+msgstr "Pas de caractères spéciaux dans le numéro de version !"
+
+#: ../../inc/modules/dashboard/views/i18n.php:111
+msgid "This lang is not your current base language."
+msgstr "Cette langue n'est pas votre langue de base actuelle."
+
+#: ../../inc/modules/dashboard/views/i18n.php:118
+#: ../../inc/modules/dashboard/views/i18n.php:154
+msgid "This lang is your current base language."
+msgstr "Cette langue est votre langue de base actuelle."
+
+#: ../../inc/modules/dashboard/views/i18n.php:147
+msgid "You have to select a language to export."
+msgstr "Vous devez sélectionner une langue pour l'export."
+
+#: ../../inc/modules/dashboard/views/accessrights.php:232
+msgid "You cannot add the project initiator as administrator!"
+msgstr "Vous ne pouvez pas ajouter l'initiateur du projet comme administrateur !"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:289
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:247
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:290
+msgid "Edit/delete the project"
+msgstr "Éditer/supprimer le projet"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:290
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:248
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:291
+msgid "Code commits"
+msgstr "Commits"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:291
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:249
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:292
+msgid "Add/edit/delete a version"
+msgstr "Ajouter/éditer/supprimer une version"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:292
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:250
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:293
+msgid "Add/edit/delete a download"
+msgstr "Ajouter/éditer/supprimer un téléchargement"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:293
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:251
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:294
+msgid "Edit/delete a bug report"
+msgstr "Éditer/supprimer une anomalie"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:294
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:252
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:295
+msgid "Edit a bug report"
+msgstr "Éditer une anomalie"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:295
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:253
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:296
+msgid "Import/export translation files"
+msgstr "Importer/exporter les fichiers de traduction"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:296
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:254
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:297
+msgid "Delete all translated files"
+msgstr "Supprimer tous les fichiers de traduction"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:297
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:255
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:298
+msgid "Add/edit/delete a news"
+msgstr "Ajouter/éditer/supprimer une actualité"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:298
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:256
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:299
+msgid "Add/edit a news"
+msgstr "Ajouter/éditer une actualité"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:299
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:257
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:300
+msgid "Edit/close/delete a topic"
+msgstr "Éditer/fermer/supprimer un sujet"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:300
+#: ../../inc/modules/project/templates/forum-add.tpl:6
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:258
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:301
+msgid "Edit a topic"
+msgstr "Éditer un sujet"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:301
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:259
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:302
+msgid "Add/delete a chatroom"
+msgstr "Ajouter/supprimer un salon"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:302
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:260
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:303
+msgid "Add/delete a screenshot"
+msgstr "Ajouter/supprimer une copie d'écran"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:303
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:261
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:304
+msgid "Add/edit/delete access rights"
+msgstr "Ajouter/éditer/supprimer les droits d'accès"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:304
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:262
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:305
+msgid "Enable/disable features"
+msgstr "Activer/désactiver des fonctionnalités"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:305
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:263
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:306
+msgid "Add/delete a file (briefcase)"
+msgstr "Ajouter/supprimer un fichier (porte-documents)"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:356
+msgid "private"
+msgstr "privé"
+
+#: ../../inc/modules/dashboard/views/accessrights.php:358
+msgid "public"
+msgstr "public"
+
+#: ../../inc/modules/dashboard/views/downloads.php:112
+#: ../../inc/modules/dashboard/views/downloads.php:342
+msgid "Download not found."
+msgstr "Téléchargement non trouvé."
+
+#: ../../inc/modules/dashboard/views/downloads.php:115
+#: ../../inc/modules/dashboard/views/downloads.php:346
+msgid "You cannot edit or delete a download that are not yours."
+msgstr "Vous ne pouvez pas éditer ou ajouter un téléchargement qui n'est pas le vôtre."
+
+#: ../../inc/modules/dashboard/views/downloads.php:144
+#: ../../inc/modules/dashboard/views/downloads.php:282
+msgid "You should write a download name!"
+msgstr "Vous devez écrire un nom de téléchargement !"
+
+#: ../../inc/modules/dashboard/views/downloads.php:159
+#: ../../inc/modules/dashboard/views/downloads.php:240
+#: ../../inc/modules/dashboard/views/screenshots.php:118
+msgid "You should choose the URL of the file."
+msgstr "Vous devez choisir l'URL du fichier."
+
+#: ../../inc/modules/dashboard/views/downloads.php:218
+msgid "Your download has been edited!"
+msgstr "Votre téléchargement a été édité !"
+
+#: ../../inc/modules/dashboard/views/downloads.php:291
+msgid "Your download have been added!"
+msgstr "Votre téléchargement a été ajouté !"
+
+#: ../../inc/modules/dashboard/views/screenshots.php:107
+msgid "You should write a name!"
+msgstr "Vous devez écrire un nom !"
+
+#: ../../inc/modules/dashboard/views/screenshots.php:159
+msgid "Your screenshot have been added!"
+msgstr "Votre copie d'écran a été ajoutée !"
 
 #: ../../inc/data/i18n.php:2
 msgid "Afar"
@@ -2655,11 +2669,13 @@ msgstr ""
 msgid "Nauru"
 msgstr ""
 
-#: ../../inc/data/i18n.php:115 ../../inc/data/i18n.php:120
+#: ../../inc/data/i18n.php:115
+#: ../../inc/data/i18n.php:120
 msgid "Norwegia"
 msgstr ""
 
-#: ../../inc/data/i18n.php:116 ../../inc/data/i18n.php:122
+#: ../../inc/data/i18n.php:116
+#: ../../inc/data/i18n.php:122
 msgid "Ndebele"
 msgstr ""
 
@@ -3071,7 +3087,8 @@ msgstr "Mail et carnet d'adresses"
 msgid "Monitoring"
 msgstr "Surveillance"
 
-#: ../../inc/data/categories.php:34 ../../inc/data/categories.php:64
+#: ../../inc/data/categories.php:34
+#: ../../inc/data/categories.php:64
 msgid "Utilities"
 msgstr "Utilitaires"
 
@@ -3220,12 +3237,8 @@ msgid "Memory dump"
 msgstr "Copie de la mémoire"
 
 #: ../../inc/classes/error.php:256
-msgid ""
-"You can see a memory dump and the source code because <strong>show_debug</"
-"strong> is activated in the configuration."
-msgstr ""
-"Vous pouvez voir une copie de la mémoire et le code source parce que "
-"<strong>show_debug</strong> est activé dans la configuration."
+msgid "You can see a memory dump and the source code because <strong>show_debug</strong> is activated in the configuration."
+msgstr "Vous pouvez voir une copie de la mémoire et le code source parce que <strong>show_debug</strong> est activé dans la configuration."
 
 #: ../../inc/classes/error.php:270
 msgid "Something goes wrong"
@@ -3240,12 +3253,8 @@ msgid "Go to the index"
 msgstr "Aller à l'accueil"
 
 #: ../../inc/classes/error.php:301
-msgid ""
-"If you were trying to find something on the forge, you should try to search "
-"it."
-msgstr ""
-"Si vous essayez de trouver quelque chose sur la forge, vous devriez essayer "
-"de la chercher."
+msgid "If you were trying to find something on the forge, you should try to search it."
+msgstr "Si vous essayez de trouver quelque chose sur la forge, vous devriez essayer de la chercher."
 
 #: ../../inc/classes/error.php:318
 msgid "Access denied"
@@ -3264,7 +3273,7 @@ msgid "An error has occured."
 msgstr "Une erreur est survenue."
 
 #: ../../inc/classes/error.php:328
-#: ../../inc/modules/users/templates/dashboard.tpl:110
+#: ../../inc/modules/dashboard/templates/default.tpl:109
 msgid "Report"
 msgstr "Rapport"
 
@@ -3298,35 +3307,26 @@ msgstr "Contacter votre admin serveur"
 
 #: ../../inc/classes/error.php:349
 msgid "It is the first thing to do when you see a bug on your forge."
-msgstr ""
-"C'est la première chose à faire lorsque vous voyez une anomalie sur votre "
-"forge."
+msgstr "C'est la première chose à faire lorsque vous voyez une anomalie sur votre forge."
 
 #: ../../inc/classes/error.php:353
 msgid "Report this bug to upstream"
 msgstr "Signaler l'anomalie en amont"
 
 #: ../../inc/classes/error.php:354
-msgid ""
-"You can send all datas on this page to the CodingTeam bug tracker at this "
-"page: %(url)s."
-msgstr ""
-"Vous pouvez envoyer toutes les données de cette page au gestionnaire "
-"d'anomalies de CodingTeam à cette page : %(url)s."
+msgid "You can send all datas on this page to the CodingTeam bug tracker at this page: %(url)s."
+msgstr "Vous pouvez envoyer toutes les données de cette page au gestionnaire d'anomalies de CodingTeam à cette page : %(url)s."
 
 #: ../../inc/classes/error.php:359
-msgid ""
-"Be careful not to transmit private data! Also, be sure that this bug "
-"concerns only the CodingTeam development team."
-msgstr ""
-"Soyez attentifs de ne pas transmettre de données privées ! Aussi, soyez sûrs "
-"que cette anomalie ne concerne que l'équipe de développement de CodingTeam."
+msgid "Be careful not to transmit private data! Also, be sure that this bug concerns only the CodingTeam development team."
+msgstr "Soyez attentifs de ne pas transmettre de données privées ! Aussi, soyez sûrs que cette anomalie ne concerne que l'équipe de développement de CodingTeam."
 
 #: ../../inc/classes/codingteam.php:263
 msgid "Please log in."
 msgstr "Merci de vous identifier."
 
-#: ../../inc/classes/template.php:674 ../../inc/globalFunctions.php:582
+#: ../../inc/classes/template.php:674
+#: ../../inc/globalFunctions.php:582
 msgid "This feature has been disabled by an administrator."
 msgstr "Cette fonctionnalité a été désactivée par un administrateur."
 
@@ -3338,24 +3338,23 @@ msgstr "Propulsé par CodingTeam %(version)s"
 msgid "Executed in %(sec)d seconds (%(sqlsec)d for SQL)."
 msgstr "Exécuté en %(sec)d secondes (%(sqlsec)d pour SQL)."
 
-#: ../../inc/classes/session.sql.php:124 ../../inc/classes/session.php:149
-#: ../../inc/classes/session.php:213 ../../inc/classes/session.xmpp.php:123
+#: ../../inc/classes/session.sql.php:124
+#: ../../inc/classes/session.php:149
+#: ../../inc/classes/session.php:213
+#: ../../inc/classes/session.xmpp.php:123
 msgid "Banned or deleted members cannot log in."
 msgstr "Les membres bannis ou supprimés ne peuvent se connecter."
 
 #: ../../inc/classes/session.sql.php:161
 msgid "Authentification error! Please verify your password (case-sensitive)."
-msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à "
-"la casse)."
+msgstr "Erreur d'authentification ! Merci de vérifier votre mot de pase (sensible à la casse)."
 
 #: ../../inc/classes/session.sql.php:171
 msgid "Authentification error! Please verify your nickname (case-sensitive)."
-msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à "
-"la casse)."
+msgstr "Erreur d'authentification ! Merci de vérifier votre pseudonyme (sensible à la casse)."
 
-#: ../../inc/classes/svg.php:102 ../../inc/classes/svg.php:121
+#: ../../inc/classes/svg.php:102
+#: ../../inc/classes/svg.php:121
 #: ../../inc/classes/svg.php:140
 msgid "Not enough values to proceed!"
 msgstr "Pas assez de valeurs pour procéder !"
@@ -3383,19 +3382,19 @@ msgstr "Authentification rejetée."
 
 #: ../../inc/classes/session.xmpp.php:223
 msgid "Authentification error! Please verify your Jabber ID (case-sensitive)."
-msgstr ""
-"Erreur d'authentification ! Merci de vérifier votre Jabber ID (sensible à la "
-"casse)."
+msgstr "Erreur d'authentification ! Merci de vérifier votre Jabber ID (sensible à la casse)."
 
 #: ../../inc/globalFunctions.php:1039
 msgid "Page %(n)d on %(t)d"
 msgstr "Page %(n)d sur %(t)d"
 
-#: ../../inc/globalFunctions.php:1049 ../../inc/globalFunctions.php:1052
+#: ../../inc/globalFunctions.php:1049
+#: ../../inc/globalFunctions.php:1052
 msgid "First (%(n)d)"
 msgstr "Première (%(n)d)"
 
-#: ../../inc/globalFunctions.php:1076 ../../inc/globalFunctions.php:1078
+#: ../../inc/globalFunctions.php:1076
+#: ../../inc/globalFunctions.php:1078
 msgid "Last (%(n)d)"
 msgstr "Dernière (%(n)d)"
 
@@ -3411,19 +3410,28 @@ msgstr "Utilisateur supprimé"
 msgid "Registered on %(date)s."
 msgstr "Enregistré le %(date)s."
 
-#: ../../inc/globalFunctions.php:1213 ../../inc/globalFunctions.php:1216
+#: ../../inc/globalFunctions.php:1212
+#: ../../inc/globalFunctions.php:1215
+msgid "Send a private message"
+msgstr "Envoyer un message privé"
+
+#: ../../inc/globalFunctions.php:1219
+#: ../../inc/globalFunctions.php:1222
 msgid "Send a mail to this user"
 msgstr "Envoyer un mail à cet utilisateur"
 
-#: ../../inc/globalFunctions.php:1221 ../../inc/globalFunctions.php:1224
+#: ../../inc/globalFunctions.php:1227
+#: ../../inc/globalFunctions.php:1230
 msgid "Contact this user by Jabber"
 msgstr "Contacter cet utilisateur par Jabber"
 
-#: ../../inc/globalFunctions.php:1229 ../../inc/globalFunctions.php:1232
+#: ../../inc/globalFunctions.php:1235
+#: ../../inc/globalFunctions.php:1238
 msgid "View the website of the user"
 msgstr "Voir le site web de cet utilisateur"
 
-#: ../../inc/globalFunctions.php:1236 ../../inc/globalFunctions.php:1239
+#: ../../inc/globalFunctions.php:1242
+#: ../../inc/globalFunctions.php:1245
 #: ../../inc/modules/project/templates/default.tpl:3
 msgid "OpenForge API"
 msgstr "API OpenForge"
@@ -3433,12 +3441,8 @@ msgid "Step 1: Verify your email"
 msgstr "Étape 1 : Vérifier votre email"
 
 #: ../../inc/modules/users/templates/password.tpl:10
-msgid ""
-"Write the email address of your account. You will soon receive a key for the "
-"step 2."
-msgstr ""
-"Écrivez l'adresse email de votre compte. Vous recevrez bientôt une clef pour "
-"l'étape 2."
+msgid "Write the email address of your account. You will soon receive a key for the step 2."
+msgstr "Écrivez l'adresse email de votre compte. Vous recevrez bientôt une clef pour l'étape 2."
 
 #: ../../inc/modules/users/templates/password.tpl:13
 msgid "Email: "
@@ -3455,9 +3459,7 @@ msgstr "Étape 2 : Créer un nouveau mot de passe"
 
 #: ../../inc/modules/users/templates/password.tpl:21
 msgid "Write the key you just receive by mail and set your new password."
-msgstr ""
-"Écrivez la clef que vous venez de recevoir par mail et définissez votre "
-"nouveau mot de passe."
+msgstr "Écrivez la clef que vous venez de recevoir par mail et définissez votre nouveau mot de passe."
 
 #: ../../inc/modules/users/templates/password.tpl:24
 msgid "Key: "
@@ -3473,7 +3475,7 @@ msgstr "Confirmation du mot de passe : "
 
 #: ../../inc/modules/users/templates/register.tpl:8
 #: ../../inc/modules/jabber/templates/fortunes-add.tpl:17
-#: ../../inc/modules/project/templates/bugs-add.tpl:35
+#: ../../inc/modules/project/templates/bugs-add.tpl:36
 #: ../../inc/modules/project/templates/bugs-show.tpl:274
 #: ../../inc/modules/project/templates/forum-add.tpl:37
 #: ../../inc/modules/project/templates/forum-answer.tpl:21
@@ -3484,17 +3486,14 @@ msgstr "Sécurité par captcha :"
 
 #: ../../inc/modules/users/templates/register.tpl:9
 #: ../../inc/modules/jabber/templates/fortunes-add.tpl:18
-#: ../../inc/modules/project/templates/bugs-add.tpl:36
+#: ../../inc/modules/project/templates/bugs-add.tpl:37
 #: ../../inc/modules/project/templates/bugs-show.tpl:275
 #: ../../inc/modules/project/templates/forum-add.tpl:38
 #: ../../inc/modules/project/templates/forum-answer.tpl:22
 #: ../../inc/modules/project/templates/doc-edit.tpl:25
 #: ../../inc/modules/paste/templates/new.tpl:34
-msgid ""
-"In order to check you are not a robot, please answer to that simple question:"
-msgstr ""
-"Dans le but de vérifier que vous n'êtes pas un robot, merci de répondre à "
-"cette question simple :"
+msgid "In order to check you are not a robot, please answer to that simple question:"
+msgstr "Dans le but de vérifier que vous n'êtes pas un robot, merci de répondre à cette question simple :"
 
 #: ../../inc/modules/users/templates/register.tpl:18
 msgid "Last modification: %(date)s"
@@ -3510,7 +3509,7 @@ msgstr "Informations sur le compte"
 
 #: ../../inc/modules/users/templates/register.tpl:25
 #: ../../inc/modules/jabber/templates/fortunes-add.tpl:23
-#: ../../inc/modules/project/templates/bugs-add.tpl:46
+#: ../../inc/modules/project/templates/bugs-add.tpl:47
 #: ../../inc/modules/project/templates/bugs-show.tpl:285
 #: ../../inc/modules/project/templates/forum-add.tpl:47
 #: ../../inc/modules/project/templates/jabber-joinroom.tpl:7
@@ -3530,9 +3529,7 @@ msgstr "Retapez votre mot de passe :"
 
 #: ../../inc/modules/users/templates/register.tpl:33
 msgid "You cannot change your nickname and your password here."
-msgstr ""
-"Vous ne pouvez pas changer votre pseudonyme et votre mot de passe lorsque "
-"vous êtes connectés."
+msgstr "Vous ne pouvez pas changer votre pseudonyme et votre mot de passe lorsque vous êtes connectés."
 
 #: ../../inc/modules/users/templates/register.tpl:37
 #: ../../inc/modules/users/templates/register.tpl:89
@@ -3600,15 +3597,15 @@ msgstr "Notifications :"
 msgid "Via e-mail"
 msgstr "Via e-mail"
 
-#: ../../inc/modules/users/templates/register.tpl:97
+#: ../../inc/modules/users/templates/register.tpl:98
 msgid "Via Jabber/XMPP"
 msgstr "Via Jabber/XMPP"
 
-#: ../../inc/modules/users/templates/register.tpl:104
+#: ../../inc/modules/users/templates/register.tpl:106
 msgid "Register a new account"
 msgstr "Enregistrer un nouveau compte"
 
-#: ../../inc/modules/users/templates/register.tpl:104
+#: ../../inc/modules/users/templates/register.tpl:106
 msgid "Edit your account"
 msgstr "Éditer votre compte"
 
@@ -3618,8 +3615,8 @@ msgid "Document title:"
 msgstr "Titre du document :"
 
 #: ../../inc/modules/users/templates/admin-tou.tpl:22
-#: ../../inc/modules/project/templates/news-add.tpl:18
 #: ../../inc/modules/index/templates/admin-textview.tpl:22
+#: ../../inc/modules/dashboard/templates/news.tpl:166
 msgid "Content:"
 msgstr "Contenu :"
 
@@ -3630,8 +3627,8 @@ msgid "Preview"
 msgstr "Prévisualiser"
 
 #: ../../inc/modules/users/templates/admin-tou.tpl:26
-#: ../../inc/modules/project/templates/news-add.tpl:22
 #: ../../inc/modules/index/templates/admin-textview.tpl:26
+#: ../../inc/modules/dashboard/templates/news.tpl:170
 msgid "Set up"
 msgstr "Valider"
 
@@ -3676,12 +3673,8 @@ msgid "Banned"
 msgstr "Bannis"
 
 #: ../../inc/modules/users/templates/admin-manage.tpl:45
-msgid ""
-"You are about to delete an user. This action is unrecoverable and the "
-"profile will be deleted."
-msgstr ""
-"Vous êtes en train de supprimer un utilisateur. Cette action est "
-"irrémédiable et le profil sera supprimé."
+msgid "You are about to delete an user. This action is unrecoverable and the profile will be deleted."
+msgstr "Vous êtes en train de supprimer un utilisateur. Cette action est irrémédiable et le profil sera supprimé."
 
 #: ../../inc/modules/users/templates/admin-manage.tpl:45
 msgid "Deleted"
@@ -3726,6 +3719,7 @@ msgstr "Nom du projet"
 #: ../../inc/modules/users/templates/show.tpl:28
 #: ../../inc/modules/projects/templates/browse.tpl:20
 #: ../../inc/modules/projects/templates/default.tpl:23
+#: ../../inc/modules/dashboard/templates/edit.tpl:159
 msgid "Popularity"
 msgstr "Popularité"
 
@@ -3735,6 +3729,18 @@ msgstr "Popularité"
 #: ../../inc/modules/index/templates/default.tpl:54
 #: ../../inc/modules/projects/templates/browse.tpl:25
 #: ../../inc/modules/projects/templates/default.tpl:24
+#: ../../inc/modules/dashboard/templates/edit.tpl:55
+#: ../../inc/modules/dashboard/templates/edit.tpl:140
+#: ../../inc/modules/dashboard/templates/features.tpl:55
+#: ../../inc/modules/dashboard/templates/versions.tpl:55
+#: ../../inc/modules/dashboard/templates/i18n.tpl:55
+#: ../../inc/modules/dashboard/templates/news.tpl:55
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:55
+#: ../../inc/modules/dashboard/templates/downloads.tpl:55
+#: ../../inc/modules/dashboard/templates/downloads.tpl:115
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:55
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:55
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:55
 msgid "Downloads"
 msgstr "Téléchargements"
 
@@ -3745,36 +3751,33 @@ msgid "Filed in: "
 msgstr "Catégorisé dans : "
 
 #: ../../inc/modules/users/templates/briefcase.tpl:2
-msgid ""
-"This is your briefcase, you can upload here all files that you need for your "
-"projects."
-msgstr ""
-"Ceci est votre porte-documents, vous pouvez y mettre tous les fichiers dont "
-"vous avez besoin pour vos projets."
+msgid "This is your briefcase, you can upload here all files that you need for your projects."
+msgstr "Ceci est votre porte-documents, vous pouvez y mettre tous les fichiers dont vous avez besoin pour vos projets."
 
 #: ../../inc/modules/users/templates/briefcase.tpl:4
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:126
 msgid "Upload a file"
 msgstr "Envoyer un fichier"
 
 #: ../../inc/modules/users/templates/briefcase.tpl:13
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:135
 msgid "Upload"
 msgstr "Mise en ligne"
 
 #: ../../inc/modules/users/templates/briefcase.tpl:17
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:141
 msgid "Your files…"
 msgstr "Vos fichiers…"
 
 #: ../../inc/modules/users/templates/briefcase.tpl:18
-msgid ""
-"You are using <strong>%(s)d</strong> Mo on <strong>%(q)d</strong> Mo (%(f)d "
-"files)."
-msgstr ""
-"Vous utilisez <strong>%(s)d</strong> Mo sur <strong>%(q)d</strong> Mo (%(f)d "
-"fichiers)."
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:142
+msgid "You are using <strong>%(s)d</strong> Mo on <strong>%(q)d</strong> Mo (%(f)d files)."
+msgstr "Vous utilisez <strong>%(s)d</strong> Mo sur <strong>%(q)d</strong> Mo (%(f)d fichiers)."
 
 #: ../../inc/modules/users/templates/briefcase.tpl:23
 #: ../../inc/modules/project/templates/browse-folder.tpl:71
 #: ../../inc/modules/admin/templates/admin-filemanager.tpl:17
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:147
 msgid "File name"
 msgstr "Nom du fichier"
 
@@ -3783,15 +3786,18 @@ msgstr "Nom du fichier"
 #: ../../inc/modules/project/templates/download-version.tpl:10
 #: ../../inc/modules/project/templates/browse-folder.tpl:72
 #: ../../inc/modules/admin/templates/admin-filemanager.tpl:18
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:148
 msgid "Size"
 msgstr "Taille"
 
 #: ../../inc/modules/users/templates/briefcase.tpl:25
 #: ../../inc/modules/admin/templates/admin-filemanager.tpl:19
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:149
 msgid "Options"
 msgstr "Options"
 
 #: ../../inc/modules/users/templates/briefcase.tpl:40
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:164
 msgid "Do you really want to delete this file?"
 msgstr "Voulez-vous vraiment supprimer ce fichier ?"
 
@@ -3817,7 +3823,7 @@ msgstr "Avec"
 #: ../../inc/modules/users/templates/messages-default.tpl:14
 #: ../../inc/modules/project/templates/doc-log.tpl:10
 #: ../../inc/modules/project/templates/browse-folder.tpl:74
-#: ../../inc/modules/project/templates/browse-log.tpl:23
+#: ../../inc/modules/project/templates/browse-log.tpl:28
 #: ../../inc/modules/projects/templates/admin-validate.tpl:8
 msgid "Date"
 msgstr "Date"
@@ -3825,59 +3831,6 @@ msgstr "Date"
 #: ../../inc/modules/users/templates/messages-default.tpl:56
 msgid "No messages."
 msgstr "Pas de message."
-
-#: ../../inc/modules/users/templates/dashboard.tpl:1
-msgid "Dashboard for %(nick)s"
-msgstr "Tableau de bord pour %(nick)s"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:4
-msgid "Personal timeline"
-msgstr "Chronologie personnelle"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:13
-msgid "My projects"
-msgstr "Mes projets"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:19
-#: ../../inc/modules/users/templates/dashboard.tpl:52
-msgid "%(nb)d projects"
-msgstr "%(nb)d projets"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:36
-#: ../../inc/modules/users/templates/dashboard.tpl:69
-msgid "There are no projects."
-msgstr "Il n'y a pas de projets."
-
-#: ../../inc/modules/users/templates/dashboard.tpl:46
-msgid "Projects in which I contribute"
-msgstr "Projets dans lesquels je contribue"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:78
-#: ../../inc/modules/project/templates/timeline.tpl:8
-msgid "Configure this timeline"
-msgstr "Configurer cette chronologie"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:84
-#: ../../inc/modules/project/templates/timeline.tpl:18
-msgid "Forum answers"
-msgstr "Réponses du forum"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:88
-#: ../../inc/modules/project/templates/timeline.tpl:22
-msgid "Bugs updates"
-msgstr "Anomalies (actions)"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:94
-#: ../../inc/modules/project/templates/bugs-all.tpl:86
-#: ../../inc/modules/project/templates/timeline.tpl:28
-#: ../../inc/modules/project/templates/admin.tpl:206
-msgid "Update"
-msgstr "Mettre à jour"
-
-#: ../../inc/modules/users/templates/dashboard.tpl:123
-#: ../../inc/modules/project/templates/timeline.tpl:41
-msgid "%(title)s by %(nick)s in %(type)s"
-msgstr "%(title)s par %(nick)s dans %(type)s"
 
 #: ../../inc/modules/users/templates/messages-new.tpl:13
 msgid "Send to:"
@@ -3897,13 +3850,8 @@ msgid "Inbox"
 msgstr "Boîte de réception"
 
 #: ../../inc/modules/jabber/templates/default.tpl:2
-msgid ""
-"This is the list of all the Jabber rooms of every projects hosted on the "
-"forge. You can join them even if you don't have a Jabber account."
-msgstr ""
-"Ceci est la liste de tous les salons de discussions de tous les projets "
-"hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de "
-"compte Jabber."
+msgid "This is the list of all the Jabber rooms of every projects hosted on the forge. You can join them even if you don't have a Jabber account."
+msgstr "Ceci est la liste de tous les salons de discussions de tous les projets hébergés sur la forge. Vous pouvez les joindre même si vous n'avez pas de compte Jabber."
 
 #: ../../inc/modules/jabber/templates/default.tpl:10
 #: ../../inc/modules/project/templates/jabber-listrooms.tpl:6
@@ -4010,59 +3958,10 @@ msgid "Log"
 msgstr "Historique"
 
 #: ../../inc/modules/project/templates/doc-log.tpl:25
-#: ../../inc/modules/project/templates/browse-log.tpl:21
+#: ../../inc/modules/project/templates/browse-log.tpl:26
 #: ../../inc/modules/paste/templates/show.tpl:47
 msgid "Differences"
 msgstr "Différences"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:1
-#: ../../inc/modules/project/templates/default.tpl:80
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:1
-msgid "Access rights"
-msgstr "Droits d'accès"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:4
-msgid "You project is currently %(st)s."
-msgstr "Votre projet est actuellement %(st)s."
-
-#: ../../inc/modules/project/templates/accessrights.tpl:7
-#: ../../inc/modules/project/templates/default.tpl:9
-msgid "Project administrators"
-msgstr "Administrateurs du projet"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:16
-#: ../../inc/modules/projects/templates/admin-validate.tpl:7
-msgid "Initiator"
-msgstr "Initiateur"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:43
-msgid "Add an administrator"
-msgstr "Ajouter un administrateur"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:49
-msgid "Nickname: "
-msgstr "Pseudonyme : "
-
-#: ../../inc/modules/project/templates/accessrights.tpl:53
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:8
-msgid "Role: "
-msgstr "Rôle : "
-
-#: ../../inc/modules/project/templates/accessrights.tpl:62
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:38
-msgid "Add this admin"
-msgstr "Ajouter cet admin"
-
-#: ../../inc/modules/project/templates/accessrights.tpl:69
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:18
-msgid "Granted powers:"
-msgstr "Pouvoirs accordés :"
-
-#: ../../inc/modules/project/templates/news-list.tpl:3
-#: ../../inc/modules/project/templates/news-add.tpl:6
-#: ../../inc/modules/project/templates/news-show.tpl:3
-msgid "Add a new post"
-msgstr "Ajouter une nouvelle entrée"
 
 #: ../../inc/modules/project/templates/bugs-add.tpl:1
 #: ../../inc/modules/project/templates/bugs-all.tpl:1
@@ -4071,7 +3970,7 @@ msgid "Bug tracking"
 msgstr "Gestion d'anomalies"
 
 #: ../../inc/modules/project/templates/bugs-add.tpl:2
-#: ../../inc/modules/project/templates/bugs-all.tpl:92
+#: ../../inc/modules/project/templates/bugs-all.tpl:94
 #: ../../inc/modules/project/templates/bugs-show.tpl:2
 msgid "» Click here to report a bug on this project."
 msgstr "» Cliquez ici pour signaler une anomalie sur ce projet."
@@ -4094,92 +3993,39 @@ msgstr "Version affectée :"
 msgid "No version"
 msgstr "Pas de version"
 
-#: ../../inc/modules/project/templates/bugs-add.tpl:23
+#: ../../inc/modules/project/templates/bugs-add.tpl:24
 msgid "Report type:"
 msgstr "Type de rapport :"
 
-#: ../../inc/modules/project/templates/bugs-add.tpl:30
+#: ../../inc/modules/project/templates/bugs-add.tpl:31
 msgid "Describe the bug:"
 msgstr "Décrivez l'anomalie :"
 
-#: ../../inc/modules/project/templates/bugs-add.tpl:51
+#: ../../inc/modules/project/templates/bugs-add.tpl:52
 msgid "Report this bug!"
 msgstr "Signaler cette anomalie !"
 
 #: ../../inc/modules/project/templates/download-default.tpl:13
 #: ../../inc/modules/project/templates/download-version.tpl:9
-#: ../../inc/modules/project/templates/bugs-all.tpl:116
+#: ../../inc/modules/project/templates/bugs-all.tpl:118
 #: ../../inc/modules/admin/templates/admin-modules-list.tpl:7
 #: ../../inc/modules/admin/templates/admin-modules-show.tpl:11
 #: ../../inc/modules/projects/templates/admin-validate.tpl:5
 msgid "Name"
 msgstr "Nom"
 
-#: ../../inc/modules/project/templates/download-default.tpl:25
-#: ../../inc/modules/project/templates/download-version.tpl:21
-#: ../../inc/modules/project/templates/forum-topic.tpl:36
-#: ../../inc/modules/project/templates/forum-topic.tpl:65
-#: ../../inc/modules/project/templates/admin.tpl:28
-#: ../../inc/modules/admin/templates/admin-data.tpl:62
-#: ../../inc/modules/paste/templates/show.tpl:8
-#: ../../inc/modules/paste/templates/show.tpl:33
-#: ../../inc/modules/paste/templates/show.tpl:43
-msgid "Edit"
-msgstr "Éditer"
-
-#: ../../inc/modules/project/templates/download-default.tpl:43
+#: ../../inc/modules/project/templates/download-default.tpl:40
 msgid "This project has no version. You could not download it!"
 msgstr "Ce projet n'a pas de version. Vous ne pouvez pas le télécharger !"
 
-#: ../../inc/modules/project/templates/download-default.tpl:47
-#: ../../inc/modules/project/templates/download-version.tpl:43
+#: ../../inc/modules/project/templates/download-default.tpl:44
+#: ../../inc/modules/project/templates/download-version.tpl:40
 msgid "All downloadable versions"
 msgstr "Toutes les versions téléchargeables"
 
-#: ../../inc/modules/project/templates/download-default.tpl:68
-#: ../../inc/modules/project/templates/download-version.tpl:64
-msgid "Add a file to download"
-msgstr "Ajouter un fichier à télécharger"
-
-#: ../../inc/modules/project/templates/download-default.tpl:74
-#: ../../inc/modules/project/templates/download-version.tpl:70
-#: ../../inc/modules/project/templates/download-edit.tpl:19
-msgid "Download name: "
-msgstr "Nom du téléchargement : "
-
-#: ../../inc/modules/project/templates/download-default.tpl:77
-#: ../../inc/modules/project/templates/download-version.tpl:73
-#: ../../inc/modules/project/templates/download-edit.tpl:22
-msgid "Small description of the download: "
-msgstr "Courte description du téléchargement : "
-
-#: ../../inc/modules/project/templates/download-default.tpl:80
-#: ../../inc/modules/project/templates/download-version.tpl:76
-#: ../../inc/modules/project/templates/download-edit.tpl:25
-#: ../../inc/modules/project/templates/screenshots.tpl:46
-#: ../../inc/modules/project/templates/admin.tpl:46
-msgid "Version: "
-msgstr "Version : "
-
-#: ../../inc/modules/project/templates/download-default.tpl:88
-#: ../../inc/modules/project/templates/download-version.tpl:84
-#: ../../inc/modules/project/templates/download-edit.tpl:33
-#: ../../inc/modules/project/templates/screenshots.tpl:56
-msgid "File"
-msgstr "Fichier"
-
-#: ../../inc/modules/project/templates/download-default.tpl:103
-#: ../../inc/modules/project/templates/download-version.tpl:99
-msgid "Add this file"
-msgstr "Ajouter ce fichier"
-
 #: ../../inc/modules/project/templates/statistics.tpl:5
-msgid ""
-"This chart show reported bugs and open bugs for each version registered by "
-"the project."
-msgstr ""
-"Ce graphique montre les anomalies signalées et les anomalies ouvertes pour "
-"chaque version enregistrée par le projet."
+msgid "This chart show reported bugs and open bugs for each version registered by the project."
+msgstr "Ce graphique montre les anomalies signalées et les anomalies ouvertes pour chaque version enregistrée par le projet."
 
 #: ../../inc/modules/project/templates/statistics.tpl:7
 #: ../../inc/modules/project/templates/statistics.tpl:17
@@ -4192,7 +4038,7 @@ msgid "Go to the Roadmap"
 msgstr "Aller à la feuille de route"
 
 #: ../../inc/modules/project/templates/statistics.tpl:13
-#: ../../inc/modules/project/templates/i18n-default.tpl:24
+#: ../../inc/modules/project/templates/i18n-default.tpl:19
 msgid "Contributors"
 msgstr "Contributeurs"
 
@@ -4217,27 +4063,9 @@ msgstr "La liste des mois, avec l'évolution du nombre de commits."
 msgid "← Return to the downloads page."
 msgstr "← Retourner à la page de téléchargement."
 
-#: ../../inc/modules/project/templates/download-version.tpl:36
+#: ../../inc/modules/project/templates/download-version.tpl:33
 msgid "No downloads found!"
 msgstr "Pas de téléchargements trouvés !"
-
-#: ../../inc/modules/project/templates/news-add.tpl:15
-msgid "Post title:"
-msgstr "Titre de l'entrée :"
-
-#: ../../inc/modules/project/templates/news-add.tpl:28
-msgid "If you really want to delete this post, click on the button below."
-msgstr ""
-"Si vous voulez vraiment supprimer cette entrée, cliquez sur le bouton ci-"
-"dessous."
-
-#: ../../inc/modules/project/templates/news-add.tpl:33
-msgid "Delete this post"
-msgstr "Supprimer cette entrée"
-
-#: ../../inc/modules/project/templates/news-add.tpl:34
-msgid "Do you really want to delete this post?"
-msgstr "Voulez-vous vraiment supprimer cette entrée ?"
 
 #: ../../inc/modules/project/templates/forum-category.tpl:11
 msgid "Answers"
@@ -4267,6 +4095,16 @@ msgstr "Voulez-vous vraiment supprimer ce sujet ?"
 msgid "Open/Close this topic"
 msgstr "Ouvrir/Fermer ce sujet"
 
+#: ../../inc/modules/project/templates/forum-topic.tpl:36
+#: ../../inc/modules/project/templates/forum-topic.tpl:65
+#: ../../inc/modules/admin/templates/admin-data.tpl:62
+#: ../../inc/modules/paste/templates/show.tpl:8
+#: ../../inc/modules/paste/templates/show.tpl:33
+#: ../../inc/modules/paste/templates/show.tpl:43
+#: ../../inc/modules/dashboard/templates/versions.tpl:158
+msgid "Edit"
+msgstr "Éditer"
+
 #: ../../inc/modules/project/templates/forum-topic.tpl:75
 #: ../../inc/modules/project/templates/bugs-show.tpl:225
 msgid "Do you really want to delete this answer?"
@@ -4284,33 +4122,29 @@ msgstr "Nombre d'anomalies visibles :"
 msgid "By type:"
 msgstr "Par type :"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:15
-msgid "Show bugs"
-msgstr "Voir les anomalies"
-
 #: ../../inc/modules/project/templates/bugs-all.tpl:16
-msgid "Show feature requests"
-msgstr "Voir les demandes de fonctionnalité"
+msgid "Feature requests"
+msgstr "Demandes de fonctionnalité"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:21
 msgid "By status:"
 msgstr "Par statut :"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:22
-msgid "Show active bugs"
-msgstr "Voir les anomalies actives"
+msgid "Active bugs"
+msgstr "Anomalies actives"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:23
-msgid "Show closed bugs"
-msgstr "Voir les anomalies fermées"
+msgid "Closed bugs"
+msgstr "Anomalies fermées"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:24
-msgid "Show waiting bugs"
-msgstr "Voir les anomalies en attente"
+msgid "Waiting bugs"
+msgstr "Anomalies en attente"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:25
-msgid "Show unconfirmed bugs"
-msgstr "Voir les anomalies non confirmées"
+msgid "Unconfirmed bugs"
+msgstr "Anomalies non confirmées"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:28
 msgid "By assigning:"
@@ -4350,46 +4184,55 @@ msgstr "Version :"
 msgid "Show only version:"
 msgstr "Afficher seulement la version :"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:72
+#: ../../inc/modules/project/templates/bugs-all.tpl:73
 #: ../../inc/modules/project/templates/bugs-show.tpl:32
 #: ../../inc/modules/project/templates/bugs-show.tpl:181
 msgid "Milestone:"
 msgstr "Milestone :"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:73
+#: ../../inc/modules/project/templates/bugs-all.tpl:74
 msgid "Show only milestone:"
 msgstr "Afficher seulement le milestone :"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:75
+#: ../../inc/modules/project/templates/bugs-all.tpl:76
 msgid "No milestone"
 msgstr "Pas de milestone"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:94
+#: ../../inc/modules/project/templates/bugs-all.tpl:88
+#: ../../inc/modules/project/templates/timeline.tpl:28
+#: ../../inc/modules/dashboard/templates/default.tpl:93
+#: ../../inc/modules/dashboard/templates/features.tpl:307
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: ../../inc/modules/project/templates/bugs-all.tpl:96
 msgid "All reported bugs"
 msgstr "Toutes les anomalies rapportées"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:106
+#: ../../inc/modules/project/templates/bugs-all.tpl:108
 msgid "ID"
 msgstr "ID"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:126
+#: ../../inc/modules/project/templates/bugs-all.tpl:128
 msgid "Priority"
 msgstr "Priorité"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:136
-#: ../../inc/modules/project/templates/i18n-default.tpl:23
+#: ../../inc/modules/project/templates/bugs-all.tpl:138
+#: ../../inc/modules/project/templates/i18n-default.tpl:18
+#: ../../inc/modules/dashboard/templates/versions.tpl:134
 msgid "Status"
 msgstr "Statut"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:146
+#: ../../inc/modules/project/templates/bugs-all.tpl:148
+#: ../../inc/modules/dashboard/templates/versions.tpl:133
 msgid "Version"
 msgstr "Version"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:173
+#: ../../inc/modules/project/templates/bugs-all.tpl:175
 msgid "Attachement"
 msgstr "Pièce-jointe"
 
-#: ../../inc/modules/project/templates/bugs-all.tpl:179
+#: ../../inc/modules/project/templates/bugs-all.tpl:181
 msgid "Resolved and closed"
 msgstr "Résolu et fermé"
 
@@ -4477,7 +4320,7 @@ msgid "Submit"
 msgstr "Envoyer"
 
 #: ../../inc/modules/project/templates/browse-folder.tpl:73
-#: ../../inc/modules/project/templates/browse-log.tpl:20
+#: ../../inc/modules/project/templates/browse-log.tpl:25
 msgid "Revision"
 msgstr "Révision"
 
@@ -4603,33 +4446,17 @@ msgstr "Catégorie :"
 msgid "Post"
 msgstr "Poster"
 
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:23
-msgid "(delete)"
-msgstr "(supprimer)"
-
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:30
+#: ../../inc/modules/project/templates/jabber-listrooms.tpl:26
 msgid "Join the room"
 msgstr "Joindre le salon"
 
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:34
+#: ../../inc/modules/project/templates/jabber-listrooms.tpl:30
 msgid "View the log"
 msgstr "Voir les logs"
 
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:44
+#: ../../inc/modules/project/templates/jabber-listrooms.tpl:40
 msgid "No rooms."
 msgstr "Pas de salons."
-
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:53
-msgid "Add a room"
-msgstr "Ajouter un salon"
-
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:57
-msgid "Jabber ID: "
-msgstr "Jabber ID : "
-
-#: ../../inc/modules/project/templates/jabber-listrooms.tpl:59
-msgid "Add this room"
-msgstr "Ajouter ce salon"
 
 #: ../../inc/modules/project/templates/jabber-joinroom.tpl:2
 msgid "You are currently speaking on %(jabberid)s room"
@@ -4642,6 +4469,11 @@ msgstr "Rejoindre le salon !"
 #: ../../inc/modules/project/templates/default.tpl:6
 msgid "Make a donation"
 msgstr "Faire un don"
+
+#: ../../inc/modules/project/templates/default.tpl:9
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:127
+msgid "Project administrators"
+msgstr "Administrateurs du projet"
 
 #: ../../inc/modules/project/templates/default.tpl:29
 msgid "Project initiator: "
@@ -4688,35 +4520,22 @@ msgid "Popularity: "
 msgstr "Popularité : "
 
 #: ../../inc/modules/project/templates/default.tpl:78
-msgid "Project administration:"
-msgstr "Administration du projet :"
+msgid "Project administration"
+msgstr "Administration du projet"
 
-#: ../../inc/modules/project/templates/default.tpl:79
-#: ../../inc/modules/project/templates/admin.tpl:1
-msgid "Versions/Features"
-msgstr "Versions/Fonctionnalités"
-
-#: ../../inc/modules/project/templates/default.tpl:81
-msgid "Edit the project"
-msgstr "Éditer le projet"
-
-#: ../../inc/modules/project/templates/default.tpl:82
-msgid "Delete the project"
-msgstr "Supprimer le projet"
-
-#: ../../inc/modules/project/templates/default.tpl:89
+#: ../../inc/modules/project/templates/default.tpl:85
 msgid "Latest stable version: %(version)s"
 msgstr "Dernière version stable : %(version)s"
 
-#: ../../inc/modules/project/templates/default.tpl:96
+#: ../../inc/modules/project/templates/default.tpl:92
 msgid "No versions found!"
 msgstr "Pas de versions trouvées !"
 
-#: ../../inc/modules/project/templates/default.tpl:100
+#: ../../inc/modules/project/templates/default.tpl:96
 msgid "Latest development version: %(version)s"
 msgstr "Dernière version de développement : %(version)s"
 
-#: ../../inc/modules/project/templates/default.tpl:105
+#: ../../inc/modules/project/templates/default.tpl:101
 msgid "Description of the project"
 msgstr "Description du projet"
 
@@ -4749,55 +4568,14 @@ msgstr "Seuls les administrateurs du projet peuvent éditer cette page"
 msgid "Edit this page"
 msgstr "Éditer cette page"
 
-#: ../../inc/modules/project/templates/download-edit.tpl:1
-msgid "Download administration"
-msgstr "Administration du téléchargement"
-
-#: ../../inc/modules/project/templates/download-edit.tpl:11
-msgid "Edit %(name)s"
-msgstr "Éditer %(name)s"
-
-#: ../../inc/modules/project/templates/download-edit.tpl:47
-msgid "Edit this file"
-msgstr "Éditer ce fichier"
-
-#: ../../inc/modules/project/templates/download-edit.tpl:55
-msgid "Delete %(name)s"
-msgstr "Supprimer %(name)s"
-
-#: ../../inc/modules/project/templates/download-edit.tpl:56
-msgid ""
-"You can delete this download but you will loose downloads number and "
-"uploaded files!"
-msgstr ""
-"Vous pouvez supprimer ce téléchargement mais vous allez perdre le nombre de "
-"téléchargements et les fichiers mis en ligne."
-
-#: ../../inc/modules/project/templates/download-edit.tpl:62
-msgid "Do you really want to delete this donwload?"
-msgstr "Voulez-vous vraiment supprimer ce téléchargement ?"
-
-#: ../../inc/modules/project/templates/screenshots.tpl:17
-msgid "Do you really want to delete this screenshot?"
-msgstr "Voulez-vous vraiment supprimer cette copie d\\'écran ?"
-
-#: ../../inc/modules/project/templates/screenshots.tpl:25
+#: ../../inc/modules/project/templates/screenshots.tpl:16
 msgid "This project has no version. You could not browse screenshots!"
-msgstr ""
-"Ce projet n'a pas de version. Vous ne pouvez pas explorer les copies "
-"d'écran !"
+msgstr "Ce projet n'a pas de version. Vous ne pouvez pas explorer les copies d'écran !"
 
-#: ../../inc/modules/project/templates/screenshots.tpl:39
-msgid "Add a screenshot"
-msgstr "Ajouter une copie d'écran"
-
-#: ../../inc/modules/project/templates/screenshots.tpl:43
-msgid "Name: "
-msgstr "Nom : "
-
-#: ../../inc/modules/project/templates/screenshots.tpl:53
-msgid "Add this picture"
-msgstr "Ajouter cette image"
+#: ../../inc/modules/project/templates/timeline.tpl:8
+#: ../../inc/modules/dashboard/templates/default.tpl:77
+msgid "Configure this timeline"
+msgstr "Configurer cette chronologie"
 
 #: ../../inc/modules/project/templates/timeline.tpl:11
 msgid "View activity from:"
@@ -4806,6 +4584,21 @@ msgstr "Voir l'activité depuis :"
 #: ../../inc/modules/project/templates/timeline.tpl:13
 msgid "Days back:"
 msgstr "Jours avant :"
+
+#: ../../inc/modules/project/templates/timeline.tpl:18
+#: ../../inc/modules/dashboard/templates/default.tpl:83
+msgid "Forum answers"
+msgstr "Réponses du forum"
+
+#: ../../inc/modules/project/templates/timeline.tpl:22
+#: ../../inc/modules/dashboard/templates/default.tpl:87
+msgid "Bugs updates"
+msgstr "Anomalies (actions)"
+
+#: ../../inc/modules/project/templates/timeline.tpl:41
+#: ../../inc/modules/dashboard/templates/default.tpl:122
+msgid "%(title)s by %(nick)s in %(type)s"
+msgstr "%(title)s par %(nick)s dans %(type)s"
 
 #: ../../inc/modules/project/templates/doc-page.tpl:9
 msgid "Revision history"
@@ -4820,97 +4613,28 @@ msgid "click here"
 msgstr "cliquez ici"
 
 #: ../../inc/modules/project/templates/doc-page.tpl:24
-msgid ""
-"Warning: The page you are currently viewing is not the last revision. To "
-"view the current version, %(link)s."
-msgstr ""
-"Attention : La page que vous êtes en train de lire n'est pas la dernière "
-"révision. Pour voir la dernière version, %(link)s."
+msgid "Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s."
+msgstr "Attention : La page que vous êtes en train de lire n'est pas la dernière révision. Pour voir la dernière version, %(link)s."
 
-#: ../../inc/modules/project/templates/browse-log.tpl:24
+#: ../../inc/modules/project/templates/browse-log.tpl:29
 msgid "Message"
 msgstr "Message"
 
-#: ../../inc/modules/project/templates/i18n-default.tpl:11
+#: ../../inc/modules/project/templates/i18n-default.tpl:6
 msgid "Translated"
 msgstr "Traduit"
 
-#: ../../inc/modules/project/templates/i18n-default.tpl:14
+#: ../../inc/modules/project/templates/i18n-default.tpl:9
 msgid "Untranslated"
 msgstr "Non traduit"
 
-#: ../../inc/modules/project/templates/i18n-default.tpl:19
+#: ../../inc/modules/project/templates/i18n-default.tpl:14
 msgid "Available translations"
 msgstr "Traductions disponibles"
 
-#: ../../inc/modules/project/templates/i18n-default.tpl:29
+#: ../../inc/modules/project/templates/i18n-default.tpl:24
 msgid "Overall status:"
 msgstr "Statut général :"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:9
-msgid "Import a gettext translation model (.pot)"
-msgstr "Importer un modèle de traduction gettext (.pot)"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:10
-msgid ""
-"Import the strings you want to translate. If you import a new .pot, texts "
-"will be updated."
-msgstr ""
-"Importer les textes que vous voulez traduire. Si vous importez un nouveau."
-"pot, les textes seront mis à jour."
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:14
-msgid "Base lang: "
-msgstr "Langue de base : "
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:21
-#: ../../inc/modules/project/templates/i18n-admin.tpl:41
-msgid "File: "
-msgstr "Fichier : "
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:24
-#: ../../inc/modules/project/templates/i18n-admin.tpl:44
-msgid "Import"
-msgstr "Importer"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:29
-msgid "Import a gettext translation file (.po)"
-msgstr "Importer un fichier de traduction gettext (.po)"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:30
-msgid "Import a language translation file if exists."
-msgstr "Importer le fichier de traduction d'une langue si il existe."
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:34
-#: ../../inc/modules/project/templates/i18n-admin.tpl:53
-msgid "Lang: "
-msgstr "Langue :"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:49
-msgid "Export a gettext translation file (.po)"
-msgstr "Exporter le fichier de traduction gettext (.po)"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:60
-msgid "Export"
-msgstr "Exporter"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:65
-#: ../../inc/modules/admin/templates/default.tpl:34
-msgid "Maintenance"
-msgstr "Maintenance"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:66
-msgid "You should not do that everyday."
-msgstr "Vous ne devriez pas faire ça tous les jours."
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:70
-msgid "Clear database"
-msgstr "Vider la base de données"
-
-#: ../../inc/modules/project/templates/i18n-admin.tpl:70
-msgid "Do you really want to delete all the strings and the translated texts ?"
-msgstr ""
-"Voulez-vous vraiment supprimer tous les textes et les textes traduits ?"
 
 #: ../../inc/modules/project/templates/i18n-lang.tpl:8
 msgid "All"
@@ -4992,48 +4716,6 @@ msgstr "%(nick)s (%(nb)d contributions)"
 msgid "Translated strings:"
 msgstr "Textes traduits :"
 
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:3
-msgid "Edit rights for %(n)s"
-msgstr "Éditer les droits pour %(n)s."
-
-#: ../../inc/modules/project/templates/accessrights-edit.tpl:42
-msgid "Current rights"
-msgstr "Droits actuels"
-
-#: ../../inc/modules/project/templates/admin.tpl:7
-msgid "Versions"
-msgstr "Versions"
-
-#: ../../inc/modules/project/templates/admin.tpl:30
-msgid ""
-"Do you really want to delete this version?\\nIn CodingTeam, a lot of content "
-"depends on a version, so, if you delete a linked version, some of your "
-"content will be broken."
-msgstr ""
-"Voulez-vous vraiment supprimer cette version ?\\nDans CodingTeam, beaucoup "
-"de contenu dépend de la version, donc, si vous supprimez une version "
-"relative, une partie de votre contenu sera cassé."
-
-#: ../../inc/modules/project/templates/admin.tpl:41
-msgid "Add a version"
-msgstr "Ajouter une version"
-
-#: ../../inc/modules/project/templates/admin.tpl:50
-msgid "Status: "
-msgstr "Statut : "
-
-#: ../../inc/modules/project/templates/admin.tpl:59
-msgid "Add this version"
-msgstr "Ajouter cette version"
-
-#: ../../inc/modules/project/templates/admin.tpl:68
-msgid "Features"
-msgstr "Fonctionnalités"
-
-#: ../../inc/modules/project/templates/admin.tpl:199
-msgid "Chatrooms"
-msgstr "Salons de discussion"
-
 #: ../../inc/modules/index/templates/default.tpl:10
 msgid "Latest commits"
 msgstr "Derniers commits"
@@ -5108,13 +4790,14 @@ msgstr "URL de base"
 msgid "Server identification"
 msgstr "Identification du serveur"
 
+#: ../../inc/modules/admin/templates/default.tpl:34
+#: ../../inc/modules/dashboard/templates/i18n.tpl:187
+msgid "Maintenance"
+msgstr "Maintenance"
+
 #: ../../inc/modules/admin/templates/default.tpl:35
-msgid ""
-"You can clear the cache to force views to be regenerated and avoid potential "
-"problems."
-msgstr ""
-"Vous pouvez vider le cache pour forcer les vues à être regénérées et pour "
-"empêcher des problèmes potentiels."
+msgid "You can clear the cache to force views to be regenerated and avoid potential problems."
+msgstr "Vous pouvez vider le cache pour forcer les vues à être regénérées et pour empêcher des problèmes potentiels."
 
 #: ../../inc/modules/admin/templates/default.tpl:41
 msgid "Clear XHTML cache"
@@ -5135,6 +4818,7 @@ msgid "Modules"
 msgstr "Modules"
 
 #: ../../inc/modules/admin/templates/admin-modules-list.tpl:8
+#: ../../inc/modules/dashboard/templates/edit.tpl:135
 msgid "Informations"
 msgstr "Informations"
 
@@ -5145,9 +4829,7 @@ msgstr "Actions"
 
 #: ../../inc/modules/admin/templates/admin-filemanager.tpl:2
 msgid "This feature allows you to manage files uploaded and stored in cache."
-msgstr ""
-"Cette fonctionnalité vous permet de gérer les fichiers mis en ligne et "
-"stockés en cache."
+msgstr "Cette fonctionnalité vous permet de gérer les fichiers mis en ligne et stockés en cache."
 
 #: ../../inc/modules/admin/templates/admin-data.tpl:4
 msgid "Edit data schemas"
@@ -5178,35 +4860,22 @@ msgid "Delete %(project)s!"
 msgstr "Supprimer %(project)s !"
 
 #: ../../inc/modules/projects/templates/delete.tpl:5
-msgid ""
-"Do you <strong>REALLY</strong> want to delete this project (and all related "
-"datas) ?"
-msgstr ""
-"Voulez-vous <strong>VRAIMENT</strong> supprimer ce projet (et toutes les "
-"données relatives) ?"
+msgid "Do you <strong>REALLY</strong> want to delete this project (and all related datas) ?"
+msgstr "Voulez-vous <strong>VRAIMENT</strong> supprimer ce projet (et toutes les données relatives) ?"
 
 #: ../../inc/modules/projects/templates/delete.tpl:6
-msgid ""
-"If you know what you are doing, you can delete this project. This action is "
-"not cancelable."
-msgstr ""
-"Si vous savez ce que vous faîtes, vous pouvez supprimer ce projet. Cette "
-"action n'est pas annulable."
+msgid "If you know what you are doing, you can delete this project. This action is not cancelable."
+msgstr "Si vous savez ce que vous faîtes, vous pouvez supprimer ce projet. Cette action n'est pas annulable."
 
 #: ../../inc/modules/projects/templates/delete.tpl:11
 msgid ""
-"Do you really want to delete this project?\\nDeleting a project will delete "
-"all relative datas like uploaded files, hosted code, wiki pages...\\nThis "
-"action is not cancelable, so if you choose to delete this project, you will "
-"can not recover it in the future, your friends will leave you alone and you "
-"gonna be kicked out from your work."
+"Do you really want to delete this project?\\n"
+"Deleting a project will delete all relative datas like uploaded files, hosted code, wiki pages...\\n"
+"This action is not cancelable, so if you choose to delete this project, you will can not recover it in the future, your friends will leave you alone and you gonna be kicked out from your work."
 msgstr ""
-"Voulez-vous vraiment suprimer ce projet ?\\nSupprimer un projet supprimera "
-"toutes les données relatives telles que les fichiers mis en ligne, le code "
-"hébergé, les pages de wiki...\\nCette action n\\'est pas annulable, donc si "
-"vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver "
-"dans le futur, vos amis vont vous abandonner et vous serez virés de votre "
-"travail."
+"Voulez-vous vraiment suprimer ce projet ?\\n"
+"Supprimer un projet supprimera toutes les données relatives telles que les fichiers mis en ligne, le code hébergé, les pages de wiki...\\n"
+"Cette action n\\'est pas annulable, donc si vous choisissez de supprimer ce projet, vous ne pourrez pas le retrouver dans le futur, vos amis vont vous abandonner et vous serez virés de votre travail."
 
 #: ../../inc/modules/projects/templates/default.tpl:16
 msgid "Latest projects registered"
@@ -5309,6 +4978,11 @@ msgstr "Traductions :"
 msgid "Describe your project"
 msgstr "Décrivez votre projet"
 
+#: ../../inc/modules/projects/templates/admin-validate.tpl:7
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:175
+msgid "Initiator"
+msgstr "Initiateur"
+
 #: ../../inc/modules/projects/templates/admin-validate.tpl:15
 msgid "Go to the website"
 msgstr "Aller au site web"
@@ -5382,32 +5056,517 @@ msgstr "Supprimer ce collage"
 msgid "Show"
 msgstr "Afficher"
 
+#: ../../inc/modules/dashboard/templates/edit.tpl:1
+#: ../../inc/modules/dashboard/templates/default.tpl:1
+#: ../../inc/modules/dashboard/templates/features.tpl:1
+#: ../../inc/modules/dashboard/templates/versions.tpl:1
+#: ../../inc/modules/dashboard/templates/i18n.tpl:1
+#: ../../inc/modules/dashboard/templates/news.tpl:1
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:1
+#: ../../inc/modules/dashboard/templates/downloads.tpl:1
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:1
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:1
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:1
+msgid "Dashboard for %(nick)s"
+msgstr "Tableau de bord pour %(nick)s"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:23
+#: ../../inc/modules/dashboard/templates/features.tpl:23
+#: ../../inc/modules/dashboard/templates/versions.tpl:23
+#: ../../inc/modules/dashboard/templates/versions.tpl:115
+#: ../../inc/modules/dashboard/templates/i18n.tpl:23
+#: ../../inc/modules/dashboard/templates/news.tpl:23
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:23
+#: ../../inc/modules/dashboard/templates/downloads.tpl:23
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:23
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:23
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:23
+msgid "Versions, milestones"
+msgstr "Versions, milestones"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:31
+#: ../../inc/modules/dashboard/templates/features.tpl:31
+#: ../../inc/modules/dashboard/templates/versions.tpl:31
+#: ../../inc/modules/dashboard/templates/i18n.tpl:31
+#: ../../inc/modules/dashboard/templates/news.tpl:31
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:31
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:114
+#: ../../inc/modules/dashboard/templates/downloads.tpl:31
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:31
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:31
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:31
+msgid "Access rights"
+msgstr "Droits d'accès"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:39
+#: ../../inc/modules/dashboard/templates/features.tpl:39
+#: ../../inc/modules/dashboard/templates/features.tpl:115
+#: ../../inc/modules/dashboard/templates/features.tpl:126
+#: ../../inc/modules/dashboard/templates/versions.tpl:39
+#: ../../inc/modules/dashboard/templates/i18n.tpl:39
+#: ../../inc/modules/dashboard/templates/news.tpl:39
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:39
+#: ../../inc/modules/dashboard/templates/downloads.tpl:39
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:39
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:39
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:39
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:79
+#: ../../inc/modules/dashboard/templates/features.tpl:79
+#: ../../inc/modules/dashboard/templates/features.tpl:297
+#: ../../inc/modules/dashboard/templates/versions.tpl:79
+#: ../../inc/modules/dashboard/templates/i18n.tpl:79
+#: ../../inc/modules/dashboard/templates/news.tpl:79
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:79
+#: ../../inc/modules/dashboard/templates/downloads.tpl:79
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:79
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:115
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:79
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:79
+msgid "Chatrooms"
+msgstr "Salons de discussion"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:95
+#: ../../inc/modules/dashboard/templates/features.tpl:95
+#: ../../inc/modules/dashboard/templates/versions.tpl:95
+#: ../../inc/modules/dashboard/templates/i18n.tpl:95
+#: ../../inc/modules/dashboard/templates/news.tpl:95
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:95
+#: ../../inc/modules/dashboard/templates/downloads.tpl:95
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:95
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:95
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:95
+msgid "Edit the project"
+msgstr "Éditer le projet"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:103
+#: ../../inc/modules/dashboard/templates/features.tpl:103
+#: ../../inc/modules/dashboard/templates/versions.tpl:103
+#: ../../inc/modules/dashboard/templates/i18n.tpl:103
+#: ../../inc/modules/dashboard/templates/news.tpl:103
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:103
+#: ../../inc/modules/dashboard/templates/downloads.tpl:103
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:103
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:103
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:103
+msgid "Delete the project"
+msgstr "Supprimer le projet"
+
+#: ../../inc/modules/dashboard/templates/edit.tpl:114
+msgid "Overview"
+msgstr "Vue d'ensemble"
+
+#: ../../inc/modules/dashboard/templates/default.tpl:3
+msgid "Personal timeline"
+msgstr "Chronologie personnelle"
+
+#: ../../inc/modules/dashboard/templates/default.tpl:12
+msgid "My projects"
+msgstr "Mes projets"
+
+#: ../../inc/modules/dashboard/templates/default.tpl:18
+#: ../../inc/modules/dashboard/templates/default.tpl:52
+msgid "%(nb)d projects"
+msgstr "%(nb)d projets"
+
+#: ../../inc/modules/dashboard/templates/default.tpl:36
+#: ../../inc/modules/dashboard/templates/default.tpl:70
+msgid "There are no projects."
+msgstr "Il n'y a pas de projets."
+
+#: ../../inc/modules/dashboard/templates/default.tpl:46
+msgid "Projects in which I contribute"
+msgstr "Projets dans lesquels je contribue"
+
+#: ../../inc/modules/dashboard/templates/features.tpl:122
+msgid "You can enable or disable the features you do not want to use for this project."
+msgstr "Vous pouvez activer ou désactiver les fonctionnalités que vous ne voulez pas utiliser pour ce projet."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:141
+msgid "Homepage for your project."
+msgstr "Page d'accueil pour votre projet."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:155
+msgid "Versioned screenshots of your project."
+msgstr "Copies d'écran versionnées de votre projet."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:169
+msgid "Automatically generated statistics of the activity."
+msgstr "Statistiques de l'activité générées automatiquement."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:182
+msgid "Gather all the recents done tasks in only one place."
+msgstr "Rassemble toutes les récentes tâches effectuées en un seul endroit."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:195
+msgid "Download project releases."
+msgstr "Télécharger les fichiers mis à disposition."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:208
+msgid "View and explore the versioned source code."
+msgstr "Voir et explorer le code source versionné."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:221
+msgid "View, follow and submit new reports (bugs or features requests)."
+msgstr "Voir, suivre et envoyer des nouveaux rapports (anomalies ou demandes de fonctionnalités)"
+
+#: ../../inc/modules/dashboard/templates/features.tpl:235
+msgid "Automatically generated charts of the project progression."
+msgstr "Graphiques de la progression du projet générés automatiquement."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:248
+msgid "Translate the project online."
+msgstr "Traduire le projet en ligne."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:261
+msgid "Based on the wiki model, it provides documentation facilities."
+msgstr "Basé sur le modèle du wiki, permet de mettre en place une documentation."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:274
+msgid "News facilities, to inform people of the project advancement."
+msgstr "Système d'actualités, pour informer les gens de l'avancement du projet."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:287
+msgid "Talk and debate with project users."
+msgstr "Parler et débattre avec les utilisateurs du projet."
+
+#: ../../inc/modules/dashboard/templates/features.tpl:300
+msgid "Discuss online and instantly."
+msgstr "Discuter en ligne et instantanément."
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:124
+msgid "Versions and milestones have to be created in order to add versioned content on your project (releases, screenshots…)."
+msgstr "Les versions et milestones doivent être crées dans le but d'ajouter du contenu versionné sur le projet (téléchargements, copies d'écran…)."
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:128
+msgid "Current versions"
+msgstr "Versions actuelles"
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:135
+msgid "Position"
+msgstr "Position"
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:160
+msgid ""
+"Do you really want to delete this version?\\n"
+"In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, some of your content will be broken."
+msgstr ""
+"Voulez-vous vraiment supprimer cette version ?\\n"
+"Dans CodingTeam, beaucoup de contenu dépend de la version, donc, si vous supprimez une version relative, une partie de votre contenu sera cassé."
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:174
+msgid "Add a version"
+msgstr "Ajouter une version"
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:179
+#: ../../inc/modules/dashboard/templates/downloads.tpl:182
+#: ../../inc/modules/dashboard/templates/downloads.tpl:237
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:171
+msgid "Version: "
+msgstr "Version : "
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:183
+msgid "Status: "
+msgstr "Statut : "
+
+#: ../../inc/modules/dashboard/templates/versions.tpl:192
+msgid "Add this version"
+msgstr "Ajouter cette version"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:128
+msgid "Import a gettext translation model (.pot)"
+msgstr "Importer un modèle de traduction gettext (.pot)"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:129
+msgid "Import the strings you want to translate. If you import a new .pot, texts will be updated."
+msgstr "Importer les textes que vous voulez traduire. Si vous importez un nouveau.pot, les textes seront mis à jour."
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:133
+msgid "Base lang: "
+msgstr "Langue de base : "
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:140
+#: ../../inc/modules/dashboard/templates/i18n.tpl:160
+msgid "File: "
+msgstr "Fichier : "
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:143
+#: ../../inc/modules/dashboard/templates/i18n.tpl:163
+msgid "Import"
+msgstr "Importer"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:148
+msgid "Import a gettext translation file (.po)"
+msgstr "Importer un fichier de traduction gettext (.po)"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:149
+msgid "Import a language translation file if exists."
+msgstr "Importer le fichier de traduction d'une langue si il existe."
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:153
+#: ../../inc/modules/dashboard/templates/i18n.tpl:175
+msgid "Lang: "
+msgstr "Langue :"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:171
+msgid "Export a gettext translation file (.po)"
+msgstr "Exporter le fichier de traduction gettext (.po)"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:182
+msgid "Export"
+msgstr "Exporter"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:188
+msgid "You should not do that everyday."
+msgstr "Vous ne devriez pas faire ça tous les jours."
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:192
+msgid "Clear database"
+msgstr "Vider la base de données"
+
+#: ../../inc/modules/dashboard/templates/i18n.tpl:192
+msgid "Do you really want to delete all the strings and the translated texts ?"
+msgstr "Voulez-vous vraiment supprimer tous les textes et les textes traduits ?"
+
+#: ../../inc/modules/dashboard/templates/news.tpl:115
+#: ../../inc/modules/dashboard/templates/downloads.tpl:115
+msgid "Edit %(name)s"
+msgstr "Éditer %(name)s"
+
+#: ../../inc/modules/dashboard/templates/news.tpl:145
+msgid "Do you really want to delete this post?"
+msgstr "Voulez-vous vraiment supprimer cette entrée ?"
+
+#: ../../inc/modules/dashboard/templates/news.tpl:158
+msgid "Add a new post"
+msgstr "Ajouter une nouvelle entrée"
+
+#: ../../inc/modules/dashboard/templates/news.tpl:163
+msgid "Post title:"
+msgstr "Titre de l'entrée :"
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:114
+msgid "Edit rights for %(n)s"
+msgstr "Éditer les droits pour %(n)s."
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:122
+msgid "You project is currently %(st)s."
+msgstr "Votre projet est actuellement %(st)s."
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:219
+msgid "Add an administrator"
+msgstr "Ajouter un administrateur"
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:225
+msgid "Nickname: "
+msgstr "Pseudonyme : "
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:229
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:275
+msgid "Role: "
+msgstr "Rôle : "
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:238
+msgid "Add this admin"
+msgstr "Ajouter cet admin"
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:245
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:288
+msgid "Granted powers:"
+msgstr "Pouvoirs accordés :"
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:278
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:317
+msgid "Current rights"
+msgstr "Droits actuels"
+
+#: ../../inc/modules/dashboard/templates/accessrights.tpl:311
+msgid "Edit this admin"
+msgstr "Éditer cet admin"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:147
+msgid "Do you really want to delete this donwload?"
+msgstr "Voulez-vous vraiment supprimer ce téléchargement ?"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:161
+msgid "Add a file to download"
+msgstr "Ajouter un fichier à télécharger"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:176
+#: ../../inc/modules/dashboard/templates/downloads.tpl:231
+msgid "Download name: "
+msgstr "Nom du téléchargement : "
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:179
+#: ../../inc/modules/dashboard/templates/downloads.tpl:234
+msgid "Small description of the download: "
+msgstr "Courte description du téléchargement : "
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:190
+#: ../../inc/modules/dashboard/templates/downloads.tpl:245
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:179
+msgid "File"
+msgstr "Fichier"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:205
+msgid "Add this file"
+msgstr "Ajouter ce fichier"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:212
+msgid "This project has no version. You could not add a file!"
+msgstr "Ce projet n'a pas de version. Vous ne pouvez pas ajouter de fichier !"
+
+#: ../../inc/modules/dashboard/templates/downloads.tpl:259
+msgid "Edit this file"
+msgstr "Éditer ce fichier"
+
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:136
+msgid "Do you really want to delete this chatroom?"
+msgstr "Voulez-vous vraiment supprimer ce salon ?"
+
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:149
+msgid "Add a room"
+msgstr "Ajouter un salon"
+
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:153
+msgid "Jabber ID: "
+msgstr "Jabber ID : "
+
+#: ../../inc/modules/dashboard/templates/chatrooms.tpl:155
+msgid "Add this room"
+msgstr "Ajouter ce salon"
+
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:138
+msgid "Do you really want to delete this screenshot?"
+msgstr "Voulez-vous vraiment supprimer cette copie d\\'écran ?"
+
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:151
+msgid "Add a screenshot"
+msgstr "Ajouter une copie d'écran"
+
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:154
+msgid " This project has no version. You could not add a screenshot! "
+msgstr "Ce projet n'a pas de version. Vous ne pouvez pas ajouter de copies d'écran !"
+
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:168
+msgid "Name: "
+msgstr "Nom : "
+
+#: ../../inc/modules/dashboard/templates/screenshots.tpl:191
+msgid "Add this picture"
+msgstr "Ajouter cette image"
+
+#: ../../inc/modules/dashboard/templates/briefcase.tpl:122
+msgid "This is a project briefcase to upload files for this project. Files can be used anywhere (eg: documentation)."
+msgstr "Ceci est un porte-documents pour projet qui permet d'uploader des fichiers pour celui ci. Les fichiers peuvent être utilisés ailleurs (par exemple : documentation)."
+
+#~ msgid "Add -"
+#~ msgstr "Ajouter -"
+#~ msgid "You are not an admin of this project."
+#~ msgstr "Vous n'êtes pas un admin de ce projet."
+#~ msgid "You have to be logged."
+#~ msgstr "Vous devez être connectés."
+#~ msgid "Edit %(title)s - "
+#~ msgstr "Éditer %(title)s - "
+#~ msgid "Edit this post"
+#~ msgstr "Éditer cette entrée"
+#~ msgid "This project has no version. You could not report a bug on it!"
+#~ msgstr ""
+#~ "Ce projet n'a pas de version. Vous ne pouvez donc pas signaler un bug sur "
+#~ "celui-ci !"
+#~ msgid "You cannot edit or delete a download before your registration."
+#~ msgstr ""
+#~ "Vous ne pouvez pas éditer ou supprimer un téléchargement avant votre "
+#~ "enregistrement."
+#~ msgid "Access denied."
+#~ msgstr "Accès refusé."
+#~ msgid "Access rights - %(name)s"
+#~ msgstr "Droits d'accès - %(name)s"
+#~ msgid "Versions/Features - %(name)s"
+#~ msgstr "Versions/Fonctionnalités - %(name)s"
+#~ msgid "If you really want to delete this post, click on the button below."
+#~ msgstr ""
+#~ "Si vous voulez vraiment supprimer cette entrée, cliquez sur le bouton ci-"
+#~ "dessous."
+#~ msgid "Delete this post"
+#~ msgstr "Supprimer cette entrée"
+#~ msgid "Show bugs"
+#~ msgstr "Voir les anomalies"
+#~ msgid "Show feature requests"
+#~ msgstr "Voir les demandes de fonctionnalité"
+#~ msgid "Show unconfirmed bugs"
+#~ msgstr "Voir les anomalies non confirmées"
+#~ msgid "(delete)"
+#~ msgstr "(supprimer)"
+#~ msgid "Versions/Features"
+#~ msgstr "Versions/Fonctionnalités"
+#~ msgid "Download administration"
+#~ msgstr "Administration du téléchargement"
+#~ msgid "Delete %(name)s"
+#~ msgstr "Supprimer %(name)s"
+#~ msgid ""
+#~ "You can delete this download but you will loose downloads number and "
+#~ "uploaded files!"
+#~ msgstr ""
+#~ "Vous pouvez supprimer ce téléchargement mais vous allez perdre le nombre "
+#~ "de téléchargements et les fichiers mis en ligne."
+#~ msgid "Versions"
+#~ msgstr "Versions"
 #~ msgid "%(n)s bug(s) reported"
 #~ msgstr "%(n)s anomalie(s) signalées"
-
 #~ msgid "Browse all bugs"
 #~ msgstr "Explorer toutes les anomalies"
-
 #~ msgid "Latest bugs"
 #~ msgstr "Dernières anomalies"
-
 #~ msgid "Show by version"
 #~ msgstr "Afficher par version"
-
 #~ msgid "view only active bugs"
 #~ msgstr "voir seulement les anomalies actives"
-
 #~ msgid "view all bugs (including closed)"
 #~ msgstr "voir toutes les anomalies (même fermées)"
-
 #~ msgid "This bug is closed."
 #~ msgstr "Cette anomalie est fermée."
-
 #~ msgid "Bugs in version %(v)s"
 #~ msgstr "Anomalies dans la version %(v)s"
-
 #~ msgid "Bugs in milestone %(v)s"
 #~ msgstr "Anomalies dans le milestone %(v)s"
-
 #~ msgid "%(text)s - %(name)s"
 #~ msgstr "%(text)s - %(name)s"
+
+msgid "A new project has been added"
+msgstr "Un nouveau projet a été ajouté"
+
+msgid "A new project has been added and is waiting for its validation. Click here: %(link)s"
+msgstr "Un nouveau projet a été ajouté et attend sa validation. Cliquez ici : %(link)s"
+
+msgid "You received a new message"
+msgstr "Vous avez reçu un nouveau message"
+
+msgid "You just received a new message. Click here: %(l)s"
+msgstr "Vous venez de recevoir un nouveau message. Cliquez ici : %(l)s"
+
+msgid "A new answer has been posted"
+msgstr "Une nouvelle réponse a été postée"
+
+msgid "A new answer has been posted on the topic: %(title)s. Click here: %(l)s"
+msgstr "Une nouvelle réponse a été postée sur le sujet : %(title)s. Cliquez ici : %(l)s"
+
+msgid "[Bug #%(id)d] An attachement has been added"
+msgstr "[Bug #%(id)d] Une pièce-jointe a été ajoutée"
+
+msgid "An attachement has been added on the bug report: %(title)s. Click here: %(link)s"
+msgstr "Une pièce-jointe a été ajoutée sur le rapport d'anomalie : %(title)s. Cliquez ici : %(link)s"
+
+msgid "[Bug #%(id)d] Properties have been edited"
+msgstr "[Bug #%(id)d] Les propriétés ont été éditées"
+
+msgid "The properties have been edited on the bug report: %(title)s. Click here: %(link)s"
+msgstr "Les propriétés ont été éditées sur le rapport d'anomalie : %(title)s. Cliquez ici : %(link)s"
+
+msgid "[Bug #%(id)d] An answer has been posted"
+msgstr "[Bug #%(id)d] Une réponse a été postée"
+
+msgid "An answer has been posted on the bug report: %(title)s. Click here: %(link)s"
+msgstr "Une réponse a été postée sur le rapport d'anomalie : %(title)s. Cliquez ici : %(link)s"

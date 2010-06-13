@@ -210,8 +210,8 @@ class Messages {
         $notif = getClass('notifications', $this->ct_db);
 
         $subject = array('You received a new message', array());
-        $message = array('You just received a new message. Click here: '.
-                         CT_BASEURL.'users/messages/show/'.$pid, array());
+        $message = array('You just received a new message. Click here: %(l)s',
+                         array('l' => CT_BASEURL.'users/messages/show/'.$pid));
 
         $notif->send($recipient, $subject, $message);
     }
