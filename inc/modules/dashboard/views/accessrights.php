@@ -285,11 +285,6 @@ class View {
         $initiator = getUser($this->userid, $this->ct_db);
         $construct['_username'] = htmlspecialchars($initiator->getNickname());
 
-        $available_powers = array('project', 'commit', 'version', 'download',
-                                  'bug_f', 'bug_b', 'translate', 'translate-reset', 'news_f', 'news_b',
-                                  'forum_f', 'forum_b', 'chatroom', 'screenshot', 'accessright',
-                                  'feature', 'briefcase');
-
         $access = array(
                   'project'         => i18n('Edit/delete the project'),
                   'commit'          => i18n('Code commits'),
@@ -309,6 +304,8 @@ class View {
                   'feature'         => i18n('Enable/disable features'),
                   'briefcase'       => i18n('Add/delete a file (briefcase)'),
         );
+
+        list($powers, $bpowers) = $this->project_admins->getAvailablePowers();
 
         if ($this->edit)
         {
@@ -330,7 +327,7 @@ class View {
 
             $txt = '{';
             $arr = array();
-            foreach ($available_powers as $power)
+            foreach ($powers as $power)
             {
                 if (in_array($power, $this->powers))
                 {
@@ -360,8 +357,6 @@ class View {
             else
                 $construct['_state'] = i18n('public');
 
-            list($powers, $bpowers) = $this->project_admins->getAvailablePowers();
-
             $admins = $this->project_admins->getAdmins($this->id, 'project');
             $construct['admin_css'] = ((sizeof($admins) > 0) ? 'border_bottom_dotted' : '');
 
@@ -384,15 +379,16 @@ class View {
                 if (!(count($apowers) > 0 && $apowers[0] != ''))
                     $apowers = $bpowers[$admin['role']];
 
-                $str = '';
-                foreach ($apowers as $pw)
-                    $str .= '<img src="public/images/accessrights/'.$pw.'.png"'.
-                            ' class="powersbuttons" alt="'.$pw.'" title="'.
-                            $access[$pw].'"/>';
+                $arr = array();
+                foreach ($powers as $pw)
+                    if (in_array($pw, $apowers))
+                        $arr[$pw] = TRUE;
+                    else
+                        $arr[$pw] = FALSE;
 
                 array_push($construct['admins'],
                             array('nick' => $nick,
-                                  'pws'  => $str,
+                                  'pws'  => $arr,
                                   'role' => $working[$admin['role']]));
                 $i++;
             }

@@ -128,18 +128,72 @@
 
                 <table style="width: 100%;">
                   <tr>
-                    <td style="width: 15%;" class="background_minor <?=$admin_css;?>"><a href="users/show/<?=$_username;?>"><?=$_username;?></a></td>
-                    <td class="background_minor <?=$admin_css;?>">
-                      <img src="public/images/accessrights/project.png" class="powersbuttons" alt="project" title="<?=$_access['project'];?>" /><img src="public/images/accessrights/commit.png" class="powersbuttons" alt="commit" title="<?=$_access['commit'];?>" /><img src="public/images/accessrights/version.png" class="powersbuttons" alt="version" title="<?=$_access['version'];?>" /><img src="public/images/accessrights/download.png" class="powersbuttons" alt="download" title="<?=$_access['download'];?>" /><img src="public/images/accessrights/bug-full.png" class="powersbuttons" alt="bug-full" title="<?=$_access['bug-full'];?>" /><img src="public/images/accessrights/translate.png" class="powersbuttons" alt="translate" title="<?=$_access['translate'];?>" /><img src="public/images/accessrights/translate-reset.png" class="powersbuttons" alt="translate-reset" title="<?=$_access['translate-reset'];?>" /><img src="public/images/accessrights/news-full.png" class="powersbuttons" alt="news-full" title="<?=$_access['news-full'];?>" /><img src="public/images/accessrights/forum-full.png" class="powersbuttons" alt="forum-full" title="<?=$_access['forum-full'];?>" /><img src="public/images/accessrights/chatroom.png" class="powersbuttons" alt="chatroom" title="<?=$_access['chatroom'];?>" /><img src="public/images/accessrights/screenshot.png" class="powersbuttons" alt="screenshot" title="<?=$_access['screenshot'];?>" /><img src="public/images/accessrights/accessright.png" class="powersbuttons" alt="accessright" title="<?=$_access['accessright'];?>" /><img src="public/images/accessrights/feature.png" class="powersbuttons" alt="feature" title="<?=$_access['feature'];?>" /><img src="public/images/accessrights/briefcase.png" class="powersbuttons" alt="briefcase" title="<?=$_access['briefcase'];?>" />
+                    <td class="background_minor <?=$admin_css;?>"><a href="users/show/<?=$_username;?>"><?=$_username;?></a></td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 16px;">
+                      <img src="public/images/accessrights/project.png" class="powersbuttons" alt="project" title="<?=$_access['project'];?>" />
                     </td>
-                    <td style="width: 15%;" class="background_minor <?=$admin_css;?>"><?=i18n('Project leader');?></td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/commit.png" class="powersbuttons" alt="commit" title="<?=$_access['commit'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/version.png" class="powersbuttons" alt="version" title="<?=$_access['version'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/download.png" class="powersbuttons" alt="download" title="<?=$_access['download'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/bug-full.png" class="powersbuttons" alt="bug-full" title="<?=$_access['bug-full'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/translate.png" class="powersbuttons" alt="translate" title="<?=$_access['translate'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/translate-reset.png" class="powersbuttons" alt="translate-reset" title="<?=$_access['translate-reset'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/news-full.png" class="powersbuttons" alt="news-full" title="<?=$_access['news-full'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/forum-full.png" class="powersbuttons" alt="forum-full" title="<?=$_access['forum-full'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/chatroom.png" class="powersbuttons" alt="chatroom" title="<?=$_access['chatroom'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/screenshot.png" class="powersbuttons" alt="screenshot" title="<?=$_access['screenshot'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/accessright.png" class="powersbuttons" alt="accessright" title="<?=$_access['accessright'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/feature.png" class="powersbuttons" alt="feature" title="<?=$_access['feature'];?>" />
+                    </td>
+                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
+                      <img src="public/images/accessrights/briefcase.png" class="powersbuttons" alt="briefcase" title="<?=$_access['briefcase'];?>" />
+                    </td>
+                    <td style="width: 15%;" class="background_minor <?=$admin_css;?> center"><?=i18n('Project leader');?></td>
                     <td style="width: 10%;" class="background_minor <?=$admin_css;?> center"><strong><?=i18n('Initiator');?></strong></td>
                   </tr>
                   <? foreach ($admins as $admin): ?>
                     <tr>
                       <td class="background_minor border_bottom_dotted"><a href="users/show/<?=$admin['nick'];?>"><?=$admin['nick'];?></a></td>
-                      <td class="background_minor border_bottom_dotted"><?=$admin['pws'];?></td>
-                      <td class="background_minor border_bottom_dotted"><?=$admin['role'];?></td>
+
+                      <? foreach($admin['pws'] as $key => $value): ?>
+                        <? if (mb_substr($key, mb_strlen($key)-5, mb_strlen($key)) != 'basic'): ?>
+                        <td class="background_minor <?=$admin_css;?>" style="width: 16px;">
+                          <? $keybis = mb_substr($key, 0, mb_strlen($key)-5).'-basic'; ?>
+                          <? if ($value): ?>
+                            <img src="public/images/accessrights/<?=$key;?>.png" class="powersbuttons" alt="<?=$key;?>" title="<?=$_access[$key];?>" />
+                          <? elseif (mb_substr($key, mb_strlen($key)-5, 5) == '-full' && $admin['pws'][$keybis]): ?>
+                            <img src="public/images/accessrights/<?=$keybis;?>.png" class="powersbuttons" alt="<?=$keybis;?>" title="<?=$_access[$keybis];?>" />
+                          <? else: ?>
+                            <img src="public/images/accessrights/no.png" class="powersbuttons" />
+                          <? endif; ?>
+                        </td>
+                        <? endif; ?>
+                      <? endforeach; ?>
+
+                      <td class="background_minor border_bottom_dotted center"><?=$admin['role'];?></td>
                       <td class="background_minor border_bottom_dotted">
                         <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
                           <form action="<?=getURLbyTags($this->page);?>/" method="get">
@@ -237,14 +291,14 @@
                       <label><input type="checkbox" id="adm_chk_commit" name="commit" <?=(($_frm_powers['commit']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code commits');?></label>
                       <label><input type="checkbox" id="adm_chk_version" name="version" <?=(($_frm_powers['version']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a version');?></label>
                       <label><input type="checkbox" id="adm_chk_download" name="download" <?=(($_frm_powers['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a download');?></label>
-                      <label><input type="radio" id="adm_chk_bug_f" name="bug" value="full" <?=(($_frm_powers['bug_f']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/delete a bug report');?></label>
-                      <label><input type="radio" id="adm_chk_bug_b" name="bug" value="basic" <?=(($_frm_powers['bug_b']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a bug report');?></label>
+                      <label><input type="radio" id="adm_chk_bug_f" name="bug" value="full" <?=(($_frm_powers['bug-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/delete a bug report');?></label>
+                      <label><input type="radio" id="adm_chk_bug_b" name="bug" value="basic" <?=(($_frm_powers['bug-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a bug report');?></label>
                       <label><input type="checkbox" id="adm_chk_translate" name="translate" <?=(($_frm_powers['translate']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Import/export translation files');?></label>
                       <label><input type="checkbox" id="adm_chk_translatereset" name="translate-reset" <?=(($_frm_powers['translate-reset']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Delete all translated files');?></label>
-                      <label><input type="radio" id="adm_chk_news_f" name="news" value="full" <?=(($_frm_powers['news_f']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a news');?></label>
-                      <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" <?=(($_frm_powers['news_b']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit a news');?></label>
-                      <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" <?=(($_frm_powers['forum_f']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
-                      <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" <?=(($_frm_powers['forum_b']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a topic');?></label>
+                      <label><input type="radio" id="adm_chk_news_f" name="news" value="full" <?=(($_frm_powers['news-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a news');?></label>
+                      <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" <?=(($_frm_powers['news-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit a news');?></label>
+                      <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" <?=(($_frm_powers['forum-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
+                      <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" <?=(($_frm_powers['forum-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a topic');?></label>
                       <label><input type="checkbox" id="adm_chk_chatroom" name="chatroom" <?=(($_frm_powers['chatroom']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a chatroom');?></label>
                       <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" <?=(($_frm_powers['screenshot']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
                       <label><input type="checkbox" id="adm_chk_accessright" name="accessright" <?=(($_frm_powers['accessright']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete access rights');?></label>

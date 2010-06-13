@@ -1195,8 +1195,8 @@ a.pheader:hover {
 }
 
 #content img.powersbuttons {
-  padding-right: 1px;
-  margin-right: 10px;
+  margin-right: 2px;
+  margin-left: 2px;
   width: 16px;
 }
 
