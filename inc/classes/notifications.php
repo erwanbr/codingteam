@@ -46,7 +46,7 @@ class Notifications {
      * @param $text
      *   An array that contains text to notify and args.
      * @param $defaultlang (optional)
-     *   The default lang to be restored.
+     *   The default lang to be restored (can be ommited if redirect).
      */
     public function send($userid, $_subject, $_text, $defaultlang=FALSE)
     {
@@ -94,7 +94,7 @@ class Notifications {
 
             // Restore local settings
             if ($defaultlang)
-                setlocale(LC_ALL, $defaultlang.'.UTF-8');
+                setlocale(LC_ALL, $defaultlang);
         }
 
         // Return FALSE if we go here

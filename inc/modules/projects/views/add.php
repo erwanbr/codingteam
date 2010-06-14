@@ -360,7 +360,7 @@ class View {
                         {
                             $admin_id = $admin['id'];
                             $admin_us = getUser($admin_id, $this->ct_db);
-                            $notif->send($admin_id, $subject, $message);
+                            $notif->send($admin_id, $subject, $message, $this->lang);
                         }
                     }
                     else
