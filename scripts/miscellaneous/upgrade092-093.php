@@ -62,6 +62,40 @@ $rules = array(
   'ALTER TABLE `projects` ADD `scm` enum(\'mercurial\',\'subversion\') collate utf8_bin NOT NULL AFTER `popularity`',
   'ALTER TABLE `projects` ADD `features` tinytext NULL AFTER `scm`',
 
+  'CREATE TABLE IF NOT EXISTS `messages` ( '.
+  '  `id` int(11) NOT NULL auto_increment, '.
+  '  `sender_id` int(11) NOT NULL, '.
+  '  `recipient_id` int(11) NOT NULL, '.
+  '  `datetime` datetime NOT NULL, '.
+  '  `subject` tinytext NOT NULL, '.
+  '  `message` text NOT NULL, '.
+  '  `allow_nl2br` tinyint(1) NOT NULL, '.
+  '  `read_sender` tinyint(1) NOT NULL, '.
+  '  `read_recipient` tinyint(1) NOT NULL, '.
+  '  PRIMARY KEY ( `id` ) '.
+  ') ENGINE = InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;',
+
+  'CREATE TABLE IF NOT EXISTS `messages_answers` ( '.
+  '  `id` int(11) NOT NULL auto_increment, '.
+  '  `pid` int(11) NOT NULL, '.
+  '  `sender_id` int(11) NOT NULL, '.
+  '  `recipient_id` int(11) NOT NULL, '.
+  '  `datetime` datetime NOT NULL, '.
+  '  `message` text NOT NULL, '.
+  '  `allow_nl2br` tinyint(1) NOT NULL, '.
+  '  `read_sender` tinyint(1) NOT NULL, '.
+  '  `read_recipient` tinyint(1) NOT NULL, '.
+  '  PRIMARY KEY ( `id` ) '.
+  ') ENGINE = InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;',
+
+  'CREATE TABLE IF NOT EXISTS `notifications` ( '.
+  '  `id` int(11) NOT NULL auto_increment, '.
+  '  `jabberid` tinytext collate utf8_bin NOT NULL, '.
+  '  `subject` tinytext collate utf8_bin NOT NULL, '.
+  '  `notification` text collate utf8_bin NOT NULL, '.
+  '  PRIMARY KEY  (`id`) '.
+  ') ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;',
+
   'UPDATE `projects` SET scm=\'subversion\' WHERE scm=\'\''
 );
 
