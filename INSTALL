@@ -289,7 +289,7 @@ DVCS/VCS repository. That's why scripts/miscellaneous/ contains the
 apache-reload.sh Shell script.
 
 There are two methods to use this script, with cron and incron. The second way,
-by using incron, is *highly* recommanded.
+by using incron, is *highly* recommended.
 
 You can add a similar rule to your crontab:
 
