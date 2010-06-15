@@ -10,12 +10,13 @@ SVN Browse:
  * http://codingteam.net/project/codingteam/browse
 
 Depends:
- * apache                           http://www.apache.org (>= 2)
+ * apache            http://www.apache.org (>= 2)
  * libapache2-svn
- * php                              http://www.php.net (>= 5)
- * php-cli                          http://www.php.net/features.commandline
- * subversion                       http://subversion.tigris.org
- * mercurial                        http://mercurial.selenic.com
+ * php               http://www.php.net (>= 5)
+ * php-cli           http://www.php.net/features.commandline
+ * subversion        http://subversion.tigris.org
+ * mercurial         http://mercurial.selenic.com
+ * incron            http://inotify.aiken.cz/?section=incron&page=about&lang=en
 
 CodingTeam can also use a Jabber server.
 See: http://xmpp.org/software/servers.shtml

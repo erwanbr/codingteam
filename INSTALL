@@ -75,7 +75,8 @@ And now, another VirtualHost for HG repositories:
     CustomLog /var/log/apache2/access.log combined
   </VirtualHost>
 
-Also, please be sure that mod_rewrite and mod_cgi are activated.
+Also, please be sure that mod_rewrite and mod_cgi are activated. You should
+check that other Apache HTTPD modules you load are compatible with them.
 
 To get Mercurial repositories working, you should create a configuration file
 in scripts/hg/hgweb.config:
@@ -110,7 +111,7 @@ owner www-data:root:
     → public/upload/projects
 
 For DVCS/VCS integration, you must create following directories. This allows
-CodingTeam to create DVCS/VCS repositories in the public/svn paths. Apache
+CodingTeam to create DVCS/VCS repositories in the public/ paths. Apache
 configurations are stored in public/*/_apache and authentification files in
 public/*/_authz.
 Just recursively set the owner www-data:root on these directory.
@@ -178,7 +179,7 @@ Remarks:
    because some data in the dump can be very critical and a bad intent person
    can use them.
  - If you disable errors->catch_fatal boolean, don't forget to comment the
-   line 27 of the root .htaccess ("php_flag display_errors Off") or fatal
+   line 30 of the root .htaccess ("php_flag display_errors Off") or fatal
    errors will not be displayed when they will occur (just a white screen).
  - If you enable errors->show_notice boolean, notice errors will be displayed
    like every other errors (blocking and causing die), this is not recommanded
@@ -288,7 +289,7 @@ DVCS/VCS repository. That's why scripts/miscellaneous/ contains the
 apache-reload.sh Shell script.
 
 There are two methods to use this script, with cron and incron. The second way,
-by using incron, is highly recommanded.
+by using incron, is *highly* recommanded.
 
 You can add a similar rule to your crontab:
 
