@@ -274,8 +274,8 @@ class Template {
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
                 unlink(reset($cache_files));
 
-            if (mb_substr(getURLbyTags($this->page), 0, 15) !=
-                'users/dashboard')
+            if (mb_substr(getURLbyTags($this->page), 0, 17) !=
+                'dashboard/default')
             {
                 // Write in the cache
                 $filec = fopen($cachenamefile, 'w');
@@ -425,8 +425,8 @@ class Template {
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
                 unlink(reset($cache_files));
 
-            if (mb_substr(getURLbyTags($this->page), 0, 15) !=
-                'users/dashboard')
+            if (mb_substr(getURLbyTags($this->page), 0, 17) !=
+                'dashboard/default')
             {
                 // Write in the cache
                 $filec = fopen($cachenamefile, 'w');
