@@ -96,7 +96,9 @@ $rules = array(
   '  PRIMARY KEY  (`id`) '.
   ') ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=1 ;',
 
-  'UPDATE `projects` SET scm=\'subversion\' WHERE scm=\'\''
+  'UPDATE `projects` SET scm=\'subversion\' WHERE scm=\'\'',
+
+  "ALTER TABLE `users` ADD `notifs` enum('mail','xmpp','no') collate utf8_bin NOT NULL"
 );
 
 foreach ($rules as $rule)

@@ -243,6 +243,11 @@ class View {
             else
                 exit('Error.');
 
+            // Only involved users can see the conversation
+            $infos = $this->messages->getThreadInfos($pid);
+            if (!is_array($infos) || !in_array($_SESSION['id'], $infos))
+                exit('Error.');
+
             $thread = $this->messages->getThread($pid, $_SESSION['id']);
 
             $mess = array();
