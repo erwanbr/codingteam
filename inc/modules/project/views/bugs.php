@@ -248,16 +248,16 @@ class View {
         // Start error handler
         $this->form_error = 0;
 
+        // Notifications
+        $notif = getClass('notifications', $this->ct_db);
+        $involved = $this->project_bugs->getInvolvedUsers();
+
         if ($this->ct_session->isLogged())
         {
             // Clean POST values
             foreach ($_POST as $key => $value)
                 if (!is_scalar($value))
                     exit('Error.');
-
-            // Notifications
-            $notif = getClass('notifications', $this->ct_db);
-            $involved = $this->project_bugs->getInvolvedUsers();
 
             if (isset($_FILES['upload']) || isset($_POST['pasteid']))
             {
