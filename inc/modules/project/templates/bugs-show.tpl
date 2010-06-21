@@ -246,15 +246,39 @@
       </td>
     </tr>
   </table>
-<? else: ?>
+<? elseif ($bugstatus == 'resolved'): ?>
   <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
     <tr>
       <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
-        <strong><?=i18n('Post to this thread');?></strong>
+        <strong><?=i18n('This bug has been resolved.');?></strong>
       </td>
     </tr>
-    <tr>
-      <td style="padding-left: 5px;width: 100%;vertical-align: top;">
+  </table>
+<? endif ;?>
+
+<table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
+  <tr>
+    <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
+      <strong><?=i18n('Post to this thread');?></strong>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-left: 5px;width: 100%;vertical-align: top;">
+      <? if (in_array($bugstatus, array('rejected', 'resolved'))): ?>
+
+        <p>
+          <strong><?=i18n('This bug report has been closed by a developer.');?></strong><br />
+          <?=i18n("Being resolved or rejected, this report has been closed by a developer, thus you may not need to add an answer (even if you can do it anyway).");?>
+        </p>
+
+        <script type="text/javascript">
+          document.write("<p class=\"text_title\" onclick=\"javascript:hideorshow();\" style=\"cursor: pointer;\"><?=i18n('Click here to post to this thread');?></p>");
+        </script>
+
+        <noscript><hr /></noscript>
+      <? endif; ?>
+
+      <div<?=((in_array($bugstatus, array('rejected', 'resolved'))) ? ' id="formconf"' : '');?>>
         <? if (is_string($form_error)): ?>
           <div class="box error"><?=$form_error;?></div>
         <? endif; ?>
@@ -290,7 +314,7 @@
             <input class="submit" type="submit" value="<?=i18n('Send!');?>" />
           </p>
         </form>
-      </td>
-    </tr>
-  </table>
-<? endif ;?>
+      </div>
+    </td>
+  </tr>
+</table>

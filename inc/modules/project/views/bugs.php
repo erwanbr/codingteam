@@ -567,9 +567,6 @@ class View {
                 if (!is_scalar($value))
                     exit('Error.');
 
-            if ($this->project_bugs->getStatus() == 'rejected')
-                exit('Error.');
-
             $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
