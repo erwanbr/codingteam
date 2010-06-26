@@ -204,7 +204,8 @@ class View {
                                         unlink($file);
                             }
                             elseif ($this->form_file_)
-                                unlink($file);
+                                if (file_exists($file))
+                                    unlink($file);
 
                             $this->project_downloads->setFile($this->form_file_);
                         }
