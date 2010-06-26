@@ -27,7 +27,7 @@
   </tr>
   <tr>
     <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Affected version:');?></td>
-    <td style="padding-left: 5px;width: 30%;"><?=(!empty($version) ? '<a href="project/'.$_dbname.'/bugs/all?nbbugs=30&amp;withversion=1&amp;version='.$version.'">'.$version.'</a>' : '<em>n/a</em>');?></td>
+    <td style="padding-left: 5px;width: 30%;"><?=(!empty($version) ? '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&amp;withversion=1&amp;version='.$version.'">'.$version.'</a>' : '<em>n/a</em>');?></td>
 
     <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Milestone:');?></td>
     <td style="padding-left: 5px;width: 30%;"><?=(!empty($milestone) ? '<a href="project/'.$_dbname.'/roadmap">'.$milestone.'</a>' : '<em>n/a</em>');?></td>

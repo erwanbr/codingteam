@@ -194,7 +194,7 @@
           <?=$_status[$bugs[$i]['status']];?>
         </td>
         <td style="color: #<?=$bugs[$i]['st_color'];?>;" class="center <?=$cl;?>">
-            <?=( (!empty($bugs[$i]['version'])) ? '<a href="project/'.$_dbname.'/bugs/all?nbbugs=30&amp;withversion=1&amp;version='.$bugs[$i]['version'].'">'.$bugs[$i]['version'].'</a>' : 'n/a' );?>
+            <?=( (!empty($bugs[$i]['version'])) ? '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&amp;withversion=1&amp;version='.$bugs[$i]['version'].'">'.$bugs[$i]['version'].'</a>' : 'n/a' );?>
         </td>
       </tr>
     <? endfor; ?>
