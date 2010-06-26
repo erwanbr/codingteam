@@ -48,13 +48,16 @@ class ErrorHandler
     * A boolean to turn on or off notice catch and show.
     */
     function __construct($lang, $show_debug, $log_errors, $log_level,
-                         $show_notice)
+                         $show_notice, $catch_fatal)
     {
         $this->lang = $lang;
         $this->show_debug = $show_debug;
         $this->log_errors = $log_errors;
         $this->log_level = $log_level;
         $this->show_notice = $show_notice;
+
+        if ($catch_fatal)
+            ini_set('display_errors', FALSE);
     }
 
 

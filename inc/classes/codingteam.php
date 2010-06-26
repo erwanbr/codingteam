@@ -23,6 +23,11 @@
  * Start error, session and template classes.
  */
 
+// PHP options
+ini_set('session.use_trans_sid', FALSE);
+ini_set('short_open_tag', TRUE);
+ini_set('docref_root', 'http://www.php.net/');
+
 // Store $basedir in a constant
 define('CT_BASEDIR', $basedir);
 
@@ -147,7 +152,8 @@ class CodingTeam
         $error = new ErrorHandler($lang, (int)$xml->errors->show_debug,
                                          (int)$xml->errors->log_errors,
                                          (int)$xml->errors->log_level,
-                                         (int)$xml->errors->show_notice);
+                                         (int)$xml->errors->show_notice,
+                                         (int)$xml->errors->catch_fatal);
 
         // Handler function
         function ecatch($errno, $errstr, $errfile, $errline, $errcontext)

@@ -178,9 +178,6 @@ Remarks:
  - You really should disable errors->show_debug in a production environement
    because some data in the dump can be very critical and a bad intent person
    can use them.
- - If you disable errors->catch_fatal boolean, don't forget to comment the
-   line 30 of the root .htaccess ("php_flag display_errors Off") or fatal
-   errors will not be displayed when they will occur (just a white screen).
  - If you enable errors->show_notice boolean, notice errors will be displayed
    like every other errors (blocking and causing die), this is not recommanded
    in a production environement but is useful to debug. If you disable it,
