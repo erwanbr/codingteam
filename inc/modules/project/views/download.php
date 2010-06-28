@@ -155,30 +155,50 @@ class View {
                                   'stable'      => i18n('Stable'),
                                   'abandonned'  => i18n('Abandonned'));
 
+        $colors = array('planned'     => 'AFEEEE',
+                        'development' => 'E0FFFF',
+                        'testing'     => 'FAEBD7',
+                        'alpha'       => 'EEE9BF',
+                        'beta'        => 'FFFACD',
+                        'stable'      => 'C1FFC1',
+                        'abandonned'  => 'EEE8AA');
+
+        // Downloads: home
+        $construct['__tpl__'] = 'download.tpl';
+        $construct['_dbname'] = $this->dbname;
+
+        $construct['all_versions_array'] = array();
+
         if (!empty($this->page[4]) && $this->project_versions->versionExist($this->id, $this->page[4]))
         {
+            $construct['_view'] = 'version';
+
             // Downloads: version
             $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $this->page[4]);
-            $construct['__tpl__'] = 'download-version.tpl';
 
-            $construct['is_project_admin'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['is_project_admin'] = TRUE;
+            $_ver = $this->project_versions->getVersions($this->id);
+            foreach ($_ver as $data)
+                if ($data['version'] == $this->page[4])
+                    $ver = $data;
 
-            $construct['_dbname'] = $this->dbname;
-            $construct['version'] = htmlspecialchars($this->page[4]);
+
+            $construct['version'] = htmlspecialchars($ver['version']);
 
             if(count($downloads) == 0)
-                $construct['has_downloads'] = FALSE;
+                $construct['has_version'] = FALSE;
             else
             {
-                $construct['has_downloads'] = TRUE;
-                $construct['downloads'] = array();
+                $construct['has_version'] = TRUE;
 
                 foreach ($downloads as $down)
                 {
+                    $v = array('name'  => $ver['version'],
+                               'color' => $colors[$ver['status']],
+                               'state' => $available_status[$ver['status']]);
+
+                    if (!isset($construct['all_versions_array'][$ver['version']]))
+                        $construct['all_versions_array'][$ver['version']] = array($v, array(), array('size' => 0, 'number' => 0));
+
                     $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
 
                     if (file_exists(CT_BASEDIR.'/'.$file))
@@ -187,31 +207,33 @@ class View {
                         $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
 
                     if (file_exists(CT_BASEDIR.'/'.$file))
-                        $size = format_size(filesize(CT_BASEDIR.'/'.$file));
+                    {
+                        $filesize = filesize(CT_BASEDIR.'/'.$file);
+
+                        $size = format_size($filesize);
+                        $construct['all_versions_array'][$ver['version']][2]['size'] += $filesize;
+                    }
                     else
                         $size = '-';
 
-                    array_push($construct['downloads'],
-                        array('url'    => $url,
-                              'title'  => htmlspecialchars($down['name']),
-                              'id'     => $down['id'],
-                              'text'   => htmlspecialchars($down['text']),
-                              'number' => $down['downloads'],
-                              'size'   => $size));
+                    $date = i18nDate($down['date'], $this->lang);
+
+                    $construct['all_versions_array'][$ver['version']][2]['number'] += $down['downloads'];
+
+                    array_push($construct['all_versions_array'][$ver['version']][1],
+                        array('url'     => $url,
+                              'title'   => htmlspecialchars($down['name']),
+                              'id'      => $down['id'],
+                              'text'    => htmlspecialchars($down['text']),
+                              'date'    => $date,
+                              'number'  => $down['downloads'],
+                              'size'    => $size));
                 }
             }
         }
         else
         {
-            // Downloads: home
-            $construct['__tpl__'] = 'download-default.tpl';
-            $construct['_dbname'] = $this->dbname;
-
-            $construct['is_project_admin'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['is_project_admin'] = TRUE;
+            $construct['_view'] = 'default';
 
             // Feed
             $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
@@ -221,87 +243,57 @@ class View {
                              i18n('Atom').'</a>'));
 
             if (count($versions) >= 1)
-            {
                 $construct['has_version'] = TRUE;
-                $construct['last_stable'] = FALSE;
-
-                $laststable = $this->project_versions->getLastVersion($this->id, 'stable');
-                if ($laststable)
-                {
-                    $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $laststable[0]['version']);
-                    if(count($downloads) >= 1)
-                    {
-                        $construct['last_stable'] = TRUE;
-
-                        $construct['last_stable_header'] = i18n('Last stable : %(version)s',
-                          array('version' => htmlspecialchars($laststable[0]['version'])));
-
-                        $construct['last_stable_downloads'] = array();
-                        foreach ($downloads as $down)
-                        {
-                            $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
-
-                            if (file_exists(CT_BASEDIR.'/'.$file))
-                                $url = 'project/'.$this->dbname.'/download/file/'.htmlspecialchars($down['file']);
-                            else
-                                $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
-
-                            if (file_exists(CT_BASEDIR.'/'.$file))
-                                $size = format_size(filesize(CT_BASEDIR.'/'.$file));
-                            else
-                                $size = '-';
-
-                            array_push($construct['last_stable_downloads'],
-                                       array('url'    => $url,
-                                             'title'  => htmlspecialchars($down['name']),
-                                             'id'     => $down['id'],
-                                             'text'   => htmlspecialchars($down['text']),
-                                             'number' => $down['downloads'],
-                                             'size'   => $size));
-                        }
-
-                        $this->maincontent .= '</tbody>
-                        </table>';
-                    }
-                }
-            }
             else
                 $construct['has_version'] = FALSE;
-        }
 
-        // Show all versions
-        $construct['all_versions'] = FALSE;
-
-        if ($this->project_downloads->countFiles($this->id) >= 1)
-        {
-            $construct['all_versions'] = TRUE;
-            $construct['all_versions_array'] = array();
-
-            $colors = array('planned'     => 'AFEEEE',
-                            'development' => 'E0FFFF',
-                            'testing'     => 'FAEBD7',
-                            'alpha'       => 'EEE9BF',
-                            'beta'        => 'FFFACD',
-                            'stable'      => 'C1FFC1',
-                            'abandonned'  => 'EEE8AA');
-
-            $classed = $versions;
-            usort($classed, 'invertedvsort');
-            foreach ($classed as $ver)
+            if ($this->project_downloads->countFiles($this->id) >= 1)
             {
-                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
-            
-                if (count($downloads) >= 1)
+                $classed = $versions;
+                usort($classed, 'invertedvsort');
+                foreach ($classed as $ver)
                 {
-                    $bg = $colors[$ver['status']];
-                    $version = htmlspecialchars($ver['version']);
+                    $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
 
-                    array_push($construct['all_versions_array'],
-                               array('bg'      => $bg,
-                                     'status'  => $available_status[$ver['status']],
-                                     'version' => $ver['version'],
-                                     'infos'   => i18n('%(n)s file(s) released',
-                                                    array('n' => '<strong>'.$this->project_downloads->countFiles($this->id, $ver['version']).'</strong>'))));
+                    foreach ($downloads as $down)
+                    {
+                        $v = array('name'  => $ver['version'],
+                                   'color' => $colors[$ver['status']],
+                                   'state' => $available_status[$ver['status']]);
+
+                        if (!isset($construct['all_versions_array'][$ver['version']]))
+                            $construct['all_versions_array'][$ver['version']] = array($v, array(), array('size' => 0, 'number' => 0));
+
+                        $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
+
+                        if (file_exists(CT_BASEDIR.'/'.$file))
+                            $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($down['file']));
+                        else
+                            $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
+
+                        if (file_exists(CT_BASEDIR.'/'.$file))
+                        {
+                            $filesize = filesize(CT_BASEDIR.'/'.$file);
+
+                            $size = format_size($filesize);
+                            $construct['all_versions_array'][$ver['version']][2]['size'] += $filesize;
+                        }
+                        else
+                            $size = '-';
+
+                        $date = i18nDate($down['date'], $this->lang);
+
+                        $construct['all_versions_array'][$ver['version']][2]['number'] += $down['downloads'];
+
+                        array_push($construct['all_versions_array'][$ver['version']][1],
+                            array('url'     => $url,
+                                  'title'   => htmlspecialchars($down['name']),
+                                  'id'      => $down['id'],
+                                  'text'    => htmlspecialchars($down['text']),
+                                  'date'    => $date,
+                                  'number'  => $down['downloads'],
+                                  'size'    => $size));
+                    }
                 }
             }
         }
