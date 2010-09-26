@@ -42,7 +42,8 @@ class View {
             $this->view = 'default';
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Messages'));
+        $this->metatags = array('title' => i18n('Messages'),
+                                'javascript' => 'public/textview-func.js');
     }
 
     function showFeed()

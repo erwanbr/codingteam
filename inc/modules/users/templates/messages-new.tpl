@@ -8,7 +8,7 @@
   <? endif; ?>
 </p>
 
-<form method="post">
+<form method="post" id="form">
   <p>
     <strong><?=i18n('Send to:');?></strong><br />
     <input type="text" name="nickname" value="<?=$form_nickname;?>" />
