@@ -1677,7 +1677,7 @@ msgstr "Éditer les données"
 
 #: ../../inc/modules/head_member/head_member.php:94
 msgid "You are not logged in."
-msgstr "Vous n'êtes pas connectés."
+msgstr "Vous n'êtes pas connecté."
 
 #: ../../inc/modules/head_member/head_member.php:95
 #: ../../inc/classes/template.php:916
