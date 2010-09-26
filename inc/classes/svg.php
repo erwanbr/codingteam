@@ -88,7 +88,7 @@ class SVG {
                                 array('#CD3333', 'open bugs'));
 
                 $link = CT_BASEURL.'project/'.htmlspecialchars($this->dbname).
-                           '/bugs/all?nbbugs=30&withversion=1&version={data}';
+                           '/bugs/?nbbugs=30&withversion=1&version={data}';
 
                 $svgchart = $drawsvgchart->createChart($bugs_array, $legend,
                                                        $link);
