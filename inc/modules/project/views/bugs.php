@@ -408,7 +408,7 @@ class View {
             elseif (count($_POST) == 6 && !isset($_POST['name']) && !isset($_POST['text']) && !isset($_POST['nbbugs']))
             {
                 if ($this->ct_session->isLogged())
-                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-basic'))
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-basic') ||  is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-full'))
                     {
                         $edited_values = array();
                         array_push($edited_values, array('bugid' => $this->bugid));
