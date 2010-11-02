@@ -1227,6 +1227,15 @@ a.pheader:hover {
   padding: 10px;
 }
 
+#content div.admindata {
+  border: 1px #F5F5DC solid;
+  padding: 2px;
+  background-color: #FFF5EE;
+  display: block;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 0.95em;
+}
+
 
 /* FOOTER */
 #footer {

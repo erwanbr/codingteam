@@ -9,14 +9,15 @@
 <table style="width: 100%;">
   <thead>
     <tr>
-      <th><?=i18n('Nickname');?></th>
+      <th style="width: 49%;"><?=i18n('Nickname');?></th>
+      <th><?=i18n('Personal key');?></th>
       <th style="width: 15%;"><?=i18n('Registered');?></th>
       <th style="width: 20%;">&nbsp;</th>
     </tr>
   </thead>
   <tfoot>
     <tr>
-      <td colspan="2"><?=$pagination_list;?></td>
+      <td colspan="3"><?=$pagination_list;?></td>
       <td style="text-align: right;"><?=$pagination_infos;?></td>
     </tr>
   </tfoot>
@@ -30,6 +31,7 @@
         <a href="users/show/<?=$users[$i]['nickname'];?>">
           <strong><?=$users[$i]['nickname'];?></strong></a>
       </td>
+      <td class="<?=$cl;?>"><div class="admindata"><?=$users[$i]['keyid'];?></div></td>
       <td class="<?=$cl;?> center"><?=$users[$i]['date'];?></td>
       <? if ($users[$i]['level'] == 'deleted'): ?>
         <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>

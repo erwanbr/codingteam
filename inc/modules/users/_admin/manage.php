@@ -94,7 +94,10 @@ class View {
 
         // Test if the URL contains nickname filter and/or pagination
         if (!empty($this->page[4]) && is_numeric($this->page[4]))
+        {
             $pagination = $this->page[4];
+            $construct['form_nick'] = '';
+        }
         elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 7) == 'filter:')
         {
             $filter = mb_substr($this->page[4], 7, mb_strlen($this->page[4]));
@@ -177,7 +180,8 @@ class View {
             $_user = array('nickname' => htmlspecialchars($user['nickname']),
                            'date' => i18nDate($user['date'], $this->lang),
                            'level' => $user['level'],
-                           'id' => $user['id']);
+                           'id' => $user['id'],
+                           'keyid' => htmlspecialchars($user['keyid']));
 
             array_push($construct['users'], $_user);
         }
