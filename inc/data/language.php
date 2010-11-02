@@ -31,7 +31,7 @@
   'gml' => 'GML',
   'groovy' => 'Groovy',
   'haskell' => 'Haskell',
-  'html4strict' => 'HTML (4.0.1)',
+  'html4strict' => 'HTML',
   'idl' => 'Uno IDL',
   'inno' => 'Inno',
   'io' => 'IO',
