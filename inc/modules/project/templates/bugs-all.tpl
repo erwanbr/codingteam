@@ -1,8 +1,35 @@
 <h1><?=i18n('Bug tracking');?></h1>
 
-<form method="get" action="<?=getURLbyTags($this->page);?>/">
-  <div class="evidence">
-    <h4 onclick="javascript:hideorshow();"><?=i18n('Filter these bugs');?></h4>
+<div class="evidence">
+  <h4>
+    <span style="font-size: 0.80em;float: right;line-height: 2em;padding-right: 10px;">
+      <form>
+        <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById('jscboxurl').value" style="padding:0;margin:0;">
+          <option value="" selected="selected" disabled="disabled"><?=i18n('Apply a pre-selected filter');?></option>
+          <option disabled="disabled" class="center">–</option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=id:desc"><?=i18n('Most recents reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1"><?=i18n('All opened reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1"><?=i18n('Opened feature requests only');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1"><?=i18n('Opened bugs only');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1"><?=i18n('Opened reports assigned to me');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1"><?=i18n('Opened reports assigned to me (by status)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1"><?=i18n('Opened and unassigned reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1"><?=i18n('Opened and unassigned reports (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1"><?=i18n('Opened important (blocker, critical or major) reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1"><?=i18n('Opened important (blocker, critical or major) reports (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version="><?=i18n('Opened reports without version');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened reports without milestone');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened feature requests without milestone');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened feature requests without milestone (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=status:asc&nbbugs=30&closed=1"><?=i18n('Closed reports (by status)');?></option>
+        </select>
+      </form>
+    </span>
+    <span onclick="javascript:hideorshow();" style="display: block;">
+      <?=i18n('Filter these bugs');?>
+    </span>
+  </h4>
+  <form method="get" action="<?=getURLbyTags($this->page);?>/">
     <div id="formconf">
       <table style="width: 100%;" class="border_top border_bottom border_left border_right">
         <tr>
@@ -88,8 +115,8 @@
         <input type="submit" value="<?=i18n('Update');?>" class="submit" />
       </p>
     </div>
-  </div>
-</form>
+  </form>
+</div>
 
 <p><a href="project/<?=$_dbname;?>/bugs/add"><?=i18n('» Click here to report a bug on this project.');?></a></p>
 
