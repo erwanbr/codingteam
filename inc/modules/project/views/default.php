@@ -245,6 +245,10 @@ class View {
         $construct['_date'] = i18nDate($this->date, $this->lang);
         $construct['_downloads'] = $this->downloads;
 
+        $construct['_user_infos'] = show_user_infos('', $this->userid,
+                                                    $this->ct_db, $this->lang,
+                                                    FALSE);
+
         $overall = $this->config->get('projects', 'overall-popularity');
         if ($overall > 0)
             $pop = number_format(($this->popularity / $overall * 100), 2);
@@ -321,7 +325,7 @@ class View {
             else
                 $cat = $catarray[0].'-'.$catarray[$j];
 
-            $construct['_categories'] .= '<a href="projects/browse/category/'.$cat.'"><strong>'.$this->datas_category[$cat].'</strong></a>';
+            $construct['_categories'] .= '<a href="projects/browse/category/'.$cat.'">'.$this->datas_category[$cat].'</a>';
             if (count($catarray) > 1 && $j == 0)
                 $construct['_categories'] .= ' » ';
         }
