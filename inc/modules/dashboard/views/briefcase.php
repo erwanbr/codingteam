@@ -119,7 +119,7 @@ class View {
             if (file_exists($this->folder.'/'.$file))
                 unlink($this->folder.'/'.$file);
 
-            Header('Location: '.CT_BASEURL.'users/briefcase');
+            Header('Location: '.CT_BASEURL.'dashboard/briefcase/'.$this->dbname);
         }
         elseif (isset($_FILES['file_upload']))
         {
