@@ -207,6 +207,15 @@ class View {
                         $classprj->unload();
                     }
             }
+
+            function cmp($a, $b)
+            {
+                if (strtoupper($a['name']) == strtoupper($b['name'])) {
+                    return 0;
+                }
+                return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
+            }
+            usort($construct['projects'], 'cmp');
         }
         else
             $this->error->displayError(i18n('User not found.'), 0);
