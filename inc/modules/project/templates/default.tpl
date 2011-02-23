@@ -50,7 +50,11 @@
         </tr>
       </table>
 
-      <h2><?=i18n('Project informations');?></h2>
+      <h2>
+        <span class="feed" style="font-size: 0.65em;float: right;line-height: 3.5em;background-image: url('public/images/feed.png');font-weight: normal;">
+          <?=$feed;?></span>
+        <?=i18n('Project informations');?>
+      </h2>
 
       <table style="width: 100%;">
         <tr>
@@ -62,8 +66,9 @@
           </td>
           <td style="width: 30%;vertical-align: top;">
             <p>
-              <strong><?=i18n('Added: ');?></strong><br />
-              <?=$_date;?>
+              <strong><?=i18n('Popularity: ');?></strong><br />
+              <?=$_popcon_pop;?>%
+              <span class="text_special">#<?=$_popcon_pos;?></span>
             </p>
           </td>
           <td style="width: 30%;vertical-align: top;">
@@ -88,9 +93,8 @@
           </td>
           <td style="width: 30%;vertical-align: top;">
             <p>
-              <strong><?=i18n('Popularity: ');?></strong><br />
-              <?=$_popcon_pop;?>%
-              <span class="text_special">#<?=$_popcon_pos;?></span>
+              <strong><?=i18n('Added: ');?></strong><br />
+              <?=$_date;?>
             </p>
           </td>
         </tr>
@@ -144,10 +148,10 @@
 
       <h2><?=i18n('Get involved');?></h2>
       <ul class="actiontools">
-        <li><a href="project/<?=$_dbname;?>/bugs/add" class="bugs">Report a bug</a></li>
-        <li><a href="project/<?=$_dbname;?>/forum/add" class="forum">Post a new topic</a></li>
-        <li><a href="project/<?=$_dbname;?>/i18n" class="translate">Help translate</a></li>
-        <li><a href="project/<?=$_dbname;?>/browse" class="sources">Get the sources</a></li>
+        <li><a href="project/<?=$_dbname;?>/bugs/add" class="bugs"><?=i18n('Report a bug');?></a></li>
+        <li><a href="project/<?=$_dbname;?>/forum/add" class="forum"><?=i18n('Post a new topic');?></a></li>
+        <li><a href="project/<?=$_dbname;?>/i18n" class="translate"><?=i18n('Help translate');?></a></li>
+        <li><a href="project/<?=$_dbname;?>/browse" class="sources"><?=i18n('Get the sources');?></a></li>
       </ul>
 
       <h2><?=i18n('Project administrators');?></h2>

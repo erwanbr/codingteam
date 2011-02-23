@@ -398,6 +398,33 @@ CREATE TABLE IF NOT EXISTS `projects_versions` (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;
 
 --
+-- teams
+--
+
+CREATE TABLE IF NOT EXISTS `teams` (
+  `id` int(11) NOT NULL auto_increment,
+  `name` tinytext NOT NULL,
+  `dbname` varchar(50) NOT NULL,
+  `rule` enum('public','private') NOT NULL,
+  `logo` tinytext NOT NULL,
+  `text` text NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `date` datetime NOT NULL,
+  `initiator_id` int(11) NOT NULL,
+  `leader_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;
+
+--
+-- teams_members
+--
+
+CREATE TABLE IF NOT EXISTS `teams_members` (
+  `team_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COLLATE = utf8_bin;
+
+--
 -- texts
 --
 

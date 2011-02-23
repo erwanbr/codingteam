@@ -140,20 +140,83 @@ class head_member {
             else
                 $mess = FALSE;
 
+            $classadm = getClass('project.admins', $this->ct_db);
+            $classprj = getClass('projects.projects', $this->ct_db);
+
+            $_projects = array();
+            foreach (array('projects', 'projects_admins') as $type)
+            {
+                $projects = $classadm->getAdmins($_SESSION['id'], 'user', $type);
+
+                if (count($projects) > 0)
+                    foreach ($projects as $project)
+                    {
+                        if (isset($project['projectid']))
+                            $id = $project['projectid'];
+                        else
+                            $id = $project['id'];
+
+                        $classprj->load($id);
+                        $prj = array();
+
+                        $prj['name'] = htmlspecialchars($classprj->getName());
+                        $prj['dbname'] = htmlspecialchars($classprj->getDbname());
+
+                        $logo = htmlspecialchars($classprj->getLogo());
+                        $file = 'public/upload/projects/'.$prj['dbname'].
+                                '/'.$logo;
+
+                        if ($logo == '!none!')
+                            $prj['logourl'] = 'public/images/icons'.
+                            '/mimetypes/application-x-executable_big.png';
+                        elseif (file_exists(CT_BASEDIR.'/'.$file))
+                            $prj['logourl'] = 'project/'.$prj['dbname'].
+                                              '/upload/'.$logo;
+                        else
+                            $prj['logourl'] = $logo;
+
+                        array_push($_projects, $prj);
+                        $classprj->unload();
+                    }
+            }
+
+            function users_projects_cmp($a, $b)
+            {
+                if (strtoupper($a['name']) == strtoupper($b['name'])) {
+                    return 0;
+                }
+                return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
+            }
+            usort($_projects, 'users_projects_cmp');
+
             echo '<img src="'.$logourl.'" alt="avatar" class="avatar" />
-            <a href="users/messages">
-              <img src="public/images/icons/stock/net/stock_mail'.
-                (($mess) ? '-unread' : '').'.png" class="mess" /></a>
-            <a href="users/show/'.$nickname.'"><strong>'.
-            map_str($nickname, 16).'</strong></a><br />
-            <ul>
-                <li><a href="users/register/'.$nickname.'">'.i18n('Edit profile').
-                '</a></li>'.
+            <div class="usermenu">
+              <a href="users/messages">
+                <img src="public/images/icons/stock/net/stock_mail'.
+                (($mess) ? '-unread' : '').'.png" class="mess" alt="m" /></a>
+              <a href="dashboard" class="nick"><strong>'.
+                map_str($nickname, 16).'</strong></a>
+
+              <ul class="usersubmenu">
+                <li><a href="dashboard"><span>'.i18n('Dashboard').'</span></a></li>
+                <li><a href="users/show/'.$nickname.'"><span>'.i18n('User profile').'</span></a></li>
+                <li><a href="users/messages"><span>'.i18n('Messages').'</span></a></li>
+                <li><a href="users/briefcase" class="double"><span>'.i18n('Briefcase').'</span></a></li>
+                <li><a href="users/register/'.$nickname.'""><span>'.i18n('Edit profile').'</span></a></li>
+                <li><a href="projects/add"><span>'.i18n('Add a project').'</span></a></li>
+                <li><a href="team/create" class="double"><span>'.i18n('Create a team').'</span></a></li>
+                <li class="sep">'.i18n('Projects').'</li>';
+
+            foreach ($_projects as $prj)
+                echo '<li><a href="project/'.$prj['dbname'].'"><img src="'.$prj['logourl'].'" alt="prj" /><span>'.$prj['name'].'</span></a></li>';
+
+            echo '  </ul>
+            </div>
+            <ul>'.
                 ((!$this->config->get('global', 'show-informationbox')) ?
                 '<li><a href="projects/add">'.i18n('Add a project').'</a></li>'
                 : '').
-                '<li><a href="users/briefcase">'.i18n('Briefcase').'</a></li>
-                 <li><a href="users/logout">'.i18n('Log out').'</a></li>
+                 '<li><a href="users/logout">'.i18n('Log out').'</a></li>
             </ul>';
         }
     }

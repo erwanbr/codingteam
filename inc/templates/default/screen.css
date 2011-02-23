@@ -260,6 +260,10 @@ input.jabberid {
   width: 23.0em;
 }
 
+#header #member ul {
+  padding-top: 7px;
+}
+
 #header #member li {
   margin-left: 20px;
   list-style-image: url('../../../public/images/li.png');
@@ -273,8 +277,92 @@ input.jabberid {
 }
 
 #header #member img.mess {
+  position: absolute;
+  padding: 0px 2px 2px 2px;
+  border-left: 1px #ccc solid;
+  border-top: 1px #ccc solid;
+  border-bottom: 1px #ccc solid;
+}
+
+#header #member img.mess:hover {
+  background-color: #f4f4f4;
+}
+
+#header #member a.nick {
+  position: absolute;
+  margin-left: 20px;
+  border: 1px #ccc solid;
+  padding: 2px 5px 2px 5px;
+}
+
+#header #member a.nick:hover {
+  text-decoration: none;
+  background-color: #f4f4f4;
+}
+
+#header #member .usermenu {
+  margin-bottom: 20px;
+}
+
+#header #member .usermenu:hover ul {
+  display: block;
+}
+
+#header #member ul.usersubmenu
+{ 
+  position: absolute;
+  display: none;
+  width: 160px;
+  border-left: 1px #ccc solid;
+  border-right: 1px #ccc solid;
+  border-top: 1px #ccc solid;
+  background-color: #f4f4f4;
+  margin-top: 19px;
+  padding: 0px;
+  z-index: 100;
+}
+
+#header #member .usermenu ul li {
+  list-style-image: none;
+  list-style-type: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+#header #member .usermenu ul li.sep {
+  border-bottom: 1px #ccc solid;
+  text-align: center;
+  font-weight: bold;
+  padding: 5px 0px 5px 0px;
+}
+
+#header #member .usermenu ul li a img {
+  width: 20px;
+  height: 20px;
   float: left;
-  padding-right: 5px;
+  padding: 2px 5px 0px 2px;
+}
+
+#header #member .usermenu ul li a span {
+  color: #4F4F4F;
+  font-weight: bold;
+  padding: 5px 5px 5px 10px;
+  font-size: 0.95em;
+  display: block;
+}
+
+#header #member .usermenu ul li a {
+  display: block;
+  border-bottom: 1px #ccc solid;
+}
+
+#header #member .usermenu ul li a.double {
+  border-bottom: 4px #ccc solid;
+}
+
+#header #member .usermenu ul li a:hover {
+  text-decoration: none;
+  background-color: #f0f0f0;
 }
 
 #header #navcontainer {
@@ -1241,7 +1329,7 @@ a.pheader:hover {
   font-size: 0.95em;
 }
 
-#content a.downloadbutton {
+#content a.downloadbutton:link, #content a.downloadbutton:visited {
   margin: 10px;
   padding: 5px;
   background-color: #00CD66;
@@ -1281,14 +1369,14 @@ a.pheader:hover {
   border-top: 1px #ccc solid;
   color: #4F4F4F;
   font-weight: bold;
-  background-color: #F0FFF0;
+  background-color: #F5F5F5;
   background-repeat: no-repeat;
   background-position: center left;
 }
 
 #content ul.actiontools li a:hover {
   text-decoration: none;
-  background-color: #E0EEE0;
+  background-color: #E8E8E8;
 }
 
 #content ul.actiontools li a.bugs {
@@ -1305,6 +1393,22 @@ a.pheader:hover {
 
 #content ul.actiontools li a.sources {
   background-image: url('../../../public/images/icons/stock/text/stock_insert_index_marker.png');
+}
+
+#content ul.actiontools li a.userprofile {
+  background-image: url('../../../public/images/icons/mimetypes/x-office-address-book.png');
+}
+
+#content ul.actiontools li a.briefcase {
+  background-image: url('../../../public/images/icons/places/user-home.png');
+}
+
+#content ul.actiontools li a.addproject {
+  background-image: url('../../../public/images/icons/actions/list-add.png');
+}
+
+#content ul.actiontools li a.createteam {
+  background-image: url('../../../public/images/icons/stock/generic/stock_people.png');
 }
 
 

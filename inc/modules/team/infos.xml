@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module active="TRUE">
+  <name name="Team"/>
+  <description>
+    A module for teamwork management.
+  </description>
+
+  <dependencies/>
+
+  <views>
+    <view name="default" active="TRUE"/>
+    <view name="create" active="TRUE"/>
+    <view name="show" active="TRUE"/>
+  </views>
+
+  <behavior module-position="1" view-position="2"/>
+</module>

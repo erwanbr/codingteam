@@ -395,6 +395,12 @@ class View {
         $textview = getClass('textview');
         $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);
 
+        $construct['feed'] = i18n('This page feed: %(rss)s or %(atom)s.',
+                              array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.
+                                             i18n('RSS').'</a>',
+                                    'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.
+                                              i18n('Atom').'</a>'));
+
         return $construct;
     }
 }

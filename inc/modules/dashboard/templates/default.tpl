@@ -1,10 +1,29 @@
 <h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
 
-<h2><?=i18n('Personal timeline');?></h2>
-
-<table style="width: 100%;">
+<table style="width: 100%;margin-top: 10px;">
   <tr>
     <td style="vertical-align: top;width: 22%;">
+
+      <table style="width: 100%;margin-bottom: 20px;">
+        <thead>
+          <tr>
+            <th colspan="4"><?=i18n('My account');?></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul class="actiontools">
+                <li><a href="users/messages" class="forum"><?=i18n('Messages');?></a></li>
+                <li><a href="users/briefcase" class="briefcase"><?=i18n('Briefcase');?></a></li>
+                <li><a href="users/register/<?=$nick;?>" class="userprofile"><?=i18n('Edit profile');?></a></li>
+                <li><a href="projects/add" class="addproject"><?=i18n('Add a project');?></a></li>
+                <li><a href="team/create" class="createteam"><?=i18n('Create a team');?></a></li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
@@ -74,26 +93,58 @@
         </tbody>
       </table>
 
-      <h4><?=i18n('Configure this timeline');?></h4>
+      <table style="width: 100%;margin-bottom: 20px;">
+        <thead>
+          <tr>
+            <th colspan="4"><?=i18n('My teams');?></th>
+          </tr>
+        </thead>
+        <tfoot>
+          <tr>
+            <td colspan="4">
+              <?=i18n('%(nb)d teams', array('nb' => count($teams)));?>
+            </td>
+          </tr>
+        </tfoot>
+        <tbody>
+          <? if (count($teams) > 0): ?>
+            <? foreach ($teams as $team): ?>
+              <tr>
+                <td style="width: 65%;">
+                  <a href="dashboard/teams/<?=$team['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
+                  <a href="team/show/<?=$team['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
+                  <strong><?=$team['name'];?></strong>
+                </td>
+              </tr>
+            <? endforeach; ?>
+          <? else: ?>
+            <tr>
+              <td colspan="4">
+                <em><?=i18n('There are no teams.');?></em>
+              </td>
+            </tr>
+          <? endif; ?>
+        </tbody>
+      </table>
 
+      <h4><?=i18n('Configure this timeline');?></h4>
       
-        <form action="<?=getURLbyTags($this->page);?>/" method="get">
-          <p>
-            <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label><br />
-            <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label><br />
-            <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label><br />
-            <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label><br />
-            <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label><br />
-            <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label><br />
-            <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label><br />
-            <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label><br />
-            <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label><br />
-          </p>
-          <p>
-            <input type="submit" value="<?=i18n('Update');?>" class="submit" />
-          </p>
-        </form>
-      
+      <form action="<?=getURLbyTags($this->page);?>/" method="get">
+        <p>
+          <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label><br />
+          <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label><br />
+          <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label><br />
+          <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label><br />
+          <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label><br />
+          <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label><br />
+          <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label><br />
+          <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label><br />
+          <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label><br />
+        </p>
+        <p>
+          <input type="submit" value="<?=i18n('Update');?>" class="submit" />
+        </p>
+      </form>
 
       <hr />
 
@@ -106,7 +157,7 @@
       <table style="width: 100%;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('Report');?></th>
+            <th colspan="4"><?=i18n('Personal timeline');?></th>
           </tr>
         </thead>
         <tbody>

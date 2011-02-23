@@ -242,6 +242,19 @@ class View {
         $construct['timeline'] = array();
         $construct['tfeeds'] = $this->tfeeds;
 
+        // Teams
+        $construct['teams'] = array();
+        $teams = getClass('team.team', $this->ct_db);
+        $teams_array = $teams->getInvolvedTeam($this->cuser->getId());
+
+        foreach ($teams_array as $team)
+        {
+            $t = array('name'   => htmlspecialchars($team['name']),
+                       'dbname' => htmlspecialchars($team['dbname']));
+
+            array_push($construct['teams'], $t);
+        }
+
         // Feed
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
          array('rss' => '<a href="rss/dashboard/default'.$this->tlink.'">'.
