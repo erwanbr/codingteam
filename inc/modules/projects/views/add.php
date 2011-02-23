@@ -376,7 +376,7 @@ class View {
                                 $scmadmin->togglePrivate($this->form_private);
                         }
     
-                        $this->form_info = i18n('Your project have been added to CodingTeam!');
+                        $this->form_info = i18n('Your project has been added to CodingTeam!');
                         $project_validity = TRUE;
                     }
 
