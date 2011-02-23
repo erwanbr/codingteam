@@ -272,7 +272,8 @@ class Template {
 
             // If we need to delete the oldest file before save our new one
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
-                unlink(reset($cache_files));
+                if (file_exists(reset($cache_files)))
+                    unlink(reset($cache_files));
 
             if (mb_substr(getURLbyTags($this->page), 0, 17) !=
                 'dashboard/default')
@@ -423,7 +424,8 @@ class Template {
 
             // If we need to delete the oldest file before save our new one
             if ((count($cache_files) - 1) > ($this->cache_max_files / 2))
-                unlink(reset($cache_files));
+                if (file_exists(reset($cache_files)))
+                    unlink(reset($cache_files));
 
             if (mb_substr(getURLbyTags($this->page), 0, 17) !=
                 'dashboard/default')
@@ -558,7 +560,8 @@ class Template {
                 // If we need to delete the oldest file before save our new
                 // one.
                 if ((count($cache_files) - 1) > $this->cache_max_files)
-                    unlink(reset($cache_files));
+                    if (file_exists(reset($cache_files)))
+                        unlink(reset($cache_files));
 
                 // Save in cache
                 file_put_contents($file, $additional.$view['content']);
