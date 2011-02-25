@@ -34,6 +34,37 @@ class Forum {
 
 
     /**
+     * Get project history
+     *
+     * Return a complete history for a project.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of topics classed by datetime.
+     */
+    function getProjectHistory($projectid)
+    {
+        $sql = $this->ct_db->select('projects_forum',
+                                 array('projectid' => $projectid),
+                                 'datetime', 'ORDER BY datetime DESC');
+
+        $forums = array();
+        foreach ($sql as $forum)
+        {
+            $datetime = mb_substr($forum['datetime'], 0, 7);
+
+            if (isset($forums[$datetime]))
+                $forums[$datetime] = $forums[$datetime] + 1;
+            else
+                $forums[$datetime] = 1; 
+        }
+
+        return $forums;
+    }
+
+
+    /**
      * Get topics by interval
      *
      * Get all topics added in a given date interval.

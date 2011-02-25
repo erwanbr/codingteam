@@ -45,6 +45,8 @@
                 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=<?=$donation['id'];?>&amp;item_name=<?=$_name;?>%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code=<?=$donation['cur'];?>&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
                   <span style="background-image: url('public/images/icons/mimetypes/application-certificate.png');" class="button"><?=i18n('Make a donation');?></span></a>
               <? endif; ?>
+              <a href="project/<?=$_dbname;?>/statistics">
+                <span style="background-image: url('public/images/icons/stock/chart/stock_chart-edit-type.png');" class="button"><?=i18n('Statistics');?></span></a>
             </div>
           </td>
         </tr>

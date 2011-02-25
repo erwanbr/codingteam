@@ -35,7 +35,7 @@ class DrawSVGChart {
         $this->has_errors = FALSE;
         $max = 0;
 
-        // One or two data arrays
+        // One or more data arrays
         if (isset($datas[0]) && is_array($datas[0]))
         {
             $datas_number = count($datas[0]);
@@ -269,7 +269,7 @@ class DrawSVGChart {
         $defs->appendChild($rect);
 
         $rect = $this->xml_object->createElement('rect');
-        $rect->setAttribute('style', 'fill:#8B2323');
+        //$rect->setAttribute('style', 'fill:#8B2323');
         $rect->setAttribute('id', 'rectpoint');
         $rect->setAttribute('width', 4);
         $rect->setAttribute('height', 4);
@@ -285,8 +285,11 @@ class DrawSVGChart {
         $element = 0;
 
         $chart_defs = '';
+        $s_chart_defs = '';
         $xprevious = 38;
         $tprevious = 233;
+        $s_xprevious = 38;
+        $s_tprevious = 233;
 
         foreach ($foreached_datas as $data)
         {
@@ -299,8 +302,10 @@ class DrawSVGChart {
                 $bubble_top = 55;
             elseif (!$secondary_datas)
                 $bubble_top = ($top - 42);
-            elseif ($secondary_datas)
+            elseif ($secondary_datas && !$this->evolution)
                 $bubble_top = ($top - 10);
+            elseif ($secondary_datas && $this->evolution)
+                $bubble_top = ($top - 42);
 
             // Create the chart with datas
             $g = $this->xml_object->createElement('g');
@@ -353,6 +358,7 @@ class DrawSVGChart {
             {
                 $use = $this->xml_object->createElement('use');
                 $use->setAttribute('xlink:href', '#rectpoint');
+                $use->setAttribute('style', 'fill:#0000FF');
                 $use->setAttribute('y', ($top - 1));
                 $use->setAttribute('x', -2);
                 $data_g->appendChild($use);
@@ -372,15 +378,35 @@ class DrawSVGChart {
                 $dataval = $this->datas[1][$datalink];
                 $stop = 233 - ceil($dataval / ($scale[4] / 100) * 2);
 
-                $rect = $this->xml_object->createElement('rect');
-                $rect->setAttribute('class', 'redbar');
-                $rect->setAttribute('height', (233 - $stop));
-                $rect->setAttribute('width', 13);
-                $rect->setAttribute('x', -6);
-                $rect->setAttribute('y', $stop);
-                $rect->setAttribute('fill', $this->legend[1][0]);
-                $rect->setAttribute('fill-opacity', '0.7');
-                $data_g->appendChild($rect);
+                if (!$this->evolution)
+                {
+                    $rect = $this->xml_object->createElement('rect');
+                    $rect->setAttribute('class', 'redbar');
+                    $rect->setAttribute('height', (233 - $stop));
+                    $rect->setAttribute('width', 13);
+                    $rect->setAttribute('x', -6);
+                    $rect->setAttribute('y', $stop);
+                    $rect->setAttribute('fill', $this->legend[1][0]);
+                    $rect->setAttribute('fill-opacity', '0.7');
+                    $data_g->appendChild($rect);
+                }
+                else
+                {
+                    $use = $this->xml_object->createElement('use');
+                    $use->setAttribute('xlink:href', '#rectpoint');
+                    $use->setAttribute('style', 'fill:#8B2323');
+                    $use->setAttribute('y', ($stop - 1));
+                    $use->setAttribute('x', -2);
+                    $data_g->appendChild($use);
+
+                    if ($x != (35 + 27))
+                        $s_chart_defs .= 'L '.$x.' '.($stop).'  ';
+                    else
+                        $s_chart_defs .= 'M '.$s_xprevious.' '.$s_tprevious.' L '.$x.' '.$stop.'  ';
+
+                    $s_xprevious = $x;
+                    $s_tprevious = $stop;
+                }
             }
 
             if (!$this->evolution)
@@ -398,7 +424,7 @@ class DrawSVGChart {
             $uselink->setAttribute('xlink:href', '#bubble');
             $uselink->setAttribute('y', $bubble_top);
 
-            if (!$secondary_datas)
+            if (!$secondary_datas || $this->evolution)
                 $uselink->setAttribute('x', -42);
 
             $data_g->appendChild($uselink);
@@ -409,13 +435,24 @@ class DrawSVGChart {
 
             if (!$secondary_datas)
                 $text->setAttribute('y', ($bubble_top + 20));
+            elseif ($secondary_datas && $this->evolution)
+                $text->setAttribute('y', ($bubble_top + 12));
             else
                 $text->setAttribute('y', ($bubble_top - 27));
 
             $text->setAttribute('fill', 'none');
             $data_g->appendChild($text);
 
-            if ($secondary_datas && isset($secondary_datas[$element]))
+            if ($this->evolution && $secondary_datas && isset($secondary_datas[$element]))
+            {
+                $text = $this->xml_object->createElement('text', $dataval);
+                $text->setAttribute('class', 'bubbletextred');
+                $text->setAttribute('x', -10);
+                $text->setAttribute('y', ($bubble_top + 28));
+                $text->setAttribute('fill', 'none');
+                $data_g->appendChild($text);
+            }
+            elseif ($secondary_datas && isset($secondary_datas[$element]))
             {
                 $text = $this->xml_object->createElement('text', $dataval);
                 $text->setAttribute('class', 'bubbletextred');
@@ -441,6 +478,16 @@ class DrawSVGChart {
             $path->setAttribute('stroke-width', '1px');
             $path->setAttribute('fill', 'none');
             $this->xml_elements['evolution_path'] = $path;
+
+            if ($secondary_datas)
+            {
+                $path = $this->xml_object->createElement('path');
+                $path->setAttribute('d', $s_chart_defs);
+                $path->setAttribute('stroke', $this->legend[1][0]);
+                $path->setAttribute('stroke-width', '1px');
+                $path->setAttribute('fill', 'none');
+                $this->xml_elements['second_evolution_path'] = $path;
+            }
         }
 
         $this->xml_elements['global_g'] = $global_g;

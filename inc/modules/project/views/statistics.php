@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -67,7 +67,8 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Statistics - %(name)s', array('name' => $this->name)));
+        $this->metatags = array('title'      => i18n('Statistics - %(name)s', array('name' => $this->name)),
+                                'javascript' => 'public/notepad.js');
 
         $this->project_versions = getClass('project.versions', $this->ct_db);
     }
@@ -86,6 +87,127 @@ class View {
         $construct['__tpl__'] = 'statistics.tpl';
 
         $construct['_dbname'] = $this->dbname;
+
+        $construct['months'] = array(1  => i18n('January'),
+                                     2  => i18n('February'),
+                                     3  => i18n('March'),
+                                     4  => i18n('April'),
+                                     5  => i18n('May'),
+                                     6  => i18n('June'),
+                                     7  => i18n('July'),
+                                     8  => i18n('August'),
+                                     9  => i18n('September'),
+                                     10 => i18n('October'),
+                                     11 => i18n('November'),
+                                     12 => i18n('December'));
+
+        $commits = getClass('projects.commits', $this->ct_db);
+        $datas = $commits->getProjectHistory($this->id);
+        ksort($datas);
+
+        $construct['commits_history'] = array();
+        $construct['commits_year'] = array();
+
+        foreach ($datas as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['commits_history']))
+            {
+                $construct['commits_history'][$year] = array();
+                $construct['commits_year'][$year] = 0;
+            }
+
+            $construct['commits_history'][$year][(int)$month] = $value;
+            $construct['commits_year'][$year] += $value;
+            krsort($construct['commits_history'][$year]);
+        }
+        krsort($construct['commits_history']);
+
+        $bugs = getClass('project.bugs', $this->ct_db);
+        $b_datas = $bugs->getProjectHistory($this->id);
+        ksort($b_datas);
+
+        $construct['bugs_year'] = array();
+        foreach ($b_datas as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['bugs_year']))
+                $construct['bugs_year'][$year] = 0;
+
+            $construct['bugs_year'][$year] += $value;
+        }
+
+        $forums = getClass('project.forum', $this->ct_db);
+        $f_datas = $forums->getProjectHistory($this->id);
+        ksort($f_datas);
+
+        $construct['forum_year'] = array();
+        foreach ($f_datas as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['forum_year']))
+                $construct['forum_year'][$year] = 0;
+
+            $construct['forum_year'][$year] += $value;
+        }
+
+        reset($datas);
+        reset($b_datas);
+        reset($f_datas);
+        $firsts = array(key($datas), key($b_datas), key($f_datas));
+        sort($firsts);
+        $first_date = current($firsts);
+        $exp = explode('-', $first_date);
+        $c_years = date('Y') - $exp[0];
+        $c_months_s = (((12 - (int)$exp[1]) > 0) ? (12 - (int)$exp[1]) : 1 );
+        $c_months_e = date('m');
+        $dates = array();
+        for ($i=0; $i<=$c_years; $i++)
+        {
+            $year = $exp[0] + $i;
+
+            for ($month=0; $month<=12; $month++)
+            {
+                if ($month == 0 && $i == 0)
+                    $month = $c_months_s;
+                elseif ($month == 0)
+                    continue;
+
+                $data = $year.'-'.(($month < 10) ? '0' : '').$month;
+                $dates[$data] = NULL;
+
+                if (date('Y-m') == $data)
+                    break;
+            }
+        }
+        $construct['dates'] = array();
+        foreach ($dates as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['dates']))
+            {
+                $construct['dates'][$year] = array();
+            }
+
+            $construct['dates'][$year][(int)$month] = array(( (array_key_exists($year.'-'.$month, $datas)) ? $datas[$year.'-'.$month] : 0),
+                                                            ( (array_key_exists($year.'-'.$month, $b_datas)) ? $b_datas[$year.'-'.$month] : 0),
+                                                            ( (array_key_exists($year.'-'.$month, $f_datas)) ? $f_datas[$year.'-'.$month] : 0),
+                                                           );
+            krsort($construct['dates'][$year]);
+        }
+        krsort($construct['dates']);
+
+
+
+
+
+
+
+
 
         return $construct;
     }

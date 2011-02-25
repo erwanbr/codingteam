@@ -28,6 +28,37 @@ class Bugs {
 
 
     /**
+     * Get project history
+     *
+     * Return a complete history for a project.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of bugs reported by datetime.
+     */
+    function getProjectHistory($projectid)
+    {
+        $sql = $this->ct_db->select('projects_bugs',
+                                 array('projectid' => $projectid),
+                                 'datetime', 'ORDER BY datetime DESC');
+
+        $bugs = array();
+        foreach ($sql as $bug)
+        {
+            $author = mb_substr($bug['datetime'], 0, 7);
+
+            if (isset($bugs[$author]))
+                $bugs[$author] = $bugs[$author] + 1;
+            else
+                $bugs[$author] = 1; 
+        }
+
+        return $bugs;
+    }
+
+
+    /**
      * Bug has attachement
      *
      * Return the number of attachements for a bug report.

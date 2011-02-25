@@ -1348,6 +1348,27 @@ a.pheader:hover {
   background-color: #7CCD7C;
 }
 
+#content h2.tablinks a {
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 4px;
+  padding-bottom: 5px;
+  color: #ccc;
+}
+
+#content h2.tablinks a.current {
+  color: #8e8e8e;
+  background-color: #fff;
+  border-left: 1px #363636 solid;
+  border-right: 1px #363636 solid;
+  border-top: 1px #363636 solid;
+  border-bottom: 1px #fff solid;
+}
+
+#content h2.tablinks a.current:hover {
+  text-decoration: none;
+}
+
 #content ul.actiontools {
   padding: 0px;
   border-bottom: 1px #ccc solid;

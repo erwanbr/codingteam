@@ -120,16 +120,94 @@ class SVG {
                 else
                     exit(i18n('Not enough values to proceed!'));
             }
-            elseif ($page[4] == 'history')
+            elseif ($page[4] == 'commits')
             {
                 $commits = getClass('projects.commits', $this->database);
                 $datas = $commits->getProjectHistory($this->id);
                 ksort($datas);
-
-                $legend = array('#CD3333', 'commits');
+ 
+                $legend = array('#5276A9', 'commits');
                 $link = FALSE;
                 $svgchart = $drawsvgchart->createChart($datas, array($legend),
                                                        $link, TRUE);
+ 
+                if (!$drawsvgchart->has_errors())
+                {
+                    Header('Content-Type: image/svg+xml; charset=utf-8');
+                    echo $drawsvgchart->getXMLOutput();
+                }
+                else
+                    exit(i18n('Not enough values to proceed!'));
+            }
+            elseif ($page[4] == 'history')
+            {
+                $commits = getClass('projects.commits', $this->database);
+                $c_datas = $commits->getProjectHistory($this->id);
+                ksort($c_datas);
+
+                $bugs = getClass('project.bugs', $this->database);
+                $b_datas = $bugs->getProjectHistory($this->id);
+                ksort($b_datas);
+
+                $forums = getClass('project.forum', $this->database);
+                $f_datas = $bugs->getProjectHistory($this->id);
+                ksort($f_datas);
+
+                $firsts = array(key($c_datas), key($b_datas), key($f_datas));
+                krsort($firsts);
+                $first_date = reset($firsts);
+                $exp = explode('-', $first_date);
+                $c_years = date('Y') - $exp[0];
+                $c_months_s = 12 - $exp[1];
+                $c_months_e = date('m');
+                $dates = array();
+                for ($i=0; $i<=$c_years; $i++)
+                {
+                    $year = $exp[0] + $i;
+
+                    for ($month=0; $month<=12; $month++)
+                    {
+                        if ($month == 0 && $i == 0)
+                            $month = $c_months_s;
+                        elseif ($month == 0)
+                            continue;
+
+                        $data = $year.'-'.(($month < 10) ? '0' : '').$month;
+                        $dates[$data] = array();
+
+                        if (date('Y-m') == $data)
+                            break;
+                    }
+                }
+
+                $datas_c = array();
+                $datas_bunif = array();
+
+                foreach ($dates as $key => $value)
+                {
+                    if (array_key_exists($key, $c_datas))
+                        $datas_c[$key] = $c_datas[$key];
+                    else
+                        $datas_c[$key] = 0;
+
+                    if (array_key_exists($key, $b_datas))
+                        if (!array_key_exists($key, $datas_bunif))
+                            $datas_bunif[$key] = 0;
+                        else
+                            $datas_bunif[$key] = $b_datas[$key];
+                    else
+                        $datas_bunif[$key] = 0;
+
+                    if (array_key_exists($key, $f_datas))
+                        $datas_bunif[$key] += $f_datas[$key];
+                }
+
+                $legend = array(array('#5276A9', 'commits'),
+                                array('#CD3333', 'contributions'));
+                $link = FALSE;
+                $svgchart = $drawsvgchart->createChart(array($datas_c,
+                                                             $datas_bunif),
+                                                       $legend, $link, TRUE);
 
                 if (!$drawsvgchart->has_errors())
                 {
