@@ -11,6 +11,7 @@ SVN Browse:
 
 Depends:
  * apache            http://www.apache.org (>= 2)
+ * cloc              http://cloc.sourceforge.net (for code statistics)
  * libapache2-svn
  * php               http://www.php.net (>= 5)
  * php-cli           http://www.php.net/features.commandline
@@ -81,6 +82,15 @@ Using these libraries:
  Description: MUCkl is a web based groupchat application, we updated the
               distributed version of JSJaC to get MUCkl working under Firefox 3
               (thanks to Stefan Strigler) and made some little changes.
+
+ * PIE Graph Class 1.5
+ Website: http://www.phpclasses.org/package/2274-PHP-Generate-pie-chart-graphics-from-arrays-of-values.html
+ License: GNU General Public License
+ Description: This class can generate pie chart graphics from arrays of values
+              for each slice of the pie. You can customize the colors and the
+              size of the chart and the legends that are displayed. The class
+              uses the PHP GD 2 extension for generating an image of the chart
+              in the PNG format.
 
  *****************************
    TRANSLATION

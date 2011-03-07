@@ -201,12 +201,14 @@ class View {
         }
         krsort($construct['dates']);
 
+        $data = file_get_contents(CT_BASEDIR.'/public/codestats/reports/'.$this->dbname);
+        $codestats = unserialize($data);
 
+        $construct['cstats'] = $codestats;
+        $construct['first_lang_name'] = $codestats['languages'][0]['name'];
 
-
-
-
-
+        require_once(CT_BASEDIR.'/inc/data/language.php');
+        $construct['langs'] = $language;
 
 
         return $construct;

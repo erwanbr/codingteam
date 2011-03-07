@@ -110,6 +110,10 @@ owner www-data:root:
     → public/upload/briefcase
     → public/upload/projects
 
+  public/codestats
+    → public/codestats/temp
+    → public/codestats/reports
+
 For DVCS/VCS integration, you must create following directories. This allows
 CodingTeam to create DVCS/VCS repositories in the public/ paths. Apache
 configurations are stored in public/*/_apache and authentification files in

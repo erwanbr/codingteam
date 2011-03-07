@@ -217,6 +217,46 @@ class SVG {
                 else
                     exit(i18n('Not enough values to proceed!'));
             }
+            elseif ($page[4] == 'codestats')
+            {
+                $statsfile = CT_BASEDIR.'/public/codestats/reports/'.$this->dbname;
+                if (!file_exists($statsfile))
+                    exit(i18n('Not enough values to proceed!'));
+
+                $colors = array('CD2626', 'FFA500', 'FFD700', '0000CD', '4169E1', '00BFFF', 'AFEEEE', 'E0FFFF', 'FAEBD7', 'EEE9BF', 'FFFACD', 'C1FFC1', 'EEE8AA');
+
+                require_once(CT_BASEDIR.'/inc/data/language.php');
+
+                $data = file_get_contents($statsfile);
+                $codestats = unserialize($data);
+
+                $_colors = array();
+                $_legends = array();
+                $_counts = array();
+
+                foreach ($codestats['languages'] as $lang)
+                {
+                    $count = $lang['lines_code'];
+                    $name = $language[$lang['name']];
+
+                    shuffle($colors);
+                    $color = $colors[1];
+                    unset($colors[1]);
+
+                    array_push($_colors, $color);
+                    array_push($_legends, $name);
+                    array_push($_counts, $count);
+                }
+
+                require_once(CT_BASEDIR.'/inc/libs/piegraph.class.php');
+
+                $pie = new PieGraph(200, 150, $_counts);
+                $pie->setColors($_colors);
+                $pie->setLegends($_legends);
+
+                $pie->set3dHeight(10);
+                $pie->display(); 
+            }
         }
     }
 }

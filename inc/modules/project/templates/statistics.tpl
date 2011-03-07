@@ -7,35 +7,26 @@
 </h2>
 
 <div id="htab0">
-  <h3><?=i18n('Tracker');?></h3>
-  <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart"></object>
-  <p><?=i18n('This chart show reported bugs and open bugs for each version registered by the project.');?></p>
-  <ul>
-    <li><a href="svg/project/<?=$_dbname;?>/bugs"><strong><?=i18n('View and download the SVG');?></strong></a></li>
-    <li><a href="project/<?=$_dbname;?>/roadmap"><?=i18n('Go to the Roadmap');?></a></li>
-  </ul>
+  <div style="width: 99%;">
+    <object data="svg/project/<?=$_dbname;?>/commits" width="100%" height="270" type="image/svg+xml" class="chart"></object>
+  </div>
 
-  <p style="clear: left;height: 20px;">&nbsp;</p>
+  <p style="clear: left;height: 0px;">&nbsp;</p>
 
-  <h3><?=i18n('Contributors');?></h3>
-  <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
-  <p><?=i18n('A list of contributors with the number of commits they did.');?></p>
-  <ul>
-    <li><a href="svg/project/<?=$_dbname;?>/contributors"><strong><?=i18n('View and download the SVG');?></strong></a></li>
-    <li><a href="project/<?=$_dbname;?>/browse"><?=i18n('Go to code browsing');?></a></li>
-  </ul>
-
-  <p style="clear: left;height: 20px;">&nbsp;</p>
-
-  <h3><?=i18n('History');?></h3>
-  <object data="svg/project/<?=$_dbname;?>/commits" width="450" height="270" type="image/svg+xml" class="chart"></object>
-  <p><?=i18n('The list of months, with the evolution of commits number.');?></p>
-  <ul>
-    <li><a href="svg/project/<?=$_dbname;?>/history"><strong><?=i18n('View and download the SVG');?></strong></a></li>
-    <li><a href="project/<?=$_dbname;?>/browse"><?=i18n('Go to code browsing');?></a></li>
-  </ul>
-
-  <p style="clear: left;height: 20px;">&nbsp;</p>
+  <table style="width: 100%;">
+    <tr>
+      <td style="vertical-align: top;width: 50%;">
+        <h3><?=i18n('Tracker');?></h3>
+        <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart"></object>
+      </td>
+      <td style="vertical-align: top;width: 50%;">
+        <div style="margin-left: auto;width: 460px;">
+          <h3><?=i18n('Contributors');?></h3>
+          <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
+        </div>
+      </td>
+    </tr>
+  </table>
 </div>
 
 <div id="htab1">
@@ -96,9 +87,66 @@
 </div>
 
 <div id="htab2">
+  <table style="width: 100%;margin: 20px;">
+    <tr>
+      <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
+        <img src="svg/project/<?=$_dbname;?>/codestats" width="333" height="150" />
+      </td>
+      <td style="vertical-align: top;padding-left: 15px;">
+        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>
 
-cloc stats
+        <div style="background-image: url('public/images/icons/emblems/emblem-important.png');" class="button">
+          <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'">'.$langs[$first_lang_name].'</a>'));?>
+        </div>
 
+        <div style="background-image: url('public/images/icons/apps/logviewer.png');" class="button">
+          <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?>
+        </div>
 
+        <div style="background-image: url('public/images/icons/places/file.png');" class="button">
+          <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.$cstats['total']['files'].'</strong>'));?>
+        </div>
 
+        <div style="background-image: url('public/images/icons/stock/text/stock_insert_index_marker.png');" class="button">
+          <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.$cstats['total']['lines'].'</strong>'));?>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table style="width: 100%;">
+    <caption><?=i18n('Lines of code by languages');?></caption>
+
+    <thead>
+      <tr>
+        <th><?=i18n('Language');?></th>
+        <th style="width: 10%;"><?=i18n('Files');?></th>
+        <th style="width: 10%;" class="current-th"><?=i18n('Code lines');?></th>
+        <th style="width: 10%;"><?=i18n('Comment lines');?></th>
+        <th style="width: 10%;"><?=i18n('Comment ratio');?></th>
+        <th style="width: 10%;"><?=i18n('Total lines');?></th>
+      </tr>
+    </thead>
+    <tbody>
+      <? $i == 0; ?>
+      <? foreach ($cstats['languages'] as $lang): ?>
+      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+        <tr>
+          <td class="<?=$cl;?>">
+            <ul>
+              <li>
+                <strong class="text_important"><a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a></strong>
+              </li>
+            </ul>
+          </td>
+          <td class="<?=$cl;?> center"><?=$lang['files'];?></td>
+          <td class="<?=$cl;?> center current-td"><?=$lang['lines_code'];?></td>
+          <td class="<?=$cl;?> center"><?=$lang['lines_comment'];?></td>
+          <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
+          <td class="<?=$cl;?> center"><?=($lang['lines_comment'] + $lang['lines_code']);?></td>
+        </tr>
+      <? $i ++; ?>
+      <? endforeach; ?>
+    </tbody>
+  </table>
 </div>
