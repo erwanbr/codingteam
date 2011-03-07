@@ -88,7 +88,7 @@ class Hgbrowser extends CodeBrowser {
         $message = nl2br(htmlspecialchars($output->{'message'}));
         $date = $output->{'date'};
 
-        $infos = array('type'     => (($kind == 'directory') ? 'dir' : 'file'),
+        $infos = array('type'     => $kind,
                        'revision' => $revision,
                        'more'     => array('a' => $author,
                                            'm' => $message,
@@ -177,38 +177,28 @@ class Hgbrowser extends CodeBrowser {
         $files = $output->{'files'};
         foreach ($files as $file)
         {
-            $name = $file->{'filename'};
-            $size = $file->{'size'};
+            $type = $file->{'type'};
+            $name = $file->{'name'};
             $revision = $file->{'revision'};
             $author = $file->{'author'};
             $date = $file->{'date'};
 
-            $content[$name] = array('type'     => 'file',
+            if ($type == 'file')
+                $size = $file->{'size'};
+            else
+                $size = 0;
+
+            $content[$name] = array('type'     => $type,
                                     'name'     => $name,
                                     'size'     => $size,
                                     'revision' => $revision,
                                     'author'   => $author,
                                     'date'     => $date);
 
-            array_push($files_sort, $name);
-        }
-
-        $dirs = $output->{'directories'};
-        foreach ($dirs as $pathname => $dir)
-        {
-            $size = $dir->{'size'};
-            $revision = $dir->{'revision'};
-            $author = $dir->{'author'};
-            $date = $dir->{'date'};
-
-            $content[$pathname] = array('type'     => 'dir',
-                                        'name'     => $pathname,
-                                        'size'     => $size,
-                                        'revision' => $revision,
-                                        'author'   => $author,
-                                        'date'     => $date);
-
-            array_push($folders_sort, $pathname);
+            if ($type == 'file')
+                array_push($files_sort, $name);
+            else
+                array_push($folders_sort, $name);
         }
 
         natcasesort($folders_sort);
