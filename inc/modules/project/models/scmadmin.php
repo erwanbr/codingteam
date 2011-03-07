@@ -92,7 +92,10 @@ push_ssl = false
 hidden = true
 
 [hooks]
-incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project);
+incoming = ".CT_BASEDIR."/scripts/miscellaneous/post-commit.php ".$this->project."
+
+[extensions]
+cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
 
             return TRUE;
         }

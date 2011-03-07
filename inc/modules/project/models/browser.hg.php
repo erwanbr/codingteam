@@ -59,64 +59,6 @@ class Hgbrowser extends CodeBrowser {
     }
 
 
-    /*
-     * Get manifest
-     *
-     * Get the list of version controlled files in the repository.
-     * @param $rev (optional)
-     *   The revision.
-     * @return
-     *   An array.
-     */
-     private function getManifest($rev=FALSE)
-     {
-        if (is_array($this->manifest))
-            return $this->manifest;
-
-        if (!is_numeric($rev))
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' manifest -r tip');
-        else
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' manifest -r '.$rev);
-
-        $exp = explode("\n", $out, -1);
-        $content = array('/' => array());
-
-        foreach ($exp as $item)
-        {
-            if (!strstr($item, '/'))
-                array_push($content['/'], $item);
-            else
-            {
-                $nexp = explode('/', $item.'/', -1);
-
-                for ($i=0; $i<count($nexp); $i++)
-                {
-                    $nitem = $nexp[$i];
-
-                    if ($i == 0)
-                    {
-                        $content['/'][$nitem] = array();
-                        $base =& $content['/'][$nitem];
-                    }
-                    else
-                    {
-                        if (($i + 1) == count($nexp))
-                            array_push($base, $nitem);
-                        else
-                        {
-                            $base[$nitem] = array();
-                            $base =& $base[$nitem];
-                        }
-                    }
-                }
-            }
-        }
-
-        $this->manifest = $content;
-        return $content;
-     }
-
-
     /**
      * Get infos
      *
@@ -131,62 +73,26 @@ class Hgbrowser extends CodeBrowser {
     public function getInfos($path, $rev=FALSE)
     {
         $path = str_replace(' ', '\ ', $path);
-
-        $manifest = self::getManifest($rev);
-
-        $exp = explode('/', $path);
-        array_shift($exp);
-        $base =& $manifest['/'];
-
-        for ($i=0; $i<count($exp); $i++)
-        {
-            $item = $exp[$i];
-
-            if ($i == 0)
-                $base =& $manifest['/'][$item];
-            else
-                $base =& $base[$item];
-        }
-
-        if ($path == '/')
-            $kind = 'dir';
-        elseif (!is_array($base))
-            $kind = 'file';
-        else
-            $kind = 'dir';
-
         $path = mb_substr($path, 1);
-        if (!is_numeric($rev))
-            $rev = (int)self::cmdlaunch('hg --cwd '.$this->hg.' log -q '.$path.
-                                        ' | head -n 1 | cut -f1 -d\':\'');
-
-        $template = '--template \'{rev}\n{author}\n{date|isodate}\n{desc}\'';
 
         if (is_numeric($rev))
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' log -r '.$rev.' '.
-                                                          $path.' '.$template);
+            $cmd = 'hg --cwd '.$this->hg.' getinfo -r '.$rev.' '.$path;
         else
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' log -r tip '.
-                                                          $path.' '.$template);
+            $cmd = 'hg --cwd '.$this->hg.' getinfo -r tip '.$path;
 
-        $exp = explode("\n", $out, 4);
+        $output = json_decode(self::cmdlaunch($cmd));
 
-        if (count($exp) == 4)
-        {
-            $commit_author = (string)$exp[1];
-            $commit_msg = nl2br(htmlspecialchars((string)$exp[3]));
-            $commit_date = convertDate((string)$exp[2], 'svn', 'datetime');
+        $kind = $output->{'type'};
+        $revision = $output->{'revision'};
+        $author = $output->{'author'};
+        $message = nl2br(htmlspecialchars($output->{'message'}));
+        $date = $output->{'date'};
 
-            $more = array('a' => $commit_author,
-                          'm' => $commit_msg,
-                          'd' => $commit_date);
-        }
-        else
-            $more = FALSE;
-
-        $infos = array('type'     => $kind,
-                       'revision' => (int)$exp[0],
-                       'more'     => $more);
+        $infos = array('type'     => (($kind == 'directory') ? 'dir' : 'file'),
+                       'revision' => $revision,
+                       'more'     => array('a' => $author,
+                                           'm' => $message,
+                                           'd' => $date));
 
         return $infos;
     }
@@ -255,67 +161,54 @@ class Hgbrowser extends CodeBrowser {
     public function listDirectory($path, $rev=FALSE)
     {
         $path = str_replace(' ', '\ ', $path);
+        $path = mb_substr($path, 1);
+
+        if (is_numeric($rev))
+            $cmd = 'hg --cwd '.$this->hg.' listdir -r '.$rev.' '.$path;
+        else
+            $cmd = 'hg --cwd '.$this->hg.' listdir -r tip '.$path;
+
+        $output = json_decode(self::cmdlaunch($cmd));
 
         $folders_sort = array();
         $files_sort = array();
         $content = array();
 
-        $manifest = self::getManifest($rev);
-
-        $exp = explode('/', $path);
-        array_shift($exp);
-        $base =& $manifest['/'];
-
-        if ($path != '/')
-            for ($i=0; $i<count($exp); $i++)
-            {
-                $item = $exp[$i];
-
-                if ($i == 0)
-                    $base =& $manifest['/'][$item];
-                else
-                    $base =& $base[$item];
-            }
-
-        foreach ($base as $key => $value)
+        $files = $output->{'files'};
+        foreach ($files as $file)
         {
-            if (!is_array($value))
-            {
-                $kind = 'file';
-                $item = $value;
-            }
-            else
-            {
-                $kind = 'dir';
-                $item = $key;
-            }
+            $name = $file->{'filename'};
+            $size = $file->{'size'};
+            $revision = $file->{'revision'};
+            $author = $file->{'author'};
+            $date = $file->{'date'};
 
-            if ($path == '/')
-                $path = '';
-
-            $infos = self::getInfos($path.'/'.$item, $rev);
-
-            $revision = $infos['revision'];
-            $name = $item;
-
-            if ($infos['more'])
-                $date = $infos['more']['d'];
-            else
-                $date = '';
-
-            if ($kind == 'dir')
-                array_push($folders_sort, $name);
-            else
-                array_push($files_sort, $name);
-
-            $content[$name] = array('type'     => $kind,
+            $content[$name] = array('type'     => 'file',
                                     'name'     => $name,
-                                    'size'     => 0,
+                                    'size'     => $size,
                                     'revision' => $revision,
-                                    'author'   => $infos['more']['a'],
+                                    'author'   => $author,
                                     'date'     => $date);
 
+            array_push($files_sort, $name);
+        }
 
+        $dirs = $output->{'directories'};
+        foreach ($dirs as $pathname => $dir)
+        {
+            $size = $dir->{'size'};
+            $revision = $dir->{'revision'};
+            $author = $dir->{'author'};
+            $date = $dir->{'date'};
+
+            $content[$pathname] = array('type'     => 'dir',
+                                        'name'     => $pathname,
+                                        'size'     => $size,
+                                        'revision' => $revision,
+                                        'author'   => $author,
+                                        'date'     => $date);
+
+            array_push($folders_sort, $pathname);
         }
 
         natcasesort($folders_sort);
