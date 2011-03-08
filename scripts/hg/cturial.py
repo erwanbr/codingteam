@@ -107,10 +107,9 @@ def listdir(repo, ctx, path):
 
 
 def diffsummary(repo, n, m, path):
-    """ n must be greater than m
+    """ n must be lesser than m
     """
     path = '' if normpath(path) == '.' else normpath(path)
-    prefix = '' if path == '' else path + '/'
 
     def get_parents(ctx):
         if ctx.rev() > n:
@@ -121,11 +120,13 @@ def diffsummary(repo, n, m, path):
         else:
             return set()
 
-    ctx = repo[m]
-    files = set()
-    for p in get_parents(ctx):
-        files.update([ f for f in p.files() if f.startswith(prefix)])
-    return files
+    files = set(f for p in get_parents(repo[m]) for f in p.files())
+    if path in files:
+        return [path]
+    else:
+        prefix = '' if path == '' else path + '/'
+        issub = lambda x : x.startswith(prefix)
+        return filter(issub, files)
 
 
 def opts_getrev(opts):
@@ -176,5 +177,5 @@ cmdtable = {
     'listdir': (cmd_listdir,
                 [('r', 'rev', [], 'revision')], '[options] [DIRECTORY]'),
     'diffsummary': (cmd_diffsummary,
-                    [('r', 'rev', [], 'revision')], '[options] [DIRECTORY]')
+                    [('r', 'rev', [], 'revision')], '[options] [PATH]')
 }
