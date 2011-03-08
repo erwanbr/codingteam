@@ -280,14 +280,13 @@ class Hgbrowser extends CodeBrowser {
         $path = mb_substr($path, 1);
         $modified = array();
 
-        $cmd = 'hg --cwd '.$this->hg.' diff -r '.$prev_rev.':'.$next_rev.
-               ' '.$path.' --stat | head -n 1 | cut -f1 -d \'|\'';
-        $output = self::cmdlaunch($cmd, FALSE);
+        $cmd = 'hg --cwd '.$this->hg.' diffsummary -r '.$prev_rev.':'.
+               $next_rev.' '.$path;
 
-        $exp = explode("\n", $output, -1);
+        $output = json_decode(self::cmdlaunch($cmd));
 
-        foreach ($exp as $item)
-            array_push($modified, '/'.mb_substr($item, 1, -1));
+        foreach ($output as $item)
+            array_push($modified, '/'.$item);
 
         return $modified;
     }
