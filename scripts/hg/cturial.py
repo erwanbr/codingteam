@@ -113,7 +113,7 @@ def diffsummary(repo, n, m, path):
     prefix = '' if path == '' else path + '/'
 
     def get_parents(ctx):
-        if ctx.rev() >= n:
+        if ctx.rev() > n:
             parents = set([ctx])
             for p in ctx.parents():
                 parents.update(get_parents(p))
