@@ -106,6 +106,28 @@ def listdir(repo, ctx, path):
         }
 
 
+def diffsummary(repo, n, m, path):
+    """ n must be greater than m
+    """
+    path = '' if normpath(path) == '.' else normpath(path)
+    prefix = '' if path == '' else path + '/'
+
+    def get_parents(ctx):
+        if ctx.rev() >= n:
+            parents = set([ctx])
+            for p in ctx.parents():
+                parents.update(get_parents(p))
+            return parents
+        else:
+            return set()
+
+    ctx = repo[m]
+    files = set()
+    for p in get_parents(ctx):
+        files.update([ f for f in p.files() if f.startswith(prefix)])
+    return files
+
+
 def opts_getrev(opts):
     rev = 'tip'
     maybe_rev = opts['rev']
@@ -132,9 +154,27 @@ def cmd_listdir(ui, repo, path='.',  **opts):
     ui.write(InfoEncoder().encode(info), '\n')
 
 
+def cmd_diffsummary(ui, repo, path='.', **opts):
+    """ Retrieve list of modified files between speficied revisions.
+        CodingTeam integration tool. JSON output.
+    """
+    try:
+        rev = opts.get('rev', [''])[0].split(':')
+        n = int(rev[0])
+        m = int(rev[1])
+        if not n < m:
+            raise Abort('%d must be lesser than %d' % (n, m))
+        files = diffsummary(repo, n, m, path)
+        ui.write(JSONEncoder().encode(list(files)), '\n')
+    except (IndexError, ValueError):
+        raise Abort('Bad revision. Must be n:m where n < m.')
+
+
 cmdtable = {
     'getinfo': (cmd_getinfo,
                 [('r', 'rev', [], 'revision')], '[options] [PATH]'),
     'listdir': (cmd_listdir,
-                [('r', 'rev', [], 'revision')], '[options] [DIRECTORY]')
+                [('r', 'rev', [], 'revision')], '[options] [DIRECTORY]'),
+    'diffsummary': (cmd_diffsummary,
+                    [('r', 'rev', [], 'revision')], '[options] [DIRECTORY]')
 }
