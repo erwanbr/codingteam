@@ -1,40 +1,122 @@
 <h1><?=i18n('Statistics');?></h1>
 
-<h2 class="tablinks">
-  <a href="project/<?=$_dbname;?>/statistics#null" onclick="javascript:hideorshow(0);" id="htablink0" class="current"><?=i18n('Overview');?></a>
-  <a href="project/<?=$_dbname;?>/statistics#null" onclick="javascript:hideorshow(1);" id="htablink1"><?=i18n('Activity');?></a>
-  <a href="project/<?=$_dbname;?>/statistics#null" onclick="javascript:hideorshow(2);" id="htablink2"><?=i18n('Source code');?></a>
-</h2>
+<script type="text/javascript">
+  document.write("<h2 class=\"tablinks\">");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:hideorshow(0);\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#activity\" onclick=\"javascript:hideorshow(1);\" id=\"htablink1\"><?=i18n('Activity');?></a>");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:hideorshow(2);\" id=\"htablink2\"><?=i18n('Source code');?></a>");
+  document.write("</h2>");
+</script>
+
+<noscript>
+  <h2 id="overview"><?=i18n('Overview');?></h2>
+</noscript>
 
 <div id="htab0">
-  <div style="width: 99%;">
-    <object data="svg/project/<?=$_dbname;?>/commits" width="100%" height="270" type="image/svg+xml" class="chart"></object>
-  </div>
-
-  <p style="clear: left;height: 0px;">&nbsp;</p>
-
-  <table style="width: 100%;">
+  <table style="width: 100%;margin-bottom: 20px;">
     <tr>
-      <td style="vertical-align: top;width: 50%;">
-        <h3><?=i18n('Tracker');?></h3>
-        <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart"></object>
+      <td style="width: 70%;vertical-align: top;padding-right: 30px;" class="border_right">
+        <object data="svg/project/<?=$_dbname;?>/commits" width="100%" height="270" type="image/svg+xml" class="chart"></object>
       </td>
-      <td style="vertical-align: top;width: 50%;">
-        <div style="margin-left: auto;width: 460px;">
-          <h3><?=i18n('Contributors');?></h3>
-          <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
+      <td style="vertical-align: top;padding-left: 15px;">
+        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Contributors');?></h3>
+
+        <img src="svg/project/<?=$_dbname;?>/pie/<?=$o_pie_total;?>/50x50/<?=$o_pie_contribs;?>" alt="pie" />
+
+        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Global data');?></h3>
+
+        <div style="background-image: url('public/images/icons/actions/go-bottom.png');" class="button">
+          <?=i18n('Overall download number: %(overalldownload)s', array('overalldownload' => '<strong>'.$overalldownload.'</strong>'));?>
+        </div>
+
+        <div style="background-image: url('public/images/icons/apps/web-browser.png');" class="button">
+          <?=i18n('Popularity: %(pop)s%', array('pop' => '<strong>'.$popularity.'</strong>'));?>
         </div>
       </td>
     </tr>
   </table>
+
+  <table style="width: 100%;">
+    <caption><?=i18n('Current status');?></caption>
+
+    <tbody>
+      <tr>
+        <td style="width: 25%;">
+          <div style="background-image: url('public/images/icons/categories/preferences-system.png');" class="button">
+            <span style="font-size: 1.1em;"><?=i18n('Bug reports: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?></span>
+          </div>        
+        </td>
+        <td style="width: 25%;">
+          <div style="background-image: url('public/images/icons/stock/net/stock_mail.png');" class="button"></span>
+            <span style="font-size: 1.1em;"><?=i18n('Forum topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
+          </div>
+        </td>
+        <td style="width: 25%;">
+          <div style="background-image: url('public/images/icons/stock/generic/stock_news.png');" class="button"></span>
+            <span style="font-size: 1.1em;"><?=i18n('News: %(forum)s', array('forum' => '<strong>'.$o_news.'</strong>'));?>
+          </div>
+        </td>
+        <td style="width: 25%;">
+          <div style="background-image: url('public/images/icons/apps/accessories-dictionary.png');" class="button"></span>
+            <span style="font-size: 1.1em;"><?=i18n('Documentation pages: %(forum)s', array('forum' => '<strong>'.$o_doc.'</strong>'));?>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table style="width: 100%;">
+    <thead>
+      <tr>
+        <th class="center"><?=i18n('Tracker');?></th>
+        <th class="center"><?=i18n('Contributors');?></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="vertical-align: top;width: 50%;">
+          <div style="width: 450px;margin-left: auto;margin-right: auto;">
+            <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0;"></object>
+          </div>
+        </td>
+        <td style="vertical-align: top;width: 50%;">
+          <div style="width: 450px;margin-left: auto;margin-right: auto;">
+            <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0;"></object>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 
-<div id="htab1">
-  <div style="width: 99%;">
-    <object data="svg/project/<?=$_dbname;?>/history" width="100%" height="270" type="image/svg+xml" class="chart"></object>
-  </div>
+<noscript>
+  <p>&nbsp;</p>
+  <h2 id="activity"><?=i18n('Activity');?></h2>
+</noscript>
 
-  <p style="clear: left;height: 20px;">&nbsp;</p>
+<div id="htab1">
+  <table style="width: 100%;margin-bottom: 20px;">
+    <tr>
+      <td style="width: 70%;vertical-align: top;padding-right: 30px;" class="border_right">
+        <object data="svg/project/<?=$_dbname;?>/history" width="100%" height="270" type="image/svg+xml" class="chart"></object>
+      </td>
+      <td style="vertical-align: top;padding-left: 15px;">
+        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Activity report');?></h3>
+
+        <div style="background-image: url('public/images/icons/categories/preferences-system.png');" class="button">
+          <?=i18n('Commits per month: %(averagecommits)s', array('averagecommits' => '<strong>'.$average_commits.'</strong>'));?>
+        </div>
+
+        <div style="background-image: url('public/images/icons/stock/generic/stock_people.png');" class="button">
+          <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?>
+        </div>
+
+        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Average month activity');?></h3>
+
+        <img src="svg/project/<?=$_dbname;?>/pie/<?=$a_pie_total;?>/50x50/<?=$a_pie_contribs;?>/<?=$a_pie_commits;?>" height="50" alt="pie" />
+      </td>
+    </tr>
+  </table>
 
   <table style="width: 100%;">
     <caption><?=i18n('Activity timeline');?></caption>
@@ -48,9 +130,8 @@
         <th><?=i18n('Year and month');?></th>
         <th style="width: 15%;"><?=i18n('Commits');?></th>
         <th style="width: 15%;"><?=i18n('Bugs');?></th>
-        <th style="width: 15%;"><?=i18n('Forums');?></th>
+        <th style="width: 15%;"><?=i18n('Forum');?></th>
       </tr>
-
     </thead>
     <tbody>
 
@@ -86,11 +167,16 @@
   </table>
 </div>
 
+<noscript>
+  <p>&nbsp;</p>
+  <h2 id="sourcecode"><?=i18n('Source code');?></h2>
+</noscript>
+
 <div id="htab2">
   <table style="width: 100%;margin: 20px;">
     <tr>
       <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
-        <img src="svg/project/<?=$_dbname;?>/codestats" width="333" height="150" />
+        <img src="svg/project/<?=$_dbname;?>/codestats" height="150" alt="pie" />
       </td>
       <td style="vertical-align: top;padding-left: 15px;">
         <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>

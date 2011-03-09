@@ -257,6 +257,64 @@ class SVG {
                 $pie->set3dHeight(10);
                 $pie->display(); 
             }
+            elseif ($page[4] == 'pie')
+            {
+                if (isset($page[5]) && is_numeric($page[5]))
+                    $total = (int)$page[5];
+                else
+                    exit('Error.');
+
+                if (isset($page[6]))
+                {
+                    $size = explode('x', $page[6]);
+                    if (count($size) == 1)
+                        exit('Error.');
+
+                    $width = (int)$size[0];
+                    $height = (int)$size[1];
+                }
+                else
+                    exit('Error.');
+
+                $colors = array('CD2626', 'FFA500', 'FFD700', '0000CD', '4169E1', '00BFFF', 'AFEEEE', 'E0FFFF', 'FAEBD7', 'EEE9BF', 'FFFACD', 'C1FFC1', 'EEE8AA');
+
+                $_colors = array();
+                $_legends = array();
+                $_counts = array();
+
+                for ($i=7; $i<count($page); $i++)
+                {
+                    if (empty($page[$i]))
+                        break;
+
+                    $userdata = explode(':', $page[$i]);
+                    if (count($size) == 1)
+                        exit('Error.');
+
+                    $key = (string)$userdata[0];
+                    $value = (int)$userdata[1];
+
+                    shuffle($colors);
+                    $color = $colors[1];
+                    unset($colors[1]);
+
+                    array_push($_colors, $color);
+                    array_push($_legends, $key);
+                    array_push($_counts, $value);
+                }
+
+                if (count($_colors) == 0)
+                    exit('Error.');
+
+                require_once(CT_BASEDIR.'/inc/libs/piegraph.class.php');
+
+                $pie = new PieGraph($width, $height, $_counts);
+                $pie->setColors($_colors);
+                $pie->setLegends($_legends);
+
+                $pie->set3dHeight(10);
+                $pie->display(); 
+            }
         }
     }
 }

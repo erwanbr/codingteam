@@ -49,6 +49,8 @@ class View {
         $this->dbname = htmlspecialchars($this->project->getDbname());
         $this->userid = $this->project->getUserid();
         $this->features = $this->project->getFeatures();
+        $this->downloads = $this->project->getDownloads();
+        $this->popularity = $this->project->getPopularity();
 
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
@@ -88,6 +90,15 @@ class View {
 
         $construct['_dbname'] = $this->dbname;
 
+        $overall = $this->config->get('projects', 'overall-popularity');
+        if ($overall > 0)
+            $pop = number_format(($this->popularity / $overall * 100), 2);
+        else
+            $pop = 0;
+
+        $construct['overalldownload'] = $this->downloads;
+        $construct['popularity'] = $pop;
+
         $construct['months'] = array(1  => i18n('January'),
                                      2  => i18n('February'),
                                      3  => i18n('March'),
@@ -102,6 +113,24 @@ class View {
                                      12 => i18n('December'));
 
         $commits = getClass('projects.commits', $this->ct_db);
+
+        // Contributors
+        $contribs_datas = $commits->getProjectContributors($this->id);
+        ksort($contribs_datas);
+
+        $contribs_sum = 0;
+        $contribs_str = '';
+
+        foreach ($contribs_datas as $key => $value)
+        {
+            $contribs_sum += $value;
+            $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
+        }
+
+        $construct['o_pie_total'] = $contribs_sum;
+        $construct['o_pie_contribs'] = $contribs_str;
+
+        // Activity
         $datas = $commits->getProjectHistory($this->id);
         ksort($datas);
 
@@ -154,6 +183,8 @@ class View {
             $construct['forum_year'][$year] += $value;
         }
 
+        $months_number = 0;
+
         reset($datas);
         reset($b_datas);
         reset($f_datas);
@@ -198,8 +229,16 @@ class View {
                                                             ( (array_key_exists($year.'-'.$month, $f_datas)) ? $f_datas[$year.'-'.$month] : 0),
                                                            );
             krsort($construct['dates'][$year]);
+            $months_number += 1;
         }
         krsort($construct['dates']);
+
+        $construct['average_contribs'] = round((array_sum($b_datas) + array_sum($f_datas) ) / $months_number, 2);
+        $construct['average_commits'] = round(array_sum($datas) / $months_number, 2);
+
+        $construct['a_pie_total'] = $months_number;
+        $construct['a_pie_contribs'] = urlencode(i18n('contributions')).':'.$construct['average_contribs'];
+        $construct['a_pie_commits'] = urlencode(i18n('commits')).':'.$construct['average_commits'];
 
         $data = file_get_contents(CT_BASEDIR.'/public/codestats/reports/'.$this->dbname);
         $codestats = unserialize($data);
@@ -210,6 +249,14 @@ class View {
         require_once(CT_BASEDIR.'/inc/data/language.php');
         $construct['langs'] = $language;
 
+        $construct['o_forum'] = array_sum($f_datas);
+        $construct['o_bugs'] = array_sum($b_datas);
+
+        $news = getClass('project.news', $this->ct_db);
+        $construct['o_news'] = $news->count($this->id);
+
+        $doc = getClass('project.doc', $this->ct_db);
+        $construct['o_doc'] = $doc->count($this->id);
 
         return $construct;
     }

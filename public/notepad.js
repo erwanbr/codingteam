@@ -1,7 +1,35 @@
 function onload()
 {
-    document.getElementById('htab1').style.display = 'none';
-    document.getElementById('htab2').style.display = 'none';
+    if (window.location.hash == '#activity')
+    {
+        document.getElementById('htab0').style.display = 'none';
+        document.getElementById('htab1').style.display = 'block';
+        document.getElementById('htab2').style.display = 'none';
+
+        document.getElementById('htablink0').className = '';
+        document.getElementById('htablink1').className = 'current';
+        document.getElementById('htablink2').className = '';
+    }
+    else if (window.location.hash == '#sourcecode')
+    {
+        document.getElementById('htab0').style.display = 'none';
+        document.getElementById('htab1').style.display = 'none';
+        document.getElementById('htab2').style.display = 'block';
+
+        document.getElementById('htablink0').className = '';
+        document.getElementById('htablink1').className = '';
+        document.getElementById('htablink2').className = 'current';
+    }
+    else
+    {
+        document.getElementById('htab0').style.display = 'block';
+        document.getElementById('htab1').style.display = 'none';
+        document.getElementById('htab2').style.display = 'none';
+
+        document.getElementById('htablink0').className = 'current';
+        document.getElementById('htablink1').className = '';
+        document.getElementById('htablink2').className = '';
+    }
 }
 
 function hideorshow(what)

@@ -436,13 +436,15 @@ function convertDate($date, $in, $out)
  *   The string.
  * @param $char
  *   The number of allowed characters.
+ * @param $utf8
+ *   TRUE for the '…' character.
  * @return
  *   The new string.
  */
-function map_str($str, $char)
+function map_str($str, $char, $utf8=TRUE)
 {
     if (mb_strlen($str) > $char)
-        return mb_substr($str, 0, $char).'…';
+        return mb_substr($str, 0, $char).(($utf8) ? '…' : '...');
     else
         return mb_substr($str, 0, $char);
 }

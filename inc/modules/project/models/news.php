@@ -31,6 +31,25 @@ class News {
 
 
     /**
+     * Count
+     *
+     * Count all items.
+     * @param $project
+     *   A project identifier.
+     * @ return
+     *   An integer.
+     */
+     function count($projectid)
+     {
+        $sql = $this->ct_db->select('projects_news',
+                                    array('projectid' => $projectid),
+                                    'COUNT(*)');
+
+        return $sql[0]['COUNT(*)'];
+     }
+
+
+    /**
      * Get global last news
      *
      * Get latest news for all projects.
