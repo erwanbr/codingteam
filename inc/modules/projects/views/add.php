@@ -211,9 +211,9 @@ class View {
                                              'translations for your project.');
             }
 
-            if (!isset($_POST['translations']))
-                $this->form_error = i18n('You should choose the available '.
-                                         'translations for your project.');
+            if (!isset($_POST['language']))
+                $this->form_error = i18n('You should choose the '.
+                                         'languages of your project.');
             else
             {
                 $this->form_code = $this->ct_db->cleanentry($_POST['language'], TRUE);
@@ -227,8 +227,8 @@ class View {
                             $languages .= $value.' '; 
                 }
                 else
-                    $this->form_error = i18n('You should choose the available '.
-                                             'languages for your project.');
+                    $this->form_error = i18n('You should choose the '.
+                                             'languages of your project.');
             }
 
             if ($this->aprivate)

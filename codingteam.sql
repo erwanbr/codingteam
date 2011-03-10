@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `tags` tinytext collate utf8_bin NOT NULL,
   `platforms` tinytext collate utf8_bin NOT NULL,
   `languages` tinytext collate utf8_bin NOT NULL,
-  `translations` tinytext collate utf8_bin NOT NULL,
+  `translations` text collate utf8_bin NOT NULL,
   `category` tinytext collate utf8_bin NOT NULL,
   `license` tinytext collate utf8_bin NOT NULL,
   `text` text collate utf8_bin NOT NULL,
