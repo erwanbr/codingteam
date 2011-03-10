@@ -9,10 +9,10 @@
 <table style="width: 100%;">
   <thead>
     <tr>
-      <th style="width: 49%;"><?=i18n('Nickname');?></th>
+      <th style="width: 43%;"><?=i18n('Nickname');?></th>
       <th><?=i18n('Personal key');?></th>
       <th style="width: 15%;"><?=i18n('Registered');?></th>
-      <th style="width: 20%;">&nbsp;</th>
+      <th style="width: 26%;">&nbsp;</th>
     </tr>
   </thead>
   <tfoot>
@@ -31,12 +31,12 @@
         <a href="users/show/<?=$users[$i]['nickname'];?>">
           <strong><?=$users[$i]['nickname'];?></strong></a>
       </td>
-      <td class="<?=$cl;?>"><div class="admindata"><?=$users[$i]['keyid'];?></div></td>
+      <td class="<?=$cl;?>"><div class="admindata" style="white-space: pre;"><?=$users[$i]['keyid'];?></div></td>
       <td class="<?=$cl;?> center"><?=$users[$i]['date'];?></td>
       <? if ($users[$i]['level'] == 'deleted'): ?>
         <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>
       <? else: ?>
-        <td class="<?=$cl;?>">
+        <td class="<?=$cl;?> center">
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p style="padding: 0px;margin: 0px;">
               <input type="hidden" name="user-id" value="<?=$users[$i]['id'];?>" />

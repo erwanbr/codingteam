@@ -196,31 +196,47 @@ class I18n {
                             'proposals'    => 0,
                             'netproposals' => 0);
 
+        $where = '';
+
         if (isset($addwhere['is_translated']))
-            if ($addwhere['is_translated'])
-                $addwhere['is_translated'] = array($lang, 'LIKE');
-            elseif (!$addwhere['is_translated'])
-                $addwhere['is_translated'] = array($lang, 'NOT LIKE');
-
-        $where = array('projectid' => $projectid);
-        foreach ($addwhere as $key => $value)
-            $where[$key] = $value;
-
-        $req = $this->ct_db->select('projects_i18n', $where);
-        foreach ($req as $item)
         {
-            $statistics['translate'] ++;
+            if ($addwhere['is_translated'])
+                $where .= ' B.is_translated LIKE "%'.$lang.'%" AND';
+            elseif (!$addwhere['is_translated'])
+                $where .= ' B.is_translated NOT LIKE "%'.$lang.'%" AND';
 
-            $where = array('text_id' => $item['id']);
-            if (!is_null($lang))
-                $where['lang'] = $lang;
+            unset($addwhere['is_translated']);
+        }
 
-            $childreq = $this->ct_db->select('projects_i18n_proposals', $where);
-            if (count($childreq) > 0)
+        foreach ($addwhere as $key => $value)
+            $where .= ' '.$key.'="'.$value.'" AND ';
+
+        $req = $this->ct_db->select('', '', 'COUNT(*) FROM `projects_i18n` as B WHERE '.$where.' projectid='.$projectid);
+        $statistics['translate'] = $req[0]['COUNT(*)'];
+
+        if (!is_null($lang))
+            $where .= ' A.lang="'.$lang.'" AND';
+
+        $sql = $this->ct_db->select('', '',
+                                 'A.text_id, A.id FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE '.$where.' B.projectid='.$projectid);
+
+        $data = array();
+        foreach ($sql as $item)
+        {
+            if (!array_key_exists($item['text_id'], $data))
+                $data[$item['text_id']] = array($item['id']);
+            else
+                array_push($data[$item['text_id']], $item['id']);
+        }
+
+        foreach ($data as $key => $value)
+        {
+            if (count($data[$key]) > 0)
             {
-                $statistics['proposals'] += count($childreq);
+                $statistics['proposals'] += count($data[$key]);
                 $statistics['netproposals'] ++;
             }
+
         }
 
         return $statistics;
@@ -286,23 +302,14 @@ class I18n {
     {
         $authors = array();
 
-        $req = $this->ct_db->select('projects_i18n',
-                                    array('projectid' => $projectid), '*');
+        $sql = $this->ct_db->select('', '',
+                                 'A.authorid FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE '.(($lang) ? 'A.lang="'.$lang.'" AND' : '').' B.projectid='.$projectid);
 
-        foreach ($req as $item)
-        {
-            $where = array('text_id' => $item['id']);
-            if ($lang)
-                $where['lang'] = $lang;
-
-            $props = $this->ct_db->select('projects_i18n_proposals',
-                                          $where, 'authorid');
-
-            foreach ($props as $prop)
-                array_push($authors, $prop['authorid']);
-        }
+        foreach ($sql as $item)
+            array_push($authors, $item['authorid']);
 
         $total = array_values(array_unique($authors));
+
         return array($total, count($total));
     }
 
