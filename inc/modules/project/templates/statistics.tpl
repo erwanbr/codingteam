@@ -2,9 +2,9 @@
 
 <script type="text/javascript">
   document.write("<h2 class=\"tablinks\">");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:hideorshow(0);\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#activity\" onclick=\"javascript:hideorshow(1);\" id=\"htablink1\"><?=i18n('Activity');?></a>");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:hideorshow(2);\" id=\"htablink2\"><?=i18n('Source code');?></a>");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:toggle_show('htab', 'overview');\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#activity\" onclick=\"javascript:toggle_show('htab', 'activity');\" id=\"htablink1\"><?=i18n('Activity');?></a>");
+  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:toggle_show('htab', 'sourcecode');\" id=\"htablink2\"><?=i18n('Source code');?></a>");
   document.write("</h2>");
 </script>
 
@@ -111,9 +111,9 @@
           <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?>
         </div>
 
-        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Average month activity');?></h3>
+        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Contributions allocation');?></h3>
 
-        <img src="svg/project/<?=$_dbname;?>/pie/<?=$a_pie_total;?>/50x50/<?=$a_pie_contribs;?>/<?=$a_pie_commits;?>" height="50" alt="pie" />
+        <img src="svg/project/<?=$_dbname;?>/pie/<?=$b_pie_total;?>/150x100/<?=$b_pie_bugs;?>/<?=$b_pie_forum;?>/<?=$b_pie_i18n;?>/<?=$b_pie_doc;?>" height="100" alt="pie" />
       </td>
     </tr>
   </table>
@@ -124,46 +124,53 @@
     <thead>
       <tr>
         <th colspan="2">&nbsp;</th>
-        <th colspan="2" class="center"><?=i18n('Contributions');?></th>
+        <th colspan="4" class="center"><?=i18n('Contributions');?></th>
       </tr>
       <tr>
         <th><?=i18n('Year and month');?></th>
-        <th style="width: 15%;"><?=i18n('Commits');?></th>
-        <th style="width: 15%;"><?=i18n('Bugs');?></th>
-        <th style="width: 15%;"><?=i18n('Forum');?></th>
+        <th style="width: 10%;"><?=i18n('Commits');?></th>
+        <th style="width: 10%;"><?=i18n('Bugs');?></th>
+        <th style="width: 10%;"><?=i18n('Forum');?></th>
+        <th style="width: 10%;"><?=i18n('Translation');?></th>
+        <th style="width: 10%;"><?=i18n('Documentation');?></th>
       </tr>
     </thead>
-    <tbody>
 
-      <? foreach ($dates as $key => $value): ?>
+    <? foreach ($dates as $key => $value): ?>
+      <tbody>
         <tr class="background_normal">
           <td class="border_bottom_dotted">
             <ul>
               <li>
-                <strong class="text_important"><?=$key;?></strong>
+                <a href="project/<?=$_dbname;?>/statistics#activity" onclick="javascript:hideorshow('<?=$key;?>');" style="display: block;"><strong><?=$key;?></strong></a>
               </li>
             </ul>
           </td>
           <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0);?></strong></td>
           <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0);?></strong></td>
           <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $i18n_year)) ? $i18n_year[$key] : 0);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0);?></strong></td>
         </tr>
+      </tbody>
 
-        <? $i == 0; ?>
+      <tbody id="year<?=$key;?>" style="width: 100%;">
+        <? $i = 0; ?>
         <? foreach ($value as $key => $val): ?>
         <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
           <tr>
             <td class="<?=$cl;?>" style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
-            <td class="<?=$cl;?> center"><?=$val[0];?></td>
-            <td class="<?=$cl;?> center"><?=$val[1];?></td>
-            <td class="<?=$cl;?> center"><?=$val[2];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[0];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[1];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[2];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[3];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[4];?></td>
           </tr>
         <? $i ++; ?>
         <? endforeach; ?>
+      </tbody>
+    <? endforeach; ?>
 
-      <? endforeach; ?>
-
-    </tbody>
   </table>
 </div>
 
@@ -236,3 +243,30 @@
     </tbody>
   </table>
 </div>
+
+<script type="text/javascript">
+  var pages = new Array('overview', 'activity', 'sourcecode');
+  start_notepad('htab', pages);
+
+function onload()
+{
+    var load_years = new Array(<?=$years_list;?>);
+    load_years.shift();
+
+    for (var i=0; i<load_years.length; i++)
+    {
+        var year = load_years[i];
+        document.getElementById('year' + year).style.display='none';
+    }
+}
+
+function hideorshow(year)
+{
+    formconf = document.getElementById('year' + year);
+
+    if (formconf.style.display == 'none')
+        formconf.style.display = 'table-row-group';
+    else
+        formconf.style.display = 'none';
+}
+</script>

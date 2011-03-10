@@ -150,15 +150,23 @@ class SVG {
                 ksort($b_datas);
 
                 $forums = getClass('project.forum', $this->database);
-                $f_datas = $bugs->getProjectHistory($this->id);
+                $f_datas = $forums->getProjectHistory($this->id);
                 ksort($f_datas);
+            
+                $i18n = getClass('project.i18n', $this->database);
+                $i_datas = $i18n->getProjectHistory($this->id);
+                ksort($i_datas);
 
-                $firsts = array(key($c_datas), key($b_datas), key($f_datas));
-                krsort($firsts);
+                $doc = getClass('project.doc', $this->database);
+                $d_datas = $doc->getProjectHistory($this->id);
+                ksort($d_datas);
+
+                $firsts = array(key($c_datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+                sort($firsts);
                 $first_date = reset($firsts);
                 $exp = explode('-', $first_date);
                 $c_years = date('Y') - $exp[0];
-                $c_months_s = 12 - $exp[1];
+                $c_months_s = (((12 - (int)$exp[1]) > 0) ? (12 - (int)$exp[1]) : 1 );
                 $c_months_e = date('m');
                 $dates = array();
                 for ($i=0; $i<=$c_years; $i++)
@@ -191,15 +199,18 @@ class SVG {
                         $datas_c[$key] = 0;
 
                     if (array_key_exists($key, $b_datas))
-                        if (!array_key_exists($key, $datas_bunif))
-                            $datas_bunif[$key] = 0;
-                        else
-                            $datas_bunif[$key] = $b_datas[$key];
+                        $datas_bunif[$key] = $b_datas[$key];
                     else
                         $datas_bunif[$key] = 0;
 
                     if (array_key_exists($key, $f_datas))
                         $datas_bunif[$key] += $f_datas[$key];
+
+                    if (array_key_exists($key, $i_datas))
+                        $datas_bunif[$key] += $i_datas[$key];
+
+                    if (array_key_exists($key, $d_datas))
+                        $datas_bunif[$key] += $d_datas[$key];
                 }
 
                 $legend = array(array('#5276A9', 'commits'),
@@ -291,7 +302,7 @@ class SVG {
                     if (count($size) == 1)
                         exit('Error.');
 
-                    $key = (string)$userdata[0];
+                    $key = (string)urldecode($userdata[0]);
                     $value = (int)$userdata[1];
 
                     shuffle($colors);

@@ -111,7 +111,7 @@ class Database
                 $table = '`'.$_table.'`';
             }
 
-            $sql = 'SELECT '.$what.' FROM '.$table.' ';
+            $sql = 'SELECT '.$what.' '.((empty($_table)) ? '' : 'FROM '.$table.' ');
             $paramArray = array();
             if(is_array($where))
             {

@@ -147,6 +147,37 @@ class I18n {
 
 
     /**
+     * Get project history
+     *
+     * Return a complete history for a project.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of translations classed by datetime.
+     */
+    function getProjectHistory($projectid)
+    {
+        $sql = $this->ct_db->select('', '',
+                                 'A.datetime FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE B.projectid='.$projectid,
+                                 'ORDER BY datetime DESC');
+
+        $i18n = array();
+        foreach ($sql as $_i18n)
+        {
+            $datetime = mb_substr($_i18n['datetime'], 0, 7);
+
+            if (isset($i18n[$datetime]))
+                $i18n[$datetime] = $i18n[$datetime] + 1;
+            else
+                $i18n[$datetime] = 1; 
+        }
+
+        return $i18n;
+    }
+
+
+    /**
      * Get statistics
      *
      * Get statistics.

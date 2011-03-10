@@ -1,75 +1,49 @@
-function onload()
+global_tabs_array = new Array();
+
+function start_notepad(prefix, array)
 {
-    if (window.location.hash == '#activity')
-    {
-        document.getElementById('htab0').style.display = 'none';
-        document.getElementById('htab1').style.display = 'block';
-        document.getElementById('htab2').style.display = 'none';
+    var tabs_title = new Array();
+    var tabs_content = new Array();
+    var tabs_array = array;
 
-        document.getElementById('htablink0').className = '';
-        document.getElementById('htablink1').className = 'current';
-        document.getElementById('htablink2').className = '';
-    }
-    else if (window.location.hash == '#sourcecode')
+    for (var i=0; i<array.length; i++)
     {
-        document.getElementById('htab0').style.display = 'none';
-        document.getElementById('htab1').style.display = 'none';
-        document.getElementById('htab2').style.display = 'block';
+        var value = array[i];
 
-        document.getElementById('htablink0').className = '';
-        document.getElementById('htablink1').className = '';
-        document.getElementById('htablink2').className = 'current';
-    }
-    else
-    {
-        document.getElementById('htab0').style.display = 'block';
-        document.getElementById('htab1').style.display = 'none';
-        document.getElementById('htab2').style.display = 'none';
+        tabs_title[value] = prefix + 'link' + i;
+        tabs_content[value] = prefix + i;
+    } 
 
-        document.getElementById('htablink0').className = 'current';
-        document.getElementById('htablink1').className = '';
-        document.getElementById('htablink2').className = '';
-    }
+    global_tabs_array[prefix] = new Array(tabs_array, tabs_content, tabs_title);
+
+    var current = window.location.hash.substring(1);
+    if (current == '')
+        current = array[0];
+
+    toggle_show(prefix, current);
 }
 
-function hideorshow(what)
+function toggle_show(prefix, new_current)
 {
-    htab0 = document.getElementById('htab0');
-    htab1 = document.getElementById('htab1');
-    htab2 = document.getElementById('htab2');
+    var tabs_title = global_tabs_array[prefix][2];
+    var tabs_content = global_tabs_array[prefix][1];
+    var tabs_array = global_tabs_array[prefix][0];
 
-    link0 = document.getElementById('htablink0');
-    link1 = document.getElementById('htablink1');
-    link2 = document.getElementById('htablink2');
+    var current = new_current;
 
-    if (what == 0)
+    for(var key in tabs_array)
     {
-        htab0.style.display = 'block';
-        htab1.style.display = 'none';
-        htab2.style.display = 'none';
+        var value = tabs_array[key];
 
-        link0.className = 'current';
-        link1.className = '';
-        link2.className = '';
-    }
-    else if (what == 1)
-    {
-        htab0.style.display = 'none';
-        htab1.style.display = 'block';
-        htab2.style.display = 'none';
-
-        link0.className = '';
-        link1.className = 'current';
-        link2.className = '';
-    }
-    else
-    {
-        htab0.style.display = 'none';
-        htab1.style.display = 'none';
-        htab2.style.display = 'block';
-
-        link0.className = '';
-        link1.className = '';
-        link2.className = 'current';
+        if (value == current)
+        {
+            document.getElementById(tabs_title[value]).className = 'current';
+            document.getElementById(tabs_content[value]).style.display = 'block';
+        }
+        else
+        {
+            document.getElementById(tabs_title[value]).className = '';
+            document.getElementById(tabs_content[value]).style.display = 'none';
+        }
     }
 }

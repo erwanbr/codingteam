@@ -27,6 +27,37 @@ class Doc {
 
 
     /**
+     * Get project history
+     *
+     * Return a complete history for a project.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @return
+     *   An array of pages classed by datetime.
+     */
+    function getProjectHistory($projectid)
+    {
+        $sql = $this->ct_db->select('projects_doc',
+                                 array('projectid' => $projectid),
+                                 'datetime', 'ORDER BY datetime DESC');
+
+        $doc = array();
+        foreach ($sql as $_doc)
+        {
+            $datetime = mb_substr($_doc['datetime'], 0, 7);
+
+            if (isset($doc[$datetime]))
+                $doc[$datetime] = $doc[$datetime] + 1;
+            else
+                $doc[$datetime] = 1; 
+        }
+
+        return $doc;
+    }
+
+
+    /**
      * Count
      *
      * Count all items.

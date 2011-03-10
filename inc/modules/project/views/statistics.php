@@ -183,12 +183,44 @@ class View {
             $construct['forum_year'][$year] += $value;
         }
 
+        $i18n = getClass('project.i18n', $this->ct_db);
+        $i_datas = $i18n->getProjectHistory($this->id);
+        ksort($i_datas);
+
+        $construct['i18n_year'] = array();
+        foreach ($i_datas as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['i18n_year']))
+                $construct['i18n_year'][$year] = 0;
+
+            $construct['i18n_year'][$year] += $value;
+        }
+
+        $doc = getClass('project.doc', $this->ct_db);
+        $d_datas = $doc->getProjectHistory($this->id);
+        ksort($d_datas);
+
+        $construct['doc_year'] = array();
+        foreach ($d_datas as $key => $value)
+        {
+            list($year, $month) = explode('-', $key);
+
+            if (!array_key_exists($year, $construct['doc_year']))
+                $construct['doc_year'][$year] = 0;
+
+            $construct['doc_year'][$year] += $value;
+        }
+
         $months_number = 0;
 
         reset($datas);
         reset($b_datas);
         reset($f_datas);
-        $firsts = array(key($datas), key($b_datas), key($f_datas));
+        reset($i_datas);
+        reset($d_datas);
+        $firsts = array(key($datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
         sort($firsts);
         $first_date = current($firsts);
         $exp = explode('-', $first_date);
@@ -227,18 +259,33 @@ class View {
             $construct['dates'][$year][(int)$month] = array(( (array_key_exists($year.'-'.$month, $datas)) ? $datas[$year.'-'.$month] : 0),
                                                             ( (array_key_exists($year.'-'.$month, $b_datas)) ? $b_datas[$year.'-'.$month] : 0),
                                                             ( (array_key_exists($year.'-'.$month, $f_datas)) ? $f_datas[$year.'-'.$month] : 0),
+                                                            ( (array_key_exists($year.'-'.$month, $i_datas)) ? $i_datas[$year.'-'.$month] : 0),
+                                                            ( (array_key_exists($year.'-'.$month, $d_datas)) ? $d_datas[$year.'-'.$month] : 0)
                                                            );
             krsort($construct['dates'][$year]);
             $months_number += 1;
         }
         krsort($construct['dates']);
 
-        $construct['average_contribs'] = round((array_sum($b_datas) + array_sum($f_datas) ) / $months_number, 2);
+        $construct['years_list'] = '';
+        $i = 1;
+        foreach($construct['dates'] as $key => $value)
+        {
+            $endstr = (($i == count($construct['dates'])) ? "'" : "', ");
+            $construct['years_list'] .= "'".$key.$endstr;
+            $i ++;
+        }
+
+        $contribs_sum = array_sum($b_datas) + array_sum($f_datas) + array_sum($i_datas) + array_sum($d_datas);
+
+        $construct['average_contribs'] = round($contribs_sum / $months_number, 2);
         $construct['average_commits'] = round(array_sum($datas) / $months_number, 2);
 
-        $construct['a_pie_total'] = $months_number;
-        $construct['a_pie_contribs'] = urlencode(i18n('contributions')).':'.$construct['average_contribs'];
-        $construct['a_pie_commits'] = urlencode(i18n('commits')).':'.$construct['average_commits'];
+        $construct['b_pie_total'] = $contribs_sum;
+        $construct['b_pie_bugs'] = urlencode(i18n('bug reports')).':'.array_sum($b_datas);
+        $construct['b_pie_forum'] = urlencode(i18n('forum topics')).':'.array_sum($f_datas);
+        $construct['b_pie_i18n'] = urlencode(i18n('translation')).':'.array_sum($i_datas);
+        $construct['b_pie_doc'] = urlencode(i18n('documentation')).':'.array_sum($d_datas);
 
         $data = file_get_contents(CT_BASEDIR.'/public/codestats/reports/'.$this->dbname);
         $codestats = unserialize($data);
