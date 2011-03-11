@@ -64,6 +64,9 @@ class CodingTeam
         define('CT_HG_SUBDOMAIN', $xml->hg->subdomain);
         define('CT_HG_LOCATION', $xml->hg->location);
 
+        define('CT_GIT_SUBDOMAIN', $xml->git->subdomain);
+        define('CT_GIT_LOCATION', $xml->git->location);
+
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
             $url_prefix = 'https';

@@ -17,6 +17,7 @@ Depends:
  * php-cli           http://www.php.net/features.commandline
  * subversion        http://subversion.tigris.org
  * mercurial         http://mercurial.selenic.com
+ * git               http://git-scm.com
  * incron            http://inotify.aiken.cz/?section=incron&page=about&lang=en
 
 CodingTeam can also use a Jabber server.
@@ -70,6 +71,9 @@ Using these libraries:
  License: GNU General Public License, version 2 or higher
  Description: Diff implemented in pure php, written from scratch, modified by
               pastebin, and by us for decent code rendering.
+
+ * EasyGit
+ License: GNU General Public License, version 3 or higher
 
  * GeSHi 1.0.8.3
  Website: http://qbnz.com/highlighter

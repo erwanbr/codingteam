@@ -73,7 +73,8 @@ class View {
 
         // Die if no repository
         if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname) &&
-            !is_dir(CT_BASEDIR.'/public/hg/'.$this->dbname))
+            !is_dir(CT_BASEDIR.'/public/hg/'.$this->dbname) &&
+            !is_dir(CT_BASEDIR.'/public/git/'.$this->dbname))
             $this->error->displayError(i18n('Repository not available.'), 0);
 
         $tg = array();
@@ -252,6 +253,11 @@ class View {
         {
             require_once(CT_BASEDIR.'/inc/modules/project/models/browser.hg.php');
             $browse = new Hgbrowser(array($this->dbname, $this->error));
+        }
+        elseif (file_exists(CT_BASEDIR.'/public/git/'.$this->dbname))
+        {
+            require_once(CT_BASEDIR.'/inc/modules/project/models/browser.git.php');
+            $browse = new Gitbrowser(array($this->dbname, $this->error));
         }
         else
             exit('Error.');

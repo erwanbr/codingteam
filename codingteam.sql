@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `cur_paypal` enum('USD','EUR') collate utf8_bin NOT NULL,
   `downloads` int(11) NOT NULL default '0',
   `popularity` int(11) NOT NULL default '0',
-  `scm` enum('mercurial','subversion') collate utf8_bin NOT NULL,
+  `scm` enum('git','mercurial','subversion') collate utf8_bin NOT NULL,
   `features` tinytext NULL,
   PRIMARY KEY  (`id`),
   UNIQUE KEY `dbname` (`dbname`)

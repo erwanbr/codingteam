@@ -24,9 +24,6 @@ class Scmadmin {
 
         $this->basedir = CT_BASEDIR;
 
-        $this->command = array('subversion' => 'svnadmin create',
-                               'mercurial'  => 'hg init');
-
         $this->apache_conf = array('subversion' => "<Location ".CT_SVN_LOCATION.$this->project.">
   DAV svn
   DavDepthInfinity on
@@ -45,6 +42,14 @@ class Scmadmin {
   <LimitExcept GET PROPFIND OPTIONS REPORT>
     Require valid-user
   </LimitExcept>
+</Location>",
+                                   'git' => "<Location ".CT_GIT_LOCATION.$this->project.">
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/git/_authz/".$this->project.".passwd
+  <LimitExcept GET HEAD PROPFIND OPTIONS REPORT>
+    Require valid-user
+  </LimitExcept>
 </Location>");
     }
 
@@ -54,6 +59,8 @@ class Scmadmin {
             $p = 'svn';
         elseif ($this->scm == 'mercurial')
             $p = 'hg';
+        elseif ($this->scm == 'git')
+            $p = 'git';
         else
             exit('Error.');
 
@@ -75,7 +82,7 @@ class Scmadmin {
         if ($this->scm == 'subversion' && !is_dir($this->basedir.'/public/svn/'.$this->project))
         {
             mkdir($this->basedir.'/public/svn/'.$this->project, 0755);
-            exec($this->command['subversion'].' '.$this->basedir.'/public/svn/'.$this->project);
+            exec('svnadmin create '.$this->basedir.'/public/svn/'.$this->project);
             exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
             file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf['subversion']);
             
@@ -84,7 +91,7 @@ class Scmadmin {
         elseif ($this->scm == 'mercurial' && !is_dir($this->basedir.'/public/hg/'.$this->project))
         {
             mkdir($this->basedir.'/public/hg/'.$this->project, 0755);
-            exec($this->command['mercurial'].' '.$this->basedir.'/public/hg/'.$this->project);
+            exec('hg init '.$this->basedir.'/public/hg/'.$this->project);
             file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf['mercurial']);
             file_put_contents($this->basedir.'/public/hg/'.$this->project.'/.hg/hgrc', "[web]
 allow_push = *
@@ -99,6 +106,14 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
 
             return TRUE;
         }
+        elseif ($this->scm == 'git' && !is_dir($this->basedir.'/public/git/'.$this->project))
+        {
+            mkdir($this->basedir.'/public/git/'.$this->project, 0755);
+            exec('cd '.$this->basedir.'/public/git/'.$this->project.' && git --bare init && git update-server-info');
+            file_put_contents($this->basedir.'/public/git/_apache/'.$this->project.'.conf', $this->apache_conf['git']);
+            file_put_contents($this->basedir.'/public/git/'.$this->project.'/config', "\n[http]\n\treceivepack = true", FILE_APPEND);
+
+        }
         else
             exit('Error.');
     }
@@ -109,6 +124,8 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
             $p = 'svn';
         elseif ($this->scm == 'mercurial')
             $p = 'hg';
+        elseif ($this->scm == 'git')
+            $p = 'git';
         else
             exit('Error.');
 
@@ -128,6 +145,8 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
             $p = 'svn';
         elseif ($this->scm == 'mercurial')
             $p = 'hg';
+        elseif ($this->scm == 'git')
+            $p = 'git';
         else
             exit('Error.');
 
@@ -165,6 +184,8 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
             $p = 'svn';
         elseif ($this->scm == 'mercurial')
             $p = 'hg';
+        elseif ($this->scm == 'git')
+            $p = 'git';
         else
             exit('Error.');
 

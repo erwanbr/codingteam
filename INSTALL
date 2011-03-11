@@ -75,6 +75,23 @@ And now, another VirtualHost for HG repositories:
     CustomLog /var/log/apache2/access.log combined
   </VirtualHost>
 
+Last but not least, the configuration needed for Git repositories:
+
+  <VirtualHost *:80>
+    ServerName git.example.org
+
+    SetEnv GIT_PROJECT_ROOT /path/to/codingteam/trunk/public/git
+    SetEnv GIT_HTTP_EXPORT_ALL
+    ScriptAlias / /usr/lib/git-core/git-http-backend/
+
+    include /path/to/codingteam/trunk/public/git/_apache/*
+
+    ErrorLog /var/log/apache2/error.log
+    LogLevel warn
+
+    CustomLog /var/log/apache2/access.log combined
+  </VirtualHost>
+
 Also, please be sure that mod_rewrite and mod_cgi are activated. You should
 check that other Apache HTTPD modules you load are compatible with them.
 
@@ -128,6 +145,10 @@ Just recursively set the owner www-data:root on these directory.
     → public/hg/_apache
     → public/hg/_authz
 
+  public/git
+    → public/git/_apache
+    → public/git/_authz
+
 If you want, you can create a folder for the logs of all Jabber rooms. This
 folder must be readable by Apache, but not writable.
 
@@ -161,6 +182,9 @@ Here a little explanations of the possibles values:
 
   hg->subdomain:           Subdomain for HGs (third VirtualHost example)
   hg->location:            Text between subdomain and project name (default: /)
+
+  git->subdomain:          Subdomain for HGs (third VirtualHost example)
+  git->location:           Text between subdomain and project name (default: /)
 
   auth->method:            The method used by users to login
                            There are 2 methods supported:
@@ -307,6 +331,7 @@ Here are the rules that you can write in your incrontab:
 
   /path/to/codingteam/public/svn/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
   /path/to/codingteam/public/hg/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
+  /path/to/codingteam/public/git/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
 
  *****************************
    6. Drink a beer!

@@ -15,6 +15,10 @@
         <subdomain>http://hg.example.org</subdomain>
         <location>/</location>
     </hg>
+    <git>
+        <subdomain>http://git.example.org</subdomain>
+        <location>/</location>
+    </git>
     <auth>
         <method>sql</method>
     </auth>

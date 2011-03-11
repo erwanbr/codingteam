@@ -187,7 +187,7 @@ class View {
             if ($this->action == 'add')
             {
                 $this->form_scm = $this->ct_db->cleanentry($_POST['scm'], TRUE);
-                if (!in_array($this->form_scm, array('subversion', 'mercurial')))
+                if (!in_array($this->form_scm, array('subversion', 'mercurial', 'git')))
                     exit('Error.');
             }
 

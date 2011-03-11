@@ -120,14 +120,25 @@ class ProjectMenu {
                                '><a href="project/'.$this->dbname.'/download">' ).i18n('Download').'</a></li>';
 
         if ($this->views['browse'] == 'TRUE')
+        {
             $this->pagemenu .= '<li '.( (isset($this->page[3]) && $this->page[3] == 'browse') ?
                                'class="current"><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/places/folder-remote.png" alt="menu" style="float: left;padding-right: 5px;" />' :
                                '><a href="project/'.$this->dbname.'/browse">' ).i18n('Code').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
                                   <ul class="submenu">
-                                    <li><a href="'.( ($this->scm == 'mercurial') ? CT_HG_SUBDOMAIN.CT_HG_LOCATION : CT_SVN_SUBDOMAIN.CT_SVN_LOCATION ).$this->dbname.'">'.i18n('Repository').'</a></li>
+                                    <li><a href="';
+
+            if ($this->scm == 'mercurial')
+                $this->pagemenu .= CT_HG_SUBDOMAIN.CT_HG_LOCATION;
+            elseif ($this->scm == 'git')
+                $this->pagemenu .= CT_GIT_SUBDOMAIN.CT_GIT_LOCATION;
+            else
+                $this->pagemenu .= CT_SVN_SUBDOMAIN.CT_SVN_LOCATION;
+
+            $this->pagemenu .= $this->dbname.'">'.i18n('Repository').'</a></li>
                                     <li><a href="project/'.$this->dbname.'/browse"><strong>'.i18n('Browse the code').'</strong></a></li>
                                   </ul>
                                 </li>';
+        }
 
         if ($this->views['bugs'] == 'TRUE')
             $this->pagemenu .= '<li '.( (isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap', 'todo'))) ?
