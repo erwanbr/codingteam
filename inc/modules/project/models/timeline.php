@@ -280,8 +280,13 @@ class Timeline {
                     else
                         $author = getDVCSUserName($item['author']);
 
+                    if (strlen($item['new_rev']) == 40)
+                        $userev = mb_substr($item['new_rev'], 0, 7);
+                    else
+                        $userev = 'r'.$item['new_rev'];
+
                     $link = CT_BASEURL.'project/'.$dbname.'/browse/diff/'.$item['prev_rev'].'/'.$item['new_rev'];
-                    array_push($return, array('title'  => 'r'.$item['new_rev'],
+                    array_push($return, array('title'  => $userev,
                                               'time'   => $item['datetime'],
                                               'link'   => $link,
                                               'author' => $author,

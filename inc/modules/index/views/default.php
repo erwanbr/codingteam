@@ -91,7 +91,7 @@ class View {
                 break;
             }
 
-            if ($this->project->getSCM() == 'mercurial')
+            if ($this->project->getSCM() != 'subversion')
             {
                 $user = getDVCSUser($commit['author'], $this->ct_db);
 
@@ -114,9 +114,14 @@ class View {
             $_commit['title'] = svn_decode($commit['log']);
             $_commit['log'] = map_str(svn_decode($commit['log']), 40);
 
-            $_commit['infos'] = i18n('Revision %(rev)d commited by %(author)s'.
+            if ($this->project->getSCM() == 'git')
+                $userev = mb_substr($commit['new_rev'], 0, 7);
+            else
+                $userev = (int)$commit['new_rev'];
+
+            $_commit['infos'] = i18n('Revision %(rev)s commited by %(author)s'.
                                      ' on %(project)s',
-                                array('rev'     => (int)$commit['new_rev'],
+                                array('rev'     => $userev,
                                       'author'  => $user_name,
                                       'project' => '<a href="project/'.
                                                    $project_dbname.'">'.
