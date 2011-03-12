@@ -64,6 +64,9 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     define('CT_HG_SUBDOMAIN', $xml->hg->subdomain);
     define('CT_HG_LOCATION', $xml->hg->location);
 
+    define('CT_GIT_SUBDOMAIN', $xml->hg->subdomain);
+    define('CT_GIT_LOCATION', $xml->hg->location);
+
     // Require data
     $cloc_to_ct_languages = array('ABAP'                    => 'abap',
                                   'ActionScript'            => 'actionscript',
@@ -123,7 +126,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         if ($prj_obj)
             $prj_id = $prj_class->getId();
         else
-            exit('POST-COMMIT HOOK FAILED');
+            exit('SCRIPT FAILED');
 
         // Get project's dbname
         $dbname = htmlspecialchars($prj_class->getDbname());
@@ -136,6 +139,10 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         elseif ($scm == 'mercurial' && is_dir($basedir.'/public/hg/'.$dbname))
         {
             exec('cd '.$basedir.'/public/codestats/temp && hg clone '.CT_HG_SUBDOMAIN.CT_HG_LOCATION.$dbname);
+        }
+        elseif ($scm == 'git' && is_dir($basedir.'/public/git/'.$dbname))
+        {
+            exec('cd '.$basedir.'/public/codestats/temp && git clone '.CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.$dbname);
         }
 
         $stats = array('total' => array('files'         => 0,

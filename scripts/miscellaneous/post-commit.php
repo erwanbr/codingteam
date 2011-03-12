@@ -16,7 +16,15 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 // Handle args and find SCM
-if (!empty($argv[1]) && !empty($argv[2]))
+if ((!empty($argv[1]) && $argv[1] == '--git') && (!empty($argv[2]) && mb_ereg("^[0-9a-z_-]+$", $argv[2])))
+{
+    define('SCM', 'git');
+
+    $project = $argv[2];
+    $prev_rev = $argv[3];
+    $rev = $argv[4];
+}
+elseif (!empty($argv[1]) && !empty($argv[2]))
 {
     define('SCM', 'svn');
 
@@ -112,6 +120,27 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $datetime = convertDate((string)$exp[2], 'hg', 'datetime');
         $log = (string)$exp[3];
     }
+    elseif (SCM == 'git')
+    {
+        $path = CT_BASEDIR.'/public/git/'.$dbname;
+
+        ob_start();
+        passthru('cd '.$path.' && git log '.$prev_rev.'..'.$rev);
+        $output = ob_get_clean();
+
+        $lines = explode("\n", $output);
+
+        $author = str_replace('Author: ', '', $lines[1]);
+        $datetime = convertDate(str_replace('Date:   ', '', $lines[2]), 'git', 'datetime');
+
+        array_pop($lines);
+        for($i=0; $i<4; $i++)
+            array_shift($lines);
+
+        $log = '';
+        foreach ($lines as $line)
+            $log .= mb_substr($line, 4)."\n";
+    }
 
     // Construct URL
     $url = 'project/'.$dbname.'/browse/diff/'.$prev_rev.'/'.$rev;
@@ -119,7 +148,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     // Get user identifier
     if (SCM == 'svn')
         $user = getUser($author, $ct_db, 'nickname');
-    elseif (SCM == 'hg')
+    elseif (SCM == 'hg' || SCM == 'git')
         $user = getDVCSUser($author, $ct_db);
 
     if ($user)

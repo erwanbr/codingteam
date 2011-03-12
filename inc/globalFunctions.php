@@ -423,6 +423,15 @@ function convertDate($date, $in, $out)
             return date("Y-m-d H:i:s", $_date);
         }
     }
+    // Input date is format used by Git
+    elseif ($in == 'git')
+    {
+        // Output date is datetime
+        if ($out == 'datetime')
+        {
+            return date("Y-m-d H:i:s", strtotime($date));
+        }
+    }
 }
 
 

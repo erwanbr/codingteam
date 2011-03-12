@@ -112,7 +112,13 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
             exec('cd '.$this->basedir.'/public/git/'.$this->project.' && git --bare init && git update-server-info');
             file_put_contents($this->basedir.'/public/git/_apache/'.$this->project.'.conf', $this->apache_conf['git']);
             file_put_contents($this->basedir.'/public/git/'.$this->project.'/config', "\n[http]\n\treceivepack = true", FILE_APPEND);
+            file_put_contents($this->basedir.'/public/git/'.$this->project.'/hooks/post-receive', "#!/bin/sh
 
+prev_rev=`git rev-parse --verify HEAD^`
+new_rev=`git rev-parse --verify HEAD`
+
+cd ".CT_BASEDIR."/scripts/miscellaneous
+./post-commit.php --git ".$this->project." ".'$'."prev_rev ".'$'."new_rev");
         }
         else
             exit('Error.');
