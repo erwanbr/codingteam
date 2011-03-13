@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 #   This file is a part of CodingTeam. Take a look at <http://codingteam.org>.
 #   Copyright © 2011 Vincent Berset <msieurhappy@gmail.com>
 #

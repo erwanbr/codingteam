@@ -82,6 +82,9 @@ class Hgbrowser extends CodeBrowser {
 
         $output = json_decode(self::cmdlaunch($cmd));
 
+        if (!is_object($output))
+            return array();
+
         $kind = $output->{'type'};
         $revision = $output->{'revision'};
         $author = $output->{'author'};
