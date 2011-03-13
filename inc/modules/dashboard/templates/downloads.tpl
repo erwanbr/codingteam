@@ -123,6 +123,15 @@
 
                 <? if ($has_versions): ?>
                   <table style="width: 100%;">
+                  <thead>
+                    <tr>
+                      <th class="current-th"><?=i18n('Name');?></th>
+                      <th><?=i18n('Version');?></th>
+                      <th><?=i18n('Downloads');?></th>
+                      <th>&nbsp;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     <tbody>
                     <? $i = 0; ?>
                     <? foreach ($all_versions_array as $v): ?>

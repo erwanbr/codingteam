@@ -153,6 +153,57 @@ class Bugs {
 
 
     /**
+     * Get bugs count by assignation
+     *
+     * Get the number of bugs filed that are assigned to someone.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $userid
+     *   The user's identifier.
+     * @param $milestone
+     *   A milestone.
+     * @param $status (optional)
+     *   A status.
+     * @return
+     *   An integer.
+     */
+     function getBugsCountByAssignation($projectid, $userid, $milestone,
+                                        $status=FALSE)
+     {
+        if ($status)
+            $where = array('projectid' => $projectid, 'assignedid' => $userid,
+                           'milestone' => $milestone, 'status' => $status);
+        else
+            $where = array('projectid' => $projectid, 'assignedid' => $userid,
+                           'milestone' => $milestone);
+
+        $req = $this->ct_db->select('projects_bugs', $where, 'COUNT(*)');
+        return $req[0]['COUNT(*)'];
+    }
+
+
+    /**
+     * Get developers
+     *
+     * Get the developers that have assigned bugs.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An array of developers.
+     */
+    function getDevelopersByProject($projectid)
+    {
+        $req = $this->ct_db->select('projects_bugs', array('projectid' => $projectid), 'assignedid', 'GROUP BY assignedid');
+
+        $assign = array();
+        foreach ($req as $item)
+            if ($item['assignedid'] != 0)
+                array_push($assign, $item['assignedid']);
+
+        return $assign;
+    }
+
+    /**
      * Get bugs by version
      *
      * Get all bugs filed under a specified version.

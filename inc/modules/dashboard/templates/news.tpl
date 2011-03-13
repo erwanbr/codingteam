@@ -121,6 +121,14 @@
 
               <? if ($_view == 'default'): ?>
                 <table style="width: 100%;">
+                  <thead>
+                    <tr>
+                      <th class="current-th"><?=i18n('Title');?></th>
+                      <th><?=i18n('Author');?></th>
+                      <th><?=i18n('Date');?></th>
+                      <th>&nbsp;</th>
+                    </tr>
+                  </thead>
                   <tbody>
                   <? $i = 0; ?>
                   <? foreach ($news as $v): ?>

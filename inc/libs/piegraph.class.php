@@ -274,7 +274,9 @@ class PieGraph
 
 			ImageFilledRectangle($leg_img, $cellpadding, $ly+2, $cellpadding+$box_with, $ly+$box_height+2, $col);
 			ImageRectangle($leg_img, $cellpadding, $ly+2, $cellpadding+$box_with, $ly+$box_height+2, $colTEXTBO);
-			ImageString($leg_img, 2, $lx, $ly, $text, $colTEXT);
+			//ImageString($leg_img, 2, $lx, $ly, $text, $colTEXT);
+                        imagettftext($leg_img, 9, 0, $lx, $ly + 10, $colTEXT, CT_BASEDIR.'/inc/libs/Inconsolata.otf', $text);
+
 			$ly += (2 + ImageFontHeight(2));
 			$c++;
 		}

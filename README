@@ -80,6 +80,11 @@ Using these libraries:
  License: GNU General Public License, version 2 or higher
  Description: GeSHi is a generic syntax highlighter.
 
+ * Inconsolata
+ Website: http://www.levien.com/type/myfonts/inconsolata.html
+ License: SIL Open Font License
+ Description: monospace font for pretty code listings and for the terminal
+
  * MUCkl 0.4.3
  Website: http://www.muckl.org
  License: GNU General Public License, version 2 or higher

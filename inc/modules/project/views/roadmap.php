@@ -72,7 +72,8 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)));
+        $this->metatags = array('title'      => i18n('Roadmap - %(name)s', array('name' => $this->name)),
+                                'javascript' => 'public/notepad.js');
     }
 
     function showFeed()
@@ -86,7 +87,19 @@ class View {
     function constructView()
     {
         $construct['__tpl__'] = 'roadmap.tpl';
-        $construct['widget'] = '';
+        $construct['_dbname'] = $this->dbname;
+
+        $adminrefid = array();
+
+        $admins = $this->project_admins->getAdmins($this->id, 'project');
+        $admins[] = array('userid' => $this->userid);
+        foreach ($admins as $admin)
+        {
+            $onenewadmin = getUser($admin['userid'], $this->ct_db);
+            $nick = htmlspecialchars($onenewadmin->getNickname());
+
+            $adminrefid[$onenewadmin->getId()] = $nick;
+        }
 
         $versions = $this->project_versions->getVersions($this->id);
         $colors = array('open'   => 'FFDAB9',
@@ -95,19 +108,12 @@ class View {
         $states = array('open'   => i18n('Issues still open'),
                         'closed' => i18n('Issues closed'));
 
-        $construct['widget'] .= '
-        <table class="legends">
-          <tr>';
-
-        foreach (array_reverse($colors) as $state => $color)
-            $construct['widget'] .= '<td style="background: #'.$color.';" class="legends_box">&nbsp;</td>
-                                     <td style="padding-right: 30px;">'.$states[$state].'</td>';
-
-        $construct['widget'] .= '</tr>
-        </table>';
-
         $classed = $versions;
         usort($classed, 'invertedvsort');
+
+        // By milestone
+
+        $construct['widget'] = '';
 
         foreach ($classed as $_version)
         {
@@ -117,7 +123,7 @@ class View {
             {
                 $version = htmlspecialchars($_version['version']);
             
-                $construct['widget'] .= '<h2><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h2>';
+                $construct['widget'] .= '<h3 style="padding-top: 15px;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h3>';
 
                 $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
 
@@ -133,10 +139,10 @@ class View {
 
                 $construct['widget'] .= '
                 <div style="float: left;">
-                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 7 ).'px;">
+                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 5.8 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
 
-                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 7 ).'px;">
+                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 5.8 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
@@ -150,6 +156,105 @@ class View {
                            'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
             }
         }
+
+        // By users
+
+        $stats_repart_total = 0;
+        $stats_repart = array();
+
+        $stats_dev_prog = array();
+
+        $construct['widgets'] = array();
+        $construct['admins'] = array();
+
+        $devs = $this->project_bugs->getDevelopersByProject($this->id);
+
+        foreach ($devs as $dev)
+        {
+            $admin = $adminrefid[$dev];
+            array_push($construct['admins'], $admin);
+            $str = '';
+
+            $tmp_closed = 0;
+            $tmp_total = 0;
+
+            $stats_repart[$admin] = 0;
+
+            foreach ($classed as $_version)
+            {
+                $milestones = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
+
+                if (count($milestones) > 0)
+                {
+                    $version = htmlspecialchars($_version['version']);
+
+                    $total_bugs = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version);
+                    if ($total_bugs == 0)
+                        continue;
+
+                    $stats_repart[$admin] += $total_bugs;
+                    $stats_repart_total += $total_bugs;
+
+                    $rejected = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version, 'rejected');
+                    $resolved = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version, 'resolved');
+                    $closed = $rejected + $resolved;
+                    $open = $total_bugs - $closed;
+
+                    $total_bugs_percent = $total_bugs * 100 / $total_bugs;
+
+                    $open_bugs_percent = ($open * 100 / $total_bugs);
+                    $closed_bugs_percent = ($closed * 100 / $total_bugs);
+
+                    $tmp_closed += $closed;
+                    $tmp_total += $total_bugs;
+
+                    $str .= '<h3 style="padding-top: 15px;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h3>
+                    <div style="float: left;">
+                      <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 5.8 ).'px;">
+                        <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
+
+                      <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 5.8 ).'px;">
+                        <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
+                    </div>
+
+                    <div style="margin-top: 17px;">
+                      <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
+                    </div>
+
+                    <div style="padding-top: 30px;margin-bottom: 30px;">'.
+                    i18n('%(done)s bug(s) on %(total)s are closed.',
+                         array('done'  => '<strong>'.$closed.'</strong>',
+                               'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
+                }
+            }
+
+            // Global version stats
+            if ($tmp_total > 0)
+                $stats_dev_prog[$admin] = array('bar_closed'  => (int)($tmp_closed * 100 / $tmp_total),
+                                                'bar_open'    => (int)(($tmp_total - $tmp_closed) * 100 / $tmp_total),
+                                                'bar_percent' => (int)($tmp_closed * 100 / $tmp_total));
+
+            $construct['widgets'][$admin] = $str;
+        }
+
+        natcasesort($construct['admins']);
+
+        $listadm = '';
+        foreach ($construct['admins'] as $adm)
+            $listadm .= "'".$adm."', ";
+
+        $construct['listadm'] = mb_substr($listadm, 0, -2);
+
+        // Statistics
+        $construct['stats_repart_total'] = $stats_repart_total;
+        $construct['stats_repart'] = '';
+        foreach ($stats_repart as $key => $value)
+            $construct['stats_repart'] .= urlencode($key).':'.$value.'/';
+
+        $construct['stats_dev_prog'] = array();
+        foreach ($construct['admins'] as $admin)
+            if (array_key_exists($admin, $stats_dev_prog))
+                $construct['stats_dev_prog'][$admin] = $stats_dev_prog[$admin];
 
         return $construct;
     }

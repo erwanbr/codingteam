@@ -1,14 +1,14 @@
-<h1><?=i18n('Internationalization');?></h1>
-
-<table class="legends" style="margin-bottom: 20px;">
+<table class="legends" style="float: right;">
   <tr>
-    <td style="background-color: #C1FFC1;" class="legends_box">&nbsp;</td>
-    <td style="padding-right: 30px;"><?=i18n('Translated');?></td>
+    <td style="background: #FFDAB9;" class="legends_box"></td>
+    <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Translated');?></span></td>
 
-    <td style="background-color: #FFDAB9;" class="legends_box">&nbsp;</td>
-    <td style="padding-right: 30px;"><?=i18n('Untranslated');?></td>
+    <td style="background: #C1FFC1;" class="legends_box"></td>
+    <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Untranslated');?></span></td>
   </tr>
 </table>
+
+<h1><?=i18n('Internationalization');?></h1>
 
 <table style="width: 100%;">
   <caption><?=i18n('Available translations');?></caption>
