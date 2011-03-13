@@ -161,23 +161,30 @@ class SVG {
                 $d_datas = $doc->getProjectHistory($this->id);
                 ksort($d_datas);
 
-                $firsts = array(key($c_datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+                $_firsts = array(key($c_datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+                $vfirsts = array();
+                foreach ($_firsts as $item)
+                    if (!is_null($item))
+                        array_push($vfirsts, $item);
+                    else
+                        array_push($vfirsts, date('Y-m'));
+
+                $firsts = array_values($vfirsts);
+
                 sort($firsts);
                 $first_date = reset($firsts);
                 $exp = explode('-', $first_date);
                 $c_years = date('Y') - $exp[0];
-                $c_months_s = (((12 - (int)$exp[1]) > 0) ? (12 - (int)$exp[1]) : 1 );
+                $c_months_s = $exp[1];
                 $c_months_e = date('m');
                 $dates = array();
                 for ($i=0; $i<=$c_years; $i++)
                 {
                     $year = $exp[0] + $i;
 
-                    for ($month=0; $month<=12; $month++)
+                    for ($month=1; $month<=12; $month++)
                     {
-                        if ($month == 0 && $i == 0)
-                            $month = $c_months_s;
-                        elseif ($month == 0)
+                        if ($i == 0 && $month < $c_months_s)
                             continue;
 
                         $data = $year.'-'.(($month < 10) ? '0' : '').$month;

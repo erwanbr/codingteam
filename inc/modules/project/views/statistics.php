@@ -220,23 +220,31 @@ class View {
         reset($f_datas);
         reset($i_datas);
         reset($d_datas);
-        $firsts = array(key($datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+
+        $_firsts = array(key($datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+        $vfirsts = array();
+        foreach ($_firsts as $item)
+            if (!is_null($item))
+                array_push($vfirsts, $item);
+            else
+                array_push($vfirsts, date('Y-m'));
+
+        $firsts = array_values($vfirsts);
+
         sort($firsts);
         $first_date = current($firsts);
         $exp = explode('-', $first_date);
         $c_years = date('Y') - $exp[0];
-        $c_months_s = (((12 - (int)$exp[1]) > 0) ? (12 - (int)$exp[1]) : 1 );
+        $c_months_s = $exp[1];
         $c_months_e = date('m');
         $dates = array();
         for ($i=0; $i<=$c_years; $i++)
         {
             $year = $exp[0] + $i;
 
-            for ($month=0; $month<=12; $month++)
+            for ($month=1; $month<=12; $month++)
             {
-                if ($month == 0 && $i == 0)
-                    $month = $c_months_s;
-                elseif ($month == 0)
+                if ($i == 0 && $month < $c_months_s)
                     continue;
 
                 $data = $year.'-'.(($month < 10) ? '0' : '').$month;
@@ -287,11 +295,19 @@ class View {
         $construct['b_pie_i18n'] = urlencode(i18n('translation')).':'.array_sum($i_datas);
         $construct['b_pie_doc'] = urlencode(i18n('documentation')).':'.array_sum($d_datas);
 
-        $data = file_get_contents(CT_BASEDIR.'/public/codestats/reports/'.$this->dbname);
-        $codestats = unserialize($data);
+        $cstatsfile = CT_BASEDIR.'/public/codestats/reports/'.$this->dbname;
+        if (is_file($cstatsfile))
+        {
+            $construct['cstats_exists'] = TRUE;
 
-        $construct['cstats'] = $codestats;
-        $construct['first_lang_name'] = $codestats['languages'][0]['name'];
+            $data = file_get_contents($cstatsfile);
+            $codestats = unserialize($data);
+
+            $construct['cstats'] = $codestats;
+            $construct['first_lang_name'] = $codestats['languages'][0]['name'];
+        }
+        else
+            $construct['cstats_exists'] = FALSE;
 
         require_once(CT_BASEDIR.'/inc/data/language.php');
         $construct['langs'] = $language;

@@ -180,68 +180,72 @@
 </noscript>
 
 <div id="htab2">
-  <table style="width: 100%;margin: 20px;">
-    <tr>
-      <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
-        <img src="svg/project/<?=$_dbname;?>/codestats" height="150" alt="pie" />
-      </td>
-      <td style="vertical-align: top;padding-left: 15px;">
-        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>
-
-        <div style="background-image: url('public/images/icons/emblems/emblem-important.png');" class="button">
-          <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'">'.$langs[$first_lang_name].'</a>'));?>
-        </div>
-
-        <div style="background-image: url('public/images/icons/apps/logviewer.png');" class="button">
-          <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?>
-        </div>
-
-        <div style="background-image: url('public/images/icons/places/file.png');" class="button">
-          <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.$cstats['total']['files'].'</strong>'));?>
-        </div>
-
-        <div style="background-image: url('public/images/icons/stock/text/stock_insert_index_marker.png');" class="button">
-          <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.$cstats['total']['lines'].'</strong>'));?>
-        </div>
-      </td>
-    </tr>
-  </table>
-
-  <table style="width: 100%;">
-    <caption><?=i18n('Lines of code by languages');?></caption>
-
-    <thead>
+  <? if ($cstats_exists): ?>
+    <table style="width: 100%;margin: 20px;">
       <tr>
-        <th><?=i18n('Language');?></th>
-        <th style="width: 10%;"><?=i18n('Files');?></th>
-        <th style="width: 10%;" class="current-th"><?=i18n('Code lines');?></th>
-        <th style="width: 10%;"><?=i18n('Comment lines');?></th>
-        <th style="width: 10%;"><?=i18n('Comment ratio');?></th>
-        <th style="width: 10%;"><?=i18n('Total lines');?></th>
+        <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
+          <img src="svg/project/<?=$_dbname;?>/codestats" height="150" alt="pie" />
+        </td>
+        <td style="vertical-align: top;padding-left: 15px;">
+          <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>
+
+          <div style="background-image: url('public/images/icons/emblems/emblem-important.png');" class="button">
+            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'">'.$langs[$first_lang_name].'</a>'));?>
+          </div>
+
+          <div style="background-image: url('public/images/icons/apps/logviewer.png');" class="button">
+            <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?>
+          </div>
+
+          <div style="background-image: url('public/images/icons/places/file.png');" class="button">
+            <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.$cstats['total']['files'].'</strong>'));?>
+          </div>
+
+          <div style="background-image: url('public/images/icons/stock/text/stock_insert_index_marker.png');" class="button">
+            <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.$cstats['total']['lines'].'</strong>'));?>
+          </div>
+        </td>
       </tr>
-    </thead>
-    <tbody>
-      <? $i == 0; ?>
-      <? foreach ($cstats['languages'] as $lang): ?>
-      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    </table>
+
+    <table style="width: 100%;">
+      <caption><?=i18n('Lines of code by languages');?></caption>
+
+      <thead>
         <tr>
-          <td class="<?=$cl;?>">
-            <ul>
-              <li>
-                <strong class="text_important"><a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a></strong>
-              </li>
-            </ul>
-          </td>
-          <td class="<?=$cl;?> center"><?=$lang['files'];?></td>
-          <td class="<?=$cl;?> center current-td"><?=$lang['lines_code'];?></td>
-          <td class="<?=$cl;?> center"><?=$lang['lines_comment'];?></td>
-          <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
-          <td class="<?=$cl;?> center"><?=($lang['lines_comment'] + $lang['lines_code']);?></td>
+          <th><?=i18n('Language');?></th>
+          <th style="width: 10%;"><?=i18n('Files');?></th>
+          <th style="width: 10%;" class="current-th"><?=i18n('Code lines');?></th>
+          <th style="width: 10%;"><?=i18n('Comment lines');?></th>
+          <th style="width: 10%;"><?=i18n('Comment ratio');?></th>
+          <th style="width: 10%;"><?=i18n('Total lines');?></th>
         </tr>
-      <? $i ++; ?>
-      <? endforeach; ?>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <? $i == 0; ?>
+        <? foreach ($cstats['languages'] as $lang): ?>
+        <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+          <tr>
+            <td class="<?=$cl;?>">
+              <ul>
+                <li>
+                  <strong class="text_important"><a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a></strong>
+                </li>
+              </ul>
+            </td>
+            <td class="<?=$cl;?> center"><?=$lang['files'];?></td>
+            <td class="<?=$cl;?> center current-td"><?=$lang['lines_code'];?></td>
+            <td class="<?=$cl;?> center"><?=$lang['lines_comment'];?></td>
+            <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
+            <td class="<?=$cl;?> center"><?=($lang['lines_comment'] + $lang['lines_code']);?></td>
+          </tr>
+        <? $i ++; ?>
+        <? endforeach; ?>
+      </tbody>
+    </table>
+  <? else: ?>
+    <p><?=i18n('The source code of this project has not been analyzed yet.');?></p>
+  <? endif; ?>
 </div>
 
 <script type="text/javascript">
