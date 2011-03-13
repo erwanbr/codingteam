@@ -34,7 +34,7 @@
     <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr class="<?=$cl;?>">
         <td class="center">
-          <a href="project/<?=$dbname;?>/browse<?=$value;?>/?rev=<?=$log[$i]['rev'];?>"><?=$log[$i]['rev'];?></a>
+          <a href="project/<?=$dbname;?>/browse<?=$value;?>/?rev=<?=$log[$i]['rev'];?>"><?=((strlen($log[$i]['rev']) == 40) ? mb_substr($log[$i]['rev'], 0, 7) : $log[$i]['rev']);?></a>
         </td>
         <td class="center">
           <a href="project/<?=$dbname;?>/browse/diff/<?=($log[$i]['rev'] - 1);?>/<?=$log[$i]['rev'];?><?=$value;?>">

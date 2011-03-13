@@ -56,7 +56,7 @@
       <td>
         <form action="<?=getURLByTags($this->page);?>/" method="get">
           <div>
-            <input type="text" style="width: 5.0em;" name="rev" value="<?=$rev;?>" />
+            <input type="text" style="width: 5.0em;" name="rev" value="<?=((strlen($rev) == 40) ? mb_substr($rev, 0, 7) : $rev);?>" />
             <input type="submit" class="submit" value="<?=i18n('Submit');?>" />
           </div>
         </form>
