@@ -115,29 +115,26 @@ class View {
 
     function showFeed()
     {
-        if (!isset($this->page[4]))
+        $feed_array['title'] = i18n('%(name)s download', array('name' => $this->name));
+        $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/download';
+        $feed_array['description'] = i18n('Latest downloads for %(name)s.', array('name' => $this->name));
+
+        $download_list = $this->project_downloads->getLatestDownloads($this->id);
+
+        $i = 0;
+        foreach ($download_list as $downfile)
         {
-            $feed_array['title'] = i18n('%(name)s download', array('name' => $this->name));
-            $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/download';
-            $feed_array['description'] = i18n('Latest downloads for %(name)s.', array('name' => $this->name));
+            $feed_array['threads'][$i]['title'] = htmlspecialchars($downfile['name']);
+            $feed_array['threads'][$i]['pubDate'] = $downfile['date'];
+            $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
+            $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
+            $feed_array['threads'][$i]['dc:creator'] = $this->name;
+            $feed_array['threads'][$i]['description'] = htmlspecialchars($downfile['text']);
 
-            $download_list = $this->project_downloads->getLatestDownloads($this->id);
-
-            $i = 0;
-            foreach ($download_list as $downfile)
-            {
-                $feed_array['threads'][$i]['title'] = htmlspecialchars($downfile['name']);
-                $feed_array['threads'][$i]['pubDate'] = $downfile['date'];
-                $feed_array['threads'][$i]['guid'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
-                $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/download/'.$downfile['version'];
-                $feed_array['threads'][$i]['dc:creator'] = $this->name;
-                $feed_array['threads'][$i]['description'] = htmlspecialchars($downfile['text']);
-
-                $i ++;
-            }
-
-            return $feed_array;
+            $i ++;
         }
+
+        return $feed_array;
     }
 
     function treatForms()
@@ -169,26 +166,31 @@ class View {
 
         $construct['all_versions_array'] = array();
 
-        if (!empty($this->page[4]) && $this->project_versions->versionExist($this->id, $this->page[4]))
+        // Feed
+        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
+         array('rss' => '<a href="rss/project/'.$this->dbname.'/download">'.
+                        i18n('RSS').'</a>',
+               'atom' => '<a href="atom/project/'.$this->dbname.'/download">'.
+                         i18n('Atom').'</a>'));
+
+        if (count($versions) >= 1)
+            $construct['has_version'] = TRUE;
+        else
+            $construct['has_version'] = FALSE;
+
+        if ($this->project_downloads->countFiles($this->id) >= 1)
         {
-            $construct['_view'] = 'version';
+            $export_versions = array();
 
-            // Downloads: version
-            $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $this->page[4]);
+            $classed = $versions;
+            usort($classed, 'invertedvsort');
 
-            $_ver = $this->project_versions->getVersions($this->id);
-            foreach ($_ver as $data)
-                if ($data['version'] == $this->page[4])
-                    $ver = $data;
-
-
-            $construct['version'] = htmlspecialchars($ver['version']);
-
-            if(count($downloads) == 0)
-                $construct['has_version'] = FALSE;
-            else
+            foreach ($classed as $ver)
             {
-                $construct['has_version'] = TRUE;
+                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
+
+                if (count($downloads) > 0)
+                    array_push($export_versions, $ver['version']);
 
                 foreach ($downloads as $down)
                 {
@@ -224,78 +226,22 @@ class View {
                         array('url'     => $url,
                               'title'   => htmlspecialchars($down['name']),
                               'id'      => $down['id'],
-                              'text'    => htmlspecialchars($down['text']),
+                              'text'    => map_str(htmlspecialchars($down['text']), 40),
                               'date'    => $date,
                               'number'  => $down['downloads'],
                               'size'    => $size));
                 }
             }
-        }
-        else
-        {
-            $construct['_view'] = 'default';
 
-            // Feed
-            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-             array('rss' => '<a href="rss/project/'.$this->dbname.'/download">'.
-                            i18n('RSS').'</a>',
-                   'atom' => '<a href="atom/project/'.$this->dbname.'/download">'.
-                             i18n('Atom').'</a>'));
-
-            if (count($versions) >= 1)
-                $construct['has_version'] = TRUE;
-            else
-                $construct['has_version'] = FALSE;
-
-            if ($this->project_downloads->countFiles($this->id) >= 1)
+            $construct['versions_list'] = '';
+            $i = 1;
+            foreach($export_versions as $key => $value)
             {
-                $classed = $versions;
-                usort($classed, 'invertedvsort');
-                foreach ($classed as $ver)
-                {
-                    $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
-
-                    foreach ($downloads as $down)
-                    {
-                        $v = array('name'  => $ver['version'],
-                                   'color' => $colors[$ver['status']],
-                                   'state' => $available_status[$ver['status']]);
-
-                        if (!isset($construct['all_versions_array'][$ver['version']]))
-                            $construct['all_versions_array'][$ver['version']] = array($v, array(), array('size' => 0, 'number' => 0));
-
-                        $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
-
-                        if (file_exists(CT_BASEDIR.'/'.$file))
-                            $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($down['file']));
-                        else
-                            $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
-
-                        if (file_exists(CT_BASEDIR.'/'.$file))
-                        {
-                            $filesize = filesize(CT_BASEDIR.'/'.$file);
-
-                            $size = format_size($filesize);
-                            $construct['all_versions_array'][$ver['version']][2]['size'] += $filesize;
-                        }
-                        else
-                            $size = '-';
-
-                        $date = i18nDate($down['date'], $this->lang);
-
-                        $construct['all_versions_array'][$ver['version']][2]['number'] += $down['downloads'];
-
-                        array_push($construct['all_versions_array'][$ver['version']][1],
-                            array('url'     => $url,
-                                  'title'   => htmlspecialchars($down['name']),
-                                  'id'      => $down['id'],
-                                  'text'    => htmlspecialchars($down['text']),
-                                  'date'    => $date,
-                                  'number'  => $down['downloads'],
-                                  'size'    => $size));
-                    }
-                }
+                $endstr = (($i == count($export_versions)) ? "'" : "', ");
+                $construct['versions_list'] .= "'".$value.$endstr;
+                $i ++;
             }
+
         }
 
         return $construct;
