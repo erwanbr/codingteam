@@ -115,20 +115,33 @@ class View {
         $commits = getClass('projects.commits', $this->ct_db);
 
         // Contributors
-        $contribs_datas = $commits->getProjectContributors($this->id);
-        ksort($contribs_datas);
+        $contribs_temp = $commits->getProjectContributors($this->id);
+        asort($contribs_temp);
+        $contribs_datas = array_reverse($contribs_temp);
 
         $contribs_sum = 0;
         $contribs_str = '';
 
+        $others_sum = 0;
+
+        $i = 1;
         foreach ($contribs_datas as $key => $value)
         {
-            $contribs_sum += $value;
-            $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
+            if ($i > 2 && count($contribs_datas) > 3)
+            {
+                $others_sum += $value;            
+            }
+            else
+            {
+                $contribs_sum += $value;
+                $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
+            }
+
+            $i ++;
         }
 
-        $construct['o_pie_total'] = $contribs_sum;
-        $construct['o_pie_contribs'] = $contribs_str;
+        $construct['o_pie_total'] = ((count($contribs_datas) > 3) ? $contribs_sum + $others_sum : $contribs_sum);
+        $construct['o_pie_contribs'] = ((count($contribs_datas) > 3) ? $contribs_str.i18n('Others').':'.$others_sum : $contribs_str);
 
         // Activity
         $datas = $commits->getProjectHistory($this->id);

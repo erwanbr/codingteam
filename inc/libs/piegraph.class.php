@@ -42,8 +42,8 @@ class PieGraph
 		}
 		$this->starttime = microtime();
 		$this->display_creation_time = false;
-		asort($data);
-        $this->data 		= array_reverse($data, TRUE);
+		/*asort($data);
+        $this->data 		= array_reverse($data, TRUE);*/$this->data = $data;
 		$this->pie_width 	= $w;
 		$this->pie_height	= $h;
 		$this->pre_colors	= array(

@@ -63,7 +63,7 @@
             <td>
               <a href="users/show/<?=$admin;?>"><span style="font-size: 0.8em;"><?=$admin;?></span></a>
             </td>
-            <td style="width: 105px;">
+            <td style="min-width: 105px;">
               <div>
                 <div class="progressbar progressbar_left" style="background: #C1FFC1;width:<?=$values['bar_closed'];?>px;height: 10px;">&nbsp;</div>
                 <div class="progressbar progressbar_right" style="background: #FFDAB9;width:<?=$values['bar_open'];?>px;height: 10px;">&nbsp;</div>

@@ -246,10 +246,31 @@ class View {
         $construct['listadm'] = mb_substr($listadm, 0, -2);
 
         // Statistics
-        $construct['stats_repart_total'] = $stats_repart_total;
-        $construct['stats_repart'] = '';
+        $contribs_sum = 0;
+        $contribs_str = '';
+        $others_sum = 0;
+
+        asort($stats_repart);
+        $stats_repart = array_reverse($stats_repart);
+
+        $i = 1;
         foreach ($stats_repart as $key => $value)
-            $construct['stats_repart'] .= urlencode($key).':'.$value.'/';
+        {
+            if ($i > 3 && count($stats_repart) > 4)
+            {
+                $others_sum += $value;            
+            }
+            else
+            {
+                $contribs_sum += $value;
+                $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
+            }
+
+            $i ++;
+        }
+
+        $construct['stats_repart_total'] = ((count($stats_repart) > 4) ? $contribs_sum + $others_sum : $contribs_sum);
+        $construct['stats_repart'] = ((count($stats_repart) > 4) ? $contribs_str.i18n('Others').':'.$others_sum : $contribs_str);
 
         $construct['stats_dev_prog'] = array();
         foreach ($construct['admins'] as $admin)

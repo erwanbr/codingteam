@@ -252,18 +252,39 @@ class SVG {
                 $_legends = array();
                 $_counts = array();
 
+                $others_sum = 0;
+                $i = 1;
+
                 foreach ($codestats['languages'] as $lang)
                 {
-                    $count = $lang['lines_code'];
-                    $name = $language[$lang['name']];
+                    if ($i > 4 && count($codestats['languages']) > 5)
+                        $others_sum += $lang['lines_code'];            
+                    else
+                    {
+                        $count = $lang['lines_code'];
+                        $name = $language[$lang['name']];
 
+                        shuffle($colors);
+                        $color = $colors[1];
+                        unset($colors[1]);
+
+                        array_push($_colors, $color);
+                        array_push($_legends, $name);
+                        array_push($_counts, $count);
+                    }
+
+                    $i ++;
+                }
+
+                if ($others_sum > 0)
+                {
                     shuffle($colors);
                     $color = $colors[1];
                     unset($colors[1]);
 
                     array_push($_colors, $color);
-                    array_push($_legends, $name);
-                    array_push($_counts, $count);
+                    array_push($_legends, i18n('Others'));
+                    array_push($_counts, $others_sum);
                 }
 
                 require_once(CT_BASEDIR.'/inc/libs/piegraph.class.php');
