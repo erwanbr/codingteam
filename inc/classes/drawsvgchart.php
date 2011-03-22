@@ -359,7 +359,7 @@ class DrawSVGChart {
                 $use = $this->xml_object->createElement('use');
                 $use->setAttribute('xlink:href', '#rectpoint');
                 $use->setAttribute('style', 'fill:#0000FF');
-                $use->setAttribute('y', ($top - 1));
+                $use->setAttribute('y', ($top - 2));
                 $use->setAttribute('x', -2);
                 $data_g->appendChild($use);
 
@@ -385,7 +385,7 @@ class DrawSVGChart {
                     $rect->setAttribute('height', (233 - $stop));
                     $rect->setAttribute('width', 13);
                     $rect->setAttribute('x', -6);
-                    $rect->setAttribute('y', $stop);
+                    $rect->setAttribute('y', ($stop - 2));
                     $rect->setAttribute('fill', $this->legend[1][0]);
                     $rect->setAttribute('fill-opacity', '0.7');
                     $data_g->appendChild($rect);

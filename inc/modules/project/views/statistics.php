@@ -298,13 +298,18 @@ class View {
         $cstatsfile = CT_BASEDIR.'/public/codestats/reports/'.$this->dbname;
         if (is_file($cstatsfile))
         {
-            $construct['cstats_exists'] = TRUE;
-
             $data = file_get_contents($cstatsfile);
             $codestats = unserialize($data);
 
-            $construct['cstats'] = $codestats;
-            $construct['first_lang_name'] = $codestats['languages'][0]['name'];
+            if (count($codestats['languages']) > 0)
+            {
+                $construct['cstats_exists'] = TRUE;
+
+                $construct['cstats'] = $codestats;
+                $construct['first_lang_name'] = $codestats['languages'][0]['name'];
+            }
+            else
+                $construct['cstats_exists'] = FALSE;
         }
         else
             $construct['cstats_exists'] = FALSE;

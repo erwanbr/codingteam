@@ -64,8 +64,8 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     define('CT_HG_SUBDOMAIN', $xml->hg->subdomain);
     define('CT_HG_LOCATION', $xml->hg->location);
 
-    define('CT_GIT_SUBDOMAIN', $xml->hg->subdomain);
-    define('CT_GIT_LOCATION', $xml->hg->location);
+    define('CT_GIT_SUBDOMAIN', $xml->git->subdomain);
+    define('CT_GIT_LOCATION', $xml->git->location);
 
     // Require data
     $cloc_to_ct_languages = array('ABAP'                    => 'abap',
@@ -187,10 +187,25 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
         foreach ($stats['languages'] as &$lang)
         {
-            $p_files = $lang['files'] / $stats['total']['files'] * 100;
-            $p_lines = ($lang['lines_code'] + $lang['lines_comment']) / $stats['total']['lines'] * 100;
-            $p_lines_code = $lang['lines_code'] / $stats['total']['lines_code'] * 100;
-            $p_lines_comment = $lang['lines_comment'] / $stats['total']['lines_comment'] * 100;
+            if ($stats['total']['files'] > 0)
+                $p_files = $lang['files'] / $stats['total']['files'] * 100;
+            else
+                $p_files = 0;
+
+            if ($stats['total']['lines'] > 0)
+                $p_lines = ($lang['lines_code'] + $lang['lines_comment']) / $stats['total']['lines'] * 100;
+            else
+                $p_lines = 0;
+
+            if ($stats['total']['lines_code'] > 0)
+                $p_lines_code = $lang['lines_code'] / $stats['total']['lines_code'] * 100;
+            else
+                $p_lines_code = 0;
+
+            if ($stats['total']['lines_comment'] > 0)
+                $p_lines_comment = $lang['lines_comment'] / $stats['total']['lines_comment'] * 100;
+            else
+                $p_lines_comment = 0;
 
             $lang['percentage']['files'] = round($p_files, 2);
             $lang['percentage']['lines'] = round($p_lines, 2);
