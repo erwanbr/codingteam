@@ -61,8 +61,7 @@ class News {
     function getGlobalLastNews($l=4)
     {
         return $this->ct_db->select('projects_news', FALSE,
-                                    'id, projectid, link, title, authorid, '.
-                                    'datetime', 'ORDER BY id DESC LIMIT '.$l);
+                                    '*', 'ORDER BY id DESC LIMIT '.$l);
     }
 
 

@@ -46,6 +46,20 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
+        $config = getClass('config', $this->ct_db);
+        $pagestyle = $config->get('global', 'homepage-style');
+
+        if ($pagestyle == 'enterprise')
+        {
+            $construct['_homepagestyle_'] = 'enterprise';
+            $news_limit = 10;
+        }
+        else
+        {
+            $construct['_homepagestyle_'] = 'community';
+            $news_limit = 4;
+        }
+
         $this->project = getClass('projects.projects', $this->ct_db);
 
         // Welcome message
@@ -138,7 +152,7 @@ class View {
         // Latest news
         $a = 0;
         $news = getClass('project.news', $this->ct_db);
-        $list = $news->getGlobalLastNews(8);
+        $list = $news->getGlobalLastNews($news_limit * 2);
         $_news = array();
         for ($i=0; $i<count($list); $i++)
         {
@@ -155,7 +169,7 @@ class View {
                 continue;
             }
 
-            if ($a >= 4)
+            if ($a >= $news_limit)
             {
                 $this->project->unload();
                 break;
@@ -170,6 +184,9 @@ class View {
 
             $_new['title'] = htmlspecialchars($list[$i]['title']);
             $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
+            $_new['news_full'] = htmlspecialchars($list[$i]['title']);
+
+            $_new['text'] = map_str(htmlspecialchars($list[$i]['text']), 500);
 
             $_new['infos'] = i18n('Written by %(author)s on %(date)s',
                              array('author' => '<a href="users/show/'.

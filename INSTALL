@@ -233,6 +233,7 @@ minimal configuration for CodingTeam:
   ('global', 'force-login', 'false', 'true or false if you want to make your forge public.'),
   ('global', 'briefcase-max', '20', 'The maximum size (in Mo) allowed for each user\'s briefcase.'),
   ('global', 'authorize-anonymous-posts', 'true', 'Authorize content posted by anonymous.'),
+  ('global', 'homepage-style', 'community', 'The homepage style, either "community" or "enterprise".'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
