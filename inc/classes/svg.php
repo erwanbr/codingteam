@@ -105,7 +105,8 @@ class SVG {
             {
                 $commits = getClass('projects.commits', $this->database);
                 $datas = $commits->getProjectContributors($this->id);
-                ksort($datas);
+                asort($datas);
+                $datas = array_reverse($datas, TRUE);
 
                 $legend = array('#5276A9', 'commits');
                 $link = CT_BASEURL.'users/show/{data}';
