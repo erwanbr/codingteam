@@ -52,7 +52,7 @@ class View {
         if ($pagestyle == 'enterprise')
         {
             $construct['_homepagestyle_'] = 'enterprise';
-            $news_limit = 10;
+            $news_limit = 6;
         }
         else
         {
@@ -186,7 +186,11 @@ class View {
             $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
             $_new['news_full'] = htmlspecialchars($list[$i]['title']);
 
-            $_new['text'] = map_str(htmlspecialchars($list[$i]['text']), 500);
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');    
+            $textview = new Textview();
+
+            $txt = $textview->prepare($list[$i]['text'], $list[$i]['allow_nl2br']);
+            $_new['text'] = $txt;
 
             $_new['infos'] = i18n('Written by %(author)s on %(date)s',
                              array('author' => '<a href="users/show/'.

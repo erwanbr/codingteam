@@ -10,17 +10,19 @@
 
   <h2><?=i18n('Projects news');?></h2>
 
-  <ul>
-    <?php foreach($news as $new): ?>
-      <li style="margin-bottom: 20px;">
-        <h3><a href="<?=$new['link'];?>" title="<?=$new['title'];?>">
-          <?=$new['news_full'];?></a></h3>
-        <p><?=$new['text'];?></p>
-        <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-          <?=$new['infos'];?> - <?=$new['project'];?></span>
-      </li>
-    <?php endforeach; ?>
-  </ul>
+  <?php foreach($news as $new): ?>
+    <div class="project-news-sum">
+      <h2><a href="<?=$new['link'];?>" title="<?=$new['title'];?>"><?=$new['news_full'];?></a></h2>
+
+      <div class="content">
+        <?=$new['text'];?>
+
+        <p class="infos">
+          <?=$new['infos'];?> - <?=$new['project'];?>
+        </p>
+      </div>
+    </div>
+  <?php endforeach; ?>
 
 <? else: ?>
 
