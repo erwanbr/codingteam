@@ -323,8 +323,8 @@ class DrawSVGChart {
             {
                 $text = $this->xml_object->createElement('text');            
 
-                $link = $this->xml_object->createElement('a', mb_substr(htmlspecialchars($onlykeys_datas[$element]), 0, 7));
-                $link->setAttribute('xlink:href', str_replace('{data}', htmlspecialchars($onlykeys_datas[$element]), $this->link));
+                $link = $this->xml_object->createElement('a', mb_substr($onlykeys_datas[$element], 0, 7));
+                $link->setAttribute('xlink:href', str_replace('{data}', $onlykeys_datas[$element], $this->link));
                 $link->setAttribute('target', '_main');
                 $text->appendChild($link);
             }
