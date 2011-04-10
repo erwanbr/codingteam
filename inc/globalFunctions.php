@@ -382,6 +382,10 @@ function convertDate($date, $in, $out)
             $_val = explode(' ', $date);
             $_date = explode('-', $_val[0]);
             $_time = explode(':', $_val[1]);
+
+            if (!isset($_time[2]))
+                $_time[2] = '00';
+
             return mktime($_time[0], $_time[1], $_time[2],
                           $_date[1], $_date[2], $_date[0]);
         }
