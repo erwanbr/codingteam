@@ -1176,9 +1176,9 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang,
         $website = htmlspecialchars($user->getUrl());
 
         $omnipresence_url = $config->get('jabber', 'omnipresence-url');
-            
+
         $file = 'public/upload/avatars/'.$nickname;
-        
+
         if ($avatar == '!jabber!')
             $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
                        '&amp;default='.CT_BASEURL.$baseavatar;
@@ -1218,7 +1218,7 @@ function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang,
             }
             else
             {
-                if (!empty($jabberid))
+                if (!empty($jabberid) && $details)
                     $return .= '<br /><span class="text_normal" '.
                                'style="font-style: italic;"><script '.
                                'type="text/javascript" src="'.
