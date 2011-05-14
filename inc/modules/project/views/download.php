@@ -241,8 +241,9 @@ class View {
                 $construct['versions_list'] .= "'".$value.$endstr;
                 $i ++;
             }
-
         }
+        else
+            $construct['versions_list'] = '';
 
         return $construct;
     }
