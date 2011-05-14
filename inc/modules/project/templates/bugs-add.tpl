@@ -24,7 +24,7 @@
     <strong><?=i18n('Report type:');?></strong><br />
     <select style="width:205px;margin-bottom: 10px;" name="type">
       <? foreach ($type as $key => $value): ?>
-        <option value="<?=$key;?>"><?=$value;?></option>
+        <option value="<?=$key;?>" <?=(($sel_type == $key) ? 'selected="selected"' : '');?>><?=$value;?></option>
       <? endforeach; ?>
     </select><br />
 

@@ -1082,7 +1082,16 @@ class View {
 
             $construct['versions'] = $versions;
             $construct['available_status'] = $available_status;
-            $construct['sel_version'] = FALSE;
+
+            if (isset($this->form_version))
+                $construct['sel_version'] = $this->form_version;
+            else
+                $construct['sel_version'] = FALSE;
+
+            if (isset($this->form_type))
+                $construct['sel_type'] = $this->form_type;
+            else
+                $construct['sel_type'] = FALSE;
 
             if (isset($this->page[5]))
             {
