@@ -1,18 +1,16 @@
+<h1><?=$_name;?></h1>
+
 <table style="width: 100%;">
   <tr>
     <td style="width: 60%;vertical-align: top;">
 
       <table>
         <tr>
-          <td style="width: 80px;vertical-align: top;">
-            <img src="<?=$logourl;?>" alt="<?=$_dbname;?>" style="width: 80px;height: 80px;margin-left: 10px;margin-right: 10px;padding-right: 20px;" />
+          <td style="width: 50px;vertical-align: top;">
+            <img src="<?=$logourl;?>" alt="<?=$_dbname;?>" style="width: 50px;height: 50px;margin-left: 10px;margin-right: 10px;padding-right: 20px;" />
           </td>
           <td style="vertical-align: top;">
-            <h1><?=$_name;?></h1>
-
-            <div style="padding-left: 10px;">
-              <?=$_text;?>
-            </div>
+            <?=$_text;?>
           </td>
         </tr>
       </table>

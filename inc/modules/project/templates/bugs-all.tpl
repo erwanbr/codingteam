@@ -25,7 +25,7 @@
         </select>
       </form>
     </span>
-    <span onclick="javascript:hideorshow();" style="display: block;">
+    <span onclick="javascript:hideorshow();" style="display: block;cursor: pointer;">
       <?=i18n('Filter these bugs');?>
     </span>
   </h4>
