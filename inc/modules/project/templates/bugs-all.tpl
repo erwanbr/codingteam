@@ -5,23 +5,23 @@
     <span style="font-size: 0.80em;float: right;line-height: 2em;padding-right: 10px;">
       <form>
         <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById('jscboxurl').value" style="padding:0;margin:0;">
-          <option value="" selected="selected" disabled="disabled"><?=i18n('Apply a pre-selected filter');?></option>
+          <option value="" <?=((!$filter_used) ? 'selected="selected"' : '');?> disabled="disabled"><?=i18n('Apply a pre-selected filter');?></option>
           <option disabled="disabled" class="center">–</option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=id:desc"><?=i18n('Most recents reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1"><?=i18n('All opened reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1"><?=i18n('Opened feature requests only');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1"><?=i18n('Opened bugs only');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1"><?=i18n('Opened reports assigned to me');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1"><?=i18n('Opened reports assigned to me (by status)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1"><?=i18n('Opened and unassigned reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1"><?=i18n('Opened and unassigned reports (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1"><?=i18n('Opened important (blocker, critical or major) reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1"><?=i18n('Opened important (blocker, critical or major) reports (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version="><?=i18n('Opened reports without version');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened reports without milestone');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened feature requests without milestone');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone="><?=i18n('Opened feature requests without milestone (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=status:asc&nbbugs=30&closed=1"><?=i18n('Closed reports (by status)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=id:desc" <?=(($filter_used == 'a') ? 'selected="selected"' : '');?>><?=i18n('Most recents reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'b') ? 'selected="selected"' : '');?>><?=i18n('All opened reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'c') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests only');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'd') ? 'selected="selected"' : '');?>><?=i18n('Opened bugs only');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1" <?=(($filter_used == 'e') ? 'selected="selected"' : '');?>><?=i18n('Opened reports assigned to me');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1" <?=(($filter_used == 'f') ? 'selected="selected"' : '');?>><?=i18n('Opened reports assigned to me (by status)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1" <?=(($filter_used == 'g') ? 'selected="selected"' : '');?>><?=i18n('Opened and unassigned reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1" <?=(($filter_used == 'h') ? 'selected="selected"' : '');?>><?=i18n('Opened and unassigned reports (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1" <?=(($filter_used == 'i') ? 'selected="selected"' : '');?>><?=i18n('Opened important (blocker, critical or major) reports');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1" <?=(($filter_used == 'j') ? 'selected="selected"' : '');?>><?=i18n('Opened important (blocker, critical or major) reports (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version=" <?=(($filter_used == 'k') ? 'selected="selected"' : '');?>><?=i18n('Opened reports without version');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'l') ? 'selected="selected"' : '');?>><?=i18n('Opened reports without milestone');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'm') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests without milestone');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'n') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests without milestone (by version)');?></option>
+          <option value="project/<?=$_dbname;?>/bugs/?order=status:asc&nbbugs=30&closed=1" <?=(($filter_used == 'o') ? 'selected="selected"' : '');?>><?=i18n('Closed reports (by status)');?></option>
         </select>
       </form>
     </span>

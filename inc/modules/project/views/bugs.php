@@ -1373,6 +1373,35 @@ class View {
                 $adms[$item['userid']] = $nick;
             }
             $construct['adminslist'] = $adms;
+
+            // Filters
+            $filters = array('a' => '?order=id:desc',
+                             'b' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1',
+                             'c' => '?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1',
+                             'd' => '?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1',
+                             'e' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1',
+                             'f' => '?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1',
+                             'g' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1',
+                             'h' => '?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1',
+                             'i' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1',
+                             'j' => '?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1',
+                             'k' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version=',
+                             'l' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
+                             'm' => '?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
+                             'n' => '?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
+                             'o' => '?order=status:asc&nbbugs=30&closed=1');
+
+            $url = '?';
+            foreach ($_GET as $key => $value)
+                $url .= $key.'='.$value.'&';
+
+            $url_final = mb_substr($url, 0, -1);
+
+            $key = array_search($url_final, $filters);
+            if ($key)
+                $construct['filter_used'] = $key;
+            else
+                $construct['filter_used'] = FALSE;
         }
         else
             $this->error->displayError(i18n('Wrong request.'), 0);
