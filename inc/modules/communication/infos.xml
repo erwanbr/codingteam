@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <module active="TRUE">
-  <name name="Jabber"/>
+  <name name="Communication"/>
   <description>
-    A module for showing all Jabber rooms of all projects.
+    A module designed to gather communication tools.
   </description>
 
   <dependencies/>

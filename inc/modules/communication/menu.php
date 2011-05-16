@@ -14,7 +14,7 @@
 //   You should have received a copy of the GNU Affero General Public License
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-class JabberMenu {
+class CommunicationMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
     
@@ -32,9 +32,9 @@ class JabberMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'jabber',
-                                   'link' => 'jabber/default/nbuser:desc',
-                                   'title' => i18n('Jabber'),
+        $this->notepadmenu = array('module' => 'communication',
+                                   'link' => 'communication',
+                                   'title' => i18n('Communication'),
                                    'position' => 3,
                                    'force_login' => FALSE);
 
