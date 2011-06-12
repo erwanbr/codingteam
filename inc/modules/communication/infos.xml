@@ -9,7 +9,6 @@
 
   <views>
     <view name="default" active="TRUE" expire="900"/>
-    <view name="fortunes" active="FALSE"/>
   </views>
 
   <behavior module-position="1" view-position="2"/>
