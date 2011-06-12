@@ -34,6 +34,26 @@ class Forum {
 
 
     /**
+     * Get topics
+     *
+     * Get the list of topics posted in all projects forum.
+     * @param $sql (optional)
+     *   SQL rules to append.
+     * @return
+     *   An array.
+     */
+    function getAllTopics($sql='')
+    {
+        $req = $this->ct_db->select('projects_forum, projects_forum_answers, projects',
+        'WHERE (projects_forum.last_answer_id=projects_forum_answers.id AND projects.id=projects_forum.projectid AND projects.is_private=0) ORDER BY IFNULL(last_answer_datetime, '.
+        'UNIX_TIMESTAMP(projects_forum.datetime)) DESC '.$sql,
+        'projects_forum.*, UNIX_TIMESTAMP(projects_forum_answers.datetime) as last_answer_datetime, projects.dbname, projects.is_private, projects.name, projects.logo');
+
+        return $req;
+    }
+
+
+    /**
      * Get project history
      *
      * Return a complete history for a project.
