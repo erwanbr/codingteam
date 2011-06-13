@@ -43,11 +43,9 @@ class Hgbrowser extends CodeBrowser {
     /**
      * Launch a command
      *
-     * Launch any commands to use svn console client.
+     * Launch any commands to use mercurial console client.
      * @param $cmd
      *   The command line.
-     * @param $simplexml (optional)
-     *   TRUE if you want to get a SimpleXML output.
      * @return
      *   A SimpleXML or the raw output of the command.
      */
