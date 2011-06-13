@@ -92,13 +92,23 @@ class Jabber {
                 $desc = '';
                 $nb = 0;
 
-                // This could change with the Jabber server you are using.
-                // It works fine with ejabberd2.
                 if (isset($packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name']))
                     $desc = $packet_info['iq']['#']['query']['0']['#']['identity']['0']['@']['name'];
 
-                if (isset($packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#']))
-                    $nb = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']['1']['#']['value']['0']['#'];
+                // Search in data form if there's a field containing the occupants number
+		if (isset($packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field']))
+		{
+                    $data_form_fields = $packet_info['iq']['#']['query']['0']['#']['x']['0']['#']['field'];
+
+                    foreach ($data_form_fields as $field)
+                    {
+                        if (isset($field['@']['var']) and $field['@']['var'] == 'muc#roominfo_occupants' and isset($field['#']['value']['0']['#']))
+                        {
+                            $nb = $field['#']['value']['0']['#'];
+                            break;
+                        }
+                    }
+                }
 
                 $this->ct_db->update('projects_jabber',
                                      array('desc' => $desc, 'nbuser' => $nb),

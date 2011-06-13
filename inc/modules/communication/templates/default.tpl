@@ -75,7 +75,7 @@
 </noscript>
 
 <div id="htab1">
-  <table style="width: 100%;margin-top: 15px;">
+  <table style="width: 100%;">
     <thead>
       <tr>
         <th><?=i18n('Room');?></th>
