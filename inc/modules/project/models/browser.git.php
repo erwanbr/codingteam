@@ -136,7 +136,7 @@ class Gitbrowser extends CodeBrowser {
                 }
             }
         }
-
+print_r($content);
         $this->manifest = $content;
         return $content;
      }
@@ -286,25 +286,58 @@ $kind = 'file';
 
     $manifest = self::getManifest();
     $exp = explode('/', mb_substr($path, 1));
+    $latest = end($exp);
 
+echo count($exp);
     if ($path == '')
     {
 
     }
     elseif (count($exp) <= 1)
     {
-        $kind = 'file';
-
         foreach ($manifest['/'] as $key => $value)
             if ($key == mb_substr($path, 1) && is_array($value))
                 $kind = 'dir';
     }
     else
     {
+        $t = $manifest['/'];
+        print_r($exp);
+        foreach ($exp as $pname)
+            if (isset($t[$pname]))
+                $t = $t[$pname];
+
+        $lastname = array_values($t);
+echo '['.$lastname[0].'-'.$latest.']';
+
+        if (is_array($t))
+            $kind = 'dir';
+        if ($lastname[0] == $latest)
+            $kind = 'file';
+//        print_r($lastname);
+        
+echo $kind;
 
 
+/*
+            if ($pname == $latest)
+                if (isset($t[$pname]))
+                {
+                    $kind = 'dir';
+                    $t = $t[$pname];
+                }
 
+        if (is_array($t))
+            $kind = 'dir';
+*/
 
+//            if (is_array($t))
+//                $kind = 'dir';
+/*
+            $t = $t[$pname];
+
+        if (is_array($t))
+            $kind = 'dir';*/
     }
 
 
@@ -431,6 +464,9 @@ $kind = 'file';
         foreach ($files_sort as $item)
             $return[$item] = $content[$item];
  
+
+print_r($return); 
+
         return $return;
 /*
 
@@ -594,7 +630,20 @@ print_r($content);exit();
      */
     public function getFile($path, $rev=FALSE)
     {
+        $exp = explode('/', mb_substr($path, 1));
+        $latest = end($exp);
+
+        $t = $this->manifest['/'];
+        print_r($exp);
+        foreach ($exp as $pname)
+            if ($pname != $latest)
+                $t = $t[$pname];
+
+        $key = array_keys($t);
+        $path = $key[0];
+
         $cmd = 'GIT_DIR='.$this->git.' git show '.$path;
+        echo $cmd;
         $output = self::cmdlaunch($cmd);
 
         return $output;
