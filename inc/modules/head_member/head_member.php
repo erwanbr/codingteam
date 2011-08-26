@@ -28,6 +28,11 @@ class head_member {
 
     function treatForms()
     {
+        if (isset($_SERVER['HTTP_REFERER']))
+            $server_referer = $_SERVER['HTTP_REFERER'];
+        else
+            $server_referer = 'index';
+
         // SQL authentification method (default)
         if (CT_AUTHENTIFICATION_METHOD == 'sql')
         {
@@ -53,7 +58,7 @@ class head_member {
                           $_POST['auto']);
 
                     $this->ct_session->login($nick, $pass, $auto,
-                                             $_SERVER['HTTP_REFERER']);
+                                             $server_referer);
                 }
             }
         }
@@ -78,8 +83,7 @@ class head_member {
                     unset($_POST['login_jabberid'],
                           $_POST['auto']);
 
-                    $this->ct_session->login($jid, $auto,
-                                             $_SERVER['HTTP_REFERER']);
+                    $this->ct_session->login($jid, $auto, $server_referer);
                 }
             }
         }
