@@ -401,7 +401,7 @@ class View {
                     require(CT_BASEDIR.'/inc/libs/geshi.php');
                     $geshi = new GeSHi();
                     $lang = $geshi->get_language_name_from_extension($ext);
-                    $link = array(getURLByTags($this->page), '');
+                    $link = array(getURLByTags($this->page).(($this->rev) ? '/?rev='.$this->rev : ''), '');
                     $code = HTMLSourceView($content, $lang, FALSE, $link);
 
                     $construct['code'] = $code;
