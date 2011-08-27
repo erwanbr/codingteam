@@ -47,7 +47,7 @@ class Scmadmin {
   AuthType Basic
   AuthName '[CodingTeam] ".$this->project."'
   AuthUserFile ".CT_BASEDIR."/public/git/_authz/".$this->project.".passwd
-  <LimitExcept GET HEAD PROPFIND OPTIONS REPORT>
+  <LimitExcept POST GET HEAD PROPFIND OPTIONS REPORT>
     Require valid-user
   </LimitExcept>
 </Location>");

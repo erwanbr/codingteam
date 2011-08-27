@@ -51,6 +51,8 @@ class View {
         $this->userid = $this->project->getUserid();
         $this->features = $this->project->getFeatures();
 
+        $this->scm = $this->project->getSCM();
+
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
@@ -92,11 +94,15 @@ class View {
 
             if (isset($this->page[5]) && is_numeric($this->page[5]))
                 $this->prev_rev = (int)$this->page[5];
+            elseif (isset($this->page[5]) && !is_numeric($this->page[5]) && $this->scm == 'git')
+                $this->prev_rev = htmlspecialchars($this->page[5]);
             else
                 exit('Error.');
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $this->next_rev = (int)$this->page[6];
+            elseif (isset($this->page[6]) && !is_numeric($this->page[6]) && $this->scm == 'git')
+                $this->next_rev = htmlspecialchars($this->page[6]);
             else
                 exit('Error.');
 

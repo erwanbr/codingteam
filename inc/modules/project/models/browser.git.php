@@ -22,7 +22,6 @@
 
 // Require the CodeBrowser abstract class.
 require(CT_BASEDIR.'/inc/modules/project/models/browser.php');
-//require(CT_BASEDIR.'/inc/libs/EasyGit.php');
 
 
 class Gitbrowser extends CodeBrowser {
@@ -34,7 +33,6 @@ class Gitbrowser extends CodeBrowser {
         $this->error = $arg[1];
         $this->manifest = NULL;
 
-//        $this->git = new EasyGit(CT_BASEDIR.'/public/git/'.$repository);
         $this->git = CT_BASEDIR.'/public/git/'.$repository;
 
         if (!file_exists($this->git))
@@ -72,11 +70,6 @@ class Gitbrowser extends CodeBrowser {
      */
     private function getTreeInfo($path, $rev=FALSE)
     {
-
-
-
-
-
 
     }
 
@@ -142,14 +135,6 @@ print_r($content);
      }
 
 
-
-
-
-
-
-
-
-
     /**
      * Get infos
      *
@@ -196,45 +181,6 @@ print_r($content);
                               'd' => $datetime));
 
         return $log_object;
-
-/*self::listDirectory($path, $rev);exit();
-        if ($path == '/')
-        {
-            $root = $this->git->getRootObject();
-            $parentDir = $root->getTreeHash();
-            $info = array('type'     => 'dir',
-                          'revision' => $root->getHash(),
-                          'more'     => array(
-                            'a' => $root->getAuthor(),
-                            'm' => $root->getComment(),
-                            'd' => date('Y-m-d H:i:s', $root->getTimestamp())
-                          ));
-
-            return $info;
-        }
-        else
-        {
-            $dirs = explode('/', $path);
-            $item = array_pop($dirs);
-            $dirs = implode('/', $dirs);
-            $parentDir = $this->git->getDirectoryHash($dirs, $rev);
-           
-            $dir = $this->git->getTree($parentDir);
-
-            if ($dir)
-            {
-                $entry = $dir->getEntry($item);
-
-                $info = array('type'     => $entry['type'],
-                              'revision' => $rev,
-                              'more'     => array('a' => '---',
-                                                  'm' => '---',
-                                                  'd' => '---'));
-                return $info;
-            }     
-        }
-
-        return FALSE;*/
     }
 
 
@@ -251,7 +197,10 @@ print_r($content);
      */
     public function getLog($path, $rev=FALSE)
     {
+        $path = mb_substr($path, 1);
+
         $cmd = 'GIT_DIR='.$this->git.' git log -- '.$path;
+        echo $cmd;
         $output = self::cmdlaunch($cmd);
 
         $lines = explode("\n", $output);
@@ -272,8 +221,8 @@ print_r($content);
                             'author'   => $author,
                             'msg'      => $log,
                             'date'     => $datetime);
-
-        return $log_object;
+print_r($log_object);
+        return array($log_object);
     }
 
 
@@ -318,63 +267,9 @@ echo '['.$lastname[0].'-'.$latest.']';
         
 echo $kind;
 
-
-/*
-            if ($pname == $latest)
-                if (isset($t[$pname]))
-                {
-                    $kind = 'dir';
-                    $t = $t[$pname];
-                }
-
-        if (is_array($t))
-            $kind = 'dir';
-*/
-
-//            if (is_array($t))
-//                $kind = 'dir';
-/*
-            $t = $t[$pname];
-
-        if (is_array($t))
-            $kind = 'dir';*/
     }
 
-
-
-
     return $kind;
-/*
-        $exp = explode('/', $path);
-        array_shift($exp);
-        $base =& $manifest['/'];
- 
-        if ($path != '/')
-            for ($i=0; $i<count($exp); $i++)
-            {
-                $item = $exp[$i];
- 
-                if ($i == 0)
-                    $base =& $manifest['/'][$item];
-                else
-                    $base =& $base[$item];
-            }
- 
-        foreach ($base as $key => $value)
-        {
-            if (!is_array($value))
-            {
-                $kind = 'file';
-                $item = $value;
-            }
-            else
-            {
-                $kind = 'dir';
-                $item = $key;
-            }
-*/
-
-
 }
 
 
@@ -468,134 +363,6 @@ echo $kind;
 print_r($return); 
 
         return $return;
-/*
-
-exit();
-
-
-
-
-
-
-$t = self::getManifest($rev);
-
-print_r($t);
-
-
-foreach ($t['/'] as $key => $value)
-{
-    if (!is_array($value))
-    {
-echo $key.' → '.$value."\n"."\n";
-
-print_r(self::getLog($value));
-
-echo 'attempt to get logs…'."\n";
-        $cmd = 'GIT_DIR='.$this->git.' git log -n 1 -- '.$value;
-        $output = self::cmdlaunch($cmd);
-echo $cmd."\n";
-echo $output."\n"."\n";
-
-echo 'attempt to get content…'."\n";
-        $cmd = 'GIT_DIR='.$this->git.' git show '.$key;
-        $output = self::cmdlaunch($cmd);
-echo $cmd."\n";
-echo $output."\n"."\n";
-
-
-    }
-
-}*/
-
-/*
-exit();
-
-$path = '/prout/sdfs';
-
-
-        if (!$rev)
-            $rev = 'HEAD';
-
-        if ($path != '/')
-        {
-            $dirs = explode('/', $path);
-            array_shift($dirs); 
-            $c = $rev;
-print_r($dirs);
-            foreach($dirs as $dir)
-            {
-                $list = self::getDirectories($rev);
-                print_r($list);
-                if (!array_key_exists($dir, $list))
-                    return FALSE;
-
-                $c = $key;
-            }
-
-        }
-
-echo $path;
-print_r($dirs);
-
-exit();
-        $cmd = 'GIT_DIR='.$this->git.' git ls-tree -l '.$rev;
-        $output = self::cmdlaunch($cmd);
-
-        $content = array();
-        $lines = explode("\n", $output);
-        foreach ($lines as $line)
-        {
-            if (empty($line))
-                continue;
-
-            $data = preg_split('/ |\t/', $line, 5, PREG_SPLIT_NO_EMPTY);
-
-            $type = (($data[1] == 'tree') ? 'dir' : 'file');
-            $size = (($data[1] == 'tree') ? '-' : $data[3]);
-            $content[$data[4]] = array('type'     => $type,
-                                       'name'     => $data['4'],
-                                       'size'     => $size,
-                                       'revision' => $rev,
-                                       'author'   => '---',
-                                       'date'     => '---');
-        }
-print_r($content);exit();
-        return $content;
-*/
-
-/*
-        $dir = $this->git->getDirectoryHash($path, $rev);
-        $content = array();
-
-        if ($dir)
-        {
-            $object = $this->git->getTree($dir);
-            $files = $object->getFiles();
-            $dirs  = $object->getDirectories();
-
-            foreach($dirs as $dir)
-            {
-                $content[$dir['name']] = array('type'     => 'dir',
-                                               'name'     => $dir['name'],
-                                               'size'     => 0,
-                                               'revision' => $rev,
-                                               'author'   => '---',
-                                               'date'     => '---');
-            }
-            foreach($files as $file)
-            {
-                $content[$file['name']] = array('type'     => 'file',
-                                                'name'     => $file['name'],
-                                                'size'     => $file['size'],
-                                                'revision' => $rev,
-                                                'author'   => '---',
-                                                'date'     => '---');
-            }
-
-        }
-
-        return $content;
-*/
     }
 
 
@@ -665,7 +432,21 @@ print_r($content);exit();
      */
     public function getDifferencesSummary($path, $prev_rev, $next_rev)
     {
-        return FALSE; // Not yet implemented…
+        $cmd = 'GIT_DIR='.$this->git.' git diff --summary '.$prev_rev.' '.$next_rev;
+        $output = self::cmdlaunch($cmd, FALSE);
+
+        $lines = explode("\n", $output);
+        $modified = array();
+
+        foreach ($lines as $line)
+        {
+            $data = explode(' ', $line);
+            array_shift($data);
+            if (count($data) > 0)
+                array_push($modified, '/'.$data[3]);
+        }
+
+        return $modified;
     }
 
 
@@ -684,7 +465,40 @@ print_r($content);exit();
      */
     public function getDifferences($path, $prev_rev, $next_rev)
     {
-        return FALSE; // Not yet implemented…
+        $output = self::getRawDiff($path, $prev_rev, $next_rev);
+
+// unfinished, so mega-buggy
+var_dump($output);
+print_r($output);
+
+
+        $return = array();
+        $diff = explode("\n", $output);
+        $part = 0;
+
+        foreach($diff as $line)
+        {
+            switch (mb_substr($line, 0, 3))
+            {
+                case '@@ ':
+                    $part ++;
+                    list($return[$part]['start-'],
+                         $return[$part]['nb-'],
+                         $return[$part]['start+'],
+                         $return[$part]['nb+'],
+                        ) = sscanf($line, "@@ -%d,%d +%d,%d @@");
+
+                        if (!is_int($return[$part]['start+']))
+                            $return[$part]['start+'] = 1;
+                    break;
+
+                default:
+                    $return[$part]['code'][] = $line;
+            }
+        }
+
+        array_shift($return);
+        return $return;
     }
 
 
@@ -703,7 +517,11 @@ print_r($content);exit();
      */
     public function getRawDiff($path, $prev_rev, $next_rev)
     {
-        return FALSE; // Not yet implemented…
+        $cmd = 'GIT_DIR='.$this->git.' git diff -p '.$prev_rev.' '.$next_rev;
+
+        $output = self::cmdlaunch($cmd, FALSE);
+        return $output;
+
     }
 }
 ?>
