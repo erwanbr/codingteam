@@ -57,23 +57,6 @@ class Gitbrowser extends CodeBrowser {
     }
 
 
-    /**
-     * Get tree info
-     *
-     * Get the tree object related to a path for a revision.
-     * @param $path
-     *   The path.
-     * @param $rev (optional)
-     *   The revision.
-     * @return
-     *   The Git object.
-     */
-    private function getTreeInfo($path, $rev=FALSE)
-    {
-
-    }
-
-
     /*
      * Get manifest
      *
@@ -110,7 +93,7 @@ class Gitbrowser extends CodeBrowser {
                 for ($i=0; $i<count($nexp); $i++)
                 {
                     $nitem = $nexp[$i];
- 
+
                     if ($i == 0)
                     {
                         $content['/'][$nitem] = array();
@@ -129,7 +112,7 @@ class Gitbrowser extends CodeBrowser {
                 }
             }
         }
-print_r($content);
+
         $this->manifest = $content;
         return $content;
      }
@@ -200,7 +183,6 @@ print_r($content);
         $path = mb_substr($path, 1);
 
         $cmd = 'GIT_DIR='.$this->git.' git log -- '.$path;
-        echo $cmd;
         $output = self::cmdlaunch($cmd);
 
         $lines = explode("\n", $output);
@@ -221,56 +203,9 @@ print_r($content);
                             'author'   => $author,
                             'msg'      => $log,
                             'date'     => $datetime);
-print_r($log_object);
+
         return array($log_object);
     }
-
-
-private function getObjectType($path)
-{
-echo $path;
-$kind = 'file';
-///
-
-
-    $manifest = self::getManifest();
-    $exp = explode('/', mb_substr($path, 1));
-    $latest = end($exp);
-
-echo count($exp);
-    if ($path == '')
-    {
-
-    }
-    elseif (count($exp) <= 1)
-    {
-        foreach ($manifest['/'] as $key => $value)
-            if ($key == mb_substr($path, 1) && is_array($value))
-                $kind = 'dir';
-    }
-    else
-    {
-        $t = $manifest['/'];
-        print_r($exp);
-        foreach ($exp as $pname)
-            if (isset($t[$pname]))
-                $t = $t[$pname];
-
-        $lastname = array_values($t);
-echo '['.$lastname[0].'-'.$latest.']';
-
-        if (is_array($t))
-            $kind = 'dir';
-        if ($lastname[0] == $latest)
-            $kind = 'file';
-//        print_r($lastname);
-        
-echo $kind;
-
-    }
-
-    return $kind;
-}
 
 
     /**
@@ -343,7 +278,7 @@ echo $kind;
             $content[$name] = array('type'     => $kind,
                                     'name'     => $name,
                                     'size'     => 0,
-                                    'revision' => $revision,
+                                    'revision' => mb_substr($revision, 0, 10),
                                     'author'   => $infos['more']['a'],
                                     'date'     => $date);
         }
@@ -358,9 +293,6 @@ echo $kind;
  
         foreach ($files_sort as $item)
             $return[$item] = $content[$item];
- 
-
-print_r($return); 
 
         return $return;
     }
@@ -401,16 +333,24 @@ print_r($return);
         $latest = end($exp);
 
         $t = $this->manifest['/'];
-        print_r($exp);
-        foreach ($exp as $pname)
-            if ($pname != $latest)
-                $t = $t[$pname];
 
-        $key = array_keys($t);
-        $path = $key[0];
+        if (count($exp) == 1)
+        {
+            foreach ($t as $key => $value)
+                if ($value == $exp[0])
+                    $path = $key;
+        }
+        else
+        {
+            foreach ($exp as $pname)
+                if ($pname != $latest)
+                    $t = $t[$pname];
+
+            $key = array_keys($t);
+            $path = $key[0];
+        }
 
         $cmd = 'GIT_DIR='.$this->git.' git show '.$path;
-        echo $cmd;
         $output = self::cmdlaunch($cmd);
 
         return $output;
@@ -522,6 +462,44 @@ print_r($output);
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
 
+    }
+
+
+    private function getObjectType($path)
+    {
+        $kind = 'file';
+
+        $manifest = self::getManifest();
+        $exp = explode('/', mb_substr($path, 1));
+        $latest = end($exp);
+
+        if ($path == '')
+        {
+
+        }
+        elseif (count($exp) <= 1)
+        {
+            foreach ($manifest['/'] as $key => $value)
+                if ($key == mb_substr($path, 1) && is_array($value))
+                    $kind = 'dir';
+        }
+        else
+        {
+            $t = $manifest['/'];
+
+            foreach ($exp as $pname)
+                if (isset($t[$pname]))
+                    $t = $t[$pname];
+
+            $lastname = array_values($t);
+
+            if (is_array($t))
+                $kind = 'dir';
+            if ($lastname[0] == $latest)
+                $kind = 'file';
+        }
+
+        return $kind;
     }
 }
 ?>
