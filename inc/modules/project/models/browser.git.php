@@ -181,30 +181,51 @@ class Gitbrowser extends CodeBrowser {
     public function getLog($path, $rev=FALSE)
     {
         $path = mb_substr($path, 1);
+        $path = ((empty($path)) ? '' : '-- '.$path);
 
-        $cmd = 'GIT_DIR='.$this->git.' git log -- '.$path;
+        $cmd = 'GIT_DIR='.$this->git.' git log --format="%n%h %at %aN <%aE>%n%B" '.$path;
         $output = self::cmdlaunch($cmd);
 
-        $lines = explode("\n", $output);
+        $blocks = explode("\n\n", $output);
+        $log_object = array();
 
-        $commit = str_replace('commit ', '', $lines[0]);
-        $author = str_replace('Author: ', '', $lines[1]);
-        $datetime = convertDate(str_replace('Date:   ', '', $lines[2]), 'git', 'datetime');
-
-        array_pop($lines);
-        for($i=0; $i<4; $i++)
+        foreach ($blocks as $item)
+        {
+            $lines = explode("\n", $item);
             array_shift($lines);
 
-        $log = '';
-        foreach ($lines as $line)
-            $log .= mb_substr($line, 4)."\n";
+            if (count($lines) == 0)
+                break;
 
-        $log_object = array('revision' => $commit,
-                            'author'   => $author,
-                            'msg'      => $log,
-                            'date'     => $datetime);
+            $commit = mb_substr($lines[0], 0, 7);
 
-        return array($log_object);
+            $str = str_split(mb_substr($lines[0], 8));
+            $datetime = '';
+            $pos = 8;
+
+            foreach ($str as $char)
+                if (is_numeric($char))
+                {
+                    $datetime .= $char;
+                    $pos ++;
+                }
+            $datetime = date("Y-m-d H:i:s", $datetime);
+
+            $author = mb_substr($lines[0], ($pos + 1));
+
+            array_shift($lines);
+
+            $log = '';
+            foreach ($lines as $line)
+                $log .= $line."\n";
+
+            array_push($log_object, array('revision' => $commit,
+                                          'author'   => $author,
+                                          'msg'      => mb_substr($log, 0, -1),
+                                          'date'     => $datetime));
+        }
+
+        return $log_object;
     }
 
 
