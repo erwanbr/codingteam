@@ -8,8 +8,6 @@ listed in the README file.
 
 You have to set up a VirtualHost for CodingTeam like this example:
 
-  NameVirtualHost *:80
-
   <VirtualHost *:80>
     ServerName example.org
 
@@ -177,13 +175,13 @@ Here a little explanations of the possibles values:
   db->username:            The name of the user
   db->password:            The password of the user
 
-  svn->subdomain:          Subdomain for SVNs (second VirtualHost example)
+  svn->subdomain:          Subdomain for SVN (second VirtualHost example)
   svn->location:           Text between subdomain and project name (default: /)
 
-  hg->subdomain:           Subdomain for HGs (third VirtualHost example)
+  hg->subdomain:           Subdomain for HG (third VirtualHost example)
   hg->location:            Text between subdomain and project name (default: /)
 
-  git->subdomain:          Subdomain for HGs (third VirtualHost example)
+  git->subdomain:          Subdomain for Git (fourth VirtualHost example)
   git->location:           Text between subdomain and project name (default: /)
 
   auth->method:            The method used by users to login
