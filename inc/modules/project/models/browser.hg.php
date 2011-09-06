@@ -358,6 +358,8 @@ class Hgbrowser extends CodeBrowser {
         $path = str_replace(' ', '\ ', $path);
         $path = mb_substr($path, 1);
 
+        $prev_rev = ($prev_rev == -1) ? '000000' : $prev_rev;
+
         $cmd = 'hg diff --cwd '.$this->hg.' -r '.$prev_rev.':'.$next_rev.
                                                                ' '.$path;
 
