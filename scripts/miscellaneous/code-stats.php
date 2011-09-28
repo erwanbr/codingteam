@@ -47,7 +47,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $xml = new DomDocument();
     $xml->load($basedir.'/inc/codingteam.cfg');
     if (!$xml->schemaValidate($basedir.'/inc/codingteam-conf.xsd'))
-        exit('POST-COMMIT HOOK FAILED');
+        exit('CODE-STATS JOB FAILED');
 
     // Import configuration
     $xml = simplexml_load_file($basedir.'/inc/codingteam.cfg');
@@ -66,6 +66,11 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
     define('CT_GIT_SUBDOMAIN', $xml->git->subdomain);
     define('CT_GIT_LOCATION', $xml->git->location);
+
+    // Global statistics
+    $global_statistics = array('ignored'   => 0,
+                               'failures'  => 0,
+                               'successes' => 0);
 
     // Require data
     $cloc_to_ct_languages = array('ABAP'                    => 'abap',
@@ -151,13 +156,26 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                                         'lines_comment' => 0,
                                         'comment_ratio' => 0));
 
+        $tempfile = $basedir.'/public/codestats/temp/'.$dbname;
+        if (!is_dir($tempfile))
+        {
+            $global_statistics['ignored'] += 1;
+            continue;
+        }
+
         ob_start();
-        passthru('cloc --quiet --xml '.$basedir.'/public/codestats/temp/'.$dbname);
+        passthru('cloc --quiet --xml '.$tempfile.' 2>/dev/null');
         $return = ob_get_clean();
 
         $cleaning = explode("\n", $return);
         array_shift($cleaning);
         $clean_return = implode("\n", $cleaning);
+
+        if (empty($clean_return))
+        {
+            $global_statistics['failures'] += 1;
+            continue;
+        }
 
         $xml = simplexml_load_string($clean_return);
         $stats['languages'] = array();
@@ -222,6 +240,13 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $prj_class->unload();
         deleteCacheVersion('/project/'.$dbname.'/statistics', TRUE);
         exec('rm -rf '.$basedir.'/public/codestats/temp/'.$dbname);
+        $global_statistics['successes'] += 1;
     }
+
+    echo "\n\n";
+    echo 'Ok, job ended.'."\n";
+    echo 'ignored: '.$global_statistics['ignored']."\n";
+    echo 'failures: '.$global_statistics['failures']."\n";
+    echo 'successes: '.$global_statistics['successes']."\n";
 }
 ?>
