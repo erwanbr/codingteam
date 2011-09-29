@@ -72,9 +72,6 @@ Using these libraries:
  Description: Diff implemented in pure php, written from scratch, modified by
               pastebin, and by us for decent code rendering.
 
- * EasyGit
- License: GNU General Public License, version 3 or higher
-
  * GeSHi 1.0.8.3
  Website: http://qbnz.com/highlighter
  License: GNU General Public License, version 2 or higher

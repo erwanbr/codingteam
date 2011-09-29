@@ -147,11 +147,6 @@ Just recursively set the owner www-data:root on these directory.
     → public/git/_apache
     → public/git/_authz
 
-If you want, you can create a folder for the logs of all Jabber rooms. This
-folder must be readable by Apache, but not writable.
-
-  public/muclogs
-
  *****************************
    3. CodingTeam configuration
  *****************************
@@ -312,18 +307,9 @@ You need to reload the configuration of the HTTPD server each time you add a
 DVCS/VCS repository. That's why scripts/miscellaneous/ contains the
 apache-reload.sh Shell script.
 
-There are two methods to use this script, with cron and incron. The second way,
-by using incron, is *highly* recommended.
-
-You can add a similar rule to your crontab:
-
-  0 0 * * * /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
-
-But this has a security issue. While the server hasn't be reloaded, the new
-configuration file created with the new repository isn't read and thus
-everyone have write access on them.
-
-The solution is to use incron (packaged in a lot of GNU/Linux distributions).
+While the server hasn't be reloaded, the new configuration file created with
+the new repository isn't read and thus everyone have write access on them. The
+solution is to use incron (packaged in a lot of GNU/Linux distributions).
 <http://inotify.aiken.cz/?section=incron&page=about&lang=en>
 
 Here are the rules that you can write in your incrontab:
@@ -332,9 +318,19 @@ Here are the rules that you can write in your incrontab:
   /path/to/codingteam/public/hg/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
   /path/to/codingteam/public/git/_apache IN_CLOSE_WRITE /path/to/codingteam/scripts/miscellaneous/apache-reload.sh
 
+3) Generating statistics on the source code.
+
+CodingTeam can generate statistics on the source code of the projects. In order
+to get this feature working, you have to set up another cron rule, that will
+get executed each weeks.
+
+  0 0 * * 0 /path/to/codingteam/scripts/miscellaneous/code-stats.php
+
  *****************************
    6. Drink a beer!
  *****************************
 
 Ok, you finished!
-Once you did everything that comes before, CodingTeam should work fine.
+Once you did everything that came before, CodingTeam should work fine.
+
+(and please, choose a good one)

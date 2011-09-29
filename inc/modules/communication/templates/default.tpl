@@ -81,7 +81,7 @@
         <th><?=i18n('Room');?></th>
         <th style="width: 166px;" class="center"><?=i18n('Project');?></th>
         <th style="width: 10%;" class="current-th"><?=i18n('Occupants');?></th>
-        <th style="width: 1%;" colspan="2">&nbsp;</th>
+        <th style="width: 1%;">&nbsp;</th>
       </tr>
     </thead>
     <tbody>
@@ -108,12 +108,6 @@
           <?=$rooms[$i]['nbuser'];?></td>
         <td class="center <?=$cl;?>"><a href="<?=$rooms[$i]['jid_link'];?>">
           <img src="public/images/icons/stock/image/stock_draw-callouts.png" alt="Start chat" /></a></td>
-        <? if ($rooms[$i]['logs']): ?>
-        <td class="center <?=$cl;?>"><a href="<?=$rooms[$i]['logs'];?>">
-          <img src="public/images/icons/apps/logviewer.png" alt="Log viewer" /></a></td>
-        <? else: ?>
-          <td class="center <?=$cl;?>">&nbsp;</td>
-        <? endif; ?>
       </tr>
     <? endfor; ?>
     </tbody>

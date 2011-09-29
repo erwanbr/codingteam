@@ -174,7 +174,7 @@ class View {
                 $logourl = 'project/'.$projectdbname.'/upload/'.$logo;
             else
                 $logourl = $logo;
- 
+
             $rooms_list[$i] = array('jid_link'  => 'xmpp:'.htmlspecialchars($room['jid']).'@'.$mucserver.'?join',
                                     'jid'       => htmlspecialchars($room['jid']),
                                     'desc'      => htmlspecialchars($room['desc']),
@@ -183,13 +183,7 @@ class View {
                                     'logourl'   => $logourl,
                                     'name'      => htmlspecialchars($prj->getName()),
                                     'dbname'    => $projectdbname);
- 
-            $bd = 'public/muclogs';
-            if (is_dir(CT_BASEDIR.'/'.$bd.'/'.$room['jid'].'@'.$mucserver))
-                $rooms_list[$i]['logs'] = $bd.'/'.$room['jid'].'@'.$mucserver;
-            else
-                $rooms_list[$i]['logs'] = FALSE;
- 
+
             $prj->unload();
  
             $i ++;
