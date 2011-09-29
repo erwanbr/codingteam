@@ -127,19 +127,10 @@ class View {
                 $construct['rooms'] = array();
 
                 foreach ($this->project_jabber->getRooms($this->id) as $room)
-                {
-                    if (is_dir(CT_BASEDIR.'/public/muclogs/'.$room['jid'].'@'.$mucserver))
-                        $is_log = TRUE;
-                    else
-                        $is_log = FALSE;
-
                     array_push($construct['rooms'],
                      array('jid'    => htmlspecialchars($room['jid']),
                            'desc'   => htmlspecialchars($room['desc']),
-                           'nbuser' => $room['nbuser'],
-                           'is_log' => $is_log));
-                }
-
+                           'nbuser' => $room['nbuser']));
             }
             else
                 $construct['rooms'] = FALSE;
