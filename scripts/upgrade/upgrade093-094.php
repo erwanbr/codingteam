@@ -60,7 +60,7 @@ foreach ($config as $key)
 // Update table schemas
 $rules = array(
   'ALTER TABLE `projects` CHANGE `scm` `scm` enum(\'git\',\'mercurial\',\'subversion\') collate utf8_bin NOT NULL',
-  'ALTER TABLE `projects_i18n` CHANGE `translations` `translations` text collate utf8_bin NOT NULL',
+  'ALTER TABLE `projects` CHANGE `translations` `translations` text collate utf8_bin NOT NULL',
   'ALTER TABLE `projects_commits` CHANGE `prev_rev` `prev_rev` text collate utf8_bin NOT NULL',
   'ALTER TABLE `projects_commits` CHANGE `new_rev` `new_rev` text collate utf8_bin NOT NULL',
 
