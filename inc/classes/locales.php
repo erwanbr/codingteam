@@ -16,7 +16,7 @@
 
 /**
  * @file
- * This file contains the Locale class
+ * This file contains the Locales class
  *
  * Confront ISO 639-1 languages code to the system /usr/share/i18n/SUPPORTED in
  * order to get a reliable list of countries speaking that language. Also, get
@@ -26,9 +26,9 @@
 
 
 /**
- * Locale class
+ * Locales class
  */
-class Locale {
+class Locales {
 
 
     function __construct()

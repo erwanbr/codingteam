@@ -20,7 +20,6 @@
  */
 
 
-
 /**
  * DrawSVGChart class
  */

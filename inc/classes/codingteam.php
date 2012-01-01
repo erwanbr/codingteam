@@ -134,7 +134,7 @@ class CodingTeam
         $shutdown_i18n = FALSE;
 
         // Get the locale for this language
-        $locale = getClass('locale');
+        $locale = getClass('locales');
         $countries = $locale->getCountries($lang);
 
         foreach ($countries as $country)
@@ -225,7 +225,7 @@ class CodingTeam
                 $lang = 'en';
 
         // Again, get the locale for this language
-        $locale = getClass('locale');
+        $locale = getClass('locales');
         $countries = $locale->getCountries($lang);
 
         foreach ($countries as $country)
