@@ -24,6 +24,7 @@
  */
 
 // PHP options
+ini_set('session.gc_probability', 0);
 ini_set('session.use_trans_sid', FALSE);
 ini_set('short_open_tag', TRUE);
 ini_set('docref_root', 'http://www.php.net/');
