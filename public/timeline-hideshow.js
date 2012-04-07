@@ -1,4 +1,4 @@
-function onload()
+window.onload = function onload()
 {
     document.getElementById('formconf').style.display='none';
 }

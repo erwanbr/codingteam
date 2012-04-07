@@ -72,6 +72,7 @@ function onload()
         document.getElementById('down' + version).style.display='none';
     }
 }
+window.onload = onload();
 
 function hideorshow(version)
 {

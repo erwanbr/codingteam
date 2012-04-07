@@ -263,6 +263,7 @@ function onload()
         document.getElementById('year' + year).style.display='none';
     }
 }
+window.onload = onload();
 
 function hideorshow(year)
 {
