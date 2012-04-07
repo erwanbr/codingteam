@@ -123,8 +123,8 @@ class View {
                                   'news'          => TRUE,
                                   'doc'           => TRUE,
                                   'code'          => TRUE,
-                                  'forum'         => FALSE,
-                                  'forum-answers' => FALSE,
+                                  'forum'         => TRUE,
+                                  'forum-answers' => TRUE,
                                   'i18n'          => TRUE);
             $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc', 'code', 'i18n');
         }
