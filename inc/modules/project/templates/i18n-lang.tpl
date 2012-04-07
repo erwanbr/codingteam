@@ -54,11 +54,11 @@
 
     <? if ($is_logged): ?>
       <p>
-        <label><input type="radio" name="whattodo-<?=$string['id'];?>" value="submit" />&nbsp;<span class="head"><?=i18n('Quick submit:');?></span></label>
+        <label onclick="document.getElementById('prop-<?=$string['id'];?>').focus();"><input type="checkbox" id="check-<?=$string['id'];?>" name="whattodo-<?=$string['id'];?>" value="submit" />&nbsp;<span class="head"><?=i18n('Quick submit:');?></span></label>
       </p>
 
       <div style="padding: 5px;">
-        <input type="text" name="prop-<?=$string['id'];?>" value="" /><br />
+        <input type="text" id="prop-<?=$string['id'];?>" name="prop-<?=$string['id'];?>" value="" onclick="document.getElementById('check-<?=$string['id'];?>').checked=true;" /><br />
       </div>
     <? endif; ?>
 

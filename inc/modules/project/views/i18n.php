@@ -152,6 +152,9 @@ class View {
                             $string = $this->ct_db->cleanentry($prop, TRUE);
                             $type = 'translation';
 
+                            if (empty($string))
+                                continue;
+
                             $this->project_i18n->pushProposal($this->id,
                               $stringid, array('string' => $string,
                                                'type'   => $type,
