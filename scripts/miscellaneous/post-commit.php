@@ -158,6 +158,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         // Advanced hook
         $lines = explode("\n", $log);
         foreach ($lines as $line)
+        {
             if (mb_eregi('.*fixe[d|s] #([0-9]+).*', $line, $ret))
                 if (isset($ret[1]))
                 {
@@ -218,6 +219,64 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                         $bug_class->setStatus('resolved');
                     }
                 }
+
+            if (mb_eregi('.*reference[d|s]? #([0-9]+).*', $line, $ret))
+                if (isset($ret[1]))
+                {
+                    $bugid = $ret[1];
+
+                    // Get the bug
+                    $bug_class = getClass('project.bugs', $ct_db);
+                    $bug_obj = $bug_class->load($bugid);
+                    if ($bug_obj && $bug_class->getProjectid() == $prj_id)
+                    {
+                        // Add a comment to the bug
+                        $title = 'Commit reference: r'.$rev;
+                        $text = 'This bug was referenced by the commit '.
+                        '<a href="'.$url.'">r'.$rev.'</a>.';
+                        $date = date('Y-m-d H:i:s');
+
+                        $lastid = $bug_class->addAnswer(array(
+                                               'bugid'             => $bugid,
+                                               'name'              => $title,
+                                               'text'              => $text,
+                                               'allow_nl2br'       => TRUE,
+                                               'unregistered_nick' => '',
+                                               'registered_id'     => $user_id,
+                                               'author_ip'         => '',
+                                               'datetime'          => $date));
+
+                        // Add the answer to the log
+                        $values = array();
+                        array_push($values, array('bugid' => $bugid));
+                        array_push($values, array('projectid' => $prj_id));
+                        array_push($values, array('unregistered_nick' => ''));
+                        array_push($values, array('registered_id' => $user_id));
+                        array_push($values, array('author_ip' => ''));
+                        array_push($values, array('datetime' => $date));
+
+                        array_push($values, array('milestone' => '!nochange!'));
+                        array_push($values, array('version' => '!nochange!'));
+                        array_push($values, array('priority' => '!nochange!'));
+                        array_push($values, array('type' => '!nochange!'));
+                        array_push($values, array('status' => '!nochange!'));
+                        array_push($values, array('assignedid' => 0));
+                        array_push($values, array('attachement' => 0));
+
+                        array_push($values, array('answer' => $lastid));
+
+                        foreach ($values as $key)
+                            foreach ($key as $key => $value)
+                                $logentry[$key] = $value;
+
+                        $bug_class->addLog($logentry);
+
+                        $bu = '/project/'.$dbname;
+                        deleteCacheVersion($bu.'/bugs/show/'.$bugid);
+                        deleteCacheVersion($bu.'/timeline', TRUE);
+                    }
+                }
+        }
     }
 
     $cmt_class = getClass('projects.commits', $ct_db);
