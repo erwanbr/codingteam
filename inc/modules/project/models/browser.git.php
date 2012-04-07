@@ -139,7 +139,8 @@ class Gitbrowser extends CodeBrowser {
                             'm' => '-',
                             'd' => '-'));
 
-        $cmd = 'GIT_DIR='.$this->git.' git log -n 1 -- '.mb_substr($path, 1);
+        $cmd = 'GIT_DIR='.$this->git.' git log -n 1 -- '.escapeshellarg(mb_substr($path, 1));
+
         $output = self::cmdlaunch($cmd);
 
         $lines = explode("\n", $output);
@@ -181,7 +182,7 @@ class Gitbrowser extends CodeBrowser {
     public function getLog($path, $rev=FALSE)
     {
         $path = mb_substr($path, 1);
-        $path = ((empty($path)) ? '' : '-- '.$path);
+        $path = ((empty($path)) ? '' : '-- '.escapeshellarg($path));
 
         $cmd = 'GIT_DIR='.$this->git.' git log --format="%n%h %at %aN <%aE>%n%B" '.$path;
         $output = self::cmdlaunch($cmd);
@@ -242,14 +243,12 @@ class Gitbrowser extends CodeBrowser {
      */
     public function listDirectory($path, $rev=FALSE)
     {
-        $path = str_replace(' ', '\ ', $path);
- 
         $folders_sort = array();
         $files_sort = array();
         $content = array();
- 
+
         $manifest = self::getManifest($rev);
- 
+
         $exp = explode('/', $path);
         array_shift($exp);
         $base =& $manifest['/'];
@@ -264,7 +263,7 @@ class Gitbrowser extends CodeBrowser {
                 else
                     $base =& $base[$item];
             }
- 
+
         foreach ($base as $key => $value)
         {
             if (!is_array($value))

@@ -87,7 +87,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function getInfos($path, $rev=FALSE)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         if ($rev)
             $xml = self::cmdlaunch('svn info --xml -r '.$rev.' '.$p.'@'.$rev);
@@ -138,7 +138,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function getLog($path, $rev=FALSE)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         if ($rev)
             $xml = self::cmdlaunch('svn log --xml -r '.$rev.' '.$p.'@'.$rev);
@@ -178,7 +178,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function listDirectory($path, $rev=FALSE)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         if ($rev)
             $xml = self::cmdlaunch('svn ls --xml -r '.$rev.' '.$p.'@'.$rev);
@@ -240,7 +240,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function isBinary($path, $rev=FALSE)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         if ($rev)
             $cmd = 'svn pg svn:mime-type -r '.$rev.' '.$p.'@'.$rev;
@@ -269,7 +269,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function getFile($path, $rev=FALSE)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         if ($rev)
             $cmd = 'svn cat -r '.$rev.' '.$p.'@'.$rev;
@@ -295,7 +295,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function getDifferencesSummary($path, $prev_rev, $next_rev)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         $cmd = 'svn diff -r '.$prev_rev.':'.$next_rev.' '.$p.'@'.$prev_rev.
                ' --summarize --xml';
@@ -367,7 +367,7 @@ class Svnbrowser extends CodeBrowser {
      */
     public function getRawDiff($path, $prev_rev, $next_rev)
     {
-        $p = $this->svn.$path;
+        $p = escapeshellarg($this->svn.$path);
 
         $cmd = 'svn diff -r '.$prev_rev.':'.$next_rev.' '.$p.'@'.$prev_rev;
 

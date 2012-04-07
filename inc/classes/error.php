@@ -242,11 +242,12 @@ class ErrorHandler
     <td style="vertical-align:top;width: 67%;">
       <h4>'.i18n('Code').'</h4>
       <strong>'.$error[2].'</strong>
-      <div class="errdebug">'.$code.'</div>
+      <div class="errdebug" style="margin-top: -5px;">'.$code.'</div>
     </td>
     <td style="vertical-align:top;">
       <h4>'.i18n('Memory dump').'</h4>
-      <textarea cols="40" rows="12" readonly="readonly" style="width: 98%;">'.
+      <strong>PHP '.PHP_VERSION.' ('.PHP_OS.')</strong>
+      <textarea cols="40" rows="10" readonly="readonly" style="width: 98%;height: 159px;">'.
       $datas.'</textarea>
     </td>
   </tr>
@@ -255,7 +256,7 @@ class ErrorHandler
 <p style="clear: both;">&nbsp;</p>
 
 <div style="background-image: url(\''.$dbimg.'\');background-repeat: '.
-  'no-repeat;padding-left: 20px;height: 18px;">
+  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;">
   '.i18n('You can see a memory dump and the source code because '.
          '<strong>show_debug</strong> is activated in the configuration.').'
 </div>';

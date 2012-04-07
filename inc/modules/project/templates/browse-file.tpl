@@ -72,7 +72,7 @@
 <? if (!$is_binary): ?>
   <?=$code;?>
 <? elseif ($is_binary && !isset($message)): ?>
-  <img src="<?=$img;?>" alt="<?=$value;?>" />
+  <img src="<?=$img;?>" alt="<?=$value;?>" style="max-width: 100%;" />
 <? else: ?>
   <?=$message;?>
 <? endif; ?>
