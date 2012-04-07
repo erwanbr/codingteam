@@ -156,11 +156,11 @@ class View {
 
         while ($file = readdir($handle))
         {
-            if (!in_array($file, array('.', '..', '.svn', 'svn', 'hg',
+            if (!in_array($file, array('.', '..', '.svn', 'svn', 'hg', 'git',
                                        'images', 'muclogs',
                                        'textview-func.js', 'textview-buttons.js',
                                        'fortunes-vote.js', 'timeline-hideshow.js',
-                                       'projectadmins.js')))
+                                       'projectadmins.js', 'notepad.js')))
             {
                 if (is_dir(CT_BASEDIR.'/public'.$request.$file))
                 {
