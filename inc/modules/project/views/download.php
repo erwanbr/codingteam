@@ -214,9 +214,14 @@ class View {
 
                         $size = format_size($filesize);
                         $construct['all_versions_array'][$ver['version']][2]['size'] += $filesize;
+
+                        $hash = md5_file(CT_BASEDIR.'/'.$file);
                     }
                     else
+                    {
                         $size = '-';
+                        $hash = '-';
+                    }
 
                     $date = i18nDate($down['date'], $this->lang);
 
@@ -229,6 +234,7 @@ class View {
                               'text'    => map_str(htmlspecialchars($down['text']), 40),
                               'date'    => $date,
                               'number'  => $down['downloads'],
+                              'hash'    => $hash,
                               'size'    => $size));
                 }
             }

@@ -8,26 +8,27 @@
     <caption><?=i18n('Available files');?></caption>
     <thead>
       <tr>
-        <th colspan="3">Filename</th>
-        <th style="width: 14%;"><?=i18n('Size');?></th>
-        <th style="width: 14%;"><?=i18n('Downloads');?></th>
-        <th style="width: 17%;"><?=i18n('Date added');?></th>
+        <th colspan="3" style="width: 30%;">Filename</th>
+        <th style="width: 17%;"><?=i18n('Hash');?></th>
+        <th style="width: 5%;"><?=i18n('Size');?></th>
+        <th style="width: 10%;"><?=i18n('Downloads');?></th>
+        <th style="width: 12%;"><?=i18n('Date added');?></th>
       </tr>
     </thead>
     <? foreach ($all_versions_array as $version => $downloads): ?>
       <tbody>
         <tr class="background_normal">
-          <td class="border_bottom_dotted" style="width: 25%;">
+          <td class="border_bottom_dotted" style="width: 11%;" colspan="2">
             <ul>
               <li>
                 <a href="project/<?=$_dbname;?>/download#null" onclick="javascript:hideorshow('<?=$version;?>');" style="display: block;width: 100%;" class="pheader"><strong><?=$version;?></strong></a>
               </li>
             </ul>
           </td>
-          <td class="border_bottom_dotted">&nbsp;</td>
           <td class="border_bottom_dotted center" style="background-color: #<?=$downloads[0]['color'];?>;width: 10%;">
             <?=$downloads[0]['state'];?>
           </td>
+          <td class="border_bottom_dotted">&nbsp;</td>
           <td class="border_bottom_dotted">&nbsp;</td>
           <td class="border_bottom_dotted center"><strong><?=$downloads[2]['number'];?></strong></td>
           <td class="border_bottom_dotted">&nbsp;</td>
@@ -46,9 +47,10 @@
                 <?=$v['text'];?>
               </span>
             </td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$v['size'];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$v['number'];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$v['date'];?></td>
+            <td class="<?=$cl;?> center"><span style="font-size: x-small;"><?=$v['hash'];?></span></td>
+            <td class="<?=$cl;?> center"><?=$v['size'];?></td>
+            <td class="<?=$cl;?> center"><?=$v['number'];?></td>
+            <td class="<?=$cl;?> center"><?=$v['date'];?></td>
           </tr>
           <? $i ++; ?>
         <? endforeach; ?>
