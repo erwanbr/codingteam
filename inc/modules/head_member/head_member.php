@@ -206,7 +206,7 @@ class head_member {
                 <li><a href="users/show/'.$nickname.'"><span>'.i18n('User profile').'</span></a></li>
                 <li><a href="users/messages"><span>'.i18n('Messages').'</span></a></li>
                 <li><a href="users/briefcase" class="double"><span>'.i18n('Briefcase').'</span></a></li>
-                <li><a href="users/register/'.$nickname.'""><span>'.i18n('Edit profile').'</span></a></li>
+                <li><a href="users/register/'.$nickname.'"><span>'.i18n('Edit profile').'</span></a></li>
                 <li><a href="projects/add"><span>'.i18n('Add a project').'</span></a></li>
                 <li><a href="team/create" class="double"><span>'.i18n('Create a team').'</span></a></li>
                 <li class="sep">'.i18n('Projects').'</li>';

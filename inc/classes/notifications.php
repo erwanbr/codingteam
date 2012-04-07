@@ -60,7 +60,7 @@ class Notifications {
         if (in_array($type, array('xmpp', 'mail')))
         {
             // Get the locale for this language
-            $locale = getClass('locale');
+            $locale = getClass('locales');
             $countries = $locale->getCountries($user->getLang());
 
             foreach ($countries as $country)

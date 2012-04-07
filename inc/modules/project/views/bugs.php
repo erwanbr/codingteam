@@ -843,29 +843,29 @@ class View {
 
                 $editlist = '';
                 if ($log_item['type'] != '!nochange!')
-                    $editlist .= '<br />'.i18n('Type changed to %(type)s',
-                        array('type' => '<strong>'.$this->type[$log_item['type']].'</strong>'));
+                    $editlist .= '<li>'.i18n('Type changed to %(type)s',
+                        array('type' => '<strong>'.$this->type[$log_item['type']].'</strong>')).'</li>';
 
                 if ($log_item['priority'] != '!nochange!')
-                    $editlist .= '<br />'.i18n('Priority changed to %(priority)s',
-                        array('priority' => '<strong>'.$this->priority[$log_item['priority']].'</strong>'));
+                    $editlist .= '<li>'.i18n('Priority changed to %(priority)s',
+                        array('priority' => '<strong>'.$this->priority[$log_item['priority']].'</strong>')).'</li>';
 
                 if ($log_item['status'] != '!nochange!')
-                    $editlist .= '<br />'.i18n('Status changed to %(status)s',
-                        array('status' => '<strong>'.$this->status[$log_item['status']].'</strong>'));
+                    $editlist .= '<li>'.i18n('Status changed to %(status)s',
+                        array('status' => '<strong>'.$this->status[$log_item['status']].'</strong>')).'</li>';
 
                 if ($log_item['version'] != '!nochange!' && $log_item['version'] != '')
                 {
                     $ver = ((!empty($log_item['version']) && $log_item['version'] != 'No Version') ? $log_item['version'] : 'n/a');
-                    $editlist .= '<br />'.i18n('Version changed to %(version)s',
-                        array('version' => '<strong>'.$ver.'</strong>'));
+                    $editlist .= '<li>'.i18n('Version changed to %(version)s',
+                        array('version' => '<strong>'.$ver.'</strong>')).'</li>';
                 }
 
                 if ($log_item['milestone'] != '!nochange!' && $log_item['milestone'] != '')
                 {
                     $mil = $mil = ((!empty($log_item['milestone']) && $log_item['milestone'] != 'No Milestone') ? $log_item['milestone'] : 'n/a');
-                    $editlist .= '<br />'.i18n('Milestone changed to %(milestone)s',
-                        array('milestone' => '<strong>'.$mil.'</strong>'));
+                    $editlist .= '<li>'.i18n('Milestone changed to %(milestone)s',
+                        array('milestone' => '<strong>'.$mil.'</strong>')).'</li>';
                 }
 
                 if ($log_item['assignedid'] != 0)
@@ -873,7 +873,7 @@ class View {
                     $user = getUser($log_item['assignedid'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
 
-                    $editlist .= '<br />'.i18n('Assign to %(nick)s', array('nick' => '<strong>'.$nick.'</strong>'));
+                    $editlist .= '<li>'.i18n('Assign to %(nick)s', array('nick' => '<strong>'.$nick.'</strong>')).'</li>';
                 }
 
                 if ($log_item['attachement'] != 0)
@@ -885,20 +885,41 @@ class View {
                     else
                         $type = i18n('paste');
 
-                    $editlist .= '<br />'.i18n('Attached a %(type)s', array('type' => $type));
+                    $editlist .= '<li>'.i18n('Attached a %(type)s', array('type' => $type)).'</li>';
                 }
 
                 if ($log_item['answer'] != 0)
-                    $editlist .= '<br />'.i18n('Added an answer');
+                {
+                    $answer = $this->project_bugs->getAnswerById($log_item['answer']);
+                    $answer = $answer[0];
 
-                $str = '<li style="margin-top: 10px;padding-left: 5px;" class="border_left">'.
-                       '<span style="font-size: 1.0em;" class="text_normal">'.
-                       i18n('%(date)s - update by %(nick)s %(modifications)s',
-                         array('date'          => '<em>'.i18nDate($date, $this->lang).'</em>',
-                               'nick'          => $nick_,
-                               'modifications' => $editlist)).'</span></li>';
+                    if (!empty($answer))
+                    {
+                        $user_infos = show_user_infos($answer['unregistered_nick'],
+                                                      $answer['registered_id'],
+                                                      $this->ct_db, $this->lang);
 
-                    array_push($construct['h_log'], $str);
+                        $date = i18nDate($answer['datetime'], $this->lang);
+
+                        $text_ = $textview->prepare($answer['text'], $answer['allow_nl2br']);
+
+                        $answer_ = array('id'         => $answer['id'],
+                                         'name'       => htmlspecialchars($answer['name']),
+                                         'user_infos' => $user_infos,
+                                         'date'       => $date,
+                                         'text'       => $text_);
+
+                        array_push($construct['h_log'], array('answer' => $answer_));
+                    }
+                }
+                else
+                {
+                    $entry = array('modifications' => $editlist,
+                                   'date'          => i18nDate($date, $this->lang),
+                                   'nick'          => $nick_,
+                                   'answer'        => FALSE);
+                    array_push($construct['h_log'], $entry);
+                }
             }
 
             // Feed
@@ -1016,28 +1037,6 @@ class View {
                         array_push($construct['_admins'], array($key['userid'], $nick));
                     }
                 }
-
-
-            // Answers
-            $construct['answers'] = array();
-            $answers_list = $this->project_bugs->getAnswers();
-            foreach ($answers_list as $answer)
-            {
-                $user_infos = show_user_infos($answer['unregistered_nick'],
-                                              $answer['registered_id'],
-                                              $this->ct_db, $this->lang);
-
-                $date = i18nDate($answer['datetime'], $this->lang);
-
-                $text = $textview->prepare($answer['text'], $answer['allow_nl2br']);
-
-                array_push($construct['answers'],
-                       array('id'         => $answer['id'],
-                             'name'       => htmlspecialchars($answer['name']),
-                             'user_infos' => $user_infos,
-                             'date'       => $date,
-                             'text'       => $text));
-            }
 
             // Add a comment
             $construct['form_error'] = $this->form_error;

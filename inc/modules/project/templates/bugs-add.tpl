@@ -1,5 +1,4 @@
 <h1><?=i18n('Bug tracking');?></h1>
-<p><a href="project/<?=$_dbname;?>/bugs/add"><?=i18n('» Click here to report a bug on this project.');?></a></p>
 
 <h2><?=i18n('Report a bug');?></h2>
 
