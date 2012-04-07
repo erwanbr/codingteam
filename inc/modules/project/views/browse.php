@@ -416,15 +416,22 @@ class View {
                 {
                     $construct['is_binary'] = TRUE;
 
+                    if ($this->scm == 'mercurial')
+                        $binary_urlbase = CT_HG_SUBDOMAIN.CT_HG_LOCATION;
+                    elseif ($this->scm == 'git')
+                        $binary_urlbase = CT_GIT_SUBDOMAIN.CT_GIT_LOCATION;
+                    else
+                        $binary_urlbase = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION;
+
                     $tbl = explode('.', $this->path);
                     $ext = $tbl[count($tbl) - 1];
                     if (!in_array($ext, array('png', 'jpg', 'jpeg', 'gif', 'ico')))
                         $construct['message'] = i18n('This is a binary file: %(link)s',
-                         array('link' => '<a href="'.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.'codingteam'.$this->path.'">'.i18n('click here to download it.').'</a>'));
+                         array('link' => '<a href="'.$binary_urlbase.$this->dbname.$this->path.'">'.i18n('click here to download it.').'</a>'));
                     else
                     {
                         $rev = (($this->rev) ? '/!svn/bc/'.$this->rev : '');
-                        $construct['img'] = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.'codingteam'.$rev.$this->path;
+                        $construct['img'] = $binary_urlbase.$this->dbname.$rev.$this->path;
                     }
                 }
             }
