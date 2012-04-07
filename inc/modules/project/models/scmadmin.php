@@ -114,8 +114,8 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
             file_put_contents($this->basedir.'/public/git/'.$this->project.'/config', "\n[http]\n\treceivepack = true", FILE_APPEND);
             file_put_contents($this->basedir.'/public/git/'.$this->project.'/hooks/post-receive', "#!/bin/sh
 
-prev_rev=`git rev-parse --verify HEAD^`
-new_rev=`git rev-parse --verify HEAD`
+prev_rev=`git log --all -n 1 --skip=1 --pretty=format:%H`
+new_rev=` git log --all -n 1 --pretty=format:%H`
 
 cd ".CT_BASEDIR."/scripts/miscellaneous
 ./post-commit.php --git ".$this->project." ".'$'."prev_rev ".'$'."new_rev");

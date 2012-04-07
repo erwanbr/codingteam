@@ -76,12 +76,12 @@
       <tr>
         <td style="vertical-align: top;width: 50%;">
           <div style="width: 450px;margin-left: auto;margin-right: auto;">
-            <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0;"></object>
+            <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0px;"></object>
           </div>
         </td>
         <td style="vertical-align: top;width: 50%;">
           <div style="width: 450px;margin-left: auto;margin-right: auto;">
-            <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0;"></object>
+            <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0px;"></object>
           </div>
         </td>
       </tr>
