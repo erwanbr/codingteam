@@ -5210,7 +5210,7 @@ msgstr "Voir et explorer le code source versionné."
 
 #: ../../inc/modules/dashboard/templates/features.tpl:221
 msgid "View, follow and submit new reports (bugs or features requests)."
-msgstr "Voir, suivre et envoyer des nouveaux rapports (anomalies ou demandes de fonctionnalités)"
+msgstr "Voir, suivre et envoyer des nouveaux rapports (anomalies ou demandes de fonctionnalités)."
 
 #: ../../inc/modules/dashboard/templates/features.tpl:235
 msgid "Automatically generated charts of the project progression."
