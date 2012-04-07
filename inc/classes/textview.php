@@ -155,6 +155,7 @@ class Textview {
 
                 // Disable smiley in source code
                 $code = str_replace(':', '&#58;', $code);
+                $code = str_replace(')', '&#41;', $code);
 
                 return $code;
             }
