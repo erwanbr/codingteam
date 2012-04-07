@@ -7,7 +7,7 @@
 <table style="width: 95%;margin-left: auto;margin-right: auto;margin-top: 10px;" class="border_left border_right border_top border_bottom">
   <thead>
     <tr>
-      <th colspan="2"><?=i18n('Differences between %(prev)d and %(next)d on %(path)s.', array('prev' => $prev_rev, 'next' => $next_rev, 'path' => $path));?></th>
+      <th colspan="2"><?=i18n('Differences between %(prev)s and %(next)s on %(path)s.', array('prev' => $prev_rev, 'next' => $next_rev, 'path' => $path));?></th>
     </tr>
   </thead>
   <tbody>
