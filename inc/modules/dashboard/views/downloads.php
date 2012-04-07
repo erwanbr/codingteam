@@ -434,14 +434,12 @@ class View {
 
                         if (is_string($this->form_info))
                             $this->maincontent .= '<div class="box info">'.$this->form_info.'</div>';
-                        else
+
+                        $i = 0;
+                        while($i < count($versions))
                         {
-                            $i = 0;
-                            while($i < count($versions))
-                            {
-                                $construct['add_down_array'][$versions[$i]['version']] = $versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')';
-                                $i ++;
-                            }
+                            $construct['add_down_array'][$versions[$i]['version']] = $versions[$i]['version'].' ('.$available_status[$versions[$i]['status']].')';
+                            $i ++;
                         }
                     }
                 }
