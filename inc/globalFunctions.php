@@ -82,12 +82,132 @@ function i18n($str, $args=array())
  */
 function generateCaptcha()
 {
-    $n1 = rand(0, 10);
-    $n2 = rand(0, 10);
-    $n = $n1 + $n2;
-    $n3 = sha1($n + $_SESSION['alea']);
-    
-    return array($n1, $n2, $n3);
+    $choice = rand(0, 1);
+    if ($choice == 0)
+    {
+        // Character recognition captcha
+        $n1 = rand(0, 3);
+        $nt = array(0 => array(0 => i18n('first'),
+                               1 => i18n('second'),
+                               2 => i18n('third'),
+                               3 => i18n('last')),
+                    1 => array(0 => i18n('1th'),
+                               1 => i18n('2nd'),
+                               2 => i18n('3rd'),
+                               3 => i18n('last')));
+
+        // Tropical cyclone names in the South-West Indian Ocean from 2005/2006
+        $words = array('Alvin', 'Boloetse', 'Carina', 'Diwa', 'Elia', 'Farda',
+                 'Guduza', 'Helio', 'Isabella', 'Jaone', 'Kundai', 'Lindsay',
+                 'Marinda', 'Nadety', 'Otile', 'Pindile', 'Quincy', 'Rugare',
+                 'Sebina', 'Timba', 'Usta', 'Velo', 'Wilby', 'Xanda', 'Yuri',
+                 'Zoelle', 'Anita', 'Bondo', 'Clovis', 'Dora', 'Enok', 'Favio',
+                 'Gamede', 'Humba', 'Indlada', 'Jaya', 'Katse', 'Lisebo',
+                 'Magoma', 'Newa', 'Olipa', 'Panda', 'Quincy', 'Rabeca',
+                 'Shyra', 'Tsholo', 'Unokubi', 'Vuyane', 'Warura', 'Xylo',
+                 'Yone', 'Zouleha', 'Ariel', 'Bongwe', 'Celina', 'Dama',
+                 'Elnus', 'Fame', 'Gula', 'Hondo', 'Ivan', 'Jokwe', 'Kamba',
+                 'Lola', 'Marabe', 'Nungu', 'Ofelia', 'Pulane', 'Qoli',
+                 'Rossana', 'Sama', 'Tuma', 'Uzale', 'Vongai', 'Warona',
+                 'Xina', 'Yamba', 'Zefa', 'Asma', 'Bernard', 'Cinda', 'Dongo',
+                 'Eric', 'Fanele', 'Gael', 'Hina', 'Izilda', 'Jade', 'Kag',
+                 'Lisebo', 'Magoma', 'Newa', 'Owami', 'Pulane', 'Qoli', 'Rute',
+                 'Sama', 'Tsholo', 'Uzale', 'Vimbai', 'Wada', 'Xylo', 'Yamba',
+                 'Zita', 'Anja', 'Bongani', 'Cleo', 'David', 'Edzani', 'Fami',
+                 'Gelane', 'Hubert', 'Imani', 'Joel', 'Kanja', 'Lunda',
+                 'Mohono', 'Nigel', 'Olympe', 'Pamela', 'Quentin', 'Rahim',
+                 'Savana', 'Themba', 'Uyapo', 'Viviane', 'Walter', 'Xangy',
+                 'Yemurai', 'Zanele'); // 974 La Réunion \o/
+
+        // Random tropical cyclone pick
+        $n0 = rand(0, count($words) - 1);
+
+        // Random sentence pick
+        $n2 = rand(0, 1);
+        $ms = $nt[$n2][$n1];
+
+        // Result
+        if ($n1 == 0)
+            $n = mb_substr($words[$n0], 0, 1);
+        elseif ($n1 == 1)
+            $n = mb_substr($words[$n0], 1, 1);
+        elseif ($n1 == 2)
+            $n = mb_substr($words[$n0], 2, 1);
+        else
+            $n = mb_substr($words[$n0], mb_strlen($words[$n0]) - 1, 1);
+
+        // User-side answer
+        $answer = i18n('Please write the %(what)s character of %(word)s.',
+                       array('what' => $ms,
+                             'word' => '<em>'.$words[$n0].'</em>'));
+
+        // Hash (result and an already generated random key)
+        $hash = sha1($n . $_SESSION['alea']);
+    }
+    elseif ($choice == 1)
+    {
+        // Numerical calculation captcha
+        $n1 = rand(0, 10);
+        $n2 = rand(0, 10);
+        $nt = array(0  => i18n('zero'),
+                    1  => i18n('one'),
+                    2  => i18n('two'),
+                    3  => i18n('three'),
+                    4  => i18n('four'),
+                    5  => i18n('five'),
+                    6  => i18n('six'),
+                    7  => i18n('seven'),
+                    8  => i18n('eight'),
+                    9  => i18n('nine'),
+                    10 => i18n('ten'));
+
+        // Operator: 0 for minus, 1 for plus, 2 for times
+        $nc = rand(0, 2);
+
+        // Random sentence pick
+        $nd = rand(0, 2);
+
+        // Number: 0 for integer, 1 for string
+        $ne_1 = rand(0, 1);
+        $ne_2 = rand(0, 1);
+
+        // Generate user-side numbers
+        $n1_s = (($ne_1 == 0) ? $n1 : $nt[$n1]);
+        $n2_s = (($ne_2 == 0) ? $n2 : $nt[$n2]);
+
+        // Sentences list
+        $na = array(
+            0 => array($n1_s.' - '.$n2_s,
+                       $n1_s.' + '.$n2_s,
+                       $n1_s.' * '.$n2_s),
+            1 => array(
+                i18n('%(1)s minus %(2)s', array(1 => $n1_s, 2 => $n2_s)),
+                i18n('%(1)s plus %(2)s',  array(1 => $n1_s, 2 => $n2_s)),
+                i18n('%(1)s times %(2)s', array(1 => $n1_s, 2 => $n2_s))),
+            2 => array(
+                i18n('%(1)s in which we will substract %(2)s',
+                    array(1 => $n1_s, 2 => $n2_s)),
+                i18n('%(1)s increased by the value of %(2)s',
+                    array(1 => $n1_s, 2 => $n2_s)),
+                i18n('%(1)s wisely multiplied by %(2)s',
+                    array(1 => $n1_s, 2 => $n2_s))));
+
+        // Result
+        if ($nc == 0)
+            $n = $n1 - $n2;
+        elseif ($nc == 1)
+            $n = $n1 + $n2;
+        else
+            $n = $n1 * $n2;
+
+        // User-side answer
+        $answer = $na[$nd][$nc];
+
+        // Hash (result and an already generated random key)
+        $hash = sha1($n . $_SESSION['alea']);
+    }
+
+    return array($answer, $hash);
 }
 
 
@@ -897,7 +1017,7 @@ function spamfilter($userinput, $ct_db)
                   'price', 'income', 'revenue', 'purchase', 'vegas', 'club',
                   'buy', 'tramadol', 'xanax', 'pill', 'holy', 'nude', '.com',
                   '. , ', 'site', 'nice', 'congrat', 'good', 'photo', 'pic',
-                  'diet', 'drug');
+                  'diet', 'drug', 'design');
     foreach ($list as $word)
         $score += substr_count($text, $word) * 2;
 

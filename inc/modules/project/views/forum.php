@@ -345,7 +345,7 @@ class View {
                 // Check captcha
                 if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
                     exit('Error.');
-                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
+                if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
 
                 // Filter
@@ -426,7 +426,7 @@ class View {
                 // Check captcha
                 if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
                     exit('Error.');
-                if (sha1($captcha + $_SESSION['alea']) != $captcha_)
+                if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
 
                 // Filter

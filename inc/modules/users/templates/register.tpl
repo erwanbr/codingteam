@@ -7,9 +7,9 @@
 <? if ($form_step == 0): ?>
   <p><strong><?=i18n('Captcha security:');?></strong><br />
   <?=i18n('In order to check you are not a robot, please answer to that simple question:');?></p>
-  <div class="justify"><?=$captcha[0];?> + <?=$captcha[1];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <div class="justify"><?=$captcha[0];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <input type="text" style="width:40px;" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" />
-    <input type="text" name="captcha_" value="<?=$captcha[2];?>" class="captcha" />
+    <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
   </div>
   <p><strong><?=$terms['title'];?></strong></p>
   <div class="evidence">
