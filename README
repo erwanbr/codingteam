@@ -12,13 +12,13 @@ SVN Browse:
 Depends:
  * apache            http://www.apache.org (>= 2)
  * cloc              http://cloc.sourceforge.net (for code statistics)
+ * git               http://git-scm.com
+ * incron            http://inotify.aiken.cz/?section=incron&page=about&lang=en
  * libapache2-svn
+ * mercurial         http://mercurial.selenic.com
  * php               http://www.php.net (>= 5)
  * php-cli           http://www.php.net/features.commandline
  * subversion        http://subversion.tigris.org
- * mercurial         http://mercurial.selenic.com
- * git               http://git-scm.com
- * incron            http://inotify.aiken.cz/?section=incron&page=about&lang=en
 
 CodingTeam can also use a Jabber server.
 See: http://xmpp.org/software/servers.shtml
