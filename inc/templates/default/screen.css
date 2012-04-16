@@ -289,7 +289,6 @@ a.pheader:link, a.pheader:visited {
 #rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
   color: #000;
   background-color: #f3f3f3;
-  -moz-opacity: .95;
 }
 
 #rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {

@@ -1,6 +1,6 @@
 <?php
 //   This file is a part of CodingTeam. Take a look at <http://codingteam.org>.
-//   Copyright © 2007-2011 Erwan Briand <erwan@codingteam.net>
+//   Copyright © 2007-2012 Erwan Briand <erwan@codingteam.net>
 //
 //   This program is free software: you can redistribute it and/or modify it
 //   under the terms of the GNU Affero General Public License as published by
