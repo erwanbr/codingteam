@@ -39,7 +39,7 @@ class DashboardMenu {
                                    'force_login' => TRUE);
 
         // Page menu
-        $this->pagemenu = '';
+        $this->pagemenu = '<div class="precontent"></div>';
     }
 
     function getNotepadMenu()

@@ -192,8 +192,9 @@ Here a little explanations of the possibles values:
 
   config->theme:           The template theme for your forge.
                            There are 2 templates distributed with CodingTeam:
-                               * The default template:    `default`
+                               * Default template:        `default`
                                * Dark simple template:    `simple`
+                               * Original template:       `original`
 
 Remarks:
  - You really should disable errors->show_debug in a production environement

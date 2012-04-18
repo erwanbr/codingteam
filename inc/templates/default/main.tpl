@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
+  <head>
+    <base href="{tpl:baseurl}" />
+    <title>{title} - CodingTeam</title>
+    {htmlmeta}
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
+    <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
+  </head>
+  <body>
+
+    <div id="precontainer">
+
+    <div id="header">
+        <div class="boxcontent">
+            <div class="headerimg"><a href="index">&nbsp;</a></div>
+            <h1>{slogan}</h1>
+
+            <div id="member">
+                {view:head_member}
+            </div>
+        </div>
+    </div>
+
+    <div id="navcontainer">
+        <div class="boxcontent">
+            {tpl:informationbox}
+
+            <ul id="navlist">
+                {tpl:notepadmenu}
+            </ul>
+        </div>
+    </div>
+
+    </div>
+    <div id="container">
+
+    {view:pagemenu}
+
+    <div id="content">
+        {view:pagecontent}
+    </div>
+
+    <div id="footer">
+        <div id="powered">
+            <a href="http://codingteam.net/project/codingteam">{poweredby}</a><br />
+            <a href="http://codingteam.org"><strong>http://codingteam.org</strong></a>
+        </div>
+        <p>
+            Copyright © 2007-2012 CodingTeam <a href="admin" class="admin">{link_admin}</a><br />
+            <a href="index/about">{link_about}</a> - <a href="index/tou">{link_tou}</a><br />
+        </p>
+    </div>
+
+    </div>
+
+    {execution_time}
+
+  </body>
+</html>

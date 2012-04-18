@@ -39,7 +39,7 @@ class ProjectsMenu {
                                    'force_login' => FALSE);
 
         // Page menu
-        $this->pagemenu = '<ul id="rootmenu">';
+        $this->pagemenu = '<div class="precontent"></div><ul id="rootmenu">';
 
         if ($views['default'] == 'TRUE')
             $this->pagemenu .= '<li '.( (!isset($this->page[2])) ?

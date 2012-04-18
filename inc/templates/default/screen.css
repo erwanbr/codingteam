@@ -3,16 +3,16 @@
 /* General colors */
 
 body {
-  background-color: #f0f0f0;
+  background-color: #111111;
   color: #000000;
 }
 
 a:link, a:visited {
-  color: #4F94CD;
+  color: #2F4F4F;
 }	
 
 a:hover {
-  color: #8e8e8e;
+  color: #000;
 }
 
 /* Background colors */
@@ -136,14 +136,14 @@ a:hover {
 
 input, textarea, select {
   background-color: #fff;
-  color: #005D99;
+  color: #2F4F4F;
   border: 1px #CDCDCD solid;
   padding: 1px 2px;
   margin-top: 5px;
 }
 
 input:focus, textarea:focus {
-  border: 1px #4F94CD solid;
+  border: 1px #2F4F4F solid;
 }
 
 .submit {
@@ -155,144 +155,333 @@ input:focus, textarea:focus {
 
 #container {
   background-color: #ffffff;
-  border-left: 1px #8e8e8e solid;  
-  border-right: 1px #8e8e8e solid;
-  border-bottom: 1px #8e8e8e solid;
+  padding: 0;
+  -moz-border-radius-bottomright: 15px;
+  border-bottom-right-radius: 15px;
+  -moz-border-radius-bottomleft: 15px;
+  border-bottom-left-radius: 15px;
 }
 
 /* Header */
 
+#header {
+  background-color: #2E3436;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+#header > .boxcontent {
+  min-width: 780px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.headerimg {
+  margin-top: 10px;
+  margin-left: 10px;
+  width: 170px;
+  height: 45px;
+  background-image: url('images/codingteam.png');
+  background-repeat: no-repeat;
+  background-position: left center;
+  float: left;
+}
+
 #header h1 {
-  color: #ff9933;
+  clear: left;
+  visibility: hidden;
+  padding: 0;
+  margin: 0;
+  height: 0;
+  font-size: 0px;
+}
+
+.headerimg a:before {
+  content: 'CodingTeam';
+}
+
+.headerimg a {
+  color: #fff;
+  font-size: 1.7em;
+  text-shadow: #f0f0f0 2px 2px 4px;
+  letter-spacing: 0.1em;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-weight: bold;
+  padding-left: 60px;
+  line-height: 30px;
 }
 
 /* Header – Member */
 
 #header #member {
-  border-left: 1px #8e8e8e solid;
-  background-color: #FFFAFA;
+  right: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+#header #member a:link, #member a:visited {
+  color: #fff;
+}
+
+#header #member a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+#header #member ul {
+  padding-top: 2px;
+}
+
+#header #member ul:last-child {
+  float: right;
+  padding: 3px 10px 2px 2px;
+}
+
+#header #member ul li {
+  list-style-image: none;
+  list-style-type: none;
+}
+
+#header #member img.avatar {
+  float: left;
+  padding: 1px;
+  width: 30px;
+  height: auto;
+  background-color: #fff;
+  margin-right: 20px;
 }
 
 #header #member img.mess {
-  border-left: 1px #ccc solid;
-  border-top: 1px #ccc solid;
-  border-bottom: 1px #ccc solid;
-}
-
-#header #member img.mess:hover {
-  background-color: #f4f4f4;
+  margin-top: 6px;
+  padding: 1px;
 }
 
 #header #member a.nick {
-  border: 1px #ccc solid;
+  margin-top: 6px;
+  padding: 2px;
 }
 
-#header #member a.nick:hover {
-  background-color: #f4f4f4;
+#header #member .usermenu {
+  margin-bottom: 0px;
 }
 
-#header #member ul.usersubmenu
-{ 
-  border-left: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  border-top: 1px #ccc solid;
-  background-color: #f4f4f4;
+#header #member img.mess:hover, #header #member a.nick:hover {
+  background-color: transparent;
+}
+
+#header #member ul.usersubmenu {
+  border-left: 1px #8e8e8e solid;
+  border-right: 1px #8e8e8e solid;
+  border-top: 1px #8e8e8e solid;
+  background-color: #1C1C1C;
+  margin-left: 72px;
+  margin-top: 23px;
+  -moz-border-radius-topright: 5px;
+  border-top-right-radius: 5px;
+  -moz-box-shadow: 0px 0px 10px #696969;
+  box-shadow: 2px 2px 10px #696969;
+  color: #ccc;
+  padding: 2px 2px 2px 2px;
 }
 
 #header #member .usermenu ul li.sep {
-  border-bottom: 1px #ccc solid;
-}
-
-#header #member .usermenu ul li a span {
-  color: #4F4F4F;
+  border-bottom: 1px #111 solid;
+  margin-bottom: 2px;
 }
 
 #header #member .usermenu ul li a {
-  border-bottom: 1px #ccc solid;
+  border-bottom: 0;
+  padding-bottom: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #8e8e8e;
 }
 
 #header #member .usermenu ul li a.double {
-  border-bottom: 4px #ccc solid;
+  border-bottom: 4px #111 solid;
 }
 
 #header #member .usermenu ul li a:hover {
-  background-color: #f0f0f0;
+  background-color: #111;
 }
 
-/* Header – Main menu */
-
-#header #navcontainer {
-  border-bottom: 1px solid #ccc;
+#header #member form p.links {
+  color: #f0f0f0;
+  margin-right: 260px;
+  left: -230px;
+  position: absolute;
 }
 
-#header #navlist li a {
-  background-color: #f3f3f3;  
-  border: 1px solid #ccc;
-  color: #666;
+#header #member form p.links a {
+  font-weight: bold;
+  color: #ccc;
 }
-  
-#header #navlist li a:hover {
-  background-color: #FFFFE0;
+
+#header #member form p.form {
+  display: block;
+  width: 250px;
+  color: #ccc;
 }
-  
-#header #navlist  a#current {
-  border-bottom: 1px solid #fff;
-  background-color: #fff;
-  color: #000;
+
+#header #member form p.form input {
+  background-color: #2E3436;
+  border: 1px #696969 solid;
+  color: #8e8e8e;
+}
+
+#header #member form input[type="checkbox"] {
+  margin-right: 5px;
+  vertical-align: top;
+}
+
+/* Header – Main menu */
+
+#navcontainer {
+  background-color: #110000;
+  padding-top: 0px;
+  left: 0;
+  width: 100%;
+  text-align: right;
+}
+
+#navcontainer > .boxcontent {
+  min-width: 780px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+#navlist {
+  margin-right: 10px;
+}
+
+#navlist li {
+  display: inline;
+}
+
+#navlist li a {
+  line-height: 3.0em;
+  font-size: 1.0em;
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  text-shadow: #f0f0f0 0px 0px 10px;
+  -moz-transition: color 250ms ease-out;
+  transition: color 250ms ease-out;
+  padding-left: 20px;
+}
+
+#navlist li a:hover {
+  color: #ff8800;
 }
 
 /* Header – Information box */
 
 #informationbox {
-  background-color: #FFFFE0;
-  border: 1px #f0f0f0 solid;
-  -moz-border-radius: 5px;
-  border-radius: 5px;
+  float: left;
+  width: auto;
+  height: auto;
+  margin: 0;
 }
 
 #informationbox #infos ul li a {
-  color: #000;
+  color: #fff;
 }
 
-a.pheader:link, a.pheader:visited {
-  color: #000;
+#informationbox input, #informationbox select {
+  background-color: #110000;
+  border: 1px #363636 dotted;
+  color: #696969;
+}
+
+#informationbox #infos {
+  display: none;
 }
 
 /* Module menu */
 
+.precontent {
+  padding: 5px;
+  background-color: #1c1c1c;
+}
+
+.precontent .pheader {
+  padding-bottom: 5px;
+}
+
+.precontent div a:link, .precontent div a:visited, .precontent a.pheader:link, .precontent a.pheader:visited {
+  color: #fff;
+}
+
 #rootmenu {
-  border-bottom: 1px #ccc solid;
+  margin-top: 0px;
+  width: 100%;
+  border-bottom: 0px;
+  left: 0;
+  background-color: #363636;
 }
 
 #rootmenu li {
-  border-left: 1px #ccc solid;
-  border-top: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  background-color: #f3f3f3;
-  border-bottom: 2px #f3f3f3 solid;
+  border: 0;
+  background-color: transparent;
+  padding: 5px 2px 5px 2px;
 }
 
 #rootmenu li a {
-  color: #000;
-  border-right: 1px solid #fff;
+  color: #ccc;
+  border-right: 0px;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
 }
 
 #rootmenu li a:hover {
+  background-color: #696969;
+  color: #000;
+}
+
+#rootmenu .current img {
+  margin-top: -2px;
+}
+
+#rootmenu .current a:hover {
   background-color: #fff;
 }
 
-#rootmenu .current {
+#rootmenu .current a {
   background-color: #fff;
-  border-bottom: 2px #ccc solid;
+  border-bottom: 0px;
+}
+
+#rootmenu .current a {
+  color: #000;
+}
+
+#rootmenu .submenu {
+  margin-left: 5px;
+  margin-top: 1px;
+}
+
+#rootmenu .submenu, #rootmenu .subsubmenu {
+  background-color: #fff;
+}
+
+#rootmenu .submenu li a, #rootmenu .subsubmenu li a {
+  -moz-border-radius: 0px;
+  border-radius: 0px;
 }
 
 #rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
   color: #000;
-  background-color: #f3f3f3;
+  background-color: #8e8e8e;
 }
 
 #rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {
-  background-color: #FFFFE0;
+  background-color: #696969;
 }
 
 #rootmenu .submenu, #rootmenu .subsubmenu {
@@ -300,7 +489,8 @@ a.pheader:link, a.pheader:visited {
 }
 
 #rootmenu .subsubmenu {
-  border-left: 5px #C1FFC1 solid;
+  margin-top: -2.0em;
+  border-left: 5px #696969 solid;
 }
 
 #rootmenu .submenu li, #rootmenu .subsubmenu li {
@@ -308,12 +498,42 @@ a.pheader:link, a.pheader:visited {
   border-left: 1px #ccc solid;
   border-right: 1px #ccc solid;
   border-top: 1px #ccc solid;
+  padding: 0px;
+}
+
+#rootmenu + #content {
+  margin-top: 3.0em;
+  box-shadow: 0px 5px 10px -5px #aaa inset;
+}
+
+.precontent + #content {
+  margin-top: 1px;
+  box-shadow: 0px 5px 10px -5px #aaa inset;
+  padding-top: 1px;
 }
 
 /* Footer */
 
 #footer {
+  padding: 5px;
   border-top: 1px #8e8e8e solid;
+  background-image: none;
+  background-color: #110000;
+  -moz-border-radius-bottomright: 10px;
+  border-bottom-right-radius: 10px;
+  -moz-border-radius-bottomleft: 10px;
+  border-bottom-left-radius: 10px;
+  color: #696969;
+
+}
+
+#footer a:link, #footer a:visited {
+  color: #ccc;
+}
+
+#powered {
+  margin-right: 5px;
+  margin-top: 0px;
 }
 
 #exec {
@@ -322,22 +542,26 @@ a.pheader:link, a.pheader:visited {
 
 /* Content */
 
+#content {
+  padding: 0px 5px 5px 5px;
+}
+
 #content h1 {
-  color: #363636;
+  color: #000;
 }
 
 #content h2 {
-  color: #8B795E;
-  background-color: #F0F8FF;
+  color: #8B3626;
+  background-color: transparent;
   border-bottom: 1px #708090 dotted;
 }
 
 #content h3 {
-  color: #ff9933;
+  color: #8B5A00;
 }
 
 #content h4 {
-  color: #8e8e8e;
+  color: #696969;
 }
 
 #content .required-input {
@@ -346,29 +570,29 @@ a.pheader:link, a.pheader:visited {
 }
 
 #content table caption {
-  background-color: #CDC1C5;
+  background-color: #8B8378;
   color: #fff;
 }
 
 #content thead tr th {
-  background-color: #E6E6FA;
+  background-color: #CDC0B0;
 }
 
 #content .current-th {
-  background-color: #DCDCDC;
+  background-color: #EEDFCC;
 }
 
 #content tfoot tr td {
   border-bottom: 1px #8e8e8e solid;
-  background-color: #F8F8FF;
+  background-color: #E8E8E8;
 }
 
 #content td a:link, td a:visited {
-  color: #436EEE;
+  color: #2F4F4F;
 }
 
 #content .current-td {
-  background-color: #E0EEE0;
+  background-color: #FFEFDB;
 }
 
 #content div.code div.src {

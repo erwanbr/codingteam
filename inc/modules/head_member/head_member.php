@@ -94,12 +94,12 @@ class head_member {
         if (!$this->ct_session->isLogged($this->ct_db))
         {
             echo '<form action="'.getURLbyTags($this->page).'" method="post">
-            <p>
+            <p class="links">
             '.i18n('You are not logged in.').'<br />
             <a href="users/register">'.i18n('Register').'</a>'.
             ((CT_AUTHENTIFICATION_METHOD == 'sql') ? 
             ' - <a href="users/password">'.i18n('Password remember') : '').
-            '</a><br />';
+            '</a></p><p class="form">';
 
             if (CT_AUTHENTIFICATION_METHOD == 'sql')
                 echo '<input type="text" size="15" maxlength="255" '.

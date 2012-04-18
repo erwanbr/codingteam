@@ -35,7 +35,7 @@ class SearchMenu {
         $this->notepadmenu = '';
 
         // Page menu
-        $this->pagemenu = '';
+        $this->pagemenu = '<div class="precontent"></div>';
     }
 
     function getNotepadMenu()

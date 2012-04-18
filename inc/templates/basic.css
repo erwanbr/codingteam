@@ -39,6 +39,10 @@ blockquote p {
 
 /* Forms */
 
+input[type="text"] {
+  padding: 2px;
+}
+
 input[type="radio"], input[type="checkbox"] {
   vertical-align: bottom;
 }
@@ -198,7 +202,7 @@ input.jabberid {
 #header #navcontainer {
   padding-bottom: 1px;
 }
-  
+
 #header #navlist {
   list-style-type: none;
   margin-top: 2.0em;

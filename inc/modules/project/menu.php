@@ -84,12 +84,14 @@ class ProjectMenu {
         else
             $url = $this->logo;
 
+        $this->pagemenu = '<div class="precontent">';
+
         if (!empty($this->website))
-            $this->pagemenu = '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">
+            $this->pagemenu .= '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">
             <a href="'.$this->website.'" style="min-height: 16px;display: block;">
               <img src="public/images/icons/apps/web-browser.png" alt="website" style="float: right;padding-left: 5px;" />'.i18n('Website').'</a><br />';
         else
-            $this->pagemenu = '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">';
+            $this->pagemenu .= '<div style="float: right;margin-top: 5px;padding-right: 20px;display: block;text-align: right;padding-left: 50px;">';
 
         $this->pagemenu .= '</div>
         <a href="project/'.$this->dbname.'" class="pheader">
@@ -98,7 +100,7 @@ class ProjectMenu {
           <span class="text_normal" style="padding-left: 5px;"><em>'.$this->oneline.'</em></span><br />
         </a>';
 
-        $this->pagemenu .= '<ul id="rootmenu">
+        $this->pagemenu .= '</div><ul id="rootmenu">
                             <li '.( (!isset($this->page[3]) || in_array($this->page[3], array('screenshots', 'statistics'))) ?
                            'class="current"><a href="project/'.$this->dbname.'"><img src="public/images/icons/places/user-desktop.png" style="float: left;padding-right: 5px;" alt="menu" />' :
                            '><a href="project/'.$this->dbname.'">' ).i18n('Project').' <img src="public/images/dropdown.png" alt="dropdown" /></a>

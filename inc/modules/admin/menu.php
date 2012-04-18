@@ -30,7 +30,7 @@ class AdminMenu {
         $this->notepadmenu = '';
 
         // Page menu
-        $this->pagemenu .= '
+        $this->pagemenu .= '<div class="precontent"></div>
         <ul id="rootmenu">
 
           <li><a href="admin">'.i18n('Tools').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
