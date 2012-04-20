@@ -195,6 +195,7 @@ Here a little explanations of the possibles values:
                                * Default template:        `default`
                                * Dark simple template:    `simple`
                                * Original template:       `original`
+  config->timezone         The default datetime timezone.
 
 Remarks:
  - You really should disable errors->show_debug in a production environement

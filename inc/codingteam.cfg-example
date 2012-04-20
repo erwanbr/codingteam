@@ -31,5 +31,6 @@
     </errors>
     <config>
         <theme>default</theme>
+        <timezone>Europe/Paris</timezone>
     </config>
 </codingteam>

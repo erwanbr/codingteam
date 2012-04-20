@@ -68,6 +68,9 @@ class CodingTeam
         define('CT_GIT_SUBDOMAIN', $xml->git->subdomain);
         define('CT_GIT_LOCATION', $xml->git->location);
 
+        // Set default datetime timezone
+        date_default_timezone_set($xml->config->timezone);
+
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
             $url_prefix = 'https';
