@@ -30,7 +30,7 @@
           </td>
           <td class="border_bottom_dotted">&nbsp;</td>
           <td class="border_bottom_dotted">&nbsp;</td>
-          <td class="border_bottom_dotted center"><strong><?=$downloads[2]['number'];?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber($downloads[2]['number'], $lang);?></strong></td>
           <td class="border_bottom_dotted">&nbsp;</td>
         </tr>
       </tbody>

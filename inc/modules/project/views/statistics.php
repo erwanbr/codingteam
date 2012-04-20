@@ -88,6 +88,7 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'statistics.tpl';
 
+        $construct['_lang'] = $this->lang;
         $construct['_dbname'] = $this->dbname;
 
         $overall = $this->config->get('projects', 'overall-popularity');
@@ -96,7 +97,7 @@ class View {
         else
             $pop = 0;
 
-        $construct['overalldownload'] = $this->downloads;
+        $construct['overalldownload'] = i18nNumber($this->downloads, $this->lang);
         $construct['popularity'] = $pop;
 
         $construct['months'] = array(1  => i18n('January'),
@@ -330,14 +331,14 @@ class View {
         require_once(CT_BASEDIR.'/inc/data/language.php');
         $construct['langs'] = $language;
 
-        $construct['o_forum'] = array_sum($f_datas);
-        $construct['o_bugs'] = array_sum($b_datas);
+        $construct['o_forum'] = i18nNumber(array_sum($f_datas), $this->lang);
+        $construct['o_bugs'] = i18nNumber(array_sum($b_datas), $this->lang);
 
         $news = getClass('project.news', $this->ct_db);
-        $construct['o_news'] = $news->count($this->id);
+        $construct['o_news'] = i18nNumber($news->count($this->id), $this->lang);
 
         $doc = getClass('project.doc', $this->ct_db);
-        $construct['o_doc'] = $doc->count($this->id);
+        $construct['o_doc'] = i18nNumber($doc->count($this->id), $this->lang);
 
         return $construct;
     }

@@ -243,7 +243,7 @@ class View {
         $construct['_name'] = $this->name;
         $construct['_username'] = $this->username;
         $construct['_date'] = i18nDate($this->date, $this->lang);
-        $construct['_downloads'] = $this->downloads;
+        $construct['_downloads'] = i18nNumber($this->downloads, $this->lang);
 
         $construct['_user_infos'] = show_user_infos('', $this->userid,
                                                     $this->ct_db, $this->lang,

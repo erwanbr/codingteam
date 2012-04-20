@@ -178,6 +178,8 @@ class View {
         else
             $construct['has_version'] = FALSE;
 
+        $construct['lang'] = $this->lang;
+
         if ($this->project_downloads->countFiles($this->id) >= 1)
         {
             $export_versions = array();
@@ -233,7 +235,7 @@ class View {
                               'id'      => $down['id'],
                               'text'    => map_str(htmlspecialchars($down['text']), 40),
                               'date'    => $date,
-                              'number'  => $down['downloads'],
+                              'number'  => i18nNumber($down['downloads'], $this->lang),
                               'hash'    => $hash,
                               'size'    => $size));
                 }

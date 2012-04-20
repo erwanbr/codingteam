@@ -256,8 +256,8 @@ class View {
                     $size = round($size, 2);
 
                     $txt = i18n('%(done)s string(s) on %(total)s are translated.',
-                     array('done'  => '<strong>'.$stats['netproposals'].'</strong>',
-                           'total' => '<strong>'.$stats['translate'].'</strong>'));
+                     array('done'  => '<strong>'.i18nNumber($stats['netproposals'], $this->lang).'</strong>',
+                           'total' => '<strong>'.i18nNumber($stats['translate'], $this->lang).'</strong>'));
 
                     $contribs = $this->project_i18n->getContributorsNumber($this->id, $lang);
 
@@ -280,8 +280,8 @@ class View {
 
             $construct['global_contribs'] = count($global_contribs_unique);
             $construct['global_text'] = i18n('%(done)s string(s) on %(total)s are translated.',
-                     array('done'  => '<strong>'.$global_siza.'</strong>',
-                           'total' => '<strong>'.$global_sizb.'</strong>'));
+                     array('done'  => '<strong>'.i18nNumber($global_siza, $this->lang).'</strong>',
+                           'total' => '<strong>'.i18nNumber($global_sizb, $this->lang).'</strong>'));
 
             if ($global_sizb > 0)
             {

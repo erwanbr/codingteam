@@ -227,50 +227,13 @@ class View {
             $this->config = getClass('config', $this->ct_db);
             $overall = $this->config->get('projects', 'overall-popularity');
 
-            $construct['subtitle'] = sprintf($this->header, $projects_list[0]);
-
-            // Pagination
-//            $i = 0;
-//            $p_list = '';
+            $number = i18nNumber($projects_list[0], $this->lang);
+            $construct['subtitle'] = sprintf($this->header, $number);
 
             if ($this->listby != 'all' && !empty($this->keyword))
                 $link = '/'.$this->listby.'/'.$this->keyword;
             else
                 $link = '';
-
-/*
-            if($projects_list[0] > $max)
-            {
-                while($i < ($projects_list[0] / $max))
-                {
-                    if($i != $page)
-                    {
-                        $p_list .= '&nbsp;<a href="projects/browse'.$link;
-                        if ($order != 'date:desc')
-                            $p_list .= '/'.$order;
-                        if ($i != 0)
-                            $p_list .= '/'.($i + 1);
-                        $p_list .= '">'.($i + 1).'</a>';
-                    }
-                    else
-                    {
-                        $p_list .= '&nbsp;<b>'.($i + 1).'</b>';
-                    }
-
-                    $i++;
-                }
-            }
-
-            if ($i > ($page + 1))
-                $total = $max * ($page + 1);
-            else
-                $total = $projects_list[0];
-
-            if ($projects_list[0] == 0)
-                $write = $start;
-            else
-                $write = ($start + 1);
-            */
 
             $pagination = generate_pagination($projects_list[0], $max, $page, 'projects/browse'.$link.(($order != 'date:desc') ? '/'.$order : '').'/');
             $write = $pagination[1]['write'];

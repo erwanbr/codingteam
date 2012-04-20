@@ -146,11 +146,11 @@
               </li>
             </ul>
           </td>
-          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $i18n_year)) ? $i18n_year[$key] : 0);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $i18n_year)) ? $i18n_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0), $_lang);?></strong></td>
         </tr>
       </tbody>
 
@@ -160,11 +160,11 @@
         <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
           <tr>
             <td class="<?=$cl;?>" style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[0];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[1];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[2];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[3];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=$val[4];?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[0], $_lang);?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[1], $_lang);?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[2], $_lang);?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[3], $_lang);?></td>
+            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[4], $_lang);?></td>
           </tr>
         <? $i ++; ?>
         <? endforeach; ?>
@@ -198,11 +198,11 @@
           </div>
 
           <div style="background-image: url('public/images/icons/places/file.png');" class="button">
-            <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.$cstats['total']['files'].'</strong>'));?>
+            <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.i18nNumber($cstats['total']['files'], $_lang).'</strong>'));?>
           </div>
 
           <div style="background-image: url('public/images/icons/stock/text/stock_insert_index_marker.png');" class="button">
-            <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.$cstats['total']['lines'].'</strong>'));?>
+            <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.i18nNumber($cstats['total']['lines'], $_lang).'</strong>'));?>
           </div>
         </td>
       </tr>
@@ -233,11 +233,11 @@
                 </li>
               </ul>
             </td>
-            <td class="<?=$cl;?> center"><?=$lang['files'];?></td>
-            <td class="<?=$cl;?> center current-td"><?=$lang['lines_code'];?></td>
-            <td class="<?=$cl;?> center"><?=$lang['lines_comment'];?></td>
+            <td class="<?=$cl;?> center"><?=i18nNumber($lang['files'], $_lang);?></td>
+            <td class="<?=$cl;?> center current-td"><?=i18nNumber($lang['lines_code'], $_lang);?></td>
+            <td class="<?=$cl;?> center"><?=i18nNumber($lang['lines_comment'], $_lang);?></td>
             <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
-            <td class="<?=$cl;?> center"><?=($lang['lines_comment'] + $lang['lines_code']);?></td>
+            <td class="<?=$cl;?> center"><?=i18nNumber(($lang['lines_comment'] + $lang['lines_code']), $_lang);?></td>
           </tr>
         <? $i ++; ?>
         <? endforeach; ?>

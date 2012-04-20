@@ -72,8 +72,8 @@ class View {
             $construct['static'] = FALSE;
 
         // Statisctics
-        $nbu = $users->getUsersNumber();
-        $nbp = $this->project->countProjects();
+        $nbu = i18nNumber($users->getUsersNumber(), $this->lang);
+        $nbp = i18nNumber($this->project->countProjects(), $this->lang);
         $construct['stats'] = i18n('Registered projects: %(projects)s - '.
                                    'Registered users: %(users)s',
                               array('projects' => '<strong>'.$nbp.'</strong>',

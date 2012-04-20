@@ -74,11 +74,11 @@ function i18n($str, $args=array())
 /**
  * Generate a captcha
  *
- * Create two number that have to be sum. Generate a hash based on the 
- * SESSION `alea`.
+ * Create a random question and an hash based on a previously generated
+ * random key and the result of the question.
  *
  * @return
- *   An array with the first number, the second and the result hash.
+ *   An array with the user-side question and the hash.
  */
 function generateCaptcha()
 {
@@ -466,6 +466,45 @@ function i18nDate($date, $lang)
     }
     else
         return $date;
+}
+
+
+/**
+ * Internationalize number
+ *
+ * Change the numbers in a human readable format.
+ *
+ * @param $number
+ *   A raw number (int or float).
+ * @param $lang
+ *   A language code.
+ * @return
+ *   The new date.
+ */
+function i18nNumber($number, $lang)
+{
+    if (mb_substr($lang, 0, 2) == 'fr')
+    {
+        $decimal_separator = ',';
+        $thousand_separator = ' ';
+    }
+    elseif (mb_substr($lang, 0, 2) == 'en')
+    {
+        $decimal_separator = '.';
+        $thousand_separator = ',';
+    }
+    else
+        return $number;
+
+    $virg = explode($decimal_separator, $number);
+    if (isset($virg[1]))
+        $decimal_number = mb_strlen($virg[1]);
+    else
+        $decimal_number = 0;
+
+    return number_format($number, $decimal_number,
+                                  $decimal_separator,
+                                  $thousand_separator);
 }
 
 
