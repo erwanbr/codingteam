@@ -447,25 +447,76 @@ function getStaticPage($db, $page)
  *   A date in the datetime format.
  * @param $lang
  *   A language code.
+ * @param $relative
+ *   A boolean, TRUE for relative date.
  * @return
  *   The new date.
  */
-function i18nDate($date, $lang)
+function i18nDate($date, $lang, $relative=FALSE, $relative_phrase=TRUE)
 {
-    if (mb_substr($lang, 0, 2) == 'fr')
+    if ($relative)
     {
-        $d = array();
-        $d['day'] = mb_substr($date, 8, 2);
-        $d['month'] = mb_substr($date, 5, 2);
-        $d['year'] = mb_substr($date, 0, 4);
-        $c = explode(' ', $date); 
+        if ($relative_phrase)
+            $e = '.';
+        else
+            $e = '';
 
-        $hours = ((isset($c[1])) ? $c[1] : '');
+        $current = new DateTime(date('Y-m-d H:i:s'));
+        $old = new DateTime($date);
 
-        return $d['day'].'/'.$d['month'].'/'.$d['year'].' '.$hours;
+        $interval = $current->diff($old);
+
+        if ($interval->y > 0)
+            $txt = i18n('About %(y)d %(yt)s and %(m)d %(mt)s ago'.$e,
+            array('y' => $interval->y, 'm' => $interval->m,
+                  'yt' => ($interval->y > 1 ? i18n('years') : i18n('year')),
+                  'mt' => ($interval->m > 1 ? i18n('months') : i18n('month'))
+            ));
+        elseif ($interval->m > 0)
+            $txt = i18n('About %(m)d %(mt)s and %(d)d %(dt)s ago'.$e,
+            array('m' => $interval->m, 'd' => $interval->d,
+                  'mt' => ($interval->m > 1 ? i18n('months') : i18n('month')),
+                  'dt' => ($interval->d > 1 ? i18n('days') : i18n('day'))
+            ));
+        elseif ($interval->d > 0)
+            $txt = i18n('About %(d)d %(dt)s and %(h)d %(ht)s ago'.$e,
+            array('d' => $interval->d, 'h' => $interval->h,
+                  'dt' => ($interval->d > 1 ? i18n('days') : i18n('day')),
+                  'ht' => ($interval->h > 1 ? i18n('hours') : i18n('hour'))
+            ));
+        elseif ($interval->h > 0)
+        {
+            if ($interval->h == 1 and $interval->i <= 15)
+                $txt = i18n('About one hour ago'.$e);
+            elseif ($interval->h == 1 and $interval-i > 15)
+                $txt = i18n('One hour ago'.$e);
+            elseif ($interval->h > 1)
+                $txt = i18n('%(h)d hours ago'.$e, array('h' => $interval->h));
+        }
+        elseif ($interval->m > 45)
+            $txt = i18n('About one hour ago'.$e);
+        elseif ($interval->m > 10)
+            $txt = i18n('%(m)d minutes ago'.$e, array('m' => $interval->i));
+        else
+            $txt = i18n('A moment ago'.$e);
+
+        return $txt;
     }
     else
-        return $date;
+        if (mb_substr($lang, 0, 2) == 'fr')
+        {
+            $d = array();
+            $d['day'] = mb_substr($date, 8, 2);
+            $d['month'] = mb_substr($date, 5, 2);
+            $d['year'] = mb_substr($date, 0, 4);
+            $c = explode(' ', $date); 
+
+            $hours = ((isset($c[1])) ? $c[1] : '');
+
+            return $d['day'].'/'.$d['month'].'/'.$d['year'].' '.$hours;
+        }
+        else
+            return $date;
 }
 
 

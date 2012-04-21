@@ -192,13 +192,17 @@ class View {
             $txt = $textview->prepare($list[$i]['text'], $list[$i]['allow_nl2br']);
             $_new['text'] = $txt;
 
-            $_new['infos'] = i18n('Written by %(author)s on %(date)s',
-                             array('author' => '<a href="users/show/'.
-                                             $user_name.'">'.$user_name.'</a>',
-                                   'date' => i18nDate($list[$i]['datetime'],
-                                                      $this->lang)));
+            $_new['infos_a'] = i18n('Written by %(author)s',
+                                     array('author' => '<a href="users/show/'.
+                                           $user_name.'">'.$user_name.'</a>'));
+
+            $_new['infos_b'] = i18nDate($list[$i]['datetime'],
+                                        $this->lang, TRUE, FALSE);
+
             $_new['project'] = '<a href="project/'.$project_dbname.'">'.
                                  $project_name.'</a>';
+
+            $_new['infos_date'] = i18nDate($list[$i]['datetime'], $this->lang);
 
             array_push($_news, $_new);
             $this->project->unload();

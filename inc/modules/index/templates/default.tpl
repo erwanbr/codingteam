@@ -18,7 +18,7 @@
         <?=$new['text'];?>
 
         <p class="infos">
-          <?=$new['infos'];?> - <?=$new['project'];?>
+          <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span> - <?=$new['project'];?>
         </p>
       </div>
     </div>
@@ -56,7 +56,7 @@
       <li class="background_normal"><a href="<?=$new['link'];?>" title="<?=$new['title'];?>">
         <strong><?=$new['news'];?></strong></a><br />
         <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-          <?=$new['infos'];?> - <?=$new['project'];?></span></li>
+          <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span> - <?=$new['project'];?></span></li>
     <?php endforeach; ?>
     </ul>
   </div>

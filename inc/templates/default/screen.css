@@ -905,3 +905,7 @@ input:focus, textarea:focus {
 .feed {
   color: #2F4F4F;
 }
+
+#content li {
+  list-style-image: url('images/li.png');
+}
