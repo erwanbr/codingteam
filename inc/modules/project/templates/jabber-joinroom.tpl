@@ -10,5 +10,5 @@
     </p>
   </form>
 <? else: ?>
-  <iframe src ="inc/libs/muckl/muckl.html<?=$args;?>" width="100%" scrolling="no" height="500px"></iframe>
+  <iframe src ="inc/libs/prosody-webclient/index.html<?=$args;?>" width="100%" scrolling="no" height="500px"></iframe>
 <? endif; ?>

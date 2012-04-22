@@ -255,17 +255,20 @@ retrieve the avatar of a member via his Jabber account and some great features
 like that. You could install your own Omnipresence and use it instead of the
 JabberFR ones. See: http://codingteam.net/project/omnipresence
 
-Now, you have to configure MUCKl (the web-based client for Jabber chatrooms).
-There are 2 files to edit in inc/libs/muckl, start by rename them:
+Now, you have to configure the XMPP webchat (web-based client for chatrooms).
+Start by renaming the files (in inc/libs/prosody-webclient):
 
-  $ mv config.js-example config.js && mv .htaccess-example .htaccess
+  $ mv _local.js-example _local.js
+  $ mv .htaccess.example .htaccess
 
-In config.js, you should set XMPPDOMAIN and MUCSERVER (at lines 51-52).
-XMPPDOMAIN is the equivalent of `jabber.server` and MUCSERVER of `jabber.muc`
-(see above).
+In _local.js, you should set window.xmpp_srv (at line 5), it is the anonymous
+component the client will connect to.
+
+If you want to connect the client through an existing account and without
+SSL/TLS encryption, feel free to set window.xmpp_user and window.xmpp_pass.
 
 In .htaccess, you should edit the URL to your Jabber server at line 7.
-Note that HTTP polling/binding needs some configuration on the server-side.
+Note that HTTP binding needs some configuration on the server-side.
 
 Additionaly, you need to enable 3 Apache modules:
  - proxy

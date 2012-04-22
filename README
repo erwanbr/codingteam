@@ -82,12 +82,11 @@ Using these libraries:
  License: SIL Open Font License
  Description: monospace font for pretty code listings and for the terminal
 
- * MUCkl 0.4.3
- Website: http://www.muckl.org
- License: GNU General Public License, version 2 or higher
- Description: MUCkl is a web based groupchat application, we updated the
-              distributed version of JSJaC to get MUCkl working under Firefox 3
-              (thanks to Stefan Strigler) and made some little changes.
+ * prosody-webclient
+ Website: http://code.google.com/p/prosody-webclient
+ License: MIT License
+ Description: The idea of the project was to make a library to easily connect
+              to XMPP chatrooms from any web page.
 
  * PIE Graph Class 1.5
  Website: http://www.phpclasses.org/package/2274-PHP-Generate-pie-chart-graphics-from-arrays-of-values.html

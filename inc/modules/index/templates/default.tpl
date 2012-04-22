@@ -29,9 +29,8 @@
       <h3><a href="<?=$new['link'];?>" title="<?=$new['title'];?>"><?=$new['news'];?></a></h3>
       <div class="background_normal" style="margin-left: 10px;">
         <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-        <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span> - <?=$new['project'];?></span>
+        <?=$new['project'];?> - <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span></span>
       </div>
-      <div style="padding: 10px;"><?=$new['text'];?></div>
     <?php endforeach; ?>
   </div>
 

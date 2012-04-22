@@ -105,13 +105,13 @@ class View {
                 $construct['need_nickname'] = FALSE;
 
                 if (!$this->ct_session->isLogged() && isset($_POST['nickname']))
-                    $construct['args'] = '?nick='.htmlspecialchars($_POST['nickname']).'&room='.htmlspecialchars($this->page[5]);
+                    $construct['args'] = '?nick='.htmlspecialchars($_POST['nickname']).'&room='.htmlspecialchars($this->page[5]).'@'.$mucserver;
                 else
                 {
                     $user = getUser($_SESSION['id'], $this->ct_db);
                     $nick = htmlspecialchars($user->getNickname());
 
-                    $construct['args'] = '?nick='.$nick.'&room='.htmlspecialchars($this->page[5]);
+                    $construct['args'] = '?nick='.$nick.'&room='.htmlspecialchars($this->page[5]).'@'.$mucserver;
                 }
             }
         }

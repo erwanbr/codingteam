@@ -1,0 +1,19 @@
+document.title = 'CodingTeam XMPP webchat (prosody-webclient)';
+
+window.xmpp_room = "codingteam@conference.codingteam.net";
+window.xmpp_bosh = "http-bind";
+window.xmpp_srv  = "anon.example.org";
+
+// Non-anonymous connection (can't work with SSL/TLS)
+//window.xmpp_user = "";
+//window.xmpp_pass = "";
+
+var muc_login_local_adjustments = function()
+	{
+	    document.getElementById('what-name').innerHTML = '';
+	    document.getElementById('name-colon').innerHTML = 'Name:';
+	    document.getElementById('join').value = 'Join';
+	    window.muc_placeholder = '';
+	}
+
+addLoader("load", muc_login_local_adjustments);

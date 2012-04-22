@@ -53,8 +53,8 @@ class View {
         if ($pagestyle == 'enterprise')
         {
             $construct['_homepagestyle_'] = 'enterprise';
-            $news_limit = 6;
-            $commits_limit = 20;
+            $news_limit = 10;
+            $commits_limit = 15;
         }
         else
         {
