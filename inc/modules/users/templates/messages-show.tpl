@@ -9,7 +9,7 @@
           <?=$myself;?>
         </td>
         <td style="vertical-align: top;" class="message_2">
-          <form method="post">
+          <form method="post" id="form">
             <?=$textview;?>
             <input type="submit" class="submit" value="<?=i18n('Send');?>" />
           </form>

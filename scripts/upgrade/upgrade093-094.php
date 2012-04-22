@@ -63,6 +63,7 @@ $rules = array(
   'ALTER TABLE `projects` CHANGE `translations` `translations` text collate utf8_bin NOT NULL',
   'ALTER TABLE `projects_commits` CHANGE `prev_rev` `prev_rev` text collate utf8_bin NOT NULL',
   'ALTER TABLE `projects_commits` CHANGE `new_rev` `new_rev` text collate utf8_bin NOT NULL',
+  'ALTER TABLE `users` ADD `unread_messages` int(11) NOT NULL AFTER `lang`'
 
   // teams
 );

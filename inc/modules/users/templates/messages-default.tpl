@@ -9,8 +9,8 @@
 <table style="width: 100%;">
   <thead>
     <tr>
-      <th style="width: 50%;"><?=i18n('Subject');?></th>
-      <th><?=i18n('With');?></th>
+      <th><?=i18n('Subject');?></th>
+      <th style="width: 20%;"><?=i18n('With');?></th>
       <th style="width: 15%;" class="current-th"><?=i18n('Date');?></th>
     </tr>
   </thead>
