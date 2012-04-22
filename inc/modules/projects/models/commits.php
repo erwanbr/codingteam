@@ -35,6 +35,21 @@ class Commits {
 
 
     /**
+     * Count
+     *
+     * Return the overall number of reported bugs.
+     *
+     * @return
+     *   An integer.
+     */
+    function count()
+    {
+        $sql = $this->ct_db->select('projects_commits', FALSE, 'COUNT(id)');
+        return $sql[0]['COUNT(id)'];
+    }
+
+
+    /**
      * Get latests commits
      *
      * Return the latests commits for the whole forge or one project.

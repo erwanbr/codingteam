@@ -452,34 +452,29 @@ function getStaticPage($db, $page)
  * @return
  *   The new date.
  */
-function i18nDate($date, $lang, $relative=FALSE, $relative_phrase=TRUE)
+function i18nDate($date, $lang, $relative=FALSE)
 {
     if ($relative)
     {
-        if ($relative_phrase)
-            $e = '.';
-        else
-            $e = '';
-
         $current = new DateTime(date('Y-m-d H:i:s'));
         $old = new DateTime($date);
 
         $interval = $current->diff($old);
 
         if ($interval->y > 0)
-            $txt = i18n('About %(y)d %(yt)s and %(m)d %(mt)s ago'.$e,
+            $txt = i18n('About %(y)d %(yt)s and %(m)d %(mt)s ago.',
             array('y' => $interval->y, 'm' => $interval->m,
                   'yt' => ($interval->y > 1 ? i18n('years') : i18n('year')),
                   'mt' => ($interval->m > 1 ? i18n('months') : i18n('month'))
             ));
         elseif ($interval->m > 0)
-            $txt = i18n('About %(m)d %(mt)s and %(d)d %(dt)s ago'.$e,
+            $txt = i18n('About %(m)d %(mt)s and %(d)d %(dt)s ago.',
             array('m' => $interval->m, 'd' => $interval->d,
                   'mt' => ($interval->m > 1 ? i18n('months') : i18n('month')),
                   'dt' => ($interval->d > 1 ? i18n('days') : i18n('day'))
             ));
         elseif ($interval->d > 0)
-            $txt = i18n('About %(d)d %(dt)s and %(h)d %(ht)s ago'.$e,
+            $txt = i18n('About %(d)d %(dt)s and %(h)d %(ht)s ago.',
             array('d' => $interval->d, 'h' => $interval->h,
                   'dt' => ($interval->d > 1 ? i18n('days') : i18n('day')),
                   'ht' => ($interval->h > 1 ? i18n('hours') : i18n('hour'))
@@ -487,18 +482,18 @@ function i18nDate($date, $lang, $relative=FALSE, $relative_phrase=TRUE)
         elseif ($interval->h > 0)
         {
             if ($interval->h == 1 and $interval->i <= 15)
-                $txt = i18n('About one hour ago'.$e);
+                $txt = i18n('About one hour ago.');
             elseif ($interval->h == 1 and $interval-i > 15)
-                $txt = i18n('One hour ago'.$e);
+                $txt = i18n('One hour ago.');
             elseif ($interval->h > 1)
-                $txt = i18n('%(h)d hours ago'.$e, array('h' => $interval->h));
+                $txt = i18n('%(h)d hours ago.', array('h' => $interval->h));
         }
         elseif ($interval->m > 45)
-            $txt = i18n('About one hour ago'.$e);
+            $txt = i18n('About one hour ago.');
         elseif ($interval->m > 10)
-            $txt = i18n('%(m)d minutes ago'.$e, array('m' => $interval->i));
+            $txt = i18n('%(m)d minutes ago.', array('m' => $interval->i));
         else
-            $txt = i18n('A moment ago'.$e);
+            $txt = i18n('A moment ago.');
 
         return $txt;
     }

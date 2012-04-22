@@ -28,6 +28,21 @@ class Bugs {
 
 
     /**
+     * Count
+     *
+     * Return the overall number of reported bugs.
+     *
+     * @return
+     *   An integer.
+     */
+    function count()
+    {
+        $sql = $this->ct_db->select('projects_bugs', FALSE, 'COUNT(id)');
+        return $sql[0]['COUNT(id)'];
+    }
+
+
+    /**
      * Get project history
      *
      * Return a complete history for a project.

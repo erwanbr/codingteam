@@ -29,8 +29,9 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Index'),
-                                'feed'  => 'projects');
+        $this->metatags = array('title'      => i18n('Index'),
+                                'feed'       => 'projects',
+                                'javascript' => 'public/notepad.js');
     }
 
     function showFeed()
@@ -53,11 +54,13 @@ class View {
         {
             $construct['_homepagestyle_'] = 'enterprise';
             $news_limit = 6;
+            $commits_limit = 20;
         }
         else
         {
             $construct['_homepagestyle_'] = 'community';
-            $news_limit = 4;
+            $news_limit = 6;
+            $commits_limit = 4;
         }
 
         $this->project = getClass('projects.projects', $this->ct_db);
@@ -79,10 +82,20 @@ class View {
                               array('projects' => '<strong>'.$nbp.'</strong>',
                                     'users' => '<strong>'.$nbu.'</strong>'));
 
+        $construct['stats_projects'] = $nbp;
+        $construct['stats_users'] = $nbu;
+
+        // Projects statistics
+        $pr_commits = getClass('projects.commits', $this->ct_db);
+        $pr_bugs = getClass('project.bugs', $this->ct_db);
+
+        $construct['stats_bugs'] = i18nNumber($pr_bugs->count(), $this->lang);
+        $construct['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
+
         // Latest commits
         $i = 0;
         $commits = getClass('projects.commits', $this->ct_db);
-        $commits_list = $commits->getLatests(FALSE, 8);
+        $commits_list = $commits->getLatests(FALSE, $commits_limit * 2);
         $commits = array();
         foreach ($commits_list as $commit)
         {
@@ -99,7 +112,7 @@ class View {
                 continue;
             }
 
-            if ($i >= 4)
+            if ($i >= $commits_limit)
             {
                 $this->project->unload();
                 break;
@@ -159,6 +172,7 @@ class View {
             $this->project->load($list[$i]['projectid']);
             $project_dbname = htmlspecialchars($this->project->getDbname());
             $project_name = htmlspecialchars($this->project->getName());
+            $project_logo = htmlspecialchars($this->project->getLogo());
 
             $valid = $this->project->getValidity();
             $private = $this->project->getPrivacy();
@@ -189,7 +203,8 @@ class View {
             require_once(CT_BASEDIR.'/inc/classes/textview.php');    
             $textview = new Textview();
 
-            $txt = $textview->prepare($list[$i]['text'], $list[$i]['allow_nl2br']);
+            $basetext = map_str($list[$i]['text'], 100);
+            $txt = $textview->prepare($basetext, $list[$i]['allow_nl2br']);
             $_new['text'] = $txt;
 
             $_new['infos_a'] = i18n('Written by %(author)s',
@@ -197,10 +212,20 @@ class View {
                                            $user_name.'">'.$user_name.'</a>'));
 
             $_new['infos_b'] = i18nDate($list[$i]['datetime'],
-                                        $this->lang, TRUE, FALSE);
+                                        $this->lang, TRUE);
 
             $_new['project'] = '<a href="project/'.$project_dbname.'">'.
                                  $project_name.'</a>';
+
+            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
+            if ($project_logo == '!none!')
+                $_new['logourl'] = 'public/images/icons/mimetypes/'.
+                                   'application-x-executable_big.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$fi))
+                $_new['logourl'] = 'project/'.$project_dbname.
+                                   '/upload/'.$project_logo;
+            else
+                $_new['logourl'] = $project_logo;
 
             $_new['infos_date'] = i18nDate($list[$i]['datetime'], $this->lang);
 
@@ -240,7 +265,7 @@ class View {
         {
             $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
             $prj['name'] = htmlspecialchars($project['name']);
-            $prj['downloads'] = $project['downloads'];
+            $prj['downloads'] = i18nNumber($project['downloads'], $this->lang);
 
             array_push($downloaded_projects, $prj);
         }
@@ -269,6 +294,72 @@ class View {
                                                  i18n('RSS').'</a>',
                                         'atom' => '<a href="atom/projects">'.
                                                   i18n('Atom').'</a>'));
+
+        // Most popular projects
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        $prj = $this->project->getProjectsByWhere(FALSE, 'popularity',
+                                                         'LIMIT 3', 'DESC');
+        $projects = $prj[1];
+        $construct['popular_projects'] = array();
+        $ntb = '';
+        $a = 0;
+
+        foreach ($projects as $project)
+        {
+            $arr = array();
+            $project_name = htmlspecialchars($project['name']);
+            $project_dbname = htmlspecialchars($project['dbname']);
+            $project_logo = htmlspecialchars($project['logo']);
+            $project_text = htmlspecialchars($project['oneline']);
+            $project_tags = htmlspecialchars($project['tags']);
+            $project_category = $project['category'];
+            $project_downloads = $project['downloads'];
+
+            $arr['name'] = $project_name;
+            $arr['dbname'] = $project_dbname;
+            $arr['text'] = $project_text;
+            $arr['downloads'] = i18nNumber($project_downloads, $this->lang);
+
+            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
+            if ($project_logo == '!none!')
+                $arr['logourl'] = 'public/images/icons/mimetypes/'.
+                                   'application-x-executable_big.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$fi))
+                $arr['logourl'] = 'project/'.$project_dbname.
+                                   '/upload/'.$project_logo;
+            else
+                $arr['logourl'] = $project_logo;
+
+            $arr['tags'] = array();
+            $tags_list = explode(' ', $project_tags);
+            for($i=0; $i<sizeof($tags_list); $i++)
+                if (!empty($tags_list[$i]))
+                    array_push($arr['tags'],
+                               array(urlencode($tags_list[$i]),
+                                     $tags_list[$i]));
+
+            $catarray = explode('-', $project_category);
+            $arr['categories'] = '';
+            for ($j=0; $j<count($catarray); $j++)
+            {
+                if ($j == 0)
+                    $cat = $catarray[$j];
+                else
+                    $cat = $catarray[0].'-'.$catarray[$j];
+
+                $arr['categories'] .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
+                if (count($catarray) > 1 && $j == 0)
+                    $arr['categories'] .= ' » ';
+            }
+
+            $arr['tab'] = $a;
+            $ntb .= "'header".$a."',";
+            $a ++;
+
+            array_push($construct['popular_projects'], $arr);
+        }
+
+        $construct['ntb'] = mb_substr($ntb, 0, -1);
 
         return $construct;
     }

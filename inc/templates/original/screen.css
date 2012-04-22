@@ -681,3 +681,18 @@ a.pheader:link, a.pheader:visited {
 .feed {
   color: #2F4F4F;
 }
+
+div.mostpopularlinks a:link, div.mostpopularlinks a:visited {
+  color: #0E3970;
+  background-color: #f0f0f0;
+  padding: 5px;
+  border-radius: 5px;
+  box-shadow: 2px 2px 5px #ccc;
+  font-weight: bold;
+  border: 1px #8E8E8E;
+}
+
+div.mostpopularlinks a:hover {
+  text-decoration: none;
+  background-color: #ccc;
+}

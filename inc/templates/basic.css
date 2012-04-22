@@ -1077,3 +1077,7 @@ a.pheader:hover {
   margin-left: 5px;
   float: right;
 }
+
+div.mostpopularlinks {
+  float: right;
+}

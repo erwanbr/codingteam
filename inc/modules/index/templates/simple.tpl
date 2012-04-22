@@ -1,4 +1,4 @@
 <? if ($static): ?>
-  <h2><?=$static['title'];?></h2>
+  <h1><?=$static['title'];?></h1>
   <?=$static['content'];?>
 <? endif; ?>
