@@ -72,6 +72,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     $db_database = $xml->db->database;
     $db_username = $xml->db->username;
     $db_password = $xml->db->password;
+    date_default_timezone_set($xml->config->timezone);
 
     // Database connection
     require($basedir.'/inc/classes/db.php');
