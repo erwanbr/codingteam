@@ -51,7 +51,7 @@
 <? else: ?>
 
   <div style="width: 28%;float: right;margin-top: -0.9em;">
-    <h2><?=i18n('Quelques statistiques');?></h2>
+    <h2><?=i18n('A few statistics');?></h2>
     <table style="padding-left: 10px;width: 100%;" class="background_minor border_bottom border_left">
       <tr>
         <td><?=i18n('Registered projects:');?></td>
