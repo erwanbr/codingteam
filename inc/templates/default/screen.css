@@ -3,7 +3,7 @@
 /* General colors */
 
 body {
-  background-color: #111111;
+  background-color: #1C1C1C;
   color: #000000;
 }
 
@@ -406,8 +406,8 @@ input:focus, textarea:focus {
 /* Module menu */
 
 .precontent {
-  padding: 5px;
   background-color: #1c1c1c;
+  padding: 0.1px;
 }
 
 .precontent .pheader {
@@ -467,21 +467,29 @@ input:focus, textarea:focus {
 }
 
 #rootmenu .submenu, #rootmenu .subsubmenu {
-  background-color: #fff;
+  border-left: 1px #8e8e8e solid;
+  border-right: 1px #8e8e8e solid;
+  border-top: 1px #8e8e8e solid;
+  background-color: #1C1C1C;
+  -moz-border-radius-topright: 10px;
+  border-top-right-radius: 10px;
+  -moz-border-radius-bottomleft: 10px;
+  border-bottom-left-radius: 10px;
+  -moz-box-shadow: 0px 0px 10px #696969;
+  box-shadow: 2px 2px 10px #696969;
+  padding: 2px 2px 2px 2px;
 }
 
 #rootmenu .submenu li a, #rootmenu .subsubmenu li a {
-  -moz-border-radius: 0px;
-  border-radius: 0px;
+  background-color: transparent;
 }
 
 #rootmenu .submenu li a:link, #rootmenu .submenu li a:visited, #rootmenu .subsubmenu li a:link, #rootmenu .subsubmenu li a:visited {
-  color: #000;
-  background-color: #8e8e8e;
+  color: #ccc;
 }
 
 #rootmenu .submenu li a:hover, #rootmenu .subsubmenu li a:hover {
-  background-color: #696969;
+  background-color: #111;
 }
 
 #rootmenu .submenu, #rootmenu .subsubmenu {
@@ -490,14 +498,11 @@ input:focus, textarea:focus {
 
 #rootmenu .subsubmenu {
   margin-top: -2.0em;
-  border-left: 5px #696969 solid;
+  border-left: 1px #696969 solid;
 }
 
 #rootmenu .submenu li, #rootmenu .subsubmenu li {
   background-color: transparent;
-  border-left: 1px #ccc solid;
-  border-right: 1px #ccc solid;
-  border-top: 1px #ccc solid;
   padding: 0px;
 }
 
