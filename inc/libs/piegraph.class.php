@@ -42,8 +42,10 @@ class PieGraph
 		}
 		$this->starttime = microtime();
 		$this->display_creation_time = false;
-		/*asort($data);
-        $this->data 		= array_reverse($data, TRUE);*/$this->data = $data;
+		asort($data);
+                $this->data 		= array_reverse($data, TRUE);
+
+
 		$this->pie_width 	= $w;
 		$this->pie_height	= $h;
 		$this->pre_colors	= array(
@@ -150,17 +152,23 @@ class PieGraph
 		$c=0;
 		foreach($this->data as $key => $value)
 		{
+
 			$percent = $value/$this->total*100;
 			$fill  = ($percent*3.6);
 			$fill  = ($fill>360) ? 360 : $fill;
 			$end   = round($start+$fill);
 			$end   = ($end >360) ? 360 : $end;
+
+                        $before_end = $end;
+                        if ($start == $end)
+                            $end += 1;
+
 			if($num==$c)
 			{
 				$end   = ($end < 360) ? 360 : $end;
 			}
 			$this->pie_data[$key] = array($start, $end);
-			$start = $end;
+			$start = $before_end;
 			$c++;
 		}
     }
