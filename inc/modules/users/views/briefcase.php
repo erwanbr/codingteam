@@ -49,6 +49,8 @@ class View {
         $this->size = 0;
         $this->files = 0;
 
+        $fis = array();
+        $ctn = array();
         $dir = opendir($this->folder);
         while ($file = readdir($dir))
             if (!in_array($file, array('.', '..')))
@@ -60,9 +62,17 @@ class View {
 
                 $this->size += $s;
                 $this->files ++;
-                array_push($this->content, array(format_size($s), $file, $l));
+
+                $ctn[$file] = array(format_size($s), $l);
+                array_push($fis, $file);
             }
         closedir($dir);
+
+        natcasesort($fis);
+        foreach ($fis as $item)
+            array_push($this->content, array($ctn[$item][0],
+                                             $item,
+                                             $ctn[$item][1]));
 
         // Meta tags
         $this->metatags = array('title' => i18n('Briefcase'));
