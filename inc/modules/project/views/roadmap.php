@@ -246,6 +246,18 @@ class View {
         $construct['listadm'] = mb_substr($listadm, 0, -2);
 
         // Statistics
+        $all = $this->project_bugs->count(array('projectid' => $this->id));
+        $res = $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'resolved')) + $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'rejected'));
+
+        $construct['all_bugs'] = $all;
+        $construct['res_bugs'] = $res;
+        $construct['ope_bugs'] = $all - $res;
+        $construct['unv_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'version' => ''));
+
+        $construct['global_closed'] = (int)($res * 100 / $all);
+        $construct['global_open'] = $all - $res;
+        $construct['global_percent'] = (int)($res * 100 / $all);
+
         $contribs_sum = 0;
         $contribs_str = '';
         $others_sum = 0;

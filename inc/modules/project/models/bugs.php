@@ -32,12 +32,14 @@ class Bugs {
      *
      * Return the overall number of reported bugs.
      *
+     * @param $where (optional)
+     *   A SQL rule.
      * @return
      *   An integer.
      */
-    function count()
+    function count($where=FALSE)
     {
-        $sql = $this->ct_db->select('projects_bugs', FALSE, 'COUNT(id)');
+        $sql = $this->ct_db->select('projects_bugs', $where, 'COUNT(id)');
         return $sql[0]['COUNT(id)'];
     }
 

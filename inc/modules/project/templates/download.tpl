@@ -9,7 +9,7 @@
     <thead>
       <tr>
         <th colspan="3" style="width: 30%;">Filename</th>
-        <th style="width: 17%;"><?=i18n('Hash');?></th>
+        <th style="width: 17%;"><?=i18n('Hash (md5)');?></th>
         <th style="width: 5%;"><?=i18n('Size');?></th>
         <th style="width: 10%;"><?=i18n('Downloads');?></th>
         <th style="width: 12%;"><?=i18n('Date added');?></th>

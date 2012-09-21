@@ -51,6 +51,51 @@
       </script>
     </td>
     <td style="vertical-align: top;padding-left: 15px;">
+      <h3 style="margin-top: 0px;margin-bottom: 15px;padding-top: 15px;"><?=i18n('Overall progression');?></h3>
+
+      <table style="width: 100%;">
+        <tr>
+          <td>
+            <div>
+              <div class="progressbar progressbar_left" style="background: #C1FFC1;width:<?=$global_closed;?>px;height: 10px;">&nbsp;</div>
+              <div class="progressbar progressbar_right" style="background: #FFDAB9;width:<?=$global_open;?>px;height: 10px;">&nbsp;</div>
+            </div>
+          </td>
+          <td style="width: 60px;">
+            <span style="font-weight: bold;"><?=$global_percent;?>%</span>
+          </td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top: 0px;margin-bottom: 15px;padding-top: 15px;"><?=i18n('Statistics');?></h3>
+
+      <table style="width: 100%;">
+        <tr>
+          <td style="width: 16px;padding-right: 10px;">
+            <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30"><img src="public/images/icons/stock/data/stock_data-sources-hand.png" alt="icon" /></a>
+          </td>
+          <td style="vertical-align: top;"><?=i18n('%(all_bugs)s bugs filed', array('all_bugs' => '<strong>'.$all_bugs.'</strong>'));?></td>
+        </tr>
+        <tr>
+          <td style="width: 16px;padding-right: 10px;">
+            <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1"><img src="public/images/icons/stock/data/stock_data-sources-new.png" alt="icon" /></a>
+          </td>
+          <td style="vertical-align: top;"><?=i18n('%(ope_bugs)s open bugs', array('ope_bugs' => '<strong>'.$ope_bugs.'</strong>'));?></td>
+        </tr>
+        <tr>
+          <td style="width: 16px;padding-right: 10px;">
+            <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;closed=1"><img src="public/images/icons/stock/data/stock_data-sources-delete.png" alt="icon" /></a>
+          </td>
+          <td style="vertical-align: top;"><?=i18n('%(res_bugs)s closed bugs', array('res_bugs' => '<strong>'.$res_bugs.'</strong>'));?></td>
+        </tr>
+        <tr>
+          <td style="width: 16px;padding-right: 10px;">
+            <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;withversion=1&amp;version="><img src="public/images/icons/stock/data/stock_database.png" alt="icon" /></a>
+          </td>
+          <td style="vertical-align: top;"><?=i18n('%(unv_bugs)s unversioned bugs', array('unv_bugs' => '<strong>'.$unv_bugs.'</strong>'));?></td>
+        </tr>
+      </table>
+
       <h3 style="margin-top: 0px;margin-bottom: 15px;padding-top: 15px;"><?=i18n('Distribution');?></h3>
 
       <img src="svg/project/<?=$_dbname;?>/pie/<?=$stats_repart_total;?>/100x80/<?=$stats_repart;?>" alt="pie" />

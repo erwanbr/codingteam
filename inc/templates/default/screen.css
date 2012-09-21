@@ -876,10 +876,13 @@ input:focus, textarea:focus {
   -moz-border-radius: 10px;
   border-radius: 10px;
   border: 1px #6B8E23 solid;
+  -moz-transition: background-color .3s ease-out;
+  transition: background-color .3s ease-out;
+  text-shadow: 1px 1px 5px #ccc;
 }
 
 #content a.downloadbutton:hover {
-  background-color: #7CCD7C;
+  background-color: #70DE7C;
 }
 
 #content h2.tablinks a {

@@ -39,14 +39,16 @@
           </td>
           <td style="vertical-align: top;">
             <div style="float: right;margin-left: 5px;">
-              <a href="api/project/<?=$_dbname;?>">
-                <span style="background-image: url('public/images/icons/mimetypes/text-html.png');" class="button"><?=i18n('OpenForge API');?></span></a>
+              <a href="project/<?=$_dbname;?>/statistics">
+                <span style="background-image: url('public/images/icons/stock/chart/stock_chart-edit-type.png');" class="button"><?=i18n('Statistics');?></span></a>
+              <a href="project/<?=$_dbname;?>/roadmap">
+                <span style="background-image: url('public/images/icons/categories/preferences-system.png');" class="button"><?=i18n('Roadmap');?></span></a>
+              <a href="project/<?=$_dbname;?>/browse">
+                <span style="background-image: url('public/images/icons/places/folder-remote.png');" class="button"><?=i18n('Source code');?></span></a>
               <? if ($donation): ?>
                 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=<?=$donation['id'];?>&amp;item_name=<?=$_name;?>%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code=<?=$donation['cur'];?>&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
                   <span style="background-image: url('public/images/icons/mimetypes/application-certificate.png');" class="button"><?=i18n('Make a donation');?></span></a>
               <? endif; ?>
-              <a href="project/<?=$_dbname;?>/statistics">
-                <span style="background-image: url('public/images/icons/stock/chart/stock_chart-edit-type.png');" class="button"><?=i18n('Statistics');?></span></a>
             </div>
           </td>
         </tr>
