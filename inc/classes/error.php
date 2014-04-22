@@ -85,7 +85,7 @@ class ErrorHandler
     function displayError($error, $status, $http='')
     {
         // If the configuration tell to ignore E_NOTICE, ignore them
-        if (!$this->show_notice && $status == 3 && $error[0] == 8)
+        if (!$this->show_notice && $status == 3 && ($error[0] == 8 || $error[0] == 8192))
             return FALSE;
 
         /* In this file, if an external server (for OpenForge external search)
