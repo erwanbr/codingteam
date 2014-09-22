@@ -682,7 +682,9 @@ function svn_decode($str)
 {
     if (mb_detect_encoding($str) == 'ASCII')
     {
-        $new = preg_replace('/(\?\\\)(\\d+)/ei', 'chr(intval(\'\\2\'))', $str);
+        $new = preg_replace_callback('/(\?\\\)(\\d+)/i', function ($m) {
+            return chr(intval($m[2]));
+        }, $str);
         $final = html_entity_decode($new, ENT_COMPAT, 'UTF-8');
 
         return htmlspecialchars($final);
