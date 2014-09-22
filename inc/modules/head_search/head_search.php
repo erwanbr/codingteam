@@ -26,7 +26,7 @@ class head_search {
         if ($this->page[1] == 'project' && isset($this->page[2]))
             $this->in_array = array('projects-bugs' => i18n('Bugs'),
                                     'projects-doc' => i18n('Documentation'),
-                                    'projects-forum' => i18n('Forum'),
+                    	                'projects-forum' => i18n('Forum'),
                                     'projects-news' => i18n('News'));
         else
             $this->in_array = array('projects' => i18n('Projects'),
@@ -46,41 +46,22 @@ class head_search {
     {
         echo '
         <form action="search/" method="get">
-          <p style="float: left;padding-right: 3px;">';
+          <div class="input">';
 
         if ($this->page[1] == 'project' && isset($this->page[2]))
         {
             echo '<input type="hidden" name="project" value="'.
                  htmlspecialchars($this->page[2]).'" />';
 
-            $prj = getClass('projects.projects', $this->ct_db);
-            $prj->load($this->page[2], 'dbname');
-            $prjname = htmlspecialchars($prj->getName());
-            $text = i18n('Search in %(project)s',
-                         array('project' => map_str($prjname, 15)));
+            $text = i18n('Search in this project');
         }
         else
             $text = i18n('Search');
 
-        echo '<input type="text" size="10" maxlength="255" name="keyword" '.
-             'style="width: 150px;" />
-             <select name="in" style="width: 140px;">';
-
-        foreach ($this->in_array as $key => $value)
-        {
-            echo '<option value="'.$key.'">';
-
-            $explode = explode('-', $key);
-            if (isset($explode[1]) &&
-                !($this->page[1] == 'project' && isset($this->page[2])))
-                echo '&nbsp;&nbsp;';
-
-            echo $value.'</option>';
-        }
-
-        echo '</select>
-            <input class="submit" type="submit" value="'.$text.'" />
-          </p>
+        echo '<label for="inputsearch">'.$text.'</label>
+              <input type="text" size="10" maxlength="255" name="keyword"
+                                                         id="inputsearch" />
+          </div>
         </form>';
     }
 }

@@ -820,7 +820,7 @@ class Template {
                ($tab['module'] == 'index' && $this->page[1] != 'project' &&
                 !in_array($this->page[1], $modlist)))
                 $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
-                           '" id="current">'.htmlspecialchars($tab['title']).
+                           '" class="current">'.htmlspecialchars($tab['title']).
                            '</a></li>';
             else
                 $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
@@ -908,37 +908,12 @@ class Template {
         else
             $temp['view:pagemenu'] = '';
 
-       // Add infos links
-        $temp['view:infos'] = '<ul>';
-
-        if ($this->ct_session->isLogged())
-            $temp['view:infos'] .= '<li><a href="projects/add">'.
-                                   i18n('Add a project').'</a></li>';
-        else
-            $temp['view:infos'] .= '<li><a href="users/register">'.
-                                   i18n('Register').'</a></li>';
-
-        $temp['view:infos'] .= '</ul>';
-
-        $cfg = getClass('config', $this->ct_db);
-
-        // Add the informationbox
-        if ($cfg->get('global', 'show-informationbox')) 
-            $temp['tpl:informationbox'] = '<div id="informationbox">'.
-                                          '        <div id="search">'.
-                                          '        '.$temp['view:head_search'].
-                                          '        </div>'.
-                                          '        <div id="infos">'.
-                                          '        '.$temp['view:infos'].
-                                          '        </div>'.
-                                          '    </div>';
-        else
-            $temp['tpl:informationbox'] = '';
-
         // Add the page main content
         $temp['view:pagecontent'] = $page_content;
 
         // Finally, stop the execution time here
+        $cfg = getClass('config', $this->ct_db);
+
         $sec = round(microtime(true) - $this->start_time, 2);
         $sqlsec = $this->ct_db->getExecutionTime();
         if ($cfg->get('global', 'show-exectime'))

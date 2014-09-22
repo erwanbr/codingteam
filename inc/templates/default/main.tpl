@@ -11,52 +11,58 @@
   </head>
   <body>
 
-    <div id="precontainer">
+<div id="container">
 
     <div id="header">
-        <div class="boxcontent">
-            <div class="headerimg"><a href="index">&nbsp;</a></div>
-            <h1>{slogan}</h1>
+        <div id="header-content">
 
-            <div id="member">
-                {view:head_member}
+            <div id="header-title">
+                <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
+                <h1><a href="">CodingTeam</a></h1>
             </div>
-        </div>
-    </div>
 
-    <div id="navcontainer">
-        <div class="boxcontent">
-            {tpl:informationbox}
+        <div>
 
-            <ul id="navlist">
+        <div id="header-menu">
+            <ul>
                 {tpl:notepadmenu}
             </ul>
         </div>
     </div>
 
-    </div>
-    <div id="container">
+    <div id="precontent">
 
-    {view:pagemenu}
+        <div id="precontent-user">
+            {view:head_member}
+        </div>
+
+        <div id="precontent-search">
+            {view:head_search}
+        </div>
+
+    </div>
 
     <div id="content">
-        {view:pagecontent}
+
+        {view:pagemenu}
+
+        <div id="page">
+            {view:pagecontent}
+        </div>
+
     </div>
 
     <div id="footer">
-        <div id="powered">
-            <a href="http://codingteam.net/project/codingteam">{poweredby}</a><br />
-            <a href="http://codingteam.org"><strong>http://codingteam.org</strong></a>
-        </div>
         <p>
-            Copyright © 2007-2012 CodingTeam <a href="admin" class="admin">{link_admin}</a><br />
-            <a href="index/about">{link_about}</a> - <a href="index/tou">{link_tou}</a><br />
+            Copyright © 2007-2014 CodingTeam <a href="admin" class="admin">{link_admin}</a><br />
+            {execution_time}
+        </p>
+        <p>
+            <a href="index/about">{link_about}</a> - <a href="index/tou">{link_tou}</a>
         </p>
     </div>
 
-    </div>
-
-    {execution_time}
+</div>
 
   </body>
 </html>
