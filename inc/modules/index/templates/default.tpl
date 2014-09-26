@@ -1,104 +1,52 @@
-<? if ($_homepagestyle_ == 'enterprise'): ?>
-
-  <? if ($static): ?>
-    <h1><?=$static['title'];?></h1>
-    <?=$static['content'];?>
-  <? endif; ?>
-
-  <div class="center" style="margin-top: 10px;"><?=$stats;?></div>
-  <hr />
-
-  <div style="width: 38%;float: right;margin-top: -0.9em;">
-    <h2><?=i18n('Latest commits');?></h2>
-
-    <ul>
-    <?php foreach($commits as $commit): ?>
-      <li class="background_normal"><a href="<?=$commit['link'];?>" title="<?=$commit['title'];?>">
-        <strong><?=$commit['log'];?></strong></a><br />
-        <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-          <?=$commit['infos'];?></span>
-      </li>
-    <?php endforeach; ?>
-    </ul>
-  </div>
-
-  <div style="width: 60%;">
-    <h2><?=i18n('Projects news');?></h2>
-
-    <?php foreach($news as $new): ?>
-      <h3><a href="<?=$new['link'];?>" title="<?=$new['title'];?>"><?=$new['news'];?></a></h3>
-      <div class="background_normal" style="margin-left: 10px;">
-        <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-        <?=$new['project'];?> - <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span></span>
-      </div>
-    <?php endforeach; ?>
-  </div>
-
-
-  <div style="margin-top: 15px;width: 100%;clear: both;">
-    <h2><?=i18n('Projects categories');?></h2>
-
-    <ul>
-    <?php foreach($categories as $category): ?>
-      <li style="float: left;width: 31%;">
-        <a href="<?=$category['link'];?>"><?=$category['title'];?></a></li>
-    <?php endforeach; ?>
-    </ul>
-  </div>
-
-<p style="clear: both;">&nbsp;</p>
-
-<? else: ?>
-
-  <div style="width: 28%;float: right;margin-top: -0.9em;">
+  <div style="width: 38%;float: right;">
     <h2><?=i18n('A few statistics');?></h2>
     <table style="padding-left: 10px;width: 100%;" class="background_minor border_bottom border_left">
       <tr>
-        <td><?=i18n('Registered projects:');?></td>
-        <td><strong><?=$stats_projects;?></strong></td>
-      </tr>
-      <tr>
-        <td><?=i18n('Registered users:');?></td>
-        <td><strong><?=$stats_users;?></strong></td>
-      </tr>
-      <tr>
-        <td><?=i18n('Reported bugs:');?></td>
-        <td><strong><?=$stats_bugs;?></strong></td>
-      </tr>
-      <tr>
-        <td><?=i18n('Commits stored:');?></td>
-        <td><strong><?=$stats_ci;?></strong></td>
-      </tr>
+        <td style="width: 20px;"><img src="public/images/icons/project-homepage.png" alt="registered projects" /></td>
+        <td><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></td>
 
+        <td style="width: 20px;"><img src="public/images/icons/users-registered.png" alt="registered users" /></td>
+        <td><?=i18n('%(val)s registered users', array('val' => '<strong>'.$stats_users.'</strong>'));?></td>
+      </tr>
+      <tr>
+        <td style="width: 20px;"><img src="public/images/icons/project-bug.png" alt="project bug" /></td>
+        <td><?=i18n('%(val)s reported bugs', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></td>
+
+        <td style="width: 20px;"><img src="public/images/icons/project-commits.png" alt="project commit" /></td>
+        <td><?=i18n('%(val)s commits stored', array('val' => '<strong>'.$stats_ci.'</strong>'));?></td>
+      </tr>
+      <tr>
+        <td style="width: 20px;"><img src="public/images/icons/project-forum.png" alt="project forum" /></td>
+        <td><?=i18n('%(val)s forum topics', array('val' => '<strong>'.$stats_forum.'</strong>'));?></td>
+
+        <td style="width: 20px;"><img src="public/images/icons/project-documentation.png" alt="project doc" /></td>
+        <td><?=i18n('%(val)s documentation pages', array('val' => '<strong>'.$stats_doc.'</strong>'));?></td>
+      </tr>
     </table>
-  </div>
 
-  <div style="width: 70%;">
-  <? if ($static): ?>
-    <h1><?=$static['title'];?></h1>
-    <?=$static['content'];?>
-  <? endif; ?>
-  </div>
+    <p class="spacer">&nbsp;</p>
 
-  <div style="width: 38%;float: right;">
     <h2><?=i18n('Latest commits');?></h2>
 
-    <ul>
+    <ul class="nostyle">
     <?php foreach($commits as $commit): ?>
-      <li class="background_normal"><a href="<?=$commit['link'];?>" title="<?=$commit['title'];?>">
+      <li style="background: url('public/images/icons/project-commit.png') no-repeat 2px 1px transparent;padding-left: 25px;margin-bottom: 10px;">
+        <a href="<?=$commit['link'];?>" title="<?=$commit['title'];?>">
         <strong><?=$commit['log'];?></strong></a><br />
-        <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
-          <?=$commit['infos'];?></span>
+        <span class="text_minus"><?=$commit['infos'];?></span><br />
+        <span class="text_minus" title="<?=$commit['date'];?>"><?=$commit['datetxt'];?></span>
       </li>
     <?php endforeach; ?>
     </ul>
+
+    <p class="spacer">&nbsp;</p>
 
     <h2><?=i18n('Most downloaded projects');?></h2>
     <table style="width: 100%;">
       <thead>
         <tr>
           <th><?=i18n('Project name');?></th>
-          <th style="width: 20%;"><?=i18n('Downloads');?></th>
+          <th style="width: 35%;"><?=i18n('Downloads');?></th>
         </tr>
       </thead>
       <tfoot>
@@ -117,12 +65,14 @@
       </tbody>
     </table>
 
+    <p class="spacer">&nbsp;</p>
+
     <h2><?=i18n('Latest projects');?></h2>
     <table style="width: 100%;">
       <thead>
         <tr>
           <th><?=i18n('Project name');?></th>
-          <th style="width: 20%;"><?=i18n('Registered');?></th>
+          <th style="width: 35%;"><?=i18n('Registered');?></th>
         </tr>
       </thead>
       <tfoot>
@@ -141,11 +91,19 @@
       </tbody>
     </table>
 
-    <div class="feed" style="background-image: url('public/images/feed.png');">
-      <?=$feed;?></div>
+    <div class="feed"><?=$feed;?></div>
   </div>
 
   <div style="width: 60%;">
+    <? if ($static): ?>
+      <h1><?=$static['title'];?></h1>
+      <div style="text-align: justify;">
+        <?=$static['content'];?>
+      </div>
+    <? endif; ?>
+
+    <p class="spacer">&nbsp;</p>
+
     <h2><?=i18n('Projects news');?></h2>
 
     <table style="width: 100%;">
@@ -154,72 +112,41 @@
         <td style="width: 24px;vertical-align: top;">
           <img src="<?=$new['logourl'];?>" alt="news logo" style="width: 24px;" />
         </td>
-        <td style="vertical-align: top;">
+        <td style="vertical-align: top;padding-bottom: 10px;">
           <a href="<?=$new['link'];?>" title="<?=$new['title'];?>">
             <strong><?=$new['news'];?></strong></a><br />
-          <span style="font-style: italic;font-size: 0.8em;" class="text_normal">
+          <span class="text_minus">
             <?=$new['project'];?> - <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span></span>
         </td>
       </tr>
     <?php endforeach; ?>
     </table>
 
-    <h2><?=i18n('Projects categories');?></h2>
-    <ul>
-    <?php foreach($categories as $category): ?>
-      <li style="float: left;width: 22%;font-size: x-small;">
-        <a href="<?=$category['link'];?>"><?=$category['title'];?></a></li>
-    <?php endforeach; ?>
-    </ul>
-
-    <div style="clear: left;height: 1px;">&nbsp;</div>
+    <p class="spacer">&nbsp;</p>
 
     <h2><?=i18n('Most popular projects');?></h2>
 
     <? foreach($popular_projects as $project): ?>
-      <div id="htab<?=$project['tab'];?>" class="mostpopulardivs">
         <table style="width: 100%;">
           <tr>
-            <td style="width: 80px;vertical-align: top;">
-              <img src="<?=$project['logourl'];?>" alt="<?=$project['name'];?>" style="width: 80px;" />
+            <td style="width: 50px;vertical-align: top;">
+              <img src="<?=$project['logourl'];?>" alt="<?=$project['name'];?>" style="width: 48px;max-height: 48px;" />
             </td>
-            <td style="vertical-align: top;padding-left: 10px;">
+            <td style="vertical-align: top;padding-left: 10px;padding-bottom: 15px;">
               <div style="float: right;">
+                <strong><?=$project['categories'];?></strong>
+              </div>
+              <h3 style="margin: 0;"><a href="project/<?=$project['dbname'];?>"><?=$project['name'];?></a></h3>
+              <span class="text_normal"><?=$project['text'];?></span>
+              <div class="tags">
                 <? foreach ($project['tags'] as $tag): ?>
-                  <a href="projects/browse/tags/<?=$tag[0];?>" class="ptag"><strong><?=$tag[1];?></strong></a> 
+                  <p><a href="projects/browse/tags/<?=$tag[0];?>"><span><?=$tag[1];?></span></a></p>
                 <? endforeach; ?>
               </div>
-              <h3 style="margin: 0;padding: 0;"><a href="project/<?=$project['dbname'];?>"><?=$project['name'];?></a></h3>
-              <?=$project['text'];?>
-              <hr />
-              <ul>
-                <li style="list-style-image: none;list-style-type: none;margin-left: 0px;">
-                  <?=i18n('Overall downloads number: %(number)s', array('number' => '<strong>'.$project['downloads'].'</strong>'));?>
-                </li>
-                <li style="list-style-image: none;list-style-type: none;margin-left: 0px;">
-                  <?=i18n('Category: %(cat)s', array('cat' => '<strong>'.$project['categories'].'</strong>'));?>
-                </li>
-              </ul>
             </td>
           </tr>
         </table>
-      </div>
     <? endforeach; ?>
-
-    <div class="mostpopularlinks">
-      <? foreach($popular_projects as $project): ?>
-        <a href="index#header<?=$project['tab'];?>" onclick="javascript:toggle_show('htab', 'header<?=$project['tab'];?>');" id="htablink<?=$project['tab'];?>"><?=$project['tab']+1;?></a>
-      <? endforeach; ?>
-    </div>
-
-    <script type="text/javascript">
-      var pages = new Array(<?=$ntb;?>);
-      start_notepad('htab', pages);
-    </script>
   </div>
 
-  <div style="margin-top: 15px;width: 100%;clear: both;">
-    &nbsp;
-  </div>
-
-<? endif; ?>
+  <p class="spacer" style="clear: both;">&nbsp;</p>

@@ -30,8 +30,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => i18n('Index'),
-                                'feed'       => 'projects',
-                                'javascript' => 'public/notepad.js');
+                                'feed'       => 'projects');
     }
 
     function showFeed()
@@ -47,22 +46,9 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
-        $config = getClass('config', $this->ct_db);
-        $pagestyle = $config->get('global', 'homepage-style');
-
-        if ($pagestyle == 'enterprise')
-        {
-            $construct['_homepagestyle_'] = 'enterprise';
-            $news_limit = 10;
-            $commits_limit = 15;
-        }
-        else
-        {
-            $construct['_homepagestyle_'] = 'community';
-            $news_limit = 6;
-            $commits_limit = 4;
-        }
-
+        $news_limit = 10;
+        $commits_limit = 7;
+        
         $this->project = getClass('projects.projects', $this->ct_db);
 
         // Welcome message
@@ -77,10 +63,6 @@ class View {
         // Statisctics
         $nbu = i18nNumber($users->getUsersNumber(), $this->lang);
         $nbp = i18nNumber($this->project->countProjects(), $this->lang);
-        $construct['stats'] = i18n('Registered projects: %(projects)s - '.
-                                   'Registered users: %(users)s',
-                              array('projects' => '<strong>'.$nbp.'</strong>',
-                                    'users' => '<strong>'.$nbu.'</strong>'));
 
         $construct['stats_projects'] = $nbp;
         $construct['stats_users'] = $nbu;
@@ -88,9 +70,13 @@ class View {
         // Projects statistics
         $pr_commits = getClass('projects.commits', $this->ct_db);
         $pr_bugs = getClass('project.bugs', $this->ct_db);
+        $pr_forum = getClass('project.forum', $this->ct_db);
+        $pr_doc = getClass('project.doc', $this->ct_db);
 
         $construct['stats_bugs'] = i18nNumber($pr_bugs->count(), $this->lang);
         $construct['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
+        $construct['stats_forum'] = i18nNumber($pr_forum->count(), $this->lang);
+        $construct['stats_doc'] = i18nNumber($pr_doc->count(), $this->lang);
 
         // Latest commits
         $i = 0;
@@ -141,6 +127,10 @@ class View {
             $_commit['title'] = svn_decode($commit['log']);
             $_commit['log'] = map_str(svn_decode($commit['log']), 40);
 
+            $_commit['date'] = i18nDate($commit['datetime'], $this->lang);
+            $_commit['datetxt'] = i18nDate($commit['datetime'],
+                                           $this->lang, TRUE);
+
             if ($this->project->getSCM() == 'git')
                 $userev = mb_substr($commit['new_rev'], 0, 7);
             else
@@ -148,7 +138,7 @@ class View {
 
             $_commit['infos'] = i18n('Revision %(rev)s commited by %(author)s'.
                                      ' on %(project)s',
-                                array('rev'     => $userev,
+                                array('rev'     => '<strong>'.$userev.'</strong>',
                                       'author'  => $user_name,
                                       'project' => '<a href="project/'.
                                                    $project_dbname.'">'.
@@ -235,24 +225,6 @@ class View {
             $a ++;
         }
         $construct['news'] = $_news;
-
-        // Categories
-        require(CT_BASEDIR.'/inc/data/categories.php');
-        asort($categories);
-        $_categories = array();
-        foreach ($categories as $key => $value)
-        {
-            $catarray = explode('-', $key);
-
-            if (empty($catarray[1]))
-            {
-                $cat['link'] = 'projects/browse/category/'.$key;
-                $cat['title'] = $value;
-
-                array_push($_categories, $cat);
-            }
-        }
-        $construct['categories'] = $_categories;
 
         // Most downloaded projects
         $projects_list = $this->project->listProjects(array(

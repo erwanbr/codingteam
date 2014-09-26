@@ -61,15 +61,15 @@ class Doc {
      * Count
      *
      * Count all items.
-     * @param $project
+     * @param $project (optional)
      *   A project identifier.
      * @ return
      *   An integer.
      */
-     function count($projectid)
+     function count($projectid=FALSE)
      {
         $sql = $this->ct_db->select('projects_doc',
-                                    array('projectid' => $projectid),
+                                    (($projectid) ? array('projectid' => $projectid) : NULL),
                                     'COUNT(*)');
 
         return $sql[0]['COUNT(*)'];

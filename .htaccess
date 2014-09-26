@@ -25,5 +25,6 @@ RewriteCond %{REQUEST_URI} !^/public/([a-z-]+)\.js$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)\.css$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/([a-z-]+)\.css$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/images/.*$
+RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/fonts/.*$
 RewriteCond %{REQUEST_URI} !^/robots.txt?$
 RewriteRule ^(.*)$ index.php [QSA,L]

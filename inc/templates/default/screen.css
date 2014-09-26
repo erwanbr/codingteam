@@ -1,19 +1,24 @@
 /* GENERAL */
+@font-face {
+  font-family: MavenReg;
+  src: url('fonts/MavenPro-Light.otf');
+}
+
+@font-face {
+  font-family: Inconso;
+  src: url('fonts/Inconsolata.otf');
+}
+
 * {
   border: 0;
   padding: 0;
   margin: 0;
-  font-family: "Maven Pro", "MavenReg", sans-serif;
+  font-family: "MavenReg", "Maven Pro Light", sans-serif;
   font-size: 1.0em;
 }
 
-@font-face {
-  font-family: MavenReg;
-  src: url('MavenPro-Regular.ttf');
-}
-
 html, body {
-  font-size: 12px;
+  font-size: 12.5px;
   margin: 0;
   padding: 0;
   background-color: #fff;
@@ -21,13 +26,13 @@ html, body {
 }
 
 a:link {
-  color: #6DA6E2;
+  color: #4F94CD; /*6DA6E2*/
   background: transparent;
   text-decoration: none;
 }
 
 a:visited {
-  color: #6DA6E2;
+  color: #4F94CD;
   background: transparent;
   text-decoration: none;
 }	
@@ -210,7 +215,7 @@ a:hover {
 }
 
 #precontent-user #user a {
-  padding: 3px 10px 5px 10px;
+  padding: 4px 10px 5px 10px;
   display: block;
   float: right;
   color: #696969;
@@ -243,7 +248,7 @@ a:hover {
   visibility: hidden;
   padding: 0px;
   z-index: 100;
-  margin: -4px 0px 0px -1px;
+  margin: -5px 0px 0px -1px;
   list-style-type: none;
   border: 1px #8e8e8e solid;
   border-radius: 5px;
@@ -425,6 +430,7 @@ a:hover {
 
 #page {
   padding-top: 10px;
+  padding-bottom: 15px;
   min-height: 550px;
 }
 
@@ -442,9 +448,11 @@ a:hover {
 
 #page h2 {
   font-size: 1.5em;
-  background-color: #edf4fa;
+  background-color: #f4f4f4; /*edf4fa*/
   padding: 2px 2px 2px 5px;
   border-bottom: 1px #dedede dotted;
+  border-radius: 5px 5px 0px 0px;
+  color: #696969;
 }
 
 #page h3 {
@@ -458,6 +466,206 @@ a:hover {
 #page p {
   margin-top: 10px;
 }
+
+#page p.spacer {
+  margin: 0;
+  padding: 0;
+  height: 15px;
+}
+
+#page ul.no {
+  list-style-type: none;
+}
+
+#page ul.no li {
+  padding: 2px;
+}
+
+#page div.feed {
+  color: #8e8e8e;
+  background-image: url('../../../public/images/icons/feed.png');
+  background-repeat: no-repeat;
+  background-position: top left;
+  padding-left: 25px;
+}
+
+#page div.feed a {
+  color: #696969;
+}
+
+#page table caption {
+  background-color: #8B8378;
+  color: #fff;
+}
+ 
+#page thead tr th {
+  background-color: #e1d9cf; /* CDC0B0*/
+}
+ 
+#page th.current-th {
+  background-color: #EEDFCC;
+}
+ 
+#page tfoot tr td {
+  border-bottom: 1px #dedede solid;
+  background-color: #f4f4f4;
+}
+ 
+#page td.current-td {
+  background-color: #FFEFDB;
+}
+
+#page td.center {
+  text-align: center;
+}
+
+#page td, #page th {
+  padding: 2px;
+}
+
+#page .text_minus {
+  font-size: 0.89em;
+  color: #8e8e8e;
+  font-style: italic;
+}
+
+#page div.tags {
+  margin: 2px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+#page div.tags p {
+  background-color: #ebebeb;
+  padding: 3px 5px 3px 0px;
+  margin-right: 10px;
+  font-weight: bold;
+  position: relative;
+  display: inline;
+}
+
+#page div.tags a {
+  color: #696969;
+}
+
+#page div.tags a:hover {
+  text-decoration: none;
+}
+
+#page div.tags p:hover {
+  background-color: #ccc;
+}
+
+#page div.tags p:hover:before {
+  border-right-color: #ccc;
+}
+
+#page div.tags p:before {
+  border-top: 10px solid transparent;
+  border-right: 10px solid #ebebeb;
+  border-bottom: 10px solid transparent;
+  content: "";
+  height: 0;
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 0;
+}
+
+#page div.tags a:before {
+  background: url('../../../public/images/icons/project-tag.png') no-repeat 0px 0px transparent;
+  width: 16px;
+  height: 16px;
+  content: "";
+  position: absolute;
+}
+
+#page div.tags span {
+  padding-left: 20px;
+}
+
+#page ul li {
+  list-style-image: url('images/li.png');
+  margin-left: 20px;
+  margin-top: 5px;
+}
+
+#page ul.nostyle li {
+  list-style-image: none;
+  list-style-type: none;
+  margin: 0px;
+}
+
+#page div.code {
+  margin-left: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+ 
+#page div.code div.lines {
+  padding-right: 5px;
+  padding-left: 5px;
+  text-align: right;
+  padding-top: 0;
+  position: absolute;
+  width: 1.5em;
+}
+ 
+#page div.code div.src {
+  margin-top: 0px;
+  margin-bottom: 0px;
+  margin-left: 2.5em;
+  padding: 0;
+  padding-left: 5px;
+  overflow: auto;
+  display: block;
+  background-color: #fff;
+}
+ 
+#page div.code pre {
+  min-width: 100%;
+  width: 100%;
+  display: table;
+}
+ 
+#page div.code div pre, #page div.code div pre span {
+  font-family: Inconso, "Inconsolata", monospace;
+  white-space: pre;
+}
+ 
+#page div.code span.linenumber {
+  padding-top: 2.25px;
+  padding-bottom: 2.25px;
+  display: block;
+  font-size: 0.95em;
+}
+ 
+#page div.code span.line {
+  padding-top: 2.5px;
+  padding-bottom: 2.5px;
+  display: block;
+  font-size: 0.95em;
+}
+
+#page .background_code_ln {
+  background-color: #FAF0E6;
+}
+ 
+#page div.code .background_code_first {
+  background-color: #F0FFFF;
+}
+ 
+#page div.code .background_code_second {
+  background-color: #fff;
+}
+
+
+
+
+
+
+
+
 
 
 

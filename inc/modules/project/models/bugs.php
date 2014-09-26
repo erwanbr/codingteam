@@ -31,7 +31,6 @@ class Bugs {
      * Count
      *
      * Return the overall number of reported bugs.
-     *
      * @param $where (optional)
      *   A SQL rule.
      * @return
@@ -48,7 +47,6 @@ class Bugs {
      * Get project history
      *
      * Return a complete history for a project.
-     *
      * @param $projectid
      *   A project's unique identifier.
      * @return

@@ -34,6 +34,20 @@ class Forum {
 
 
     /**
+     * Count
+     *
+     * Return the overall number of reported bugs.
+     * @return
+     *   An integer.
+     */
+    function count()
+    {
+        $sql = $this->ct_db->select('projects_forum', NULL, 'COUNT(id)');
+        return $sql[0]['COUNT(id)'];
+    }
+
+
+    /**
      * Get topics
      *
      * Get the list of topics posted in all projects forum.
