@@ -144,13 +144,90 @@ class head_member {
             else
                 $mess = FALSE;
 
+            // Get unread messages number
             $unread = $user->getUnread_messages();
+
+            // Ask if there are any new activity on projects
+            if (!empty($user->getDashboard_lastelement()))
+            {
+                $last_element = $user->getDashboard_lastelement();
+                $last_datetime = explode('/', $last_element)[0];
+                $last_hash = explode('/', $last_element)[1];
+
+                $current_datetime = date('Y-m-d');
+                $days = floor((strtotime($current_datetime) - strtotime($last_datetime))/86400);
+
+                // Get the timelines for the users' projects
+                $classadm = getClass('project.admins', $this->ct_db);
+                $classprj = getClass('projects.projects', $this->ct_db);
+                $project_timeline = getClass('project.timeline', $this->ct_db);
+
+                $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                           'code', 'forum', 'forum-answers', 'i18n');
+
+                $prjids = array();
+                foreach (array('projects', 'projects_admins') as $type)
+                {
+                    $projects = $classadm->getAdmins($user->getId(),
+                                                     'user', $type);
+
+                    if (count($projects) > 0)
+                        foreach ($projects as $project)
+                        {
+                            if (isset($project['projectid']))
+                                $id = $project['projectid'];
+                            else
+                                $id = $project['id'];
+
+                            $classprj->load($id);
+
+                            if ($classprj->getValidity())
+                                array_push($prjids, $classprj->getId());
+
+                            $classprj->unload();
+                        }
+                }
+                $timeline = $project_timeline->getTimeline($prjids, $f,
+                                                           $current_datetime,
+                                                           $days);
+
+                krsort($timeline);
+                $item_number = 0;
+
+                foreach ($timeline as $date)
+                {
+                    $date_entries = $timeline[$date[0]];
+                    krsort($date_entries[1], SORT_NUMERIC);
+
+                    foreach ($date_entries[1] as $timestamp_entries)
+                    {
+                        foreach ($timestamp_entries as $item)
+                        {
+                            // Test if this item is the last seen item
+                            $element = $date[0].'/'.md5(implode(':', $item));
+
+                            if ($element == $last_element)
+                                break;
+
+                            $item_number ++;
+                        }
+                    }
+                }
+
+                $activities = $item_number;
+            }
+            else
+                $activities = 0;
 
             echo '
             <div id="userlinks">
               <a href="users/messages">
-                <img src="public/images/icons/stock_mail.png" alt="messages" />'.
+                <img src="public/images/icons/mail_24.png" alt="messages" />'.
                 (($unread > 0) ? '<span>'.$unread.'</span>' : '').'</a>
+
+              <a href="dashboard">
+                <img src="public/images/icons/dashboard_24.png" alt="dashboard" />'.
+                (($activities > 0) ? '<span>'.$activities.'</span>' : '').'</a>
             </div>
             
             <div id="user">

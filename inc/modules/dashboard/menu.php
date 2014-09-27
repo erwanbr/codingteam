@@ -32,11 +32,7 @@ class DashboardMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'dashboard',
-                                   'link' => 'dashboard',
-                                   'title' => i18n('Dashboard'),
-                                   'position' => 2,
-                                   'force_login' => TRUE);
+        $this->notepadmenu = '';
 
         // Page menu
         $this->pagemenu = '<div class="precontent"></div>';

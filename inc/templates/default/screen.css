@@ -198,12 +198,16 @@ a:hover {
   margin-left: -8px;
 }
 
+#precontent-user #userlinks a {
+  padding-right: 5px;
+}
+
 #precontent-user #userlinks a:hover {
   text-decoration: none;
 }
 
 #precontent-user #user {
-  margin-right: 40px;
+  margin-right: 90px;
   background-color: #fff;
   border: 1px #8e8e8e solid;
   border-radius: 5px;

@@ -167,6 +167,7 @@ class User {
                 $this->lang = $user['lang'];
                 $this->unread_messages = $user['unread_messages'];
                 $this->notifs = $user['notifs'];
+                $this->dashboard_lastelement = $user['dashboard_lastelement'];
 
                 $this->password = $user['password'];
                 $this->apache_password = $user['apache_password'];
@@ -383,6 +384,18 @@ class User {
     {
         $this->updateField('keyid', $keyid);
         $this->keyid = $keyid;
+    }
+
+    function getDashboard_lastelement()
+    {
+        if ($this->loaded)
+            return $this->dashboard_lastelement;
+    }
+
+    function setDashboard_lastelement($dashboard_lastelement)
+    {
+        $this->updateField('dashboard_lastelement', $dashboard_lastelement);
+        $this->dashboard_lastelement = $dashboard_lastelement;
     }
 }
 ?>

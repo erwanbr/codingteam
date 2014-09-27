@@ -274,6 +274,8 @@ class View {
         // Get a timeline
         $construct['timeline'] = array();
         krsort($this->timeline);
+        $first_item = 0;
+
         foreach ($this->timeline as $date)
         {
             $items = array(i18nDate($date[0], $this->lang), array());
@@ -285,6 +287,14 @@ class View {
             {
                 foreach ($timestamp_entries as $item)
                 {
+                    if ($first_item == 0)
+                    {
+                        // Save this item as last seen item of the dashboard
+                        $element = $date[0].'/'.md5(implode(':', $item));
+                        $this->cuser->setDashboard_lastelement($element);
+                        $first_item ++;
+                    }
+
                     if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
                         $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
                     else
