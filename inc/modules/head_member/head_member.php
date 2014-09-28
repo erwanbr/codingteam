@@ -155,7 +155,10 @@ class head_member {
                 $last_hash = explode('/', $last_element)[1];
 
                 $current_datetime = date('Y-m-d');
-                $days = floor((strtotime($current_datetime) - strtotime($last_datetime))/86400);
+                $days = (int)floor((strtotime($current_datetime) - strtotime($last_datetime))/86400);
+
+                if ($days == 0)
+                    $days ++;
 
                 // Get the timelines for the users' projects
                 $classadm = getClass('project.admins', $this->ct_db);
@@ -207,7 +210,7 @@ class head_member {
                             $element = $date[0].'/'.md5(implode(':', $item));
 
                             if ($element == $last_element)
-                                break;
+                                break 3;
 
                             $item_number ++;
                         }
