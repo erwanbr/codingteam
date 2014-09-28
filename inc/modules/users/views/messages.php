@@ -224,8 +224,7 @@ class View {
                 else
                     $id = $m['sender_id'];
 
-                $sender = show_user_infos('', $id, $this->ct_db, $this->lang,
-                                                                      FALSE);
+                $sender = show_user_infos($id, $this->ct_db, $this->lang);
 
                 array_push($mess, array('postid'  => $m['id'],
                                         'date'    => $date,
@@ -264,24 +263,34 @@ class View {
 
                 $message = $textview->prepare($m['message'], $m['allow_nl2br']);
 
-                $sender = show_user_infos('', $m['sender_id'],
-                                          $this->ct_db, $this->lang, FALSE);
+                $sender = show_user_infos($m['sender_id'], $this->ct_db,
+                                          $this->lang, 'mini');
+
+                if ($m['sender_id'] == $_SESSION['id'])
+                    $current = TRUE;
+                else
+                    $current = FALSE;
 
                 array_push($mess, array('date'    => $date,
                                         'subject' => $subject,
                                         'message' => $message,
                                         'sender'  => $sender,
-                                        'read'    => $m['read']));
+                                        'read'    => $m['read'],
+                                        'isme'    => $current));
 
                 $s = $subject;
             }
 
+            foreach ($infos as $id)
+                if ($id != $_SESSION['id'])
+                    $other = $id;
+
+            $construct['contact'] = show_user_infos($other, $this->ct_db,
+                                                    $this->lang, 'nickname');
+
             $construct['messages'] = $mess;
             $construct['thread'] = $s;
             $construct['pid'] = $pid;
-            $construct['myself'] = show_user_infos('', $_SESSION['id'],
-                                                   $this->ct_db, $this->lang,
-                                                   FALSE);
 
             $construct['textview'] = $textview->loadView('', TRUE, FALSE, TRUE);
         }

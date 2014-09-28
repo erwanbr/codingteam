@@ -89,10 +89,14 @@ class View {
             $construct['id'] = $id;
             $construct['pid'] = $this->paste->getPid();
             $construct['title'] = htmlspecialchars($this->paste->getTitle());
-            $construct['user_infos'] = show_user_infos(
-                                       $this->paste->getUnregistered_nick(),
-                                       $this->paste->getRegistered_id(),
-                                       $this->ct_db, $this->lang, FALSE);
+
+            if (!empty($this->paste->getUnregistered_nick()))
+                $construct['user_infos'] = show_user_infos($this->paste->getUnregistered_nick(),
+                                                           $this->ct_db, $this->lang);
+            else
+                $construct['user_infos'] = show_user_infos($this->paste->getRegistered_id(),
+                                                           $this->ct_db, $this->lang);
+
             $construct['date'] = i18n('Added on %(date)s',
                               array('date' => i18nDate($this->paste->getDate(),
                                                        $this->lang)));

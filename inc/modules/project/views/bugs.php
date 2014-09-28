@@ -895,9 +895,12 @@ class View {
 
                     if (!empty($answer))
                     {
-                        $user_infos = show_user_infos($answer['unregistered_nick'],
-                                                      $answer['registered_id'],
-                                                      $this->ct_db, $this->lang);
+                        if (!empty($answer['unregistered_nick']))
+                            $user_infos = show_user_infos($answer['unregistered_nick'],
+                                                          $this->ct_db, $this->lang);
+                        else
+                            $user_infos = show_user_infos($answer['registered_id'],
+                                                          $this->ct_db, $this->lang);
 
                         $date = i18nDate($answer['datetime'], $this->lang);
 

@@ -1,6 +1,6 @@
   <div style="width: 38%;float: right;">
     <h2><?=i18n('A few statistics');?></h2>
-    <table style="padding-left: 10px;width: 100%;" class="background_minor border_bottom border_left">
+    <table style="padding-left: 10px;width: 100%;">
       <tr>
         <td style="width: 20px;"><img src="public/images/icons/project-homepage.png" alt="registered projects" /></td>
         <td><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></td>
@@ -94,7 +94,7 @@
     <div class="feed"><?=$feed;?></div>
   </div>
 
-  <div style="width: 60%;">
+  <div style="width: 58%;">
     <? if ($static): ?>
       <h1><?=$static['title'];?></h1>
       <div style="text-align: justify;">

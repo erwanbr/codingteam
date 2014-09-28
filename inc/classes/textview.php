@@ -63,8 +63,7 @@ class Textview {
 
         // Require functions.js
         // If Javascript is disabled, this functions are not shown to the user
-        $view = (( !$serious ) ? "<script type='text/javascript' src='public/textview-buttons.js'></script>" : '' ). "
-                 <script type='text/javascript'>
+        $view = "<script type='text/javascript'>
                     document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"insert_in_textarea(this.options[this.selectedIndex].value, \'</code>\');\"> \\";
         foreach ($language as $key_ => $value_)
             $view .= "<option value=\"&lt;code=".$key_."&gt;\">".$value_."</option>";
@@ -72,7 +71,8 @@ class Textview {
                   </script>
                   <label style=\"display: inline-block;\"><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" ".(($tiny) ? 'rows="5"' : 'rows="20"')." style=\"width: 98%;\">".$this->value."</textarea>
-                  ".(($tiny) ? '' : "<br /><a href=\"http://www.w3.org/MarkUp/Guide/\">".i18n('Need help?')."</a> - ".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, span, div, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>')));
+                  <br />
+                  <span class=\"text_minus\">".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'))."</span>";
 
         return $view;
     }
@@ -153,10 +153,6 @@ class Textview {
                 $link = array($_SERVER['REQUEST_URI'], 'c'.$hash);
                 $code = HTMLSourceView($cleantxt, $lang, FALSE, $link, TRUE);
 
-                // Disable smiley in source code
-                $code = str_replace(':', '&#58;', $code);
-                $code = str_replace(')', '&#41;', $code);
-
                 return $code;
             }
         }
@@ -176,9 +172,9 @@ class Textview {
 
         // Removing markups if not in list.
         $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li',
-                              'h3', 'h4', 'p', 'br', 'hr', 'strong', 'em', 'pre', 'span', 'div',
-                              'sub', 'sup', 'table', 'caption', 'thead', 'tr', 'th', 'tfoot',
-                              'tbody', 'td');
+                              'h3', 'h4', 'p', 'br', 'hr', 'strong', 'em', 'pre', 'sub', 'sup',
+                              'table', 'caption', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td',
+                              'div', 'span' /* two tags needed for code colorization */);
 
         // Edit all markups that are not in the allowed list
         preg_match_all('!<\s*(/)?\s*([a-zA-Z0-9]+)[^>]*>!', $txt, $all_tags);
@@ -190,22 +186,8 @@ class Textview {
                 $txt = preg_replace('!<(\s*'.$slashes[$i].'\s*'.$tag.'[^>]*)>!', '&lt;'.'$1'.'&gt;', $txt);
 
         // Delete all attributes listed below
-        $all_attributes = "'\\s(onerror|onload|onunload|onchange|onsubmit|onreset|onselect|onblur|onfocus|onkeydown|onkeypress|onkeyup|onclick|ondblclick|onmousedown|onmousemove|onmouseover|onmouseout|onmouseup)=(\"|\')(.*?)(\"|\')'i";
+        $all_attributes = "'\\s(class|id|onerror|onload|onunload|onchange|onsubmit|onreset|onselect|onblur|onfocus|onkeydown|onkeypress|onkeyup|onclick|ondblclick|onmousedown|onmousemove|onmouseover|onmouseout|onmouseup)=(\"|\')(.*?)(\"|\')'i";
         $txt = preg_replace($all_attributes, '', $txt);
-
-        // Smileys
-        $txt = str_replace(' :()', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-22.png" alt=":()" />', $txt);
-        $txt = str_replace(' :)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-1.png" alt=":)" />', $txt);
-        $txt = str_replace(' ;)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-3.png" alt=";)" />', $txt);
-        $txt = str_replace(' :(', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-4.png" alt=":(" />', $txt);
-        $txt = str_replace(' :o', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-5.png" alt=":o" />', $txt);
-        $txt = str_replace(' :D', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-6.png" alt=":D" />', $txt);
-        $txt = str_replace(' :|', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-8.png" alt=":|" />', $txt);
-        $txt = str_replace(' :/', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-9.png" alt=":/" />', $txt);
-        $txt = str_replace(' :P', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-10.png" alt=":P" />', $txt);
-        $txt = str_replace(" :'(", '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-11.png" alt=":\'(" />', $txt);
-        $txt = str_replace(' :S', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-17.png" alt=":S" />', $txt);
-        $txt = str_replace(' 8)', '&nbsp;<img src="/public/images/icons/stock/emoticons/stock_smiley-25.png" alt="8)" />', $txt);
 
         //Special rules if the text is a page from a wiki
         if ($is_wiki)

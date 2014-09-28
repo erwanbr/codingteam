@@ -109,9 +109,9 @@ class View {
         {
             $construct['nick'] = htmlspecialchars($user->getNickname());
             $construct['level'] = $user->getLevel();
-            $construct['infos'] = show_user_infos('', $user->getId(),
+            $construct['infos'] = show_user_infos($user->getId(),
                                                   $this->ct_db, $this->lang,
-                                                  TRUE, TRUE);
+                                                  'increase');
 
             $classadm = getClass('project.admins', $this->ct_db);
             $classprj = getClass('projects.projects', $this->ct_db);

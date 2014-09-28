@@ -704,9 +704,12 @@ class View {
             {
                 $construct['show_topic'] = TRUE;
 
-                $construct['stopic_user'] = show_user_infos($this->post_unregistered_nick,
-                                                            $this->post_registered_id,
-                                                            $this->ct_db, $this->lang);
+                if (!empty($this->post_unregistered_nick))
+                    $construct['stopic_user'] = show_user_infos($this->post_unregistered_nick,
+                                                                $this->ct_db, $this->lang);
+                else
+                    $construct['stopic_user'] = show_user_infos($this->post_registered_id,
+                                                                $this->ct_db, $this->lang);
 
                 $construct['stopic_date'] = i18n('Posted on %(date)s.',
                   array('date' => i18nDate($this->project_forum->getDatetime(), $this->lang)));
@@ -737,9 +740,12 @@ class View {
             $answers = $this->project_forum->getAnswersList('LIMIT '.$start.','.$max);
             foreach ($answers[1] as $answer)
             {
-                $user = show_user_infos($answer['unregistered_nick'],
-                                        $answer['registered_id'],
-                                        $this->ct_db, $this->lang);
+                if (!empty($answer['unregistered_nick']))
+                    $user = show_user_infos($answer['unregistered_nick'],
+                                            $this->ct_db, $this->lang);
+                else
+                    $user = show_user_infos($answer['registered_id'],
+                                            $this->ct_db, $this->lang);
 
                 $date = i18n('Posted on %(date)s.',
                     array('date' => i18nDate($answer['datetime'], $this->lang)));

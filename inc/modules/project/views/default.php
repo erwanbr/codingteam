@@ -245,9 +245,8 @@ class View {
         $construct['_date'] = i18nDate($this->date, $this->lang);
         $construct['_downloads'] = i18nNumber($this->downloads, $this->lang);
 
-        $construct['_user_infos'] = show_user_infos('', $this->userid,
-                                                    $this->ct_db, $this->lang,
-                                                    FALSE);
+        $construct['_user_infos'] = show_user_infos($this->userid,
+                                                    $this->ct_db, $this->lang);
 
         $overall = $this->config->get('projects', 'overall-popularity');
         if ($overall > 0)

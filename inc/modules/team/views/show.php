@@ -73,13 +73,11 @@ class View {
         $construct['_name'] = $this->name;
         $construct['_date'] = i18nDate($this->date, $this->lang);
 
-        $construct['_initiator_infos'] = show_user_infos('', $this->initiator_id,
-                                                         $this->ct_db, $this->lang,
-                                                         FALSE);
+        $construct['_initiator_infos'] = show_user_infos($this->initiator_id,
+                                                         $this->ct_db, $this->lang);
 
-        $construct['_leader_infos'] = show_user_infos('', $this->leader_id,
-                                                      $this->ct_db, $this->lang,
-                                                      FALSE);
+        $construct['_leader_infos'] = show_user_infos($this->leader_id,
+                                                      $this->ct_db, $this->lang);
 
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
@@ -96,7 +94,7 @@ class View {
         $construct['members'] = array();
         $members = $this->team->getMembers();
         foreach ($members as $member)
-            array_push($construct['members'], show_user_infos('', $member, $this->ct_db, $this->lang, FALSE, FALSE, TRUE));
+            array_push($construct['members'], show_user_infos($member, $this->ct_db, $this->lang, 'mini'));
 
         if ($this->rule == 'public')
             $st = i18n('public');

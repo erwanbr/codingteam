@@ -1332,159 +1332,160 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
 /**
  * Show user infos
  *
- * Show the nickname and the avatar of an user and show a contact toolbar too. 
+ * Show the nickname, the avatar and other informations about an user.
  *
- * @param $unregistered_nick
- *   The nickname of the user if not registered.
- * @param $registered_id
- *   The database id of the registered user.
+ * @param $user
+ *   The user (nickname if not registered, database id if registered).
  * @param $ct_db
  *   The instance of the database class.
  * @param $lang
  *   The lang.
- * @param $toolbar (optional)
- *   TRUE if you want to see the contact toolbar.
- * @param $details (optional)
- *   TRUE if you want to get more details on the user.
- * @param $mini (optional)
- *   TRUE if you want to get a mini display.
+ * @param $view
+ *   The kind of view you want (see above).
  * @return
  *   A piece of XHTML code that presents an user.
  */
-function show_user_infos($unregistered_nick, $registered_id, $ct_db, $lang,
-                         $toolbar=TRUE, $details=FALSE, $mini=FALSE)
+function show_user_infos($user, $ct_db, $lang, $view='default')
 {
+    if (is_numeric($user))
+    {
+        $registered_id = $user;
+        $user_registered = TRUE;
+    }
+    else
+    {
+        $unregistered_nick = $user;
+        $user_registered = FALSE;
+    }
+
     $return = '';
     $config = getClass('config', $ct_db);
     $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
     $deleavatar = 'public/images/icons/actions/edit-delete_big.png';
 
-    if ($details)
-        $length = 100;
-    else
-        $length = 32;
-
-    if (!empty($unregistered_nick))
-        $return .= '<img src="'.$baseavatar.'" alt="'.
-                   htmlspecialchars($unregistered_nick).'" '.
-                   'class="border_left border_right border_top border_bottom"'.
-                   ' style="float: left;padding: 1px;margin-right: 5px;width:'.
-                   $length.'px;height: '.$length.'px;" />'.
-                   '<strong>'.htmlspecialchars($unregistered_nick).'</strong>'.
-                   '<br /><span class="text_normal" '.
-                   'style="font-style: italic;">'.i18n('Anonymous user').
-                   '</span>';
+    // This is an unregistered user
+    if (!$user_registered)
+    {
+        $user_avatar = $baseavatar;
+        $user_nick = htmlspecialchars($unregistered_nick);
+        $user_name = i18n('Anonymous user');
+    }
+    // This is a registered user, get the data!
     else
     {
         $user = getUser($registered_id, $ct_db);
+
         $avatar = htmlspecialchars($user->getAvatar());
-        $nickname = htmlspecialchars($user->getNickname());
         $jabberid = htmlspecialchars($user->getJid());
         $website = htmlspecialchars($user->getUrl());
-
         $omnipresence_url = $config->get('jabber', 'omnipresence-url');
 
-        $file = 'public/upload/avatars/'.$nickname;
+        $user_avatar = '';
+        $user_nick = htmlspecialchars($user->getNickname());
+
+        if ($user->getLevel() == 'deleted')
+            $user_name = i18n('Deleted user');
+        else
+            $user_name = htmlspecialchars($user->getName()).' '.
+                         htmlspecialchars($user->getSurname());
+
+        $file = 'public/upload/avatars/'.$user_nick;
 
         if ($avatar == '!jabber!')
-            $logourl = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
-                       '&amp;default='.CT_BASEURL.$baseavatar;
+            $user_avatar = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
+                           '&amp;default='.CT_BASEURL.$baseavatar;
         elseif ($avatar == '!no!')
-            $logourl = $baseavatar;
+            $user_avatar = $baseavatar;
         elseif ($avatar == '!deleted!')
-            $logourl = $deleavatar;
+            $user_avatar = $deleavatar;
         elseif (is_file(CT_BASEDIR.'/'.$file))
-            $logourl = 'users/avatar/'.$nickname;
+            $user_avatar = 'users/avatar/'.$user_nick;
         else
-            $logourl = $baseavatar;
+            $user_avatar = $baseavatar;
+    }
 
-        if ($mini)
-        {
-            $return .= '<a href="users/show/'.$nickname.'" title="'.$nickname.
-                       '"><img src="'.$logourl.'" alt="'.$nickname.'" '.
-                       'class="border_left border_right border_top '.
-                       'border_bottom" style="padding: 1px;'.
-                       'margin-right: 5px;width:'.
-                       $length.'px;height: '.$length.'px;" /></a>';
-        }
-        else
-        {
-            $return .= '<img src="'.$logourl.'" alt="'.$nickname.'" '.
-                       'class="border_left border_right border_top '.
-                       'border_bottom" style="float: left;padding: 1px;'.
-                       'margin-right: 5px;width:'.
-                       $length.'px;height: '.$length.'px;" />'.
-                       '<a href="users/show/'.$nickname.'"><strong>'.
-                       $nickname.'</strong></a>';
+    // Now, we have all the data to show
+    switch ($view)
+    {
+        case 'default':
+            // Show: avatar, nickname, name
+            // Can be used for unregistered users as well.
+            $return = '<img src="'.$user_avatar.'" alt="'.$user_nick.'" '.
+                      'style="width: 32px;height: 32px;float: left;'.
+                      'padding: 2px 5px 2px 2px;" />'.
+                      (($user_registered) ?
+                        '<a href="users/show/'.$user_nick.'">' : '').
+                      '<strong>'.$user_nick.'</strong>'.
+                      (($user_registered) ?
+                        '</a>' : '').
+                      '<br /><span class="text_minus">'.$user_name.'</span>';
+        break;
 
-            if ($user->getLevel() == 'deleted')
-            {
-                $return .= '<br /><span class="text_normal" '.
-                           'style="font-style: italic;">'.
-                           i18n('Deleted user').'</span>';
-            }
-            else
-            {
-                if (!empty($jabberid) && $details)
-                    $return .= '<br /><span class="text_normal" '.
-                               'style="font-style: italic;"><script '.
-                               'type="text/javascript" src="'.
-                               $omnipresence_url.md5($jabberid).'/text_js-'.
-                               mb_substr($lang, 0, 2).'.txt"></script></span>';
+        case 'increase':
+            // Show: avatar, nickname, name, email, JID, HTTP, API, message
+            // Can NOT be used for unregistered users.
+            $return = '<img src="'.$user_avatar.'" alt="'.$user_nick.'" '.
+                      'style="width: 100px;height: 100px;float: left;'.
+                      'padding: 2px 5px 2px 2px;" />'.
+                      '<a href="users/show/'.$user_nick.'"><strong>'.
+                      $user_nick.'</strong></a><br />'.
+                      '<span class="text_minus">'.$user_name.'</span>'.
+                      '<div class="background_important" '.
+                      'style="width: 100%;padding: 5px;display: '.
+                      'block;clear: left;margin-top: 15px;">'.
+                      '<a href="users/messages/new/'.$user_nick.'" '.
+                      'title="'.i18n('Send a private message').
+                      '"><img src="public/images/icons/stock/net/'.
+                      'stock_mail-send.png" alt="'.
+                      i18n('Send a private message').'" '.
+                      'style="margin-right: 5px;" /></a>'.
+                      '<a href="mailto:'.
+                      cryptmail(htmlspecialchars($user->getEmail())).
+                      '" title="'.i18n('Send a mail to this user').
+                      '"><img src="'.
+                      'public/images/icons/actions/mail-forward.png"'.
+                      ' alt="'.i18n('Send a mail to this user').'" '.
+                      'style="margin-right: 5px;" /></a>';
 
-                if ($details)
-                    $return .= '<br /><br />'.htmlspecialchars($user->getName()).
-                               ' '.htmlspecialchars($user->getSurname()).
-                               '<br /><span class="text_normal">'.
-                               i18n('Registered on %(date)s.',
-                               array('date' => i18nDate($user->getDate(), $lang))).
-                               '</span>';
+            if (!empty($jabberid))
+                $return .= '<a href="xmpp:'.cryptmail($jabberid).'" '.
+                           'title="'.i18n('Contact this user by Jabber').
+                           '"><img src="'.
+                           'public/images/icons/apps/im-jabber.png" '.
+                           'alt="'.i18n('Contact this user by Jabber').
+                           '" style="margin-right: 5px;" /></a>';
 
-                if ($toolbar)
-                {
-                    $return .= '<div class="background_important" '.
-                               'style="width: 100%;padding: 5px;display: '.
-                               'block;clear: left;margin-top: 15px;">'.
-                               '<a href="users/messages/new/'.$nickname.'" '.
-                               'title="'.i18n('Send a private message').
-                               '"><img src="public/images/icons/stock/net/'.
-                               'stock_mail-send.png" alt="'.
-                               i18n('Send a private message').'" '.
-                               'style="margin-right: 5px;" /></a>'.
-                               '<a href="mailto:'.
-                               cryptmail(htmlspecialchars($user->getEmail())).
-                               '" title="'.i18n('Send a mail to this user').
-                               '"><img src="'.
-                               'public/images/icons/actions/mail-forward.png"'.
-                               ' alt="'.i18n('Send a mail to this user').'" '.
-                               'style="margin-right: 5px;" /></a>';
-
-                    if (!empty($jabberid))
-                        $return .= '<a href="xmpp:'.cryptmail($jabberid).'" '.
-                                   'title="'.i18n('Contact this user by Jabber').
-                                   '"><img src="'.
-                                   'public/images/icons/apps/im-jabber.png" '.
-                                   'alt="'.i18n('Contact this user by Jabber').
-                                   '" style="margin-right: 5px;" /></a>';
-
-                    if (!empty($website))
-                        $return .= '<a href="'.$website.'" title="'.
-                                   i18n('View the website of the user').
-                                   '"><img src="'.
-                                   'public/images/icons/apps/web-browser.png" '.
-                                   'alt="'.i18n('View the website of the user').
-                                   '" style="margin-right: 5px;" /></a>';
+            if (!empty($website))
+                $return .= '<a href="'.$website.'" title="'.
+                           i18n('View the website of the user').
+                           '"><img src="'.
+                           'public/images/icons/apps/web-browser.png" '.
+                           'alt="'.i18n('View the website of the user').
+                           '" style="margin-right: 5px;" /></a>';
                 
-                    $return .= '<a href="api/user/'.$nickname.'" '.
-                               'title="'.i18n('OpenForge API').
-                               '"><img src="public/images/icons/mimetypes/x-'.
-                               'office-address-book.png" alt="'.
-                               i18n('OpenForge API').'" style="margin-left: '.
-                               '10px;" /></a>'.
-                               '</div>';
-                }
-            }
-        }
+            $return .= '<a href="api/user/'.$user_nick.'" '.
+                       'title="'.i18n('OpenForge API').
+                       '"><img src="public/images/icons/mimetypes/x-'.
+                       'office-address-book.png" alt="'.
+                       i18n('OpenForge API').'" style="margin-left: '.
+                       '10px;" /></a>'.
+                       '</div>';
+        break;
+
+        case 'mini':
+            // Show: avatar
+            // Can NOT be used for unregistered users.
+            $return = '<a href="users/show/'.$user_nick.'" title="'.$user_nick.
+                      '"><img src="'.$user_avatar.'" alt="'.$user_nick.'" '.
+                      'class="mini-avatar" />'.
+                      '</a>';
+        break;
+
+        case 'nickname':
+            // Show: nickname
+            // Can be used for unregistered users as well.
+            $return = $user_nick;
+        break;
     }
 
     return $return;
