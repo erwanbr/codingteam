@@ -1486,6 +1486,19 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
             // Can be used for unregistered users as well.
             $return = $user_nick;
         break;
+
+        case 'simple':
+            // Show: avatar, nickname
+            // Can be used for unregistered users as well.
+            $return = '<div class="simple-avatar">'.
+                      '<img src="'.$user_avatar.'" alt="'.$user_nick.'" />'.
+                      (($user_registered) ?
+                        '<a href="users/show/'.$user_nick.'">' : '').
+                      '<strong>'.$user_nick.'</strong>'.
+                      (($user_registered) ?
+                        '</a>' : '').'</div>';
+        break;
+
     }
 
     return $return;

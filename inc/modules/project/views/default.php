@@ -242,6 +242,7 @@ class View {
         $construct['_dbname'] = $this->dbname;
         $construct['_name'] = $this->name;
         $construct['_username'] = $this->username;
+        $construct['_userprofile'] = show_user_infos($this->userid, $this->ct_db, $this->lang, 'simple');
         $construct['_date'] = i18nDate($this->date, $this->lang);
         $construct['_downloads'] = i18nNumber($this->downloads, $this->lang);
 
@@ -283,7 +284,6 @@ class View {
             $construct['donation'] = FALSE;
 
         $admins = $this->project_admins->getAdmins($this->id, 'project');
-        $construct['admin_css'] = ((sizeof($admins) > 0) ? 'border_bottom_dotted' : '');
 
         $working = array('projectleader'   => i18n('Project leader'),
                          'graphicdesigner' => i18n('Graphic designer'),
@@ -297,11 +297,9 @@ class View {
         $i = 1;
         foreach ($admins as $admin)
         {
-            $onenewadmin = getUser($admin['userid'], $this->ct_db);
-            $nick = htmlspecialchars($onenewadmin->getNickname());
-
             array_push($construct['admins'],
-                        array('nick' => $nick,
+                        array('nick' => show_user_infos($admin['userid'], $this->ct_db, $this->lang, 'nickname'),
+                              'user' => show_user_infos($admin['userid'], $this->ct_db, $this->lang, 'simple'),
                               'role' => $working[$admin['role']]));
             $i++;
         }

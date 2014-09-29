@@ -542,6 +542,23 @@ a:hover {
   padding: 2px;
 }
 
+#page img.mini-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 5px;
+}
+
+#page .simple-avatar img {
+  width: 18px;
+  height: 18px;
+  padding: 2px 5px 2px 2px;
+  float: left;
+}
+
+#page .simple-avatar strong {
+  line-height: 22px;
+}
+
 #page div.feed {
   color: #8e8e8e;
   background-image: url('../../../public/images/icons/feed.png');
@@ -585,18 +602,17 @@ a:hover {
 }
 
 #page div.tags {
-  margin: 2px;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-left: 10px;
+  padding-top: 7px;
 }
 
 #page div.tags p {
   background-color: #ebebeb;
   padding: 3px 5px 3px 0px;
-  margin-right: 10px;
+  margin: 0px 10px 5px 0px;
   font-weight: bold;
   position: relative;
-  display: inline;
+  display: inline-block;
 }
 
 #page div.tags a {
@@ -616,9 +632,9 @@ a:hover {
 }
 
 #page div.tags p:before {
-  border-top: 10px solid transparent;
+  border-top: 11px solid transparent;
   border-right: 10px solid #ebebeb;
-  border-bottom: 10px solid transparent;
+  border-bottom: 11px solid transparent;
   content: "";
   height: 0;
   position: absolute;
@@ -750,12 +766,6 @@ a:hover {
   margin: 15px auto 15px auto;
 }
 
-#page img.mini-avatar {
-  width: 45px;
-  height: 45px;
-  border-radius: 5px;
-}
-
 #page .sender {
   width: 55px;
 }
@@ -831,6 +841,55 @@ a:hover {
   text-align: right;
   display: block;
 }
+
+#page a.downloadbutton {
+  margin: 10px;
+  padding: 5px;
+  font-weight: bold;
+  display: block;
+  text-align: center;
+  width: 200px;
+  border: 1px #ededed solid;
+  background-color: #f4f4f4;
+  border-radius: 10px;
+  color: #000;
+}
+
+#page a.downloadbutton:hover {
+  text-decoration: none;
+  background-color: #fff;
+}
+
+#page ul.actiontools {
+  padding: 0px;
+  border-bottom: 1px #dedede solid;
+}
+ 
+#page ul.actiontools li {
+  list-style-image: none;
+  list-style-type: none;
+  padding: 0px;
+  margin: 0px;
+}
+ 
+#page ul.actiontools li a {
+  padding: 8px 5px 8px 30px;
+  display: block;
+  font-weight: bold;
+  background-repeat: no-repeat;
+  background-position: 5px 50%;
+  border-top: 1px #dedede solid;
+  color: #4F4F4F;
+  background-color: #f4f4f4;
+}
+ 
+#page ul.actiontools li a:hover {
+  text-decoration: none;
+  background-color: #f0f0f0;
+}
+
+
+
 
 
 
