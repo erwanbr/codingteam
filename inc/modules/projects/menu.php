@@ -39,87 +39,37 @@ class ProjectsMenu {
                                    'force_login' => FALSE);
 
         // Page menu
-        $this->pagemenu = '<div class="precontent"></div><ul id="rootmenu">';
+        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ?
-                               'class="current"><a href="projects"><img src="public/images/icons/stock/form/stock_form-time-field.png" style="float: left;padding-right: 5px;" alt="time" />' :
-                               '><a href="projects">' ).i18n('Latest projects').'</a></li>';
+            $this->pagemenu .= '<li><a href="projects" '.
+                               ((!isset($this->page[2])) ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/projects-latest.png" alt="projects" />
+                               <span>'.i18n('Latest projects').'</span></a></li>';
 
         if ($views['browse'] == 'TRUE')
-        {
-            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'browse') ?
-                               'class="current"><a href="projects/browse"><img src="public/images/icons/actions/edit-find.png" style="float: left;padding-right: 5px;" alt="find" />' :
-                               '><a href="projects/browse">' ).i18n('Browse all projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-            <ul class="submenu">
-
-              <li><a href="projects/browse/map#category"><span style="float: right;">»</span>'.i18n('Category').'</a>
-                <ul class="subsubmenu">';
-
-            require(CT_BASEDIR.'/inc/data/categories.php');
-
-            asort($categories);
-            foreach ($categories as $key => $value)
-            {
-                $catarray = explode('-', $key);
-
-                if (empty($catarray[1]))
-                {
-                    $this->pagemenu .= '<li><a href="projects/browse/category/'.$key.'">'.$value.'</a></li>';
-                }
-
-            }
-
-            $this->pagemenu .='</ul>
-              </li>
-
-              <li><a href="projects/browse/map#system"><span style="float: right;">»</span>'.i18n('System').'</a>
-                <ul class="subsubmenu">';
-
-            $systems = array('posix' => 'POSIX (GNU/Linux, BSD, UNIX)',
-                             'bsd' => 'BSD (*BSD, Mac OS)',
-                             'msdos' => 'MS-DOS - Microsoft Windows',
-                             'others' => i18n('Others'),
-                             'all' => i18n('Platform independant')
-                            );
-
-            foreach ($systems as $key => $value)
-                $this->pagemenu .= '<li><a href="projects/browse/system/'.$key.'">'.$value.'</a></li>';
-
-            $this->pagemenu .='</ul>
-              </li>
-
-              <li><a href="projects/browse/map#license"><span style="float: right;">»</span>'.i18n('License').'</a>
-                <ul class="subsubmenu">';
-
-            require(CT_BASEDIR.'/inc/data/licenses.php');
-
-            asort($licenses);
-            foreach ($licenses as $key => $value)
-                $this->pagemenu .= '<li><a href="projects/browse/license/'.$key.'">'.$value.'</a></li>';
-
-            $this->pagemenu .='</ul>
-              </li>
-
-              <li><a href="projects/browse/map#language">'.i18n('Language').'</a></li>
-
-              <li><a href="projects/browse/map#translation">'.i18n('Translation').'</a></li>
-
-            </ul>            
-            </li>';
-        }
+            $this->pagemenu .= '<li><a href="projects/browse" '.
+                               ((isset($this->page[2]) && $this->page[2] == 'browse') ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/projects-browse.png" alt="projects-browse" />
+                               <span>'.i18n('Browse all projects').'</span></a></li>';
 
         if ($views['tags'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'tags') ?
-                               'class="current"><a href="projects/tags"><img src="public/images/icons/status/weather-overcast.png" style="float: left;padding-right: 5px;" alt="tags" />' :
-                               '><a href="projects/tags">' ).i18n('Tags cloud').'</a></li>';
+            $this->pagemenu .= '<li><a href="projects/tags" '.
+                               ((isset($this->page[2]) && $this->page[2] == 'tags') ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/project-tags.png" alt="projects-tags" />
+                               <span>'.i18n('Tags cloud').'</span></a></li>';
 
         if ($views['add'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'add') ?
-                               'class="current"><a href="projects/add"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" alt="add" />' :
-                               '><a href="projects/add">' ).i18n('Add a project').'</a></li>';         
+            $this->pagemenu .= '<li><a href="projects/add" '.
+                               ((isset($this->page[2]) && $this->page[2] == 'add') ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/user-projectadd.png" alt="projects-add" />
+                               <span>'.i18n('Add a project').'</span></a></li>';      
 
-        $this->pagemenu .= '</ul>';
+        $this->pagemenu .= '<li><a></a></li></ul></div>';
     }
 
     function getNotepadMenu()

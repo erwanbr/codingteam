@@ -39,19 +39,23 @@ class PasteMenu {
                                    'force_login' => FALSE);
 
         // Page menu
-        $this->pagemenu = '<div class="precontent"></div><ul id="rootmenu">';
+        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
 
         if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (!isset($this->page[2])) ?
-                               'class="current"><a href="paste"><img src="public/images/icons/stock/form/stock_form-time-field.png" style="float: left;padding-right: 5px;">' :
-                               '><a href="paste">' ).i18n('Latest entries').'</a></li>';
+            $this->pagemenu .= '<li><a href="paste" '.
+                               ((!isset($this->page[2])) ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/paste.png" alt="paste" />
+                               <span>'.i18n('Latest entries').'</span></a></li>';
 
         if ($views['new'] == 'TRUE')
-            $this->pagemenu .= '<li '.( (isset($this->page[2]) && $this->page[2] == 'new') ?
-                               'class="current"><a href="paste/new"><img src="public/images/icons/actions/list-add.png" style="float: left;padding-right: 5px;" />' :
-                               '><a href="paste/new">' ).i18n('Paste!').'</a></li>';         
+            $this->pagemenu .= '<li><a href="paste/new" '.
+                               ((isset($this->page[2]) && $this->page[2] == 'new') ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/paste-new.png" alt="paste-new" />
+                               <span>'.i18n('Paste!').'</span></a></li>';
 
-        $this->pagemenu .= '</ul>';
+        $this->pagemenu .= '<li><a></a></li></ul></div>';
     }
 
     function getNotepadMenu()
