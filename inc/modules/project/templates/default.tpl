@@ -1,11 +1,11 @@
-<table style="width: 100%;">
+<table style="width: 100%;margin:0;">
   <tr>
-    <td style="width: 57%;vertical-align: top;">
+    <td style="width: 57%;vertical-align: top;padding:0;">
 
-      <table style="width: 100%;">
+      <table style="width: 100%;margin:0;">
         <tr>
-          <td>
-            <table>
+          <td style="padding:0;">
+            <table style="margin:0;">
               <tr>
                 <td style="width: 80px;">
                   <img src="<?=$logourl;?>" alt="<?=$_dbname;?>" style="width: 80px;height: 80px;margin-left: 10px;margin-right: 10px;padding-right: 20px;" />

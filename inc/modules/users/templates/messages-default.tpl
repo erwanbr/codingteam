@@ -1,8 +1,10 @@
-<div class="toolbuttons">
-  <a href="users/messages/new" class="tforum"><?=i18n('Send a new message');?></a>
-</div>
-
 <h1><?=i18n('Messages');?></h1>
+
+<ul class="actiontools" style="width: 250px;float: right;">
+  <li><a href="users/messages/new" style="background-image: url('public/images/icons/user-newmessage.png');"><?=i18n('Send a new message');?></a></li>
+</ul>
+
+<p class="spacer" style="clear: both;">&nbsp;</p>
 
 <h2><?=i18n('Personal threads');?></h2>
 
@@ -29,12 +31,12 @@
       <? foreach($messages as $mess): ?>
         <tr>
           <td>
-            <table style="width: 100%;">
+            <table style="width: 100%;margin:0;">
               <tr>
-                <td style="width: 25px;vertical-align: top;">
-                  <img src="public/images/icons/stock/net/stock_mail<?=(($mess['read']) ? '' : '-unread');?>.png" />
+                <td style="width: 35px;vertical-align: top;">
+                  <img src="public/images/icons/mail<?=(($mess['read']) ? '-read' : '');?>_24.png" />
                 </td>
-                <td>
+                <td style="vertical-align: top;">
                   <a href="users/messages/show/<?=$mess['postid'];?>"><strong><?=$mess['subject'];?></strong></a>
                   <br />
                   <span class="text_normal"><?=$mess['message'];?></span>

@@ -174,7 +174,7 @@ class View {
             elseif (!isset($page))
                 $page = FALSE; 
 
-            $max = 10;
+            $max = 20;
             if(!$page)
             {
                 $start = 0;
@@ -273,7 +273,7 @@ class View {
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
         
                     if ($logo == '!none!')
-                        $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                        $logourl = 'public/images/icons/project-logo_128.png';
                     elseif (file_exists(CT_BASEDIR.'/'.$file))
                         $logourl = 'project/'.$dbname.'/upload/'.$logo;
                     else

@@ -1360,8 +1360,8 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
 
     $return = '';
     $config = getClass('config', $ct_db);
-    $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
-    $deleavatar = 'public/images/icons/actions/edit-delete_big.png';
+    $baseavatar = 'public/images/icons/user-avatar_128.png';
+    $deleavatar = 'public/images/icons/user-deleted_128.png';
 
     // This is an unregistered user
     if (!$user_registered)

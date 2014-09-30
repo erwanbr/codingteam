@@ -125,52 +125,52 @@
 <table style="width: 100%;">
   <thead>
     <tr>
-      <th style="width: 5%;" <?=(($orderby == 'id') ? 'class="current-th"' : '');?>>
+      <th style="width: 7%;" <?=(($orderby == 'id') ? 'class="current-th"' : '');?>>
         <a href="project/<?=$_dbname;?>/bugs/?order=id:asc<?=$linkstr;?>">
-          <img src="public/images/sort-asc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-asc.png" alt="sort" /></a>
 
         <a href="project/<?=$_dbname;?>/bugs/?order=id:desc<?=$linkstr;?>">
-          <img src="public/images/sort-desc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-desc.png" alt="sort" /></a>
 
         <?=i18n('ID');?>
       </th>
 
       <th <?=(($orderby == 'name') ? 'class="current-th"' : '');?>>
         <a href="project/<?=$_dbname;?>/bugs/?order=name:asc<?=$linkstr;?>">
-          <img src="public/images/sort-asc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-asc.png" alt="sort" /></a>
 
         <a href="project/<?=$_dbname;?>/bugs/?order=name:desc<?=$linkstr;?>">
-          <img src="public/images/sort-desc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-desc.png" alt="sort" /></a>
 
         <?=i18n('Name');?>
       </th>
 
-      <th style="width: 10%;" <?=(($orderby == 'priority') ? 'class="current-th"' : '');?>>
+      <th style="width: 13%;" <?=(($orderby == 'priority') ? 'class="current-th"' : '');?>>
         <a href="project/<?=$_dbname;?>/bugs/?order=priority:asc<?=$linkstr;?>">
-          <img src="public/images/sort-asc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-asc.png" alt="sort" /></a>
 
         <a href="project/<?=$_dbname;?>/bugs/?order=priority:desc<?=$linkstr;?>">
-          <img src="public/images/sort-desc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-desc.png" alt="sort" /></a>
 
         <?=i18n('Priority');?>
       </th>
 
-      <th style="width: 10%;" <?=(($orderby == 'status') ? 'class="current-th"' : '');?>>
+      <th style="width: 13%;" <?=(($orderby == 'status') ? 'class="current-th"' : '');?>>
         <a href="project/<?=$_dbname;?>/bugs/?order=status:asc<?=$linkstr;?>">
-          <img src="public/images/sort-asc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-asc.png" alt="sort" /></a>
 
         <a href="project/<?=$_dbname;?>/bugs/?order=status:desc<?=$linkstr;?>">
-          <img src="public/images/sort-desc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-desc.png" alt="sort" /></a>
 
         <?=i18n('Status');?>
       </th>
 
-      <th style="width: 10%;" <?=(($orderby == 'version') ? 'class="current-th"' : '');?>>
+      <th style="width: 13%;" <?=(($orderby == 'version') ? 'class="current-th"' : '');?>>
         <a href="project/<?=$_dbname;?>/bugs/?order=version:asc<?=$linkstr;?>">
-          <img src="public/images/sort-asc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-asc.png" alt="sort" /></a>
 
         <a href="project/<?=$_dbname;?>/bugs/?order=version:desc<?=$linkstr;?>">
-          <img src="public/images/sort-desc.gif" alt="sort" /></a>
+          <img src="public/images/icons/sort-desc.png" alt="sort" /></a>
 
         <?=i18n('Version');?>
       </th>

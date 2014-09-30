@@ -72,8 +72,7 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title'      => i18n('Roadmap - %(name)s', array('name' => $this->name)),
-                                'javascript' => 'public/notepad.js');
+        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)));
     }
 
     function showFeed()
@@ -102,9 +101,6 @@ class View {
         }
 
         $versions = $this->project_versions->getVersions($this->id);
-        $colors = array('open'   => 'FFDAB9',
-                        'closed' => 'C1FFC1');
-
         $states = array('open'   => i18n('Issues still open'),
                         'closed' => i18n('Issues closed'));
 
@@ -112,7 +108,6 @@ class View {
         usort($classed, 'invertedvsort');
 
         // By milestone
-
         $construct['widget'] = '';
 
         foreach ($classed as $_version)
@@ -139,10 +134,10 @@ class View {
 
                 $construct['widget'] .= '
                 <div style="float: left;">
-                  <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 5.8 ).'px;">
+                  <div class="progressbar progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
 
-                  <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 5.8 ).'px;">
+                  <div class="progressbar progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
@@ -150,7 +145,7 @@ class View {
                   <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
                 </div>
 
-                <div style="padding-top: 30px;margin-bottom: 30px;">'.
+                <div style="margin-bottom: 30px;padding-top: 5px;">'.
                 i18n('%(done)s bug(s) on %(total)s are closed.',
                      array('done'  => '<strong>'.$closed.'</strong>',
                            'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
@@ -210,10 +205,10 @@ class View {
 
                     $str .= '<h3 style="padding-top: 15px;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h3>
                     <div style="float: left;">
-                      <div class="progressbar progressbar_left" style="background: #'.$colors['closed'].';width: '.(int)( $closed_bugs_percent * 5.8 ).'px;">
+                      <div class="progressbar progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
                         <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1&amp;assignedto=1&amp;assignedusers='.$dev.'">&nbsp;</a></div>
 
-                      <div class="progressbar progressbar_right" style="background: #'.$colors['open'].';width: '.(int)( $open_bugs_percent * 5.8 ).'px;">
+                      <div class="progressbar progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
                         <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;assignedto=1&amp;assignedusers='.$dev.'">&nbsp;</a></div>
                     </div>
 
@@ -221,7 +216,7 @@ class View {
                       <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
                     </div>
 
-                    <div style="padding-top: 30px;margin-bottom: 30px;">'.
+                    <div style="margin-bottom: 30px;padding-top: 5px;">'.
                     i18n('%(done)s bug(s) on %(total)s are closed.',
                          array('done'  => '<strong>'.$closed.'</strong>',
                                'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
@@ -232,7 +227,9 @@ class View {
             if ($tmp_total > 0)
                 $stats_dev_prog[$admin] = array('bar_closed'  => (int)($tmp_closed * 100 / $tmp_total),
                                                 'bar_open'    => (int)(($tmp_total - $tmp_closed) * 100 / $tmp_total),
-                                                'bar_percent' => (int)($tmp_closed * 100 / $tmp_total));
+                                                'bar_percent' => (int)($tmp_closed * 100 / $tmp_total),
+                                                'nickname'    => show_user_infos($dev, $this->ct_db, $this->lang, 'simple'),
+                                                'id'          => $dev);
 
             $construct['widgets'][$admin] = $str;
         }
@@ -253,10 +250,18 @@ class View {
         $construct['res_bugs'] = $res;
         $construct['ope_bugs'] = $all - $res;
         $construct['unv_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'version' => ''));
+        $construct['fea_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest')) - ( $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'resolved')) + $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'rejected')) );
 
-        $construct['global_closed'] = (int)($res * 100 / $all);
-        $construct['global_open'] = $all - $res;
-        $construct['global_percent'] = (int)($res * 100 / $all);
+        if ($all > 0)
+        {
+            $construct['global_closed'] = (int)(($res * 100 / $all) * 2);
+            $construct['global_open'] = ($all - $res) * 2;
+            $construct['global_percent'] = (int)($res * 100 / $all);
+        }
+        else
+        {
+            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
+        }
 
         $contribs_sum = 0;
         $contribs_str = '';

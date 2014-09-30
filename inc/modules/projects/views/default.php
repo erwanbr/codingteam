@@ -105,7 +105,7 @@ class View {
             $file = 'public/upload/projects/'.$dbname.'/'.$logo;
         
             if ($logo == '!none!')
-                $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                $logourl = 'public/images/icons/project-logo_128.png';
             elseif (file_exists(CT_BASEDIR.'/'.$file))
                 $logourl = 'project/'.$dbname.'/upload/'.$logo;
             else

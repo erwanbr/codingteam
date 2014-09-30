@@ -269,7 +269,7 @@ class View {
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')
-            $construct['logourl'] = 'public/images/icons/mimetypes/application-x-executable_big.png';
+            $construct['logourl'] = 'public/images/icons/project-logo_128.png';
         elseif (file_exists(CT_BASEDIR.'/'.$file))
             $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else

@@ -43,7 +43,7 @@
               <a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a>
             </td>
             <td class="<?=$cl;?>" colspan="2">
-              <span class="text_normal">
+              <span class="text_minus">
                 <?=$v['text'];?>
               </span>
             </td>

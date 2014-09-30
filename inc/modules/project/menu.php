@@ -78,7 +78,7 @@ class ProjectMenu {
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')
-            $url = 'public/images/icons/mimetypes/application-x-executable_big.png';
+            $url = 'public/images/icons/project-logo_128.png';
         elseif (file_exists(CT_BASEDIR.'/'.$file))
             $url = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
