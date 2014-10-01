@@ -168,10 +168,11 @@
                 <ul class="timeline">
                   <? foreach ($output[1] as $item): ?>
                     <li class="t-<?=$item['_type'];?>">
-                      <a href="project/<?=$item['prj_dbname'];?>" style="float: right;"><span class="text_important"><?=$item['prj_name'];?></a>
                       <em><?=$item['time'];?></em>
-                      <?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => $item['title'], 'nick' => $item['nick'], 'type' => $item['type']));?>
-                      <br /><span style="font-style: italic;" class="text_normal"><?=$item['text'];?></span>
+                      <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => $item['title'], 'nick' => $item['nick'], 'type' => $item['type']));?></span>
+                      <a href="project/<?=$item['prj_dbname'];?>" style="float: right;" class="project"><strong><?=$item['prj_name'];?></strong><br /><img src="<?=$item['prj_logo'];?>" alt="logo" /></a>
+                      <span class="content"><?=$item['text'];?></span>
+                      <br /><span class="text_minus"><?=$item['idate'];?></span><?=$item['author'];?>
                     </li>
                   <? endforeach; ?>
                 </ul>

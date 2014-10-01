@@ -236,12 +236,12 @@ class View {
                     $text = htmlspecialchars($item['text']);
 
                     array_push($items[1],
-                               array('nick'  => $nick,
-                                     'time'  => $item['time'],
-                                     'title' => $title,
-                                     'type'  => $type,
-                                     '_type' => $item['type'],
-                                     'text'  => $text,
+                               array('nick'   => $nick,
+                                     'time'   => $item['time'],
+                                     'title'  => $title,
+                                     'type'   => $type,
+                                     '_type'  => $item['type'],
+                                     'text'   => $text,
                                      'author' => show_user_infos($_usr, $this->ct_db, $this->lang, 'simple'),
                                      'idate'  => i18nDate($date[0].' '.$item['time'], $this->lang, TRUE)));
                 }

@@ -1085,6 +1085,12 @@ a:hover {
   padding-right: 10px;
 }
 
+#page ul.timeline li a.project img {
+  width: 30px;
+  height: 30px;
+  float: right;
+}
+
 
 /* FOOTER */
 #footer {

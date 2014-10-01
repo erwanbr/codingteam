@@ -296,9 +296,15 @@ class View {
                     }
 
                     if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
+                    {
+                        $_usr = $user->getId();
                         $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
+                    }
                     else
+                    {
+                        $_usr = $item['author'];
                         $nick = '<em>'.map_str(htmlspecialchars($item['author']), 20).'</em>';
+                    }
 
                     $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
                     $type = '<a href="project/'.$item['prj_dbname'].'/'.$item['type'].'">'.$types[$item['type']].'</a>';
@@ -312,7 +318,10 @@ class View {
                                      '_type'      => $item['type'],
                                      'text'       => $text,
                                      'prj_dbname' => $item['prj_dbname'],
-                                     'prj_name'   => $item['prj_name']));
+                                     'prj_name'   => $item['prj_name'],
+                                     'prj_logo'   => $item['prj_logo'],
+                                     'author'     => show_user_infos($_usr, $this->ct_db, $this->lang, 'simple'),
+                                     'idate'      => i18nDate($date[0].' '.$item['time'], $this->lang, TRUE)));
                 }
             }
 

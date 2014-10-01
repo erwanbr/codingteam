@@ -38,6 +38,16 @@ class Timeline {
             {
                 $dbname = htmlspecialchars($project->getDbname());
                 $name = htmlspecialchars($project->getName());
+
+                $_f = htmlspecialchars($project->getLogo());
+                $file = 'public/upload/projects/'.$dbname.'/'.$_f;
+
+                if ($_f == '!none!')
+                    $logo = 'public/images/icons/project-logo_128.png';
+                elseif (file_exists(CT_BASEDIR.'/'.$file))
+                    $logo = 'project/'.$dbname.'/upload/'.$_f;
+                else
+                    $logo = $_f;
             }
             else
                 exit('Error.');
@@ -79,7 +89,8 @@ class Timeline {
                                      'type'       => $item['type'],
                                      'prj_id'     => $projectid,
                                      'prj_dbname' => $dbname,
-                                     'prj_name'   => $name));
+                                     'prj_name'   => $name,
+                                     'prj_logo'   => $logo));
                 }
             }
         }
