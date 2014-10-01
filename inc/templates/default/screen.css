@@ -965,10 +965,125 @@ a:hover {
   text-decoration: none;
 }
 
+#page div.filterbox span.title {
+  display: block;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+}
 
+#page div.filterbox span.title:before, #page div.filterbox span.title:after {
+  background-repeat: no-repeat;
+  background-position: top left;
+  content: ' ';
+  width: 8px;
+  height: 8px;
+}
 
+#page div.filterbox span.title:before {
+  background-image: url('../../../public/images/icons/sort-asc.png');
+}
 
+#page div.filterbox span.title:after {
+  background-image: url('../../../public/images/icons/sort-asc-bis.png');
+}
 
+#page div.filterbox form div#formconf {
+  font-size: 0.8em;
+  display: block;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px #dedede groove;
+  border-radius: 5px;
+  padding: 0px 10px 10px 10px;
+}
+
+#page div.filterbox input[type="submit"] {
+  display: block;
+  width: 150px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#page div.filterbox label {
+  padding-right: 5px;
+}
+
+#page div.filterbox td {
+  border: 1px #eee solid;
+  border-radius: 5px;
+}
+
+#page ul.timeline {
+  margin-left: -15px;
+}
+
+#page ul.timeline li.forum {
+  background-color: #000;
+}
+
+#page ul.timeline li {
+  margin-bottom: 10px;
+  background-repeat: no-repeat;
+  background-position: 5px 5px;
+  padding: 5px 5px 5px 25px;
+  list-style-type: none;
+  list-style-image: none;
+}
+
+#page ul.timeline li:hover {
+  background-color: #f3f3f3;
+  border-radius: 5px;
+}
+
+#page ul.timeline li.t-download {
+  background-image: url('../../../public/images/icons/project-download.png');
+}
+ 
+#page ul.timeline li.t-bugs, #page ul.timeline li.t-bugs-updates {
+  background-image: url('../../../public/images/icons/project-roadmap.png');
+}
+ 
+#page ul.timeline li.t-news {
+  background-image: url('../../../public/images/icons/project-news.png');
+}
+ 
+#page ul.timeline li.t-doc {
+  background-image: url('../../../public/images/icons/project-documentation.png');
+}
+ 
+#page ul.timeline li.t-browse {
+  background-image: url('../../../public/images/icons/project-code.png');
+}
+ 
+#page ul.timeline li.t-forum, #page ul.timeline li.t-forum-answers {
+  background-image: url('../../../public/images/icons/project-forum.png');
+}
+ 
+#page ul.timeline li.t-i18n {
+  background-image: url('../../../public/images/icons/project-i18n.png');
+}
+
+#page ul.timeline li div.simple-avatar {
+  float: left;
+  margin-top: 5px;
+}
+
+#page ul.timeline li .text_minus {
+  line-height: 33px;
+  padding-left: 20px;
+}
+
+#page ul.timeline li em:first-child {
+  font-weight: bold;
+}
+
+#page ul.timeline li em:first-child, #page ul.timeline li span.title {
+  font-size: 1.1em;
+  padding-right: 10px;
+}
 
 
 /* FOOTER */

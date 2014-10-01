@@ -1,9 +1,9 @@
 <table class="legends" style="float: right;">
   <tr>
-    <td style="background: #FFDAB9;" class="legends_box"></td>
+    <td class="legends_box progressbar_left"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Translated');?></span></td>
 
-    <td style="background: #C1FFC1;" class="legends_box"></td>
+    <td class="legends_box progressbar_right"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Untranslated');?></span></td>
   </tr>
 </table>
@@ -24,8 +24,8 @@
       <td class="border_top_big"><strong><?=i18n('Overall status:');?></strong></td>
       <td style="padding-left: 2px;" class="border_top_big">
         <div style="float: left;">
-          <div class="translationprogressbar progressbar_left" style="background-color: #C1FFC1;width: <?=$global_bar_siza;?>px;"></div>
-          <div class="translationprogressbar progressbar_right" style="background-color: #FFDAB9;width: <?=$global_bar_sizb;?>px;"></div>
+          <div class="translationprogressbar progressbar_left" style="width: <?=$global_bar_siza;?>px;"></div>
+          <div class="translationprogressbar progressbar_right" style="width: <?=$global_bar_sizb;?>px;"></div>
           <br /><?=$global_text;?>
         </div>
 
@@ -47,9 +47,9 @@
       </td>
       <td>
         <div style="float: left;">
-          <div class="translationprogressbar progressbar_left" style="background-color: #C1FFC1;width: <?=$lang[2];?>px;">
+          <div class="translationprogressbar progressbar_left" style="width: <?=$lang[2];?>px;">
             <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=translated">&nbsp;</a></div>
-          <div class="translationprogressbar progressbar_right" style="background-color: #FFDAB9;width: <?=$lang[3];?>px;">
+          <div class="translationprogressbar progressbar_right" style="width: <?=$lang[3];?>px;">
             <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=untranslated">&nbsp;</a></div>
           <br /><?=$lang[5];?>
         </div>

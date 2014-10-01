@@ -1,5 +1,7 @@
 <h1><?=i18n('Bug tracking');?></h1>
 
+<p class="spacer">&nbsp;</p>
+
 <h2><?=i18n('Report a bug');?></h2>
 
 <? if (is_string($form_error)): ?>

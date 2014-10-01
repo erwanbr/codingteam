@@ -126,7 +126,8 @@ class View {
                                   'forum'         => TRUE,
                                   'forum-answers' => TRUE,
                                   'i18n'          => TRUE);
-            $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc', 'code', 'i18n');
+            $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                       'code', 'i18n', 'forum', 'forum-answers');
         }
 
         // Get a timeline
@@ -220,9 +221,15 @@ class View {
                 foreach ($timestamp_entries as $item)
                 {
                     if ($user = getUser($item['author'], $this->ct_db, 'nickname'))
+                    {
+                        $_usr = $user->getId();
                         $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
+                    }
                     else
+                    {
+                        $_usr = $item['author'];
                         $nick = '<em>'.htmlspecialchars($item['author']).'</em>';
+                    }
 
                     $title = '<a href="'.htmlspecialchars($item['link']).'" class="text_important">'.htmlspecialchars($item['title']).'</a>';
                     $type = '<a href="project/'.$this->dbname.'/'.$item['type'].'">'.$types[$item['type']].'</a>';
@@ -234,7 +241,9 @@ class View {
                                      'title' => $title,
                                      'type'  => $type,
                                      '_type' => $item['type'],
-                                     'text'  => $text));
+                                     'text'  => $text,
+                                     'author' => show_user_infos($_usr, $this->ct_db, $this->lang, 'simple'),
+                                     'idate'  => i18nDate($date[0].' '.$item['time'], $this->lang, TRUE)));
                 }
             }
 
