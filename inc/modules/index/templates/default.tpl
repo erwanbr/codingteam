@@ -122,6 +122,53 @@
     <?php endforeach; ?>
     </table>
 
+    <p class="spacer" style="height: 5px;">&nbsp;</p>
+
+    <h2><?=i18n('Latest forum topics');?></h2>
+
+    <table style="width: 100%;">
+      <thead>
+        <tr>
+          <th colspan="2"><?=i18n('Subject');?></th>
+          <th style="width: 5%;" class="center"><?=i18n('Answers');?></th>
+        </tr>
+      </thead>
+      <tbody>
+        <? if (sizeof($topics) > 0): ?>
+          <? for($i=0; $i<sizeof($topics); $i++): ?>
+          <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+            <tr>
+              <td style="width: 24px;vertical-align: top;">
+                <img src="<?=$topics[$i]['logourl'];?>" alt="news logo" style="width: 24px;" />
+              </td>
+              <td class="<?=$cl;?>">
+                <a href="<?=$topics[$i]['latest'][0];?>">
+                  <? if (!$topics[$i]['is_open']): ?>
+                    <span style="text-decoration: line-through;font-weight: bold;"><?=$topics[$i]['title'];?></span>
+                  <? else: ?>
+                    <strong><?=$topics[$i]['title'];?></strong>
+                  <? endif; ?>
+                </a>
+                <br />
+                <span class="text_minus">
+                  <a href="project/<?=$topics[$i]['dbname'];?>"><?=$topics[$i]['name'];?></a> -
+                  <?=i18n('Submitted by %(nick)s', array('nick' => $topics[$i]['latest'][2]));?> -
+                  <?=$topics[$i]['datetxt'];?>
+                </span>
+              </td>
+              <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$topics[$i]['answers'];?></td>
+            </tr>
+          <? endfor; ?>
+        <? else: ?>
+          <tr>
+            <td>
+              <em><?=i18n('No subjects found.');?></em>
+            </td>
+          </tr>
+        <? endif; ?>
+      </tbody>
+    </table>
+
     <p class="spacer">&nbsp;</p>
 
     <h2><?=i18n('Most popular projects');?></h2>
@@ -147,6 +194,7 @@
           </tr>
         </table>
     <? endforeach; ?>
+
   </div>
 
   <p class="spacer" style="clear: both;">&nbsp;</p>

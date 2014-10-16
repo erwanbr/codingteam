@@ -30,7 +30,7 @@
     <? if (is_array($messages)): ?>
       <? foreach($messages as $mess): ?>
         <tr>
-          <td>
+          <td class="<?=(($mess['read']) ? '' : 'background_normal');?>">
             <table style="width: 100%;margin:0;">
               <tr>
                 <td style="width: 35px;vertical-align: top;">
@@ -44,7 +44,7 @@
               </tr>
             </table>
           </td>
-          <td>
+          <td class="<?=(($mess['read']) ? '' : 'background_normal');?>">
             <?=$mess['sender'];?>
           </td>
           <td class="current-td center">

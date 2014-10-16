@@ -44,12 +44,12 @@
 
       <p class="spacer">&nbsp;</p>
 
-      <h2>
-        <?=i18n('Project informations');?>
-      </h2>
-
       <div class="feed" style="float: right;">
         <?=$feed;?></div>
+
+      <h2 style="clear: both;">
+        <?=i18n('Project informations');?>
+      </h2>
 
       <table style="width: 100%;">
         <tr>
@@ -99,6 +99,21 @@
 
       <h2><?=i18n('Description of the project');?></h2>
       <?=$_text;?>
+
+      <? if ($has_screenshots): ?>
+        <p class="spacer">&nbsp;</p>
+
+        <h2><?=i18n('Screenshots');?></h2>
+
+        <? foreach ($screenshots as $version): ?>
+          <? foreach ($version[1] as $screenshot): ?>
+            <div class="screenshot-box">
+              <a href="<?=$screenshot['image'];?>" title="<?=$screenshot['name'];?>"><img src="<?=$screenshot['image'];?>" alt="<?=$screenshot['name'];?>" /></a>
+              <strong title="<?=$screenshot['name'];?>"><?=$screenshot['name'];?></strong>
+            </div>
+          <? endforeach; ?>
+        <? endforeach; ?>
+      <? endif; ?>
 
     </td>
     <td style="width: 3%;">&nbsp;</td>

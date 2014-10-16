@@ -201,7 +201,7 @@ a:hover {
 
 #precontent-user #userlinks span {
   color: #fff;
-  font-size: 0.8em;
+  font-size: 0.95em;
   background-color: #ff0000;
   border-radius: 5px;
   padding: 2px 3px 2px 3px;
@@ -459,7 +459,7 @@ a:hover {
 
 /* BASIC STYLES */
 #page .text_minus {
-  font-size: 0.89em;
+  font-size: 0.90em;
   color: #8e8e8e;
   font-style: italic;
 }
@@ -1089,6 +1089,32 @@ a:hover {
   width: 30px;
   height: 30px;
   float: right;
+}
+
+#page div.screenshot-box {
+  width: 140px;
+  height: 135px;
+  padding: 10px;
+  border: 1px #8e8e8e solid;
+  border-bottom: 5px #8e8e8e solid;
+  overflow: hidden;
+  float: left;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+#page div.screenshot-box img {
+  width: 140px;
+  height: 120px;
+  display: block;
+  margin: auto;
+}
+
+#page div.screenshot-box strong {
+  padding-top: 5px;
+  display: block;
+  overflow: hidden;
+  height: 1.0em;
 }
 
 

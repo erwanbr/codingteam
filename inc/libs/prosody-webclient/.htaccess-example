@@ -1,7 +1,0 @@
-Allow from all
-
-AddDefaultCharset UTF-8
-Options +MultiViews
-
-RewriteEngine On
-RewriteRule http-bind http://example.org:5280/http-bind [P]

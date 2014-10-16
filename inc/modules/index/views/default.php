@@ -46,8 +46,8 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
-        $news_limit = 10;
-        $commits_limit = 7;
+        $news_limit = 5;
+        $commits_limit = 8;
         
         $this->project = getClass('projects.projects', $this->ct_db);
 
@@ -209,8 +209,7 @@ class View {
 
             $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
             if ($project_logo == '!none!')
-                $_new['logourl'] = 'public/images/icons/mimetypes/'.
-                                   'application-x-executable_big.png';
+                $_new['logourl'] = 'public/images/icons/project-logo_128.png';
             elseif (file_exists(CT_BASEDIR.'/'.$fi))
                 $_new['logourl'] = 'project/'.$project_dbname.
                                    '/upload/'.$project_logo;
@@ -294,8 +293,7 @@ class View {
 
             $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
             if ($project_logo == '!none!')
-                $arr['logourl'] = 'public/images/icons/mimetypes/'.
-                                   'application-x-executable_big.png';
+                $arr['logourl'] = 'public/images/icons/project-logo_128.png';
             elseif (file_exists(CT_BASEDIR.'/'.$fi))
                 $arr['logourl'] = 'project/'.$project_dbname.
                                    '/upload/'.$project_logo;
@@ -332,6 +330,102 @@ class View {
         }
 
         $construct['ntb'] = mb_substr($ntb, 0, -1);
+
+        // Forum topics
+        $construct['topics'] = array();
+
+        $start = 0;
+        $max = 5;
+        $project_forum = getClass('project.forum', $this->ct_db);
+        $topics = $project_forum->getAllTopics('LIMIT '.$start.','.$max);
+
+        foreach ($topics as $topic)
+        {
+            $a = $total = $pages = 0;
+            $dbname = $topic['dbname'];
+
+            if (!empty($topic['unregistered_nick']))
+                $nick = htmlspecialchars($topic['unregistered_nick']);
+            else
+            {
+                $user = getUser($topic['registered_id'], $this->ct_db);
+                $nickname = htmlspecialchars($user->getNickname());
+                $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
+            }
+
+            $is_open = (bool)$topic['is_open'];
+            if (!$is_open)
+                $title = map_str(htmlspecialchars($topic['title']), 50);
+            else
+                $title = map_str(htmlspecialchars($topic['title']), 60);
+
+            $max = 10;
+            $total = $topic['answers'];
+            $pages = (int)(ceil($total / $max));
+            $strpages = '';
+
+            if ($pages > 1)
+            {
+                $return = '';
+                for ($a=1; $a<=$pages; $a++)
+                    if ($a != 1)
+                        $return .= ' <a href="project/'.$dbname.'/forum/show/'.$topic['id'].'/'.$a.'">'.$a.'</a>';
+                    else
+                        $return .= ' <a href="project/'.$dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
+
+                $strpages .= ' - '.i18n('Pages:%(list)s.', array('list' => $return));
+            }
+
+            if ($topic['last_answer_id'] == 0)
+            {
+                $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'];
+                $l_datetime = $topic['datetime'];
+                $l_nick = $nick;
+            }
+            else
+            {
+                if (is_int($a) && $a > 1)
+                    $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'].'/'.($a - 1).'#answer'.$topic['last_answer_id'];
+                else
+                    $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'].'#answer'.$topic['last_answer_id'];
+
+                $answer = $project_forum->loadAnswer($topic['last_answer_id']);
+                $l_datetime = $answer['datetime'];
+
+                if (!empty($answer['unregistered_nick']))
+                    $l_nick = htmlspecialchars($answer['unregistered_nick']);
+                else
+                {
+                    $l_user = getUser($answer['registered_id'], $this->ct_db);
+                    $l_nickname = htmlspecialchars($l_user->getNickname());
+                    $l_nick = '<a href="users/show/'.$l_nickname.'">'.$l_nickname.'</a>';
+                }
+            }
+            $latest = array($l_link, i18nDate($l_datetime, $this->lang), $l_nick);
+
+            $file = 'public/upload/projects/'.$dbname.'/'.$topic['logo'];
+
+            if ($topic['logo'] == '!none!')
+                $logourl = 'public/images/icons/project-logo_128.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$file))
+                $logourl = 'project/'.$dbname.'/upload/'.$topic['logo'];
+            else
+                $logourl = $topic['logo'];
+
+            array_push($construct['topics'],
+                       array('id'      => $topic['id'],
+                             'is_open' => $is_open,
+                             'title'   => $title,
+                             'date'    => i18nDate($topic['datetime'], $this->lang),
+                             'datetxt' => i18nDate($l_datetime, $this->lang, TRUE),
+                             'pages'   => $strpages,
+                             'nick'    => $nick,
+                             'answers' => $topic['answers'],
+                             'latest'  => $latest,
+                             'dbname'  => htmlspecialchars($dbname),
+                             'name'    => htmlspecialchars($topic['name']),
+                             'logourl' => $logourl));
+        }
 
         return $construct;
     }

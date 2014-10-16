@@ -169,13 +169,6 @@ class ProjectMenu {
                                <img src="public/images/icons/project-forum.png" alt="project-forum" />
                                <span>'.i18n('Forum').'</span></a></li>';
 
-        if ($this->views['jabber'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/jabber" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'jabber') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-chatrooms.png" alt="project-chatrooms" />
-                               <span>'.i18n('Chatrooms').'</span></a></li>';
-
         $this->pagemenu .= '<li><a></a></li></ul>
         </div>';
 

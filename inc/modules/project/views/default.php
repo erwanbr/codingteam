@@ -83,6 +83,7 @@ class View {
 
         $this->project_admins = getClass('project.admins', $this->ct_db);
         $this->project_versions = getClass('project.versions', $this->ct_db);
+        $this->project_screenshots = getClass('project.screenshots', $this->ct_db);
 
         // Load global datas
         require(CT_BASEDIR.'/inc/data/language.php');
@@ -397,6 +398,56 @@ class View {
                                              i18n('RSS').'</a>',
                                     'atom' => '<a href="atom/project/'.$this->dbname.'/timeline">'.
                                               i18n('Atom').'</a>'));
+
+        // Screenshots
+        $versions = $this->project_versions->getVersions($this->id);
+        $available_status = array('planned'     => i18n('Planned'),
+                                  'development' => i18n('Development'),
+                                  'testing'     => i18n('Testing'),
+                                  'alpha'       => i18n('Alpha'),
+                                  'beta'        => i18n('Beta'),
+                                  'stable'      => i18n('Stable'),
+                                  'abandonned'  => i18n('Abandonned'));
+
+        $construct['screenshots'] = array();
+        $construct['has_screenshots'] = FALSE;
+
+        if (count($versions) >= 1)
+        {
+            $classed = $versions;
+            usort($classed, 'invertedvsort');
+
+            foreach ($classed as $version)
+            {
+                $screenshots = $this->project_screenshots->getScreenshotsByVersion($this->id, $version['version']);
+
+                if (count($screenshots) == 0)
+                    continue;
+
+                $construct['has_screenshots'] = TRUE;
+
+                if (!array_key_exists($version['version'], $construct['screenshots']))
+                    $construct['screenshots'][$version['version']] =
+                        array(htmlspecialchars($version['version']), array());
+
+                foreach ($screenshots as $screenshot)
+                {
+                    $image = htmlspecialchars($screenshot['image']);
+
+                    $file = 'public/upload/projects/'.$this->dbname.'/screenshots/'.$image;
+       
+                    if (file_exists(CT_BASEDIR.'/'.$file))
+                        $url = 'project/'.$this->dbname.'/upload/screenshots/'.$image;
+                    else
+                        $url = $image;
+
+                    array_push($construct['screenshots'][$version['version']][1],
+                          array('name'  => htmlspecialchars($screenshot['name']).' ('.htmlspecialchars($version['version']).')',
+                                'image' => $url,
+                                'id'    => $screenshot['id']));
+                }
+            }
+        }
 
         return $construct;
     }

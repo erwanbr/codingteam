@@ -74,14 +74,6 @@
           </tr>
 
           <tr>
-            <td style="width: 65%;">
-              <img src="public/images/dashboard/jabber.png" alt="xmpp" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/chatrooms/<?=$dbname;?>"><strong><?=i18n('Chatrooms');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
             <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
               <img src="public/images/dashboard/screenshot.png" alt="shot" style="float: left;padding-right: 5px;" />
               <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
