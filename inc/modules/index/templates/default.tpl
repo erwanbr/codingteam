@@ -26,21 +26,6 @@
 
     <p class="spacer">&nbsp;</p>
 
-    <h2><?=i18n('Latest commits');?></h2>
-
-    <ul class="nostyle">
-    <?php foreach($commits as $commit): ?>
-      <li style="background: url('public/images/icons/project-commit.png') no-repeat 2px 1px transparent;padding-left: 25px;margin-bottom: 10px;">
-        <a href="<?=$commit['link'];?>" title="<?=$commit['title'];?>">
-        <strong><?=$commit['log'];?></strong></a><br />
-        <span class="text_minus"><?=$commit['infos'];?></span><br />
-        <span class="text_minus" title="<?=$commit['date'];?>"><?=$commit['datetxt'];?></span>
-      </li>
-    <?php endforeach; ?>
-    </ul>
-
-    <p class="spacer">&nbsp;</p>
-
     <h2><?=i18n('Most downloaded projects');?></h2>
     <table style="width: 100%;">
       <thead>
@@ -92,6 +77,21 @@
     </table>
 
     <div class="feed"><?=$feed;?></div>
+
+    <p class="spacer">&nbsp;</p>
+
+    <h2><?=i18n('Latest commits');?></h2>
+
+    <ul class="nostyle">
+    <?php foreach($commits as $commit): ?>
+      <li style="background: url('public/images/icons/project-commit.png') no-repeat 2px 1px transparent;padding-left: 25px;margin-bottom: 10px;">
+        <a href="<?=$commit['link'];?>" title="<?=$commit['title'];?>">
+        <strong><?=$commit['log'];?></strong></a><br />
+        <span class="text_minus"><?=$commit['infos'];?></span><br />
+        <span class="text_minus" title="<?=$commit['date'];?>"><?=$commit['datetxt'];?></span>
+      </li>
+    <?php endforeach; ?>
+    </ul>
   </div>
 
   <div style="width: 58%;">
