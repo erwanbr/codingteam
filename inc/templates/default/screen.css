@@ -559,7 +559,7 @@ a:hover {
   line-height: 22px;
 }
 
-#page div.feed {
+#page div.feed, #page a.button, #page div.button {
   color: #8e8e8e;
   background-image: url('../../../public/images/icons/feed.png');
   background-repeat: no-repeat;
@@ -568,6 +568,24 @@ a:hover {
 }
 
 #page div.feed a {
+  color: #696969;
+}
+
+#page a.button, #page div.button {
+  margin-right: 10px;
+  color: #363636;
+}
+
+#page div.button {
+  padding: 2px 5px 5px 20px;
+}
+
+#page div.button strong {
+  padding: 2px;
+}
+
+#page a.button:hover {
+  text-decoration: none;
   color: #696969;
 }
 

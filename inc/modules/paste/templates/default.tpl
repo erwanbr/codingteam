@@ -5,6 +5,9 @@
 <? else: ?>
   <h2><?=i18n('Latest 20 pastes');?></h2>
 
+  <div class="feed" style="float: right;">
+    <?=$feed;?></div>
+
   <table style="width: 100%;">
     <thead>
       <tr>
@@ -26,23 +29,3 @@
     </tbody>
   </table>
 <? endif; ?>
-
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed;?></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
