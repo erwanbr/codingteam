@@ -226,11 +226,13 @@ class head_member {
             <div id="userlinks">
               <a href="users/messages">
                 <img src="public/images/icons/mail_24.png" alt="messages" />'.
-                (($unread > 0) ? '<span>'.$unread.'</span>' : '').'</a>
+                (($unread > 0) ? '<span>'.$unread.'</span>' : '').'
+                <span class="title">'.i18n('Messages').'</span></a>
 
               <a href="dashboard">
                 <img src="public/images/icons/dashboard_24.png" alt="dashboard" />'.
-                (($activities > 0) ? '<span>'.$activities.'</span>' : '').'</a>
+                (($activities > 0) ? '<span>'.$activities.'</span>' : '').'
+                <span class="title">'.i18n('Dashboard').'</span></a>
             </div>
             
             <div id="user">

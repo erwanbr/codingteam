@@ -14,11 +14,12 @@
           <tr>
             <td>
               <ul class="actiontools">
-                <li><a href="users/messages" class="forum"><?=i18n('Messages');?></a></li>
-                <li><a href="users/briefcase" class="briefcase"><?=i18n('Briefcase');?></a></li>
-                <li><a href="users/register/<?=$nick;?>" class="userprofile"><?=i18n('Edit profile');?></a></li>
-                <li><a href="projects/add" class="addproject"><?=i18n('Add a project');?></a></li>
-                <li><a href="team/create" class="createteam"><?=i18n('Create a team');?></a></li>
+                <li><a href="users/show/<?=$nick;?>" style="background-image: url('public/images/icons/user-profile.png');"><?=i18n('User profile');?></a></li>
+                <li><a href="users/messages" style="background-image: url('public/images/icons/mail_24.png');background-size: 16px 16px;"><?=i18n('Messages');?></a></li>
+                <li><a href="users/briefcase" style="background-image: url('public/images/icons/user-briefcase.png');"><?=i18n('Briefcase');?></a></li>
+                <li><a href="users/register/<?=$nick;?>" style="background-image: url('public/images/icons/user-profileedit.png');"><?=i18n('Edit profile');?></a></li>
+                <li><a href="projects/add" style="background-image: url('public/images/icons/user-projectadd.png');"><?=i18n('Add a project');?></a></li>
+                <li><a href="team/create" style="background-image: url('public/images/icons/user-teamcreate.png');"><?=i18n('Create a team');?></a></li>
               </ul>
             </td>
           </tr>
@@ -43,9 +44,8 @@
             <? foreach ($own_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
-                  <a href="project/<?=$project['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
-                  <strong><?=$project['lname'];?></strong>
+                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
             <? endforeach; ?>
@@ -77,9 +77,8 @@
             <? foreach ($contrib_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
-                  <a href="project/<?=$project['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
-                  <strong><?=$project['lname'];?></strong>
+                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
             <? endforeach; ?>
@@ -111,9 +110,8 @@
             <? foreach ($teams as $team): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/teams/<?=$team['dbname'];?>"><img src="public/images/db-prj-e.png" alt="edit" /></a>
-                  <a href="team/show/<?=$team['dbname'];?>"><img src="public/images/db-prj-h.png" alt="edit" /></a>
-                  <strong><?=$team['name'];?></strong>
+                  <a href="dashboard/teams/<?=$team['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="team/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
                 </td>
               </tr>
             <? endforeach; ?>
@@ -148,8 +146,7 @@
 
       <hr />
 
-      <div class="feed" style="background-image: url('public/images/feed.png');">
-        <?=$feed;?></div>
+      <div class="feed"><?=$feed;?></div>
 
     </td>
     <td style="vertical-align: top;width: 68%;">

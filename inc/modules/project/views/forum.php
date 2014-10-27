@@ -630,7 +630,7 @@ class View {
                         else
                             $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
 
-                    $strpages .= ' - '.i18n('Pages:%(list)s.', array('list' => $return));
+                    $strpages .= i18n('Pages:%(list)s.', array('list' => $return));
                 }
 
                 if ($topic['last_answer_id'] == 0)
@@ -647,7 +647,7 @@ class View {
                         $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'].'#answer'.$topic['last_answer_id'];
 
                     $answer = $this->project_forum->loadAnswer($topic['last_answer_id']);
-                    $l_datetime = i18nDate($answer['datetime'], $this->lang);
+                    $l_datetime = i18nDate($answer['datetime'], $this->lang, FALSE);
 
                     if (!empty($answer['unregistered_nick']))
                         $l_nick = htmlspecialchars($answer['unregistered_nick']);

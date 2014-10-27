@@ -1,5 +1,10 @@
 <h1><?=i18n('Forum');?></h1>
-<a href="project/<?=$_dbname;?>/forum/add/<?=$category;?>"><?=i18n('Post a new topic');?></a>
+
+<ul class="actiontools" style="width: 250px;float: right;">
+  <li><a href="project/<?=$_dbname;?>/forum/add/<?=$category;?>" style="background-image: url('public/images/icons/add.png');"><?=i18n('Post a new topic');?></a></li>
+</ul>
+
+<p class="spacer" style="clear: both;">&nbsp;</p>
 
 <h2><?=$category_human;?></h2>
 
@@ -9,7 +14,7 @@
       <th><?=i18n('Subject');?></th>
       <th style="width: 20%;" class="center"><?=i18n('Author');?></th>
       <th style="width: 15%;" class="center"><?=i18n('Answers');?></th>
-      <th style="width: 20%;" class="center"><?=i18n('Latest post');?></th>
+      <th style="width: 15%;" class="center"><?=i18n('Last answer');?></th>
     </tr>
   </thead>
   <tfoot>
@@ -31,16 +36,13 @@
                 <strong><?=$topics[$i]['title'];?></strong>
               <? endif; ?>
             </a><br />
-            <span class="text_normal" style="font-style: italic;">
-              <?=$topics[$i]['date'];?><?=$topics[$i]['pages'];?>
-            </span>
+            <span class="text_minus"><?=$topics[$i]['pages'];?></span>
           </td>
-          <td class="center <?=$cl;?>"><?=$topics[$i]['nick'];?></td>
+          <td class="center <?=$cl;?>">
+            <?=$topics[$i]['nick'];?>
+          </td>
           <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$topics[$i]['answers'];?></td>
-          <td class="<?=$cl;?>" style="font-size: 0.8em;">
-            <a href="<?=$topics[$i]['latest'][0];?>" style=""><em><?=$topics[$i]['latest'][1];?></em></a> -
-            <?=$topics[$i]['latest'][2];?>
-          </td>
+          <td class="center <?=$cl;?>"><span class="text_minus"><?=$topics[$i]['latest'][1];?><br /><?=$topics[$i]['latest'][2];?></span></td>
         </tr>
       <? endfor; ?>
     <? else: ?>

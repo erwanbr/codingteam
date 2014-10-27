@@ -210,10 +210,53 @@ a:hover {
 
 #precontent-user #userlinks a {
   padding-right: 5px;
+  position: relative;
 }
 
 #precontent-user #userlinks a:hover {
   text-decoration: none;
+}
+
+#precontent-user #userlinks a span.title {
+  position: absolute;
+  right: 35px;
+  margin-left: -150px;
+  margin-top: -20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  color: #fff;
+  font-size: 0.99em;
+  background: #000;
+  height: 21px;
+  line-height: 20px;
+  text-align: center;
+  visibility: hidden;
+  border-radius: 5px;
+  white-space: pre;
+}
+
+#precontent-user #userlinks a span.title:after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: -8px;
+  margin-left: -8px;
+  width: 0; height: 0;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent #000;
+}
+
+#precontent-user #userlinks a:hover span.title {
+  visibility: visible;
+  opacity: 0.9;
+  top: 6px;
+  left: 42px;
+  z-index: 999;
+}
+
+#precontent-user #userlinks a span.title:hover {
+  visibility: hidden;
 }
 
 #precontent-user #user {

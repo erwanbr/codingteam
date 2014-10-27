@@ -1,10 +1,6 @@
 <h1><?=i18n('Forum');?></h1>
-<a href="project/<?=$_dbname;?>/forum/add/<?=$_post_cat;?>"><?=i18n('Post a new topic');?></a>
 
-<div style="text-align: right;margin-right: 10px;">
-  <a href="project/<?=$_dbname;?>/forum/answer/<?=$_post_id;?>">
-    <strong><?=i18n('Post a reply');?></strong></a>
-
+<div style="float: left;">
   <? if ($is_logged): ?>
     <form action="<?=getURLbyTags($this->page);?>" method="post">
       <p>
@@ -16,6 +12,13 @@
     </form>
   <? endif; ?>
 </div>
+
+<ul class="actiontools" style="width: 250px;float: right;">
+  <li><a href="project/<?=$_dbname;?>/forum/add/<?=$_post_cat;?>" style="background-image: url('public/images/icons/add.png');"><?=i18n('Post a new topic');?></a></li>
+  <li><a href="project/<?=$_dbname;?>/forum/answer/<?=$_post_id;?>" style="background-image: url('public/images/icons/project-forum-answer.png');"><?=i18n('Post a reply');?></a></li>
+</ul>
+
+<p class="spacer" style="clear: both;">&nbsp;</p>
 
 <h2>
   <a href="project/<?=$_dbname;?>/forum/category/<?=$_post_cat;?>"><?=$_post_cat_h;?></a> »
