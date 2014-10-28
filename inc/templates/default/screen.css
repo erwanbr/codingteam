@@ -151,6 +151,9 @@ a:hover {
 
 /* SECOND HEADER BAR */
 #precontent {
+  width: 990px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 5px;
   background-image: url('images/back-bottom.png');
   background-repeat: y-repeat;
@@ -536,6 +539,14 @@ a:hover {
   background-color: #f0f0f0;
 }
 
+#page .background_diff_add {
+  background-color: #BBFFBB;
+}
+ 
+#page .background_diff_del {
+  background-color: #FFBBBB;
+}
+
 
 /* STYLES */
 #page h1, #page h2, #page h3, #page h4 {
@@ -671,15 +682,15 @@ a:hover {
   padding: 2px;
 }
 
-#page td.background_normal {
+#page td.background_normal, #page tr.background_table_normal {
   background-color: #F8F8FF;
 }
 
-#page td.background_table_first {
+#page td.background_table_first, #page tr.background_table_first {
   background-color: #fff;
 }
 
-#page td.background_table_second {
+#page td.background_table_second, #page tr.background_table_second {
   background-color: #f0f0f0;
 }
 
@@ -761,7 +772,7 @@ a:hover {
   text-align: right;
   padding-top: 0;
   position: absolute;
-  width: 1.5em;
+  width: 1.7em;
 }
  
 #page div.code div.src {
@@ -769,10 +780,8 @@ a:hover {
   margin-bottom: 0px;
   margin-left: 2.5em;
   padding: 0;
-  padding-left: 5px;
   overflow: auto;
   display: block;
-  background-color: #fff;
 }
  
 #page div.code pre {
@@ -780,36 +789,44 @@ a:hover {
   width: 100%;
   display: table;
 }
- 
-#page div.code div pre, #page div.code div pre span {
+
+#page div.code span.linenumber a, #page div.code div.src pre span.line, #page div.code div.src pre span.line span {
   font-family: Inconso, "Inconsolata", monospace;
   white-space: pre;
+  font-size: 1.0em;
+  line-height: 1.0em;
+  height: 1.0em;
 }
- 
-#page div.code span.linenumber {
-  padding-top: 2.25px;
-  padding-bottom: 2.25px;
+
+#page div.code span.linenumber a, #page div.code span.line {
   display: block;
-  font-size: 0.95em;
+  padding-top: 3px;
+  padding-bottom: 3px;
 }
  
 #page div.code span.line {
-  padding-top: 2.5px;
-  padding-bottom: 2.5px;
-  display: block;
-  font-size: 0.95em;
+  padding-left: 10px;
 }
 
 #page .background_code_ln {
-  background-color: #FAF0E6;
+  background-color: #eee8d5;
 }
  
 #page div.code .background_code_first {
-  background-color: #F0FFFF;
+  background-color: #fefbf3;
 }
  
 #page div.code .background_code_second {
-  background-color: #fff;
+  background-color: #fefdf9;
+}
+
+#page tbody.sourcecode_area pre {
+   font-family: Inconso, "Inconsolata", monospace;
+}
+
+#page tbody.sourcecode_area pre span.diffnew {
+  background-color: #00FF7F;
+  color: #008B45;
 }
 
 #page input, #page textarea, #page select {
@@ -1178,9 +1195,61 @@ a:hover {
   height: 1.0em;
 }
 
+#content .fstree ul {
+  height: 1.7em;
+  font-size: 1.2em;
+  background-color: #fafafa;
+  border-bottom: 1px #f0f0f0 dashed;
+}
+ 
+#content .fstree ul li {
+  list-style-type: none;
+  list-style-image: none;
+  float: left;
+}
+ 
+#content .fstree ul li a {
+  padding-left: 20px;
+  display: block;
+  width: auto;
+  font-weight: bold;
+}
+ 
+#content .fstree ul li a:hover {
+  text-decoration: none;
+}
+
+#content .fstree .current a {
+  color: #000;
+}
+ 
+#content .fstree .dir {
+  font-style: italic; 
+  background: transparent url('../../../public/images/icons/folder_24.png') center left no-repeat;
+  background-size: 18px;
+  line-height: 18px;
+}
+ 
+#content .fstree .file {
+  background: transparent url('../../../public/images/icons/document_24.png') center left no-repeat;
+  background-size: 18px;
+  line-height: 18px;
+}
+ 
+
+
+
+
+
+
+
+
 
 /* FOOTER */
 #footer {
+  width: 970px;
+  margin-left: auto;
+  margin-right: auto;
   border-top: 1px #dedede solid;
   background-image: url('images/back-top.png');
   background-repeat: y-repeat;

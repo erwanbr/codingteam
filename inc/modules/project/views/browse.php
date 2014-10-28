@@ -254,19 +254,30 @@ class View {
         {
             require_once(CT_BASEDIR.'/inc/modules/project/models/browser.svn.php');
             $browse = new Svnbrowser(array($this->dbname, $this->error));
+            $scm_type = 'Subversion';
+            $scm_url = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.htmlspecialchars($this->dbname);
         }
         elseif (file_exists(CT_BASEDIR.'/public/hg/'.$this->dbname))
         {
             require_once(CT_BASEDIR.'/inc/modules/project/models/browser.hg.php');
             $browse = new Hgbrowser(array($this->dbname, $this->error));
+            $scm_type = 'Mercurial';
+            $scm_url = CT_HG_SUBDOMAIN.CT_HG_LOCATION.htmlspecialchars($this->dbname);
         }
         elseif (file_exists(CT_BASEDIR.'/public/git/'.$this->dbname))
         {
             require_once(CT_BASEDIR.'/inc/modules/project/models/browser.git.php');
             $browse = new Gitbrowser(array($this->dbname, $this->error));
+            $scm_type = 'Git';
+            $scm_url = CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.htmlspecialchars($this->dbname);
         }
         else
             exit('Error.');
+
+        $construct[] = '';
+
+        $construct['_scm_type'] = $scm_type;
+        $construct['_scm_url'] = $scm_url;
 
         $icons = $browse->getIcons();
 
@@ -293,11 +304,16 @@ class View {
                 {
                     $user = getDVCSUser($infos['more']['a'], $this->ct_db);
                     if ($user)
-                        $u = $user->getNickname();
+                    {
+                        $u = $user->getId();
+                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                    }
                     else
+                    {
                         $u = getDVCSUserName($infos['more']['a']);
+                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                    }
 
-                    $construct['l_author'] = htmlspecialchars($u);
                     $construct['l_msg'] = $infos['more']['m'];
                 }
 
@@ -340,9 +356,9 @@ class View {
                         if (array_key_exists($ext, $icons) && count($tbl) > 1)
                             $img = 'public/images/icons/'.$icons[$ext];
                         elseif ($item['type'] == 'dir')
-                            $img = 'public/images/icons/places/folder.png';
+                            $img = 'public/images/icons/folder.png';
                         else
-                            $img = 'public/images/icons/places/file.png';
+                            $img = 'public/images/icons/document.png';
 
                         $size = format_size($item['size']);
 
@@ -388,11 +404,16 @@ class View {
                 {
                     $user = getDVCSUser($infos['more']['a'], $this->ct_db);
                     if ($user)
-                        $u = $user->getNickname();
+                    {
+                        $u = $user->getId();
+                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                    }
                     else
+                    {
                         $u = getDVCSUserName($infos['more']['a']);
+                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                    }
 
-                    $construct['l_author'] = htmlspecialchars($u);
                     $construct['l_msg'] = $infos['more']['m'];
                 }
 
@@ -611,12 +632,18 @@ class View {
 
                 $user = getDVCSUser($infos['more']['a'], $this->ct_db);
                 if ($user)
-                    $u = $user->getNickname();
+                {
+                    $u = $user->getId();
+                    $construct['c_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                }
                 else
+                {
                     $u = getDVCSUserName($infos['more']['a']);
+                    $construct['c_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                }
 
-                $construct['c_author'] = htmlspecialchars($u);
-                $construct['c_date'] = i18nDate($infos['more']['d'], $this->lang);
+                $construct['rev'] = $infos['revision'];
+                $construct['c_date'] = i18nDate($infos['more']['d'], $this->lang, TRUE);
                 $construct['c_msg'] = $infos['more']['m'];
             }
             else
@@ -659,7 +686,7 @@ class View {
                                     $line_ = htmlspecialchars($line);
                                     $line = mb_substr($line_, 1, strlen($line_));
                                     $return .=  '<tr>
-                                    <td>'.$LNum_old.'</td>
+                                    <td style="text-align: center;"><pre>'.$LNum_old.'</pre></td>
                                     <td>&nbsp;</td>
                                     <td class="background_diff_del">
                                       <pre>'.$line.'</pre>
@@ -708,7 +735,7 @@ class View {
                                     }
                                     $return .=  '<tr>
                                     <td>&nbsp;</td>
-                                    <td>'.$LNum_new.'</td>
+                                    <td style="text-align: center;"><pre>'.$LNum_new.'</pre></td>
                                     <td class="background_diff_add">
                                       <pre>'.$line.'</pre>
                                     </td>';
@@ -730,8 +757,8 @@ class View {
                                     {
                                         $line = htmlspecialchars($line);
                                         $return .=  '<tr>
-                                        <td>'.$LNum_old.'</td>
-                                            <td>'.$LNum_new.'</td>
+                                        <td style="text-align: center;"><pre>'.$LNum_old.'</pre></td>
+                                        <td style="text-align: center;"><pre>'.$LNum_new.'</pre></td>
                                         <td>
                                           <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
                                         </td>';

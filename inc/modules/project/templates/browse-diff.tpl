@@ -1,8 +1,10 @@
-<div class="toolbuttons">
-  <a href="project/<?=$dbname;?>/browse/downloaddiff/<?=$prev_rev;?>/<?=$next_rev;?><?=$path;?>" class="tdown"><?=i18n('Download a patch');?></a>
-</div>
-
 <h1><?=i18n('Browse the code');?></h1>
+
+<ul class="actiontools" style="width: 250px;float: right;">
+  <li><a href="project/<?=$dbname;?>/browse/downloaddiff/<?=$prev_rev;?>/<?=$next_rev;?><?=$path;?>" style="background-image: url('public/images/icons/project-code-diff.png');"><?=i18n('Download a patch');?></a></li>
+</ul>
+
+<p class="spacer" style="clear: both;">&nbsp;</p>
 
 <table style="width: 95%;margin-left: auto;margin-right: auto;margin-top: 10px;" class="border_left border_right border_top border_bottom">
   <thead>
@@ -11,30 +13,23 @@
     </tr>
   </thead>
   <tbody>
-    <tr class="background_table_first">
-      <td style="width: 23%;"><?=i18n('Number of edited files:');?></td>
-      <td>
+    <tr>
+      <td style="padding: 10px;"><?=i18n('Number of edited files:');?></td>
+      <td style="padding: 10px;">
         <strong><?=$nb;?></strong>
         <?=i18n('(%(a)d added, %(d)d deleted and %(m)d modified)', array('a' => count($sum[0]), 'd' => count($sum[1]), 'm' => count($sum[2])));?>
       </td>
     </tr>
     <? if ($is_commit): ?>
-    <tr class="background_table_second">
-      <td style="width: 23%;"><?=i18n('Author:');?></td>
-      <td><a href="users/show/<?=$c_author;?>"><?=$c_author;?></a></td>
-    </tr>
-    <tr class="background_table_first">
-      <td style="width: 23%;"><?=i18n('Log message:');?></td>
-      <td><?=$c_msg;?></td>
-    </tr>
-    <tr class="background_table_second">
-      <td style="width: 23%;"><?=i18n('Date:');?></td>
-      <td><?=$c_date;?></td>
+    <tr>
+      <td style="padding-left: 10px;width: 20%;vertical-align: top;">
+        <?=i18n('Revision %(rev)s', array('rev' => '<strong>'.$rev.'</strong>'));?><br />
+        <?=$c_author;?>
+        <p><em><?=$c_date;?></em></p>
+      </td>
+      <td style="vertical-align: top;padding: 10px;" class="background_title"><?=$c_msg;?></td>
     </tr>
     <? endif; ?>
-    <tr>
-      <td colspan="2"><hr /></td>
-    </tr>
     <tr>
       <td colspan="2">
         <table style="width: 100%;">
@@ -108,7 +103,7 @@
           <th><?=i18n('Code');?></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="sourcecode_area">
         <?=$diff[$item];?>
       </tbody>
     </table>

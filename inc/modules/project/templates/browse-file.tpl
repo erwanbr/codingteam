@@ -1,5 +1,57 @@
 <h1><?=i18n('Browse the code');?></h1>
 
+<? foreach ($tags as $key => $value): ?> <? endforeach; ?>
+
+<table style="width: 80%;margin-left: auto;margin-right: auto;" class="border_left border_right border_top border_bottom">
+  <thead>
+    <tr>
+      <th colspan="2">
+        <span style="float: right;"><a href="project/<?=$dbname;?>/browse/log<?=$value;?>"><?=i18n('Revision log');?></a></span>
+        <?=i18n('Information on the revision');?>
+      </th>
+      <th><?=i18n('Clone the sources');?></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="background_table_first">
+      <td style="width: 20%;vertical-align: top;">
+        <?=i18n('Revision %(rev)s', array('rev' => '<strong>'.$rev.'</strong>'));?><br />
+        <?=$l_author;?>
+
+        <p class="spacer">&nbsp;</p>
+
+        <? if ($rev > 0): ?>
+          <a href="project/<?=$dbname;?>/browse/diff/<?=($rev - 1);?>/<?=$rev;?><?=$value;?>" style="background-image: url('public/images/icons/project-code-diff.png');background-repeat: no-repeat;min-height: 16px;display: block;padding-left: 20px;"><?=i18n('Show the differences');?></a>
+        <? endif; ?>
+
+        <form action="<?=getURLByTags($this->page);?>/" method="get">
+          <div>
+            <input type="text" style="width: 2.0em;" name="rev" value="<?=((strlen($rev) == 40) ? mb_substr($rev, 0, 7) : $rev);?>" />
+            <input type="submit" class="submit" value="<?=i18n('Change revision');?>" />
+          </div>
+        </form>
+      </td>
+      <td style="width: 40%;vertical-align: top;padding: 10px;" class="background_title">
+        <? if ($rev > 0): ?>
+          <?=$l_msg;?>
+        <? else: ?>
+          -
+        <? endif; ?>
+      </td>
+      <td style="width: 40%;vertical-align: top;">
+        <?=i18n('You can get the sources via %(scm)s.', array('scm' => '<strong>'.$_scm_type.'</strong>'));?><br />
+        <input type="text" value="<?=$_scm_url;?>" style="width: 90%;" readonly="readonly" />
+
+        <p class="spacer">&nbsp;</p>
+
+        <a href="project/<?=$dbname;?>/browse/download<?=$value;?><?=$linkr;?>" style="background-image: url('public/images/icons/project-download.png');background-repeat: no-repeat;min-height: 16px;display: block;padding-left: 20px;"><?=i18n('Download this file');?></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="spacer">&nbsp;</p>
+
 <div class="fstree">
   <ul>
     <li class="dir">
@@ -13,61 +65,6 @@
     <? endforeach; ?>
   </ul>
 </div>
-
-<div class="toolbuttons">
-  <a href="project/<?=$dbname;?>/browse/download<?=$value;?><?=$linkr;?>" class="tdown"><?=i18n('Download this file');?></a>
-</div>
-
-<table style="width: 60%;margin-left: 20px;margin-bottom: 15px;" class="border_left border_right border_top border_bottom">
-  <thead>
-    <tr>
-      <th colspan="2">
-        <span style="float: right;"><a href="project/<?=$dbname;?>/browse/log<?=$value;?>"><?=i18n('Revision log');?></a></span>
-        <?=i18n('Information on the revision');?></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr class="background_table_first">
-      <td style="width: 23%;"><?=i18n('Revision:');?></td>
-      <td>
-        <?=$rev;?>
-        <? if ($rev > 0): ?>
-          <a href="project/<?=$dbname;?>/browse/diff/<?=($rev - 1);?>/<?=$rev;?><?=$value;?>"><?=i18n('(differences)');?></a></td>
-        <? endif; ?>
-    </tr>
-    <tr class="background_table_second">
-      <td style="width: 23%;"><?=i18n('Author:');?></td>
-      <td>
-        <? if ($rev > 0): ?>
-          <a href="users/show/<?=$l_author;?>"><?=$l_author;?></a>
-        <? else: ?>
-          -
-        <? endif; ?>
-      </td>
-    </tr>
-    <tr class="background_table_first">
-      <td style="width: 23%;"><?=i18n('Log message:');?></td>
-      <td>
-        <? if ($rev > 0): ?>
-          <?=$l_msg;?>
-        <? else: ?>
-          -
-        <? endif; ?>
-      </td>
-    </tr>
-    <tr class="background_table_second">
-      <td style="width: 23%;"><?=i18n('Change revision:');?></td>
-      <td>
-        <form action="<?=getURLByTags($this->page);?>/" method="get">
-          <div>
-            <input type="text" style="width: 5.0em;" name="rev" value="<?=((strlen($rev) == 40) ? mb_substr($rev, 0, 7) : $rev);?>" />
-            <input type="submit" class="submit" value="<?=i18n('Submit');?>" />
-          </div>
-        </form>
-      </td>
-    </tr>
-  </tbody>
-</table>
 
 <? if (!$is_binary): ?>
   <?=$code;?>

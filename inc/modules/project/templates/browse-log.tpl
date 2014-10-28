@@ -1,5 +1,11 @@
 <h1><?=i18n('Browse the code');?></h1>
 
+<? if ($root): ?>
+  <div class="feed"><?=$feed;?></div>
+<? endif; ?>
+
+<p class="spacer">&nbsp;</p>
+
 <div class="fstree">
   <ul>
     <li class="dir">
@@ -13,11 +19,6 @@
     <? endforeach; ?>
   </ul>
 </div>
-
-<? if ($root): ?>
-  <div class="feed" style="background-image: url('public/images/feed.png');">
-    <?=$feed;?></div>
-<? endif; ?>
 
 <table style="width: 100%;">
   <thead>
@@ -38,7 +39,7 @@
         </td>
         <td class="center">
           <a href="project/<?=$dbname;?>/browse/diff/<?=($log[$i]['rev'] - 1);?>/<?=$log[$i]['rev'];?><?=$value;?>">
-          <img src="public/images/icons/status/media-playlist-shuffle.png" alt="differences" /></a>
+          <img src="public/images/icons/project-code-diff.png" alt="differences" /></a>
         </td>
         <td class="center">
           <a href="users/show/<?=$log[$i]['author'];?>"><?=$log[$i]['author'];?></a>
