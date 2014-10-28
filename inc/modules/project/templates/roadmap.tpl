@@ -1,9 +1,9 @@
 <table class="legends" style="float: right;">
   <tr>
-    <td style="border: 1px #ccc solid;" class="legends_box progressbar_left"></td>
+    <td class="legends_box_pbar_left"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Issues closed');?></span></td>
 
-    <td style="border: 1px #ccc solid;" class="legends_box progressbar_right"></td>
+    <td class="legends_box_pbar_right"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Issues still open');?></span></td>
   </tr>
 </table>
@@ -26,9 +26,9 @@
       <table style="width: 100%;">
         <tr>
           <td>
-            <div>
-              <div class="progressbar progressbar_left" style="width:<?=$global_closed;?>px;height: 10px;">&nbsp;</div>
-              <div class="progressbar progressbar_right" style="width:<?=$global_open;?>px;height: 10px;">&nbsp;</div>
+            <div class="progressbar" style="height: 10px;">
+              <div class="progressbar_left" style="width:<?=$global_closed;?>px;">&nbsp;</div>
+              <div class="progressbar_right" style="width:<?=$global_open;?>px;">&nbsp;</div>
             </div>
           </td>
           <td style="width: 60px;">
@@ -64,8 +64,10 @@
               <?=$values['nickname'];?>
             </td>
             <td style="min-width: 85px;">
-                <div class="progressbar progressbar_left" style="width:<?=floor($values['bar_closed'] * 0.8);?>px;height: 10px;">&nbsp;</div>
-                <div class="progressbar progressbar_right" style="width:<?=floor($values['bar_open'] * 0.8);?>px;height: 10px;">&nbsp;</div>
+                <div class="progressbar" style="height: 10px;">
+                  <div class="progressbar_left" style="width:<?=floor($values['bar_closed'] * 0.8);?>px;">&nbsp;</div>
+                  <div class="progressbar_right" style="width:<?=floor($values['bar_open'] * 0.8);?>px;">&nbsp;</div>
+                </div>
                 &nbsp;&nbsp;
                 <span style="font-weight: bold;"><?=$values['bar_percent'];?>%</span>
             </td>

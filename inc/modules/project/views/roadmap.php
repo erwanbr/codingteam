@@ -133,11 +133,11 @@ class View {
                 $closed_bugs_percent = ($closed * 100 / $total_bugs);
 
                 $construct['widget'] .= '
-                <div style="float: left;">
-                  <div class="progressbar progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
+                <div class="progressbar">
+                  <div class="progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
 
-                  <div class="progressbar progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
+                  <div class="progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
@@ -202,24 +202,6 @@ class View {
 
                     $tmp_closed += $closed;
                     $tmp_total += $total_bugs;
-
-                    $str .= '<h3 style="padding-top: 15px;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h3>
-                    <div style="float: left;">
-                      <div class="progressbar progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
-                        <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1&amp;assignedto=1&amp;assignedusers='.$dev.'">&nbsp;</a></div>
-
-                      <div class="progressbar progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
-                        <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;assignedto=1&amp;assignedusers='.$dev.'">&nbsp;</a></div>
-                    </div>
-
-                    <div style="margin-top: 17px;">
-                      <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
-                    </div>
-
-                    <div style="margin-bottom: 30px;padding-top: 5px;">'.
-                    i18n('%(done)s bug(s) on %(total)s are closed.',
-                         array('done'  => '<strong>'.$closed.'</strong>',
-                               'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
                 }
             }
 
@@ -230,8 +212,6 @@ class View {
                                                 'bar_percent' => (int)($tmp_closed * 100 / $tmp_total),
                                                 'nickname'    => show_user_infos($dev, $this->ct_db, $this->lang, 'simple'),
                                                 'id'          => $dev);
-
-            $construct['widgets'][$admin] = $str;
         }
 
         natcasesort($construct['admins']);

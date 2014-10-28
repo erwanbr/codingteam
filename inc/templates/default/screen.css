@@ -997,33 +997,34 @@ a:hover {
   margin-left: auto;
   margin-right: auto;
 }
- 
-#page .legends_box {
-  width: 10px;
-}
 
-#page .progressbar, #page .translationprogressbar {
-  float: left;
-  border-bottom: 1px #dedede solid;
-  border-top: 1px #dedede solid;
+#page .legends_box_pbar_left, #page .legends_box_pbar_right {
+  width: 10px;
+  border: 1px #ccc solid;
 }
 
 #page .progressbar {
-  height: 30px;
+  padding: 1px;
+  border: 1px #8e8e8e solid;
+  border-radius: 3px;
+  float: left;
+  height: 20px;
 }
 
-#page .translationprogressbar {
-  height: 1.0em;
+#page .legends_box_pbar_left, #page .progressbar_left {
+  background-color: #4f94cd;
+  background: linear-gradient(to bottom, #609ed2 0%,#72a9d7 50%,#4f94cd 51%,#72a9d7 100%);
 }
 
-#page .progressbar_left {
-  border-left: 1px #dedede solid;
-  background: #b2ffb2;
+#page .legends_box_pbar_right, #page .progressbar_right {
+  background-color: #f1f1f1;
+  background: linear-gradient(to bottom, #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%);
 }
- 
-#page .progressbar_right {
-  border-right: 1px #dedede solid;
-  background: #ffb2b2;
+
+#page .progressbar_left, #page .progressbar_right {
+  float: left;
+  height: 100%;
+  border-radius: 2px;
 }
 
 #page .progressbar a {
@@ -1032,14 +1033,6 @@ a:hover {
 }
 
 #page .progressbar a:hover {
-  text-decoration: none;
-}
-
-#page .translationprogressbar a {
-  display: block;
-}
-
-#page .translationprogressbar a:hover {
   text-decoration: none;
 }
 

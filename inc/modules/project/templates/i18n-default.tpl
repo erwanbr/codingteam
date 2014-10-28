@@ -1,9 +1,9 @@
 <table class="legends" style="float: right;">
   <tr>
-    <td class="legends_box progressbar_left"></td>
+    <td class="legends_box_pbar_left"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Translated');?></span></td>
 
-    <td class="legends_box progressbar_right"></td>
+    <td class="legends_box_pbar_right"></td>
     <td style="padding-right: 30px;"><span style="font-size: 0.8em;"><?=i18n('Untranslated');?></span></td>
   </tr>
 </table>
@@ -24,8 +24,10 @@
       <td class="border_top_big"><strong><?=i18n('Overall status:');?></strong></td>
       <td style="padding-left: 2px;" class="border_top_big">
         <div style="float: left;">
-          <div class="translationprogressbar progressbar_left" style="width: <?=$global_bar_siza;?>px;"></div>
-          <div class="translationprogressbar progressbar_right" style="width: <?=$global_bar_sizb;?>px;"></div>
+          <div class="progressbar" style="height: 1.0em;">
+            <div class="progressbar_left" style="width: <?=$global_bar_siza;?>px;"></div>
+            <div class="progressbar_right" style="width: <?=$global_bar_sizb;?>px;"></div>
+          </div>
           <br /><?=$global_text;?>
         </div>
 
@@ -47,10 +49,12 @@
       </td>
       <td>
         <div style="float: left;">
-          <div class="translationprogressbar progressbar_left" style="width: <?=$lang[2];?>px;">
-            <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=translated">&nbsp;</a></div>
-          <div class="translationprogressbar progressbar_right" style="width: <?=$lang[3];?>px;">
-            <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=untranslated">&nbsp;</a></div>
+          <div class="progressbar" style="height: 1.0em;">
+            <div class="progressbar_left" style="width: <?=$lang[2];?>px;">
+              <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=translated">&nbsp;</a></div>
+            <div class="progressbar_right" style="width: <?=$lang[3];?>px;">
+              <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>/?filter=untranslated">&nbsp;</a></div>
+          </div>
           <br /><?=$lang[5];?>
         </div>
 
