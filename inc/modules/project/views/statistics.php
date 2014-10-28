@@ -148,6 +148,10 @@ class View {
         $datas = $commits->getProjectHistory($this->id);
         ksort($datas);
 
+        $construct['commits_number'] = 0;
+        foreach ($datas as $k => $v)
+            $construct['commits_number'] += $v;
+
         $construct['commits_history'] = array();
         $construct['commits_year'] = array();
 

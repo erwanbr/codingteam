@@ -1,10 +1,11 @@
 <h1><?=i18n('Statistics');?></h1>
 
+<p class="spacer">&nbsp;</p>
+
 <script type="text/javascript">
   document.write("<h2 class=\"tablinks\">");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:toggle_show('htab', 'overview');\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#activity\" onclick=\"javascript:toggle_show('htab', 'activity');\" id=\"htablink1\"><?=i18n('Activity');?></a>");
-  document.write("  <a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:toggle_show('htab', 'sourcecode');\" id=\"htablink2\"><?=i18n('Source code');?></a>");
+  document.write("<a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:toggle_show('htab', 'overview');\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
+  document.write("<a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:toggle_show('htab', 'sourcecode');\" id=\"htablink1\"><?=i18n('Source code');?></a>");
   document.write("</h2>");
 </script>
 
@@ -13,105 +14,63 @@
 </noscript>
 
 <div id="htab0">
-  <table style="width: 100%;margin-bottom: 20px;">
-    <tr>
-      <td style="width: 70%;vertical-align: top;padding-right: 30px;" class="border_right">
-        <object data="svg/project/<?=$_dbname;?>/commits" width="100%" height="270" type="image/svg+xml" class="chart"></object>
-      </td>
-      <td style="vertical-align: top;padding-left: 15px;">
-        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Contributors');?></h3>
-
-        <img src="svg/project/<?=$_dbname;?>/pie/<?=$o_pie_total;?>/50x50/<?=$o_pie_contribs;?>" alt="pie" />
-
-        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Global data');?></h3>
-
-        <div style="background-image: url('public/images/icons/actions/go-bottom.png');" class="button">
-          <?=i18n('Overall download number: %(overalldownload)s', array('overalldownload' => '<strong>'.$overalldownload.'</strong>'));?>
-        </div>
-
-        <div style="background-image: url('public/images/icons/apps/web-browser.png');" class="button">
-          <?=i18n('Popularity: %(pop)s%', array('pop' => '<strong>'.$popularity.'</strong>'));?>
-        </div>
-      </td>
-    </tr>
-  </table>
 
   <table style="width: 100%;">
     <caption><?=i18n('Current status');?></caption>
 
     <tbody>
       <tr>
-        <td style="width: 25%;">
-          <div style="background-image: url('public/images/icons/categories/preferences-system.png');" class="button">
-            <span style="font-size: 1.1em;"><?=i18n('Bug reports: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?></span>
+        <td style="width: 16%;padding-top: 5px;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-commits.png');" class="button">
+            <?=i18n('Commits: %(nb)s', array('nb' => '<strong>'.$commits_number.'</strong>'));?>
+          </div>
+        </td>
+        <td style="width: 16%;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-bug.png');" class="button">
+            <?=i18n('Bugs: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?>
           </div>        
         </td>
-        <td style="width: 25%;">
-          <div style="background-image: url('public/images/icons/stock/net/stock_mail.png');" class="button"></span>
-            <span style="font-size: 1.1em;"><?=i18n('Forum topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
+        <td style="width: 16%;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-forum.png');" class="button">
+            <?=i18n('Topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
           </div>
         </td>
-        <td style="width: 25%;">
-          <div style="background-image: url('public/images/icons/stock/generic/stock_news.png');" class="button"></span>
-            <span style="font-size: 1.1em;"><?=i18n('News: %(forum)s', array('forum' => '<strong>'.$o_news.'</strong>'));?>
+        <td style="width: 16%;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-news.png');" class="button">
+            <?=i18n('News: %(forum)s', array('forum' => '<strong>'.$o_news.'</strong>'));?>
           </div>
         </td>
-        <td style="width: 25%;">
-          <div style="background-image: url('public/images/icons/apps/accessories-dictionary.png');" class="button"></span>
-            <span style="font-size: 1.1em;"><?=i18n('Documentation pages: %(forum)s', array('forum' => '<strong>'.$o_doc.'</strong>'));?>
+        <td style="width: 16%;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-documentation.png');" class="button">
+            <?=i18n('Pages: %(forum)s', array('forum' => '<strong>'.$o_doc.'</strong>'));?>
           </div>
         </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <table style="width: 100%;">
-    <thead>
-      <tr>
-        <th class="center"><?=i18n('Tracker');?></th>
-        <th class="center"><?=i18n('Contributors');?></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="vertical-align: top;width: 50%;">
-          <div style="width: 450px;margin-left: auto;margin-right: auto;">
-            <object data="svg/project/<?=$_dbname;?>/bugs" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0px;"></object>
-          </div>
-        </td>
-        <td style="vertical-align: top;width: 50%;">
-          <div style="width: 450px;margin-left: auto;margin-right: auto;">
-            <object data="svg/project/<?=$_dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart" style="margin: 0px;"></object>
+        <td style="width: 16%;" class="background_table_second">
+          <div style="background-image: url('public/images/icons/project-download.png');" class="button">
+            <?=i18n('Downloads: %(nb)s', array('nb' => '<strong>'.$overalldownload.'</strong>'));?>
           </div>
         </td>
       </tr>
     </tbody>
   </table>
-</div>
 
-<noscript>
-  <p>&nbsp;</p>
-  <h2 id="activity"><?=i18n('Activity');?></h2>
-</noscript>
-
-<div id="htab1">
   <table style="width: 100%;margin-bottom: 20px;">
     <tr>
       <td style="width: 70%;vertical-align: top;padding-right: 30px;" class="border_right">
-        <object data="svg/project/<?=$_dbname;?>/history" width="100%" height="270" type="image/svg+xml" class="chart"></object>
+        <div class="chart"><object data="svg/project/<?=$_dbname;?>/history" width="100%" height="100%" type="image/svg+xml"></object></div>
       </td>
       <td style="vertical-align: top;padding-left: 15px;">
         <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Activity report');?></h3>
 
-        <div style="background-image: url('public/images/icons/categories/preferences-system.png');" class="button">
+        <div style="background-image: url('public/images/icons/project-commit.png');" class="button">
           <?=i18n('Commits per month: %(averagecommits)s', array('averagecommits' => '<strong>'.$average_commits.'</strong>'));?>
         </div>
 
-        <div style="background-image: url('public/images/icons/stock/generic/stock_people.png');" class="button">
+        <div style="background-image: url('public/images/icons/activity.png');" class="button">
           <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?>
         </div>
 
-        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Contributions allocation');?></h3>
+        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Contributions');?></h3>
 
         <img src="svg/project/<?=$_dbname;?>/pie/<?=$b_pie_total;?>/150x100/<?=$b_pie_bugs;?>/<?=$b_pie_forum;?>/<?=$b_pie_i18n;?>/<?=$b_pie_doc;?>" height="100" alt="pie" />
       </td>
@@ -172,6 +131,7 @@
     <? endforeach; ?>
 
   </table>
+
 </div>
 
 <noscript>
@@ -179,7 +139,7 @@
   <h2 id="sourcecode"><?=i18n('Source code');?></h2>
 </noscript>
 
-<div id="htab2">
+<div id="htab1">
   <? if ($cstats_exists): ?>
     <table style="width: 100%;margin: 20px;">
       <tr>
@@ -189,19 +149,19 @@
         <td style="vertical-align: top;padding-left: 15px;">
           <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>
 
-          <div style="background-image: url('public/images/icons/emblems/emblem-important.png');" class="button">
-            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'">'.$langs[$first_lang_name].'</a>'));?>
+          <div style="background-image: url('public/images/icons/glasses.png');" class="button">
+            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'"><strong>'.$langs[$first_lang_name].'</strong></a>'));?>
           </div>
 
-          <div style="background-image: url('public/images/icons/apps/logviewer.png');" class="button">
+          <div style="background-image: url('public/images/icons/project-bug-open.png');" class="button">
             <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?>
           </div>
 
-          <div style="background-image: url('public/images/icons/places/file.png');" class="button">
+          <div style="background-image: url('public/images/icons/project-bug-all.png');" class="button">
             <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.i18nNumber($cstats['total']['files'], $_lang).'</strong>'));?>
           </div>
 
-          <div style="background-image: url('public/images/icons/stock/text/stock_insert_index_marker.png');" class="button">
+          <div style="background-image: url('public/images/icons/paste-new.png');" class="button">
             <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.i18nNumber($cstats['total']['lines'], $_lang).'</strong>'));?>
           </div>
         </td>
@@ -249,7 +209,7 @@
 </div>
 
 <script type="text/javascript">
-  var pages = new Array('overview', 'activity', 'sourcecode');
+  var pages = new Array('overview', 'sourcecode');
   start_notepad('htab', pages);
 
 function onload()

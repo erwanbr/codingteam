@@ -341,7 +341,7 @@ class DrawSVGChart {
             $uselink->setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
             $data_g->appendChild($uselink);
 
-            if (!$this->evolution)
+            if ($this->evolution === FALSE OR $this->evolution === NULL)
             {
                 $rect = $this->xml_object->createElement('rect');
                 $rect->setAttribute('class', 'bluebar');
@@ -377,7 +377,7 @@ class DrawSVGChart {
                 $dataval = $this->datas[1][$datalink];
                 $stop = 233 - ceil($dataval / ($scale[4] / 100) * 2);
 
-                if (!$this->evolution)
+                if ($this->evolution === FALSE)
                 {
                     $rect = $this->xml_object->createElement('rect');
                     $rect->setAttribute('class', 'redbar');
@@ -477,16 +477,16 @@ class DrawSVGChart {
             $path->setAttribute('stroke-width', '1px');
             $path->setAttribute('fill', 'none');
             $this->xml_elements['evolution_path'] = $path;
-
-            if ($secondary_datas)
-            {
-                $path = $this->xml_object->createElement('path');
-                $path->setAttribute('d', $s_chart_defs);
-                $path->setAttribute('stroke', $this->legend[1][0]);
-                $path->setAttribute('stroke-width', '1px');
-                $path->setAttribute('fill', 'none');
-                $this->xml_elements['second_evolution_path'] = $path;
-            }
+        }
+        
+        if (($this->evolution === NULL OR $this->evolution) AND $secondary_datas)
+        {
+            $path = $this->xml_object->createElement('path');
+            $path->setAttribute('d', $s_chart_defs);
+            $path->setAttribute('stroke', $this->legend[1][0]);
+            $path->setAttribute('stroke-width', '1px');
+            $path->setAttribute('fill', 'none');
+            $this->xml_elements['second_evolution_path'] = $path;
         }
 
         $this->xml_elements['global_g'] = $global_g;

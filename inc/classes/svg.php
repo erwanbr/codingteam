@@ -221,12 +221,48 @@ class SVG {
                         $datas_bunif[$key] += $d_datas[$key];
                 }
 
+                $alldb = array();
+                $firstdb = array();
+                $secondb = array();
+
+                foreach ($datas_c as $k => $v)
+                    if ($v > 0)
+                    {
+                        $firstdb[$k] = $v;
+
+                        if (!in_array($k, $alldb))
+                            array_push($alldb, $k);
+                    }
+
+                foreach ($datas_bunif as $k => $v)
+                    if ($v > 0)
+                    {
+                        $secondb[$k] = $v;
+
+                        if (!in_array($k, $alldb))
+                            array_push($alldb, $k);
+                    }
+
+                sort($alldb);
+
+                foreach ($alldb as $k => $v)
+                {
+                    if (!array_key_exists($v, $firstdb))
+                        $firstdb[$v] = 0;
+
+                    if (!array_key_exists($v, $secondb))
+                        $secondb[$v] = 0;
+                }
+
+                ksort($firstdb);
+                ksort($secondb);
+
                 $legend = array(array('#5276A9', 'commits'),
                                 array('#CD3333', 'contributions'));
                 $link = FALSE;
-                $svgchart = $drawsvgchart->createChart(array($datas_c,
-                                                             $datas_bunif),
-                                                       $legend, $link, TRUE);
+                $svgchart = $drawsvgchart->createChart(array($firstdb,
+                                                             $secondb),
+                                                       $legend, $link, NULL);
 
                 if (!$drawsvgchart->has_errors())
                 {

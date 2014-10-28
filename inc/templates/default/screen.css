@@ -539,6 +539,10 @@ a:hover {
   background-color: #f0f0f0;
 }
 
+#page .background_normal {
+  background-color: #ffecec;
+}
+
 #page .background_diff_add {
   background-color: #BBFFBB;
 }
@@ -568,6 +572,41 @@ a:hover {
   border-bottom: 1px #dedede dotted;
   border-radius: 5px 5px 0px 0px;
   color: #696969;
+}
+
+#page h2.tablinks {
+  background-color: #fff;
+  border-bottom: 1px #dedede solid;
+  padding: 4px;
+  font-size: 1.0em;
+  width: 60%;
+}
+
+#page h2.tablinks a {
+  margin: 0;
+  padding: 5px 15px 5px 15px;
+  font-size: 1.2em;
+  color: #8e8e8e;
+}
+
+#page h2.tablinks a.current {
+  border-top: 1px #dedede solid;
+  border-left: 1px #dedede solid;
+  border-right: 1px #dedede solid;
+  border-bottom: 1px #fff solid;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  color: #363636;
+  font-size: 1.5em;
+}
+
+#page h2.tablinks a:hover {
+  text-decoration: none;
+  color: #696969;
+}
+
+#page h2.tablinks a.current:hover {
+  color: #363636;
 }
 
 #page h3 {
@@ -1228,12 +1267,19 @@ a:hover {
   background-size: 18px;
   line-height: 18px;
 }
- 
 
+#content div.chart {
+  border: 1px #f4f4f4 solid;
+  padding: 0;
+  width: 570px;
+  height: 270px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+}
 
-
-
-
+#content div.chart object {
+  width: 10000px;
+}
 
 
 
@@ -1268,14 +1314,6 @@ a:hover {
 
 .background_minor {
   background-color: #FFFAFA;
-}
-
-.background_diff_add {
-  background-color: #BBFFBB;
-}
-
-.background_diff_del {
-  background-color: #FFBBBB;
 }
 
 .background_original {
