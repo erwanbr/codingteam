@@ -1,8 +1,7 @@
 <h1><?=i18n('Documentation');?></h1>
 <h2><?=i18n('Revision history for %(name)s', array('name' => $pagename));?></h2>
 
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed;?></div>
+<div class="feed"><?=$feed;?></div>
 
 <table style="width: 100%;">
   <thead>

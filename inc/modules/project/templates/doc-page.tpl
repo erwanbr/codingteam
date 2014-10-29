@@ -1,12 +1,10 @@
 <h1><?=i18n('Documentation');?></h1>
-<h2><a href="project/<?=$_dbname;?>/doc/<?=$pagename;?>"><?=$pagename;?></a></h2>
+
+<h2 class="wiki"><a href="project/<?=$_dbname;?>/doc/<?=$pagename;?>"><?=$pagename;?></a></h2>
 
 <div class="wiki-menu">
-  <a href="project/<?=$_dbname;?>/doc/edit/<?=$pagename;?>">
-    <span style="background-image: url('public/images/icons/actions/gtk-edit.png');" class="button"><?=i18n('Edit this page');?></span></a>
-
-  <a href="project/<?=$_dbname;?>/doc/log/<?=$pagename;?>">
-    <span style="background-image: url('public/images/icons/apps/logviewer.png');" class="button"><?=i18n('Revision history');?></span></a>
+  <a href="project/<?=$_dbname;?>/doc/edit/<?=$pagename;?>" style="background-image: url('public/images/icons/edit.png');height: 18px;display: block;" class="button"><?=i18n('Edit this page');?></a>
+  <a href="project/<?=$_dbname;?>/doc/log/<?=$pagename;?>" style="background-image: url('public/images/icons/content.png');height: 18px;display: block;" class="button"><?=i18n('Revision history');?></a>
 
   <? if ($wikimenu): ?>
     <div style="font-size: 0.8em;margin-top: 10px;">
@@ -26,7 +24,7 @@
     </div>
   <? endif; ?>
 
-  <?=$content;?>
+  <div style="padding: 0px 5px 20px 5px;"><?=$content;?></div>
 
   <? if (!$islatest): ?>
     <br />
@@ -36,8 +34,8 @@
 
 <div style="margin-top: 10px;" class="border_top">&nbsp;</div>
 
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed_page;?></div>
-
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed_global;?></div>
+<div class="feed">
+  <?=$feed_page;?>
+  <br />
+  <?=$feed_global;?>
+</div>

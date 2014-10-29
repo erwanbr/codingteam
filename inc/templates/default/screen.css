@@ -614,7 +614,9 @@ a:hover {
 }
 
 #page h4 {
-  font-size: 1.3em;
+  font-size: 1.2em;
+  color: #696969;
+  padding-left: 5px;
 }
 
 #page p {
@@ -1227,48 +1229,48 @@ a:hover {
   height: 1.0em;
 }
 
-#content .fstree ul {
+#page .fstree ul {
   height: 1.7em;
   font-size: 1.2em;
   background-color: #fafafa;
   border-bottom: 1px #f0f0f0 dashed;
 }
  
-#content .fstree ul li {
+#page .fstree ul li {
   list-style-type: none;
   list-style-image: none;
   float: left;
 }
  
-#content .fstree ul li a {
+#page .fstree ul li a {
   padding-left: 20px;
   display: block;
   width: auto;
   font-weight: bold;
 }
  
-#content .fstree ul li a:hover {
+#page .fstree ul li a:hover {
   text-decoration: none;
 }
 
-#content .fstree .current a {
+#page .fstree .current a {
   color: #000;
 }
  
-#content .fstree .dir {
+#page .fstree .dir {
   font-style: italic; 
   background: transparent url('../../../public/images/icons/folder_24.png') center left no-repeat;
   background-size: 18px;
   line-height: 18px;
 }
  
-#content .fstree .file {
+#page .fstree .file {
   background: transparent url('../../../public/images/icons/document_24.png') center left no-repeat;
   background-size: 18px;
   line-height: 18px;
 }
 
-#content div.chart {
+#page div.chart {
   border: 1px #f4f4f4 solid;
   padding: 0;
   width: 570px;
@@ -1277,9 +1279,108 @@ a:hover {
   overflow-y: hidden;
 }
 
-#content div.chart object {
+#page div.chart object {
   width: 10000px;
 }
+
+#page pre.inlinesrc {
+  font-family: Inconso, "Inconsolata", monospace;
+  white-space: pre;
+  border-left: 5px #272822 solid;
+  background-color: #363636;
+  padding: 2px;
+  color: #fff;
+}
+
+#page .project-news {
+  margin: 10px;
+  border-left: 1px #f6f6f6 solid;
+  border-bottom: 1px #f6f6f6 solid;
+  border-bottom-left-radius: 10px;
+}
+
+#page .project-news h2 {
+  border-top-left-radius: 0px;
+  padding: 10px;
+}
+
+#page .project-news .content {
+  padding: 0 10px 10px 10px;
+}
+ 
+#page .project-news .infos {
+  padding-top: 15px;
+  text-align: right;
+  font-weight: bold;
+  color: #8e8e8e;
+}
+
+#page div.wiki-menu {
+  float: right;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+  width: 19%;
+  border-bottom: 1px #8e8e8e dashed;
+  border-left: 1px #8e8e8e dashed;
+  background: #FFFAFA;
+}
+
+#page h2.wiki a {
+  padding: 7px;
+  color: #363636;
+  display: block;
+}
+
+#page div.translate {
+  clear: right;
+  margin-left: 10px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  padding: 10px;
+  border: 1px #666666 solid;
+  border-radius: 5px;
+}
+ 
+#page div.translate span.string {
+  display: block;
+  padding: 5px;
+  margin-top: 10px;
+  border-left: 1px #ccc solid;
+  background-color: #f4f4f4;
+}
+
+#page div.translate span.prop {
+  border-left: 1px #698B22 solid;
+  background-color: #FDF5E6;
+}
+ 
+#page div.translate span.head {
+  font-weight: bold;
+  color: #4F4F4F;
+}
+ 
+#page div.translate hr {
+  width: 100%;
+}
+ 
+#page div.translate div.proposal {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px #ccc solid;
+}
+ 
+#page div.translate div.proposal strong {
+  width: 150px;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+ 
+#page div.translate input[type="text"] {
+  width: 50%;
+}
+
 
 
 

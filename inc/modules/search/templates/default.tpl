@@ -1,5 +1,7 @@
 <h1><?=i18n('Search in CodingTeam');?></h1>
 
+<p class="spacer">&nbsp;</p>
+
 <h2><?=i18n('%(nb)d results', array('nb' => sizeof($results)));?></h2>
 
 <table style="width: 100%;">

@@ -157,14 +157,12 @@ class View {
 
             $txt = $textview->prepare($this->news_text, $this->allow_nl2br);
 
-            $infos = i18n('Published by %(author)s, on %(date)s.',
-                          array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>',
-                                'date' => i18nDate($this->news_datetime, $this->lang)));
-
-            $construct['link']  = 'project/'.$this->dbname.'/news/show/'.$this->news_id.'-'.$this->news_link;
-            $construct['title'] = htmlspecialchars($this->news_title);
-            $construct['text']  = $txt;
-            $construct['infos'] = $infos;
+            $construct['link']     = 'project/'.$this->dbname.'/news/show/'.$this->news_id.'-'.$this->news_link;
+            $construct['title']    = htmlspecialchars($this->news_title);
+            $construct['text']     = $txt;
+            $construct['infos_a']  = i18n('Published by %(author)s.', array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>'));
+            $construct['infos_d0'] = i18nDate($this->news_datetime, $this->lang);
+            $construct['infos_d1'] = i18nDate($this->news_datetime, $this->lang, TRUE);
         }
         elseif (empty($this->page[4]) || is_numeric($this->page[4]))
         {
@@ -214,10 +212,13 @@ class View {
                                     'date' => i18nDate($news_list[1][$i]['datetime'], $this->lang)));
 
                 array_push($construct['news'],
-                           array('link'  => 'project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'],
-                                 'title' => htmlspecialchars($news_list[1][$i]['title']),
-                                 'text'  => $txt,
-                                 'infos' => $infos));
+                           array('link'     => 'project/'.$this->dbname.'/news/show/'.$news_list[1][$i]['id'].'-'.$news_list[1][$i]['link'],
+                                 'title'    => htmlspecialchars($news_list[1][$i]['title']),
+                                 'text'     => $txt,
+                                 'infos_a'  => i18n('Published by %(author)s.', array('author' => '<a href="users/show/'.$nick.'">'.$nick.'</a>')),
+                                 'infos_d0' => i18nDate($news_list[1][$i]['datetime'], $this->lang),
+                                 'infos_d1' => i18nDate($news_list[1][$i]['datetime'], $this->lang, TRUE)
+                ));
             }
 
             $i = 0;

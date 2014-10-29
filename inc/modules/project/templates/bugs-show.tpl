@@ -6,22 +6,20 @@
   <? endif; ?>
 <? endif; ?>
 
+<div class="feed" style="font-weight: normal;float: right;"><?=$feed;?></div>
+
+<p class="spacer" style="clear: both;height: 0px;">&nbsp;</p>
+
 <table style="margin-top: 20px;width: 100%;" class="border_top border_bottom border_left border_right">
 <? if ($is_projectadmin): ?>
   <form action="<?=getURLbyTags($this->page);?>" method="post">
 <? endif; ?>
-  <tr>
-    <td style="padding-left: 10px;height: 30px;" class="background_important text_title" colspan="4">
-      <table style="width: 100%;">
-        <tr>
-          <td style="width: 50%;"><?=i18n('Bug report #%(bugid)d', array('bugid' => $_bugid));?></td>
-          <td style="text-align: right;">
-            <div class="feed" style="background-image: url('public/images/feed.png');font-weight: normal;margin-bottom: 0px;">
-              <?=$feed;?></div></td>
-        </tr>
-      </table>
-    </td>
-  </tr>
+  <thead>
+    <tr>
+      <th colspan="4" style="padding: 5px;font-size: 1.1em;"><?=i18n('Bug report #%(bugid)d', array('bugid' => $_bugid));?></th>
+    </tr>
+  </thead>
+  <tbody>
   <tr>
     <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Title:');?></td>
     <td style="padding-left: 5px;width: 80%;" colspan="3">
@@ -222,6 +220,7 @@
     </td>
   </tr>
   <? endif; ?>
+</tbody>
 </table>
 
 

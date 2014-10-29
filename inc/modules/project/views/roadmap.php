@@ -141,7 +141,7 @@ class View {
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
-                <div style="margin-top: 17px;">
+                <div style="margin-top: 10px;">
                   <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
                 </div>
 

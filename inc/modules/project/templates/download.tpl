@@ -1,7 +1,6 @@
 <h1><?=i18n('Download');?></h1>
 
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed;?></div>
+<div class="feed"><?=$feed;?></div>
 
 <? if ($has_version): ?>
   <table style="width: 100%;">
@@ -39,18 +38,18 @@
         <? foreach ($downloads[1] as $v): ?>
           <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
           <tr>
-            <td class="<?=$cl;?>" style="padding: 5px 5px 5px 5px;">
+            <td style="padding: 5px 5px 5px 5px;">
               <a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a>
             </td>
-            <td class="<?=$cl;?>" colspan="2">
+            <td colspan="2">
               <span class="text_minus">
                 <?=$v['text'];?>
               </span>
             </td>
-            <td class="<?=$cl;?> center"><span style="font-size: x-small;"><?=$v['hash'];?></span></td>
-            <td class="<?=$cl;?> center"><?=$v['size'];?></td>
-            <td class="<?=$cl;?> center"><?=$v['number'];?></td>
-            <td class="<?=$cl;?> center"><?=$v['date'];?></td>
+            <td class="center"><span class="text_minus"><?=$v['hash'];?></span></td>
+            <td class="center"><?=$v['size'];?></td>
+            <td class="center"><?=$v['number'];?></td>
+            <td class="center"><?=$v['date'];?></td>
           </tr>
           <? $i ++; ?>
         <? endforeach; ?>
