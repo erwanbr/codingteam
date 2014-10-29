@@ -1389,6 +1389,13 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
             $user_name = htmlspecialchars($user->getName()).' '.
                          htmlspecialchars($user->getSurname());
 
+        $d = explode(' ', i18nDate($user->getDate(), $lang))[0];
+        $user_date = i18n('Registered since %(d)s.',
+                          array('d' => $d));
+
+        $user_email = htmlspecialchars($user->getEmail());
+        $user_level = $user->getLevel();
+
         $file = 'public/upload/avatars/'.$user_nick;
 
         if ($avatar == '!jabber!')
@@ -1424,52 +1431,49 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
         case 'increase':
             // Show: avatar, nickname, name, email, JID, HTTP, API, message
             // Can NOT be used for unregistered users.
-            $return = '<img src="'.$user_avatar.'" alt="'.$user_nick.'" '.
-                      'style="width: 100px;height: 100px;float: left;'.
-                      'padding: 2px 5px 2px 2px;" />'.
-                      '<a href="users/show/'.$user_nick.'"><strong>'.
-                      $user_nick.'</strong></a><br />'.
-                      '<span class="text_minus">'.$user_name.'</span>'.
-                      '<div class="background_important" '.
-                      'style="width: 100%;padding: 5px;display: '.
-                      'block;clear: left;margin-top: 15px;">'.
-                      '<a href="users/messages/new/'.$user_nick.'" '.
-                      'title="'.i18n('Send a private message').
-                      '"><img src="public/images/icons/stock/net/'.
-                      'stock_mail-send.png" alt="'.
-                      i18n('Send a private message').'" '.
-                      'style="margin-right: 5px;" /></a>'.
-                      '<a href="mailto:'.
-                      cryptmail(htmlspecialchars($user->getEmail())).
-                      '" title="'.i18n('Send a mail to this user').
-                      '"><img src="'.
-                      'public/images/icons/actions/mail-forward.png"'.
-                      ' alt="'.i18n('Send a mail to this user').'" '.
-                      'style="margin-right: 5px;" /></a>';
+            $return = '<div class="usercard"><span class="text_minus">'.
+                      $user_date.'</span><img src="'.$user_avatar.
+                      '" alt="'.$user_nick.'" '.
+                      'class="avatar" />';
+
+            $return .= '<strong class="level">';
+            if ($user_level == 'administrator')
+                $return .= i18n('Administrator');
+            elseif ($user_level == 'member')
+                $return .= i18n('Member');
+            elseif ($user_level == 'banned')
+                $return .= i18n('Banned');
+            $return .= '</strong>';
+
+            $return .= '<a href="users/show/'.$user_nick.'"><strong>'.
+                       $user_nick.'</strong></a><br />'.
+                       '<span>'.$user_name.'</span>';
+
+            $return .= '<ul class="actiontools">'.
+                       '<li><a href="users/messages/new/'.$user_nick.
+                       '" style="background-image: url(\''.
+                       'public/images/icons/user-newmessage.png\');">'.
+                       i18n('Send a private message').'</a></li>'.
+                       '<li><a href="mailto:'.cryptmail($user_email).
+                       '" style="background-image: url(\''.
+                       'public/images/icons/email.png\');">'.
+                       i18n('Send a mail to this user').'</a></li>';
 
             if (!empty($jabberid))
-                $return .= '<a href="xmpp:'.cryptmail($jabberid).'" '.
-                           'title="'.i18n('Contact this user by Jabber').
-                           '"><img src="'.
-                           'public/images/icons/apps/im-jabber.png" '.
-                           'alt="'.i18n('Contact this user by Jabber').
-                           '" style="margin-right: 5px;" /></a>';
+                $return .= '<li><a href="xmpp:'.cryptmail($jabberid).
+                           '" style="background-image: url(\''.
+                           'public/images/icons/xmpp.png\');">'.
+                           i18n('Contact this user by XMPP').'</a></li>';
 
             if (!empty($website))
-                $return .= '<a href="'.$website.'" title="'.
-                           i18n('View the website of the user').
-                           '"><img src="'.
-                           'public/images/icons/apps/web-browser.png" '.
-                           'alt="'.i18n('View the website of the user').
-                           '" style="margin-right: 5px;" /></a>';
-                
-            $return .= '<a href="api/user/'.$user_nick.'" '.
-                       'title="'.i18n('OpenForge API').
-                       '"><img src="public/images/icons/mimetypes/x-'.
-                       'office-address-book.png" alt="'.
-                       i18n('OpenForge API').'" style="margin-left: '.
-                       '10px;" /></a>'.
-                       '</div>';
+                $return .= '<li><a href="'.$website.
+                           '" style="background-image: url(\''.
+                           'public/images/icons/web-browser.png\');">'.
+                           i18n('View the website of the user').'</a></li>';
+
+            $return .= '</ul>';
+
+            $return .= '</div>';
         break;
 
         case 'mini':

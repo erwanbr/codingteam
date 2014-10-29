@@ -1,9 +1,9 @@
-<h1 style="margin-bottom: 10px;"><?=$nick;?></h1>
+<h1 style="margin-bottom: 10px;"><?=i18n('User profile of %(nick)s.', array('nick' => $nick));?></h1>
 
 <? if ($level == 'deleted'): ?>
   <?=i18n('This user has been deleted.'); ?>
 <? else: ?>
-  <div style="width: 40%;float: left;padding-bottom: 20px;padding-right: 30px;">
+  <div style="width: 50%;float: left;padding-bottom: 20px;padding-right: 30px;">
     <?=$infos;?></div>
 
   <ul>

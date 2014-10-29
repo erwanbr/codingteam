@@ -654,6 +654,66 @@ a:hover {
   line-height: 22px;
 }
 
+#page div.usercard {
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  height: 200px;
+}
+
+#page div.usercard img.avatar {
+  border: 1px #ccc solid;
+  background-color: #fff;
+  width: 150px;
+  height: 150px;
+  float: left;
+  padding: 5px;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+
+#page div.usercard a strong {
+  font-size: 1.5em;
+  color: #363636;
+}
+
+#page div.usercard span {
+  margin-top: 10px;
+  display: block;
+  font-weight: bold;
+}
+
+#page div.usercard span.text_minus {
+  font-size: 1.0em;
+  font-weight: normal;
+  padding-right: 10px;
+  margin-top: 5px;
+  float: right;
+}
+
+#page div.usercard ul.actiontools {
+  margin-top: 10px;
+  margin-left: 170px;
+  border-left: 1px #dedede solid;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+#page div.usercard ul.actiontools li:first-child a {
+  border-top-left-radius: 10px;
+}
+
+#page div.usercard ul.actiontools li:last-child a {
+  border-bottom-left-radius: 10px;
+}
+
+#page div.usercard strong.level {
+  float: left;
+  clear: left;
+  margin-top: 10px;
+  width: 150px;
+  text-align: center;
+}
+
 #page div.feed, #page a.button, #page div.button {
   color: #8e8e8e;
   background-image: url('../../../public/images/icons/feed.png');
