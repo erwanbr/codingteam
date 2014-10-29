@@ -191,10 +191,8 @@ Here a little explanations of the possibles values:
   errors->log_level:       -1, 0, 1, 2 or 3
 
   config->theme:           The template theme for your forge.
-                           There are 2 templates distributed with CodingTeam:
+                           There's only 1 template distributed with CodingTeam:
                                * Default template:        `default`
-                               * Dark simple template:    `simple`
-                               * Original template:       `original`
   config->timezone         The default datetime timezone.
 
 Remarks:
@@ -224,11 +222,9 @@ minimal configuration for CodingTeam:
   ('global', 'cache-max-files', '2000', 'The maximum files number for the cache.'),
   ('global', 'slogan', 'Create. Participate. Evolve. Free Software.', 'The slogan of your forge.'),
   ('global', 'show-exectime', 'false', 'true or false if you want to hide execution time.'),
-  ('global', 'show-informationbox', 'true', 'true or false if you want to hide the search bar.'),
   ('global', 'force-login', 'false', 'true or false if you want to make your forge public.'),
   ('global', 'briefcase-max', '20', 'The maximum size (in Mo) allowed for each user\'s briefcase.'),
   ('global', 'authorize-anonymous-posts', 'true', 'Authorize content posted by anonymous.'),
-  ('global', 'homepage-style', 'community', 'The homepage style, either "community" or "enterprise".'),
 
   ('jabber', 'omnipresence-jid', 'presence.jabberfr.org', 'The Jabber ID of the Omnipresence bot.'),
   ('jabber', 'omnipresence-url', 'http://presence.jabberfr.org/', 'The HTTP URL of the Omnipresence bot.'),
@@ -251,31 +247,9 @@ minimal configuration for CodingTeam:
 
 By default, omnipresence-jid and omnipresence-url are already sets because
 it's the only Omnipresence server we know. Omnipresence allows CodingTeam to
-retrieve the avatar of a member via his Jabber account and some great features
+retrieve the avatar of a member via his Jabber account and some funny things
 like that. You could install your own Omnipresence and use it instead of the
 JabberFR ones. See: http://codingteam.net/project/omnipresence
-
-Now, you have to configure the XMPP webchat (web-based client for chatrooms).
-Start by renaming the files (in inc/libs/prosody-webclient):
-
-  $ mv _local.js-example _local.js
-  $ mv .htaccess.example .htaccess
-
-In _local.js, you should set window.xmpp_srv (at line 5), it is the anonymous
-component the client will connect to.
-
-If you want to connect the client through an existing account and without
-SSL/TLS encryption, feel free to set window.xmpp_user and window.xmpp_pass.
-
-In .htaccess, you should edit the URL to your Jabber server at line 7.
-Note that HTTP binding needs some configuration on the server-side.
-
-Additionaly, you need to enable 3 Apache modules:
- - proxy
- - proxy_connect
- - proxy_http
-
-You can now start Apache and discover your new forge. :)
 
  *****************************
    4. Internationalization
@@ -336,6 +310,5 @@ get executed each weeks.
  *****************************
 
 Ok, you finished!
-Once you did everything that came before, CodingTeam should work fine.
-
-(and please, choose a good one)
+Once you did everything that came before, CodingTeam should work just fine. You
+can now start Apache and discover your new forge. :)

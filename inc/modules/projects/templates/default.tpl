@@ -17,6 +17,8 @@
 
 <h2><?=i18n('Latest projects registered');?></h2>
 
+<div class="feed" style="float: right;padding-bottom: 10px;"><?=$feed;?></div>
+
 <table style="width: 100%;">
   <thead>
     <tr>
@@ -54,6 +56,3 @@
     <? endforeach; ?>
   </tbody>
 </table>
-
-<div class="feed" style="background-image: url('public/images/feed.png');">
-  <?=$feed;?></div>

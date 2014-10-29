@@ -20,13 +20,9 @@ Depends:
  * php-cli           http://www.php.net/features.commandline
  * subversion        http://subversion.tigris.org
 
-CodingTeam can also use a Jabber server.
-See: http://xmpp.org/software/servers.shtml
-All Jabber features are tested and work good with ejabberd2.
-
 Database layer:
  * Tested with MySQL (>= 5)
- * Could work with Postgresql (please report any bugs: this is experimental)
+ * We plan to support other layers in the future, such as Postgresql.
 
 If you want to regenerate the documentation, you need Doxygen.
 
@@ -48,18 +44,16 @@ Also, this software include some files and libraries, modified or not:
 
 Using icons from these themes:
 
- * Human Gnome  (Oct 28 2006)
- Website: http://www.gnome-look.org/content/show.php?content=47925
- License: GNU General Public License, version 3
- Description: Tangoish theme with bright orange colours.
-
- * public/images/logo_xmpp.png
- Website: http://xmpp.org
- © 1999-2009 XMPP Standards Foundation 
+ * DefaultIcon
+ Website: http://www.defaulticon.com http://www.interactivemania.com
+ License: Creative Commons Attribution-No Derivative Works 3.0
+ Description: Elegant, visually unified, minimal icons with crystal clear
+              clarity, based on black color.
+ Version: 2.0 (09/09/2011)
 
                                       ----                                     
 
-Using these libraries:
+Included in CodingTeam:
 
  * class.jabber.php 0.4.2
  Website: http://cjphp.netflint.net
@@ -82,11 +76,7 @@ Using these libraries:
  License: SIL Open Font License
  Description: monospace font for pretty code listings and for the terminal
 
- * prosody-webclient
- Website: http://code.google.com/p/prosody-webclient
- License: MIT License
- Description: The idea of the project was to make a library to easily connect
-              to XMPP chatrooms from any web page.
+ * Maven Pro Light
 
  * PIE Graph Class 1.5
  Website: http://www.phpclasses.org/package/2274-PHP-Generate-pie-chart-graphics-from-arrays-of-values.html
@@ -119,7 +109,7 @@ You can do that simply by lauching:
     ./create_mo
 
  *****************************
-   JABBER MUCs
+   XMPP MUCs
  *****************************
 
 For developement questions: codingteam-dev@conference.codingteam.net
