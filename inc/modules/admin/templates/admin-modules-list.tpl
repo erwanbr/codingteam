@@ -1,4 +1,7 @@
 <h1><?=i18n('Modules');?></h1>
+
+<p class="spacer">&nbsp;</p>
+
 <h2><?=i18n('Modules');?></h2>
 
 <table style="margin-bottom: 20px;width: 100%;">

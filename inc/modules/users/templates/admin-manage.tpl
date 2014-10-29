@@ -11,7 +11,7 @@
     <tr>
       <th style="width: 43%;"><?=i18n('Nickname');?></th>
       <th><?=i18n('Personal key');?></th>
-      <th style="width: 15%;"><?=i18n('Registered');?></th>
+      <th style="width: 15%;" class="current-th"><?=i18n('Registered');?></th>
       <th style="width: 26%;">&nbsp;</th>
     </tr>
   </thead>
@@ -27,12 +27,12 @@
     <tr>
       <td class="<?=$cl;?>">
         <a href="users/register/<?=$users[$i]['nickname'];?>">
-          <img src="public/images/icons/actions/gtk-edit.png" alt="<?=i18n('edit account');?>" style="float: left;padding-right: 5px;" /></a>
+          <img src="public/images/icons/edit.png" alt="<?=i18n('edit account');?>" style="float: left;padding-right: 5px;" /></a>
         <a href="users/show/<?=$users[$i]['nickname'];?>">
           <strong><?=$users[$i]['nickname'];?></strong></a>
       </td>
-      <td class="<?=$cl;?>"><div class="admindata" style="white-space: pre;"><?=$users[$i]['keyid'];?></div></td>
-      <td class="<?=$cl;?> center"><?=$users[$i]['date'];?></td>
+      <td class="<?=$cl;?>"><pre class="inlinesrc"><?=$users[$i]['keyid'];?></pre></td>
+      <td class="center current-td"><?=$users[$i]['date'];?></td>
       <? if ($users[$i]['level'] == 'deleted'): ?>
         <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>
       <? else: ?>

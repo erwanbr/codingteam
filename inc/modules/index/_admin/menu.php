@@ -18,12 +18,13 @@ class IndexAdminMenu {
     private $ct_db, $lang;
     public $adminmenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $current)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
+        $this->current = $current;
+
         // Outputs
         $this->adminmenu = '';
     }
@@ -31,12 +32,9 @@ class IndexAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin">'.i18n('Index').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-            <ul class="submenu">
-              <li><a href="admin/index/default">'.i18n('Default').'</a></li>
-              <li><a href="admin/index/about">'.i18n('About').'</a></li>
-            </ul>
-          </li>';
+            <option disabled="disabled" style="text-align: center;">- '.i18n('Index').' -</option>
+            <option value="admin/index/default" '.(($this->current[0] == 'index' && $this->current[1] == 'default') ? 'selected="selected"' : '').'>'.i18n('Default').'</option>
+            <option value="admin/index/about" '.(($this->current[0] == 'index' && $this->current[1] == 'about') ? 'selected="selected"' : '').'>'.i18n('About').'</option>';
         
         return $this->adminmenu;
     }

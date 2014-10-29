@@ -1,6 +1,8 @@
 <h1><?=i18n('Administration');?></h1>
 <p><?=i18n('Welcome on the CodingTeam administration panel.');?></p>
 
+<p class="spacer">&nbsp;</p>
+
 <h2><?=i18n('Server');?></h2>
 <table style="width: 100%;">
   <thead>

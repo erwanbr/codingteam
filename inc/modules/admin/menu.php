@@ -29,26 +29,24 @@ class AdminMenu {
         // Notepad menu
         $this->notepadmenu = '';
 
+        // Get current item
+        $t = $this->page;
+
+        $module = (isset($t[2]) ? $t[2] : $t[1]);
+        $view = (isset($t[3]) ? $t[3] : NULL);
+        $opt = (isset($t[4]) ? $t[4] : NULL);
+
         // Page menu
         $this->pagemenu .= '<div class="precontent"></div>
-        <ul id="rootmenu">
 
-          <li><a href="admin">'.i18n('Tools').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-            <ul class="submenu">
-              <li><a href="admin/admin/keys">'.i18n('Key editor').'</a></li>
-              <li><a href="admin/admin/modules">'.i18n('Modules configuration').'</a></li>
-              <li><a href="admin/admin/filemanager">'.i18n('File manager').'</a></li>
-              <li>
-                <a href="admin/admin/data"><span style="float: right;">»</span>'.i18n('Edit data').'</a>
-                <ul class="subsubmenu">
-                  <li><a href="admin/admin/data/categories">'.i18n('Categories').'</a></li>
-                  <li><a href="admin/admin/data/i18n">'.i18n('Translations').'</a></li>
-                  <li><a href="admin/admin/data/languages">'.i18n('Languages').'</a></li>
-                  <li><a href="admin/admin/data/licenses">'.i18n('Licenses').'</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>';
+        <form style="display: block;width: 450px;margin: 20px auto 0px auto;padding: 10px;background-color: #f0f0f0;border-radius: 10px;text-align: center;">
+          <label for="jscboxurl"><strong>'.i18n('Choose an action:').'</strong></label>
+          <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById(\'jscboxurl\').value" style="width: 250px;">
+            <option value="admin" '.(($module == 'admin' && is_null($view)) ? 'selected="selected"' : '').'>'.i18n('Main administration page').'</option>
+            <option disabled="disabled" style="text-align: center;">- '.i18n('Tools').' -</option>
+            <option value="admin/admin/keys" '.(($module == 'admin' && $view == 'keys') ? 'selected="selected"' : '').'>'.i18n('Key editor').'</option>
+            <option value="admin/admin/modules" '.(($module == 'admin' && $view == 'modules') ? 'selected="selected"' : '').'>'.i18n('Modules configuration').'</option>
+            <option value="admin/admin/filemanager" '.(($module == 'admin' && $view == 'filemanager') ? 'selected="selected"' : '').'>'.i18n('File manager').'</option>';
 
         if ($handle = opendir(dirname(__FILE__).'/../'))
         {
@@ -70,12 +68,21 @@ class AdminMenu {
                 $class = ucfirst($modules[$i][1].'AdminMenu');
                 require($modules[$i][0]);
 
-                $menu = new $class($this->ct_db, $this->lang);
+                $menu = new $class($this->ct_db, $this->lang, array($module,
+                                                                    $view,
+                                                                    $opt));
                 $this->pagemenu .= $menu->showMenu();
             }
         }
 
-        $this->pagemenu .= '</ul>';
+        $this->pagemenu .= '
+            <option disabled="disabled" style="text-align: center;">- '.i18n('Edit data').' -</option>
+            <option value="admin/admin/data/categories" '.(($module == 'admin' && $view == 'data' && $opt == 'categories') ? 'selected="selected"' : '').'>'.i18n('Categories').'</option>
+            <option value="admin/admin/data/i18n" '.(($module == 'admin' && $view == 'data' && $opt == 'i18n') ? 'selected="selected"' : '').'>'.i18n('Translations').'</option>
+            <option value="admin/admin/data/languages" '.(($module == 'admin' && $view == 'data' && $opt == 'languages') ? 'selected="selected"' : '').'>'.i18n('Languages').'</option>
+            <option value="admin/admin/data/licenses" '.(($module == 'admin' && $view == 'data' && $opt == 'licenses') ? 'selected="selected"' : '').'>'.i18n('Licenses').'</option>
+          </select>
+        </form>';
     }
 
     function getNotepadMenu()

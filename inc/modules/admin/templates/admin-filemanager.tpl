@@ -23,7 +23,7 @@
   <? for($i=0; $i<sizeof($filelist); $i++): ?>
   <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
     <tr>
-      <td class="<?=$cl;?>" style="width: 16px;"><img src="public/images/icons/places/<?=(($filelist[$i]['type'] == 'dir') ? 'folder.png' : 'file.png');?>" alt="dir+file" /></td>
+      <td class="<?=$cl;?>" style="width: 16px;"><img src="public/images/icons/<?=(($filelist[$i]['type'] == 'dir') ? 'folder.png' : 'document.png');?>" alt="dir+file" /></td>
       <td class="<?=$cl;?>"><a href="admin/admin/filemanager<?=$filelist[$i]['place'];?>"><?=$filelist[$i]['name'];?></a></td>
       <td class="<?=$cl;?> center"><?=$filelist[$i]['size'];?></td>
       <td class="<?=$cl;?> center current-td"><?=$filelist[$i]['delete'];?></td>

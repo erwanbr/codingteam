@@ -18,12 +18,13 @@ class ProjectsAdminMenu {
     private $ct_db, $lang;
     public $adminmenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $current)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
+        $this->current = $current;
+
         // Outputs
         $this->adminmenu = '';
     }
@@ -31,11 +32,8 @@ class ProjectsAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin">'.i18n('Projects').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-            <ul class="submenu">
-              <li><a href="admin/projects/validate">'.i18n('Validation').'</a></li>
-            </ul>
-          </li>';
+            <option disabled="disabled" style="text-align: center;">- '.i18n('Projects').' -</option>
+            <option value="admin/projects/validate" '.(($this->current[0] == 'projects' && $this->current[1] == 'validate') ? 'selected="selected"' : '').'>'.i18n('Validation').'</option>';
 
         return $this->adminmenu;
     }

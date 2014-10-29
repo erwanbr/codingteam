@@ -18,12 +18,13 @@ class UsersAdminMenu {
     private $ct_db, $lang;
     public $adminmenu;
     
-    function __construct($db, $lang)
+    function __construct($db, $lang, $current)
     {
         // Acces to database
         $this->ct_db = $db;
         $this->lang = $lang;
-        
+        $this->current = $current;
+
         // Outputs
         $this->adminmenu = '';
     }
@@ -31,12 +32,9 @@ class UsersAdminMenu {
     function showMenu()
     {
         $this->adminmenu .= '
-          <li><a href="admin">'.i18n('Users').' <img src="public/images/dropdown.png" alt="dropdown" /></a>
-            <ul class="submenu">
-              <li><a href="admin/users/tou">'.i18n('Terms of Use').'</a></li>
-              <li><a href="admin/users/manage">'.i18n('Manage').'</a></li>
-            </ul>
-          </li>';
+            <option disabled="disabled" style="text-align: center;">- '.i18n('Users').' -</option>
+            <option value="admin/users/tou" '.(($this->current[0] == 'users' && $this->current[1] == 'tou') ? 'selected="selected"' : '').'>'.i18n('Terms of Use').'</option>
+            <option value="admin/users/manage" '.(($this->current[0] == 'users' && $this->current[1] == 'manage') ? 'selected="selected"' : '').'>'.i18n('Manage').'</option>';
 
         return $this->adminmenu;
     }

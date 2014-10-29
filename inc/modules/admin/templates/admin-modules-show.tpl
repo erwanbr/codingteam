@@ -1,4 +1,7 @@
 <h1><?=i18n('Modules');?></h1>
+
+<p class="spacer">&nbsp;</p>
+
 <h2><?=$module_name;?></h2>
 
 <p style="margin-bottom: 10px;padding-bottom: 5px;" class="border_bottom">

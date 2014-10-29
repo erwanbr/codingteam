@@ -1,4 +1,7 @@
 <h1><?=i18n('Keys editor');?></h1>
+
+<p class="spacer">&nbsp;</p>
+
 <form action="<?=getURLByTags($this->page);?>" method="post">
 
 <? foreach ($keys as $group): ?>
