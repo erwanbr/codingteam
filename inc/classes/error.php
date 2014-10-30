@@ -236,7 +236,7 @@ class ErrorHandler
                 else
                     $code = '';
 
-                $dbimg = 'public/images/icons/emblems/emblem-important.png';
+                $dbimg = 'public/images/icons/alert.png';
                 $debug_output = '<table style="width: 100%;">
   <tr>
     <td style="vertical-align:top;width: 67%;">

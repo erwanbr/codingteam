@@ -382,7 +382,7 @@ class View {
         if ($this->method == 'edit')
         {
             $config = getClass('config', $this->ct_db);
-            $baseavatar = 'public/images/icons/stock/generic/stock_person_big.png';
+            $baseavatar = 'public/images/icons/user-avatar_128.png';
             $omnipresence_url = $config->get('jabber', 'omnipresence-url');
 
             $avatar = $this->user->getAvatar();

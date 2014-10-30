@@ -129,7 +129,7 @@ class head_member {
             $omnipresence = $this->config->get('jabber', 'omnipresence-url');
             
             $file = 'public/upload/avatars/'.$nickname;
-            $none = 'public/images/icons/stock/generic/stock_person_big.png';
+            $none = 'public/images/icons/user-avatar_128.png';
         
             if ($avatar == '!jabber!')
                 $logourl = $omnipresence.'avatar.php?hash='.$jid.

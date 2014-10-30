@@ -971,9 +971,9 @@ class View {
                     $class = 'background_table_first';
 
                 if ($attachement['type'] == 'paste')
-                    $icon = 'public/images/icons/actions/edit-paste.png';
+                    $icon = 'public/images/icons/paste.png';
                 else
-                    $icon = 'public/images/icons/places/file.png';
+                    $icon = 'public/images/icons/document.png';
 
                 array_push($construct['attachements'],
                             array('attach' => $attach,

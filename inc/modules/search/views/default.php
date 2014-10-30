@@ -327,7 +327,7 @@ class View {
                 {
                     case 'projects':
                         $re = array('width' => 27,
-                                    'image' => 'public/images/icons/mimetypes/package-x-generic.png',
+                                    'image' => 'public/images/icons/project-homepage.png',
                                     'link' => 'project/'.htmlspecialchars($result['dbname']),
                                     'name' => htmlspecialchars($result['name']),
                                     'text' => map_str(htmlspecialchars($result['oneline']), 120));
@@ -336,7 +336,7 @@ class View {
 
                     case 'projects-bugs':
                         $re = array('width' => 27,
-                                    'image' => 'public/images/icons/categories/preferences-system.png',
+                                    'image' => 'public/images/icons/project-bug.png',
                                     'link' => 'project/'.$dbname.'/bugs/show/'.$result['id'],
                                     'name' => map_str(htmlspecialchars($result['name']), 42),
                                     'text' => map_str(htmlspecialchars($result['text']), 120));
@@ -345,7 +345,7 @@ class View {
 
                     case 'projects-doc':
                         $re = array('width' => 16,
-                                    'image' => 'public/images/icons/apps/accessories-dictionary.png',
+                                    'image' => 'public/images/icons/project-documentation.png',
                                     'link' => 'project/'.$dbname.'/doc/'.htmlspecialchars($result['link']).':'.
                                               convertDate($result['datetime'], 'datetime', 'timestamp'),
                                     'name' => map_str(htmlspecialchars($result['link']), 20),
@@ -355,7 +355,7 @@ class View {
 
                     case 'projects-forum':
                         $re = array('width' => 27,
-                                    'image' => 'public/images/icons/actions/mail-reply-all.png',
+                                    'image' => 'public/images/icons/project-forum.png',
                                     'link' => 'project/'.$dbname.'/forum/show/'.$result['id'],
                                     'name' => map_str(htmlspecialchars($result['title']), 42),
                                     'text' => map_str(htmlspecialchars($result['text']), 120));
@@ -364,7 +364,7 @@ class View {
 
                     case 'projects-news':
                         $re = array('width' => 27,
-                                    'image' => 'public/images/icons/apps/accessories-dictionary.png',
+                                    'image' => 'public/images/icons/project-news.png',
                                     'link' => 'project/'.$dbname.'/news/show/'.$result['id'],
                                     'name' => map_str(htmlspecialchars($result['title']), 42),
                                     'text' => map_str(htmlspecialchars($result['text']), 120));
@@ -373,7 +373,7 @@ class View {
 
                     case 'notepad':
                         $re = array('width' => 20,
-                                    'image' => 'public/images/icons/actions/edit-paste.png',
+                                    'image' => 'public/images/icons/paste.png',
                                     'link' => 'paste/show/'.$result['id'],
                                     'name' => map_str(htmlspecialchars($result['title']), 32),
                                     'text' => map_str(htmlspecialchars($result['source']), 120));
@@ -382,7 +382,7 @@ class View {
 
                     case 'users':
                         $re = array('width' => 20,
-                                    'image' => 'public/images/icons/stock/generic/stock_people.png',
+                                    'image' => 'public/images/icons/user-profile.png',
                                     'link' => 'users/show/'.htmlspecialchars($result['nickname']),
                                     'name' => htmlspecialchars($result['nickname']),
                                     'text' => htmlspecialchars($result['name']).' '.htmlspecialchars($result['surname']));
@@ -473,13 +473,13 @@ class View {
 
                                 if ($this->in == 'projects')
                                     array_push($array['results'], array(
-                                    'image' => 'public/images/icons/mimetypes/package-x-generic.png',
+                                    'image' => 'public/images/icons/project-homepage.png',
                                     'link' => htmlspecialchars($attributes->url),
                                     'name' => htmlspecialchars($attributes->title),
                                     'text' => htmlspecialchars($attributes->title)));
                                 else
                                     array_push($array['results'], array(
-                                    'image' => 'public/images/icons/stock/generic/stock_people.png',
+                                    'image' => 'public/images/icons/user-profile.png',
                                     'link' => htmlspecialchars($attributes->url),
                                     'name' => htmlspecialchars($attributes->nickname),
                                     'text' => htmlspecialchars($attributes->firstname).' '.htmlspecialchars($attributes->lastname)));

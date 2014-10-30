@@ -59,7 +59,7 @@
         <form action="<?=getURLbyTags($this->page);?>" method="post">
           <p style="padding:0;margin:0;float: right;">
             <input type="hidden" name="delete-proposal" value="<?=$prop['id'];?>" />
-            <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+            <input type="image" src="public/images/icons/delete.png" style="margin:0;"
               onclick="javascript: return confirm('<?=i18n('Do you really want to delete this translation?');?>');" />
           </p>
         </form>

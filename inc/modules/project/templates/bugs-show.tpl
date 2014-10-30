@@ -186,7 +186,7 @@
                       <form action="<?=getURLbyTags($this->page);?>" method="post">
                         <p style="padding:0;margin:0;">
                           <input type="hidden" name="delete-attachement-<?=$attach['type'];?>" value="<?=$attach['id'];?>" />
-                          <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin: 0;float: right;"
+                          <input type="image" src="public/images/icons/delete.png" style="margin: 0;float: right;"
                            onclick="javascript: return confirm('<?=i18n('Do you really want to delete this attachement?');?>');" />
                         </p>
                       </form>
@@ -240,9 +240,9 @@
 
           <? if ($is_projectadmin): ?>
             <form action="<?=getURLbyTags($this->page);?>" method="post">
-              <p style="padding:0;margin:0;">
+              <p style="margin-top: 10px;margin-left: 2px;">
                 <input type="hidden" name="delete-answer" value="<?=$event['answer']['id'];?>" />
-                <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;"
+                <input type="image" src="public/images/icons/delete.png" style="margin:0;"
                  onclick="javascript: return confirm('<?=i18n('Do you really want to delete this answer?');?>');" />
               </p>
             </form>
