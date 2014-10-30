@@ -1,6 +1,8 @@
 <h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
 
-<h2><a href="dashboard"><?=i18n('Dashboard');?></a> → <a href="dashboard/edit/<?=$_dbname;?>"><?=$prjname;?></a></h2>
+<p class="spacer">&nbsp;</p>
+
+<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
 
 <table style="width: 100%;">
   <tr>
@@ -12,14 +14,10 @@
             <th colspan="4"><?=i18n('Administration');?></th>
           </tr>
         </thead>
-        <tfoot>
-          <tr>
-          </tr>
-        </tfoot>
         <tbody>
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/versions.png" alt="vm" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
               <a href="dashboard/versions/<?=$_dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
               </a>
             </td>
@@ -27,7 +25,7 @@
 
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
               <a href="dashboard/accessrights/<?=$_dbname;?>"><strong><?=i18n('Access rights');?></strong>
               </a>
             </td>
@@ -35,7 +33,7 @@
 
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/functionalities.png" alt="func" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
               <a href="dashboard/features/<?=$_dbname;?>"><strong><?=i18n('Features');?></strong>
               </a>
             </td>
@@ -43,7 +41,7 @@
 
           <tr>
             <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/dashboard/briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
               <a href="dashboard/briefcase/<?=$_dbname;?>"><strong><?=i18n('Briefcase');?></strong>
               </a>
             </td>
@@ -51,7 +49,7 @@
 
           <tr>
             <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/dashboard/downloads.png" alt="dwl" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
               <a href="dashboard/downloads/<?=$_dbname;?>"><strong><?=i18n('Downloads');?></strong>
               </a>
             </td>
@@ -59,7 +57,7 @@
 
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
               <a href="dashboard/i18n/<?=$_dbname;?>"><strong><?=i18n('Internationalization');?></strong>
               </a>
             </td>
@@ -67,7 +65,7 @@
 
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/news.png" alt="news" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
               <a href="dashboard/news/<?=$_dbname;?>"><strong><?=i18n('News');?></strong>
               </a>
             </td>
@@ -75,7 +73,7 @@
 
           <tr>
             <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/dashboard/screenshot.png" alt="shot" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
               <a href="dashboard/screenshots/<?=$_dbname;?>"><strong><?=i18n('Screenshots');?></strong>
               </a>
             </td>
@@ -83,7 +81,7 @@
 
           <tr>
             <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/dashboard/edit.png" alt="edit" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
               <a href="projects/add/<?=$_dbname;?>"><strong><?=i18n('Edit the project');?></strong>
               </a>
             </td>
@@ -91,13 +89,14 @@
 
           <tr>
             <td style="width: 65%;">
-              <img src="public/images/dashboard/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
+              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
               <a href="projects/delete/<?=$_dbname;?>"><strong><?=i18n('Delete the project');?></strong>
               </a>
             </td>
           </tr>
         </tbody>
       </table>
+
     </td>
     <td style="vertical-align: top;width: 68%;">
       <table style="width: 100%;">
@@ -149,9 +148,6 @@
                       <img src="public/images/accessrights/forum-full.png" class="powersbuttons" alt="forum-full" title="<?=$_access['forum-full'];?>" />
                     </td>
                     <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/chatroom.png" class="powersbuttons" alt="chatroom" title="<?=$_access['chatroom'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
                       <img src="public/images/accessrights/screenshot.png" class="powersbuttons" alt="screenshot" title="<?=$_access['screenshot'];?>" />
                     </td>
                     <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
@@ -191,13 +187,13 @@
                           <form action="<?=getURLbyTags($this->page);?>/" method="get">
                             <p style="padding:0;margin:0;float:left;padding-right:5px;">
                               <input type="hidden" name="edit" value="<?=$admin['nick'];?>" />
-                              <input type="image" src="public/images/icons/actions/gtk-edit.png" style="margin:0;" />
+                              <input type="image" src="public/images/icons/edit.png" style="margin:0;" />
                             </p>
                           </form>
                           <form action="<?=getURLbyTags($this->page);?>" method="post">
                             <p style="padding:0;margin:0;">
                               <input type="hidden" name="delete-admin" value="<?=$admin['nick'];?>" />
-                              <input type="image" src="public/images/icons/actions/edit-delete.png" style="margin:0;" />
+                              <input type="image" src="public/images/icons/delete.png" style="margin:0;" />
                             </p>
                           </form>
                         </div>
@@ -214,11 +210,11 @@
                   <table style="width: 60%;">
                     <tr>
                       <td>
-                        <strong><?=i18n('Nickname: ');?></strong><br />&nbsp;
+                        <strong><?=i18n('Nickname: ');?></strong>&nbsp;
                         <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" />
                       </td>
                       <td>
-                        <strong><?=i18n('Role: ');?></strong><br />&nbsp;
+                        <strong><?=i18n('Role: ');?></strong>&nbsp;
                         <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
                           <? foreach ($working as $key => $value): ?>
                             <option value="<?=$key;?>"><?=$value;?></option>
@@ -226,13 +222,13 @@
                         </select>
                       </td>
                       <td>
-                        &nbsp;<br />&nbsp;
+                        &nbsp;
                         <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this admin');?>" />
                       </td>
                     </tr>
                   </table>
 
-                  <div class="timelineconf" style="width: 65em;">
+                  <div class="accessrightsconfig">
                     <p>
                       <strong><?=i18n('Granted powers:');?></strong><br />
 
@@ -248,7 +244,6 @@
                       <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" />&nbsp;<?=i18n('Add/edit a news');?></label>
                       <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" checked="checked" />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
                       <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" />&nbsp;<?=i18n('Edit a topic');?></label>
-                      <label><input type="checkbox" id="adm_chk_chatroom" name="chatroom" checked="checked" />&nbsp;<?=i18n('Add/delete a chatroom');?></label>
                       <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" checked="checked" />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
                       <label><input type="checkbox" id="adm_chk_accessright" name="accessright" checked="checked" />&nbsp;<?=i18n('Add/edit/delete access rights');?></label>
                       <label><input type="checkbox" id="adm_chk_feature" name="feature" checked="checked" />&nbsp;<?=i18n('Enable/disable features');?></label>
@@ -275,7 +270,7 @@
                     </select>
                   <p>
 
-                  <div class="timelineconf" style="width: 65em;">
+                  <div class="accessrightsconfig">
                     <p>
                       <strong><?=i18n('Granted powers:');?></strong><br />
 
@@ -291,7 +286,6 @@
                       <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" <?=(($_frm_powers['news-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit a news');?></label>
                       <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" <?=(($_frm_powers['forum-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
                       <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" <?=(($_frm_powers['forum-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a topic');?></label>
-                      <label><input type="checkbox" id="adm_chk_chatroom" name="chatroom" <?=(($_frm_powers['chatroom']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a chatroom');?></label>
                       <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" <?=(($_frm_powers['screenshot']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
                       <label><input type="checkbox" id="adm_chk_accessright" name="accessright" <?=(($_frm_powers['accessright']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete access rights');?></label>
                       <label><input type="checkbox" id="adm_chk_feature" name="feature" <?=(($_frm_powers['feature']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Enable/disable features');?></label>

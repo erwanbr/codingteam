@@ -127,12 +127,18 @@ class ProjectMenu {
                                <img src="public/images/icons/project-code.png" alt="project-code" />
                                <span>'.i18n('Browse the code').'</span></a></li>';
 
-        if ($this->views['bugs'] == 'TRUE')
+        if ($this->views['bugs'] == 'TRUE' && $this->views['roadmap'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap" '.
                                ((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap'))) ?
                                'class="current"' : '').'>
                                <img src="public/images/icons/project-roadmap.png" alt="project-roadmap" />
                                <span>'.i18n('Roadmap').'</span></a></li>';
+        elseif ($this->views['bugs'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/bugs" '.
+                               ((isset($this->page[3]) && $this->page[3] == 'bugs') ?
+                               'class="current"' : '').'>
+                               <img src="public/images/icons/project-bug.png" alt="project-bug" />
+                               <span>'.i18n('Tracker').'</span></a></li>';
 
         if ($this->views['i18n'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n" '.

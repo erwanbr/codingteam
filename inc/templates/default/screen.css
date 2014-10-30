@@ -515,6 +515,11 @@ a:hover {
   font-weight: bold;
 }
 
+#page .text_special {
+  color: #ff0000;
+  font-weight: bold;
+}
+
 #page .border_top {
   border-top: 1px #dedede solid;
 }
@@ -1357,6 +1362,7 @@ a:hover {
   border-left: 1px #f6f6f6 solid;
   border-bottom: 1px #f6f6f6 solid;
   border-bottom-left-radius: 10px;
+  font-size: 1.05em;
 }
 
 #page .project-news h2 {
@@ -1441,7 +1447,19 @@ a:hover {
   width: 50%;
 }
 
+#page div.accessrightsconfig {
+  width: 95%;
+  padding: 0px 0px 10px 10px;
+  border: 1px #dedede solid;
+  margin-left: auto;
+  margin-right: auto;
+}
 
+
+#page div.accessrightsconfig label {
+  width: 45%;
+  display: inline-block;
+}
 
 
 
@@ -1469,57 +1487,3 @@ a:hover {
 #footer a:hover {
   text-decoration: none;
 }
-
-/*
-/ Background colors /
-
-.background_minor {
-  background-color: #FFFAFA;
-}
-
-.background_original {
-  background-color: #FFEFD5;
-}
-
-/ Border styles /
-
-.border_top_light {
-  border-top: 1px #f0f0f0 solid;
-}
-
-.border_top_big {
-  border-top: 3px #696969 solid;
-}
-
-.border_bottom_big {
-  border-bottom: 3px #ccc solid;
-}
-
-.border_bottom_dotted {
-  border-bottom: 1px #ccc dotted;
-}
-
-.border_left_dashed {
-  border-left: 1px #ccc dashed;
-}
-
-.border_left_dotted {
-  border-left: 1px #ccc dotted;
-}
-
-.border_all_light {
-  border: 1px #f0f0f0 solid;
-}
-
-/ Text styles /
-
-.text_important, a.text_important {
-  color: #000;
-  font-weight: bold;
-}
-
-.text_special {
-  color: #EE7621;
-  font-weight: bold;
-}
-*/

@@ -89,9 +89,9 @@ class View {
                 {
                     $has_deactivated = FALSE;
                     $nviews = array();
-                    $views = array('screenshots', 'statistics', 'timeline',
-                                   'download', 'browse', 'bugs', 'roadmap',
-                                   'i18n', 'doc', 'news', 'forum', 'jabber');
+                    $views = array('statistics', 'timeline', 'download',
+                                   'browse', 'bugs', 'roadmap', 'i18n', 'doc',
+                                   'news', 'forum');
 
                     foreach($_POST as $key => $value)
                         if (in_array($key, $views))

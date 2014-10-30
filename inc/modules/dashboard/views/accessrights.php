@@ -149,8 +149,7 @@ class View {
 
                     $available_powers = array('project', 'commit', 'version',
                     'download', 'bug', 'translate', 'translate-reset', 'news',
-                    'forum', 'chatroom', 'screenshot', 'accessright', 'feature',
-                    'briefcase');
+                    'forum', 'screenshot', 'accessright', 'feature', 'briefcase');
                     $granted_powers = array();
 
                     foreach ($available_powers as $power)
@@ -234,8 +233,7 @@ class View {
 
                     $available_powers = array('project', 'commit', 'version',
                     'download', 'bug', 'translate', 'translate-reset', 'news',
-                    'forum', 'chatroom', 'screenshot', 'accessright', 'feature',
-                    'briefcase');
+                    'forum', 'screenshot', 'accessright', 'feature', 'briefcase');
                     $granted_powers = array();
 
                     foreach ($available_powers as $power)
@@ -298,7 +296,6 @@ class View {
                   'news-basic'      => i18n('Add/edit a news'),
                   'forum-full'      => i18n('Edit/close/delete a topic'),
                   'forum-basic'     => i18n('Edit a topic'),
-                  'chatroom'        => i18n('Add/delete a chatroom'),
                   'screenshot'      => i18n('Add/delete a screenshot'),
                   'accessright'     => i18n('Add/edit/delete access rights'),
                   'feature'         => i18n('Enable/disable features'),
@@ -323,6 +320,13 @@ class View {
             $construct['working'] = $working;
 
             $construct['_access'] = $access;
+
+            $tmp_pwrs = array();
+            foreach ($this->powers as $pwr)
+                if (in_array($pwr, $powers))
+                    array_push($tmp_pwrs, $pwr);
+            $this->powers = $tmp_pwrs;
+
             $construct['_powers'] = $this->powers;
 
             $txt = '{';
