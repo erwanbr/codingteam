@@ -46,6 +46,12 @@ class head_search {
     {
         echo '
         <form action="search/" method="get">
+
+          <div style="position: relative;"><a href="projects/add" style="float: left;padding-right: 10px;" class="addprjicon">
+            <img src="public/images/icons/addproject_24.png" alt="add a project" />
+            <span class="title">'.i18n('Add a project').'</span>
+          </a></div>
+
           <div class="input">';
 
         if ($this->page[1] == 'project' && isset($this->page[2]))
@@ -62,6 +68,7 @@ class head_search {
               <input type="text" size="10" maxlength="255" name="keyword"
                                                          id="inputsearch" />
           </div>
+
         </form>';
     }
 }

@@ -220,7 +220,7 @@ a:hover {
   text-decoration: none;
 }
 
-#precontent-user #userlinks a span.title {
+#precontent-user #userlinks a span.title, #precontent a.addprjicon span.title {
   position: absolute;
   right: 35px;
   margin-left: -150px;
@@ -238,7 +238,15 @@ a:hover {
   white-space: pre;
 }
 
-#precontent-user #userlinks a span.title:after {
+#precontent a.addprjicon span.title {
+  width: 150px;
+  margin-left: -10px;
+  margin-top: -6px;
+  height: 25px;
+  line-height: 25px;
+}
+
+#precontent-user #userlinks a span.title:after, #precontent a.addprjicon span.title:after {
   content: '';
   position: absolute;
   top: 7px;
@@ -250,7 +258,13 @@ a:hover {
   border-color: transparent transparent transparent #000;
 }
 
-#precontent-user #userlinks a:hover span.title {
+#precontent a.addprjicon span.title:after {
+  top: 8.5px;
+  left: -2px;
+  border-color: transparent #000 transparent transparent;
+}
+
+#precontent-user #userlinks a:hover span.title, #precontent a.addprjicon:hover span.title {
   visibility: visible;
   opacity: 0.9;
   top: 6px;
@@ -258,7 +272,7 @@ a:hover {
   z-index: 999;
 }
 
-#precontent-user #userlinks a span.title:hover {
+#precontent-user #userlinks a span.title:hover, #precontent a.addprjicon span.title:hover {
   visibility: hidden;
 }
 

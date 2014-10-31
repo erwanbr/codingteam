@@ -64,7 +64,9 @@
       </div>
     </div>
 
-    <p class="spacer" style="clear: both;height: 0px;">&nbsp;</p>
+    <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
+
+    <h2><?=i18n('Say more!');?></h2>
 
     <? if ($allow_private_projects): ?>
       <div class="inputbox">
