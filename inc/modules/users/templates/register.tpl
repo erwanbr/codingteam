@@ -1,108 +1,199 @@
+<? if ($method == 'add'): ?>
+  <h1><?=i18n('Register a new account');?></h1>
+<? else: ?>
+  <h1><?=i18n('Edit an existing account');?></h1>
+<? endif; ?>
+
 <? if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
 <? endif; ?>
 
-<form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
+<form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" class="fancyform">
 
 <? if ($form_step == 0): ?>
-  <p><strong><?=i18n('Captcha security:');?></strong><br />
+  <h2><?=i18n('Captcha security:');?></h2>
   <?=i18n('In order to check you are not a robot, please answer to that simple question:');?></p>
   <div class="justify"><?=$captcha[0];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <input type="text" style="width:40px;" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" />
     <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
   </div>
-  <p><strong><?=$terms['title'];?></strong></p>
+  <p class="spacer">&nbsp;</p>
+  <h2><?=$terms['title'];?></h2>
   <div class="evidence">
     <?=$terms['text'];?>
     <br /><br />
     <span style="font-style: italic;"><?=i18n('Last modification: %(date)s', array('date' => $terms_d));?></span>
   </div>
+  <p class="spacer">&nbsp;</p>
   <p style="font-weight: bold;"><?=i18n('✔ I read and I accept this Term of use.');?></p>
 <? elseif ($form_step == 1): ?>
-  <h3><?=i18n('Account information');?></h3>
-  <p>
-    <? if ($method == 'add'): ?>
-      <strong><?=i18n('Nickname:');?></strong><br />
-      <input type="text" style="width:250px;" maxlength="30" name="nickname" class="required-input" value="<?=$form_nickname;?>" />
-      <br /><br />
-      <strong><?=i18n('Password:');?></strong><br />
-      <input type="password" style="width:250px;" maxlength="40" name="password1" class="required-input" />
-      <br /><br /><strong><?=i18n('Retype your password:');?></strong><br />
-      <input type="password" style="width:250px;" maxlength="40" name="password2" class="required-input" />
-    <? else: ?>
-      <?=i18n('You cannot change your nickname and your password here.');?>
-    <? endif; ?>
+  <h2><?=i18n('Account information');?></h2>
 
-    <? if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
-      <br /><br /><strong><?=i18n('Jabber ID:');?></strong><br />
-      <input type="text" style="width:250px;" maxlength="30" name="jabberid" class="required-input" value="<?=$form_jabberid;?>" />
-    <? endif; ?>
-  </p>
+  <? if ($method == 'add'): ?>
+    <div class="multicolumn">
+      <div class="left">
 
-  <p>&nbsp;</p>
-  <h3><?=i18n('Personnal information');?></h3>
-  <p>
-    <strong><?=i18n('Name:');?></strong><br />
-    <input type="text" style="width:250px;" name="name" class="required-input" value="<?=$form_name;?>" />
-    <br /><br /><strong><?=i18n('Surname:');?></strong><br />
-    <input type="text" style="width:250px;" name="surname" class="required-input" value="<?=$form_surname;?>" />
-    <br /><br /><strong><?=i18n('Prefered language:');?></strong><br />
-    <select style="width:255px;" name="lang" class="required-input">
-    <? foreach ($this->langlist as $key => $value): ?>
-      <option value="<?=$value;?>" <?=(($value == $form_lang) ? 'selected="selected"' : '');?>><?=$i18n[$value];?></option>
-    <? endforeach; ?>
-    </select>
-  </p>
+        <div class="inputbox">
+          <label for="formusernickname"><?=i18n('Nickname:');?></label>
+          <div class="input"><input type="text" id="formusernickname" name="nickname" maxlength="30" value="<?=$form_nickname;?>" /></div>
+          <span class="title"><?=i18n('You can only use letters, numbers and dashes.');?></span>
+        </div>
 
-  <p>&nbsp;</p>
-  <h3><?=i18n('Avatar');?></h3>
-  <? if ($method == 'edit'): ?>
-    <p style="float: left;">
+        <? if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
+          <div class="inputbox">
+            <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
+            <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
+          </div>
+        <? else: ?>
+          <p style="height: 51px;"><!-- fake field --></p>
+        <? endif; ?>
+
+      </div>
+      <div class="right">
+
+        <div class="inputbox">
+          <label for="formuserpassword1" style="width: 200px;"><?=i18n('Password:');?></label>
+          <div class="input"><input type="text" id="formuserpassword1" name="password1" maxlength="40" /></div>
+        </div>
+
+        <div class="inputbox">
+          <label for="formuserpassword2" style="width: 200px;"><?=i18n('Retype your password:');?></label>
+          <div class="input"><input type="text" id="formuserpassword2" name="password2" maxlength="40" /></div>
+        </div>
+
+      </div>
+    </div>
   <? else: ?>
-    <p>
+    <?=i18n('You cannot change your nickname and your password here.');?>
   <? endif; ?>
-    <label><input type="radio" name="avatar" value="jabber" /><strong>&nbsp;<?=i18n('Avatar of your Jabber account');?></strong><br />
-      <?=i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnij.'">'.$omnij.'</a>'));?></label>
-    <br /><br />
-    <label><input type="radio" name="avatar" value="upload" /><strong>&nbsp;<?=i18n('This avatar:');?></strong><br />
-      <input name="userfile" type="file" /></label>
-    <br /><br />
-    <label><input type="radio" name="avatar" value="no" <?=(($method == 'add') ? 'checked="checked"' : '');?> /><strong>&nbsp;<?=i18n('No avatar');?></strong></label>
+
+  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
+
+  <h2><?=i18n('Personnal information');?></h2>
+
+  <div class="multicolumn">
+    <div class="left">
+
+      <div class="inputbox">
+        <label for="formusername"><?=i18n('Name:');?></label>
+        <div class="input"><input type="text" id="formusername" name="name" maxlength="30" value="<?=$form_name;?>" /></div>
+      </div>
+
+      <div class="inputbox">
+        <label for="formusersurname"><?=i18n('Surname:');?></label>
+        <div class="input"><input type="text" id="formusersurname" name="surname" maxlength="30" value="<?=$form_surname;?>" /></div>
+      </div>
+
+    </div>
+    <div class="right">
+
+      <div class="inputbox">
+        <label for="formuserlang" style="width: 200px;"><?=i18n('Prefered language:');?></label>
+        <div class="select"><select name="lang" id="formuserlang">
+          <? foreach ($this->langlist as $key => $value): ?>
+            <option value="<?=$value;?>" <?=(($value == $form_lang) ? 'selected="selected"' : '');?>><?=$i18n[$value];?></option>
+          <? endforeach; ?>
+        </select></div>
+      </div>
+
+      <p style="height: 51px;"><!-- fake field --></p>
+
+    </div>
+  </div>
+
+  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
+
+  <h2><?=i18n('Avatar');?></h2>
+
+  <div class="inputbox">
+    <label><?=i18n('Avatar:');?></label>
     <? if ($method == 'edit'): ?>
-      <br /><br />
-      <label><input type="radio" name="avatar" value="nochange" checked="checked" /><strong>&nbsp;<?=i18n('Do not change avatar');?></strong></label>
+      <div class="radio"><label>
+        <input type="radio" name="avatar" value="nochange" checked="checked" />
+        <span><?=i18n('Do not change avatar');?></span>
+      </label></div>
+      <div class="radio"><label>
+        <input type="radio" name="avatar" value="no" />
+        <span><?=i18n('No avatar');?></span>
+      </label></div>
+    <? else: ?>
+      <div class="radio"><label>
+        <input type="radio" name="avatar" value="no" checked="checked" />
+        <span><?=i18n('No avatar');?></span>
+      </label></div>
     <? endif; ?>
-  </p>
+  </div>
 
   <? if ($method == 'edit'): ?>
-    <img src="<?=$form_preview_avatar;?>" alt="current avatar" class="preview-upload" />
-    <p style="clear: left;">&nbsp;</p>      
-  <? else: ?>
-    <p>&nbsp;</p>      
+    <div class="uploadpreview">
+      <img src="<?=$form_preview_avatar;?>" alt="current logo" />
+    </div>
   <? endif; ?>
 
-  <h3><?=i18n('Contact information');?></h3>
-  <p>
-    <strong><?=i18n('Mail:');?></strong><br />
-    <input type="text" style="width:250px;" name="mail" class="required-input" value="<?=$form_mail;?>" />
-    <? if (CT_AUTHENTIFICATION_METHOD != 'xmpp'): ?>
-      <br /><br /><strong><?=i18n('Jabber ID:');?></strong><br />
-      <input type="text" style="width:250px;" name="jabberid" value="<?=$form_jabberid;?>" />
-    <? endif; ?>
-    <br /><br /><strong><?=i18n('Website:');?></strong><br />
-    <input type="text" style="width:250px;" name="website" value="<?=$form_website;?>" />
-    <br /><br /><strong><?=i18n('Notifications:');?></strong><br />
-    <select style="width:255px;" name="notifs" class="required-input">
-      <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
-      <? if ($allow_xmpp_notifs): ?>
-        <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+  <div class="inputbox" style="margin-left: 144px;">
+    <div class="radio"><label>
+      <input type="radio" name="avatar" value="jabber" />
+      <span><?=i18n('Use the avatar of your Jabber/XMPP account');?></span>
+    </label>
+    <span class="title"><?=i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnij.'">'.$omnij.'</a>'));?></span></div>
+  </div>
+
+  <div class="inputbox" style="margin-left: 144px;">
+    <div class="radio"><label>
+      <input type="radio" name="avatar" value="upload" <?=(($method == 'add') ? 'checked="checked"' : '');?> />
+      <span><?=i18n('This avatar:');?></span>
+    </label></div>
+
+    <div class="input"><input type="file" name="userfile" style="width: 300px;" /></div>
+  </div>
+
+  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
+
+  <h2><?=i18n('Contact information');?></h2>
+
+  <div class="multicolumn">
+    <div class="left">
+
+      <div class="inputbox">
+        <label for="formusermail"><?=i18n('Mail:');?></label>
+        <div class="input"><input type="text" id="formusermail" name="mail" maxlength="30" value="<?=$form_mail;?>" /></div>
+      </div>
+
+      <? if (CT_AUTHENTIFICATION_METHOD != 'xmpp'): ?>
+        <div class="inputbox">
+          <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
+          <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
+        </div>
+      <? else: ?>
+        <p style="height: 51px;"><!-- fake field --></p>
       <? endif; ?>
-      <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
-    </select>
-  </p>
+
+    </div>
+    <div class="right">
+
+      <div class="inputbox">
+        <label for="formuserwebsite" style="width: 200px;"><?=i18n('Website:');?></label>
+        <div class="input"><input type="text" id="formuserwebsite" name="website" maxlength="30" value="<?=$form_website;?>" /></div>
+      </div>
+
+      <div class="inputbox">
+        <label for="formusernotifs" style="width: 200px;"><?=i18n('Notifications:');?></label>
+        <div class="select"><select name="notifs" id="formusernotifs">
+          <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
+          <? if ($allow_xmpp_notifs): ?>
+            <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+          <? endif; ?>
+          <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
+        </select></div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
 <? endif; ?>
 
-  <p>
-    <input class="submit" style="width:200px;" type="submit" value="<?=(($method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />
+  <p class="buttons">
+    <input class="submit" type="submit" value="<?=(($method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />
   </p>
 </form>
