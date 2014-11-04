@@ -209,22 +209,12 @@ class View {
                         $prj['popularity'] = (($overall > 0) ?
                                number_format(($pop / $overall * 100), 2) : 0 );
 
-                        $file = 'public/upload/projects/'.$prj['dbname'].'/'.$logo;
-                        if ($logo == '!none!')
-                            $prj['logourl'] = 'public/images/icons'.
-                                 '/mimetypes/application-x-executable_big.png';
-                        elseif (file_exists(CT_BASEDIR.'/'.$file))
-                            $prj['logourl'] = 'project/'.$prj['dbname'].
-                                              '/upload/'.$logo;
+                        if ($type == 'projects')
+                            $arr = 'own_projects';
                         else
-                            $prj['logourl'] = $logo;
+                            $arr = 'contrib_projects';
 
-                            if ($type == 'projects')
-                                $arr = 'own_projects';
-                            else
-                                $arr = 'contrib_projects';
-
-                            array_push($construct[$arr], $prj);
+                        array_push($construct[$arr], $prj);
                     }
                     $this->classprj->unload();
                 }
@@ -244,7 +234,7 @@ class View {
 
         // Teams
         $construct['teams'] = array();
-        $teams = getClass('team.team', $this->ct_db);
+        $teams = getClass('teams.teams', $this->ct_db);
         $teams_array = $teams->getInvolvedTeam($this->cuser->getId());
 
         foreach ($teams_array as $team)

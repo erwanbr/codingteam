@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <module active="TRUE">
-  <name name="Team"/>
+  <name name="Teams"/>
   <description>
     A module for teamwork management.
   </description>

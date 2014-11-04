@@ -251,7 +251,7 @@ class head_member {
                     <img src="public/images/icons/user-profileedit.png" alt="edit" /><span>'.i18n('Edit profile').'</span></a></li>
                   <li><a href="projects/add">
                     <img src="public/images/icons/user-projectadd.png" alt="add" /><span>'.i18n('Add a project').'</span></a></li>
-                  <li><a href="team/create">
+                  <li><a href="teams/create">
                     <img src="public/images/icons/user-teamcreate.png" alt="create" /><span>'.i18n('Create a team').'</span></a></li>
                   <li><a href="users/logout">
                     <img src="public/images/icons/user-logout.png" alt="logout" /><span>'.i18n('Log out').'</span></a></li>

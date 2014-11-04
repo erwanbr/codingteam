@@ -14,7 +14,7 @@
 //   You should have received a copy of the GNU Affero General Public License
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-class TeamMenu {
+class TeamsMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
     
@@ -35,16 +35,7 @@ class TeamMenu {
         $this->notepadmenu = '';
 
         // Page menu
-/*        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
-
-        if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="team" '.
-                               ((!isset($this->page[2])) ?
-                               'class="current"' : '').'>
-                                <img src="public/images/icons/teams.png" alt="teams-all" />
-                                <span>'.i18n('View all teams').'</span></a></li>';
-
-        $this->pagemenu .= '<li><a></a></li></ul></div>';*/$this->pagemenu = '';
+        $this->pagemenu = '';
 
     }
 

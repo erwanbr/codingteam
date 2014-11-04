@@ -110,8 +110,8 @@
             <? foreach ($teams as $team): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/teams/<?=$team['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
-                  <a href="team/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
+                  <a href="teams/create/<?=$team['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
                 </td>
               </tr>
             <? endforeach; ?>

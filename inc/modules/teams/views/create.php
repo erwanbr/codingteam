@@ -33,7 +33,7 @@ class View {
             $this->error->displayError(i18n('You cannot create a team before '.
                                             'your registration.'), 0);
 
-        $this->team = getClass('team.team', $this->ct_db);
+        $this->team = getClass('teams.teams', $this->ct_db);
 
         // Check if ADD or EDIT
         if (!empty($this->page[3]) && mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
@@ -224,7 +224,7 @@ class View {
                     $db_ = $this->team_dbname;
                 }
 
-                Header('Location: '.CT_BASEURL.'team/show/'.$db_);
+                Header('Location: '.CT_BASEURL.'teams/show/'.$db_);
             }
         }
     }

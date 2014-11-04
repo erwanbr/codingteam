@@ -35,7 +35,7 @@ class View {
             exit('Error.');
 
         // Load project informations
-        $this->team = getClass('team.team', $this->ct_db);
+        $this->team = getClass('teams.teams', $this->ct_db);
         $team = $this->team->load($this->page[3], 'dbname');
         if (!$team)
             $this->error->displayError(i18n('Team not found.'), 0);
@@ -174,7 +174,7 @@ class View {
 
             if ($reload)
             {
-                Header('Location: '.CT_BASEURL.'team/show/'.$this->dbname);
+                Header('Location: '.CT_BASEURL.'teams/show/'.$this->dbname);
             }
         }
     }

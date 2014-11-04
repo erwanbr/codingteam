@@ -16,13 +16,13 @@
 
 /**
  * @file
- * This file contains the Team class
+ * This file contains the Teams class
  *
  * Team class is used to retrieve datas about a team.
  */
 
 
-class Team {
+class Teams {
     private $ct_db;
     protected $id, $name, $dbname, $rule, $logo, $text, $allow_nl2br, $date,
               $leader_id, $related_projects, $activate_mailinglist,
