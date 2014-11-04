@@ -1152,7 +1152,7 @@ a:hover {
   margin: 0px;
 }
  
-#page ul.actiontools li a {
+#page ul.actiontools li a, #page input.actionbutton {
   padding: 8px 5px 8px 30px;
   display: block;
   font-weight: bold;
@@ -1170,6 +1170,15 @@ a:hover {
 #page ul.actiontools li a:hover {
   text-decoration: none;
   background-color: #f0f0f0;
+}
+
+#page input.actionbutton {
+  border: 0;
+  border-top: 1px #dedede solid;
+  border-bottom: 1px #dedede solid;
+  display: block;
+  width: 100%;
+  text-align: left;
 }
 
 #page .legends {

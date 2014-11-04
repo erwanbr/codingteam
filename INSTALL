@@ -124,6 +124,7 @@ owner www-data:root:
     → public/upload/avatars
     → public/upload/briefcase
     → public/upload/projects
+    → public/upload/teams
 
   public/codestats
     → public/codestats/temp

@@ -61,6 +61,7 @@
                         <xs:sequence>
                             <xs:element name='theme' type='xs:string'/>
                             <xs:element name='timezone' type='xs:string'/>
+                            <xs:element name='mldomain' type='xs:string'/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

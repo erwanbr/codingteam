@@ -48,12 +48,34 @@ class View {
         $this->text = $this->team->getText();
         $this->allow_nl2br = $this->team->getAllownl2br();
         $this->date = $this->team->getDate();
-        $this->initiator_id = $this->team->getInitiatorid();
         $this->leader_id = $this->team->getLeaderid();
+        $this->related_projects = $this->team->getRelatedprojects();
+
+        // Can we reach this page?
+        $members = $this->team->getMembers();
+        $this->user_in_team = FALSE;
+
+        if (!$this->ct_session->isLogged())
+            $this->user_in_team = FALSE;
+        else
+        {
+            if (in_array($_SESSION['id'], $members))
+                $this->user_in_team = TRUE;
+            else
+                $this->user_in_team = FALSE;
+        }
+
+        if ($this->rule == 'private' && $this->user_in_team == FALSE)
+            $this->error->displayError(i18n('Team not found.'), 0);
+
+        // Get the role
+        if ($_SESSION['id'] == $this->leader_id)
+            $this->user_is_leader = TRUE;
+        else
+            $this->user_is_leader = FALSE;
 
         // Meta tags
-        $this->metatags = array('title'      => $this->name,
-                                'javascript' => 'public/textview-func.js');
+        $this->metatags = array('title' => $this->name);
     }
 
     function showFeed()
@@ -62,6 +84,99 @@ class View {
 
     function treatForms()
     {
+        // Start error handler
+        $this->form_error = 0;
+        $this->form_info = 0;
+        $reload = FALSE;
+
+        if ($this->ct_session->isLogged())
+        {
+            // Join the team
+            if (isset($_POST['join']))
+            {
+                if ($this->rule == 'public')
+                {
+                    if (!$this->user_in_team)
+                    {
+                        $this->team->addMember($this->id, $_SESSION['id']);
+                        $reload = TRUE;
+                    }
+                }
+                else
+                    exit('Error.');
+            }
+
+            // Quit the team
+            if (isset($_POST['quit']))
+            {
+                if ($this->user_in_team)
+                {
+                    if ($this->user_is_leader)
+                        $this->error->displayError(i18n('You can not leave this team as you are the team leader.'), 0);
+
+                    $this->team->deleteMember($this->id, $_SESSION['id']);
+                    $reload = TRUE;
+                }
+            }
+
+            // Mailing list, opt in/out
+            if (isset($_POST['mailinglist']))
+            {
+                if ($this->user_in_team)
+                {
+                    $this->team->changeMember($this->id, $_SESSION['id']);
+                    $reload = TRUE;
+                }
+            }
+
+            // Accessible actions for team leaders
+            if ($this->user_is_leader)
+            {
+                if (isset($_POST['account']))
+                {
+                    // Remove someone from the team
+                    if (isset($_POST['removeaccounts']))
+                    {
+                        $id = $this->ct_db->cleanentry($_POST['account'], TRUE);
+
+                        if (in_array($id, $this->team->getMembers()))
+                        {
+                            if ($id == $this->leader_id)
+                                $this->error->displayError(i18n('You can not leave this team as you are the team leader.'), 0);
+                            else
+                            {
+                                $this->team->deleteMember($this->id, $id);
+                                $reload = TRUE;
+                            }
+                        }
+                    }
+                    // Add someone to the team
+                    elseif (isset($_POST['addaccount']))
+                    {
+                        $nick = $this->ct_db->cleanentry($_POST['account'], TRUE);
+
+                        $user = getUser($nick, $this->ct_db, 'nickname');
+                        if (!$user)
+                            $this->form_error = i18n('This member was not found!');
+                        else
+                        {
+                            $userid = $user->getId();
+
+                            if (!in_array($userid, $this->team->getMembers()))
+                            {
+                                $this->team->addMember($this->id, $userid);
+                                $reload = TRUE;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if ($reload)
+            {
+                Header('Location: '.CT_BASEURL.'team/show/'.$this->dbname);
+            }
+        }
     }
 
     function constructView()
@@ -69,22 +184,28 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'show.tpl';
 
+        $construct['_team_rule'] = $this->rule;
+
+        $construct['_user_is_logged'] = $this->ct_session->isLogged();
+        $construct['_user_in_team'] = $this->user_in_team;
+        $construct['_user_is_leader'] = $this->user_is_leader;
+
+        if ($construct['_user_is_logged'] && $construct['_user_in_team'])
+            $construct['_user_ml'] = $this->team->getMailingListSettingMember($_SESSION['id']);
+
         $construct['_dbname'] = $this->dbname;
         $construct['_name'] = $this->name;
         $construct['_date'] = i18nDate($this->date, $this->lang);
 
-        $construct['_initiator_infos'] = show_user_infos($this->initiator_id,
-                                                         $this->ct_db, $this->lang);
-
         $construct['_leader_infos'] = show_user_infos($this->leader_id,
                                                       $this->ct_db, $this->lang);
 
-        $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
+        $file = 'public/upload/teams/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')
             $construct['logourl'] = 'public/images/icons/teams_128.png';
         elseif (file_exists(CT_BASEDIR.'/'.$file))
-            $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
+            $construct['logourl'] = $file;
         else
             $construct['logourl'] = $this->logo;
 
@@ -92,18 +213,65 @@ class View {
         $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);
 
         $construct['members'] = array();
+        $construct['members_arr'] = array();
         $members = $this->team->getMembers();
         foreach ($members as $member)
+        {
             array_push($construct['members'], show_user_infos($member, $this->ct_db, $this->lang, 'mini'));
+
+            $user = getUser($member, $this->ct_db);
+            $user_name = htmlspecialchars($user->getNickname());
+            $construct['members_arr'][$member] = $user_name;
+        }
 
         if ($this->rule == 'public')
             $st = i18n('public');
+        elseif ($this->rule == 'restricted')
+            $st = i18n('restricted');
         else
             $st = i18n('private');
 
         $construct['status'] = '<strong>'.$st.'</strong>';
 
         $construct['numbers'] = '<strong>'.count($members).'</strong>';
+
+        $construct['ml_activated'] = $this->team->getActivatemailinglist();
+        $construct['ml_address'] = cryptmail($this->dbname.'@'.CT_ML_DOMAIN);
+
+        $construct['xmpp_chatroom'] = htmlspecialchars($this->team->getXmppchatroom());
+
+        $prj = explode(',', $this->related_projects);
+        $projects = array();
+
+        foreach ($prj as $k => $value)
+        {
+            $project = getClass('projects.projects', $this->ct_db);
+            $project->load($value);
+
+            $project_dbname = htmlspecialchars($project->getDbname());
+            $project_name = htmlspecialchars($project->getName());
+
+            $project_logo = htmlspecialchars($project->getLogo());
+            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
+            if ($project_logo == '!none!')
+                $logourl = 'public/images/icons/project-logo_128.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$fi))
+                $logourl = 'project/'.$project_dbname.
+                           '/upload/'.$project_logo;
+            else
+                $logourl = $project_logo;
+
+            array_push($projects, array('name'   => $project_name,
+                                        'dbname' => $project_dbname,
+                                        'logo'   => $logourl));
+
+            $project->unload();
+        }
+
+        if (!empty($this->related_projects))
+            $construct['related_projects'] = $projects;
+        else
+            $construct['related_projects'] = array();
 
         return $construct;
     }

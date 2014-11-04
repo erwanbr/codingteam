@@ -4,53 +4,136 @@
   <div class="box error"><?=$form_error;?></div>
 <? endif; ?>
 
-<form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" id="form">
-  <h3><?=i18n('Basic informations');?></h3>
-  <p style="margin: 15px;">
-    <strong><?=i18n('Team name:');?><span style="color: red;">&nbsp;*</span></strong><br />
-    <input type="text" name="name" style="width: 350px;margin-bottom: 15px;" value="<?=$form_name;?>" /><br />
+<form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" id="form" class="fancyform">
 
-    <strong><?=i18n('URL name (%(regex)s):', array('regex' => '<em>0-9a-z-</em>'));?><span style="color: red;">&nbsp;*</span></strong><br />
-    <?=CT_BASEURL;?>team/show/&nbsp;&nbsp;<input type="text" name="dbname" maxlength="30" value="<?=$form_dbname;?>" <?=( ($form_action != 'add') ? 'disabled="disabled"' : '' );?> /><br /><br />
+  <h2><?=i18n('Basic informations');?></h2>
 
-    <strong><?=i18n('Rule:');?><span style="color: red;">&nbsp;*</span></strong><br />
-    <select name="rule" style="width: 350px;margin-bottom: 10px;">
-      <option value="public" selected="selected"><?=i18n('Public');?></option>
-      <option value="private"><?=i18n('Private');?></option>
-    </select><br /><br />
+  <div class="multicolumn">
+    <div class="left">
 
-    <strong><?=i18n('Logo:');?><span style="color: red;">&nbsp;*</span></strong><br />
+      <div class="inputbox">
+        <label for="formteamname"><?=i18n('Team name:');?></label>
+        <div class="input"><input type="text" id="formteamname" name="name" maxlength="30" value="<?=$form_name;?>" /></div>
+      </div>
+
+    </div>
+    <div class="right">
+
+      <div class="inputbox">
+        <label><?=i18n('Privacy:');?></label>
+        <div class="radio"><label>
+          <input type="radio" name="rule" value="public" <?=(($form_rule == 'public') ? 'checked="checked"' : '');?> />
+          <span><?=i18n('Public');?></span>
+        </label></div>
+        <div class="radio"><label>
+          <input type="radio" name="rule" value="restricted" <?=(($form_rule == 'restricted') ? 'checked="checked"' : '');?> />
+          <span><?=i18n('Restricted');?></span>
+        </label></div>
+        <div class="radio"><label>
+          <input type="radio" name="rule" value="private" <?=(($form_rule == 'private') ? 'checked="checked"' : '');?> />
+          <span><?=i18n('Private');?></span>
+        </label></div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="spacer" style="clear: both;height: 0px;">&nbsp;</p>
+
+  <div class="inputbox">
+    <label for="formteamdbname"><?=i18n('URL name:');?></label>
+    <div class="input"><span><?=CT_BASEURL;?>teams/show/</span><input type="text" id="formteamdbname" name="dbname" maxlength="30" value="<?=$form_dbname;?>" <?=( ($form_action != 'add') ? 'disabled="disabled"' : '' );?> /></div>
+    <span class="title"><?=i18n('You can only use letters, numbers and dashes.');?></span>
+  </div>
+
+  <div class="inputbox">
+    <label style="vertical-align: top;padding-top: 20px;"><?=i18n('Related projects:');?></label>
+    <div class="select"><select name="projects[]" multiple="multiple" style="height: 200px;">
+      <? foreach ($projects_list as $project): ?>
+        <option value="<?=$project['id'];?>" <?=((in_array($project['id'], $form_projects)) ? 'selected="selected"' : '');?>><?=$project['name'];?></option>
+      <? endforeach; ?>
+    </select></div>
+  </div>
+
+  <p class="spacer" style="height: 20px;">&nbsp;</p>
+
+  <h2><?=i18n('Communication');?></h2>
+
+  <div class="multicolumn">
+    <div class="left">
+
+      <div class="inputbox">
+        <label><?=i18n('Mailing list:');?></label>
+        <div class="radio"><label>
+          <input type="checkbox" name="mailinglist" value="yes" <?=(($form_activatemailinglist) ? 'checked="checked"' : '');?> />
+          <span><?=i18n('Activate');?></span>
+        </label></div>
+      </div>
+
+    </div>
+    <div class="right">
+
+      <div class="inputbox">
+        <label for="formteamxmpp"><?=i18n('XMPP chatroom:');?></label>
+        <div class="input"><input type="text" id="formteamxmpp" name="xmpp" maxlength="30" value="<?=$form_xmppchatroom;?>" /></div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="spacer" style="height: 20px;clear: both;">&nbsp;</p>
+
+  <h2><?=i18n('Logo');?></h2>
+
+  <div class="inputbox">
+    <label class="fulllength"><?=i18n('Logo:');?></label>
     <? if ($form_action == 'edit'): ?>
-      <label><input type="radio" name="logo" value="savesettings" checked="checked" />&nbsp;<em><?=i18n('Do not change the current logo');?></em></label><br />
-      <label><input type="radio" name="logo" value="no" />&nbsp;<em><?=i18n('No logo');?></em></label><br />
+      <div class="radio"><label>
+        <input type="radio" name="logo" value="savesettings" checked="checked" />
+        <span><?=i18n('Do not change the current logo');?></span>
+      </label></div>
+      <div class="radio"><label>
+        <input type="radio" name="logo" value="no" />
+        <span><?=i18n('No logo');?></span>
+      </label></div>
     <? else: ?>
-      <label><input type="radio" name="logo" value="no" checked="checked" /><em>&nbsp;<?=i18n('No logo');?></em></label><br />
+      <div class="radio"><label>
+        <input type="radio" name="logo" value="no" checked="checked" />
+        <span><?=i18n('No logo');?></span>
+      </label></div>
     <? endif; ?>
-  </p>
-
-  <? if ($form_action == 'edit'): ?>
-    <div style="margin-left: 40px;padding-left: 10px;margin-bottom: 30px;float: left;" class="border_left_dotted">
-  <? else: ?>
-    <div style="margin-left: 40px;padding-left: 10px;margin-bottom: 30px;" class="border_left_dotted">
-  <? endif; ?>
-    <label><input type="radio" name="logo" value="url" <?=(($form_select == 'url') ? 'checked="checked"' : '');?> />&nbsp;<em><?=i18n('By URL:');?></em></label><br />
-    <input type="text" name="logo-url" style="width: 315px;margin-bottom: 15px;" /><br />
-
-    <label><input type="radio" name="logo" value="upload" <?=(($form_select == 'upload') ? 'checked="checked"' : '');?> />&nbsp;<em><?=i18n('By upload:');?></em></label><br />
-    <input type="file" name="logo-upload" style="width: 350px;" />
   </div>
 
   <? if ($form_action == 'edit'): ?>
-    <div><img src="<?=$form_preview_logo;?>" alt="current logo" class="preview-upload" /></div>
-    <p style="clear: left;">&nbsp;</p>      
-  <? else: ?>
-    <p>&nbsp;</p>      
+    <div class="uploadpreview">
+      <img src="<?=$form_preview_logo;?>" alt="current logo" />
+    </div>
   <? endif; ?>
 
-  <h3><?=i18n('Describe your team');?><span style="color: red;">&nbsp;*</span></h3>
+  <div class="inputbox" style="margin-left: 204px;">
+    <div class="radio"><label>
+      <input type="radio" name="logo" value="url" <?=(($form_select == 'url') ? 'checked="checked"' : '');?> />
+      <span><?=i18n('By URL:');?></span>
+    </label></div>
+
+    <div class="input"><input type="text" name="logo-url" style="width: 300px;" /></div>
+  </div>
+
+  <div class="inputbox" style="margin-left: 204px;">
+    <div class="radio"><label>
+      <input type="radio" name="logo" value="upload" <?=(($form_select == 'upload') ? 'checked="checked"' : '');?> />
+      <span><?=i18n('By upload:');?></span>
+    </label></div>
+
+    <div class="input"><input type="file" name="logo-upload" style="width: 300px;" /></div>
+  </div>
+
+  <p class="spacer" style="height: 20px;">&nbsp;</p>
+
+  <h2><?=i18n('Describe your team');?></h2>
   <p style="margin: 15px;"><?=$textview;?></p>
 
-  <p style="clear: left;">
+  <p class="buttons">
     <input type="submit" class="submit" value="<?=$form_submit;?>" />
   </p>
 </form>

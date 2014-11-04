@@ -25,7 +25,8 @@
 class Team {
     private $ct_db;
     protected $id, $name, $dbname, $rule, $logo, $text, $allow_nl2br, $date,
-              $initiator_id, $leader_id;
+              $leader_id, $related_projects, $activate_mailinglist,
+              $xmppchatroom;
 
     function __construct($db)
     {
@@ -45,15 +46,17 @@ class Team {
     function addTeam($team_array)
     {    
         return $this->ct_db->insert('teams',
-                      array('name'         => $team_array['name'],
-                            'dbname'       => $team_array['dbname'],
-                            'rule'         => $team_array['rule'],
-                            'logo'         => $team_array['logo'],
-                            'text'         => $team_array['text'],
-                            'allow_nl2br'  => $team_array['allow_nl2br'],
-                            'date'         => $team_array['date'],
-                            'initiator_id' => $team_array['initiator_id'],
-                            'leader_id'    => $team_array['leader_id']));
+                      array('name'                 => $team_array['name'],
+                            'dbname'               => $team_array['dbname'],
+                            'rule'                 => $team_array['rule'],
+                            'logo'                 => $team_array['logo'],
+                            'text'                 => $team_array['text'],
+                            'allow_nl2br'          => $team_array['allow_nl2br'],
+                            'date'                 => $team_array['date'],
+                            'leader_id'            => $team_array['leader_id'],
+                            'related_projects'     => $team_array['related_projects'],
+                            'activate_mailinglist' => $team_array['activate_mailinglist'],
+                            'xmppchatroom'         => $team_array['xmppchatroom']));
     }
 
 
@@ -123,8 +126,10 @@ class Team {
                 $this->text = $req[0]['text'];
                 $this->allow_nl2br = $req[0]['allow_nl2br'];
                 $this->date = $req[0]['date'];
-                $this->initiator_id = $req[0]['initiator_id'];
                 $this->leader_id = $req[0]['leader_id'];
+                $this->related_projects = $req[0]['related_projects'];
+                $this->activate_mailinglist = $req[0]['activate_mailinglist'];
+                $this->xmppchatroom = $req[0]['xmppchatroom'];
 
                 $this->loaded = TRUE;
                 return TRUE;
@@ -246,18 +251,6 @@ class Team {
         $this->date = $date;
     }
 
-    function getInitiatorid()
-    {
-        if ($this->loaded)
-            return $this->initiator_id;
-    }
-
-    function setInitiatorid($initiator_id)
-    {
-        $this->updateField('initiator_id', $initiator_id);
-        $this->initiator_id = $initiator_id;
-    }
-
     function getLeaderid()
     {
         if ($this->loaded)
@@ -268,6 +261,42 @@ class Team {
     {
         $this->updateField('leader_id', $leader_id);
         $this->leader_id = $leader_id;
+    }
+
+    function getRelatedprojects()
+    {
+        if ($this->loaded)
+            return $this->related_projects;
+    }
+
+    function setRelatedprojects($related_projects)
+    {
+        $this->updateField('related_projects', $related_projects);
+        $this->related_projects = $related_projects;
+    }
+
+    function getActivatemailinglist()
+    {
+        if ($this->loaded)
+            return $this->activate_mailinglist;
+    }
+
+    function setActivatemailinglist($activate_mailinglist)
+    {
+        $this->updateField('activate_mailinglist', $activate_mailinglist);
+        $this->activate_mailinglist = $activate_mailinglist;
+    }
+
+    function getXmppchatroom()
+    {
+        if ($this->loaded)
+            return $this->xmppchatroom;
+    }
+
+    function setXmppchatroom($xmppchatroom)
+    {
+        $this->updateField('xmppchatroom', $xmppchatroom);
+        $this->xmppchatroom = $xmppchatroom;
     }
 
     function getMembers()
@@ -281,6 +310,46 @@ class Team {
                 array_push($return, $item['user_id']);
 
             return $return;
+        }
+    }
+
+    function getMailingListSettingMember($id)
+    {
+        if ($this->loaded)
+        {
+            $req = $this->ct_db->select('teams_members', array('team_id' => $this->id, 'user_id' => $id));
+            return (bool)$req[0]['activate_mailinglist'];
+        }
+    }
+
+    function addMember($teamid, $userid)
+    {
+        return $this->ct_db->insert('teams_members',
+                                    array('team_id'              => $teamid,
+                                          'user_id'              => $userid,
+                                          'activate_mailinglist' => TRUE));
+    }
+
+    function deleteMember($teamid, $userid)
+    {
+        $this->ct_db->delete('teams_members', array('team_id' => $teamid,
+                                                    'user_id' => $userid));
+    }
+
+    function changeMember($teamid, $userid)
+    {
+        if ($this->loaded)
+        {
+            $bool = self::getMailingListSettingMember($userid);
+            if ($bool)
+                $nbool = FALSE;
+            else
+                $nbool = TRUE;
+
+            $this->ct_db->update('teams_members',
+                                    array('activate_mailinglist' => $nbool),
+                                    array('team_id' => $this->id,
+                                          'user_id' => $userid));
         }
     }
 }

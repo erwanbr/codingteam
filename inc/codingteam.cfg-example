@@ -32,5 +32,6 @@
     <config>
         <theme>default</theme>
         <timezone>Europe/Paris</timezone>
+        <mldomain>lists.codingteam.net</mldomain>
     </config>
 </codingteam>

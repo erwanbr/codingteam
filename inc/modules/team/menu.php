@@ -35,7 +35,7 @@ class TeamMenu {
         $this->notepadmenu = '';
 
         // Page menu
-        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
+/*        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
 
         if ($views['default'] == 'TRUE')
             $this->pagemenu .= '<li><a href="team" '.
@@ -44,7 +44,7 @@ class TeamMenu {
                                 <img src="public/images/icons/teams.png" alt="teams-all" />
                                 <span>'.i18n('View all teams').'</span></a></li>';
 
-        $this->pagemenu .= '<li><a></a></li></ul></div>';
+        $this->pagemenu .= '<li><a></a></li></ul></div>';*/$this->pagemenu = '';
 
     }
 

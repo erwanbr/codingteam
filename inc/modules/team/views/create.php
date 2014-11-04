@@ -38,11 +38,20 @@ class View {
         // Check if ADD or EDIT
         if (!empty($this->page[3]) && mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
         {
-            $this->team_name = '';
-            $this->team_dbname = '';
-            $this->team_rule = '';
+            // Load informations
+            $team = $this->team->load($this->page[3], 'dbname');
+            if (!$team)
+                $this->error->displayError(i18n('Team not found.'), 0);
 
+            $this->team_name = htmlspecialchars($this->team->getName());
+            $this->team_dbname = htmlspecialchars($this->team->getDbname());
+            $this->team_rule = $this->team->getRule();
+            $this->team_activatemailinglist = $this->team->getActivatemailinglist();
+            $this->team_logo = htmlspecialchars($this->team->getLogo());
+            $this->team_xmppchatroom = htmlspecialchars($this->team->getXmppchatroom());
+            $this->team_text = htmlspecialchars($this->team->getText());
 
+            $this->team_projects = explode(',', $this->team->getRelatedprojects());
 
             $this->action = 'edit';
         }
@@ -72,13 +81,18 @@ class View {
         {
             // Clean POST values
             foreach ($_POST as $key => $value)
-                if (!is_scalar($value))
+                if ($key != 'projects' && !is_scalar($value))
                     exit('Error.');
 
             if (isset($_POST['allow_nl2br']))
                 $this->form_allow_nl2br = TRUE;
             else
                 $this->form_allow_nl2br = FALSE;
+
+            if (isset($_POST['mailinglist']))
+                $this->form_activatemailinglist = TRUE;
+            else
+                $this->form_activatemailinglist = FALSE;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))
@@ -115,7 +129,7 @@ class View {
                     $dbn = $this->team_dbname;
                 else
                     $dbn = $this->form_dbname;
-                $content_dir = CT_BASEDIR.'/public/upload/team/'.strtolower($dbn).'/';
+                $content_dir = CT_BASEDIR.'/public/upload/teams/'.strtolower($dbn).'/';
                 $tmp_file = $_FILES['logo-upload']['tmp_name'];
 
                 if(!is_uploaded_file($tmp_file))
@@ -153,8 +167,18 @@ class View {
                 exit('Error.');
             }
 
+            $prj = '';
+            $this->form_projects = $this->ct_db->cleanentry($_POST['projects'], TRUE);
+            foreach ($this->form_projects as $value)
+                if (is_numeric($value))
+                    $prj .= $value.',';
+
+            $projects_list = mb_substr($prj, 0, -1);
+
+            $this->form_xmppchatroom = $this->ct_db->cleanentry($_POST['xmpp'], TRUE);
+
             $this->form_rule = $this->ct_db->cleanentry($_POST['rule'], TRUE);
-            if (!in_array($this->form_rule, array('public', 'moderated', 'private')))
+            if (!in_array($this->form_rule, array('public', 'restricted', 'private')))
                 exit('Error.');
 
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
@@ -168,23 +192,39 @@ class View {
             {
                 if ($this->action == 'add')
                 {
-                    $this->team->addTeam(array('name' => $this->form_name,
-                                               'dbname' => strtolower($this->form_dbname),
-                                               'rule' => $this->form_rule,
-                                               'logo' => $this->form_logo_,
-                                               'text' => $this->form_text,
-                                               'allow_nl2br' => $this->form_allow_nl2br,
-                                               'date' => date('Y-m-d H:i:s'),
-                                               'initiator_id' => $_SESSION['id'],
-                                               'leader_id' => $_SESSION['id']));
+                    $lid = $this->team->addTeam(array('name'                 => $this->form_name,
+                                                      'dbname'               => strtolower($this->form_dbname),
+                                                      'rule'                 => $this->form_rule,
+                                                      'logo'                 => $this->form_logo_,
+                                                      'text'                 => $this->form_text,
+                                                      'allow_nl2br'          => $this->form_allow_nl2br,
+                                                      'date'                 => date('Y-m-d H:i:s'),
+                                                      'leader_id'            => $_SESSION['id'],
+                                                      'related_projects'     => $projects_list,
+                                                      'activate_mailinglist' => $this->form_activatemailinglist,
+                                                      'xmppchatroom'         => $this->form_xmppchatroom));
 
-                    Header('Location: '.CT_BASEURL.'team/show/'.$this->form_dbname);
+                    $this->team->addMember($lid, $_SESSION['id']);
+
+                    $db_ = $this->form_dbname;
                 }
                 else
                 {
+                    $this->team->setName($this->form_name);
+                    $this->team->setRule($this->form_rule);
+                    if ($this->form_logo_ != 'savesettings')
+                        $this->team->setLogo($this->form_logo_);
+                    $this->team->setText($this->form_text);
+                    $this->team->setAllownl2br($this->form_allow_nl2br);
 
+                    $this->team->setRelatedprojects($projects_list);
+                    $this->team->setActivatemailinglist($this->form_activatemailinglist);
+                    $this->team->setXmppchatroom($this->form_xmppchatroom);
 
+                    $db_ = $this->team_dbname;
                 }
+
+                Header('Location: '.CT_BASEURL.'team/show/'.$db_);
             }
         }
     }
@@ -212,6 +252,34 @@ class View {
         else
             $construct['form_dbname'] = '';
 
+        if (!empty($this->form_xmppchatroom))
+            $construct['form_xmppchatroom'] = htmlspecialchars($this->form_xmppchatroom);
+        elseif (isset($this->team_xmppchatroom))
+            $construct['form_xmppchatroom'] = $this->team_xmppchatroom;
+        else
+            $construct['form_xmppchatroom'] = '';
+
+        if (!empty($this->form_rule))
+            $construct['form_rule'] = $this->form_rule;
+        elseif (isset($this->team_rule))
+            $construct['form_rule'] = $this->team_rule;
+        else
+            $construct['form_rule'] = 'public';
+
+        if (!empty($this->form_activatemailinglist))
+            $construct['form_activatemailinglist'] = $this->form_activatemailinglist;
+        elseif (isset($this->team_activatemailinglist))
+            $construct['form_activatemailinglist'] = $this->team_activatemailinglist;
+        else
+            $construct['form_activatemailinglist'] = TRUE;
+
+        if (!empty($this->form_projects))
+            $construct['form_projects'] = $this->form_projects;
+        elseif (isset($this->team_projects))
+            $construct['form_projects'] = $this->team_projects;
+        else
+            $construct['form_projects'] = array();
+
         $construct['form_select'] = '';
         if (!empty($this->form_logo))
             if ($this->form_logo == 'url')
@@ -223,12 +291,12 @@ class View {
         if ($this->action == 'edit')
         {
             $logo = $this->team_logo;
-            $file = 'public/upload/projects/'.$this->team_dbname.'/'.$logo;
+            $file = 'public/upload/teams/'.$this->team_dbname.'/'.$logo;
         
             if ($logo == '!none!')
-                $logourl = 'public/images/icons/mimetypes/application-x-executable_big.png';
+                $logourl = 'public/images/icons/teams_128.png';
             elseif (file_exists(CT_BASEDIR.'/'.$file))
-                $logourl = 'project/'.$this->team_dbname.'/upload/'.$logo;
+                $logourl = $file;
             else
                 $logourl = $logo;
 
@@ -246,10 +314,49 @@ class View {
 
         if (!empty($this->form_text))
             $construct['textview'] = $textview->loadView(htmlspecialchars($this->form_text), $check);
-        elseif (!empty($this->project_text))
-            $construct['textview'] = $textview->loadView($this->project_text, $check);
+        elseif (!empty($this->team_text))
+            $construct['textview'] = $textview->loadView($this->team_text, $check);
         else
             $construct['textview'] = $textview->loadView('', $check);
+
+        // List projets
+        $classadm = getClass('project.admins', $this->ct_db);
+        $classprj = getClass('projects.projects', $this->ct_db);
+ 
+        $_projects = array();
+        foreach (array('projects', 'projects_admins') as $type)
+        {
+            $projects = $classadm->getAdmins($_SESSION['id'], 'user', $type);
+ 
+            if (count($projects) > 0)
+                foreach ($projects as $project)
+                {
+                    if (isset($project['projectid']))
+                        $id = $project['projectid'];
+                    else
+                        $id = $project['id'];
+ 
+                    $classprj->load($id);
+                    $prj = array();
+ 
+                    $prj['name'] = htmlspecialchars($classprj->getName());
+                    $prj['id'] = $classprj->getId();
+ 
+                    array_push($_projects, $prj);
+                    $classprj->unload();
+                }
+        }
+ 
+        function users_projects_cmp($a, $b)
+        {
+            if (strtoupper($a['name']) == strtoupper($b['name'])) {
+                return 0;
+            }
+            return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
+        }
+        usort($_projects, 'users_projects_cmp');
+
+        $construct['projects_list'] = $_projects;
 
         return $construct;
     }
