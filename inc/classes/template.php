@@ -66,8 +66,8 @@ class Template {
         // Cache maximum
         $this->cache_max_files = (int)$cfg->get('global', 'cache-max-files');
 
-        // Slogan
-        $this->slogan = $cfg->get('global', 'slogan');
+        // Title
+        $this->forge_title = $cfg->get('global', 'title');
 
         // Prepare
         switch ($this->page[1])
@@ -829,7 +829,7 @@ class Template {
         $temp['tpl:notepadmenu'] = $npmenu;
 
         // Set global values
-        $temp['slogan'] = $this->slogan;
+        $temp['forge_title'] = $this->forge_title;
 
         $v = file_get_contents(CT_BASEDIR.'/VERSION');
         $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s',

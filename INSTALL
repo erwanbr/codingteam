@@ -220,7 +220,7 @@ minimal configuration for CodingTeam:
   INSERT INTO `config` (`group`, `field`, `value`, `text`) VALUES
   ('global', 'mailfrom', 'MyForgeName <mail@domain.net>', 'The FROM and REPLYTO headers of sended mail.'),
   ('global', 'cache-max-files', '2000', 'The maximum files number for the cache.'),
-  ('global', 'slogan', 'Create. Participate. Evolve. Free Software.', 'The slogan of your forge.'),
+  ('global', 'title', 'CodingTeam', 'The title of your forge.'),
   ('global', 'show-exectime', 'false', 'true or false if you want to hide execution time.'),
   ('global', 'force-login', 'false', 'true or false if you want to make your forge public.'),
   ('global', 'briefcase-max', '20', 'The maximum size (in Mo) allowed for each user\'s briefcase.'),

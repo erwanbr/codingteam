@@ -2,7 +2,7 @@
 
 <table style="width: 100%;">
   <tr>
-    <td style="width: 60%;vertical-align: top;">
+    <td style="width: 70%;vertical-align: top;padding-right: 20px;">
 
       <table>
         <tr>
@@ -46,7 +46,7 @@
       <? endforeach; ?>
 
     </td>
-    <td style="width: 40%;vertical-align: top;">
+    <td style="vertical-align: top;">
       <h2 style="margin-top: 0px;"><?=i18n('Statistics');?></h2>
 
       <table style="width: 100%;">

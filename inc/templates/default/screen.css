@@ -238,6 +238,11 @@ a:hover {
   white-space: pre;
 }
 
+#precontent #userlinks ul.login a span.title {
+  width: 180px;
+  margin-left: -245px;
+}
+
 #precontent a.addprjicon span.title {
   width: 150px;
   margin-left: -10px;
@@ -361,6 +366,56 @@ a:hover {
   height: 16px;
   padding: 5px 10px 2px 2px;
   float: left;
+}
+
+#precontent-user #loginform {
+  float: left;
+}
+
+#precontent-user #loginform input[type=text], #precontent-user #loginform input[type=password] {
+  border-radius: 5px;
+  padding: 1px;
+  background-color: #fff;
+  border: 1px #8e8e8e solid;
+  font-size: 0.95em;
+  color: #8e8e8e;
+  padding-left: 20px;
+  width: 100px;
+  height: 21px;
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+
+#precontent-user #loginform input[type=submit] {
+  border: 1px #8e8e8e solid;
+  background-color: #fff;
+  padding: 1px;
+  height: 25px;
+  border-radius: 5px;
+  margin-right: 20px;
+}
+
+#precontent-user #loginform input[type=submit]:hover {
+  background-color: #f0f0f0;
+}
+
+#precontent-user #loginform input[type=submit]:focus {
+  background-color: #ccc;
+  color: #fff;
+}
+
+#precontent-user #loginform div.checkbox {
+  padding: 1px;
+  font-size: 0.95em;
+  height: 25px;
+  line-height: 25px;
+  display: inline;
+  vertical-align: middle;
+}
+
+#precontent-user #loginform div.checkbox input[type=checkbox] {
+  vertical-align: middle;
+  margin-right: 5px;
 }
 
 
@@ -1717,4 +1772,8 @@ a:hover {
 
 #footer a:hover {
   text-decoration: none;
+}
+
+#footer a.admin {
+  color: #f0f0f0;
 }

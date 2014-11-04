@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
   <head>
     <base href="{tpl:baseurl}" />
-    <title>{title} - CodingTeam</title>
+    <title>{title} - {forge_title}</title>
     {htmlmeta}
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
@@ -18,7 +18,7 @@
 
             <div id="header-title">
                 <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
-                <h1><a href="">CodingTeam</a></h1>
+                <h1><a href="">{forge_title}</a></h1>
             </div>
 
             <div id="header-menu">

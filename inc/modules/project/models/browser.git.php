@@ -427,11 +427,6 @@ class Gitbrowser extends CodeBrowser {
     {
         $output = self::getRawDiff($path, $prev_rev, $next_rev);
 
-// unfinished, so mega-buggy
-var_dump($output);
-print_r($output);
-
-
         $return = array();
         $diff = explode("\n", $output);
         $part = 0;

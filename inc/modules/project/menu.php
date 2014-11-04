@@ -138,7 +138,7 @@ class ProjectMenu {
                                ((isset($this->page[3]) && $this->page[3] == 'bugs') ?
                                'class="current"' : '').'>
                                <img src="public/images/icons/project-bug.png" alt="project-bug" />
-                               <span>'.i18n('Tracker').'</span></a></li>';
+                               <span>'.i18n('Bug tracker').'</span></a></li>';
 
         if ($this->views['i18n'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n" '.

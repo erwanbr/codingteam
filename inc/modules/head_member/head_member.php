@@ -93,31 +93,34 @@ class head_member {
     {
         if (!$this->ct_session->isLogged($this->ct_db))
         {
-            echo '<form action="'.getURLbyTags($this->page).'" method="post">
-            <p class="links">
-            '.i18n('You are not logged in.').'<br />
-            <a href="users/register">'.i18n('Register').'</a>'.
-            ((CT_AUTHENTIFICATION_METHOD == 'sql') ? 
-            ' - <a href="users/password">'.i18n('Password remember') : '').
-            '</a></p><p class="form">';
+            echo '
+            <div id="loginform">
+              <form action="'.getURLbyTags($this->page).'" method="post">';
 
             if (CT_AUTHENTIFICATION_METHOD == 'sql')
-                echo '<input type="text" size="15" maxlength="255" '.
-                'name="login_nickname" tabindex="1" />
-                &nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
-                'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>
-                <br /><input type="password" size="15" maxlength="255" '.
-                'name="login_password" tabindex="2" />';
+                echo '
+                  <input type="text" size="15" maxlength="255" name="login_nickname" tabindex="1" style="background-image: url(\'public/images/icons/user-profile.png\');" />
+                  <input type="password" size="15" maxlength="255" name="login_password" tabindex="2" style="background-image: url(\'public/images/icons/license.png\');" />
+                  <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
             elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
-                echo '<input type="text" size="15" maxlength="255" '.
-                'name="login_jabberid" class="jabberid" tabindex="1" />'.
-                '&nbsp;&nbsp;<label><input type="checkbox" name="auto" '.
-                'checked="checked" tabindex="3" />'.i18n('Automatic').'</label>';
+                echo '
+                  <input type="text" size="15" maxlength="255" name="login_jabberid" tabindex="1" style="background-image: url(\'public/images/icons/xmpp.png\');" />
+                  <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
 
-            echo '&nbsp;&nbsp;<input class="submit" type="submit" value="'.
-            i18n('Log in').'" />
-            </p>
-            </form>';
+            echo '
+                <input class="submit" type="submit" value="'.i18n('Log in').'" />
+              </form>
+            </div>
+
+            <div id="userlinks">
+              <ul class="login">
+                  <a href="users/register">
+                    <img src="public/images/icons/user-register_24.png" alt="register" /><span class="title">'.i18n('Register a new account').'</span></a>
+                  <a href="users/password">
+                    <img src="public/images/icons/user-passwordretrieve_24.png" alt="password retrieve" /><span class="title">'.i18n('Retrieve your password').'</span></a>
+              </ul>
+            </div>
+            ';
         }
         else
         {
