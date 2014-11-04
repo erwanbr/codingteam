@@ -65,9 +65,9 @@ class View {
                 $mail = sendmail(i18n('Recovering password: your key'),
                                  $text, $user->getEmail(), $this->ct_db);
                 if (!$mail)
-                    $this->form_error = i18n('Mail cannot be sended!');
+                    $this->form_error = i18n('Email cannot be sended!');
                 else
-                    $this->form_info = i18n('Please check your mails.');
+                    $this->form_info = i18n('Please check your inbox.');
             }
             else
                 $this->form_error = i18n('No user found with this email.');

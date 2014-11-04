@@ -18,7 +18,7 @@
 <p><br /><br /></p>
 
 <h3><?=i18n('Step 2: Create a new password');?></h3>
-<p><?=i18n('Write the key you just receive by mail and set your new password.');?></p>
+<p><?=i18n('Write the key you just received by email and set your new password.');?></p>
 <form action="<?=getURLbyTags($this->page);?>" method="post">
   <p>
     <strong><?=i18n('Key: ');?></strong><br />&nbsp;<input type="text" name="key" style="margin-bottom: 5px;" /><br />

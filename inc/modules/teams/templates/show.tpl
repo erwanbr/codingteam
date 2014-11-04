@@ -93,12 +93,14 @@
         <h2><?=i18n('Get involved');?></h2>
 
         <? if ($_user_in_team): ?>
-          <form action="<?=getURLbyTags($this->page);?>" method="post">
-            <p style="margin: 0;padding: 0;">
-              <input type="hidden" name="mailinglist" value="on-off" />
-              <input type="submit" class="actionbutton" value="<?=((!$_user_ml) ? i18n('Receive emails from mailing list') : i18n("Don't receive emails from mailing list"));?>" style="background-image: url('public/images/icons/switch-<?=((!$_user_ml) ? 'on' : 'off');?>.png');" />
-            </p>
-          </form>
+          <? if ($ml_activated): ?>
+            <form action="<?=getURLbyTags($this->page);?>" method="post">
+              <p style="margin: 0;padding: 0;">
+                <input type="hidden" name="mailinglist" value="on-off" />
+                <input type="submit" class="actionbutton" value="<?=((!$_user_ml) ? i18n('Receive emails from mailing list') : i18n("Don't receive emails from mailing list"));?>" style="background-image: url('public/images/icons/switch-<?=((!$_user_ml) ? 'on' : 'off');?>.png');" />
+              </p>
+            </form>
+          <? endif; ?>
 
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p style="margin: 0;padding: 0;">
@@ -111,7 +113,7 @@
 
             <h4><?=i18n('Managing your team');?></h4>
 
-            <a href="team/create/<?=$_dbname;?>"><strong><?=i18n('Edit the team');?><strong></a>
+            <a href="teams/create/<?=$_dbname;?>"><strong><?=i18n('Edit the team');?><strong></a>
 
             <form action="<?=getURLbyTags($this->page);?>" method="post">
               <p style="margin: 0;padding: 0;">

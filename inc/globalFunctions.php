@@ -483,7 +483,7 @@ function i18nDate($date, $lang, $relative=FALSE)
         {
             if ($interval->h == 1 and $interval->i <= 15)
                 $txt = i18n('About one hour ago.');
-            elseif ($interval->h == 1 and $interval-i > 15)
+            elseif ($interval->h == 1 and $interval->i > 15)
                 $txt = i18n('One hour ago.');
             elseif ($interval->h > 1)
                 $txt = i18n('%(h)d hours ago.', array('h' => $interval->h));
