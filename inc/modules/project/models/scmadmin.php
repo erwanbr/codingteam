@@ -119,6 +119,8 @@ new_rev=` git log --all -n 1 --pretty=format:%H`
 
 cd ".CT_BASEDIR."/scripts/miscellaneous
 ./post-commit.php --git ".$this->project." ".'$'."prev_rev ".'$'."new_rev");
+
+            return TRUE;
         }
         else
             exit('Error.');

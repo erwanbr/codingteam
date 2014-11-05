@@ -40,7 +40,7 @@
       </td>
       <td style="width: 40%;vertical-align: top;">
         <?=i18n('You can get the sources via %(scm)s.', array('scm' => '<strong>'.$_scm_type.'</strong>'));?><br />
-        <input type="text" value="<?=$_scm_url;?>" style="width: 90%;" readonly="readonly" />
+        <img src="public/images/icons/code.png" alt="code" style="float: left;padding-top: 6px;margin-right: 3px;" /><input type="text" value="<?=$_scm_url;?>" style="width: 90%;" readonly="readonly" />
 
         <p class="spacer">&nbsp;</p>
 

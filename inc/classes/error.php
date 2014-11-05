@@ -201,7 +201,7 @@ class ErrorHandler
             $temp['error'] = $error;
         else
         {
-            $temp['error'] = i18n('An error occured.').'<br />'.$error[1].
+            $temp['error'] = i18n('An error occured.').'<br />'.nl2br($error[1]).
                              ' ('.$error[0].' - '.$errmsg.')<br />'.
                              i18n('In: %(file)s at line %(line)d',
                                   array('file' => $error[2],

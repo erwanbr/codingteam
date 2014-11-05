@@ -158,7 +158,7 @@ class Gitbrowser extends CodeBrowser {
             $log .= mb_substr($line, 4)."\n";
 
         $log_object = array('type'     => self::getObjectType($path),
-                            'revision' => $commit,
+                            'revision' => mb_substr($commit, 0, 7),
                             'more'     => array(
                               'a' => $author,
                               'm' => $log,
