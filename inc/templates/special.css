@@ -1,0 +1,98 @@
+@import url('default/screen.css');
+
+#forgebanner {
+  background-color: #4F94CD;
+  padding: 5px 0px 0px 5px;
+  margin-bottom: 20px;
+}
+
+#forgebanner img {
+  float: left
+}
+
+#forgebanner h1 a {
+  line-height: 50px;
+  margin-left: 10px;
+  color: #fff;
+}
+
+#forgebanner h1 a:hover {
+  text-decoration: none;
+}
+
+#page {
+  padding: 0;
+  border-bottom: 2px #4F94CD solid;
+  border-left: 2px #4F94CD solid;
+  border-right: 2px #4F94CD solid;
+  width: 990px;
+  margin-left: auto;
+  margin-right: auto;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+#page h1.title {
+  font-size: 2.0em;
+  padding-left: 15px;
+}
+
+#page div.error, #page div.info {
+  background-image: url('../../public/images/icons/alert.png');
+  background-position: 7px 50%;
+  background-repeat: no-repeat;
+  padding-left: 30px;
+}
+
+#page div.pagecontent {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 30px;
+}
+
+#page input {
+  background-repeat: no-repeat;
+  padding-left: 20px;
+  color: #363636;
+}
+
+#page label {
+  padding-left: 5px;
+}
+
+#page input.submit {
+  padding-left: 0px;
+  margin-left: 100px;
+  width: 80px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#page #userlinks img {
+  width: 10px;
+  height: 10px;
+}
+
+#page #userlinks a {
+  display: block;
+  margin-bottom: 10px;
+}
+
+#page #userlinks span {
+  padding-left: 5px;
+  margin: 0;
+}
+
+#page td {
+  padding: 5px;
+}
+
+.boxreproduce {
+  margin-top: 10px;
+}
+
+#page div.code span.linenumber {
+  font-family: Inconso, "Inconsolata", monospace;
+  font-size: 1.0em;
+  line-height: 1.51em;
+}

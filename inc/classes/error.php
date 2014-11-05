@@ -192,7 +192,7 @@ class ErrorHandler
         // Globals
         $temp['tpl:lang'] = $this->lang;
         $temp['tpl:baseurl'] = CT_BASEURL;
-        $temp['tpl:cssdir'] = 'inc/templates/'.CT_TEMPLATE_THEME.'/';
+        $temp['tpl:cssdir'] = 'inc/templates/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
         $temp['erstat'] = $status;
 
@@ -237,26 +237,25 @@ class ErrorHandler
                     $code = '';
 
                 $dbimg = 'public/images/icons/alert.png';
-                $debug_output = '<table style="width: 100%;">
+                $debug_output = '<h2 style="margin-top: 30px;">'.i18n('Debug informations').'</h2>
+<table style="width: 100%;margin-top: 0px;">
   <tr>
     <td style="vertical-align:top;width: 67%;">
       <h4>'.i18n('Code').'</h4>
       <strong>'.$error[2].'</strong>
-      <div class="errdebug" style="margin-top: -5px;">'.$code.'</div>
+      <div style="margin-top: -5px;">'.$code.'</div>
     </td>
     <td style="vertical-align:top;">
       <h4>'.i18n('Memory dump').'</h4>
       <strong>PHP '.PHP_VERSION.' ('.PHP_OS.')</strong>
-      <textarea cols="40" rows="10" readonly="readonly" style="width: 98%;height: 159px;">'.
+      <textarea cols="40" rows="10" readonly="readonly" style="width: 98%;height: 169px;">'.
       $datas.'</textarea>
     </td>
   </tr>
 </table>
 
-<p style="clear: both;">&nbsp;</p>
-
 <div style="background-image: url(\''.$dbimg.'\');background-repeat: '.
-  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;">
+  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;margin-left: 50px;margin-bottom: 30px;">
   '.i18n('You can see a memory dump and the source code because '.
          '<strong>show_debug</strong> is activated in the configuration.').'
 </div>';
@@ -271,8 +270,8 @@ class ErrorHandler
         {
             $html = file_get_contents(CT_BASEDIR.'/inc/templates/warning.tpl');
 
-            $temp['title'] = i18n('Something goes wrong');
-            $temp['header'] = i18n('Warning! Something goes wrong…');
+            $temp['title'] = i18n('Something went wrong');
+            $temp['header'] = i18n('Warning! Something went wrong…');
 
             $temp['error'] = $error;
 
@@ -339,6 +338,8 @@ class ErrorHandler
             $temp['table-bugstatus-value'] = $erstat;
             $temp['table-affects-key'] = i18n('Affects:');
             $temp['table-affects-value'] = $_SERVER['SERVER_NAME'];
+            $temp['table-url-key'] = i18n('URL:');
+            $temp['table-url-value'] = $_SERVER['REQUEST_URI'];
             $temp['table-version-key'] = i18n('CodingTeam version:');
             $temp['table-version-value'] = $version;
             $temp['table-server-key'] = i18n('Server identification:');

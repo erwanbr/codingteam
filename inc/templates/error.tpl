@@ -4,20 +4,25 @@
     <base href="{tpl:baseurl}" />
     <title>{title} - CodingTeam</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" />
+    <link href="{tpl:cssdir}special.css" rel="stylesheet" type="text/css" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>
 
     <div id="container">
 
-      <div id="content">
+      <div id="page">
+          <div id="forgebanner">
+            <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
+            <h1><a href="">CodingTeam</a></h1>
+          </div>
 
-        <h1>{header}</h1>
+        <h1 class="title">{header}</h1>
+
+        <div class="box error">{error}</div>
         <p>&nbsp;</p>
 
-        <div class="error-{erstat}">{error}</div>
-        <p>&nbsp;</p>
+        <div class="pagecontent">
 
         <h2>{header-report}</h2>
         <table style="width: 100%;">
@@ -30,23 +35,27 @@
             <td class="background_table_second"><strong><a href="http://{table-affects-value}">{table-affects-value}</a></strong></td>
           </tr>
           <tr>
-            <td class="background_table_first">{table-version-key}</td>
-            <td class="background_table_first"><strong>{table-version-value}</strong></td>
+            <td class="background_table_first">{table-url-key}</td>
+            <td class="background_table_first"><strong><a href="http://{table-affects-value}{table-url-value}">{table-url-value}</a></strong></td>
           </tr>
           <tr>
-            <td class="background_table_second" style="width: 150px;">{table-server-key}</td>
-            <td class="background_table_second">{table-server-value}</td>
+            <td class="background_table_second">{table-version-key}</td>
+            <td class="background_table_second"><strong>{table-version-value}</strong></td>
           </tr>
           <tr>
-            <td class="background_table_first">{table-date-key}</td>
-            <td class="background_table_first">{table-date-value}</td>
+            <td class="background_table_first" style="width: 150px;">{table-server-key}</td>
+            <td class="background_table_first">{table-server-value}</td>
+          </tr>
+          <tr>
+            <td class="background_table_second">{table-date-key}</td>
+            <td class="background_table_second">{table-date-value}</td>
           </tr>
         </table>
 
         {debug}
 
         <h2>{header-reproduce}</h2>
-        <div class="error-">
+        <div class="boxreproduce">
           <ul>
             <li class="li"><strong>{contact-srvadmin}</strong><br />
               {contact-srvadmin-more}</li>
@@ -54,6 +63,8 @@
             <li class="li"><strong>{report-upstream}</strong><br />
               {report-upstream-more}</li>
           </ul>
+        </div>
+
         </div>
 
       </div>

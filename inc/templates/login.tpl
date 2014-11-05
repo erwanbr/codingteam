@@ -4,21 +4,30 @@
     <base href="{tpl:baseurl}" />
     <title>{title} - CodingTeam</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:cssdir}special.css" rel="stylesheet" type="text/css" media="all" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>
 
     <div id="container">
 
-      <div id="content">
-          <h1>{header}</h1>
-          <div class="error-{erstat}">{error}</div>
+      <div id="page">
+          <div id="forgebanner">
+            <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
+            <h1><a href="">CodingTeam</a></h1>
+          </div>
+
+          <h1 class="title">{header}</h1>
+          <div class="box info">{error}</div>
 
           <p>&nbsp;</p>
 
-          <h2>{header-login}</h2>
-          {form}
+          <div class="pagecontent">
+
+            <h2>{header-login}</h2>
+            {form}
+
+          </div>
       </div>
 
     </div>
