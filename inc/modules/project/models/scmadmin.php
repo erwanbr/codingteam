@@ -43,13 +43,15 @@ class Scmadmin {
     Require valid-user
   </LimitExcept>
 </Location>",
-                                   'git' => "<Location ".CT_GIT_LOCATION.$this->project."/git-receive-pack>
+                                   'git' => "<Location ".CT_GIT_LOCATION.$this->project.">
+  Require all granted
+</Location>
+
+<Location ".CT_GIT_LOCATION.$this->project."/git-receive-pack>
   AuthType Basic
   AuthName '[CodingTeam] ".$this->project."'
   AuthUserFile ".CT_BASEDIR."/public/git/_authz/".$this->project.".passwd
-  <LimitExcept POST GET HEAD PROPFIND OPTIONS REPORT>
-    Require valid-user
-  </LimitExcept>
+  Require valid-user
 </Location>");
     }
 
@@ -186,7 +188,7 @@ cd ".CT_BASEDIR."/scripts/miscellaneous
         }
     }
 
-    public function togglePrivate($private=TRUE)
+    public function togglePrivate($private=TRUE) //TODO: no git support
     {
         if ($this->scm == 'subversion')
             $p = 'svn';
