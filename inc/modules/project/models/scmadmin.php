@@ -121,6 +121,7 @@ new_rev=` git log --all -n 1 --pretty=format:%H`
 
 cd ".CT_BASEDIR."/scripts/miscellaneous
 ./post-commit.php --git ".$this->project." ".'$'."prev_rev ".'$'."new_rev");
+            exec('chmod +x '.$this->basedir.'/public/git/'.$this->project.'/hooks/post-receive');
 
             return TRUE;
         }
