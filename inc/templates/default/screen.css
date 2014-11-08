@@ -281,6 +281,10 @@ a:hover {
   visibility: hidden;
 }
 
+#precontent-user #userlinks #up_mess_elem, #precontent-user #userlinks #up_dash_elem {
+  display: inline;
+}
+
 #precontent-user #user {
   margin-right: 90px;
   background-color: #fff;

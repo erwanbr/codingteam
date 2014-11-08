@@ -46,6 +46,36 @@ class View {
                                 'javascript' => 'public/textview-func.js');
     }
 
+    function showAPI()
+    {
+        // Retrieve data
+        $user = getUser($_SESSION['id'], $this->ct_db);
+
+        // Get unread messages number
+        $unread = $user->getUnread_messages();
+
+        // Get number of unread elements in the dashboard
+        $act = count_new_dashboard_elements($this->ct_db, $user->getId(),
+                                            $user->getNickname(),
+                                            $user->getDashboard_lastelement());
+
+        // Create the XML document
+        Header("Content-Type: application/xml; charset=utf-8");
+        $xml = new DOMDocument('1.0', 'utf-8');
+        $userinformations = $xml->createElement('userinformations');
+        $xml->appendChild($userinformations);
+
+        $unread_mess = $xml->createElement('unreadmessages', $unread);
+        $userinformations->appendChild($unread_mess);
+
+        $unread_dash = $xml->createElement('unreaddashboard', $act);
+        $userinformations->appendChild($unread_dash);
+
+        // Show the result
+        $xml->formatOutput = TRUE;
+        echo $xml->saveXML();
+    }
+
     function showFeed()
     {
     }

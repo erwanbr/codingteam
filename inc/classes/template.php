@@ -102,12 +102,14 @@ class Template {
     function parseAPI ()
     {
         // Find the module that can generate the request
-        if ($this->page[2] == 'user') 
+        if ($this->page[2] == 'user') // OpenForge user
             $mod = CT_BASEDIR.'/inc/modules/users/views/show.php';
-        elseif ($this->page[2] == 'project') 
+        elseif ($this->page[2] == 'project') // OpenForge project
             $mod = CT_BASEDIR.'/inc/modules/project/views/default.php';
-        elseif ($this->page[2] == 'search') 
+        elseif ($this->page[2] == 'search') // OpenForge research
             $mod = CT_BASEDIR.'/inc/modules/search/views/default.php';
+        elseif ($this->page[2] == 'users') // Private
+            $mod = CT_BASEDIR.'/inc/modules/users/views/messages.php';
         else
             exit('CodingTeam OpenForge API');
 

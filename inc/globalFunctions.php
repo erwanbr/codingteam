@@ -1330,6 +1330,104 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
 
 
 /**
+ * Count new dashboard elements
+ *
+ * Ask if there are any new and unseen activity on projects for a given user.
+ * Don't show activities caming from the user.
+ *
+ * @param $ct_db
+ *   The instance of the database class.
+ * @param $userid
+ *   The user identifier.
+ * @param $usernick
+ *   The user nickname.
+ * @param $lastseen
+ *   The last element seen in the dashboard by this user.
+ * @return
+ *   The number of unseen elements.
+ */
+function count_new_dashboard_elements($ct_db, $userid, $usernick, $lastseen)
+{
+    if (!empty($lastseen))
+    {
+        $last_element = $lastseen;
+        $last_datetime = explode('/', $last_element)[0];
+        $last_hash = explode('/', $last_element)[1];
+
+        $current_datetime = date('Y-m-d');
+        $days = (int)floor((strtotime($current_datetime) - 
+                            strtotime($last_datetime))/86400);
+
+        if ($days == 0)
+            $days ++;
+
+        // Get the timelines for the users' projects
+        $classadm = getClass('project.admins', $ct_db);
+        $classprj = getClass('projects.projects', $ct_db);
+        $project_timeline = getClass('project.timeline', $ct_db);
+
+        $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
+                   'code', 'forum', 'forum-answers', 'i18n');
+
+        $prjids = array();
+        foreach (array('projects', 'projects_admins') as $type)
+        {
+            $projects = $classadm->getAdmins($userid, 'user', $type);
+
+            if (count($projects) > 0)
+                foreach ($projects as $project)
+                {
+                    if (isset($project['projectid']))
+                        $id = $project['projectid'];
+                    else
+                        $id = $project['id'];
+
+                    $classprj->load($id);
+
+                    if ($classprj->getValidity())
+                        array_push($prjids, $classprj->getId());
+
+                    $classprj->unload();
+                }
+        }
+        $timeline = $project_timeline->getTimeline($prjids, $f,
+                                                   $current_datetime,
+                                                   $days);
+
+        krsort($timeline);
+        $item_number = 0;
+
+        foreach ($timeline as $date)
+        {
+            $date_entries = $timeline[$date[0]];
+            krsort($date_entries[1], SORT_NUMERIC);
+
+            foreach ($date_entries[1] as $timestamp_entries)
+            {
+                foreach ($timestamp_entries as $item)
+                {
+                    // Test if this item is the last seen item
+                    $element = $date[0].'/'.md5(implode(':', $item));
+
+                    if ($element == $last_element)
+                        break 3;
+
+                    if ($item['author'] != $usernick)
+                        $item_number ++;
+                }
+            }
+        }
+
+        $activities = $item_number;
+    }
+    else
+        $activities = 0;
+
+    return $activities;
+}
+
+
+/**
  * Show user infos
  *
  * Show the nickname, the avatar and other informations about an user.

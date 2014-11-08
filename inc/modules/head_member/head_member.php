@@ -151,92 +151,22 @@ class head_member {
             $unread = $user->getUnread_messages();
 
             // Ask if there are any new activity on projects
-            if (!empty($user->getDashboard_lastelement()))
-            {
-                $last_element = $user->getDashboard_lastelement();
-                $last_datetime = explode('/', $last_element)[0];
-                $last_hash = explode('/', $last_element)[1];
-
-                $current_datetime = date('Y-m-d');
-                $days = (int)floor((strtotime($current_datetime) - strtotime($last_datetime))/86400);
-
-                if ($days == 0)
-                    $days ++;
-
-                // Get the timelines for the users' projects
-                $classadm = getClass('project.admins', $this->ct_db);
-                $classprj = getClass('projects.projects', $this->ct_db);
-                $project_timeline = getClass('project.timeline', $this->ct_db);
-
-                $f = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
-                           'code', 'forum', 'forum-answers', 'i18n');
-
-                $prjids = array();
-                foreach (array('projects', 'projects_admins') as $type)
-                {
-                    $projects = $classadm->getAdmins($user->getId(),
-                                                     'user', $type);
-
-                    if (count($projects) > 0)
-                        foreach ($projects as $project)
-                        {
-                            if (isset($project['projectid']))
-                                $id = $project['projectid'];
-                            else
-                                $id = $project['id'];
-
-                            $classprj->load($id);
-
-                            if ($classprj->getValidity())
-                                array_push($prjids, $classprj->getId());
-
-                            $classprj->unload();
-                        }
-                }
-                $timeline = $project_timeline->getTimeline($prjids, $f,
-                                                           $current_datetime,
-                                                           $days);
-
-                krsort($timeline);
-                $item_number = 0;
-
-                foreach ($timeline as $date)
-                {
-                    $date_entries = $timeline[$date[0]];
-                    krsort($date_entries[1], SORT_NUMERIC);
-
-                    foreach ($date_entries[1] as $timestamp_entries)
-                    {
-                        foreach ($timestamp_entries as $item)
-                        {
-                            // Test if this item is the last seen item
-                            $element = $date[0].'/'.md5(implode(':', $item));
-
-                            if ($element == $last_element)
-                                break 3;
-
-                            if ($item['author'] != $nickname)
-                                $item_number ++;
-                        }
-                    }
-                }
-
-                $activities = $item_number;
-            }
-            else
-                $activities = 0;
+            $activities = count_new_dashboard_elements($this->ct_db,
+                                                       $user->getId(),
+                                                       $nickname,
+                                                       $user->getDashboard_lastelement());
 
             echo '
             <div id="userlinks">
               <a href="users/messages">
-                <img src="public/images/icons/mail_24.png" alt="messages" />'.
+                <img src="public/images/icons/mail_24.png" alt="messages" /><div id="up_mess_elem">'.
                 (($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                <span class="title">'.i18n('Messages').'</span></a>
+                </div><span class="title">'.i18n('Messages').'</span></a>
 
               <a href="dashboard">
-                <img src="public/images/icons/dashboard_24.png" alt="dashboard" />'.
+                <img src="public/images/icons/dashboard_24.png" alt="dashboard" /><div id="up_dash_elem">'.
                 (($activities > 0) ? '<span>'.$activities.'</span>' : '').'
-                <span class="title">'.i18n('Dashboard').'</span></a>
+                </div><span class="title">'.i18n('Dashboard').'</span></a>
             </div>
             
             <div id="user">
@@ -257,7 +187,36 @@ class head_member {
                   <li><a href="users/logout">
                     <img src="public/images/icons/user-logout.png" alt="logout" /><span>'.i18n('Log out').'</span></a></li>
               </ul>
-            </div>';
+            </div>
+
+            <script type="text/javascript">
+
+window.onload = window.setInterval(function interval_user()
+{
+  xmlhttp = new XMLHttpRequest();
+  xmlhttp.open(\'GET\', \'api/users/messages\', false);
+  xmlhttp.send();
+  xmlDoc = xmlhttp.responseXML;
+
+  messages  = Number(xmlDoc.getElementsByTagName(\'unreadmessages\')[0].innerHTML);
+  dashboard = Number(xmlDoc.getElementsByTagName(\'unreaddashboard\')[0].innerHTML);
+
+  sp1 = document.getElementById(\'up_mess_elem\');
+  sp2 = document.getElementById(\'up_dash_elem\');
+
+  if (messages > 0)
+    sp1.innerHTML = \'<span>\' + messages + \'</span>\';
+  else
+    sp1.innerHTML = \'\';
+
+  if (dashboard > 0)
+    sp2.innerHTML = \'<span>\' + dashboard + \'</span>\';
+  else
+    sp2.innerHTML = \'\';
+
+}, 60000);
+
+            </script>';
 
         }
     }
