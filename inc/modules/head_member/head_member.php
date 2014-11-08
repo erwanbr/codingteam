@@ -215,7 +215,8 @@ class head_member {
                             if ($element == $last_element)
                                 break 3;
 
-                            $item_number ++;
+                            if ($item['author'] != $nickname)
+                                $item_number ++;
                         }
                     }
                 }
