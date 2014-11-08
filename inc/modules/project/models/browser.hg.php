@@ -81,7 +81,7 @@ class Hgbrowser extends CodeBrowser {
         $output = json_decode(self::cmdlaunch($cmd));
 
         if (!is_object($output))
-            return array();
+            return array('type' => 'dir', 'revision' => 0, 'more' => array('a' => '-', 'm' => '-', 'd' => ''));
 
         $kind = $output->{'type'};
         $revision = $output->{'revision'};
@@ -174,6 +174,9 @@ class Hgbrowser extends CodeBrowser {
         $folders_sort = array();
         $files_sort = array();
         $content = array();
+
+        if (!is_object($output))
+            return array();
 
         $files = $output->{'files'};
         foreach ($files as $file)

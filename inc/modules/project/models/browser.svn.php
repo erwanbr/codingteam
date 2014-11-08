@@ -115,7 +115,7 @@ class Svnbrowser extends CodeBrowser {
                           'd' => $commit_date);
         }
         else
-            $more = FALSE;
+            $more = array('a' => '-', 'm' => '-', 'd' => '');
 
         $infos = array('type'     => $type,
                        'revision' => $rev,
