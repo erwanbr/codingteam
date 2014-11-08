@@ -52,6 +52,7 @@ class ProjectMenu {
         if ($projects)
         {
             $this->name = htmlspecialchars($project->getName());
+            $this->id = $project->getId();
             $this->dbname = htmlspecialchars($project->getDbname());
             $this->website = htmlspecialchars($project->getWebsite());
             $txt = htmlspecialchars($project->getOneline());
@@ -88,6 +89,27 @@ class ProjectMenu {
 
         if (!empty($this->website))
             $this->pagemenu .= '<a href="'.$this->website.'"><img src="public/images/icons/web-browser.png" alt="website" class="website" /></a>';
+
+        if ($this->ct_session->isLogged())
+        {
+            if (is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ||
+                is_level($_SESSION['id'], 'administrator', $this->ct_db))
+            {
+                $this->pagemenu .= '<a href="dashboard/';
+
+                if (isset($this->page[3]) && $this->page[3] == 'download')
+                    $this->pagemenu .= 'downloads/';
+                elseif (isset($this->page[3]) && $this->page[3] == 'i18n')
+                    $this->pagemenu .= 'i18n/';
+                elseif (isset($this->page[3]) && $this->page[3] == 'news')
+                    $this->pagemenu .= 'news/';
+                else
+                    $this->pagemenu .= 'edit/';
+
+                $this->pagemenu .= $this->dbname.'" title="'.i18n('Edit this project').'">
+                <img src="public/images/icons/settings.png" alt="config" class="website" style="margin-right: 20px;" /></a>';
+            }
+        }
 
         $this->pagemenu .= '<a href="project/'.$this->dbname.'">
             <img src="'.$url.'" alt="'.$this->dbname.'" />
