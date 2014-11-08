@@ -24,7 +24,9 @@ class Scmadmin {
 
         $this->basedir = CT_BASEDIR;
 
-        $this->apache_conf = array('subversion' => "<Location ".CT_SVN_LOCATION.$this->project.">
+        $this->apache_conf_specific = array(
+            'public'  => array(
+                'subversion' => "<Location ".CT_SVN_LOCATION.$this->project.">
   DAV svn
   DavDepthInfinity on
   SVNPath ".CT_BASEDIR."/public/svn/".$this->project."
@@ -35,7 +37,7 @@ class Scmadmin {
     Require valid-user
   </LimitExcept>
 </Location>",
-                                   'mercurial' => "<Location ".CT_HG_LOCATION.$this->project.">
+                'mercurial'  => "<Location ".CT_HG_LOCATION.$this->project.">
   AuthType Basic
   AuthName '[CodingTeam] ".$this->project."'
   AuthUserFile ".CT_BASEDIR."/public/hg/_authz/".$this->project.".passwd
@@ -43,7 +45,7 @@ class Scmadmin {
     Require valid-user
   </LimitExcept>
 </Location>",
-                                   'git' => "<Location ".CT_GIT_LOCATION.$this->project.">
+                'git'        => "<Location ".CT_GIT_LOCATION.$this->project.">
   Require all granted
 </Location>
 
@@ -52,7 +54,32 @@ class Scmadmin {
   AuthName '[CodingTeam] ".$this->project."'
   AuthUserFile ".CT_BASEDIR."/public/git/_authz/".$this->project.".passwd
   Require valid-user
-</Location>");
+</Location>"
+            ),
+            'private' => array(
+                'subversion' => "<Location ".CT_SVN_LOCATION.$this->project.">
+  DAV svn
+  DavDepthInfinity on
+  SVNPath ".CT_BASEDIR."/public/svn/".$this->project."
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/svn/_authz/".$this->project.".passwd
+  Require valid-user
+</Location>",
+                'mercurial'  => "<Location ".CT_HG_LOCATION.$this->project.">
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/hg/_authz/".$this->project.".passwd
+  Require valid-user
+</Location>",
+                'git'        => "<Location ".CT_GIT_LOCATION.$this->project."/git-receive-pack>
+  AuthType Basic
+  AuthName '[CodingTeam] ".$this->project."'
+  AuthUserFile ".CT_BASEDIR."/public/git/_authz/".$this->project.".passwd
+  Require valid-user
+</Location>"
+            )
+        );
     }
 
     public function deleteRepository()
@@ -86,7 +113,7 @@ class Scmadmin {
             mkdir($this->basedir.'/public/svn/'.$this->project, 0755);
             exec('svnadmin create '.$this->basedir.'/public/svn/'.$this->project);
             exec('cd '.$this->basedir.'/public/svn/'.$this->project.'/hooks && ln -s ../../../../scripts/miscellaneous/post-commit.php ./post-commit');
-            file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf['subversion']);
+            file_put_contents($this->basedir.'/public/svn/_apache/'.$this->project.'.conf', $this->apache_conf_specific['public'][$this->scm]);
             
             return TRUE;
         }
@@ -94,7 +121,7 @@ class Scmadmin {
         {
             mkdir($this->basedir.'/public/hg/'.$this->project, 0755);
             exec('hg init '.$this->basedir.'/public/hg/'.$this->project);
-            file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf['mercurial']);
+            file_put_contents($this->basedir.'/public/hg/_apache/'.$this->project.'.conf', $this->apache_conf_specific['public'][$this->scm]);
             file_put_contents($this->basedir.'/public/hg/'.$this->project.'/.hg/hgrc', "[web]
 allow_push = *
 push_ssl = false
@@ -112,7 +139,7 @@ cturial = ".CT_BASEDIR."/scripts/hg/cturial.py");
         {
             mkdir($this->basedir.'/public/git/'.$this->project, 0755);
             exec('cd '.$this->basedir.'/public/git/'.$this->project.' && git --bare init && git update-server-info');
-            file_put_contents($this->basedir.'/public/git/_apache/'.$this->project.'.conf', $this->apache_conf['git']);
+            file_put_contents($this->basedir.'/public/git/_apache/'.$this->project.'.conf', $this->apache_conf_specific['public'][$this->scm]);
             file_put_contents($this->basedir.'/public/git/'.$this->project.'/config', "\n[http]\n\treceivepack = true", FILE_APPEND);
             file_put_contents($this->basedir.'/public/git/'.$this->project.'/hooks/post-receive', "#!/bin/sh
 
@@ -189,7 +216,7 @@ cd ".CT_BASEDIR."/scripts/miscellaneous
         }
     }
 
-    public function togglePrivate($private=TRUE) //TODO: no git support
+    public function togglePrivate($private=TRUE)
     {
         if ($this->scm == 'subversion')
             $p = 'svn';
@@ -200,22 +227,12 @@ cd ".CT_BASEDIR."/scripts/miscellaneous
         else
             exit('Error.');
 
-        $conf = array(FALSE => '<LimitExcept GET PROPFIND OPTIONS REPORT>
-    Require valid-user
-  </LimitExcept>',
-                      TRUE => 'Require valid-user');
-
-        $old = file_get_contents($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf');
-
-        $current = mb_strstr($old, 'LimitExcept GET PROPFIND OPTIONS REPORT');
-
-        if (is_string($current) && !$private)
-            $content = $old;
-        elseif ($private)
-            $content = str_replace($conf[FALSE], $conf[$private], $old);
+        if ($private)
+            $type = 'private';
         else
-            $content = str_replace($conf[TRUE], $conf[$private], $old);
+            $type = 'public';
 
+        $content = $this->apache_conf_specific[$type][$this->scm];
         file_put_contents($this->basedir.'/public/'.$p.'/_apache/'.$this->project.'.conf', $content);
     }
 }
