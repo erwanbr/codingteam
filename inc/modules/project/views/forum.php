@@ -490,7 +490,7 @@ class View {
                     $message = array('A new answer has been posted on the '.
                                      'topic: %(title)s. Click here: %(l)s',
                                      array('title' => $this->post_title,
-                                           'l'     => CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->post_id));
+                                           'l'     => CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->post_id.$link.'#answer'.$id));
 
                     $notif->send($userid, $subject, $message);
                 }
