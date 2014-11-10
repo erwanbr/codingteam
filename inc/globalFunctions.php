@@ -299,7 +299,8 @@ function getUser($id, $db, $loadby=FALSE)
 /**
  * Get DVCS user
  *
- * Try to get a CodingTeam user with a commit author from a DVCS.
+ * Try to get a CodingTeam user with a commit author from a DVCS. This function
+ * should be used with caution.
  *
  * @param $author
  *   The author.
@@ -312,16 +313,48 @@ function getDVCSUser($author, $db)
 {
     $user = FALSE;
 
-    $user = getUser($author, $db, 'nickname');
+    if ($author == '-')
+        return FALSE;
+
+    // Try to get the user with an email
+    $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
+    if ($c = preg_match_all("/".$re."/is", $author, $matches))
+    {
+        $email = $matches[1][0];
+        $user = getUser($email, $db, 'email');
+    }
+
+    // Try to get the user with name and surname
     if (!$user)
     {
-        $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
-        if ($c = preg_match_all("/".$re."/is", $author, $matches))
+        $ns = explode(' ', $author);
+
+        // Remove last element if it's a space
+        if (empty(end($ns)))
+            array_pop($ns);
+
+        // Trying basic "Name Surname"
+        if (count($ns) == 2)
         {
-            $email = $matches[1][0];
-            $user = getUser($email, $db, 'email');
+            $user = getUser($ns[1], $db, 'surname');
+            if ($user && $user->getName() != $ns[0])
+                $user = FALSE;
+        }
+        // Trying "Name1 Name2 Surname"
+        elseif (count($ns) > 2)
+        {
+            $surname = array_pop($ns);
+            $name = implode(' ', $ns);
+
+            $user = getUser($surname, $db, 'surname');
+            if ($user && $user->getName() != $name)
+                $user = FALSE;
         }
     }
+
+    // Try to get the user with a nickname
+    if (!$user)
+        $user = getUser($author, $db, 'nickname');
 
     return $user;
 }

@@ -310,8 +310,15 @@ class View {
                     }
                     else
                     {
-                        $u = getDVCSUserName($infos['more']['a']);
-                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
+                        $name = getDVCSUserName($infos['more']['a']);
+                        $u = getDVCSUser($name, $this->ct_db);
+
+                        if ($u)
+                            $_u = $u;
+                        else
+                            $_u = $name;
+
+                        $construct['l_author'] = show_user_infos($_u, $this->ct_db, $this->lang, 'simple');
                     }
 
                     $construct['l_msg'] = $infos['more']['m'];
@@ -348,7 +355,17 @@ class View {
                         if ($user)
                             $u = $user->getNickname();
                         else
-                            $u = getDVCSUserName($item['author']);
+                        {
+                            $_n = getDVCSUserName($item['author']);
+                            $_u = getDVCSUser($_n, $this->ct_db);
+
+                            if ($_u)
+                            {
+                                $u = $_u->getNickname();
+                            }
+                            else
+                                $u = $_n;
+                        }
                         $author = htmlspecialchars($u);
 
                         $tbl = explode('.', $name);

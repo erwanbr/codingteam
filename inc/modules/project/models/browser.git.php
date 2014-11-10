@@ -294,7 +294,7 @@ class Gitbrowser extends CodeBrowser {
                 array_push($folders_sort, $name);
             else
                 array_push($files_sort, $name);
- 
+
             $content[$name] = array('type'     => $kind,
                                     'name'     => $name,
                                     'size'     => 0,
