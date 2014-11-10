@@ -113,20 +113,14 @@ class Notifications {
         if (count($notifs) == 0)
             return FALSE;
 
-        set_time_limit(0);
         $cfg = getClass('config', $this->ct_db);
 
-        require_once(CT_BASEDIR.'/inc/libs/class.jabber.php');
+        require_once(CT_BASEDIR.'/inc/libs/xmpphp/XMPP.php');
+        $jab = new XMPPHP_XMPP($cfg->get('jabber', 'server'), 5222, $cfg->get('jabber', 'username'), $cfg->get('jabber', 'password'), 'NOTIFBOT');
 
-        $jab = new JabberPHP;
-        $jab->server = $cfg->get('jabber', 'server');
-        $jab->port = 5222;
-        $jab->username = $cfg->get('jabber', 'username');
-        $jab->password = $cfg->get('jabber', 'password');
-        $jab->resource = 'NOTIFBOT';
-
-        $jab->Connect();
-        $jab->SendAuth();
+        $jab->connect();
+        $jab->processUntil('session_start');
+        $jab->presence();
 
         foreach ($notifs as $notif)
         {
@@ -135,16 +129,11 @@ class Notifications {
             $subject = $notif['subject'];
             $text = $notif['notification'];
 
-            $content = array('subject' => $subject,
-                             'body'    => $text);
-
-            $res = $jab->SendMessage($jabberid, 'normal', NULL, $content);
-
-            if ($res)
-                $this->ct_db->delete('notifications', array('id' => $id));
+            $res = $jab->message($jabberid, $text, 'normal', $subject);
+            $this->ct_db->delete('notifications', array('id' => $id));
         }
 
-        $jab->Disconnect();
+        $jab->disconnect();
     }
 }
 ?>

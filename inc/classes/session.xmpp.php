@@ -23,8 +23,8 @@
 // Require the BaseSession abstract class.
 require(CT_BASEDIR.'/inc/classes/session.php');
 
-// Include Class.Jabber.PHP
-require(CT_BASEDIR.'/inc/libs/class.jabber.php');
+// Include XMPPHP
+require(CT_BASEDIR.'/inc/libs/xmpphp/XMPP.php');
 
 
 /**
@@ -108,14 +108,6 @@ class Session extends BaseSession
      */
     public function login($jabberid, $_autoconnect=0, $_referer=NULL)
     {
-        global $autoconnect;
-        global $referer;
-        global $err;
-        $autoconnect = $_autoconnect;
-        $referer = $_referer;
-        $err = $this->error;
-
-        global $user;
         $user = getUser($jabberid, $this->ct_db, 'jid');
         if ($user)
         {
@@ -123,100 +115,92 @@ class Session extends BaseSession
                 $this->error->displayError(i18n('Banned or deleted members cannot log in.'), 0);
             else
             {
-                // Define handlers
-                function Handler_message_chat($message)
+                $auth_jab = new XMPPHP_XMPP($this->cfg->get('jabber', 'server'), 5222, $this->cfg->get('jabber', 'username'), $this->cfg->get('jabber', 'password'), 'AUTHBOT'.md5($jabberid));
+                $auth_jab->connect();
+
+                while(!$auth_jab->isDisconnected())
                 {
-                    Handler_message_normal($message);
-                }
+                    $payloads = $auth_jab->processUntil(array('session_start', 'message'));
 
-                function Handler_message_normal($message)
-                {
-                    // Disconnect from the server
-                    global $auth_jab;
-                    $auth_jab->Disconnect();
-
-                    global $user;
-                    global $autoconnect;
-                    global $referer;
-
-                    $body = $auth_jab->GetInfoFromMessageBody($message);
-                    $confirm = isset($message['message']['#']['confirm']);
-
-                    // If the XMPP client accept the request
-                    if ( ($body || $confirm) == 'OK')
+                    foreach($payloads as $event)
                     {
-                        $_SESSION['id'] = $user->getId();
-                        $_SESSION['keyid'] = $user->getKeyid();
-                        $_SESSION['lang'] = $user->getLang();
+                        $pl = $event[1];
 
-                        // Fight session hijacking by regenerating the session
-                        session_regenerate_id(TRUE);
-
-                        if (!$autoconnect)
-                            if (!isset($_COOKIE['ctcookieautoc']))
-                            {
-                                $data = $user->getId().'-'.$user->getKeyid();
-                                $time = time() + 365 * 24 * 60 * 60;
-                                setcookie('ctcookieautoc', $data, $time, '/');   
-                            }
-
-                        // Relocate the user
-                        if (!is_null($referer))
+                        switch($event[0])
                         {
-                            Header('Location: '.$referer);
-                            exit();
+                            case 'message':
+                                if ($pl['type'] == 'error')
+                                {
+                                    $auth_jab->disconnect();
+
+                                    $error = i18n('Authentification rejected.');
+                                    $http = '401 Unauthorized';
+                                    $this->error->displayError($error, 0, $http);
+                                }
+                                else
+                                {
+                                    $auth_jab->disconnect();
+
+                                    // Retrieve XMPP stanza
+                                    $confirm = $pl['xml']->subs[1]->name;
+                                    $ns_c = $pl['xml']->subs[1]->ns;
+                                    $ns_s = 'http://jabber.org/protocol/http-auth';
+
+                                    // Test if the XMPP client has accepted
+                                    if ($confirm == $confirm && $ns_c == $ns_s)
+                                    {
+                                        $_SESSION['id'] = $user->getId();
+                                        $_SESSION['keyid'] = $user->getKeyid();
+                                        $_SESSION['lang'] = $user->getLang();
+
+                                        // Fight session hijacking by regenerating the session
+                                        session_regenerate_id(TRUE);
+
+                                        if (!$_autoconnect)
+                                            if (!isset($_COOKIE['ctcookieautoc']))
+                                            {
+                                                $data = $user->getId().'-'.$user->getKeyid();
+                                                $time = time() + 365 * 24 * 60 * 60;
+                                                setcookie('ctcookieautoc', $data, $time, '/');   
+                                            }
+
+                                        // Relocate the user
+                                        if (!is_null($_referer))
+                                        {
+                                            Header('Location: '.$_referer);
+                                            exit();
+                                        }
+                                    }
+                                    else
+                                    {
+                                        $auth_jab->disconnect();
+
+                                        $error = i18n('Authentification rejected.');
+                                        $http = '401 Unauthorized';
+                                        $this->error->displayError($error, 0, $http);
+                                    }
+                                }
+                            break;
+
+                            case 'session_start':
+                                $auth_jab->presence();
+
+                                // Send the request to the user (XEP-0070)
+                                $text = "Someone (maybe you) requested the file ".$_referer.
+                                ". If you wish to confirm the request, please ".
+                                "reply to this message by typing 'OK'.  If not, please ".
+                                "reply with 'No'.";
+
+                                $pl = "<confirm xmlns='http://jabber.org/protocol/http-auth' ".
+                                      "id='CodingTeam-Authentification' method='POST'".
+                                      " url='".$_referer."'/>";
+
+                                $auth_jab->message($jabberid, $text, 'normal', NULL, $pl);
+                            break;
+
                         }
                     }
-                    else
-                    {
-                        global $err;
-                        $error = i18n('Authentification rejected.');
-                        $http = '401 Unauthorized';
-                        $err->displayError($error, 0, $http);
-                    }
                 }
-
-                function Handler_message_error($message)
-                {
-                    // Disconnect from the server
-                    global $auth_jab;
-                    $auth_jab->Disconnect();
-
-                    global $err;
-                    $error = i18n('Authentification rejected.');
-                    $http = '401 Unauthorized';
-                    $err->displayError($error, 0, $http);
-                }
-
-                // Connect to the XMPP network
-                global $auth_jab;
-                $auth_jab = new JabberPHP;
-                $auth_jab->server = $this->cfg->get('jabber', 'server');
-                $auth_jab->port = 5222;
-                $auth_jab->username = $this->cfg->get('jabber', 'username');
-                $auth_jab->password = $this->cfg->get('jabber', 'password');
-                $auth_jab->resource = 'AUTHBOT';
-
-                $auth_jab->Connect();
-                $auth_jab->SendAuth();
-
-                // Send the request to the user (XEP-0070)
-                $text = "Someone (maybe you) requested the file ".$referer.
-                ". If you wish to confirm the request, please ".
-                "reply to this message by typing 'OK'.  If not, please ".
-                "reply with 'No'.";
-
-                $pl = "<confirm xmlns='http://jabber.org/protocol/http-auth' ".
-                      "id='CodingTeam-Authentification' method='POST'".
-                      " url='".$referer."'/>";
-
-                $auth_jab->SendMessage($jabberid, 'normal', NULL,
-                                       array('body' => $text), $pl);
-
-                $auth_jab->CruiseControl(30);
-
-                // Disconnect from the server
-                $auth_jab->Disconnect();
             }
         }
         else
