@@ -195,6 +195,15 @@ class CodingTeam
         if ((int)$xml->errors->catch_fatal)
             register_shutdown_function('fatal_error_handler');
 
+        // Test if locales are well configured on the server
+        if (!$locale->isConfigured())
+            $error->displayError(i18n('Locales are not configured to make'.
+                                      ' CodingTeam works on this server. You'.
+                                      ' should enable a locale for english'.
+                                      ' language. See your system'.
+                                      ' documentation for more informations'.
+                                      ' about this procedure.'), 2);
+
         // Class: Database layer
         require(CT_BASEDIR.'/inc/classes/db.php');
         $ct_db = new Database($xml->db->type, $xml->db->hostname,
@@ -232,7 +241,6 @@ class CodingTeam
                 $lang = 'en';
 
         // Again, get the locale for this language
-        $locale = getClass('locales');
         $countries = $locale->getCountries($lang);
 
         foreach ($countries as $country)

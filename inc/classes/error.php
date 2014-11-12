@@ -68,9 +68,9 @@ class ErrorHandler
      * @param $error
      *   The error message.
      * @param $status
-     *   The error status (int). Different levels are:
+     *   The error status (integer). Different levels are:
      *    - -1: Unlogged user, in login.tpl
-     *          (only if the forge is not public, force login)
+     *          (only if the forge is not public)
      *    - 0: Banal, in warning.tpl
      *         (eg. 404, 403, 401, non-existing resource…)
      *    - 1: Important, in error.tpl
@@ -255,7 +255,7 @@ class ErrorHandler
 </table>
 
 <div style="background-image: url(\''.$dbimg.'\');background-repeat: '.
-  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;margin-left: 50px;margin-bottom: 30px;">
+  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;margin-left: 50px;">
   '.i18n('You can see a memory dump and the source code because '.
          '<strong>show_debug</strong> is activated in the configuration.').'
 </div>';

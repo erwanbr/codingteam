@@ -54,6 +54,8 @@
 
         {debug}
 
+        <p>&nbsp;</p>
+
         <h2>{header-reproduce}</h2>
         <div class="boxreproduce">
           <ul>

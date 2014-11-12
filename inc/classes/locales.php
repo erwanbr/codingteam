@@ -43,6 +43,29 @@ class Locales {
 
 
     /**
+     * isConfigured
+     *
+     * Test if locales are well-configured on the server.
+     * @return
+     *   A boolean.
+     */
+    function isConfigured()
+    {
+        $basic_language = 'en';
+        $has_support = FALSE;
+
+        foreach (self::getCountries($basic_language) as $locale)
+            if (self::isSupported($basic_language.'_'.$locale))
+            {
+                $has_support = TRUE;
+                break;
+            }
+
+        return $has_support;
+    }
+
+
+    /**
      * getCountries
      *
      * Get a list of countries where the given lang exists.
