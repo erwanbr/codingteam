@@ -742,7 +742,7 @@ class Template {
         // Fills template
         ob_start();
 
-        array_shift($constructed_view);
+        unset($constructed_view['__tpl__']);
         extract($constructed_view);
         include($tpl_file);
 

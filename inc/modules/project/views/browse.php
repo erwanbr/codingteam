@@ -274,8 +274,6 @@ class View {
         else
             exit('Error.');
 
-        $construct[] = '';
-
         $construct['_scm_type'] = $scm_type;
         $construct['_scm_url'] = $scm_url;
 
