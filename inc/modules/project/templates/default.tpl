@@ -13,9 +13,11 @@
                 <td style="vertical-align: top;">
                   <h1><?=$_name;?></h1>
 
-                  <a href="project/<?=$_dbname;?>/download" class="downloadbutton">
-                    <img src="public/images/icons/download_10.png" alt="download" />
-                    <?=i18n('Download');?></a>
+                  <? if ($_feat_act['download']): ?>
+                    <a href="project/<?=$_dbname;?>/download" class="downloadbutton">
+                      <img src="public/images/icons/download_10.png" alt="download" />
+                      <?=i18n('Download');?></a>
+                  <? endif; ?>
 
                   <div>
                     <? if ($laststable): ?>
@@ -169,10 +171,18 @@
           <li><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=<?=$donation['id'];?>&amp;item_name=<?=$_name;?>%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code=<?=$donation['cur'];?>&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8" style="background-image: url('public/images/icons/project-donate.png');">
             <?=i18n('Make a donation');?></a></li>
         <? endif; ?>
-        <li><a href="project/<?=$_dbname;?>/bugs/add" style="background-image: url('public/images/icons/project-bug.png');"><?=i18n('Report a bug');?></a></li>
-        <li><a href="project/<?=$_dbname;?>/forum/add" style="background-image: url('public/images/icons/project-forum.png');"><?=i18n('Post a new topic');?></a></li>
-        <li><a href="project/<?=$_dbname;?>/i18n" style="background-image: url('public/images/icons/project-i18n.png');"><?=i18n('Help translate');?></a></li>
-        <li><a href="project/<?=$_dbname;?>/browse" style="background-image: url('public/images/icons/project-code.png');"><?=i18n('Get the sources');?></a></li>
+        <? if ($_feat_act['bugs']): ?>
+          <li><a href="project/<?=$_dbname;?>/bugs/add" style="background-image: url('public/images/icons/project-bug.png');"><?=i18n('Report a bug');?></a></li>
+        <? endif; ?>
+        <? if ($_feat_act['forum']): ?>
+          <li><a href="project/<?=$_dbname;?>/forum/add" style="background-image: url('public/images/icons/project-forum.png');"><?=i18n('Post a new topic');?></a></li>
+        <? endif; ?>
+        <? if ($_feat_act['i18n']): ?>
+          <li><a href="project/<?=$_dbname;?>/i18n" style="background-image: url('public/images/icons/project-i18n.png');"><?=i18n('Help translate');?></a></li>
+        <? endif; ?>
+        <? if ($_feat_act['browse']): ?>
+          <li><a href="project/<?=$_dbname;?>/browse" style="background-image: url('public/images/icons/project-code.png');"><?=i18n('Get the sources');?></a></li>
+        <? endif; ?>
       </ul>
 
       <p class="spacer">&nbsp;</p>

@@ -71,6 +71,22 @@ class View {
         $this->scm = $this->project->getSCM();
         $this->features = $this->project->getFeatures();
 
+        $this->feat_act = array();
+        $feats = array('download', 'bugs', 'forum', 'i18n', 'browse');
+        if (!empty($this->features))
+        {
+            $exp = explode('_', $this->features);
+
+            foreach ($feats as $feat)
+                if (in_array($feat, $exp))
+                    $this->feat_act[$feat] = TRUE;
+                else
+                    $this->feat_act[$feat] = FALSE;
+        }
+        else
+            foreach ($feats as $feat)
+                $this->feat_act[$feat] = TRUE;
+
         $this->isvalid = $this->project->getValidity();
         $this->isprivate = $this->project->getPrivacy();
         check_can_see_project($this->isvalid, $this->isprivate, $this->id,
@@ -242,6 +258,7 @@ class View {
 
         $construct['_dbname'] = $this->dbname;
         $construct['_name'] = $this->name;
+        $construct['_feat_act'] = $this->feat_act;
         $construct['_username'] = $this->username;
         $construct['_userprofile'] = show_user_infos($this->userid, $this->ct_db, $this->lang, 'simple');
         $construct['_date'] = i18nDate($this->date, $this->lang);
