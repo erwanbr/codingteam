@@ -137,17 +137,34 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $dbname = htmlspecialchars($prj_class->getDbname());
         $scm = $prj_class->getSCM();
 
+        echo 'Creating stats for '.$dbname.'…';
+
         if ($scm == 'subversion' && is_dir($basedir.'/public/svn/'.$dbname))
         {
-            exec('cd '.$basedir.'/public/codestats/temp && svn co '.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$dbname);
+            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
+                $command = 'svn co '.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$dbname;
+            else
+                $command = 'svn up';
+
+            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
         }
         elseif ($scm == 'mercurial' && is_dir($basedir.'/public/hg/'.$dbname))
         {
-            exec('cd '.$basedir.'/public/codestats/temp && hg clone '.CT_HG_SUBDOMAIN.CT_HG_LOCATION.$dbname);
+            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
+                $command = 'hg clone '.CT_HG_SUBDOMAIN.CT_HG_LOCATION.$dbname;
+            else
+                $command = 'hg pull';
+
+            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
         }
         elseif ($scm == 'git' && is_dir($basedir.'/public/git/'.$dbname))
         {
-            exec('cd '.$basedir.'/public/codestats/temp && git clone '.CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.$dbname);
+            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
+                $command = 'git clone '.CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.$dbname;
+            else
+                $command = 'git pull';
+
+            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
         }
 
         $stats = array('total' => array('files'         => 0,
@@ -159,6 +176,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $tempfile = $basedir.'/public/codestats/temp/'.$dbname;
         if (!is_dir($tempfile))
         {
+            echo " no repository.\n";
             $global_statistics['ignored'] += 1;
             continue;
         }
@@ -173,6 +191,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
         if (empty($clean_return))
         {
+            echo " cloc returned nothing.\n";
             $global_statistics['failures'] += 1;
             continue;
         }
@@ -240,6 +259,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $prj_class->unload();
         deleteCacheVersion('/project/'.$dbname.'/statistics', TRUE);
         exec('rm -rf '.$basedir.'/public/codestats/temp/'.$dbname);
+        echo " ok.\n";
         $global_statistics['successes'] += 1;
     }
 
