@@ -181,6 +181,14 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
             continue;
         }
 
+        // If SCM is Subversion, try to select the trunk
+        if ($scm == 'subversion')
+        {
+            $n = $tempfile .= '/trunk';
+            if (is_dir($n))
+                $tempfile = $n;
+        }
+
         ob_start();
         passthru('cloc --quiet --xml '.$tempfile.' 2>/dev/null');
         $return = ob_get_clean();
