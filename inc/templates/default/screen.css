@@ -1171,7 +1171,7 @@ a:hover {
   color: #000;
 }
  
-#page ul.actiontools li a:hover {
+#page ul.actiontools li a:hover, #page input.actionbutton:hover {
   text-decoration: none;
   background-color: #f0f0f0;
 }
@@ -1180,6 +1180,7 @@ a:hover {
   border: 0;
   border-top: 1px #dedede solid;
   border-bottom: 1px #dedede solid;
+  margin-top: -1px;
   display: block;
   width: 100%;
   text-align: left;

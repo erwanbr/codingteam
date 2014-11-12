@@ -191,7 +191,7 @@ class head_member {
 
             <script type="text/javascript">
 
-window.onload = window.setInterval(function interval_user()
+window.setInterval(function interval_user()
 {
   xmlhttp = new XMLHttpRequest();
   xmlhttp.open(\'GET\', \'api/users/messages\', false);

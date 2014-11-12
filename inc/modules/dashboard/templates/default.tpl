@@ -44,7 +44,7 @@
             <? foreach ($own_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
@@ -77,7 +77,7 @@
             <? foreach ($contrib_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
@@ -110,7 +110,7 @@
             <? foreach ($teams as $team): ?>
               <tr>
                 <td style="width: 65%;">
-                  <a href="teams/create/<?=$team['dbname'];?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
+                  <a href="teams/create/<?=$team['dbname'];?>" title="<?=i18n('Edit this team');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
                 </td>
               </tr>
