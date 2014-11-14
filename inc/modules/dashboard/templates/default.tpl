@@ -7,7 +7,7 @@
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('My account');?></th>
+            <th><?=i18n('My account');?></th>
           </tr>
         </thead>
         <tbody>
@@ -29,12 +29,12 @@
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('My projects');?></th>
+            <th><?=i18n('My projects');?></th>
           </tr>
         </thead>
         <tfoot>
           <tr>
-            <td colspan="4">
+            <td>
               <?=i18n('%(nb)d projects', array('nb' => count($own_projects)));?>
             </td>
           </tr>
@@ -51,7 +51,7 @@
             <? endforeach; ?>
           <? else: ?>
             <tr>
-              <td colspan="4">
+              <td>
                 <em><?=i18n('There are no projects.');?></em>
               </td>
             </tr>
@@ -62,12 +62,12 @@
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('Projects in which I contribute');?></th>
+            <th><?=i18n('Projects in which I contribute');?></th>
           </tr>
         </thead>
         <tfoot>
           <tr>
-            <td colspan="4">
+            <td>
               <?=i18n('%(nb)d projects', array('nb' => count($contrib_projects)));?>
             </td>
           </tr>
@@ -84,7 +84,7 @@
             <? endforeach; ?>
           <? else: ?>
             <tr>
-              <td colspan="4">
+              <td>
                 <em><?=i18n('There are no projects.');?></em>
               </td>
             </tr>
@@ -95,12 +95,12 @@
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('My teams');?></th>
+            <th><?=i18n('My teams');?></th>
           </tr>
         </thead>
         <tfoot>
           <tr>
-            <td colspan="4">
+            <td>
               <?=i18n('%(nb)d teams', array('nb' => count($teams)));?>
             </td>
           </tr>
@@ -117,7 +117,7 @@
             <? endforeach; ?>
           <? else: ?>
             <tr>
-              <td colspan="4">
+              <td>
                 <em><?=i18n('There are no teams.');?></em>
               </td>
             </tr>
@@ -154,7 +154,7 @@
       <table style="width: 100%;">
         <thead>
           <tr>
-            <th colspan="4"><?=i18n('Personal timeline');?></th>
+            <th><?=i18n('Personal timeline');?></th>
           </tr>
         </thead>
         <tbody>
@@ -178,6 +178,7 @@
           </tr>
         </tbody>
       </table>
+
     </td>
   </tr>
 </table>

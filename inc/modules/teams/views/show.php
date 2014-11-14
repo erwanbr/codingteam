@@ -200,6 +200,13 @@ class View {
         $construct['_leader_infos'] = show_user_infos($this->leader_id,
                                                       $this->ct_db, $this->lang);
 
+        $construct['_ctuserslist'] = array();
+        $userclass = getClass('users.user', $this->ct_db);
+        $userslist = $userclass->getUsersList(FALSE, '');
+        foreach ($userslist[1] as $user)
+            array_push($construct['_ctuserslist'], htmlspecialchars($user['nickname']));
+        natsort($construct['_ctuserslist']);
+
         $file = 'public/upload/teams/'.$this->dbname.'/'.$this->logo;
 
         if ($this->logo == '!none!')

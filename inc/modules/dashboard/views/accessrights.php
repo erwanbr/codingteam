@@ -364,6 +364,13 @@ class View {
             $admins = $this->project_admins->getAdmins($this->id, 'project');
             $construct['admin_css'] = ((sizeof($admins) > 0) ? 'border_bottom_dotted' : '');
 
+            $construct['_ctuserslist'] = array();
+            $userclass = getClass('users.user', $this->ct_db);
+            $userslist = $userclass->getUsersList(FALSE, '');
+            foreach ($userslist[1] as $user)
+                array_push($construct['_ctuserslist'], htmlspecialchars($user['nickname']));
+            natsort($construct['_ctuserslist']);
+
             $working = array('projectleader'   => i18n('Project leader'),
                              'graphicdesigner' => i18n('Graphic designer'),
                              'developer'       => i18n('Developer'),

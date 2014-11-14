@@ -211,7 +211,12 @@
                     <tr>
                       <td>
                         <strong><?=i18n('Nickname: ');?></strong>&nbsp;
-                        <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" />
+                        <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" list="ctuseraccounts" autocomplete="off" />
+                        <datalist id="ctuseraccounts">
+                          <? foreach($_ctuserslist as $user): ?>
+                            <option value="<?=$user;?>">
+                          <? endforeach; ?>
+                        </datalist>
                       </td>
                       <td>
                         <strong><?=i18n('Role: ');?></strong>&nbsp;

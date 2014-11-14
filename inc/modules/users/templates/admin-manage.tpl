@@ -1,7 +1,12 @@
 <form action="<?=getURLbyTags($this->page);?>" method="post">
   <p>
     <strong><?=i18n('Nickname filter:');?></strong><br />
-    <input type="text" name="nickfilter" value="<?=$form_nick;?>" />
+    <input type="text" name="nickfilter" value="<?=$form_nick;?>"  list="ctuseraccounts" autocomplete="off" />
+    <datalist id="ctuseraccounts">
+      <? foreach($_ctuserslist as $user): ?>
+        <option value="<?=$user;?>">
+      <? endforeach; ?>
+    </datalist>
     <input type="submit" value="<?=i18n('Search');?>" />
   </p>
 </form>

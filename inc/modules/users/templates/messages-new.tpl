@@ -11,7 +11,12 @@
 <form method="post" id="form">
   <p>
     <strong><?=i18n('Send to:');?></strong><br />
-    <input type="text" name="nickname" value="<?=$form_nickname;?>" />
+    <input type="text" name="nickname" value="<?=$form_nickname;?>" list="ctuseraccounts" autocomplete="off" />
+    <datalist id="ctuseraccounts">
+      <? foreach($_ctuserslist as $user): ?>
+        <option value="<?=$user;?>">
+      <? endforeach; ?>
+    </datalist>
   </p>
   <p>
     <strong><?=i18n('Subject:');?></strong><br />

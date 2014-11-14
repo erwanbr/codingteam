@@ -186,6 +186,13 @@ class View {
             array_push($construct['users'], $_user);
         }
 
+        $construct['_ctuserslist'] = array();
+        $userclass = getClass('users.user', $this->ct_db);
+        $userslist = $userclass->getUsersList(FALSE, '');
+        foreach ($userslist[1] as $user)
+            array_push($construct['_ctuserslist'], htmlspecialchars($user['nickname']));
+        natsort($construct['_ctuserslist']);
+
         return $construct;
     }
 }

@@ -130,7 +130,12 @@
             <form action="<?=getURLbyTags($this->page);?>" method="post">
               <p style="margin: 0;padding: 0;">
                 <input type="hidden" name="addaccount" value="ok" />
-                <input type="text" name="account" style="width: 120px;" />
+                <input type="text" name="account" list="ctuseraccounts" autocomplete="off" style="width: 120px;" />
+                <datalist id="ctuseraccounts">
+                  <? foreach($_ctuserslist as $user): ?>
+                    <option value="<?=$user;?>">
+                  <? endforeach; ?>
+                </datalist>
                 <input type="submit" class="submit" value="<?=i18n('Add');?>" />
               </p>
             </form>
