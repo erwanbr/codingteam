@@ -311,7 +311,7 @@ a:hover {
 
 #precontent-user #user img {
   width: 24px;
-  max-height: 24px;
+  height: 23px;
   border-radius: 5px 0px 0px 5px;
 }
 
@@ -933,9 +933,14 @@ a:hover {
   padding-left: 20px;
 }
 
+#page ol li {
+  margin-top: 5px;
+  margin-left: 25px;
+}
+
 #page ul li {
   list-style-image: url('images/li.png');
-  margin-left: 20px;
+  margin-left: 25px;
   margin-top: 5px;
 }
 
@@ -1761,6 +1766,36 @@ a:hover {
   background-color: #FAFAD2;
 }
 
+#page blockquote {
+  margin-top: 10px;
+  margin-left: 25px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #f4f4f4;
+  position: relative;
+  color: #696969;
+  font-size: 0.95em;
+}
+
+#page blockquote:before {
+  border-bottom: 20px solid transparent;
+  content: "";
+  height: 0;
+  position: absolute;
+  top: 5px;
+  width: 0;
+  border-right: 21px solid #f4f4f4;
+  left: -21px;
+}
+
+#page blockquote:after {
+  content: "»";
+  font-size: 2.5em;
+  margin-top: -10px;
+  color: #ccc;
+  right: 0;
+  position: absolute;
+}
 
 
 /* FOOTER */
