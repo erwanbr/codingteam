@@ -206,7 +206,7 @@ class View {
     {
         if (empty($this->page[4]))
         {
-            $feed_array['title'] = i18n('%(name)s forum', array('name' => $this->name));
+            $feed_array['title'] = i18n('%(name)s Forum', array('name' => $this->name));
             $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/forum';
             $feed_array['description'] = i18n('Latest forum messages for %(name)s.', array('name' => $this->name));
 

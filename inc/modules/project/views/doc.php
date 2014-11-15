@@ -195,7 +195,7 @@ class View {
     {
         if (!empty($this->page[4]) && $this->page[4] == 'log' && !empty($this->page[5]))
         {
-            $feed_array['title'] = i18n('%(name)s log', array('name' => $this->page_name));
+            $feed_array['title'] = i18n('%(name)s Log', array('name' => $this->page_name));
             $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/doc/log/'.$this->page_name;
             $feed_array['description'] = i18n('Revision history for %(name)s.', array('name' => $this->page_name));
 

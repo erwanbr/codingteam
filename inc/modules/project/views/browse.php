@@ -218,7 +218,7 @@ class View {
 
     function showFeed()
     {
-        $feed_array['title'] = i18n('%(name)s commits', array('name' => $this->name));
+        $feed_array['title'] = i18n('%(name)s Commits', array('name' => $this->name));
         $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/browse/log';
         $feed_array['description'] = i18n('Latest commits for %(name)s.', array('name' => $this->name));
 

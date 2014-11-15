@@ -107,7 +107,7 @@ class View {
 
     function showFeed()
     {
-        $feed_array['title'] = i18n('%(name)s news', array('name' => $this->name));
+        $feed_array['title'] = i18n('%(name)s News', array('name' => $this->name));
         $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/news';
         $feed_array['description'] = i18n('Latest news for %(name)s.', array('name' => $this->name));
 

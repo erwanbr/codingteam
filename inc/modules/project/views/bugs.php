@@ -136,7 +136,7 @@ class View {
     {
         if (empty($this->page[4]))
         {
-            $feed_array['title'] = i18n('%(name)s bugs', array('name' => $this->name));
+            $feed_array['title'] = i18n('%(name)s Bugs', array('name' => $this->name));
             $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/';
             $feed_array['description'] = i18n('Latest bugs for %(name)s.', array('name' => $this->name));
 

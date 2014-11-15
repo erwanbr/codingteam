@@ -250,9 +250,8 @@ class CodingTeam
         // Change locale another time (registered users can force it)
         setlocale(LC_ALL, $visitor_locale);
 
-        // Send Language and Type headers
+        // Send Language headers
         Header('Content-Language: '.$visitor_locale);
-        Header('Content-Type: text/html; charset=UTF-8');
 
         // Hey, wait a minute, is this forge public?
         $cfg = new Config($ct_db);

@@ -73,22 +73,27 @@ class Template {
         switch ($this->page[1])
         {
         case 'api':
+            Header('Content-Type: application/xml; charset=UTF-8');
             $this->parseAPI();
             break;
 
         case 'atom':
+            Header('Content-Type: application/atom+xml; charset=UTF-8');
             $this->parseAtom();
             break;
 
         case 'rss':
+            Header('Content-Type: application/rss+xml; charset=UTF-8');
             $this->parseRSS();
             break;
 
         case 'svg':
+            Header('Content-Type: image/svg+xml; charset=UTF-8');
             $this->parseSVG();
             break;
 
         default:
+            Header('Content-Type: text/html; charset=UTF-8');
             $this->parseXHTML();
         }
     }

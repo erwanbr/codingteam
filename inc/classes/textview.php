@@ -72,7 +72,7 @@ class Textview {
                   <label style=\"display: inline-block;\"><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
                   <textarea name=\"".$this->id."\" cols=\"100\" ".(($tiny) ? 'rows="5"' : 'rows="20"')." style=\"width: 98%;\">".$this->value."</textarea>
                   <br />
-                  <span class=\"text_minus\">".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, acronym, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'))."</span>";
+                  <span class=\"text_minus\">".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, abbr, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'))."</span>";
 
         return $view;
     }
@@ -171,7 +171,7 @@ class Textview {
         $txt = preg_replace_callback('#\<code=(.+?)\>(.+?)\</code\>#si','code_parse', $txt);
 
         // Removing markups if not in list.
-        $allowed_tags = array('a', 'img', 'acronym', 'blockquote', 'code', 'ul', 'ol', 'li',
+        $allowed_tags = array('a', 'img', 'abbr', 'blockquote', 'code', 'ul', 'ol', 'li',
                               'h3', 'h4', 'p', 'br', 'hr', 'strong', 'em', 'pre', 'sub', 'sup',
                               'table', 'caption', 'thead', 'tr', 'th', 'tfoot', 'tbody', 'td',
                               'div', 'span' /* two tags needed for code colorization */);

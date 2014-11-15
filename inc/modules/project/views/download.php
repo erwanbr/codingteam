@@ -115,7 +115,7 @@ class View {
 
     function showFeed()
     {
-        $feed_array['title'] = i18n('%(name)s download', array('name' => $this->name));
+        $feed_array['title'] = i18n('%(name)s Download', array('name' => $this->name));
         $feed_array['link'] = CT_BASEURL.'project/'.$this->dbname.'/download';
         $feed_array['description'] = i18n('Latest downloads for %(name)s.', array('name' => $this->name));
 
