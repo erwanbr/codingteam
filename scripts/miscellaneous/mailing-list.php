@@ -109,6 +109,22 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         if (!$loaded || !$teams_cl->getActivatemailinglist())
             exit('Error');
 
+        // Set list headers
+        $list_name = $teams_cl->getName();
+        $list_dbna = $teams_cl->getDbname();
+
+        $email_headers['Return-Path'] = $list_dbna.'@'.$ml_domain;
+        $email_headers['Reply-To'] = $list_dbna.'@'.$ml_domain;
+        $email_headers['List-Id'] = $list_name.' <'.$list_dbna.'.'.$ml_domain.'>';
+
+        if (array_key_exists('X-Mailer', $email_headers))
+            unset($email_headers['X-Mailer']);
+
+        if (array_key_exists('MIME-Version', $email_headers))
+            unset($email_headers['MIME-Version']);
+
+        // Gather all e-mail addresses
+        $user_has_ml_activated = FALSE;
         $teams_us = $teams_cl->getMembers();
         $teams_ml = array();
         foreach ($teams_us as $k => $v)
@@ -116,20 +132,23 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
             {
                 $user = getUser($v, $ct_db);
                 $eml = $user->getEmail();
+                array_push($teams_ml, $eml);
 
-                if ($eml != $email_from)
-                    array_push($teams_ml, $eml);
+                if ($eml == $email_from)
+                    $user_has_ml_activated = TRUE;
             }
+
+        // Die if the user is not in the list of the team members that have
+        // activated mailing-list support.
+        if (!$user_has_ml_activated)
+            exit('Error.');
 
         foreach ($teams_ml as $recipient)
         {
             // Create the email
             $email_text = wordwrap($email_content, 70);
-            $headers = 'From: '.$email_from."\n".
-                       'Reply-To: '.$email_to."\n".
-                       'X-Mailer: PHP/'.phpversion()."\n".
-                       'MIME-Version: 1.0'."\n".
-                       'Content-type: text/plain; charset=utf-8'."\n";
+            $headers = 'X-Mailer: PHP/'.phpversion()."\n".
+                       'MIME-Version: 1.0'."\n";
 
             foreach ($email_headers as $key => $value)
                 $headers .= $key.': '.$value."\n";
