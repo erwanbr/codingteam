@@ -163,9 +163,9 @@ to the XSD XMLSchema).
 Here a little explanations of the possibles values:
 
   db->type:                The software that run the database
-                           There are 2 database software supported:
+                           There are only 1 database software supported:
                                * for MySQL 5.x:           `mysql`
-                               * for PostgreSQL:          `pgsql`  EXPERIMENTAL
+                               * for PostgreSQL:          `pgsql`  PLANNED
   db->hostname:            The hostname of your mysql base
   db->database:            The name of the database 
   db->username:            The name of the user
@@ -183,7 +183,7 @@ Here a little explanations of the possibles values:
   auth->method:            The method used by users to login
                            There are 2 methods supported:
                                * by username/password:    `sql`
-                               * by XMPP (XEP-0070):      `xmpp`   EXPERIMENTAL
+                               * by XMPP (XEP-0070):      `xmpp`
 
   errors->show_debug:      1 to show source code and memory dump on a error
   errors->catch_fatal:     1 to catch even PHP fatal errors
@@ -195,6 +195,7 @@ Here a little explanations of the possibles values:
                            There's only 1 template distributed with CodingTeam:
                                * Default template:        `default`
   config->timezone         The default datetime timezone.
+  config->mldomain         The domain name for mailing lists support.
 
 Remarks:
  - You really should disable errors->show_debug in a production environement
@@ -310,6 +311,6 @@ get executed each weeks.
    6. Drink a beer!
  *****************************
 
-Ok, you finished!
+Ok, you're done!
 Once you did everything that came before, CodingTeam should work just fine. You
 can now start Apache and discover your new forge. :)
