@@ -62,12 +62,33 @@ foreach ($config as $key)
 $rules = array(
   'ALTER TABLE `projects` CHANGE `scm` `scm` enum(\'git\',\'mercurial\',\'subversion\') collate utf8_bin NOT NULL',
   'ALTER TABLE `projects` CHANGE `translations` `translations` text collate utf8_bin NOT NULL',
+
   'ALTER TABLE `projects_commits` CHANGE `prev_rev` `prev_rev` text collate utf8_bin NOT NULL',
   'ALTER TABLE `projects_commits` CHANGE `new_rev` `new_rev` text collate utf8_bin NOT NULL',
-  'ALTER TABLE `users` ADD `unread_messages` int(11) NOT NULL AFTER `lang`',
-  'ALTER TABLE `users` ADD `dashboard_lastelement` tinytext collate utf8_bin NOT NULL AFTER'
 
-  // teams
+  'ALTER TABLE `users` ADD `unread_messages` int(11) NOT NULL AFTER `lang`',
+  'ALTER TABLE `users` ADD `dashboard_lastelement` tinytext collate utf8_bin NOT NULL AFTER',
+
+  'CREATE TABLE IF NOT EXISTS `teams` (
+  `id` int(11) NOT NULL,
+  `name` tinytext COLLATE utf8_bin NOT NULL,
+  `dbname` varchar(50) COLLATE utf8_bin NOT NULL,
+  `rule` enum(\'public\',\'restricted\',\'private\') COLLATE utf8_bin NOT NULL,
+  `logo` tinytext COLLATE utf8_bin NOT NULL,
+  `text` text COLLATE utf8_bin NOT NULL,
+  `allow_nl2br` tinyint(1) NOT NULL,
+  `date` datetime NOT NULL,
+  `leader_id` int(11) NOT NULL,
+  `related_projects` tinytext COLLATE utf8_bin NOT NULL,
+  `activate_mailinglist` tinyint(1) NOT NULL,
+  `xmppchatroom` tinytext COLLATE utf8_bin NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;',
+
+  'CREATE TABLE IF NOT EXISTS `teams_members` (
+  `team_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `activate_mailinglist` tinyint(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;'
 );
 
 foreach ($rules as $rule)

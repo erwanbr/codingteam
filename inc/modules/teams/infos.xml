@@ -8,7 +8,7 @@
   <dependencies/>
 
   <views>
-    <view name="default" active="TRUE"/>
+    <view name="default" active="FALSE"/>
     <view name="create" active="TRUE"/>
     <view name="show" active="TRUE"/>
   </views>

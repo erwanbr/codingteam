@@ -9,11 +9,13 @@ listed in the README file.
 You have to set up a VirtualHost for CodingTeam like this example:
 
   <VirtualHost *:80>
-    ServerName example.org
+    ServerName www.example.org
+    ServerAlias example.org
 
     DocumentRoot "/path/to/codingteam"
     <Directory /path/to/codingteam>
       AllowOverride All
+      Require all granted
     </Directory>
 
     <Directory /path/to/codingteam/public>
@@ -22,7 +24,7 @@ You have to set up a VirtualHost for CodingTeam like this example:
       Options -Indexes
     </Directory>
 
-    <Directory /path/to/codingteam/public/muclogs>
+    <Directory /path/to/codingteam/public/upload/projects/*/releases>
       Options +Indexes
     </Directory>
 
@@ -60,8 +62,7 @@ And now, another VirtualHost for HG repositories:
     </Directory>
 
     <Directory "/path/to/codingteam/scripts/hg">
-      Order allow,deny
-      Allow from all
+      Require all granted
       AllowOverride All
       Options ExecCGI FollowSymLinks SymLinksIfOwnerMatch
       AddHandler cgi-script .cgi
