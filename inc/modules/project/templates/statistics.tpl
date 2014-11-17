@@ -40,12 +40,12 @@
             <?=i18n('News: %(forum)s', array('forum' => '<strong>'.$o_news.'</strong>'));?>
           </div>
         </td>
-        <td style="width: 16%;" class="background_table_second">
+        <td style="width: 12%;" class="background_table_second">
           <div style="background-image: url('public/images/icons/project-documentation.png');" class="button">
             <?=i18n('Pages: %(forum)s', array('forum' => '<strong>'.$o_doc.'</strong>'));?>
           </div>
         </td>
-        <td style="width: 16%;" class="background_table_second">
+        <td style="width: 20%;" class="background_table_second">
           <div style="background-image: url('public/images/icons/project-download.png');" class="button">
             <?=i18n('Downloads: %(nb)s', array('nb' => '<strong>'.$overalldownload.'</strong>'));?>
           </div>

@@ -19,7 +19,7 @@
                 <li><a href="users/briefcase" style="background-image: url('public/images/icons/user-briefcase.png');"><?=i18n('Briefcase');?></a></li>
                 <li><a href="users/register/<?=$nick;?>" style="background-image: url('public/images/icons/user-profileedit.png');"><?=i18n('Edit profile');?></a></li>
                 <li><a href="projects/add" style="background-image: url('public/images/icons/user-projectadd.png');"><?=i18n('Add a project');?></a></li>
-                <li><a href="team/create" style="background-image: url('public/images/icons/user-teamcreate.png');"><?=i18n('Create a team');?></a></li>
+                <li><a href="teams/create" style="background-image: url('public/images/icons/user-teamcreate.png');"><?=i18n('Create a team');?></a></li>
               </ul>
             </td>
           </tr>
