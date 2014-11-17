@@ -114,7 +114,7 @@ class View {
 
         // Select
         if (!empty($pagination) && mb_ereg("^[0-9]+$", $pagination))
-            $page = ($pagination - 1);
+            $page = $pagination;
 
         $max = 50;
         if(!isset($page))
@@ -123,7 +123,7 @@ class View {
             $page = 0;
         }
         else
-            $start = $page * $max;
+            $start = ($page-1) * $max;
 
         $user = getClass('users.user', $this->ct_db);
         if (!empty($filter))
@@ -135,41 +135,13 @@ class View {
         else
             $users_list = $user->getUsersList(FALSE, 'LIMIT '.$start.','.$max);
 
-        // Pagination
-        $construct['pagination_list'] = '';
-        $i = 0;
-        if($users_list[0] > $max)
-        {
-            while($i < ($users_list[0] / $max))
-            {
-                if($i != $page)
-                {
-                    $construct['pagination_list'] .= '&nbsp;<a href="admin/users/manage/'.
-                                ((!empty($filter)) ? 'filter:'.$filter.'/' : '').($i + 1);
-                    $construct['pagination_list'] .= '">'.($i + 1).'</a>';
-                }
-                else
-                {
-                    $construct['pagination_list'] .= '&nbsp;<b>'.($i + 1).'</b>';
-                }
-
-                $i++;
-            }
-        }
-
-        if ($i > ($page + 1))
-            $total = $max * ($page + 1);
-        else
-            $total = $users_list[0];
-
-        if ($users_list[0] == 0)
-            $write = $start;
-        else
-            $write = ($start + 1);
-
+        $pagination = generate_pagination($users_list[0], $max, $page, 'admin/users/manage/', '', TRUE);
+        $write = $pagination[1]['write'];
+        $total = $pagination[1]['total'];
+        $construct['pagination_list'] = $pagination[0];
         $construct['pagination_infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                               array('start' => $write,
-                                                    'max' => $total,
+                                                    'max'   => $total,
                                                     'total' => $users_list[0]));
 
         // Select
