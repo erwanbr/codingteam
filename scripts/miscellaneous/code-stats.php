@@ -68,7 +68,8 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
     define('CT_GIT_LOCATION', $xml->git->location);
 
     // Global statistics
-    $global_statistics = array('ignored'   => 0,
+    $global_statistics = array('delayed'   => 0,
+                               'ignored'   => 0,
                                'failures'  => 0,
                                'successes' => 0);
 
@@ -139,6 +140,34 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
         echo 'Creating stats for '.$dbname.'…';
 
+        // Do we really need to do the job?
+        $datafile = $basedir.'/public/codestats/reports/'.$dbname;
+        if (is_file($datafile))
+        {
+            // Get the latest commit
+            $commits_cl = getClass('projects.commits', $ct_db);
+            $latest = $commits_cl->getLatests($prj['id'], 1);
+            if (count($latest) == 1)
+                $new_latest_commit = $latest[0]['id'];
+
+            // Get the latest stored commit
+            $content = unserialize(file_get_contents($datafile));
+            if (array_key_exists('last_commit_id', $content))
+                $last_commit_id = $content['last_commit_id'];
+
+            // Compare these values
+            if (isset($new_latest_commit) && isset($last_commit_id))
+            {
+                if ($new_latest_commit == $last_commit_id)
+                {
+                    echo " nothing new over there.\n";
+                    $global_statistics['delayed'] += 1;
+                    continue;
+                }
+            }
+        }
+
+        // Get the sources
         if ($scm == 'subversion' && is_dir($basedir.'/public/svn/'.$dbname))
         {
             if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
@@ -261,6 +290,9 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $p_ratio = $stats['total']['lines_comment'] / $stats['total']['lines'] * 100;
         $stats['total']['comment_ratio'] = round($p_ratio, 2);
 
+        if (isset($new_latest_commit))
+            $stats['last_commit_id'] = $new_latest_commit;
+
         $stats_serialized = serialize($stats);
         file_put_contents($basedir.'/public/codestats/reports/'.$dbname, $stats_serialized);
 
@@ -273,6 +305,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
     echo "\n\n";
     echo 'Ok, job ended.'."\n";
+    echo 'delayed: '.$global_statistics['delayed']."\n";
     echo 'ignored: '.$global_statistics['ignored']."\n";
     echo 'failures: '.$global_statistics['failures']."\n";
     echo 'successes: '.$global_statistics['successes']."\n";
