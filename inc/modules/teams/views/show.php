@@ -174,6 +174,7 @@ class View {
 
             if ($reload)
             {
+                deleteCacheVersion('/teams/show', TRUE);
                 Header('Location: '.CT_BASEURL.'teams/show/'.$this->dbname);
             }
         }

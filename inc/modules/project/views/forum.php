@@ -297,6 +297,7 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$post_id);
                     deleteCacheVersion('/project/'.$this->dbname.'/forum');
                     deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
+                    deleteCacheVersion('/index');
 
                     if (isset($_POST['delete']))
                         Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum');
@@ -374,6 +375,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum');
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
+                deleteCacheVersion('/index');
 
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$id);
             }
@@ -390,6 +392,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->form_cat);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$previous_cat);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+                deleteCacheVersion('/index');
 
                 Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/forum/show/'.$this->page[5]);
             }
@@ -476,6 +479,7 @@ class View {
                 deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/category/'.$this->project_forum->getCategory());
                 deleteCacheVersion('/project/'.$this->dbname.'/forum/show/'.$this->page[5]);
+                deleteCacheVersion('/index');
 
                 // Notifications
                 $notif = getClass('notifications', $this->ct_db);

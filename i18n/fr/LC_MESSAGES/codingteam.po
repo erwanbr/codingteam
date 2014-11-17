@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodingTeam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-11-17 01:54+0100\n"
+"POT-Creation-Date: 2014-11-17 05:02+0100\n"
 "PO-Revision-Date: 2014-11-17 02:42+0100\n"
 "Last-Translator: Erwan Briand <erwan@codingteam.net>\n"
 "Language-Team: French\n"
@@ -64,8 +64,8 @@ msgstr "Gestion - Utilisateurs - Administration"
 #: ../../inc/modules/users/views/messages.php:210
 #: ../../inc/modules/project/views/news.php:254
 #: ../../inc/modules/project/views/bugs.php:1310
-#: ../../inc/modules/project/views/forum.php:596
-#: ../../inc/modules/project/views/forum.php:803
+#: ../../inc/modules/project/views/forum.php:600
+#: ../../inc/modules/project/views/forum.php:807
 #: ../../inc/modules/project/views/i18n.php:383
 #: ../../inc/modules/projects/views/browse.php:242
 msgid "%(start)d → %(max)d of %(total)d"
@@ -198,8 +198,8 @@ msgstr "L'enregistrement d'utilisateurs a été temporairement désactivé."
 #: ../../inc/modules/project/views/bugs.php:599
 #: ../../inc/modules/project/views/bugs.php:719
 #: ../../inc/modules/project/views/doc.php:319
-#: ../../inc/modules/project/views/forum.php:349
-#: ../../inc/modules/project/views/forum.php:430
+#: ../../inc/modules/project/views/forum.php:350
+#: ../../inc/modules/project/views/forum.php:433
 #: ../../inc/modules/paste/views/new.php:112
 msgid "Please verify the captcha."
 msgstr "Merci de vérifier le captcha."
@@ -252,9 +252,9 @@ msgstr "L'adresse du site web devrait commencer par http:// ou https://."
 msgid "You should set up a Jabber ID for your avatar."
 msgstr "Vous devez choisir un Jabber ID pour votre avatar."
 
-#: ../../inc/modules/users/views/register.php:226
+#: ../../inc/modules/users/views/register.php:228
 #: ../../inc/modules/users/views/briefcase.php:112
-#: ../../inc/modules/teams/views/create.php:136
+#: ../../inc/modules/teams/views/create.php:139
 #: ../../inc/modules/projects/views/add.php:267
 #: ../../inc/modules/dashboard/views/i18n.php:125
 #: ../../inc/modules/dashboard/views/downloads.php:167
@@ -264,15 +264,15 @@ msgstr "Vous devez choisir un Jabber ID pour votre avatar."
 msgid "File not found."
 msgstr "Fichier non trouvé."
 
-#: ../../inc/modules/users/views/register.php:238
-#: ../../inc/modules/teams/views/create.php:146
+#: ../../inc/modules/users/views/register.php:240
+#: ../../inc/modules/teams/views/create.php:149
 #: ../../inc/modules/projects/views/add.php:277
 msgid "Filetype not acceptable."
 msgstr "Type de fichier non acceptable."
 
-#: ../../inc/modules/users/views/register.php:246
+#: ../../inc/modules/users/views/register.php:248
 #: ../../inc/modules/users/views/briefcase.php:125
-#: ../../inc/modules/teams/views/create.php:157
+#: ../../inc/modules/teams/views/create.php:160
 #: ../../inc/modules/projects/views/add.php:288
 #: ../../inc/modules/dashboard/views/i18n.php:136
 #: ../../inc/modules/dashboard/views/downloads.php:184
@@ -374,41 +374,45 @@ msgstr "Vous ne pouvez pas créer une équipe avant votre enregistrement."
 msgid "Team not found."
 msgstr "Équipe non trouvée."
 
-#: ../../inc/modules/teams/views/create.php:62
+#: ../../inc/modules/teams/views/create.php:57
+msgid "You are not allowed to do this."
+msgstr "Vous n'êtes pas autorisé à faire ceci."
+
+#: ../../inc/modules/teams/views/create.php:65
 #: ../../inc/modules/head_member/head_member.php:186
 #: ../../inc/modules/teams/templates/create.tpl:1
 #: ../../inc/modules/dashboard/templates/default.tpl:22
 msgid "Create a team"
 msgstr "Créer une équipe"
 
-#: ../../inc/modules/teams/views/create.php:64
+#: ../../inc/modules/teams/views/create.php:67
 msgid "Edit %(team)s"
 msgstr "Éditer %(team)s"
 
-#: ../../inc/modules/teams/views/create.php:99
+#: ../../inc/modules/teams/views/create.php:102
 msgid "You should write the name of your team."
 msgstr "Vous devez écrire le nom de votre équipe."
 
-#: ../../inc/modules/teams/views/create.php:105
+#: ../../inc/modules/teams/views/create.php:108
 msgid "You should write the URL name of your team."
 msgstr "Vous devez écrire le nom URL de votre équipe."
 
-#: ../../inc/modules/teams/views/create.php:107
+#: ../../inc/modules/teams/views/create.php:110
 msgid ""
 "No special characters in URL name (Authorized characters are 0-9, a-z and -)."
 msgstr ""
 "Pas de caractères spéciaux dans le nom URL (Les caractères autorisés sont "
 "0-9, a-z et _-)."
 
-#: ../../inc/modules/teams/views/create.php:110
+#: ../../inc/modules/teams/views/create.php:113
 msgid "This team already exists."
 msgstr "Cette équipe existe déjà."
 
-#: ../../inc/modules/teams/views/create.php:123
+#: ../../inc/modules/teams/views/create.php:126
 msgid "You should choose the URL of the logo for your team."
 msgstr "Vous devez choisir l'URL du logo de votre équipe."
 
-#: ../../inc/modules/teams/views/create.php:186
+#: ../../inc/modules/teams/views/create.php:189
 msgid "You should write the text of your team."
 msgstr "Vous devez écrire le texte de votre équipe."
 
@@ -421,7 +425,7 @@ msgstr ""
 #: ../../inc/modules/teams/views/show.php:235
 #: ../../inc/modules/dashboard/views/accessrights.php:362
 msgid "public"
-msgstr "public"
+msgstr "accessible"
 
 #: ../../inc/modules/teams/views/show.php:237
 msgid "restricted"
@@ -738,7 +742,7 @@ msgstr ""
 #: ../../inc/modules/dashboard/views/downloads.php:44
 #: ../../inc/modules/dashboard/views/screenshots.php:44
 #: ../../inc/modules/dashboard/views/briefcase.php:44
-#: ../../inc/globalFunctions.php:865
+#: ../../inc/globalFunctions.php:864
 msgid "Project not found."
 msgstr "Projet non trouvé."
 
@@ -862,7 +866,7 @@ msgstr "Publié par %(author)s."
 #: ../../inc/modules/project/views/doc.php:557
 #: ../../inc/modules/project/views/timeline.php:196
 #: ../../inc/modules/project/views/download.php:172
-#: ../../inc/modules/project/views/forum.php:556
+#: ../../inc/modules/project/views/forum.php:560
 #: ../../inc/modules/index/views/default.php:265
 #: ../../inc/modules/projects/views/default.php:149
 #: ../../inc/modules/paste/views/default.php:160
@@ -879,7 +883,7 @@ msgstr "RSS"
 #: ../../inc/modules/project/views/doc.php:559
 #: ../../inc/modules/project/views/timeline.php:198
 #: ../../inc/modules/project/views/download.php:174
-#: ../../inc/modules/project/views/forum.php:558
+#: ../../inc/modules/project/views/forum.php:562
 #: ../../inc/modules/index/views/default.php:267
 #: ../../inc/modules/projects/views/default.php:151
 #: ../../inc/modules/paste/views/default.php:162
@@ -892,7 +896,7 @@ msgstr "Atom"
 #: ../../inc/modules/project/views/browse.php:508
 #: ../../inc/modules/project/views/timeline.php:194
 #: ../../inc/modules/project/views/download.php:170
-#: ../../inc/modules/project/views/forum.php:554
+#: ../../inc/modules/project/views/forum.php:558
 #: ../../inc/modules/index/views/default.php:263
 #: ../../inc/modules/projects/views/default.php:147
 #: ../../inc/modules/paste/views/default.php:158
@@ -999,7 +1003,7 @@ msgstr "Ce fichier existe déjà."
 #: ../../inc/modules/project/views/bugs.php:383
 #: ../../inc/modules/project/views/bugs.php:406
 #: ../../inc/modules/project/views/bugs.php:556
-#: ../../inc/modules/project/views/forum.php:309
+#: ../../inc/modules/project/views/forum.php:310
 #: ../../inc/modules/dashboard/views/edit.php:67
 #: ../../inc/modules/dashboard/views/features.php:66
 #: ../../inc/modules/dashboard/views/versions.php:66
@@ -1017,8 +1021,8 @@ msgstr "Pouvoirs accordés insuffisants"
 #: ../../inc/modules/project/views/bugs.php:589
 #: ../../inc/modules/project/views/bugs.php:709
 #: ../../inc/modules/project/views/doc.php:309
-#: ../../inc/modules/project/views/forum.php:339
-#: ../../inc/modules/project/views/forum.php:420
+#: ../../inc/modules/project/views/forum.php:340
+#: ../../inc/modules/project/views/forum.php:423
 #: ../../inc/modules/paste/views/new.php:91
 msgid ""
 "No special characters in nickname (Authorized characters are 0-9, A-Z and a-"
@@ -1030,8 +1034,8 @@ msgstr ""
 #: ../../inc/modules/project/views/bugs.php:603
 #: ../../inc/modules/project/views/bugs.php:723
 #: ../../inc/modules/project/views/doc.php:323
-#: ../../inc/modules/project/views/forum.php:353
-#: ../../inc/modules/project/views/forum.php:434
+#: ../../inc/modules/project/views/forum.php:354
+#: ../../inc/modules/project/views/forum.php:437
 #: ../../inc/modules/paste/views/new.php:116
 msgid ""
 "<strong>Post refused!</strong> You are an anonymous user. If you want to "
@@ -1398,21 +1402,21 @@ msgstr "Forum de %(name)s"
 msgid "Latest forum messages for %(name)s."
 msgstr "Derniers messages du forum pour %(name)s."
 
-#: ../../inc/modules/project/views/forum.php:321
+#: ../../inc/modules/project/views/forum.php:322
 msgid "Please write a title and a text."
 msgstr "Merci d'écrire un titre et un texte."
 
-#: ../../inc/modules/project/views/forum.php:402
+#: ../../inc/modules/project/views/forum.php:405
 msgid "Please write a text."
 msgstr "Merci d'écrire un texte."
 
-#: ../../inc/modules/project/views/forum.php:633
+#: ../../inc/modules/project/views/forum.php:637
 #: ../../inc/modules/index/views/default.php:376
 msgid "Pages:%(list)s."
 msgstr "Pages :%(list)s."
 
-#: ../../inc/modules/project/views/forum.php:714
-#: ../../inc/modules/project/views/forum.php:750
+#: ../../inc/modules/project/views/forum.php:718
+#: ../../inc/modules/project/views/forum.php:754
 msgid "Posted on %(date)s."
 msgstr "Posté le %(date)s."
 
@@ -3327,7 +3331,7 @@ msgstr "Quelque chose s'est mal passé"
 
 #: ../../inc/classes/error.php:274
 msgid "Warning! Something went wrong…"
-msgstr "Attention ! Quelque chose s'est mal passée"
+msgstr "Attention ! Quelque chose s'est mal passé…"
 
 #: ../../inc/classes/error.php:278
 msgid "Go to the index"
@@ -3434,7 +3438,7 @@ msgstr ""
 msgid "Please log in."
 msgstr "Merci de vous identifier."
 
-#: ../../inc/classes/template.php:684 ../../inc/globalFunctions.php:837
+#: ../../inc/classes/template.php:684 ../../inc/globalFunctions.php:836
 msgid "This feature has been disabled by an administrator."
 msgstr "Cette fonctionnalité a été désactivée par un administrateur."
 
@@ -3656,58 +3660,58 @@ msgstr "Il y a %(m)d minutes."
 msgid "A moment ago."
 msgstr "Il y a quelques instants."
 
-#: ../../inc/globalFunctions.php:1294
+#: ../../inc/globalFunctions.php:1293
 msgid "Page %(n)d on %(t)d"
 msgstr "Page %(n)d sur %(t)d"
 
-#: ../../inc/globalFunctions.php:1304 ../../inc/globalFunctions.php:1307
+#: ../../inc/globalFunctions.php:1303 ../../inc/globalFunctions.php:1306
 msgid "First (%(n)d)"
 msgstr "Première (%(n)d)"
 
-#: ../../inc/globalFunctions.php:1331 ../../inc/globalFunctions.php:1333
+#: ../../inc/globalFunctions.php:1330 ../../inc/globalFunctions.php:1332
 msgid "Last (%(n)d)"
 msgstr "Dernière (%(n)d)"
 
-#: ../../inc/globalFunctions.php:1502
+#: ../../inc/globalFunctions.php:1501
 msgid "Anonymous user"
 msgstr "Utilisateur anonyme"
 
-#: ../../inc/globalFunctions.php:1518
+#: ../../inc/globalFunctions.php:1517
 msgid "Deleted user"
 msgstr "Utilisateur supprimé"
 
-#: ../../inc/globalFunctions.php:1524
+#: ../../inc/globalFunctions.php:1523
 msgid "Registered since %(d)s."
 msgstr "Inscrit depuis %(d)s."
 
-#: ../../inc/globalFunctions.php:1572
+#: ../../inc/globalFunctions.php:1571
 #: ../../inc/modules/users/templates/admin-manage.tpl:49
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: ../../inc/globalFunctions.php:1574
+#: ../../inc/globalFunctions.php:1573
 #: ../../inc/modules/users/templates/admin-manage.tpl:50
 msgid "Member"
 msgstr "Membre"
 
-#: ../../inc/globalFunctions.php:1576
+#: ../../inc/globalFunctions.php:1575
 #: ../../inc/modules/users/templates/admin-manage.tpl:51
 msgid "Banned"
 msgstr "Bannis"
 
-#: ../../inc/globalFunctions.php:1587
+#: ../../inc/globalFunctions.php:1586
 msgid "Send a private message"
 msgstr "Envoyer un message privé"
 
-#: ../../inc/globalFunctions.php:1591
+#: ../../inc/globalFunctions.php:1590
 msgid "Send a mail to this user"
 msgstr "Envoyer un mail à cet utilisateur"
 
-#: ../../inc/globalFunctions.php:1597
+#: ../../inc/globalFunctions.php:1596
 msgid "Contact this user by XMPP"
 msgstr "Contacter cet utilisateur par XMPP"
 
-#: ../../inc/globalFunctions.php:1603
+#: ../../inc/globalFunctions.php:1602
 msgid "View the website of the user"
 msgstr "Voir le site web de cet utilisateur"
 
@@ -6191,9 +6195,6 @@ msgstr ""
 #~ msgid "Registered projects: %(projects)s - Registered users: %(users)s"
 #~ msgstr ""
 #~ "Projets enregistrés : %(projects)s - Utilisateurs enregistrés : %(users)s"
-
-#~ msgid "You are not logged in."
-#~ msgstr "Vous n'êtes pas connecté."
 
 #~ msgid "Register"
 #~ msgstr "Enregistrement"

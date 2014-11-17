@@ -1705,7 +1705,7 @@ a:hover {
   color: #363636;
 }
 
-#page form.fancyform div.input input[type="text"], #page form.fancyform div.input input[type="file"] {
+#page form.fancyform div.input input[type="text"], #page form.fancyform div.input input[type="password"], #page form.fancyform div.input input[type="file"] {
   color: #696969;
   padding: 2px;
   width: 200px;
@@ -1722,7 +1722,7 @@ a:hover {
   border-left: 1px #8e8e8e solid;
 }
 
-#page form.fancyform div.input input[type="text"]:focus {
+#page form.fancyform div.input input[type="text"]:focus, #page form.fancyform div.input input[type="password"]:focus {
   color: #363636;
 }
 

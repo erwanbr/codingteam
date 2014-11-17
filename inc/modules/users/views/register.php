@@ -144,8 +144,8 @@ class View {
                     $this->form_error = i18n('Please confirm your password.');
 
                 // Test
-                if (empty($this->form_nickname) OR empty($this->form_mail) OR
-                    empty($this->form_name) OR empty($this->form_surname))
+                if (empty($this->form_nickname) || empty($this->form_mail) ||
+                    empty($this->form_name) || empty($this->form_surname))
                     $this->form_error = i18n('Nickname, mail, name and surname'.
                     ' fields are required to proceed the account creation.');
 
@@ -219,33 +219,36 @@ class View {
                     break;
 
                 default:
-                    $content_dir = CT_BASEDIR.'/public/upload/avatars/';
-                    $tmp_file = $_FILES['userfile']['tmp_name'];
+                    if (!$this->form_error)
+                    {
+                        $content_dir = CT_BASEDIR.'/public/upload/avatars/';
+                        $tmp_file = $_FILES['userfile']['tmp_name'];
 
-                    if(!is_uploaded_file($tmp_file))
-                        $this->form_error = i18n('File not found.');
+                        if(!is_uploaded_file($tmp_file))
+                            $this->form_error = i18n('File not found.');
 
-                    if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['userfile']['name']))
-                        exit('Error: Unidentified error occurred.');
+                        if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['userfile']['name']))
+                            exit('Error: Unidentified error occurred.');
     
-                    $type_file = $_FILES['userfile']['type'];
+                        $type_file = $_FILES['userfile']['type'];
 
-                    if(!strstr($type_file, 'jpg') &&
-                       !strstr($type_file, 'jpeg') &&
-                       !strstr($type_file, 'bmp') &&
-                       !strstr($type_file, 'gif') &&
-                       !strstr($type_file, 'png'))
-                        $this->form_error = i18n('Filetype not acceptable.');
+                        if(!strstr($type_file, 'jpg') &&
+                           !strstr($type_file, 'jpeg') &&
+                           !strstr($type_file, 'bmp') &&
+                           !strstr($type_file, 'gif') &&
+                           !strstr($type_file, 'png'))
+                            $this->form_error = i18n('Filetype not acceptable.');
 
-                    $filename = $this->form_nickname;
+                        $filename = $this->form_nickname;
 
-                    if (file_exists($content_dir.$filename))
-                        unlink($content_dir.$filename);
+                        if (file_exists($content_dir.$filename))
+                            unlink($content_dir.$filename);
 
-                    if(!move_uploaded_file($tmp_file, $content_dir.$filename))
-                        $this->form_error = i18n('Error when trying to upload file.');
+                        if(!move_uploaded_file($tmp_file, $content_dir.$filename))
+                            $this->form_error = i18n('Error when trying to upload file.');
                             
-                    $this->form_avatar = $filename;
+                        $this->form_avatar = $filename;
+                    }
                     break;
             }
 

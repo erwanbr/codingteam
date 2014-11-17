@@ -825,9 +825,8 @@ function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e,
         $e->displayError(i18n('This project have to be validated.'), 0);
 
     // Features
-    $views = array('screenshots', 'statistics', 'timeline', 'download',
-                   'browse', 'bugs', 'roadmap', 'i18n', 'doc', 'news', 'forum',
-                   'jabber');
+    $views = array('statistics', 'timeline', 'download', 'browse', 'bugs',
+                   'roadmap', 'i18n', 'doc', 'news', 'forum');
 
     if (!empty($features) && in_array($view, $views))
     {

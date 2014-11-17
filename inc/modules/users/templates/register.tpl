@@ -53,12 +53,12 @@
 
         <div class="inputbox">
           <label for="formuserpassword1" style="width: 200px;"><?=i18n('Password:');?></label>
-          <div class="input"><input type="text" id="formuserpassword1" name="password1" maxlength="40" /></div>
+          <div class="input"><input type="password" id="formuserpassword1" name="password1" maxlength="40" /></div>
         </div>
 
         <div class="inputbox">
           <label for="formuserpassword2" style="width: 200px;"><?=i18n('Retype your password:');?></label>
-          <div class="input"><input type="text" id="formuserpassword2" name="password2" maxlength="40" /></div>
+          <div class="input"><input type="password" id="formuserpassword2" name="password2" maxlength="40" /></div>
         </div>
 
       </div>

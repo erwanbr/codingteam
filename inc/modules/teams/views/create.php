@@ -53,6 +53,9 @@ class View {
 
             $this->team_projects = explode(',', $this->team->getRelatedprojects());
 
+            if ($_SESSION['id'] != $this->team->getLeaderid())
+                $this->error->displayError(i18n('You are not allowed to do this.'), 0);
+
             $this->action = 'edit';
         }
         else
@@ -223,6 +226,8 @@ class View {
 
                     $db_ = $this->team_dbname;
                 }
+
+                deleteCacheVersion('/teams/show', TRUE);
 
                 Header('Location: '.CT_BASEURL.'teams/show/'.$db_);
             }
