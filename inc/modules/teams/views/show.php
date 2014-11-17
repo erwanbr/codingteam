@@ -214,7 +214,7 @@ class View {
         elseif (file_exists(CT_BASEDIR.'/'.$file))
             $construct['logourl'] = $file;
         else
-            $construct['logourl'] = $this->logo;
+            $construct['logourl'] = htmlspecialchars($this->logo);
 
         $textview = getClass('textview');
         $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);

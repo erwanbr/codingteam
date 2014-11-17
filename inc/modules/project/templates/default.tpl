@@ -185,6 +185,20 @@
         <? endif; ?>
       </ul>
 
+      <? if (count($teams) > 0): ?>
+        <p class="spacer">&nbsp;</p>
+
+        <h2><?=i18n('Related teams');?></h2>
+        <table style="padding-left: 10px;width: 100%;">
+
+        <? foreach ($teams as $team): ?>
+          <tr>
+            <td><div class="simple-avatar"><img src="<?=$team['logo'];?>" alt="<?=$team['dbname'];?>" /><a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a></div></td>
+          </tr>
+        <? endforeach; ?>
+        </table>
+      <? endif; ?>
+
       <p class="spacer">&nbsp;</p>
 
       <h2><?=i18n('Project administrators');?></h2>

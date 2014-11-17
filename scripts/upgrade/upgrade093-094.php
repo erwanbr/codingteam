@@ -48,7 +48,8 @@ $ct_db = new Database($db_type, $db_hostname, $db_database, $db_username,
 
 // New SQL configuration keys
 $config = array(
-    array('global', 'homepage-style', 'community', 'The homepage style, either "community" or "enterprise".')
+    array('global', 'homepage-style', 'community', 'The homepage style, either "community" or "enterprise".'),
+    array('global', 'title', 'CodingTeam', 'The title of your forge.')
 );
 
 foreach ($config as $key)

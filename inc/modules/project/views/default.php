@@ -331,6 +331,42 @@ class View {
         }
         usort($construct['admins'], 'adminssort');
 
+        // Related teams
+        $_adm = array($this->userid);
+        foreach ($admins as $admin)
+            array_push($_adm, $admin['userid']);
+
+        $construct['teams'] = array();
+
+        foreach ($_adm as $ad)
+        {
+            $teams_cl = getClass('teams.teams', $this->ct_db);
+            $teams = $teams_cl->getInvolvedTeam($ad);
+
+            foreach ($teams as $te)
+            {
+                $prj = explode(',', $te['related_projects']);
+                $prjs = array();
+
+                // Logo
+                $file = 'public/upload/teams/'.$te['dbname'].'/'.$te['logo'];
+                if ($te['logo'] == '!none!')
+                    $logourl = 'public/images/icons/teams_128.png';
+                elseif (file_exists(CT_BASEDIR.'/'.$file))
+                    $logourl = $file;
+                else
+                    $logourl = $te['logo'];
+
+                foreach ($prj as $k => $value)
+                    if ($value == $this->id && $te['rule'] != 'private')
+                        array_push($construct['teams'], array(
+                            'name' => htmlspecialchars($te['name']),
+                            'dbname' => htmlspecialchars($te['dbname']),
+                            'logo' => htmlspecialchars($logourl)
+                        ));
+            }
+        }
+
         $catarray = explode('-', $this->category);
         $construct['_categories'] = '';
         for ($j=0; $j<count($catarray); $j++)
