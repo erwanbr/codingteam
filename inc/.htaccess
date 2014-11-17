@@ -1,5 +1,5 @@
 <Files ~ "\.(css|png|otf|ttf)$">
-Allow from all
+  Require all granted
 </Files>
 
-Deny from all
+Require all denied

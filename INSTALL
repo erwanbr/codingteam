@@ -248,7 +248,7 @@ minimal configuration for CodingTeam:
 
   ('users', 'allow-registration', 'true', 'true or false if you don\'t want to disable users registration.');
 
-By default, omnipresence-jid and omnipresence-url are already sets because
+By default, omnipresence-jid and omnipresence-url are already set because
 it's the only Omnipresence server we know. Omnipresence allows CodingTeam to
 retrieve the avatar of a member via his Jabber account and some funny things
 like that. You could install your own Omnipresence and use it instead of the

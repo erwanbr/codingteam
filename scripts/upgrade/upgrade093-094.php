@@ -24,7 +24,7 @@
 
 // But where are we?
 $base = dirname(__FILE__);
-$whereis = '/scripts/miscellaneous';
+$whereis = '/scripts/upgrade';
 $length = -mb_strlen($whereis);
 $basedir = mb_substr($base, 0, $length);
 define('CT_BASEDIR', $basedir);
@@ -48,7 +48,6 @@ $ct_db = new Database($db_type, $db_hostname, $db_database, $db_username,
 
 // New SQL configuration keys
 $config = array(
-    array('global', 'homepage-style', 'community', 'The homepage style, either "community" or "enterprise".'),
     array('global', 'title', 'CodingTeam', 'The title of your forge.')
 );
 

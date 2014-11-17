@@ -7,4 +7,5 @@
   'gnugpl' => 'GNU General Public License',
   'gnulgpl' => 'GNU Lesser General Public License',
   'mit' => 'X11/MIT License',
+  'wtfpl' => 'WTF Public License',
 ); ?>

@@ -168,8 +168,8 @@
   <? else: ?>
   <tr>
     <td style="padding-left: 5px;width: 20%;vertical-align: top;" class="background_title text_title"><?=i18n('Attachements:');?></td>
-    <td style="padding-left: 5px;width: 30%;font-size: 0.80em;vertical-align: top;" class="border_top_light" colspan="3">
-      <table style="width: 100%;">
+    <td style="padding: 0;padding-left: 5px;width: 30%;font-size: 0.80em;vertical-align: top;" class="border_top_light" colspan="3">
+      <table style="width: 100%;margin: 0;">
         <tr>
           <td style="width: 60%;vertical-align: top;padding-right: 10px;">
             <table class="bugs-attachements">

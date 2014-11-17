@@ -186,4 +186,5 @@
   'zh' => i18n('Chinese'),
   'zu' => i18n('Zulu'),
   'pt_BR' => i18n('Brazilian Portuguese'),
+  'sa_NO' => i18n('Norwegian (Sami)'),
 ); ?>
