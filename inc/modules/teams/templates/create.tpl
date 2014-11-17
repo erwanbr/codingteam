@@ -75,7 +75,7 @@
 
       <div class="inputbox">
         <label for="formteamxmpp"><?=i18n('XMPP chatroom:');?></label>
-        <div class="input"><input type="text" id="formteamxmpp" name="xmpp" maxlength="30" value="<?=$form_xmppchatroom;?>" /></div>
+        <div class="input"><input type="text" id="formteamxmpp" name="xmpp" value="<?=$form_xmppchatroom;?>" /></div>
       </div>
 
     </div>
