@@ -191,7 +191,9 @@ class head_member {
 
             <script type="text/javascript">
 
-window.setInterval(function interval_user()
+initial_title = document.title;
+
+function update_informations()
 {
   xmlhttp = new XMLHttpRequest();
   xmlhttp.open(\'GET\', \'api/users/messages\', false);
@@ -200,6 +202,15 @@ window.setInterval(function interval_user()
 
   messages  = Number(xmlDoc.getElementsByTagName(\'unreadmessages\')[0].innerHTML);
   dashboard = Number(xmlDoc.getElementsByTagName(\'unreaddashboard\')[0].innerHTML);
+
+  return [messages, dashboard];
+}
+
+window.setInterval(function interval_user()
+{
+  data = update_informations();
+  messages = data[0];
+  dashboard = data[1];
 
   sp1 = document.getElementById(\'up_mess_elem\');
   sp2 = document.getElementById(\'up_dash_elem\');
@@ -210,12 +221,26 @@ window.setInterval(function interval_user()
     sp1.innerHTML = \'\';
 
   if (dashboard > 0)
+  {
+    document.title = \'[\' + dashboard + \'] \' + initial_title;
     sp2.innerHTML = \'<span>\' + dashboard + \'</span>\';
+  }
   else
+  {
+    document.title = initial_title;
     sp2.innerHTML = \'\';
+  }
 
 }, 60000);
 
+data = update_informations();
+messages = data[0];
+dashboard = data[1];
+
+  if (dashboard > 0)
+    document.title = \'[\' + dashboard + \'] \' + initial_title;
+  else
+    document.title = initial_title;
             </script>';
 
         }

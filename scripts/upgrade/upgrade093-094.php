@@ -66,7 +66,7 @@ $rules = array(
   'ALTER TABLE `projects_commits` CHANGE `new_rev` `new_rev` text collate utf8_bin NOT NULL',
 
   'ALTER TABLE `users` ADD `unread_messages` int(11) NOT NULL AFTER `lang`',
-  'ALTER TABLE `users` ADD `dashboard_lastelement` tinytext collate utf8_bin NOT NULL AFTER',
+  'ALTER TABLE `users` ADD `dashboard_lastelement` tinytext collate utf8_bin NOT NULL AFTER `notifs`',
 
   'CREATE TABLE IF NOT EXISTS `teams` (
   `id` int(11) NOT NULL,
