@@ -178,7 +178,7 @@ class View {
 
                             if ($logo == '!none!')
                                 $prj['logourl'] = 'public/images/icons'.
-                                '/mimetypes/application-x-executable_big.png';
+                                '/project-logo_128.png';
                             elseif (file_exists(CT_BASEDIR.'/'.$file))
                                 $prj['logourl'] = 'project/'.$prj['dbname'].
                                                   '/upload/'.$logo;
