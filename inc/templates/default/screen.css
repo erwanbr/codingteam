@@ -1010,7 +1010,7 @@ a:hover {
   background-color: #fefdf9;
 }
 
-#page tbody.sourcecode_area pre {
+#page tbody.sourcecode_area pre, #page tbody.sourcecode_area pre span.diffnew {
    font-family: Inconso, "Inconsolata", monospace;
 }
 

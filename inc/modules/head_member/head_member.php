@@ -222,7 +222,7 @@ window.setInterval(function interval_user()
 
   if (dashboard > 0)
   {
-    document.title = \'[\' + dashboard + \'] \' + initial_title;
+    document.title = \'(\' + dashboard + \') \' + initial_title;
     sp2.innerHTML = \'<span>\' + dashboard + \'</span>\';
   }
   else
@@ -238,7 +238,7 @@ messages = data[0];
 dashboard = data[1];
 
   if (dashboard > 0)
-    document.title = \'[\' + dashboard + \'] \' + initial_title;
+    document.title = \'(\' + dashboard + \') \' + initial_title;
   else
     document.title = initial_title;
             </script>';
