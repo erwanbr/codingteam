@@ -63,13 +63,14 @@ class Textview {
 
         // Require functions.js
         // If Javascript is disabled, this functions are not shown to the user
-        $view = "<script type='text/javascript'>
+        $view = "<span class=\"text_minus\"><script type='text/javascript'>
                     document.write('".i18n('Insert specified code:')."&nbsp;<select style=\"width: 150px;margin-right: 50px;\" onchange=\"insert_in_textarea(this.options[this.selectedIndex].value, \'</code>\');\"> \\";
         foreach ($language as $key_ => $value_)
             $view .= "<option value=\"&lt;code=".$key_."&gt;\">".$value_."</option>";
         $view .= "</select>');
                   </script>
                   <label style=\"display: inline-block;\"><input type=\"checkbox\" name=\"allow_nl2br\" value=\"TRUE\" ".( ($check) ? 'checked="checked"' : '' )." />&nbsp;".i18n('Allow automatic line breaks')."</label>
+                  </span>
                   <textarea name=\"".$this->id."\" cols=\"100\" ".(($tiny) ? 'rows="5"' : 'rows="20"')." style=\"width: 98%;\">".$this->value."</textarea>
                   <br />
                   <span class=\"text_minus\">".i18n('Authorized (X)HTML tags: %(markups)s.', array('markups' => '<em>a, img, abbr, blockquote, code, ul, ol, li, h3, h4, p, br, hr, strong, em, pre, sub, sup, table, caption, thead, tr, th, tfoot, tbody, td</em>'))."</span>";
