@@ -440,7 +440,7 @@ class View {
                     $tbl = explode('.', $this->path);
                     $ext = $tbl[count($tbl) - 1];
 
-                    require(CT_BASEDIR.'/inc/libs/geshi.php');
+                    require(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
                     $geshi = new GeSHi();
                     $lang = $geshi->get_language_name_from_extension($ext);
                     $link = array(getURLByTags($this->page).(($this->rev) ? '/?rev='.$this->rev : ''), '');

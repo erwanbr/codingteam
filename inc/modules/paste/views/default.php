@@ -79,8 +79,8 @@ class View {
                 require(CT_BASEDIR.'/inc/data/language.php');
                 if(array_key_exists($list[$i]['language'], $language))
                 {
-                    require_once(CT_BASEDIR.'/inc/libs/geshi.php');
-                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/'.
+                    require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
+                    if (file_exists(CT_BASEDIR.'/inc/libs/geshi/geshi/'.
                         $list[$i]['language'].'.php'))
                     {
                         $geshi = new GeSHi($list[$i]['source'],
