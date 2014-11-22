@@ -61,7 +61,7 @@ Included in CodingTeam:
  Description: Diff implemented in pure php, written from scratch, modified by
               pastebin, and by us for decent code rendering.
 
- * GeSHi 1.0.8.3
+ * GeSHi 1.0.8.11
  Website: http://qbnz.com/highlighter
  License: GNU General Public License, version 2 or higher
  Description: GeSHi is a generic syntax highlighter.
