@@ -800,13 +800,11 @@ class View {
 
             $nick = $this->project_bugs->getUnregistered_nick();
             if (empty($nick))
-            {
-                $user = getUser($this->project_bugs->getRegistered_id(), $this->ct_db);
-                $construct['author_nick'] = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
-
-            }
+                $construct['author_nick'] = show_user_infos($this->project_bugs->getRegistered_id(),
+                                                            $this->ct_db, $this->lang, 'simple');
             else
-                $construct['author_nick'] = htmlspecialchars($nick);
+                $construct['author_nick'] = show_user_infos(htmlspecialchars($nick),
+                                                            $this->ct_db, $this->lang, 'simple');
 
             if ($this->project_bugs->getAssignedid() != 0)
             {
@@ -1215,9 +1213,9 @@ class View {
                if (empty($filterparam[$key]) && !in_array($key, array('version', 'milestone')))
                   unset($filterparam[$key]);
 
-            $authorize = array('id:asc', 'id:desc',
+            $authorize = array('id:asc',
                                'name:asc', 'name:desc',
-                               'priority:desc',
+                               'priority:asc', 'priority:desc',
                                'type:asc', 'type:desc',
                                'status:asc', 'status:desc',
                                'version:asc', 'version:desc');
@@ -1229,8 +1227,8 @@ class View {
             }
             else
             {
-                $orderby = 'priority';
-                $ordersql = 'ORDER BY `priority` ASC ';
+                $orderby = 'id';
+                $ordersql = 'ORDER BY `id` DESC ';
             }
 
             $max = ($conf['nbbugs'] > 0) ? $conf['nbbugs'] : 30;

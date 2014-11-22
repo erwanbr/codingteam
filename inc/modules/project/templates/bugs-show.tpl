@@ -16,21 +16,16 @@
 <? endif; ?>
   <thead>
     <tr>
-      <th colspan="4" style="padding: 5px;font-size: 1.1em;"><?=i18n('Bug report #%(bugid)d', array('bugid' => $_bugid));?></th>
+      <th colspan="4" style="padding: 5px;font-size: 1.1em;"><a href="project/<?=$_dbname;?>/bugs/show/<?=$_bugid;?>">#<?=$_bugid;?></a> – <?=$name;?></th>
     </tr>
   </thead>
   <tbody>
   <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Title:');?></td>
-    <td style="padding-left: 5px;width: 80%;" colspan="3">
-      <a href="project/<?=$_dbname;?>/bugs/show/<?=$_bugid;?>"><?=$name;?></a></td>
-  </tr>
-  <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Date added:');?></td>
-    <td style="padding-left: 5px;width: 30%;"><?=i18nDate($datetime, $this->lang);?></td>
+    <td style="padding-left: 5px;width: 17%;" class="background_title text_title"><?=i18n('Date added:');?></td>
+    <td style="padding-left: 5px;width: 33%;" class="background_title"><?=i18nDate($datetime, $this->lang);?></td>
 
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Type:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;width: 17%;" class="background_title text_title"><?=i18n('Type:');?></td>
+    <td style="padding-left: 5px;width: 33%;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="type" style="width: 205px;margin: 0px;">
           <? foreach ($_type as $key => $value): ?>
@@ -47,8 +42,8 @@
     </td>
   </tr>
   <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Status:');?></td>
-    <td style="padding-left: 5px;width: 30%;font-weight: bold;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Status:');?></td>
+    <td style="padding-left: 5px;font-weight: bold;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="status" style="width: 205px;margin: 0px;">
           <? foreach ($_status as $key => $value): ?>
@@ -64,8 +59,8 @@
       <? endif; ?>
     </td>
 
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Priority:');?></td>
-    <td style="padding-left: 5px;width: 30%;font-weight: bold;color: #<?=$colors[$bugpriority];?>;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Priority:');?></td>
+    <td style="padding-left: 5px;font-weight: bold;color: #<?=$colors[$bugpriority];?>;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="priority" style="width: 205px;margin: 0px;">
           <? foreach ($_priority as $key => $value): ?>
@@ -76,14 +71,15 @@
             <? endif; ?>
           <? endforeach; ?>
         </select>
+        &#x25CF;
       <? else: ?>
         <?=$_priority[$bugpriority];?>
       <? endif; ?>
     </td>
   </tr>
   <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Affected version:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Affected version:');?></td>
+    <td style="padding-left: 5px;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="version" style="width: 205px;margin: 0px;">
           <? foreach ($versions as $key): ?>
@@ -98,8 +94,8 @@
         <?=(!empty($version) ? '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&amp;withversion=1&amp;version='.$version.'">'.$version.'</a>' : '<em>n/a</em>');?>
       <? endif; ?>
     </td>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Milestone:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Milestone:');?></td>
+    <td style="padding-left: 5px;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="milestone" style="width: 205px;margin: 0px;">
           <? foreach ($milestones as $key): ?>
@@ -116,11 +112,11 @@
     </td>
   </tr>
   <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Reported by:');?></td>
-    <td style="padding-left: 5px;width: 30%;"><?=$author_nick;?></td>
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Reported by:');?></td>
+    <td style="padding-left: 5px;" class="background_title"><?=$author_nick;?></td>
 
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Assigned to:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Assigned to:');?></td>
+    <td style="padding-left: 5px;" class="background_title">
       <? if ($is_projectadmin): ?>
         <select name="assignto" style="width: 205px;margin: 0px;">
           <? foreach ($_admins as $admin): ?>
@@ -138,13 +134,13 @@
   </tr>
 <? if ($is_projectadmin): ?>
   <tr>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Save changes:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Save changes:');?></td>
+    <td style="padding-left: 5px;" class="background_title">
       <input class="submit" type="submit" value="<?=i18n('Edit this report');?>" style="margin: 0px;" />
     </td>
     </form>
-    <td style="padding-left: 5px;width: 20%;" class="background_title text_title"><?=i18n('Delete report:');?></td>
-    <td style="padding-left: 5px;width: 30%;">
+    <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Delete report:');?></td>
+    <td style="padding-left: 5px;" class="background_title">
       <form action="<?=getURLbyTags($this->page);?>" method="post">
         <p style="padding:0;margin:0;">
           <input type="hidden" name="delete" value="" />
@@ -167,22 +163,22 @@
   <? if (count($attachements) == 0 && $bugstatus == 'rejected'): ?>
   <? else: ?>
   <tr>
-    <td style="padding-left: 5px;width: 20%;vertical-align: top;" class="background_title text_title"><?=i18n('Attachements:');?></td>
-    <td style="padding: 0;padding-left: 5px;width: 30%;font-size: 0.80em;vertical-align: top;" class="border_top_light" colspan="3">
+    <td style="padding-left: 5px;width: 17%;vertical-align: top;" class="background_title text_title"><?=i18n('Attachements:');?></td>
+    <td style="padding: 0;padding-left: 5px;width: 33%;vertical-align: top;" class="border_top_light" colspan="3">
       <table style="width: 100%;margin: 0;">
         <tr>
-          <td style="width: 60%;vertical-align: top;padding-right: 10px;">
-            <table class="bugs-attachements">
+          <td style="width: 60%;vertical-align: top;padding-right: 10px;padding-top: 0px;">
+            <table class="bugs-attachements" style="width: 100%;margin: 0;">
               <? foreach ($attachements as $attach): ?>
                 <tr>
-                  <td class="logo <?=$attach['cl'];?>"><img src="<?=$attach['icon'];?>" alt="attachement" /></td>
+                  <td class="logo <?=$attach['cl'];?>" style="width: 16px;"><img src="<?=$attach['icon'];?>" alt="attachement" /></td>
                   <td class="<?=$attach['cl'];?>">
                     <?=i18n('%(attach)s by %(nick)s', array('attach' => $attach['attach'], 'nick' => $attach['nick']));?><br />
-                    <?=i18n('Added on %(date)s', array('date' => '<em>'.$attach['date'].'</em>'));?>
+                    <span class="text_minus"><?=i18n('Added on %(date)s', array('date' => '<em>'.$attach['date'].'</em>'));?></span>
                   </td>
 
                   <? if ($is_projectadmin): ?>
-                    <td class="delete <?=$attach['cl'];?>">
+                    <td class="delete <?=$attach['cl'];?>" style="width: 20px;">
                       <form action="<?=getURLbyTags($this->page);?>" method="post">
                         <p style="padding:0;margin:0;">
                           <input type="hidden" name="delete-attachement-<?=$attach['type'];?>" value="<?=$attach['id'];?>" />
@@ -196,10 +192,10 @@
               <? endforeach; ?>
             </table>
           </td>
-          <td style="width: 40%;vertical-align: top;padding-left: 10px;" class="border_left">
+          <td style="width: 50%;vertical-align: top;padding-left: 10px;font-size: 0.90em;" class="border_left">
             <? if ($is_logged && $bugstatus != 'rejected'): ?>
               <form action="<?=getURLbyTags($this->page);?>" enctype="multipart/form-data" method="post">
-                <p style="margin-top: 4px;padding-top: 0px;">
+                <p style="margin: 0;">
                   <strong><?=i18n('Add a file:');?></strong><br />
                   <input type="file" name="upload" style="margin-right: 10px;" />
                   <input type="submit" class="submit" value="<?=i18n('Ok');?>" />
@@ -207,7 +203,7 @@
               </form>
 
               <form action="<?=getURLbyTags($this->page);?>" method="post">
-                <p style="margin-top: 5px;padding-bottom: 10px;">
+                <p style="margin-top: 10px;">
                   <strong><?=i18n('Add a paste:');?></strong><br />
                   <?=i18n('Enter the paste id: ');?><input type="text" name="pasteid" style="margin-right: 10px;width: 40px;" />
                   <input type="submit" class="submit" value="<?=i18n('Ok');?>" />

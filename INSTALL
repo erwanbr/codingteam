@@ -272,24 +272,31 @@ That's all you need to do to translate your forge.
  *****************************
 
 In order to make mailing lists work, you just have to configure your SMTP
-server to forward mails to our script. With Postfix, you first have to add a
-new line in /etc/aliases:
+server to forward mails to our script. Here's some rules to make this work with
+the Postfix server.
 
-  ctml: "|/path/to/codingteam/scripts/miscellaneous/mailing-list.php"
-
-Then, add this one in Postfix's main.cf:
+Then, make sure your Postfix's main.cf contains:
 
   virtual_alias_maps = regexp:/etc/postfix/virtual-regexp
+  transport_maps = hash:/etc/postfix/transport
 
-And you have to create this little file:
+The virtual-regexp file should contains:
 
   /^([-a-z0-9_]+)@lists\.example\.org$/ ctml
+
+The transport one should contains:
+
+  lists.codingteam.net ctml:
+
+You now have to add this line to your master.cf:
+
+ctml    unix    -       n       n       -       1       pipe
+  flags=FRq user=www-data argv=/path/to/codingteam/scripts/miscellaneous/mailing-list.php
 
 Finally you have to launch these commands:
 
   postmap hash:/etc/postfix/virtual-regexp
-  postalias /etc/aliases
-  newaliases
+  postmap hash:/etc/postfix/transport
   postfix reload
 
  *****************************

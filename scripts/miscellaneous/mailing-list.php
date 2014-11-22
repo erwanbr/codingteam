@@ -109,13 +109,20 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         if (!$loaded || !$teams_cl->getActivatemailinglist())
             exit('Error');
 
-        // Set list headers
+        // Retrieve list data
         $list_name = $teams_cl->getName();
         $list_dbna = $teams_cl->getDbname();
 
-        $email_headers['Return-Path'] = $list_dbna.'@'.$ml_domain;
-        $email_headers['Reply-To'] = $list_dbna.'@'.$ml_domain;
-        $email_headers['List-Id'] = $list_name.' <'.$list_dbna.'.'.$ml_domain.'>';
+        // Fear of the infinite loop!
+        $list_id = $list_name.' <'.$list_dbna.'.'.$ml_domain.'>';
+        if (array_key_exists('List-Id') && $email_headers['List-Id'] == $list_id)
+            exit('Error.');
+
+        // Set list headers
+        $returnpath = $list_dbna.'@'.$ml_domain;
+        $email_headers['Return-Path'] = $returnpath;
+        $email_headers['Reply-To'] = $returnpath;
+        $email_headers['List-Id'] = $list_id;
 
         if (array_key_exists('X-Mailer', $email_headers))
             unset($email_headers['X-Mailer']);
@@ -142,6 +149,15 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         // activated mailing-list support.
         if (!$user_has_ml_activated)
             exit('Error.');
+
+        // Change subject
+        $initial_subject = $email_headers['Subject'];
+        $prepend_subject = '['.$list_name.'] ';
+        $prepend_answer = 'Re: '.$prepend_subject;
+        if (mb_substr($initial_subject, 0, mb_strlen($prepend_subject)) != $prepend_subject)
+            $email_headers['Subject'] = $prepend_subject.$initial_subject;
+        elseif (mb_substr($initial_subject, 0, mb_strlen($prepend_answer)) != $prepend_answer)
+            $email_headers['Subject'] = $prepend_answer.$initial_subject;
 
         foreach ($teams_ml as $recipient)
         {
