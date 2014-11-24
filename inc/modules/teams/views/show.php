@@ -74,6 +74,16 @@ class View {
         else
             $this->user_is_leader = FALSE;
 
+        // Mailing Lists
+        $this->ml = getClass('teams.mailinglists', $this->ct_db);
+        if (!$this->team->getActivatemailinglist())
+            $this->ml_activated = FALSE;
+        else
+        {
+            $this->ml_activated = TRUE;
+            $this->ml->load($this->dbname);
+        }
+
         // Meta tags
         $this->metatags = array('title' => $this->name);
     }
@@ -100,6 +110,9 @@ class View {
                     {
                         $this->team->addMember($this->id, $_SESSION['id']);
                         $reload = TRUE;
+
+                        if ($this->ml_activated)
+                            $this->ml->addMember($_SESSION['id']);
                     }
                 }
                 else
@@ -116,6 +129,9 @@ class View {
 
                     $this->team->deleteMember($this->id, $_SESSION['id']);
                     $reload = TRUE;
+
+                    if ($this->ml_activated)
+                        $this->ml->removeMember($_SESSION['id']);
                 }
             }
 
@@ -126,10 +142,19 @@ class View {
                 {
                     $this->team->changeMember($this->id, $_SESSION['id']);
                     $reload = TRUE;
+
+                    if ($this->ml_activated)
+                    {
+                        $bool = $this->team->getMailingListSettingMember($_SESSION['id']);
+                        if ($bool)
+                            $this->ml->addMember($_SESSION['id']);
+                        else
+                            $this->ml->removeMember($_SESSION['id']);
+                    }
                 }
             }
 
-            // Accessible actions for team leaders
+            // Actions for team leaders
             if ($this->user_is_leader)
             {
                 if (isset($_POST['account']))
@@ -147,6 +172,9 @@ class View {
                             {
                                 $this->team->deleteMember($this->id, $id);
                                 $reload = TRUE;
+
+                                if ($this->ml_activated)
+                                    $this->ml->removeMember($id);
                             }
                         }
                     }
@@ -166,6 +194,9 @@ class View {
                             {
                                 $this->team->addMember($this->id, $userid);
                                 $reload = TRUE;
+
+                                if ($this->ml_activated)
+                                    $this->ml->addMember($userid);
                             }
                         }
                     }

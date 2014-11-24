@@ -92,11 +92,6 @@ class View {
             else
                 $this->form_allow_nl2br = FALSE;
 
-            if (isset($_POST['mailinglist']))
-                $this->form_activatemailinglist = TRUE;
-            else
-                $this->form_activatemailinglist = FALSE;
-
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))
                 $this->form_error = i18n('You should write the name of your team.');
@@ -170,13 +165,18 @@ class View {
                 exit('Error.');
             }
 
-            $prj = '';
-            $this->form_projects = $this->ct_db->cleanentry($_POST['projects'], TRUE);
-            foreach ($this->form_projects as $value)
-                if (is_numeric($value))
-                    $prj .= $value.',';
+            if (isset($_POST['projects']))
+            {
+                $prj = '';
+                $this->form_projects = $this->ct_db->cleanentry($_POST['projects'], TRUE);
+                foreach ($this->form_projects as $value)
+                    if (is_numeric($value))
+                        $prj .= $value.',';
 
-            $projects_list = mb_substr($prj, 0, -1);
+                $projects_list = mb_substr($prj, 0, -1);
+            }
+            else
+                $this->form_error = i18n('You have to select at least one project.');
 
             $this->form_xmppchatroom = $this->ct_db->cleanentry($_POST['xmpp'], TRUE);
 
@@ -190,6 +190,46 @@ class View {
 
             if ($this->action == 'add' && $this->form_logo_ == 'savesettings')
                 exit('Error.');
+
+            // Mailing lists
+            $ml = getClass('teams.mailinglists', $this->ct_db);
+            if (isset($this->form_dbname))
+                $ml->load($this->form_dbname);
+            else
+                $ml->load($this->team_dbname);
+
+            if (isset($_POST['mailinglist']))
+            {
+                if (!$this->form_error)
+                {
+                    $this->form_activatemailinglist = TRUE;
+
+                    if ($this->action == 'edit')
+                        $u = getUser($this->team->getLeaderid(), $this->ct_db);
+                    else
+                        $u = getUser($_SESSION['id'], $this->ct_db);
+
+                    $ml_em = htmlspecialchars($u->getEmail());
+                    $ml->createList($ml_em);
+
+                    if ($this->action == 'edit')
+                    {
+                        // Add members to the list
+                        $members = $this->team->getMembers();
+                        foreach ($members as $member)
+                        {
+                            $u = getUser($member, $this->ct_db);
+                            $ml_em = htmlspecialchars($u->getEmail());
+                            $ml->addMember($ml_em);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                $this->form_activatemailinglist = FALSE;
+                $ml->deleteList();
+            }
 
             if (!$this->form_error)
             {
