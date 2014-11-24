@@ -103,8 +103,8 @@ class Teams {
         $this->loaded = FALSE;
         
         unset($this->id, $this->name, $this->dbname, $this->logo, $this->text,
-              $this->allow_nl2br, $this->date, $this->initiator_id,
-              $this->leader_id);
+              $this->allow_nl2br, $this->date, $this->leader_id,
+              $this->related_projects, $this->mailinglist, $this->xmppchatroom);
     }
 
     function load($team_id, $loadby='id')
@@ -316,8 +316,8 @@ class Teams {
     function addMember($teamid, $userid)
     {
         return $this->ct_db->insert('teams_members',
-                                    array('team_id'              => $teamid,
-                                          'user_id'              => $userid));
+                                    array('team_id' => $teamid,
+                                          'user_id' => $userid));
     }
 
     function deleteMember($teamid, $userid)

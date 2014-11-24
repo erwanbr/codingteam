@@ -1,11 +1,28 @@
-CodingTeam 0.9.4 (XXX 2014)
+CodingTeam 0.9.5 (XXX 2015)
 
            * All
-           * greats
-           * news
+           * great
+           * new
            * features
            * goes
            * here
+
+
+CodingTeam 0.9.4 (24 November 2014)
+
+           * Git support (basic functionalities only for the code browser)
+           * Teams support
+           * Lot of new statistics (on project activity and source code)
+           * Better roadmap (with statistics on distribution and progression of reports)
+           * Totally new look'n'feel
+           * little improvements:
+             * a huge amount of bugs fixed
+             * better Mercurial support
+             * automatically warns user of new elements in the dashboard
+             * preselected filters in the bug tracker
+             * compliance with the latest PHP5 evolutions
+             * removed all XMPP features related to chatrooms or presence
+             * now serve HTML5 page
 
 
 CodingTeam 0.9.3 (16 June 2010)
