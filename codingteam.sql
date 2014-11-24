@@ -398,8 +398,7 @@ CREATE TABLE IF NOT EXISTS `teams` (
 
 CREATE TABLE IF NOT EXISTS `teams_members` (
   `team_id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `activate_mailinglist` tinyint(1) NOT NULL
+  `user_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
@@ -443,9 +442,6 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 ALTER TABLE `config`
  ADD UNIQUE KEY `key` (`group`,`field`,`value`(255),`text`(255));
-
-ALTER TABLE `jabber_fortunes`
- ADD PRIMARY KEY (`id`);
 
 ALTER TABLE `messages`
  ADD PRIMARY KEY (`id`);
@@ -513,6 +509,9 @@ ALTER TABLE `projects_versions`
 ALTER TABLE `teams`
  ADD PRIMARY KEY (`id`);
 
+ALTER TABLE `teams_members`
+ ADD UNIQUE KEY `team_id` (`team_id`,`user_id`);
+
 ALTER TABLE `texts`
  ADD UNIQUE KEY `page` (`page`);
 
@@ -521,8 +520,6 @@ ALTER TABLE `users`
 
 -- --------------------------------------------------------
 
-ALTER TABLE `jabber_fortunes`
-MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 ALTER TABLE `messages`
 MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 ALTER TABLE `messages_answers`
@@ -594,8 +591,9 @@ ADD CONSTRAINT `constr_projects_projectid11` FOREIGN KEY (`projectid`) REFERENCE
 ALTER TABLE `projects_i18n_proposals`
 ADD CONSTRAINT `constr_projects_i18n_textid` FOREIGN KEY (`text_id`) REFERENCES `projects_i18n` (`id`) ON DELETE CASCADE;
 
-ALTER TABLE `projects_jabber`
-ADD CONSTRAINT `constr_projects_projectid9` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`) ON DELETE CASCADE;
-
 ALTER TABLE `projects_screenshots`
 ADD CONSTRAINT `constr_projects_projectid3` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`) ON DELETE CASCADE;
+
+ALTER TABLE `teams_members`
+ADD CONSTRAINT `constr_teams_teamid` FOREIGN KEY (`team_id`) REFERENCES `teams` (`id`) ON DELETE CASCADE,
+ADD CONSTRAINT `constr_teams_userid` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
