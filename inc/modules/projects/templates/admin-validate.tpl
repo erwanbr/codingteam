@@ -1,5 +1,6 @@
 <? if ($projects_waiting): ?>
-  <table>
+  <table style="margin-left: auto;margin-right: auto;">
+    <caption><?=i18n('Validation');?></caption>
     <thead>
       <tr>
         <th style="width:250px;"><?=i18n('Name');?></th>

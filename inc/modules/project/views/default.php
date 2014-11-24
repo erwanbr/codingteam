@@ -367,6 +367,15 @@ class View {
             }
         }
 
+        function teamssort($a, $b)
+        {
+            if (strtoupper($a['name']) == strtoupper($b['name']))
+                return 0;
+
+            return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
+        }
+        usort($construct['teams'], 'teamssort');
+
         $catarray = explode('-', $this->category);
         $construct['_categories'] = '';
         for ($j=0; $j<count($catarray); $j++)
