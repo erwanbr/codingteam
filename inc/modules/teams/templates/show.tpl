@@ -24,7 +24,7 @@
         </tr>
         <tr>
           <td style="vertical-align: top;">
-            <? if ($ml_activated): ?>
+            <? if (!empty($ml_address)): ?>
               <strong><?=i18n('Mailing list:');?></strong><br />
               <img src="public/images/icons/email.png" alt="ml" style="float: left;padding-right: 5px;" /><a href="mailto:<?=$ml_address;?>"><?=$ml_address;?></a><br /><br />
             <? endif; ?>
@@ -93,15 +93,6 @@
         <h2><?=i18n('Get involved');?></h2>
 
         <? if ($_user_in_team): ?>
-          <? if ($ml_activated): ?>
-            <form action="<?=getURLbyTags($this->page);?>" method="post">
-              <p style="margin: 0;padding: 0;">
-                <input type="hidden" name="mailinglist" value="on-off" />
-                <input type="submit" class="actionbutton" value="<?=((!$_user_ml) ? i18n('Receive emails from mailing list') : i18n("Don't receive emails from mailing list"));?>" style="background-image: url('public/images/icons/switch-<?=((!$_user_ml) ? 'on' : 'off');?>.png');" />
-              </p>
-            </form>
-          <? endif; ?>
-
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p style="margin: 0;padding: 0;">
               <input type="hidden" name="quit" value="ok" />

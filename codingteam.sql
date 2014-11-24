@@ -388,7 +388,7 @@ CREATE TABLE IF NOT EXISTS `teams` (
   `date` datetime NOT NULL,
   `leader_id` int(11) NOT NULL,
   `related_projects` tinytext COLLATE utf8_bin NOT NULL,
-  `activate_mailinglist` tinyint(1) NOT NULL,
+  `mailinglist` tinytext COLLATE utf8_bin NOT NULL,
   `xmppchatroom` tinytext COLLATE utf8_bin NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 

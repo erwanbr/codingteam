@@ -46,7 +46,7 @@ class View {
             $this->team_name = htmlspecialchars($this->team->getName());
             $this->team_dbname = htmlspecialchars($this->team->getDbname());
             $this->team_rule = $this->team->getRule();
-            $this->team_activatemailinglist = $this->team->getActivatemailinglist();
+            $this->team_mailinglist = $this->team->getMailinglist();
             $this->team_logo = htmlspecialchars($this->team->getLogo());
             $this->team_xmppchatroom = htmlspecialchars($this->team->getXmppchatroom());
             $this->team_text = htmlspecialchars($this->team->getText());
@@ -179,6 +179,7 @@ class View {
                 $this->form_error = i18n('You have to select at least one project.');
 
             $this->form_xmppchatroom = $this->ct_db->cleanentry($_POST['xmpp'], TRUE);
+            $this->form_mailinglist = $this->ct_db->cleanentry($_POST['mailinglist'], TRUE);
 
             $this->form_rule = $this->ct_db->cleanentry($_POST['rule'], TRUE);
             if (!in_array($this->form_rule, array('public', 'restricted', 'private')))
@@ -190,46 +191,6 @@ class View {
 
             if ($this->action == 'add' && $this->form_logo_ == 'savesettings')
                 exit('Error.');
-
-            // Mailing lists
-            $ml = getClass('teams.mailinglists', $this->ct_db);
-            if (isset($this->form_dbname))
-                $ml->load($this->form_dbname);
-            else
-                $ml->load($this->team_dbname);
-
-            if (isset($_POST['mailinglist']))
-            {
-                if (!$this->form_error)
-                {
-                    $this->form_activatemailinglist = TRUE;
-
-                    if ($this->action == 'edit')
-                        $u = getUser($this->team->getLeaderid(), $this->ct_db);
-                    else
-                        $u = getUser($_SESSION['id'], $this->ct_db);
-
-                    $ml_em = htmlspecialchars($u->getEmail());
-                    $ml->createList($ml_em);
-
-                    if ($this->action == 'edit')
-                    {
-                        // Add members to the list
-                        $members = $this->team->getMembers();
-                        foreach ($members as $member)
-                        {
-                            $u = getUser($member, $this->ct_db);
-                            $ml_em = htmlspecialchars($u->getEmail());
-                            $ml->addMember($ml_em);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                $this->form_activatemailinglist = FALSE;
-                $ml->deleteList();
-            }
 
             if (!$this->form_error)
             {
@@ -244,7 +205,7 @@ class View {
                                                       'date'                 => date('Y-m-d H:i:s'),
                                                       'leader_id'            => $_SESSION['id'],
                                                       'related_projects'     => $projects_list,
-                                                      'activate_mailinglist' => $this->form_activatemailinglist,
+                                                      'mailinglist'          => $this->form_mailinglist,
                                                       'xmppchatroom'         => $this->form_xmppchatroom));
 
                     $this->team->addMember($lid, $_SESSION['id']);
@@ -261,7 +222,7 @@ class View {
                     $this->team->setAllownl2br($this->form_allow_nl2br);
 
                     $this->team->setRelatedprojects($projects_list);
-                    $this->team->setActivatemailinglist($this->form_activatemailinglist);
+                    $this->team->setMailinglist($this->form_mailinglist);
                     $this->team->setXmppchatroom($this->form_xmppchatroom);
 
                     $db_ = $this->team_dbname;
@@ -311,12 +272,12 @@ class View {
         else
             $construct['form_rule'] = 'public';
 
-        if (!empty($this->form_activatemailinglist))
-            $construct['form_activatemailinglist'] = $this->form_activatemailinglist;
-        elseif (isset($this->team_activatemailinglist))
-            $construct['form_activatemailinglist'] = $this->team_activatemailinglist;
+        if (!empty($this->form_mailinglist))
+            $construct['form_mailinglist'] = $this->form_mailinglist;
+        elseif (isset($this->team_mailinglist))
+            $construct['form_mailinglist'] = $this->team_mailinglist;
         else
-            $construct['form_activatemailinglist'] = TRUE;
+            $construct['form_mailinglist'] = '';
 
         if (!empty($this->form_projects))
             $construct['form_projects'] = $this->form_projects;

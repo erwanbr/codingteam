@@ -63,11 +63,8 @@
     <div class="left">
 
       <div class="inputbox">
-        <label><?=i18n('Mailing list:');?></label>
-        <div class="radio"><label>
-          <input type="checkbox" name="mailinglist" value="yes" <?=(($form_activatemailinglist) ? 'checked="checked"' : '');?> />
-          <span><?=i18n('Activate');?></span>
-        </label></div>
+        <label for="formteamml"><?=i18n('Mailing list:');?></label>
+        <div class="input"><input type="text" id="formteamml" name="mailinglist" value="<?=$form_mailinglist;?>" /></div>
       </div>
 
     </div>
