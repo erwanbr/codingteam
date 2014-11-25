@@ -72,7 +72,7 @@ class CodingTeam
         date_default_timezone_set($xml->config->timezone);
 
         // Get subdomain for mailing-lists
-        define('CT_ML_DOMAIN', $xml->config->mldomain);
+        define('CT_ML_DOMAIN', '');
 
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
