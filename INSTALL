@@ -268,39 +268,7 @@ at the moment) and it will create the codingteam.mo file for this language.
 That's all you need to do to translate your forge.
 
  *****************************
-   5. Mailing Lists configuration
- *****************************
-
-In order to make mailing lists work, you just have to configure your SMTP
-server to forward mails to our script. Here's some rules to make this work with
-the Postfix server.
-
-Then, make sure your Postfix's main.cf contains:
-
-  virtual_alias_maps = regexp:/etc/postfix/virtual-regexp
-  transport_maps = hash:/etc/postfix/transport
-
-The virtual-regexp file should contains:
-
-  /^([-a-z0-9_]+)@lists\.example\.org$/ ctml
-
-The transport one should contains:
-
-  lists.codingteam.net ctml:
-
-You now have to add this line to your master.cf:
-
-ctml    unix    -       n       n       -       1       pipe
-  flags=FRq user=www-data argv=/path/to/codingteam/scripts/miscellaneous/mailing-list.php
-
-Finally you have to launch these commands:
-
-  postmap hash:/etc/postfix/virtual-regexp
-  postmap hash:/etc/postfix/transport
-  postfix reload
-
- *****************************
-   6. CodingTeam maintenance
+   5. CodingTeam maintenance
  *****************************
 
 At this step, CodingTeam is ready to work on your server. You just have to
@@ -341,7 +309,7 @@ get executed each weeks.
   0 0 * * 0 /path/to/codingteam/scripts/miscellaneous/code-stats.php
 
  *****************************
-   7. Drink a beer!
+   6. Drink a beer!
  *****************************
 
 Ok, you're done!
