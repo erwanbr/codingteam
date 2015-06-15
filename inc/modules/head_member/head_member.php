@@ -221,15 +221,14 @@ window.setInterval(function interval_user()
     sp1.innerHTML = \'\';
 
   if (dashboard > 0)
-  {
-    document.title = \'(\' + dashboard + \') \' + initial_title;
     sp2.innerHTML = \'<span>\' + dashboard + \'</span>\';
-  }
   else
-  {
-    document.title = initial_title;
     sp2.innerHTML = \'\';
-  }
+
+  if (dashboard > 0 || messages > 0)
+    document.title = \'(\' + (dashboard + messages) + \') \' + initial_title;
+  else
+    document.title = initial_title;
 
 }, 60000);
 
@@ -237,8 +236,8 @@ data = update_informations();
 messages = data[0];
 dashboard = data[1];
 
-  if (dashboard > 0)
-    document.title = \'(\' + dashboard + \') \' + initial_title;
+  if (dashboard > 0 || messages > 0)
+    document.title = \'(\' + (dashboard + messages) + \') \' + initial_title;
   else
     document.title = initial_title;
             </script>';
