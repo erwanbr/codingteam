@@ -34,12 +34,12 @@ class IndexMenu {
         // Notepad menu
         $this->notepadmenu = array('module' => 'index',
                                    'link' => 'index',
-                                   'title' => i18n('Home'),
+                                   'title' => i18n('Projects list'),
                                    'position' => 0,
                                    'force_login' => FALSE);
 
         // Page menu
-        $this->pagemenu = '<div class="precontent"></div>';
+        $this->pagemenu .= '';
     }
 
     function getNotepadMenu()
@@ -47,8 +47,13 @@ class IndexMenu {
         return $this->notepadmenu;
     }
 
-    function getPageMenu()
+    function getPageMenu($page_title)
     {
+        $this->pagemenu .= '
+            <div id="header_page_content_title">
+              <h1>'.$page_title.'</h1>
+            </div>';
+
         return $this->pagemenu;
     }
 }

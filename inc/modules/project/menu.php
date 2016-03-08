@@ -40,7 +40,7 @@ class ProjectMenu {
         return $this->notepadmenu;
     }
 
-    function getPageMenu()
+    function getPageMenu($page_title)
     {
         // Project name
         if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
@@ -85,17 +85,42 @@ class ProjectMenu {
         else
             $url = $this->logo;
 
-        $this->pagemenu = '<div id="project">';
+        $this->pagemenu = '<div id="header_page_content_buttons">
+              <ul>';
 
-        if (!empty($this->website))
-            $this->pagemenu .= '<a href="'.$this->website.'"><img src="public/images/icons/web-browser.png" alt="website" class="website" /></a>';
+        if ($this->views['timeline'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/timeline"><img src="public/images/icons/icon_activity.png" alt="project-timeline" '.((isset($this->page[3]) && $this->page[3] == 'timeline') ? 'class="current"' : '').' /><span class="title">'.i18n('Activities').'</span></a></li>';
+
+        if ($this->views['news'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/news"><img src="public/images/icons/icon_news.png" alt="project-news" '.((isset($this->page[3]) && $this->page[3] == 'news') ? 'class="current"' : '').' /><span class="title">'.i18n('News').'</span></a></li>';
+
+        if ($this->views['download'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/download"><img src="public/images/icons/icon_download.png" alt="project-download" '.((isset($this->page[3]) && $this->page[3] == 'download') ? 'class="current"' : '').' /><span class="title">'.i18n('Download').'</span></a></li>';
+
+        if ($this->views['browse'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/browse"><img src="public/images/icons/icon_sourcecode.png" alt="project-sourcecode" '.((isset($this->page[3]) && $this->page[3] == 'browse') ? 'class="current"' : '').' /><span class="title">'.i18n('Browse the code').'</span></a></li>';
+
+        if ($this->views['roadmap'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap"><img src="public/images/icons/icon_roadmap.png" alt="project-roadmap" '.((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap'))) ? 'class="current"' : '').' /><span class="title">'.i18n('Roadmap').'</span></a></li>';
+
+        if ($this->views['doc'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/doc"><img src="public/images/icons/icon_documentation.png" alt="project-documentation" '.((isset($this->page[3]) && $this->page[3] == 'doc') ? 'class="current"' : '').' /><span class="title">'.i18n('Documentation').'</span></a></li>';
+
+        if ($this->views['i18n'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n"><img src="public/images/icons/icon_i18n.png" alt="project-i18n" '.((isset($this->page[3]) && $this->page[3] == 'i18n') ? 'class="current"' : '').' /><span class="title">'.i18n('Internationalization').'</span></a></li>';
+
+        if ($this->views['forum'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/forum"><img src="public/images/icons/icon_forum.png" alt="project-forum" '.((isset($this->page[3]) && $this->page[3] == 'forum') ? 'class="current"' : '').' /><span class="title">'.i18n('Forum').'</span></a></li>';
+
+        if ($this->views['statistics'] == 'TRUE')
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/statistics"><img src="public/images/icons/icon_statistics.png" alt="project-statistics" '.((isset($this->page[3]) && $this->page[3] == 'statistics') ? 'class="current"' : '').' /><span class="title">'.i18n('Statistics').'</span></a></li>';
 
         if ($this->ct_session->isLogged())
         {
             if (is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ||
                 is_level($_SESSION['id'], 'administrator', $this->ct_db))
             {
-                $this->pagemenu .= '<a href="dashboard/';
+                $this->pagemenu .= '<li><a href="dashboard/';
 
                 if (isset($this->page[3]) && $this->page[3] == 'download')
                     $this->pagemenu .= 'downloads/';
@@ -106,99 +131,16 @@ class ProjectMenu {
                 else
                     $this->pagemenu .= 'edit/';
 
-                $this->pagemenu .= $this->dbname.'" title="'.i18n('Edit this project').'">
-                <img src="public/images/icons/settings.png" alt="config" class="website" style="margin-right: 20px;" /></a>';
+                $this->pagemenu .= $this->dbname.'"><img src="public/images/icons/icon_settings.png" alt="config" /><span class="title">'.i18n('Edit this project').'</span></a></li>';
             }
         }
 
-        $this->pagemenu .= '<a href="project/'.$this->dbname.'">
-            <img src="'.$url.'" alt="'.$this->dbname.'" />
-            <strong>'.$this->name.'</strong>
-            <span>'.$this->oneline.'</span>
-          </a>
-        </div>
-
-        <div id="menu">';
-
-        $this->pagemenu .= '<ul><li><a></a></li>
-
-        <li><a href="project/'.$this->dbname.'" '.( (!isset($this->page[3])) ? 'class="current"' : '' ).'>
-            <img src="public/images/icons/project-homepage.png" alt="project-homepage" />
-            <span>'.i18n('Project').'</span>
-          </a>
-        </li>';
-
-        if ($this->views['timeline'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/timeline" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'timeline') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-timeline.png" alt="project-timeline" />
-                               <span>'.i18n('Timeline').'</span></a></li>';
-
-        if ($this->views['download'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/download" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'download') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-download.png" alt="project-download" />
-                               <span>'.i18n('Download').'</span></a></li>';
-
-        if ($this->views['browse'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/browse" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'browse') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-code.png" alt="project-code" />
-                               <span>'.i18n('Browse the code').'</span></a></li>';
-
-        if ($this->views['bugs'] == 'TRUE' && $this->views['roadmap'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap" '.
-                               ((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap'))) ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-roadmap.png" alt="project-roadmap" />
-                               <span>'.i18n('Roadmap').'</span></a></li>';
-        elseif ($this->views['bugs'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/bugs" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'bugs') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-bug.png" alt="project-bug" />
-                               <span>'.i18n('Bug tracker').'</span></a></li>';
-
-        if ($this->views['i18n'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'i18n') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-i18n.png" alt="project-i18n" />
-                               <span>'.i18n('Internationalization').'</span></a></li>';
-
-        if ($this->views['doc'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/doc" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'doc') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-documentation.png" alt="project-documentation" />
-                               <span>'.i18n('Documentation').'</span></a></li>';
-
-        if ($this->views['news'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/news" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'news') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-news.png" alt="project-news" />
-                               <span>'.i18n('News').'</span></a></li>';
-
-        if ($this->views['statistics'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/statistics" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'statistics') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-statistics.png" alt="project-statistics" />
-                               <span>'.i18n('Statistics').'</span></a></li>';
-
-        if ($this->views['forum'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/forum" '.
-                               ((isset($this->page[3]) && $this->page[3] == 'forum') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-forum.png" alt="project-forum" />
-                               <span>'.i18n('Forum').'</span></a></li>';
-
-        $this->pagemenu .= '<li><a></a></li></ul>
-        </div>';
+        $this->pagemenu .= '</ul>
+            </div>
+            <div id="header_page_content_title">
+              <a href="project/'.$this->dbname.'"><img src="'.$url.'" alt="'.$this->dbname.'" class="project" /><img src="public/images/icons/goback.png" alt="" class="back" /></a>
+              <h1 class="project">'.$this->name.'</h1>'.(($page_title != $this->name) ? '<h1 class="page">'.$page_title.'</h1>' : '').'
+            </div>';
 
         return $this->pagemenu;
     }

@@ -70,6 +70,7 @@ class View {
         $this->position = $this->project->getPopularityPosition();
         $this->scm = $this->project->getSCM();
         $this->features = $this->project->getFeatures();
+        $this->website = htmlspecialchars($this->project->getWebsite());
 
         $this->feat_act = array();
         $feats = array('download', 'bugs', 'forum', 'i18n', 'browse');
@@ -260,6 +261,7 @@ class View {
         $construct['_name'] = $this->name;
         $construct['_feat_act'] = $this->feat_act;
         $construct['_username'] = $this->username;
+        $construct['_website'] = $this->website;
         $construct['_userprofile'] = show_user_infos($this->userid, $this->ct_db, $this->lang, 'simple');
         $construct['_date'] = i18nDate($this->date, $this->lang);
         $construct['_downloads'] = i18nNumber($this->downloads, $this->lang);

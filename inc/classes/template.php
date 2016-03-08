@@ -68,7 +68,6 @@ class Template {
 
         // Title
         $this->forge_title = $cfg->get('global', 'title');
-
         // Prepare
         switch ($this->page[1])
         {
@@ -90,6 +89,13 @@ class Template {
         case 'svg':
             Header('Content-Type: image/svg+xml; charset=UTF-8');
             $this->parseSVG();
+            break;
+
+        case 'inc':
+            if ($this->page[2] == 'templates' && explode('.',
+                                                 end($this->page),
+                                                 2)[1] == 'css')
+            $this->parseCSS();
             break;
 
         default:
@@ -906,10 +912,13 @@ class Template {
                                    $this->ct_session, $this->page);
         }
 
+        // Get page title
+        $tmp_title = explode(' - ', $temp['title'], 2);
+
         // Get page menu
         if (isset($menu))
         {
-            $basemenu = $menu->getPageMenu();
+            $basemenu = $menu->getPageMenu($tmp_title[0]);
             $temp['view:pagemenu'] = $basemenu;
         }
         else
@@ -943,6 +952,153 @@ class Template {
 
         return array('content' => $this->tpl_show,
                      'expire' => $time_expire);
+    }
+
+
+    /**
+     * Parse CSS
+     *
+     * Print the CSS output. #TODO: save it in the cache? it would be nice!
+     * Color palettes are inspired by Google Material design guidelines.
+     * More information: https://www.google.com/design/spec/style/color.html
+     * All 10 available color palettes are:
+     * 0    blue            default, recommended
+     * 1    teal            recommended
+     * 2    grey            recommended
+     * 3    brown           recommended
+     * 4    black & white   recommended
+     * 5    purple
+     * 6    green
+     * 7    orange
+     * 8    cyan
+     * 9    pink
+     */
+    function parseCSS ($colorpalette=0)
+    {
+        $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
+
+        if ($colorpalette == 0) // Default color palette (blue)
+            $palette = array('color_50'  => '#e3f2fd',
+                             'color_100' => '#bbdefb',
+                             'color_200' => '#90caf9',
+                             'color_300' => '#64b5f6',
+                             'color_400' => '#42a5f5',
+                             'color_500' => '#2196f3',
+                             'color_600' => '#1e88e5',
+                             'color_700' => '#1976d2',
+                             'color_800' => '#1565c0',
+                             'color_900' => '#0d47a1');
+        elseif ($colorpalette == 1) // Color palette n°1: teal
+            $palette = array('color_50'  => '#e0f2f1',
+                             'color_100' => '#b2dfdb',
+                             'color_200' => '#80cbc4',
+                             'color_300' => '#4db6ac',
+                             'color_400' => '#26a69a',
+                             'color_500' => '#009688',
+                             'color_600' => '#00897b',
+                             'color_700' => '#00796b',
+                             'color_800' => '#00695c',
+                             'color_900' => '#004d40');
+        elseif ($colorpalette == 2) // Color palette n°2: grey
+            $palette = array('color_50'  => '#eceff1',
+                             'color_100' => '#cfd8dc',
+                             'color_200' => '#b0bec5',
+                             'color_300' => '#90a4ae',
+                             'color_400' => '#78909c',
+                             'color_500' => '#607d8b',
+                             'color_600' => '#546e7a',
+                             'color_700' => '#455a64',
+                             'color_800' => '#37474f',
+                             'color_900' => '#263238');
+        elseif ($colorpalette == 3) // Color palette n°3: brown
+            $palette = array('color_50'  => '#efebe9',
+                             'color_100' => '#d7ccc8',
+                             'color_200' => '#bcaaa4',
+                             'color_300' => '#a1887f',
+                             'color_400' => '#8d6e63',
+                             'color_500' => '#795548',
+                             'color_600' => '#6d4c41',
+                             'color_700' => '#5d4037',
+                             'color_800' => '#4e342e',
+                             'color_900' => '#3e2723');
+        elseif ($colorpalette == 4) // Color palette n°4: black & white
+            $palette = array('color_50'  => '#fafafa',
+                             'color_100' => '#f5f5f5',
+                             'color_200' => '#eeeeee',
+                             'color_300' => '#e0e0e0',
+                             'color_400' => '#bdbdbd',
+                             'color_500' => '#9e9e9e',
+                             'color_600' => '#757575',
+                             'color_700' => '#616161',
+                             'color_800' => '#424242',
+                             'color_900' => '#212121');
+        elseif ($colorpalette == 5) // Color palette n°5: purple
+            $palette = array('color_50'  => '#f3e5f5',
+                             'color_100' => '#e1bee7',
+                             'color_200' => '#ce93d8',
+                             'color_300' => '#ba68c8',
+                             'color_400' => '#ab47bc',
+                             'color_500' => '#9c27b0',
+                             'color_600' => '#8e24aa',
+                             'color_700' => '#7b1fa2',
+                             'color_800' => '#6a1b9a',
+                             'color_900' => '#4a148c');
+        elseif ($colorpalette == 6) // Color palette n°6: green
+            $palette = array('color_50'  => '#e8f5e9',
+                             'color_100' => '#c8e6c9',
+                             'color_200' => '#a5d6a7',
+                             'color_300' => '#81c784',
+                             'color_400' => '#66bb6a',
+                             'color_500' => '#4caf50',
+                             'color_600' => '#43a047',
+                             'color_700' => '#388e3c',
+                             'color_800' => '#2e7d32',
+                             'color_900' => '#1b5e20');
+        elseif ($colorpalette == 7) // Color palette n°7: orange
+            $palette = array('color_50'  => '#fbe9e7',
+                             'color_100' => '#ffccbc',
+                             'color_200' => '#ffab91',
+                             'color_300' => '#ff8a65',
+                             'color_400' => '#ff7043',
+                             'color_500' => '#ff5722',
+                             'color_600' => '#f4511e',
+                             'color_700' => '#e64a19',
+                             'color_800' => '#d84315',
+                             'color_900' => '#bf360c');
+        elseif ($colorpalette == 8) // Color palette n°8: cyan
+            $palette = array('color_50'  => '#e0f7fa',
+                             'color_100' => '#b2ebf2',
+                             'color_200' => '#80deea',
+                             'color_300' => '#4dd0e1',
+                             'color_400' => '#26c6da',
+                             'color_500' => '#00bcd4',
+                             'color_600' => '#00acc1',
+                             'color_700' => '#0097a7',
+                             'color_800' => '#00838f',
+                             'color_900' => '#006064');
+        elseif ($colorpalette == 9) // Color palette n°9: pink
+            $palette = array('color_50'  => '#fce4ec',
+                             'color_100' => '#f8bbd0',
+                             'color_200' => '#f48fb1',
+                             'color_300' => '#f06292',
+                             'color_400' => '#ec407a',
+                             'color_500' => '#e91e63',
+                             'color_600' => '#d81b60',
+                             'color_700' => '#c2185b',
+                             'color_800' => '#ad1457',
+                             'color_900' => '#880e4f');
+
+        // Edit the CSS
+        foreach ($palette as $key => $value)
+        {
+            $search[] = '{'.$key.'}';
+            $replace[] = $value;
+        }
+        $css = str_replace($search, $replace, $input_css);
+
+        // Create the CSS document
+        Header("Content-Type: text/css; charset=utf-8");
+        echo $css;
     }
 }
 ?>

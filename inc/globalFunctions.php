@@ -1270,7 +1270,7 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
     // Calculate
     if ($total > $max)
     {
-        $str = '<div style="float: left;padding-right: 15px;">';
+        $str = '<div class="form">';
 
         $first_page = 1;
         $last_page = ceil($total/$max);
@@ -1283,7 +1283,7 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
         $str .= '<form><select id="jscboxurl" name="sel" onChange="window.'.
         'location=document.getElementById(\'jscboxurl\').value" '.
         'style="padding:0;margin:0;">{links}</select></form>'.
-        '</div><div style="line-height: 1.5em;">';
+        '</div><div class="links">';
 
         $content = '';
         for ($j=1; $j<=$last_page; $j++)
@@ -1301,36 +1301,38 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
         if ($current_page != $first_page)
             $str .= '<a href="'.crtlnk($first_page).'">'.
                     i18n('First (%(n)d)', array('n' => $first_page)).
-                    '</a>&nbsp;-&nbsp;';
+                    '</a>';
         else
-            $str .= i18n('First (%(n)d)',
-                         array('n' => $first_page)).'&nbsp;-&nbsp;';
+            $str .= '<a href="'.crtlnk($first_page).'" class="nolink">'.
+                    i18n('First (%(n)d)',
+                         array('n' => $first_page)).'</a>';
 
         if ($current_page - 4 > $first_page)
-            $str .= '…&nbsp;';
+            $str .= '<strong>…</strong>';
 
         for ($i=($current_page - 4); $i<($current_page + 5); $i++)
         {
             if ($i > 0 && $i <= $last_page)
             {
                 if ($current_page == $i)
-                    $str .= '<strong>'.$i.'</strong>&nbsp;';
+                    $str .= '<strong>'.$i.'</strong>';
                 else
-                    $str .= '<a href="'.crtlnk($i).'">'.$i.'</a>&nbsp;';
+                    $str .= '<a href="'.crtlnk($i).'">'.$i.'</a>';
 
                 $final_i = $i;
             }
         }
 
         if ($final_i < $last_page)
-            $str .= '…&nbsp;';
+            $str .= '<strong>…</strong>';
 
         if ($current_page != $last_page)
-            $str .= '-&nbsp;<a href="'.crtlnk($last_page).'">'.
+            $str .= '<a href="'.crtlnk($last_page).'">'.
                     i18n('Last (%(n)d)', array('n' => $last_page)).'</a>';
         else
-            $str .= '-&nbsp;'.i18n('Last (%(n)d)',
-                                array('n' => $last_page));
+            $str .= '<a href="'.crtlnk($last_page).'" class="nolink">'.
+                    i18n('Last (%(n)d)',
+                         array('n' => $last_page)).'</a>';
 
         $str .= '</div>';
     }

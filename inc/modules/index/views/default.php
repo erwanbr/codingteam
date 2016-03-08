@@ -28,8 +28,108 @@ class View {
         $this->langlist = $langlist;
         $this->lang = $lang;
 
+        // List project by tags if tag specified
+        if (!empty($this->page[3]) && !empty($this->page[4]))
+        {
+            $this->listby = htmlspecialchars($this->page[3]);
+            $this->keyword = htmlspecialchars($this->page[4]); 
+        }
+
+        require(CT_BASEDIR.'/inc/data/language.php');
+        require(CT_BASEDIR.'/inc/data/i18n.php');
+        require(CT_BASEDIR.'/inc/data/categories.php');
+        require(CT_BASEDIR.'/inc/data/licenses.php');
+        $this->categories = $categories;
+
+        $platformslist = array('posix'  => 'POSIX (GNU/Linux, BSD, UNIX)',
+                               'bsd'    => 'BSD (*BSD, Mac OS)',
+                               'msdos'  => 'MS-DOS - Microsoft Windows',
+                               'others' => i18n('Others'),
+                               'all'    => i18n('Platform independant'));
+
+        if (isset($this->listby) && in_array($this->listby, array('category',
+            'license', 'language', 'translation', 'system', 'versions', 'tags')))
+        {
+            switch ($this->listby)
+            {
+            case 'category':
+                if (!array_key_exists($this->keyword, $categories))
+                    $this->error->displayError(i18n('Bad request.'), 0);
+                else
+                {
+                    $this->header = i18n('Browsing <strong>%d</strong> projects filed in <strong>%(category)s</strong>.', array('category' => $categories[$this->keyword]));
+                    $title = i18n('Browsing projects filed under %(category)s', array('category' => $categories[$this->keyword]));
+                }
+                break;
+            
+            case 'license':
+                if (!array_key_exists($this->keyword, $licenses))
+                    $this->error->displayError(i18n('Bad request.'), 0);
+                else
+                {
+                    $this->header = i18n('Browsing <strong>%d</strong> projects published under <strong>%(license)s</strong>.', array('license' => $licenses[$this->keyword]));
+                    $title = i18n('Browsing projects published under %(license)s', array('license' => $licenses[$this->keyword]));
+                }
+                break;
+
+            case 'language':
+                if (!array_key_exists($this->keyword, $language))
+                    $this->error->displayError(i18n('Bad request.'), 0);
+                else
+                {
+                    $this->header = i18n('Browsing <strong>%d</strong> projects programmed with <strong>%(language)s</strong>.', array('language' => $language[$this->keyword]));
+                    $title = i18n('Browsing projects programmed with %(language)s', array('language' => $language[$this->keyword]));
+                }
+                break;
+
+            case 'translation':
+                if (!array_key_exists($this->keyword, $i18n))
+                    $this->error->displayError(i18n('Bad request.'), 0);
+                else
+                {
+                    $this->header = i18n('Browsing <strong>%d</strong> projects available in <strong>%(i18n)s</strong>.', array('i18n' => $i18n[$this->keyword]));
+                    $title = i18n('Browsing projects available in %(i18n)s', array('i18n' => $i18n[$this->keyword]));
+                }
+                break;
+
+            case 'system':
+                if (!array_key_exists($this->keyword, $platformslist))
+                    $this->error->displayError(i18n('Bad request.'), 0);
+                else
+                {
+                    $this->header = i18n('Browsing <strong>%d</strong> projects available under <strong>%(platform)s</strong>.', array('platform' => $platformslist[$this->keyword]));
+                    $title = i18n('Browsing projects available under %(platform)s', array('platform' => $platformslist[$this->keyword]));
+                }
+                break;
+
+            case 'tags':
+                $this->keyword = urldecode($this->keyword);
+                $this->header = i18n('Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</strong>.', array('tag' => $this->keyword));
+                $title = i18n('Browsing projects available related to %(tag)s', array('tag' => $this->keyword));
+                break;
+            }
+
+            if (isset($this->page[5]))
+                $this->checkone = $this->page[5];
+
+            if (isset($this->page[6]))
+                $this->checktwo = $this->page[6];
+        }
+        else
+        {
+            $this->listby = 'all';
+            $this->header = i18n('Browsing <strong>%s</strong> projects');
+            $title = i18n('Projects list');
+
+            if (isset($this->page[3]))
+                $this->checkone = $this->page[3];
+
+            if (isset($this->page[4]))
+                $this->checktwo = $this->page[4];
+        }
+
         // Meta tags
-        $this->metatags = array('title'      => i18n('Index'),
+        $this->metatags = array('title'      => $title,
                                 'feed'       => 'projects');
     }
 
@@ -47,16 +147,15 @@ class View {
         $construct['__tpl__'] = 'default.tpl';
 
         $news_limit = 5;
-        $commits_limit = 8;
         
         $this->project = getClass('projects.projects', $this->ct_db);
 
         // Welcome message
-        $page = getStaticPage($this->ct_db, 'default');
+        $staticpage = getStaticPage($this->ct_db, 'default');
         $users = getClass('users.user', $this->ct_db);
-        if ($page)
-            $construct['static'] = array('title' => $page['title'],
-                                         'content' => $page['text']);
+        if ($staticpage)
+            $construct['static'] = array('title' => $staticpage['title'],
+                                         'content' => $staticpage['text']);
         else
             $construct['static'] = FALSE;
 
@@ -77,80 +176,6 @@ class View {
         $construct['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
         $construct['stats_forum'] = i18nNumber($pr_forum->count(), $this->lang);
         $construct['stats_doc'] = i18nNumber($pr_doc->count(), $this->lang);
-
-        // Latest commits
-        $i = 0;
-        $commits = getClass('projects.commits', $this->ct_db);
-        $commits_list = $commits->getLatests(FALSE, $commits_limit * 2);
-        $commits = array();
-        foreach ($commits_list as $commit)
-        {
-            $this->project->load($commit['projectid']);
-            $project_name = htmlspecialchars($this->project->getName());
-            $project_dbname = htmlspecialchars($this->project->getDbname());
-
-            $valid = $this->project->getValidity();
-            $private = $this->project->getPrivacy();
-
-            if (!$valid || $private)
-            {
-                $this->project->unload();
-                continue;
-            }
-
-            if ($i >= $commits_limit)
-            {
-                $this->project->unload();
-                break;
-            }
-
-            if ($this->project->getSCM() != 'subversion')
-            {
-                $user = getDVCSUser($commit['author'], $this->ct_db);
-
-                if ($user)
-                    $user_name = '<a href="users/show/'.
-                                 htmlspecialchars($user->getNickname()).'">'.
-                                 htmlspecialchars($user->getNickname()).'</a>';
-                else
-                    $user_name = htmlspecialchars(getDVCSUserName(
-                                                           $commit['author']));
-            }
-            else
-                $user_name = '<a href="users/show/'.
-                             htmlspecialchars($commit['author']).'">'.
-                             htmlspecialchars($commit['author']).'</a>';
-
-            $_commit['link'] = 'project/'.$project_dbname.'/browse/diff/'.
-                               $commit['prev_rev'].'/'.$commit['new_rev'];
-
-            $_commit['title'] = svn_decode($commit['log']);
-            $_commit['log'] = map_str(svn_decode($commit['log']), 40);
-
-            $_commit['date'] = i18nDate($commit['datetime'], $this->lang);
-            $_commit['datetxt'] = i18nDate($commit['datetime'],
-                                           $this->lang, TRUE);
-
-            if ($this->project->getSCM() == 'git')
-                $userev = mb_substr($commit['new_rev'], 0, 7);
-            else
-                $userev = (int)$commit['new_rev'];
-
-            $_commit['infos'] = i18n('Revision %(rev)s commited by %(author)s'.
-                                     ' on %(project)s',
-                                array('rev'     => '<strong>'.$userev.'</strong>',
-                                      'author'  => $user_name,
-                                      'project' => '<a href="project/'.
-                                                   $project_dbname.'">'.
-                                                   map_str($project_name, 30).
-                                                   '</a>.'));
-
-            array_push($commits, $_commit);
-            $this->project->unload();
-
-            $i ++;
-        }
-        $construct['commits'] = $commits;
 
         // Latest news
         $a = 0;
@@ -225,206 +250,174 @@ class View {
         }
         $construct['news'] = $_news;
 
-        // Most downloaded projects
-        $projects_list = $this->project->listProjects(array(
-                                                      'is_valid' => TRUE,
-                                                      'is_private' => FALSE),
-                                                      'downloads DESC', 5);
+        // Projects browsing
+        $projects = $this->project;
 
-        $downloaded_projects = array();
-        foreach ($projects_list as $project)
+        if (isset($this->listby))
         {
-            $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
-            $prj['name'] = htmlspecialchars($project['name']);
-            $prj['downloads'] = i18nNumber($project['downloads'], $this->lang);
+            // Select
+            if (!empty($this->checkone) && in_array($this->checkone,
+                array('name:asc', 'name:desc', 'date:asc', 'date:desc',
+                      'downloads:asc')))
+                $order = $this->checkone;
+            elseif (!empty($this->checkone) && mb_ereg("^[0-9]+$", $this->checkone))
+                $page = $this->checkone;
 
-            array_push($downloaded_projects, $prj);
-        }
-        $construct['downloaded_projects'] = $downloaded_projects;
+            if (!isset($order))
+                $order = 'downloads:desc';
 
-        // Latest projects
-        $projects_list = $this->project->listProjects(array(
-                                                      'is_valid' => TRUE,
-                                                      'is_private' => FALSE),
-                                                      'id DESC', 5);
-        $latest_projects = array();
-        foreach ($projects_list as $project)
-        {
-            $prj['link'] = 'project/'.htmlspecialchars($project['dbname']);
-            $prj['name'] = htmlspecialchars($project['name']);
-            $prj['date'] = i18nDate(mb_substr($project['date'], 0, 10),
-                                    $this->lang);
+            if (!isset($page) && !empty($this->checktwo) &&
+                mb_ereg("^[0-9]+$", $this->checktwo))
+                $page = $this->checktwo;
+            elseif (!isset($page))
+                $page = FALSE; 
 
-            array_push($latest_projects, $prj);
-        }
-        $construct['latest_projects'] = $latest_projects;
-
-        // Feed
-        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-                                  array('rss' => '<a href="rss/projects">'.
-                                                 i18n('RSS').'</a>',
-                                        'atom' => '<a href="atom/projects">'.
-                                                  i18n('Atom').'</a>'));
-
-        // Most popular projects
-        require(CT_BASEDIR.'/inc/data/categories.php');
-        $prj = $this->project->getProjectsByWhere(FALSE, 'popularity',
-                                                         'LIMIT 3', 'DESC');
-        $projects = $prj[1];
-        $construct['popular_projects'] = array();
-        $ntb = '';
-        $a = 0;
-
-        foreach ($projects as $project)
-        {
-            $arr = array();
-            $project_name = htmlspecialchars($project['name']);
-            $project_dbname = htmlspecialchars($project['dbname']);
-            $project_logo = htmlspecialchars($project['logo']);
-            $project_text = htmlspecialchars($project['oneline']);
-            $project_tags = htmlspecialchars($project['tags']);
-            $project_category = $project['category'];
-            $project_downloads = $project['downloads'];
-
-            $arr['name'] = $project_name;
-            $arr['dbname'] = $project_dbname;
-            $arr['text'] = $project_text;
-            $arr['downloads'] = i18nNumber($project_downloads, $this->lang);
-
-            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
-            if ($project_logo == '!none!')
-                $arr['logourl'] = 'public/images/icons/project-logo_128.png';
-            elseif (file_exists(CT_BASEDIR.'/'.$fi))
-                $arr['logourl'] = 'project/'.$project_dbname.
-                                   '/upload/'.$project_logo;
-            else
-                $arr['logourl'] = $project_logo;
-
-            $arr['tags'] = array();
-            $tags_list = explode(' ', $project_tags);
-            for($i=0; $i<sizeof($tags_list); $i++)
-                if (!empty($tags_list[$i]))
-                    array_push($arr['tags'],
-                               array(urlencode($tags_list[$i]),
-                                     $tags_list[$i]));
-
-            $catarray = explode('-', $project_category);
-            $arr['categories'] = '';
-            for ($j=0; $j<count($catarray); $j++)
+            $max = 15;
+            if(!$page)
             {
-                if ($j == 0)
-                    $cat = $catarray[$j];
-                else
-                    $cat = $catarray[0].'-'.$catarray[$j];
-
-                $arr['categories'] .= '<a href="projects/browse/category/'.$cat.'">'.$categories[$cat].'</a>';
-                if (count($catarray) > 1 && $j == 0)
-                    $arr['categories'] .= ' » ';
+                $start = 0;
+                $page = 0;
             }
-
-            $arr['tab'] = $a;
-            $ntb .= "'header".$a."',";
-            $a ++;
-
-            array_push($construct['popular_projects'], $arr);
-        }
-
-        $construct['ntb'] = mb_substr($ntb, 0, -1);
-
-        // Forum topics
-        $construct['topics'] = array();
-
-        $start = 0;
-        $max = 5;
-        $project_forum = getClass('project.forum', $this->ct_db);
-        $topics = $project_forum->getAllTopics('LIMIT '.$start.','.$max);
-
-        foreach ($topics as $topic)
-        {
-            $a = $total = $pages = 0;
-            $dbname = $topic['dbname'];
-
-            if (!empty($topic['unregistered_nick']))
-                $nick = htmlspecialchars($topic['unregistered_nick']);
             else
-            {
-                $user = getUser($topic['registered_id'], $this->ct_db);
-                $nickname = htmlspecialchars($user->getNickname());
-                $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
-            }
+                $start = ($page-1) * $max;
 
-            $is_open = (bool)$topic['is_open'];
-            if (!$is_open)
-                $title = map_str(htmlspecialchars($topic['title']), 50);
+            if ($this->listby == 'language')
+                $field = 'languages';
+            elseif ($this->listby == 'translation')
+                $field = 'translations';
+            elseif ($this->listby == 'system')
+                $field = 'platforms';
             else
-                $title = map_str(htmlspecialchars($topic['title']), 60);
+                $field = $this->listby;
 
-            $max = 10;
-            $total = $topic['answers'];
-            $pages = (int)(ceil($total / $max));
-            $strpages = '';
+            if ($field == 'platforms' && $this->keyword == 'all')
+                $this->keyword = 0;
 
-            if ($pages > 1)
+            list($orderby, $rule) = explode(':', $order);
+
+            if ($this->listby == 'all')
+                $where = array('is_valid' => TRUE, 'is_private' => FALSE);
+            elseif (in_array($this->listby, array('language', 'translation',
+                                                  'system')))
+                $where = array($field => array($this->keyword, 'LIKE'),
+                               'is_valid' => TRUE,
+                               'is_private' => FALSE);
+            else
+                $where = array($field => $this->keyword,
+                               'is_valid' => TRUE,
+                               'is_private' => FALSE);
+
+            if ($this->listby != 'tags')
+                $projects_list = $projects->getProjectsByWhere($where, $orderby,
+                                   'LIMIT '.$start.','.$max, strtoupper($rule));
+            else
+                $projects_list = $projects->getProjectsByTag($this->keyword,
+                                 $orderby, 'LIMIT '.$start.','.$max,
+                                 strtoupper($rule));
+
+            if ($this->listby != 'all')
+                $link = '/'.$this->listby.'/'.$this->keyword.'/';
+            else
+               $link = '/';
+
+            $construct['link'] = $link;
+
+            $number = i18nNumber($projects_list[0], $this->lang);
+            $construct['subtitle'] = sprintf($this->header, $number);
+
+            if ($this->listby != 'all' && !empty($this->keyword))
+                $link = '/'.$this->listby.'/'.$this->keyword;
+            else
+                $link = '';
+
+            $pagination = generate_pagination($projects_list[0], $max, $page, 'index/default/'.$link.(($order != 'date:desc') ? '/'.$order : '').'/');
+            $write = $pagination[1]['write'];
+            $total = $pagination[1]['total'];
+            $p_list = $pagination[0];
+            $p_infos = i18n('%(start)d → %(max)d of %(total)d',
+                            array('start' => $write,
+                                  'max'   => $total,
+                                  'total' => $projects_list[0]));
+
+            $construct['pagination'] = array('list' => $p_list,
+                                             'infos' => $p_infos);
+
+            $construct['orderby'] = $orderby;
+            $construct['nb_prj'] = $projects_list[0];
+
+            // Projects
+            if ($projects_list[0] == 0)
             {
-                $return = '';
-                for ($a=1; $a<=$pages; $a++)
-                    if ($a != 1)
-                        $return .= ' <a href="project/'.$dbname.'/forum/show/'.$topic['id'].'/'.$a.'">'.$a.'</a>';
-                    else
-                        $return .= ' <a href="project/'.$dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
-
-                $strpages .= ' - '.i18n('Pages:%(list)s.', array('list' => $return));
-            }
-
-            if ($topic['last_answer_id'] == 0)
-            {
-                $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'];
-                $l_datetime = $topic['datetime'];
-                $l_nick = $nick;
+                $construct['noproject'] = i18n('No project found.');
             }
             else
             {
-                if (is_int($a) && $a > 1)
-                    $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'].'/'.($a - 1).'#answer'.$topic['last_answer_id'];
-                else
-                    $l_link = 'project/'.$dbname.'/forum/show/'.$topic['id'].'#answer'.$topic['last_answer_id'];
-
-                $answer = $project_forum->loadAnswer($topic['last_answer_id']);
-                $l_datetime = $answer['datetime'];
-
-                if (!empty($answer['unregistered_nick']))
-                    $l_nick = htmlspecialchars($answer['unregistered_nick']);
-                else
+                $construct['projects'] = array();
+                foreach ($projects_list[1] as $project)
                 {
-                    $l_user = getUser($answer['registered_id'], $this->ct_db);
-                    $l_nickname = htmlspecialchars($l_user->getNickname());
-                    $l_nick = '<a href="users/show/'.$l_nickname.'">'.$l_nickname.'</a>';
+                    $name = htmlspecialchars($project['name']);
+                    $dbname = htmlspecialchars($project['dbname']);
+                    $logo = htmlspecialchars($project['logo']);
+                    $text = htmlspecialchars($project['oneline']);
+                    $website = htmlspecialchars($project['website']);
+                    $downloads = $project['downloads'];
+                    $category = $project['category'];
+                    $date = mb_substr($project['date'], 0, 10);
+
+                    $file = 'public/upload/projects/'.$dbname.'/'.$logo;
+        
+                    if ($logo == '!none!')
+                        $logourl = 'public/images/icons/project-logo_128.png';
+                    elseif (file_exists(CT_BASEDIR.'/'.$file))
+                        $logourl = 'project/'.$dbname.'/upload/'.$logo;
+                    else
+                        $logourl = $logo;
+
+                    $catarray = explode('-', $category);
+                    $pjcat = '';
+                    for ($j=0; $j<count($catarray); $j++)
+                    {
+                        if ($j == 0)
+                            $cat = $catarray[$j];
+                        else
+                            $cat = $catarray[0].'-'.$catarray[$j];
+
+                        $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$this->categories[$cat].'</a>';
+                        if (count($catarray) > 1 && $j == 0)
+                            $pjcat .= ' » ';
+                    }
+
+                    array_push($construct['projects'],
+                                array('name'       => $name,
+                                      'dbname'     => $dbname,
+                                      'logourl'    => $logourl,
+                                      'text'       => $text,
+                                      'website'    => $website,
+                                      'downloads'  => $downloads,
+                                      'category'   => $category,
+                                      'date'       => i18nDate($date, $this->lang),
+                                      'categories' => $pjcat));
                 }
             }
-            $latest = array($l_link, i18nDate($l_datetime, $this->lang), $l_nick);
 
-            $file = 'public/upload/projects/'.$dbname.'/'.$topic['logo'];
+            if ($this->listby == 'category')
+            {
+                $construct['show_subcategories'] = TRUE;
 
-            if ($topic['logo'] == '!none!')
-                $logourl = 'public/images/icons/project-logo_128.png';
-            elseif (file_exists(CT_BASEDIR.'/'.$file))
-                $logourl = 'project/'.$dbname.'/upload/'.$topic['logo'];
+                $base = explode('-', $this->keyword);
+                $bigcat = $base[0].'-';
+
+                $construct['cat_key'] = $base[0];
+                $construct['cat_value'] = $this->categories[$base[0]];
+
+                $construct['subcats'] = array();
+
+                foreach ($this->categories as $subkey => $subvalue)
+                    if (substr_count($subkey, $bigcat))
+                        $construct['subcats'][$subkey] = $subvalue;
+            }
             else
-                $logourl = $topic['logo'];
-
-            array_push($construct['topics'],
-                       array('id'      => $topic['id'],
-                             'is_open' => $is_open,
-                             'title'   => $title,
-                             'date'    => i18nDate($topic['datetime'], $this->lang),
-                             'datetxt' => i18nDate($l_datetime, $this->lang, TRUE),
-                             'pages'   => $strpages,
-                             'nick'    => $nick,
-                             'answers' => $topic['answers'],
-                             'latest'  => $latest,
-                             'dbname'  => htmlspecialchars($dbname),
-                             'name'    => htmlspecialchars($topic['name']),
-                             'logourl' => $logourl));
+                $construct['show_subcategories'] = FALSE;
         }
 
         return $construct;

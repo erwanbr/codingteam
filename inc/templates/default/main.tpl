@@ -10,58 +10,35 @@
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>
-
-<div id="container">
+  <div id="container">
 
     <div id="header">
-        <div id="header-content">
-
-            <div id="header-title">
-                <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
-                <h1><a href="">{forge_title}</a></h1>
-            </div>
-
-            <div id="header-menu">
-                <ul>
-                    {tpl:notepadmenu}
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div id="precontent">
-
-        <div id="precontent-user">
+      <div id="header_basic">
+        <div id="header_basic_content">
+          <div id="header_basic_content_right">
+            <ul>
+              {tpl:notepadmenu}
+              <li><a href="http://codingteam.net/project/codingteam/doc">Get help</a></li>
+            </ul>
+          </div>
+          <div id="header_basic_content_left">
             {view:head_member}
+          </div>
         </div>
-
-        <div id="precontent-search">
-            {view:head_search}
+      </div>
+      <div id="header_page">
+        <div id="header_page_content">
+          {view:pagemenu}
         </div>
-
+      </div>
     </div>
 
     <div id="content">
-
-        {view:pagemenu}
-
-        <div id="page">
-            {view:pagecontent}
-        </div>
-
+      <div id="page">
+        {view:pagecontent}
+      </div>
     </div>
 
-    <div id="footer">
-        <p>
-            Copyright © 2007-2014 CodingTeam <a href="admin" class="admin">{link_admin}</a><br />
-            {execution_time}
-        </p>
-        <p>
-            <a href="index/about">{link_about}</a> - <a href="index/tou">{link_tou}</a>
-        </p>
-    </div>
-
-</div>
-
+  </div>
   </body>
 </html>

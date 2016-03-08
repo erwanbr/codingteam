@@ -157,23 +157,9 @@ class head_member {
                                                        $user->getDashboard_lastelement());
 
             echo '
-            <div id="userlinks">
-              <a href="users/messages">
-                <img src="public/images/icons/mail_24.png" alt="messages" /><div id="up_mess_elem">'.
-                (($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                </div><span class="title">'.i18n('Messages').'</span></a>
-
-              <a href="dashboard">
-                <img src="public/images/icons/dashboard_24.png" alt="dashboard" /><div id="up_dash_elem">'.
-                (($activities > 0) ? '<span>'.$activities.'</span>' : '').'
-                </div><span class="title">'.i18n('Dashboard').'</span></a>
-            </div>
-            
-            <div id="user">
-              <img src="'.$logourl.'" alt="avatar" /><a href="dashboard">'.
-                 map_str($nickname, 16).'</a>
-
-              <ul>
+              <div id="user">
+                <img src="public/images/icons/user_menu.png" alt="menu" />
+                <ul>
                   <li><a href="users/show/'.$nickname.'">
                     <img src="public/images/icons/user-profile.png" alt="profile" /><span>'.i18n('User profile').'</span></a></li>
                   <li><a href="users/briefcase">
@@ -186,8 +172,19 @@ class head_member {
                     <img src="public/images/icons/user-teamcreate.png" alt="create" /><span>'.i18n('Create a team').'</span></a></li>
                   <li><a href="users/logout">
                     <img src="public/images/icons/user-logout.png" alt="logout" /><span>'.i18n('Log out').'</span></a></li>
-              </ul>
-            </div>
+                </ul>
+              </div>
+              <div id="userlinks">
+                <a href="users/messages">
+                  <img src="public/images/icons/user_messages.png" alt="messages" /><div id="up_mess_elem">'.
+                  (($unread > 0) ? '<span>'.$unread.'</span>' : '').'
+                  </div><span class="title">'.i18n('Messages').'</span></a>
+
+                <a href="dashboard">
+                  <img src="public/images/icons/user_dashboard.png" alt="dashboard" /><div id="up_dash_elem">'.
+                  (($activities > 0) ? '<span>'.$activities.'</span>' : '').'
+                  </div><span class="title">'.i18n('Dashboard').'</span></a>
+              </div>
 
             <script type="text/javascript">
 
