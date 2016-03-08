@@ -37,7 +37,7 @@
           <strong><?=i18n('Language(s): ');?></strong><br />
           <? $i = 1; ?>
           <? foreach ($_languages as $lang): ?>
-            <a href="projects/browse/language/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_languages)): ?>,<? endif; ?>
+            <a href="index/default/language/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_languages)): ?>,<? endif; ?>
             <? $i ++; ?>
           <? endforeach; ?>
         </p>
@@ -47,7 +47,7 @@
           <strong><?=i18n('Available translation(s): ');?></strong><br />
           <? $i = 1; ?>
           <? foreach ($_translations as $lang): ?>
-            <a href="projects/browse/translation/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_translations)): ?>,<? endif; ?>
+            <a href="index/default/translation/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_translations)): ?>,<? endif; ?>
             <? $i ++; ?>
           <? endforeach; ?>
         </p>
@@ -56,11 +56,11 @@
         <p>
           <strong><?=i18n('Targeted system(s): ');?></strong><br />
           <? if (is_string($_systems)): ?>
-            <a href="projects/browse/system/all"><?=$_systems;?></a>
+            <a href="index/default/system/all"><?=$_systems;?></a>
           <? else: ?>
             <? $i = 1; ?>
             <? foreach ($_systems as $system): ?>
-              <a href="projects/browse/system/<?=$system[0];?>"><?=$system[1];?></a><? if ($i != count($_systems)): ?>,<? endif; ?>
+              <a href="index/default/system/<?=$system[0];?>"><?=$system[1];?></a><? if ($i != count($_systems)): ?>,<? endif; ?>
               <? $i ++; ?>
             <? endforeach; ?>
           <? endif; ?>
@@ -71,14 +71,14 @@
       <td style="width: 34%;vertical-align: top;">
         <p>
           <strong><?=i18n('License: ');?></strong><br />
-          <a href="projects/browse/license/<?=$_license;?>"><?=$_license_name;?></a>
+          <a href="index/default/license/<?=$_license;?>"><?=$_license_name;?></a>
         </p>
       </td>
       <td style="width: 66%;vertical-align: top;" colspan="2">
         <p><strong><?=i18n('Tags:');?></strong></p>
         <div class="tags">
           <? foreach ($_tags as $tag): ?>
-            <p><a href="projects/browse/tags/<?=$tag[0];?>"><span><?=$tag[1];?></span></a></p>
+            <p><a href="index/default/tags/<?=$tag[0];?>"><span><?=$tag[1];?></span></a></p>
           <? endforeach; ?>
         </div>
       </td>

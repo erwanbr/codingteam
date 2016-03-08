@@ -98,7 +98,7 @@ a:hover {
   text-decoration: none;
 }
 
-#header_basic_content_left #userlinks a span.title {
+#header_basic_content_left #userlinks a span.title, a#page_add_content span.title {
   position: absolute;
   top: 30px;
   right: -20px;
@@ -134,7 +134,7 @@ a:hover {
   margin-top: 35px;
 }
 
-#header_basic_content_left #userlinks a span.title:after, #header_page_content_buttons a span.title:after {
+#header_basic_content_left #userlinks a span.title:after, #header_page_content_buttons a span.title:after, a#page_add_content span.title:after {
   content: '';
   position: absolute;
   top: -10px;
@@ -150,13 +150,13 @@ a:hover {
   left: 28px;
 }
 
-#header_basic_content_left #userlinks a:hover span.title, #header_page_content_buttons a:hover span.title {
+#header_basic_content_left #userlinks a:hover span.title, #header_page_content_buttons a:hover span.title, a#page_add_content:hover span.title {
   opacity: 1;
   z-index: 999;
   animation: fadein 1s;
 }
 
-#header_basic_content_left #userlinks a span.title:hover, #header_page_content_buttons a span.title:hover {
+#header_basic_content_left #userlinks a span.title:hover, #header_page_content_buttons a span.title:hover, a#page_add_content span.title:hover {
   opacity: 0;
 }
 
@@ -365,4 +365,45 @@ div#header_page_content_buttons ul li a:hover img {
   padding-top: 90px;
   padding-left: 5px;
   padding-right: 5px;
+}
+
+
+/* FIXED BUTTON */
+a#page_add_content {
+  background-color: {color_500};
+  box-shadow: 0px 0px 10px {color_300};
+  width: 60px;
+  height: 60px;
+  position: fixed;
+  display: block;
+  bottom: 20px;
+  right: 10%;
+  border-radius: 25px;
+  transition-duration: 0.5s;
+  transition-property: background-color, box-shadow;
+}
+
+a#page_add_content img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin: 10px auto 10px auto;
+}
+
+a#page_add_content:hover {
+  background-color: {color_600};
+  box-shadow: 0px 0px 10px {color_400};
+}
+
+a#page_add_content span.title {
+  position: absolute;
+  top: 35px;
+  right: 70px;
+  padding: 5px;
+}
+
+a#page_add_content span.title:after {
+  top: 10px;
+  right: -9px;
+  border-color: transparent transparent transparent #000;
 }

@@ -387,7 +387,7 @@ class View {
             else
                 $cat = $catarray[0].'-'.$catarray[$j];
 
-            $construct['_categories'] .= '<a href="projects/browse/category/'.$cat.'">'.$this->datas_category[$cat].'</a>';
+            $construct['_categories'] .= '<a href="index/default/category/'.$cat.'">'.$this->datas_category[$cat].'</a>';
             if (count($catarray) > 1 && $j == 0)
                 $construct['_categories'] .= ' » ';
         }

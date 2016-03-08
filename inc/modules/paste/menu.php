@@ -39,23 +39,7 @@ class PasteMenu {
                                    'force_login' => FALSE);
 
         // Page menu
-        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
-
-        if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="paste" '.
-                               ((!isset($this->page[2])) ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/paste.png" alt="paste" />
-                               <span>'.i18n('Latest entries').'</span></a></li>';
-
-        if ($views['new'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="paste/new" '.
-                               ((isset($this->page[2]) && $this->page[2] == 'new') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/paste-new.png" alt="paste-new" />
-                               <span>'.i18n('Paste!').'</span></a></li>';
-
-        $this->pagemenu .= '<li><a></a></li></ul></div>';
+        $this->pagemenu = '';
     }
 
     function getNotepadMenu()
@@ -63,8 +47,21 @@ class PasteMenu {
         return $this->notepadmenu;
     }
 
-    function getPageMenu()
+    function getPageMenu($page_title)
     {
+        $this->pagemenu .= '
+            <div id="header_page_content_title">
+              <a href="paste"><img src="public/images/icons/icon_paste.png" alt="notepad" class="project" /><img src="public/images/icons/goback.png" alt="" class="back" /></a>
+              <h1 class="project">'.i18n('Notepad').'</h1>'.(($page_title != i18n('Notepad')) ? '<h1 class="page">'.$page_title.'</h1>' : '').'
+            </div>';
+
+        $show = TRUE;
+        if (isset($this->page[2]) && $this->page[2] == 'new')
+            $show = FALSE;
+
+        if ($show)
+            $this->pagemenu .= '<a href="paste/new" id="page_add_content"><img src="public/images/icons/icon_write.png" alt="notepad-add" /><span class="title">'.i18n('Paste something on the notepad').'</span></a>';
+
         return $this->pagemenu;
     }
 }

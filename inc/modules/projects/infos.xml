@@ -2,17 +2,14 @@
 <module active="TRUE">
   <name name="Projects"/>
   <description>
-    A module for viewing, browsing and adding projects to the forge.
+    A module for adding projects to the forge.
   </description>
 
   <dependencies/>
 
   <views>
-    <view name="default" active="TRUE"/>
     <view name="add" active="TRUE"/>
-    <view name="browse" active="TRUE"/>
     <view name="delete" active="TRUE"/>
-    <view name="tags" active="TRUE"/>
   </views>
 
   <behavior module-position="1" view-position="2"/>

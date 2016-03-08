@@ -32,44 +32,10 @@ class ProjectsMenu {
             $views[(string) $view['name']] = (string) $view['active'];
 
         // Notepad menu
-        $this->notepadmenu = array('module' => 'projects',
-                                   'link' => 'projects',
-                                   'title' => i18n('Projects'),
-                                   'position' => 1,
-                                   'force_login' => FALSE);
+        $this->notepadmenu = '';
 
         // Page menu
-        $this->pagemenu = '<div id="menu"><ul><li><a></a></li>';
-
-        if ($views['default'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="projects" '.
-                               ((!isset($this->page[2])) ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/projects-latest.png" alt="projects" />
-                               <span>'.i18n('Latest projects').'</span></a></li>';
-
-        if ($views['browse'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="projects/browse" '.
-                               ((isset($this->page[2]) && $this->page[2] == 'browse') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/projects-browse.png" alt="projects-browse" />
-                               <span>'.i18n('Browse all projects').'</span></a></li>';
-
-        if ($views['tags'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="projects/tags" '.
-                               ((isset($this->page[2]) && $this->page[2] == 'tags') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/project-tags.png" alt="projects-tags" />
-                               <span>'.i18n('Tags cloud').'</span></a></li>';
-
-        if ($views['add'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="projects/add" '.
-                               ((isset($this->page[2]) && $this->page[2] == 'add') ?
-                               'class="current"' : '').'>
-                               <img src="public/images/icons/user-projectadd.png" alt="projects-add" />
-                               <span>'.i18n('Add a project').'</span></a></li>';      
-
-        $this->pagemenu .= '<li><a></a></li></ul></div>';
+        $this->pagemenu = '';
     }
 
     function getNotepadMenu()

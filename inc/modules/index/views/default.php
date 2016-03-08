@@ -382,7 +382,7 @@ class View {
                         else
                             $cat = $catarray[0].'-'.$catarray[$j];
 
-                        $pjcat .= '<a href="projects/browse/category/'.$cat.'">'.$this->categories[$cat].'</a>';
+                        $pjcat .= '<a href="index/default/category/'.$cat.'">'.$this->categories[$cat].'</a>';
                         if (count($catarray) > 1 && $j == 0)
                             $pjcat .= ' » ';
                     }
