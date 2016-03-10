@@ -1308,7 +1308,9 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
                          array('n' => $first_page)).'</a>';
 
         if ($current_page - 4 > $first_page)
-            $str .= '<strong>…</strong>';
+            $str .= '<a href="'.crtlnk($current_page - 1).'">'.
+                    i18n('Previous (%(n)d)', array('n' => $current_page - 1)).
+                    '</a><strong>…</strong>';
 
         for ($i=($current_page - 4); $i<($current_page + 5); $i++)
         {
@@ -1324,7 +1326,8 @@ function generate_pagination($total, $max, $page, $plink, $slink='', $f=FALSE)
         }
 
         if ($final_i < $last_page)
-            $str .= '<strong>…</strong>';
+            $str .= '<strong>…</strong><a href="'.crtlnk($current_page + 1).'">'.
+                    i18n('Next (%(n)d)', array('n' => $current_page + 1)).'</a>';
 
         if ($current_page != $last_page)
             $str .= '<a href="'.crtlnk($last_page).'">'.
