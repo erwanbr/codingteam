@@ -17,7 +17,7 @@
 class ProjectsMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
-    
+
     function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database

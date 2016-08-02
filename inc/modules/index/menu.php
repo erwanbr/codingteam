@@ -17,7 +17,7 @@
 class IndexMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
-    
+
     function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
@@ -51,7 +51,8 @@ class IndexMenu {
     {
         $this->pagemenu .= '
             <div id="header_page_content_title">
-              <h1>'.$page_title.'</h1>
+              <a href="index"><img src="public/images/logos/ct_cube_material.png" alt="projects list" class="project" /><img src="public/images/icons/goback.png" alt="" class="back" /></a>
+              <h1 class="project">'.i18n('Projects list').'</h1>
             </div>';
 
         return $this->pagemenu;

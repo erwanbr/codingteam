@@ -40,7 +40,7 @@
     <h3><a href="project/<?=$project['dbname'];?>"><?=$project['name'];?></a></h3>
     <span class="desc"><?=$project['text'];?>&nbsp;</span>
 
-    <span class="text_minus" style="float: right;padding-right: 2px;line-height: 14.5px;">
+    <span class="text_minus category">
       <?=$project['categories'];?></span>
   </div>
 <? endforeach; ?>
@@ -65,49 +65,33 @@
 <div class="content_left">
   <h2><?=i18n('Projects news');?></h2>
 
-  <table style="width: 100%;">
-  <?php foreach($news as $new): ?>
-    <tr>
-      <td style="width: 24px;vertical-align: top;">
-        <img src="<?=$new['logourl'];?>" alt="news logo" style="width: 24px;" />
-      </td>
-      <td style="vertical-align: top;padding-bottom: 10px;">
-        <a href="<?=$new['link'];?>" title="<?=$new['title'];?>">
-          <strong><?=$new['news'];?></strong></a><br />
-        <span class="text_minus">
-          <?=$new['project'];?> - <?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span></span>
-      </td>
-    </tr>
-  <?php endforeach; ?>
-  </table>
+  <div class="table_view">
+    <?php foreach($news as $new): ?>
+      <div class="table_line">
+        <a href="<?=$new['project'];?>" title="<?=$new['title'];?>"><img src="<?=$new['logourl'];?>" alt="<?=$new['title'];?>" /></a>
+        <h3><a href="<?=$new['link'];?>"><?=$new['news'];?></a></h3>
+        <span class="text_minus"><?=$new['infos_a'];?> - <span title="<?=$new['infos_date'];?>"><?=$new['infos_b'];?></span></span>
+      </div>
+    <?php endforeach; ?>
+  </div>
 
   </div>
-  <div class="content_sidebar">
+  <div class="content_right">
 
   <h2><?=i18n('A few statistics');?></h2>
-  <table style="padding-left: 10px;width: 100%;">
-    <tr>
-      <td style="width: 20px;"><img src="public/images/icons/project-homepage.png" alt="registered projects" /></td>
-      <td><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></td>
+  <div class="grid">
+    <div class="left_column">
+      <div class="cell cell1" style="background-image: url('public/images/icons/homepage_grid_projects.png');"><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></div>
+      <div class="cell cell3" style="background-image: url('public/images/icons/homepage_grid_bugs.png');"><?=i18n('%(val)s reported bugs', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></div>
+      <div class="cell cell5" style="background-image: url('public/images/icons/homepage_grid_forumtopics.png');"><?=i18n('%(val)s forum topics', array('val' => '<strong>'.$stats_forum.'</strong>'));?></div>
+          </div>
+    <div class="right_column">
+      <div class="cell cell2" style="background-image: url('public/images/icons/homepage_grid_users.png');"><?=i18n('%(val)s registered users', array('val' => '<strong>'.$stats_users.'</strong>'));?></div>
+      <div class="cell cell4" style="background-image: url('public/images/icons/homepage_grid_commits.png');"><?=i18n('%(val)s commits stored', array('val' => '<strong>'.$stats_ci.'</strong>'));?></div>
+      <div class="cell cell6" style="background-image: url('public/images/icons/homepage_grid_doc.png');"><?=i18n('%(val)s documentation pages', array('val' => '<strong>'.$stats_doc.'</strong>'));?></div>
+    </div>
+  </div>
 
-      <td style="width: 20px;"><img src="public/images/icons/users-registered.png" alt="registered users" /></td>
-      <td><?=i18n('%(val)s registered users', array('val' => '<strong>'.$stats_users.'</strong>'));?></td>
-    </tr>
-    <tr>
-      <td style="width: 20px;"><img src="public/images/icons/project-bug.png" alt="project bug" /></td>
-      <td><?=i18n('%(val)s reported bugs', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></td>
-
-      <td style="width: 20px;"><img src="public/images/icons/project-commits.png" alt="project commit" /></td>
-      <td><?=i18n('%(val)s commits stored', array('val' => '<strong>'.$stats_ci.'</strong>'));?></td>
-    </tr>
-    <tr>
-      <td style="width: 20px;"><img src="public/images/icons/project-forum.png" alt="project forum" /></td>
-      <td><?=i18n('%(val)s forum topics', array('val' => '<strong>'.$stats_forum.'</strong>'));?></td>
-
-      <td style="width: 20px;"><img src="public/images/icons/project-documentation.png" alt="project doc" /></td>
-      <td><?=i18n('%(val)s documentation pages', array('val' => '<strong>'.$stats_doc.'</strong>'));?></td>
-    </tr>
-  </table>
 </div>
 
 <p class="spacer">&nbsp;</p>

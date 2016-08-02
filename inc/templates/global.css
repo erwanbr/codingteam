@@ -1,5 +1,10 @@
 /* CONTENT ORGANIZATION */
 div.content_left {
+  width: 49%;
+  float: left;
+}
+
+div.content_left_main {
   width: 68%;
   float: left;
 }
@@ -10,11 +15,90 @@ div.content_sidebar {
   overflow: hidden;
 }
 
+div.content_right {
+  width: 49%;
+  margin-left: 51%;
+}
+
+/* MULTICOLORED GRIDS */
+div.grid {
+  margin: 10px;
+  position: relative;
+}
+
+div.grid div.left_column {
+  position: absolute;
+  width: 50%
+}
+
+div.grid div.right_column {
+  position: relative;
+  margin-left: 50%;
+  width: 50%;
+}
+
+div.cell {
+  background-position: 10px center;
+  background-repeat: no-repeat;
+  padding: 25px 5px 25px 70px;
+  color: #fff;
+}
+
+div.cell strong {
+  display: block;
+}
+
+div.cell1 {
+  background-color: {color_400};
+}
+
+div.cell2 {
+  background-color: {color_500};
+}
+
+div.cell3 {
+  background-color: {color_600};
+}
+
+div.cell4 {
+  background-color: {color_700};
+}
+
+div.cell5 {
+  background-color: {color_800};
+}
+
+div.cell6 {
+  background-color: {color_900};
+}
+
+
+/* TABLE LIKE VIEWS */
+div.table_view {
+  margin-top: 10px;
+  width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+div.table_line {
+  clear: both;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid {color_50};
+}
+
+div.table_view img {
+  width: 48px;
+  float: left;
+  margin-right: 10px;
+}
+
 
 /* BASIC STYLES */
 #page .text_minus {
   font-size: 0.90em;
-  color: {color_400};
+  color: {color_500};
   font-style: italic;
 }
 
@@ -59,7 +143,7 @@ div.content_sidebar {
 #page .background_diff_add {
   background-color: #BBFFBB;
 }
- 
+
 #page .background_diff_del {
   background-color: #FFBBBB;
 }
@@ -79,6 +163,7 @@ div.content_sidebar {
 }
 
 #page h2 {
+  margin-top: 20px;
   font-size: 1.5em;
   padding: 8px 5px 5px 5px;
   border-bottom: 2px solid {color_50};
@@ -165,14 +250,14 @@ div.content_sidebar {
 #page ul.actiontools {
   padding: 0px;
 }
- 
+
 #page ul.actiontools li {
   list-style-image: none;
   list-style-type: none;
   padding: 0px;
   margin: 0px;
 }
- 
+
 #page ul.actiontools li a, #page input.actionbutton {
   padding: 8px 5px 8px 30px;
   display: block;
@@ -180,7 +265,7 @@ div.content_sidebar {
   background-repeat: no-repeat;
   background-position: 5px 50%;
 }
- 
+
 #page ul.actiontools li a:hover, #page input.actionbutton:hover {
   text-decoration: none;
   color: {color_400};
@@ -372,12 +457,16 @@ div.content_sidebar {
 /* PROJECTS LIST EXPLORING */
 div.projects_box {
   margin-top: 20px;
-  width: 85%;
-  min-width: 990px;
+  width: 98%;
   margin-left: auto;
   margin-right: auto;
 }
 
+@media (max-width: 640px) {
+  div.projects_box {
+    width: 100%;
+  }
+}
 
 div.projects_box div.project_order {
   text-align: right;
@@ -390,6 +479,12 @@ div.projects_box div.project_order div.criteria {
   margin-left: 10px;
   font-size: 0.9em;
   padding: 5px;
+}
+
+@media (max-width: 640px) {
+  div.projects_box div.project_order div.criteria {
+    display: none;
+  }
 }
 
 div.projects_box div.project_order div.current {
@@ -410,6 +505,12 @@ div.projects_browsing img {
   margin-right: 10px;
 }
 
+@media (max-width: 640px) {
+  div.projects_browsing img {
+    /*margin-top: 5px;*/
+  }
+}
+
 #page div.projects_browsing h3 {
   font-size: 1.2em;
 }
@@ -418,12 +519,37 @@ div.projects_browsing span.desc {
   color: {color_400};
 }
 
+@media (max-width: 640px) {
+  div.projects_browsing span.desc {
+    display: none;
+  }
+}
+
+div.projects_browsing span.category {
+  float: right;
+  padding-right: 2px;
+  line-height: 14.5px;
+}
+
+@media (max-width: 640px) {
+  div.projects_browsing span.category {
+    float: none;
+    display: block;
+  }
+}
+
 div.projects_browsing span.date, div.projects_browsing span.download {
   background-repeat: no-repeat;
   background-position: left center;
   padding-left: 20px;
   margin-left: 30px;
   float: right;
+}
+
+@media (max-width: 640px) {
+  div.projects_browsing span.date, div.projects_browsing span.download {
+    margin-top: 0;
+  }
 }
 
 div.projects_browsing span.download {
@@ -512,7 +638,7 @@ div.pagination_box div.pagination_infos {
 
 
 
-/* SIDEBAR MENU  - à virer ??? 
+/* SIDEBAR MENU  - à virer ???
 #menu {
   position: absolute;
 }
@@ -676,21 +802,21 @@ div.pagination_box div.pagination_infos {
   padding: 10px;
   margin: 0px 2px 0px 2px;
 }
- 
+
 #page thead tr th {
   background-color: #dbdbdb;
   padding: 5px;
 }
- 
+
 #page th.current-th {
   background-color: #e5d7c5;
 }
- 
+
 #page tfoot tr td {
   border-bottom: 1px #dedede solid;
   background-color: #f4f4f4;
 }
- 
+
 #page td.current-td {
   background-color: #fff2e2;
 }
@@ -739,7 +865,7 @@ div.pagination_box div.pagination_infos {
   margin-top: 10px;
   margin-bottom: 10px;
 }
- 
+
 #page div.code div.lines {
   padding-right: 5px;
   padding-left: 5px;
@@ -748,7 +874,7 @@ div.pagination_box div.pagination_infos {
   position: absolute;
   width: 1.7em;
 }
- 
+
 #page div.code div.src {
   margin-top: 0px;
   margin-bottom: 0px;
@@ -757,7 +883,7 @@ div.pagination_box div.pagination_infos {
   overflow: auto;
   display: block;
 }
- 
+
 #page div.code pre {
   min-width: 100%;
   width: 100%;
@@ -777,7 +903,7 @@ div.pagination_box div.pagination_infos {
   padding-top: 3px;
   padding-bottom: 3px;
 }
- 
+
 #page div.code span.line {
   padding-left: 10px;
 }
@@ -785,11 +911,11 @@ div.pagination_box div.pagination_infos {
 #page .background_code_ln {
   background-color: #eee8d5;
 }
- 
+
 #page div.code .background_code_first {
   background-color: #fefbf3;
 }
- 
+
 #page div.code .background_code_second {
   background-color: #fefdf9;
 }
@@ -1064,27 +1190,27 @@ div.pagination_box div.pagination_infos {
 #page ul.timeline li.t-download {
   background-image: url('../../../public/images/icons/project-download.png');
 }
- 
+
 #page ul.timeline li.t-bugs, #page ul.timeline li.t-bugs-updates {
   background-image: url('../../../public/images/icons/project-roadmap.png');
 }
- 
+
 #page ul.timeline li.t-news {
   background-image: url('../../../public/images/icons/project-news.png');
 }
- 
+
 #page ul.timeline li.t-doc {
   background-image: url('../../../public/images/icons/project-documentation.png');
 }
- 
+
 #page ul.timeline li.t-browse {
   background-image: url('../../../public/images/icons/project-code.png');
 }
- 
+
 #page ul.timeline li.t-forum, #page ul.timeline li.t-forum-answers {
   background-image: url('../../../public/images/icons/project-forum.png');
 }
- 
+
 #page ul.timeline li.t-i18n {
   background-image: url('../../../public/images/icons/project-i18n.png');
 }
@@ -1122,20 +1248,20 @@ div.pagination_box div.pagination_infos {
   background-color: #fafafa;
   border-bottom: 1px #f0f0f0 dashed;
 }
- 
+
 #page .fstree ul li {
   list-style-type: none;
   list-style-image: none;
   float: left;
 }
- 
+
 #page .fstree ul li a {
   padding-left: 20px;
   display: block;
   width: auto;
   font-weight: bold;
 }
- 
+
 #page .fstree ul li a:hover {
   text-decoration: none;
 }
@@ -1143,14 +1269,14 @@ div.pagination_box div.pagination_infos {
 #page .fstree .current a {
   color: #000;
 }
- 
+
 #page .fstree .dir {
-  font-style: italic; 
+  font-style: italic;
   background: transparent url('../../../public/images/icons/folder_24.png') center left no-repeat;
   background-size: 18px;
   line-height: 18px;
 }
- 
+
 #page .fstree .file {
   background: transparent url('../../../public/images/icons/document_24.png') center left no-repeat;
   background-size: 18px;
@@ -1195,7 +1321,7 @@ div.pagination_box div.pagination_infos {
 #page .project-news .content {
   padding: 0 10px 10px 10px;
 }
- 
+
 #page .project-news .infos {
   padding-top: 15px;
   text-align: right;
@@ -1230,7 +1356,7 @@ div.pagination_box div.pagination_infos {
   border: 1px #666666 solid;
   border-radius: 5px;
 }
- 
+
 #page div.translate span.string {
   display: block;
   padding: 5px;
@@ -1243,28 +1369,28 @@ div.pagination_box div.pagination_infos {
   border-left: 1px #698B22 solid;
   background-color: #FDF5E6;
 }
- 
+
 #page div.translate span.head {
   font-weight: bold;
   color: #4F4F4F;
 }
- 
+
 #page div.translate hr {
   width: 100%;
 }
- 
+
 #page div.translate div.proposal {
   margin-top: 10px;
   padding: 10px;
   border: 1px #ccc solid;
 }
- 
+
 #page div.translate div.proposal strong {
   width: 150px;
   display: inline-block;
   margin-bottom: 5px;
 }
- 
+
 #page div.translate input[type="text"] {
   width: 50%;
 }
@@ -1488,7 +1614,7 @@ div.pagination_box div.pagination_infos {
   border: 1px #FF7F24 solid;
   background-color: #FFE7BA;
 }
- 
+
 #page div.info {
   border: 1px #9ACD32 solid;
   background-color: #FAFAD2;

@@ -32,7 +32,7 @@ class View {
         if (!empty($this->page[3]) && !empty($this->page[4]))
         {
             $this->listby = htmlspecialchars($this->page[3]);
-            $this->keyword = htmlspecialchars($this->page[4]); 
+            $this->keyword = htmlspecialchars($this->page[4]);
         }
 
         require(CT_BASEDIR.'/inc/data/language.php');
@@ -61,7 +61,7 @@ class View {
                     $title = i18n('Browsing projects filed under %(category)s', array('category' => $categories[$this->keyword]));
                 }
                 break;
-            
+
             case 'license':
                 if (!array_key_exists($this->keyword, $licenses))
                     $this->error->displayError(i18n('Bad request.'), 0);
@@ -147,7 +147,7 @@ class View {
         $construct['__tpl__'] = 'default.tpl';
 
         $news_limit = 5;
-        
+
         $this->project = getClass('projects.projects', $this->ct_db);
 
         // Welcome message
@@ -215,7 +215,7 @@ class View {
             $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
             $_new['news_full'] = htmlspecialchars($list[$i]['title']);
 
-            require_once(CT_BASEDIR.'/inc/classes/textview.php');    
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
             $textview = new Textview();
 
             $basetext = map_str($list[$i]['text'], 100);
@@ -229,8 +229,7 @@ class View {
             $_new['infos_b'] = i18nDate($list[$i]['datetime'],
                                         $this->lang, TRUE);
 
-            $_new['project'] = '<a href="project/'.$project_dbname.'">'.
-                                 $project_name.'</a>';
+            $_new['project'] = 'project/'.$project_dbname;
 
             $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
             if ($project_logo == '!none!')
@@ -270,7 +269,7 @@ class View {
                 mb_ereg("^[0-9]+$", $this->checktwo))
                 $page = $this->checktwo;
             elseif (!isset($page))
-                $page = FALSE; 
+                $page = FALSE;
 
             $max = 15;
             if(!$page)
@@ -365,7 +364,7 @@ class View {
                     $date = mb_substr($project['date'], 0, 10);
 
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
-        
+
                     if ($logo == '!none!')
                         $logourl = 'public/images/icons/project-logo_128.png';
                     elseif (file_exists(CT_BASEDIR.'/'.$file))
@@ -393,7 +392,7 @@ class View {
                                       'logourl'    => $logourl,
                                       'text'       => $text,
                                       'website'    => $website,
-                                      'downloads'  => $downloads,
+                                      'downloads'  => i18nNumber($downloads, $this->lang),
                                       'category'   => $category,
                                       'date'       => i18nDate($date, $this->lang),
                                       'categories' => $pjcat));
