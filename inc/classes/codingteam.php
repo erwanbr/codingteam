@@ -35,7 +35,6 @@ define('CT_BASEDIR', $basedir);
 // Require all global functions
 require(dirname(__FILE__).'/../globalFunctions.php');
 
-
 /**
  * CodingTeam class
  */
@@ -102,7 +101,7 @@ class CodingTeam
             Header ('Location: '.CT_BASEURL.'index');
             exit();
         }
- 
+
         // List all available language
         $langlist = array('en');
         $langdir = opendir(CT_BASEDIR.'/i18n/');
@@ -116,12 +115,12 @@ class CodingTeam
         {
             $accept_language = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
 
-            foreach ($accept_language as $value) 
+            foreach ($accept_language as $value)
             {
                 // Get the language code
                 $choice = mb_substr($value, 0, 2);
 
-                // Check if the language is in the list 
+                // Check if the language is in the list
                 if (in_array($choice, $langlist))
                 {
                     $lang = $choice;

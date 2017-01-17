@@ -7,20 +7,14 @@
 
 <p class="spacer" style="height: 5px;">&nbsp;</p>
 
-<div class="projects_box">
+<div class="prettylist_box">
 <h2><?=$subtitle;?></h2>
 
-<div class="project_order">
+<div class="prettylist_order">
   <div class="criteria <? if ($orderby == 'name'): ?>current<? endif; ?>">
     <a href="index/default<?=$link;?>name:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
     <a href="index/default<?=$link;?>name:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
     <?=i18n('Project name');?>
-  </div>
-
-  <div class="criteria <? if ($orderby == 'date'): ?>current<? endif; ?>">
-    <a href="index/default<?=$link;?>date:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
-    <a href="index/default<?=$link;?>date:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
-    <?=i18n('Registered');?>
   </div>
 
   <div class="criteria <? if ($orderby == 'downloads'): ?>current<? endif; ?>">
@@ -28,11 +22,17 @@
     <a href="index/default<?=$link;?>downloads:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
     <?=i18n('Downloads');?>
   </div>
+
+  <div class="criteria <? if ($orderby == 'date'): ?>current<? endif; ?>">
+    <a href="index/default<?=$link;?>date:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
+    <a href="index/default<?=$link;?>date:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
+    <?=i18n('Registered');?>
+  </div>
 </div>
 
 <? if ($nb_prj > 0): ?>
 <? foreach ($projects as $project): ?>
-  <div class="projects_browsing">
+  <div class="prettylist_browsing">
     <span class="date"><?=$project['date'];?></span>
     <span class="download"><?=$project['downloads'];?></span>
 

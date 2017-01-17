@@ -41,7 +41,7 @@ class head_member {
                 if (!is_scalar($_POST['login_nickname']) &&
                     !is_scalar($_POST['login_password']))
                     exit('Error.');
-        
+
                 if (!$this->ct_session->isLogged())
                 {
                     if(!empty($_POST['auto']))
@@ -130,10 +130,10 @@ class head_member {
             $jid = md5(htmlspecialchars($user->getJid()));
 
             $omnipresence = $this->config->get('jabber', 'omnipresence-url');
-            
+
             $file = 'public/upload/avatars/'.$nickname;
             $none = 'public/images/icons/user-avatar_128.png';
-        
+
             if ($avatar == '!jabber!')
                 $logourl = $omnipresence.'avatar.php?hash='.$jid.
                            '&amp;default='.CT_BASEURL.$none;
@@ -157,38 +157,53 @@ class head_member {
                                                        $user->getDashboard_lastelement());
 
             echo '
-              <div id="user">
-                <img src="public/images/icons/user_menu.png" alt="menu" />
-                <ul>
-                  <li><a href="users/show/'.$nickname.'">
-                    <img src="public/images/icons/user-profile.png" alt="profile" /><span>'.i18n('User profile').'</span></a></li>
-                  <li><a href="users/briefcase">
-                    <img src="public/images/icons/user-briefcase.png" alt="briefcase" /><span>'.i18n('Briefcase').'</span></a></li>
-                  <li><a href="users/register/'.$nickname.'">
-                    <img src="public/images/icons/user-profileedit.png" alt="edit" /><span>'.i18n('Edit profile').'</span></a></li>
-                  <li><a href="projects/add">
-                    <img src="public/images/icons/user-projectadd.png" alt="add" /><span>'.i18n('Add a project').'</span></a></li>
-                  <li><a href="teams/create">
-                    <img src="public/images/icons/user-teamcreate.png" alt="create" /><span>'.i18n('Create a team').'</span></a></li>
-                  <li><a href="users/logout">
-                    <img src="public/images/icons/user-logout.png" alt="logout" /><span>'.i18n('Log out').'</span></a></li>
-                </ul>
-              </div>
-              <div id="userlinks">
-                <a href="users/messages">
-                  <img src="public/images/icons/user_messages.png" alt="messages" /><div id="up_mess_elem">'.
-                  (($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                  </div><span class="title">'.i18n('Messages').'</span></a>
+              <li class="user" style="background-image: url(\''.$logourl.'\');">
+                <a href="users/show/'.$nickname.'">'.$nickname.'</a>
+              </li>
 
+              <li class="useractions">
                 <a href="dashboard">
-                  <img src="public/images/icons/user_dashboard.png" alt="dashboard" /><div id="up_dash_elem">'.
-                  (($activities > 0) ? '<span>'.$activities.'</span>' : '').'
-                  </div><span class="title">'.i18n('Dashboard').'</span></a>
-              </div>
+                  <div id="up_dash_elem">'.(($activities > 0) ? '<span>'.$activities.'</span>' : '').'
+                  </div>'.i18n('Dashboard').'</a></li>
+
+              <li class="useractions">
+                <a href="users/messages">
+                  <div id="up_mess_elem">'.(($unread > 0) ? '<span>'.$unread.'</span>' : '').'
+                  </div>'.i18n('Messages').'</a></li>
+
+              <li><a href="users/briefcase">'.i18n('Briefcase').'</a></li>
+              <li><a href="users/register/'.$nickname.'">'.i18n('Edit profile').'</a></li>
+              <li><a href="projects/add">'.i18n('Add a project').'</a></li>
+              <li><a href="teams/create">'.i18n('Create a group').'</a></li>
+              <li><a href="users/logout">'.i18n('Log out').'</a></li>
+
 
             <script type="text/javascript">
 
 initial_title = document.title;
+
+function sendNotification(title, text)
+{
+  /*
+  #TODO: develop this function.
+
+  if ((\'Notification\' in window))
+  {
+    if (Notification.permission !== \'denied\')
+      Notification.requestPermission(function (permission) {
+        if(!(\'permission\' in Notification)) {
+          Notification.permission = permission;
+        }
+      });
+
+    if (Notification.permission === \'granted\')
+      var notification = new Notification(title,
+        {icon: \'public/images/logos/ct_cube.png\',
+         body: text});
+  }
+  */
+}
+
 
 function update_informations()
 {
@@ -223,7 +238,13 @@ window.setInterval(function interval_user()
     sp2.innerHTML = \'\';
 
   if (dashboard > 0 || messages > 0)
+  {
     document.title = \'(\' + (dashboard + messages) + \') \' + initial_title;
+
+    sendNotification(\''.i18n('%(total)s new activities!', array('total' => '\'+(dashboard + messages)+\'')).'\',
+                     \''.i18n('You should take a look at your account.').'\');
+
+  }
   else
     document.title = initial_title;
 

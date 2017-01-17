@@ -1,3 +1,11 @@
+
+
+
+
+
+
+
+<!--
 <h1><?=i18n('Messages');?></h1>
 
 <p class="spacer">&nbsp;</p>
@@ -29,3 +37,5 @@
 
   <p class="spacer" style="clear: both;">&nbsp;</p>
 <? endforeach; ?>
+
+-->

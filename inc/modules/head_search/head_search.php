@@ -47,11 +47,6 @@ class head_search {
         echo '
         <form action="search/" method="get">
 
-          <div style="position: relative;"><a href="projects/add" style="float: left;padding-right: 10px;" class="addprjicon">
-            <img src="public/images/icons/addproject_24.png" alt="add a project" />
-            <span class="title">'.i18n('Add a project').'</span>
-          </a></div>
-
           <div class="input">';
 
         if ($this->page[1] == 'project' && isset($this->page[2]))
@@ -59,14 +54,14 @@ class head_search {
             echo '<input type="hidden" name="project" value="'.
                  htmlspecialchars($this->page[2]).'" />';
 
-            $text = i18n('Search in this project');
+            $text = i18n('This project');
         }
         else
-            $text = i18n('Search');
+            $text = i18n('Forge');
 
         echo '<label for="inputsearch">'.$text.'</label>
               <input type="text" size="10" maxlength="255" name="keyword"
-                                                         id="inputsearch" />
+                     id="inputsearch" placeholder="'.i18n('Search').'" />
           </div>
 
         </form>';

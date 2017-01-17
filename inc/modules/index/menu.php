@@ -34,7 +34,7 @@ class IndexMenu {
         // Notepad menu
         $this->notepadmenu = array('module' => 'index',
                                    'link' => 'index',
-                                   'title' => i18n('Projects list'),
+                                   'title' => i18n('Projects'),
                                    'position' => 0,
                                    'force_login' => FALSE);
 
@@ -49,13 +49,17 @@ class IndexMenu {
 
     function getPageMenu($page_title)
     {
-        $this->pagemenu .= '
-            <div id="header_page_content_title">
-              <a href="index"><img src="public/images/logos/ct_cube_material.png" alt="projects list" class="project" /><img src="public/images/icons/goback.png" alt="" class="back" /></a>
-              <h1 class="project">'.i18n('Projects list').'</h1>
-            </div>';
+        $this->pagemenu .= '';
 
-        return $this->pagemenu;
+        return array(// Module menu
+                     $this->pagemenu,
+                     // Page title and URL
+                     array(),
+                     // Additional menu
+                     '',
+                     // Page logo
+                     'public/images/logos/ct_cube.png'
+                     );
     }
 }
 ?>

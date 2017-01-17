@@ -14,28 +14,41 @@
   <body>
   <div id="container">
 
-    <div id="header">
-      <div id="header_basic">
-        <div id="header_basic_content">
-          <div id="header_basic_content_right">
-            <ul>
-              {tpl:notepadmenu}
-              <!--<li><a href="http://codingteam.net/project/codingteam/doc">Get help</a></li>-->
-            </ul>
-          </div>
-          <div id="header_basic_content_left">
-            {view:head_member}
-          </div>
-        </div>
-      </div>
-      <div id="header_page">
-        <div id="header_page_content">
-          {view:pagemenu}
-        </div>
+    <div id="globalmenu">
+      <ul>
+        <li class="title">Forge</li>
+
+        {tpl:notepadmenu}
+
+        {view:head_member}
+      </ul>
+      <div id="footer">
+        <a href="http://codingteam.org">
+          <img src="public/images/logos/ct_cube_material.png" alt="CodingTeam" />
+          CodingTeam
+        </a>
       </div>
     </div>
 
+    <div id="header">
+      <div id="header_page">
+        <h1><a href="/index">{forge_title}</a></h1>
+        {view:pagename}
+
+        {view:head_search}
+
+        <img src="{view:pagelogo}" class="logo" alt="pagelogo" />
+
+        <div id="header_menu">
+          {view:pagemenu}
+        </div>
+      </div>
+
+    </div>
+
     <div id="content">
+      {view:additionalmenu}
+
       <div id="page">
         {view:pagecontent}
       </div>

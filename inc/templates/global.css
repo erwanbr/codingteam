@@ -20,6 +20,7 @@ div.content_right {
   margin-left: 51%;
 }
 
+
 /* MULTICOLORED GRIDS */
 div.grid {
   margin: 10px;
@@ -229,7 +230,7 @@ div.table_view img {
 }
 
 #page div.bigtext {
-  font-size: 1.1em;
+  font-size: 1.05em;
   text-align: justify;
 }
 
@@ -454,8 +455,8 @@ div.table_view img {
 }
 
 
-/* PROJECTS LIST EXPLORING */
-div.projects_box {
+/* PRETTY TABLE-LIKE LIST */
+div.prettylist_box {
   margin-top: 20px;
   width: 98%;
   margin-left: auto;
@@ -463,18 +464,18 @@ div.projects_box {
 }
 
 @media (max-width: 640px) {
-  div.projects_box {
+  div.prettylist_box {
     width: 100%;
   }
 }
 
-div.projects_box div.project_order {
+div.prettylist_box div.prettylist_order {
   text-align: right;
   margin-top: 0px;
   margin-bottom: 15px;
 }
 
-div.projects_box div.project_order div.criteria {
+div.prettylist_box div.prettylist_order div.criteria {
   display: inline;
   margin-left: 10px;
   font-size: 0.9em;
@@ -482,23 +483,23 @@ div.projects_box div.project_order div.criteria {
 }
 
 @media (max-width: 640px) {
-  div.projects_box div.project_order div.criteria {
+  div.prettylist_box div.prettylist_order div.criteria {
     display: none;
   }
 }
 
-div.projects_box div.project_order div.current {
+div.prettylist_box div.prettylist_order div.current {
   background-color: {color_50};
   border-radius: 5px;
 }
 
-div.projects_browsing {
+div.prettylist_browsing {
   display: block;
   border-bottom: 1px solid {color_50};
   padding: 5px;
 }
 
-div.projects_browsing img {
+div.prettylist_browsing img {
   float: left;
   width: 40px;
   height: 40px;
@@ -506,39 +507,39 @@ div.projects_browsing img {
 }
 
 @media (max-width: 640px) {
-  div.projects_browsing img {
+  div.prettylist_browsing img {
     /*margin-top: 5px;*/
   }
 }
 
-#page div.projects_browsing h3 {
+#page div.prettylist_browsing h3 {
   font-size: 1.2em;
 }
 
-div.projects_browsing span.desc {
+div.prettylist_browsing span.desc {
   color: {color_400};
 }
 
 @media (max-width: 640px) {
-  div.projects_browsing span.desc {
+  div.prettylist_browsing span.desc {
     display: none;
   }
 }
 
-div.projects_browsing span.category {
+div.prettylist_browsing span.category {
   float: right;
   padding-right: 2px;
   line-height: 14.5px;
 }
 
 @media (max-width: 640px) {
-  div.projects_browsing span.category {
+  div.prettylist_browsing span.category {
     float: none;
     display: block;
   }
 }
 
-div.projects_browsing span.date, div.projects_browsing span.download {
+div.prettylist_browsing span.date, div.prettylist_browsing span.download {
   background-repeat: no-repeat;
   background-position: left center;
   padding-left: 20px;
@@ -547,24 +548,24 @@ div.projects_browsing span.date, div.projects_browsing span.download {
 }
 
 @media (max-width: 640px) {
-  div.projects_browsing span.date, div.projects_browsing span.download {
+  div.prettylist_browsing span.date, div.prettylist_browsing span.download {
     margin-top: 0;
   }
 }
 
-div.projects_browsing span.download {
+div.prettylist_browsing span.download {
   font-weight: bold;
   background-image: url('../../../public/images/icons/project-download.png');
 }
 
-div.projects_browsing span.date {
+div.prettylist_browsing span.date {
   background-image: url('../../../public/images/icons/project-timeline.png');
 }
 
 
 /* PAGINATION STYLING */
 div.pagination_box {
-  width: 60%;
+  width: 75%;
   margin-left: auto;
   margin-right: auto;
   margin-top: 10px;
@@ -612,7 +613,41 @@ div.pagination_box div.pagination_infos {
 }
 
 
+/* PRIVATE MESSAGES */
+#messages_list {
+  height: 80%;
+  width: 80%;
+  margin-top: -10px;
+  position: absolute;
+  border-bottom: 3px solid {color_50};
+}
 
+#messages_list .users {
+  width: 20%;
+  min-width: 250px;
+  height: 100%;
+  float: left;
+  overflow: auto;
+}
+
+#messages_list .users div {
+  padding: 20px;
+  border-bottom: 3px solid {color_50};
+}
+
+#messages_list .users div h3 {
+  margin: 0;
+}
+
+#messages_list .users div:hover, #messages_list .users div.current, #messages_list .users div.new_message {
+  background-color: {color_50};
+  border-bottom: 3px solid {color_300};
+}
+
+#messages_list messages {
+  height: 100%;
+  width: 80%;
+}
 
 
 

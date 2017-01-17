@@ -17,7 +17,7 @@
 class PasteMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
-    
+
     function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
@@ -34,7 +34,7 @@ class PasteMenu {
         // Notepad menu
         $this->notepadmenu = array('module' => 'paste',
                                    'link' => 'paste',
-                                   'title' => i18n('Notepad'),
+                                   'title' => i18n('Snippets'),
                                    'position' => 4,
                                    'force_login' => FALSE);
 
@@ -49,11 +49,7 @@ class PasteMenu {
 
     function getPageMenu($page_title)
     {
-        $this->pagemenu .= '
-            <div id="header_page_content_title">
-              <a href="paste"><img src="public/images/icons/icon_paste.png" alt="notepad" class="project" /><img src="public/images/icons/goback.png" alt="" class="back" /></a>
-              <h1 class="project">'.i18n('Notepad').'</h1>'.(($page_title != i18n('Notepad')) ? '<h1 class="page">'.$page_title.'</h1>' : '').'
-            </div>';
+        $this->pagemenu .= '';
 
         $show = TRUE;
         if (isset($this->page[2]) && $this->page[2] == 'new')
@@ -62,7 +58,15 @@ class PasteMenu {
         if ($show)
             $this->pagemenu .= '<a href="paste/new" id="page_add_content"><img src="public/images/icons/icon_write.png" alt="notepad-add" /><span class="title">'.i18n('Paste something on the notepad').'</span></a>';
 
-        return $this->pagemenu;
+        return array(// Module menu
+                     $this->pagemenu,
+                     // Page title and URL
+                     array(),
+                     // Additional menu
+                     '',
+                     // Page logo
+                     'public/images/logos/ct_cube.png'
+                     );
     }
 }
 ?>

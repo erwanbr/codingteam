@@ -183,8 +183,8 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'messages-'.$this->view.'.tpl';
 
-        if ($this->view == 'default')
-        {
+        /*if ($this->view == 'default')
+        {*/
             if (isset($this->page[3]))
                 $page = (int)$this->page[3];
             else
@@ -265,8 +265,8 @@ class View {
             }
 
             $construct['messages'] = $mess;
-        }
-        elseif ($this->view == 'show')
+        /*}
+        else*/if ($this->view == 'show')
         {
             if (is_numeric($this->page[4]))
                 $pid = (int)$this->page[4];

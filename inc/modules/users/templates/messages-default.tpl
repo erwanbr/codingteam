@@ -1,3 +1,36 @@
+<div id="messages_list">
+
+  <div class="users">
+    <? if (is_array($messages)): ?>
+      <? foreach($messages as $mess): ?>
+        <div class="<?=(($mess['read']) ? '' : 'new_message');?>">
+          <h3><a href="users/messages/show/<?=$mess['postid'];?>"><?=$mess['subject'];?></a></h3>
+          <?=$mess['sender'];?> - <?=$mess['date'];?>
+        </div>
+      <? endforeach; ?>
+    <? else: ?>
+      <em><?=i18n('No messages.');?></em>
+    <? endif; ?>
+  </div>
+
+<div class="messages">
+coucou
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--
+
+
 <h1><?=i18n('Messages');?></h1>
 
 <ul class="actiontools" style="width: 250px;float: right;">
@@ -60,4 +93,6 @@
       </tr>
     <? endif; ?>
   </tbody>
-</table>
+</table
+
+-->

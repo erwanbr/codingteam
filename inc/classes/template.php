@@ -159,7 +159,7 @@ class Template {
                          mb_substr($this->lang, 0, 2).'-'.
                          str_replace('/', '-', getURLbyTags($this->page));
 
-        if ( (file_exists($cachenamefile) && 
+        if ( (file_exists($cachenamefile) &&
               filemtime($cachenamefile) < time() - ( 3600 * 24 * 7 )) ||
              !file_exists($cachenamefile) )
         {
@@ -191,7 +191,7 @@ class Template {
                                       $this->langlist, $this->lang);
 
                 $atom_array = $view_atom->showFeed();
-            
+
                 if (!is_array($atom_array))
                     $this->error->displayError(i18n('404 Document not found.'),
                                                0, '404 Not Found');
@@ -231,7 +231,7 @@ class Template {
                 foreach ($atom_array['threads'] as $thread)
                 {
                     $item = $xml->createElement('entry');
-                    $item->appendChild($xml->createElement('title', 
+                    $item->appendChild($xml->createElement('title',
                                                            $thread['title']));
 
                     $time = convertDate($thread['pubDate'],
@@ -262,7 +262,7 @@ class Template {
             }
 
             // Prepare the output
-            $xml->formatOutput = true; 
+            $xml->formatOutput = true;
             $tpl_show = $xml->saveXML();
 
             // Maximum files in cache
@@ -299,7 +299,7 @@ class Template {
         }
         else
             $tpl_show = file_get_contents($cachenamefile);
-        
+
         // Show the result
         echo $tpl_show;
     }
@@ -358,7 +358,7 @@ class Template {
                                      $this->langlist, $this->lang);
 
                 $rss_array = $view_rss->showFeed();
-            
+
                 if (!is_array($rss_array))
                     $this->error->displayError(i18n('404 Document not found.'),
                                                0, '404 Not Found');
@@ -375,7 +375,7 @@ class Template {
             $rss->setAttribute('version', '2.0');
             $rss->setAttribute('xmlns:dc', 'http://purl.org/dc/elements/1.1/');
             $xml->appendChild($rss);
-            
+
             $channel = $xml->createElement('channel');
             $rss->appendChild($channel);
 
@@ -414,7 +414,7 @@ class Template {
             }
 
             // Prepare the output
-            $xml->formatOutput = true; 
+            $xml->formatOutput = true;
             $tpl_show = $xml->saveXML();
 
             // Maximum files in cache
@@ -451,7 +451,7 @@ class Template {
         }
         else
             $tpl_show = file_get_contents($cachenamefile);
-        
+
         // Show the result
         echo $tpl_show;
     }
@@ -685,7 +685,7 @@ class Template {
                         $moduleview = 'views/'.$wished_view;
 
                         // Exit if view is disabled
-                        $is_active = $view['active']; 
+                        $is_active = $view['active'];
                         if ($is_active == 'FALSE')
                             $this->error->displayError(i18n('This feature has'.
                                    ' been disabled by an administrator.'), 0);
@@ -758,7 +758,7 @@ class Template {
         include($tpl_file);
 
         $page_content = ob_get_contents();
-        ob_end_clean(); 
+        ob_end_clean();
 
         /* Ok. Now, we have generated our view based on the template and the
          * view class related to the request.
@@ -859,7 +859,7 @@ class Template {
             $head['head_member']->getPageContent();
             $temp['view:head_member'] = ob_get_clean();
         }
-        
+
         if (array_key_exists('head_search', $head))
         {
             ob_start();
@@ -919,7 +919,13 @@ class Template {
         if (isset($menu))
         {
             $basemenu = $menu->getPageMenu($tmp_title[0]);
-            $temp['view:pagemenu'] = $basemenu;
+            $temp['view:pagemenu'] = $basemenu[0];
+            if (isset($basemenu[1][0]))
+                $temp['view:pagename'] = '<h1><a href="'.$basemenu[1][0].'">'.$basemenu[1][1].'</a></h1>';
+            else
+                $temp['view:pagename'] = '';
+            $temp['view:additionalmenu'] = $basemenu[2];
+            $temp['view:pagelogo'] = $basemenu[3];
         }
         else
             $temp['view:pagemenu'] = '';
@@ -962,22 +968,33 @@ class Template {
      * Color palettes are inspired by Google Material design guidelines.
      * More information: https://www.google.com/design/spec/style/color.html
      * All 10 available color palettes are:
-     * 0    blue            default, recommended
-     * 1    teal            recommended
-     * 2    grey            recommended
-     * 3    brown           recommended
-     * 4    black & white   recommended
-     * 5    purple
-     * 6    green
-     * 7    orange
-     * 8    cyan
-     * 9    pink
+     * 0    codingteam      default
+     * 1    blue
+     * 2    teal
+     * 3    grey
+     * 4    brown
+     * 5    cyan
+     * 6    purple
+     * 7    green
+     * 8    orange
+     * 9    black & white
      */
     function parseCSS ($colorpalette=0)
     {
         $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
 
-        if ($colorpalette == 0) // Default color palette (blue)
+        if ($colorpalette == 0) //Default color palette
+            $palette = array('color_50'  => '#fff',
+                             'color_100' => '#fafafa',
+                             'color_200' => '#f0f0f0',
+                             'color_300' => '#CECECE',
+                             'color_400' => '#ADADAD',
+                             'color_500' => '#2196f3',
+                             'color_600' => '#6A6E7D',
+                             'color_700' => '#5A5E6B',
+                             'color_800' => '#4D515C',
+                             'color_900' => '#000');
+        elseif ($colorpalette == 1) // Color palette n°1: blue
             $palette = array('color_50'  => '#e3f2fd',
                              'color_100' => '#bbdefb',
                              'color_200' => '#90caf9',
@@ -988,7 +1005,7 @@ class Template {
                              'color_700' => '#1976d2',
                              'color_800' => '#1565c0',
                              'color_900' => '#0d47a1');
-        elseif ($colorpalette == 1) // Color palette n°1: teal
+        elseif ($colorpalette == 2) // Color palette n°2: teal
             $palette = array('color_50'  => '#e0f2f1',
                              'color_100' => '#b2dfdb',
                              'color_200' => '#80cbc4',
@@ -999,7 +1016,7 @@ class Template {
                              'color_700' => '#00796b',
                              'color_800' => '#00695c',
                              'color_900' => '#004d40');
-        elseif ($colorpalette == 2) // Color palette n°2: grey
+        elseif ($colorpalette == 3) // Color palette n°3: grey
             $palette = array('color_50'  => '#eceff1',
                              'color_100' => '#cfd8dc',
                              'color_200' => '#b0bec5',
@@ -1010,7 +1027,7 @@ class Template {
                              'color_700' => '#455a64',
                              'color_800' => '#37474f',
                              'color_900' => '#263238');
-        elseif ($colorpalette == 3) // Color palette n°3: brown
+        elseif ($colorpalette == 4) // Color palette n°4: brown
             $palette = array('color_50'  => '#efebe9',
                              'color_100' => '#d7ccc8',
                              'color_200' => '#bcaaa4',
@@ -1021,51 +1038,7 @@ class Template {
                              'color_700' => '#5d4037',
                              'color_800' => '#4e342e',
                              'color_900' => '#3e2723');
-        elseif ($colorpalette == 4) // Color palette n°4: black & white
-            $palette = array('color_50'  => '#fafafa',
-                             'color_100' => '#f5f5f5',
-                             'color_200' => '#eeeeee',
-                             'color_300' => '#e0e0e0',
-                             'color_400' => '#bdbdbd',
-                             'color_500' => '#9e9e9e',
-                             'color_600' => '#757575',
-                             'color_700' => '#616161',
-                             'color_800' => '#424242',
-                             'color_900' => '#212121');
-        elseif ($colorpalette == 5) // Color palette n°5: purple
-            $palette = array('color_50'  => '#f3e5f5',
-                             'color_100' => '#e1bee7',
-                             'color_200' => '#ce93d8',
-                             'color_300' => '#ba68c8',
-                             'color_400' => '#ab47bc',
-                             'color_500' => '#9c27b0',
-                             'color_600' => '#8e24aa',
-                             'color_700' => '#7b1fa2',
-                             'color_800' => '#6a1b9a',
-                             'color_900' => '#4a148c');
-        elseif ($colorpalette == 6) // Color palette n°6: green
-            $palette = array('color_50'  => '#e8f5e9',
-                             'color_100' => '#c8e6c9',
-                             'color_200' => '#a5d6a7',
-                             'color_300' => '#81c784',
-                             'color_400' => '#66bb6a',
-                             'color_500' => '#4caf50',
-                             'color_600' => '#43a047',
-                             'color_700' => '#388e3c',
-                             'color_800' => '#2e7d32',
-                             'color_900' => '#1b5e20');
-        elseif ($colorpalette == 7) // Color palette n°7: orange
-            $palette = array('color_50'  => '#fbe9e7',
-                             'color_100' => '#ffccbc',
-                             'color_200' => '#ffab91',
-                             'color_300' => '#ff8a65',
-                             'color_400' => '#ff7043',
-                             'color_500' => '#ff5722',
-                             'color_600' => '#f4511e',
-                             'color_700' => '#e64a19',
-                             'color_800' => '#d84315',
-                             'color_900' => '#bf360c');
-        elseif ($colorpalette == 8) // Color palette n°8: cyan
+        elseif ($colorpalette == 5) // Color palette n°5: cyan
             $palette = array('color_50'  => '#e0f7fa',
                              'color_100' => '#b2ebf2',
                              'color_200' => '#80deea',
@@ -1076,17 +1049,50 @@ class Template {
                              'color_700' => '#0097a7',
                              'color_800' => '#00838f',
                              'color_900' => '#006064');
-        elseif ($colorpalette == 9) // Color palette n°9: pink
-            $palette = array('color_50'  => '#fce4ec',
-                             'color_100' => '#f8bbd0',
-                             'color_200' => '#f48fb1',
-                             'color_300' => '#f06292',
-                             'color_400' => '#ec407a',
-                             'color_500' => '#e91e63',
-                             'color_600' => '#d81b60',
-                             'color_700' => '#c2185b',
-                             'color_800' => '#ad1457',
-                             'color_900' => '#880e4f');
+        elseif ($colorpalette == 6) // Color palette n°6: purple
+            $palette = array('color_50'  => '#f3e5f5',
+                             'color_100' => '#e1bee7',
+                             'color_200' => '#ce93d8',
+                             'color_300' => '#ba68c8',
+                             'color_400' => '#ab47bc',
+                             'color_500' => '#9c27b0',
+                             'color_600' => '#8e24aa',
+                             'color_700' => '#7b1fa2',
+                             'color_800' => '#6a1b9a',
+                             'color_900' => '#4a148c');
+        elseif ($colorpalette == 7) // Color palette n°7: green
+            $palette = array('color_50'  => '#e8f5e9',
+                             'color_100' => '#c8e6c9',
+                             'color_200' => '#a5d6a7',
+                             'color_300' => '#81c784',
+                             'color_400' => '#66bb6a',
+                             'color_500' => '#4caf50',
+                             'color_600' => '#43a047',
+                             'color_700' => '#388e3c',
+                             'color_800' => '#2e7d32',
+                             'color_900' => '#1b5e20');
+        elseif ($colorpalette == 8) // Color palette n°8: orange
+            $palette = array('color_50'  => '#fbe9e7',
+                             'color_100' => '#ffccbc',
+                             'color_200' => '#ffab91',
+                             'color_300' => '#ff8a65',
+                             'color_400' => '#ff7043',
+                             'color_500' => '#ff5722',
+                             'color_600' => '#f4511e',
+                             'color_700' => '#e64a19',
+                             'color_800' => '#d84315',
+                             'color_900' => '#bf360c');
+        elseif ($colorpalette == 9) // Color palette n°9: black & white
+            $palette = array('color_50'  => '#fafafa',
+                             'color_100' => '#f5f5f5',
+                             'color_200' => '#eeeeee',
+                             'color_300' => '#e0e0e0',
+                             'color_400' => '#bdbdbd',
+                             'color_500' => '#9e9e9e',
+                             'color_600' => '#757575',
+                             'color_700' => '#616161',
+                             'color_800' => '#424242',
+                             'color_900' => '#212121');
 
         // Edit the CSS
         foreach ($palette as $key => $value)

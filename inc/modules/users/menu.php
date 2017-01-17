@@ -17,7 +17,7 @@
 class UsersMenu {
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
-    
+
     function __construct($db, $lang, $session, $page, $xmlmodule)
     {
         // Acces to database
@@ -35,7 +35,7 @@ class UsersMenu {
         $this->notepadmenu = '';
 
         // Page menu
-        $this->pagemenu = '<div class="precontent"></div>';
+        $this->pagemenu = '';
     }
 
     function getNotepadMenu()
@@ -43,9 +43,26 @@ class UsersMenu {
         return $this->notepadmenu;
     }
 
-    function getPageMenu()
+    function getPageMenu($page_title)
     {
-        return $this->pagemenu;
+        $this->pagemenu .= '';
+
+        $show = TRUE;
+        if (isset($this->page[2]) && $this->page[2] == 'new')
+            $show = FALSE;
+
+        if ($show)
+            $this->pagemenu .= '<a href="users/messages/new" id="page_add_content"><img src="public/images/icons/icon_write.png" alt="notepad-add" /><span class="title">'.i18n('Send a new message').'</span></a>';
+
+        return array(// Module menu
+                     $this->pagemenu,
+                     // Page title and URL
+                     array(),
+                     // Additional menu
+                     '',
+                     // Page logo
+                     'public/images/logos/ct_cube.png'
+                     );
     }
 }
 ?>
