@@ -220,6 +220,7 @@ a:hover {
   background-color: transparent;
   width: 150px;
   padding-right: 25px;
+  color: {color_900};
 }
 
 /* HEADER MENU */

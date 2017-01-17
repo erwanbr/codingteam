@@ -84,6 +84,7 @@ class CodingTeam
 
         // Set the template theme (CSS)
         define('CT_TEMPLATE_THEME', $xml->config->theme);
+        define('CT_TEMPLATE_COLORPALETTE', $xml->config->colorpalette);
 
         // Request URI datas
         $ct_get_uri = $_SERVER['REQUEST_URI'];

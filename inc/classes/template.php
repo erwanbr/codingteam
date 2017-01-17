@@ -979,8 +979,9 @@ class Template {
      * 8    orange
      * 9    black & white
      */
-    function parseCSS ($colorpalette=0)
+    function parseCSS ()
     {
+        $colorpalette = CT_TEMPLATE_COLORPALETTE;
         $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
 
         if ($colorpalette == 0) //Default color palette
