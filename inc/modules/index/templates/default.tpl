@@ -82,7 +82,7 @@
   <div class="grid">
     <div class="left_column">
       <div class="cell cell1" style="background-image: url('public/images/icons/homepage_grid_projects.png');"><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></div>
-      <div class="cell cell3" style="background-image: url('public/images/icons/homepage_grid_bugs.png');"><?=i18n('%(val)s reported bugs', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></div>
+      <div class="cell cell3" style="background-image: url('public/images/icons/homepage_grid_bugs.png');"><?=i18n('%(val)s tasks reported', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></div>
       <div class="cell cell5" style="background-image: url('public/images/icons/homepage_grid_forumtopics.png');"><?=i18n('%(val)s forum topics', array('val' => '<strong>'.$stats_forum.'</strong>'));?></div>
           </div>
     <div class="right_column">

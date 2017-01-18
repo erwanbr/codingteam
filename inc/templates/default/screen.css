@@ -274,12 +274,9 @@ a:hover {
 
 /* CONTENT */
 #content {
-  /*max-width: 80%;*/
-  /*min-width: 1010px;*/
   margin-left: 12%;
-  animation: fadein 0.2s;
-  /* padding-top: 90px; */
-  padding-top: 92px;
+  animation: fadein 0.3s;
+  padding-top: 97px;
 }
 
 /* PAGE MENU */
@@ -298,12 +295,12 @@ a:hover {
 
 #content #page_menu ul li {
   float: left;
-  margin-top: 17px;
+  margin-top: 15px;
   margin-bottom: 10px;
 }
 
 #content #page_menu ul li a {
-  font-size: 1.1em;
+  font-size: 1.0em;
   color: {color_700};
   padding: 10px;
 }
@@ -324,26 +321,32 @@ a:hover {
 
 #content #page_menu ul li a span.info {
   font-weight: normal;
-  font-size: 0.83em;
+  font-size: 0.80em;
   background-color: {color_300};
   color: {color_600};
   padding: 2px 5px 2px 5px;
   border-radius: 5px;
 }
 
+
 /* PAGE CONTENT */
+#content #page:first-child {
+  margin-top: -40px;
+}
+
+#content #page_nomenu ~ #page {
+  margin-top: -5px;
+}
+
 #content #page {
+  clear: both;
   width: 80%;
   margin-left: auto;
   margin-right: auto;
-  /*padding-top: 90px;
-  padding-left: 5px;
-  padding-right: 5px;*/
-  /* * */
-
   background-color: {color_50};
   margin-bottom: 20px;
   padding: 10px;
+  margin-top: 10px;
 }
 
 

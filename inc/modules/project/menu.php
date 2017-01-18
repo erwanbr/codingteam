@@ -213,11 +213,14 @@ class ProjectMenu {
                     <li><a href="project/'.$this->dbname.'/forum/statistics/sourcecode" '.((isset($this->page[5]) && $this->page[5] == 'sourcecode') ? 'class="current"' : '').'>'.i18n('Source code').'</a></li>
                   </ul>
                 </div>';
+            else
+                $additional = '<div id="page_nomenu">&nbsp;</div>';
 
 
 
         }
-
+        else
+            $additional = '<div id="page_nomenu">&nbsp;</div>';
 
 
         return array(// Module menu

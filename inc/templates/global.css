@@ -42,7 +42,7 @@ div.cell {
   background-position: 10px center;
   background-repeat: no-repeat;
   padding: 25px 5px 25px 70px;
-  color: #fff;
+  color: {color_50};
 }
 
 div.cell strong {
@@ -50,11 +50,11 @@ div.cell strong {
 }
 
 div.cell1 {
-  background-color: {color_400};
+  background-color: {color_700};
 }
 
 div.cell2 {
-  background-color: {color_500};
+  background-color: {color_800};
 }
 
 div.cell3 {
@@ -70,7 +70,7 @@ div.cell5 {
 }
 
 div.cell6 {
-  background-color: {color_900};
+  background-color: {color_600};
 }
 
 
@@ -86,7 +86,6 @@ div.table_line {
   clear: both;
   padding-bottom: 10px;
   margin-bottom: 10px;
-  border-bottom: 1px solid {color_50};
 }
 
 div.table_view img {
@@ -99,7 +98,7 @@ div.table_view img {
 /* BASIC STYLES */
 #page .text_minus {
   font-size: 0.90em;
-  color: {color_500};
+  color: {color_400};
   font-style: italic;
 }
 
@@ -280,7 +279,7 @@ div.table_view img {
 }
 
 #page div.tags p {
-  background-color: {color_50};
+  background-color: {color_100};
   padding: 3px 5px 3px 0px;
   margin: 0px 10px 5px 0px;
   font-weight: bold;
@@ -309,7 +308,7 @@ div.table_view img {
 
 #page div.tags p:before {
   border-top: 11px solid transparent;
-  border-right: 10px solid {color_50};
+  border-right: 10px solid {color_100};
   border-bottom: 11px solid transparent;
   content: "";
   height: 0;

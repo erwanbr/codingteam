@@ -1,4 +1,4 @@
-<div class="content_left">
+<div class="content_left_main">
 
   <div class="bigtext">
     <?=$_text;?>
