@@ -10,29 +10,17 @@
 <div class="prettylist_box">
 <h2><?=$subtitle;?></h2>
 
-<div class="prettylist_order">
-  <div class="criteria <? if ($orderby == 'name'): ?>current<? endif; ?>">
-    <a href="index/default<?=$link;?>name:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
-    <a href="index/default<?=$link;?>name:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
-    <?=i18n('Project name');?>
-  </div>
+<ul class="prettylist_order">
+  <li><a href="index/default<?=$link;?>" class="<? if ($orderby == 'popularity'): ?>current<? endif; ?>"><?=i18n('Trending');?></a></li>
+  <li><a href="index/default<?=$link;?>downloads:desc" class="<? if ($orderby == 'downloads'): ?>current<? endif; ?>"><?=i18n('Most downloaded');?></a></li>
+  <li><a href="index/default<?=$link;?>date:desc" class="<? if ($orderby == 'date'): ?>current<? endif; ?>"><?=i18n('Most recent');?></a></li>
+  <li><a href="index/default<?=$link;?>name:asc" class="<? if ($orderby == 'name'): ?>current<? endif; ?>"><?=i18n('Project name');?></a></li>
+</ul>
 
-  <div class="criteria <? if ($orderby == 'downloads'): ?>current<? endif; ?>">
-    <a href="index/default<?=$link;?>downloads:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
-    <a href="index/default<?=$link;?>downloads:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
-    <?=i18n('Downloads');?>
-  </div>
-
-  <div class="criteria <? if ($orderby == 'date'): ?>current<? endif; ?>">
-    <a href="index/default<?=$link;?>date:asc"><img src="public/images/icons/sort-asc.png" alt="sort" /></a>
-    <a href="index/default<?=$link;?>date:desc"><img src="public/images/icons/sort-desc.png" alt="sort" /></a>
-    <?=i18n('Registered');?>
-  </div>
-</div>
-
+<ul class="prettylist_content">
 <? if ($nb_prj > 0): ?>
 <? foreach ($projects as $project): ?>
-  <div class="prettylist_browsing">
+  <li class="prettylist_browsing">
     <span class="date"><?=$project['date'];?></span>
     <span class="download"><?=$project['downloads'];?></span>
 
@@ -42,11 +30,12 @@
 
     <span class="text_minus category">
       <?=$project['categories'];?></span>
-  </div>
+  </li>
 <? endforeach; ?>
 <? else: ?>
-<em><?=$noproject;?></em>
+<li><em><?=$noproject;?></em></li>
 <? endif; ?>
+</ul>
 </div>
 
 <p class="spacer">&nbsp;</p>

@@ -257,13 +257,13 @@ class View {
             // Select
             if (!empty($this->checkone) && in_array($this->checkone,
                 array('name:asc', 'name:desc', 'date:asc', 'date:desc',
-                      'downloads:asc')))
+                      'downloads:asc', 'popularity:asc', 'downloads:desc')))
                 $order = $this->checkone;
             elseif (!empty($this->checkone) && mb_ereg("^[0-9]+$", $this->checkone))
                 $page = $this->checkone;
 
             if (!isset($order))
-                $order = 'downloads:desc';
+                $order = 'popularity:desc';
 
             if (!isset($page) && !empty($this->checktwo) &&
                 mb_ereg("^[0-9]+$", $this->checktwo))

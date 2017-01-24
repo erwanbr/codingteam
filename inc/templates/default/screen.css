@@ -31,10 +31,11 @@ html, body {
 }
 
 a:link, a:visited {
-  color: {color_600};
+  color: {color_800};
   background: transparent;
   text-decoration: none;
   outline: none;
+  transition: all linear 0.3s;
 }
 
 a:hover {
@@ -192,6 +193,13 @@ a:hover {
   padding-top: 7px;
 }
 
+@media (max-width: 640px) {
+  #header_page form, #header_page ul#buttons {
+    display: none;
+  }
+}
+
+
 /* HEADER SEARCH BAR */
 #header_page form {
   float: right;
@@ -222,6 +230,38 @@ a:hover {
   padding-right: 25px;
   color: {color_900};
 }
+
+#header_page ul#buttons {
+  float: right;
+  list-style-type: none;
+  list-style-image: none;
+}
+
+#header_page #buttons li {
+  float: left;
+  margin-top: 8px;
+}
+
+#header_page #buttons li a {
+  display: block;
+  line-height: 29px;
+  border: 1px {color_100} solid;
+  background-color: {color_100};
+  color: {color_500};
+  padding: 0px 10px 0px 10px;
+  margin-right: 10px;
+  transition: background 0.5s;
+  transition: border 0.1s;
+  border-radius: 4px;
+}
+
+#header_page #buttons li a:hover {
+  text-decoration: none;
+  color: {color_50};
+  background-color: {color_500};
+  border: 1px {color_500} solid;
+}
+
 
 /* HEADER MENU */
 #header_menu {

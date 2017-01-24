@@ -103,49 +103,49 @@ div.table_view img {
 }
 
 #page .text_title {
-  color: #505050;
+  color: {color_900};
   font-weight: bold;
 }
 
 #page .text_special {
-  color: #ff0000;
+  color: {color_500};
   font-weight: bold;
 }
 
 #page .border_top {
-  border-top: 1px #dedede solid;
+  border-top: 1px {color_300} solid;
 }
 
 #page .border_bottom {
-  border-bottom: 1px #dedede solid;
+  border-bottom: 1px {color_300} solid;
 }
 
 #page .border_left {
-  border-left: 1px #dedede solid;
+  border-left: 1px {color_300} solid;
 }
 
 #page .border_right {
-  border-right: 1px #dedede solid;
+  border-right: 1px {color_300} solid;
 }
 
 #page .background_title {
-  background-color: #f4f4f4;
+  background-color: {color_200};
 }
 
 #page .background_important {
-  background-color: #f0f0f0;
+  background-color: {color_300};
 }
 
 #page .background_normal {
-  background-color: #ffecec;
+  background-color: {color_100};
 }
 
 #page .background_diff_add {
-  background-color: #BBFFBB;
+  background-color: {color_500};
 }
 
 #page .background_diff_del {
-  background-color: #FFBBBB;
+  background-color: {color_600};
 }
 
 
@@ -189,7 +189,7 @@ div.table_view img {
   border-top: 1px {color_400} solid;
   border-left: 1px {color_400} solid;
   border-right: 1px {color_400} solid;
-  border-bottom: 1px #fff solid;
+  border-bottom: 1px {color_50} solid;
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
   color: {color_500};
@@ -440,24 +440,25 @@ div.table_view img {
 
 
 /* FEEDS ATOM/RSS */
-#page div.feed, #page a.button, #page div.button {
-  color: {color_300};
+/*#page div.feed, #page a.button, #page div.button {*/
+#page div.feed {
+  color: {color_600};
   background-image: url('../../../public/images/icons/feed.png');
   background-repeat: no-repeat;
-  background-position: top left;
-  padding-left: 20px;
+  background-position: 5% 50%;
+  background-color: {color_100};
+  border-radius: 10px;
+  padding: 10px 10px 10px 35px;
   font-size: 0.9em;
+  display: inline-block;
 }
 
-#page div.feed a {
-  color: {color_400};
-}
 
 
 /* PRETTY TABLE-LIKE LIST */
 div.prettylist_box {
   margin-top: 20px;
-  width: 98%;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -468,37 +469,57 @@ div.prettylist_box {
   }
 }
 
-div.prettylist_box div.prettylist_order {
-  text-align: right;
-  margin-top: 0px;
-  margin-bottom: 15px;
+div.prettylist_box h2 {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 50%;
 }
 
-div.prettylist_box div.prettylist_order div.criteria {
-  display: inline;
-  margin-left: 10px;
-  font-size: 0.9em;
-  padding: 5px;
+ul.prettylist_order {
+  list-style-type: none;
+  list-style-image: none;
+  margin-top: -30px;/*-2.50em*/
+  float: right;
 }
 
-@media (max-width: 640px) {
-  div.prettylist_box div.prettylist_order div.criteria {
-    display: none;
-  }
+ul.prettylist_order li {
+  float: left;
 }
 
-div.prettylist_box div.prettylist_order div.current {
-  background-color: {color_50};
-  border-radius: 5px;
+ul.prettylist_order li a {
+  font-size: 0.99em;
+  padding: 0px 20px 10px 20px;
 }
 
-div.prettylist_browsing {
-  display: block;
-  border-bottom: 1px solid {color_50};
-  padding: 5px;
+ul.prettylist_order li a:hover {
+  text-decoration: none;
+  color: {color_900};
 }
 
-div.prettylist_browsing img {
+ul.prettylist_order li a.current {
+  border-bottom: 2px {color_500} solid;
+  color: {color_500};
+  font-weight: bold;
+}
+
+ul.prettylist_order li a.current:hover {
+  color: {color_500};
+}
+
+ul.prettylist_content {
+  border-top: 1px {color_300} solid;
+  clear: both;
+  padding-top: 10px;
+  list-style-type: none;
+  list-style-image: none;
+}
+
+li.prettylist_browsing {
+  border-bottom: 1px solid {color_200};
+  padding: 10px;
+}
+
+li.prettylist_browsing img {
   float: left;
   width: 40px;
   height: 40px;
@@ -506,39 +527,40 @@ div.prettylist_browsing img {
 }
 
 @media (max-width: 640px) {
-  div.prettylist_browsing img {
+  li.prettylist_browsing img {
     /*margin-top: 5px;*/
   }
 }
 
-#page div.prettylist_browsing h3 {
-  font-size: 1.2em;
+div.prettylist_browsing h3 a {
+  font-size: 0.90em;
+  color: {color_800};
 }
 
-div.prettylist_browsing span.desc {
-  color: {color_400};
+li.prettylist_browsing span.desc {
+  color: {color_900};
 }
 
 @media (max-width: 640px) {
-  div.prettylist_browsing span.desc {
+  li.prettylist_browsing span.desc {
     display: none;
   }
 }
 
-div.prettylist_browsing span.category {
+li.prettylist_browsing span.category {
   float: right;
   padding-right: 2px;
   line-height: 14.5px;
 }
 
 @media (max-width: 640px) {
-  div.prettylist_browsing span.category {
+  li.prettylist_browsing span.category {
     float: none;
     display: block;
   }
 }
 
-div.prettylist_browsing span.date, div.prettylist_browsing span.download {
+li.prettylist_browsing span.date, li.prettylist_browsing span.download {
   background-repeat: no-repeat;
   background-position: left center;
   padding-left: 20px;
@@ -547,27 +569,27 @@ div.prettylist_browsing span.date, div.prettylist_browsing span.download {
 }
 
 @media (max-width: 640px) {
-  div.prettylist_browsing span.date, div.prettylist_browsing span.download {
+  li.prettylist_browsing span.date, li.prettylist_browsing span.download {
     margin-top: 0;
   }
 }
 
-div.prettylist_browsing span.download {
+li.prettylist_browsing span.download {
   font-weight: bold;
   background-image: url('../../../public/images/icons/project-download.png');
 }
 
-div.prettylist_browsing span.date {
+li.prettylist_browsing span.date {
   background-image: url('../../../public/images/icons/project-timeline.png');
 }
 
 
 /* PAGINATION STYLING */
 div.pagination_box {
-  width: 75%;
+  width: 80%;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 10px;
+  margin-top: 20px;
   text-align: center;
 }
 
@@ -576,11 +598,13 @@ div.pagination_box div.pagination_list div.form {
 }
 
 div.pagination_box div.pagination_list strong, div.pagination_box div.pagination_list a {
-  border-left: 1px solid {color_100};
-  border-top: 1px solid {color_100};
-  border-bottom: 1px solid {color_100};
+  border-left: 1px solid {color_200};
+  border-top: 1px solid {color_200};
+  border-bottom: 1px solid {color_200};
+  background-color: {color_100};
   padding: 15px 10px 15px 10px;
   margin: 0px;
+  transition: all linear 0.3s;
 }
 
 div.pagination_box div.pagination_list a.nolink {
@@ -588,7 +612,7 @@ div.pagination_box div.pagination_list a.nolink {
 }
 
 div.pagination_box div.pagination_list a.nolink:hover {
-  background-color: #fff;
+  background-color: {color_50};
   text-decoration: none;
   cursor: default;
 }
@@ -599,7 +623,7 @@ div.pagination_box div.pagination_list a:first-child {
 
 div.pagination_box div.pagination_list a:last-child {
   border-radius: 0 5px 5px 0;
-  border-right: 1px solid {color_100};
+  border-right: 1px solid {color_200};
 }
 
 div.pagination_box div.pagination_list a:hover {
@@ -794,7 +818,7 @@ div.pagination_box div.pagination_infos {
 
 
 
-/* suite de STYLES */
+/* suite de STYLES
 
 #page ul.no {
   list-style-type: none;
@@ -877,22 +901,7 @@ div.pagination_box div.pagination_infos {
 
 
 
-#page ol li {
-  margin-top: 5px;
-  margin-left: 25px;
-}
 
-#page ul li {
-  list-style-image: url('images/li.png');
-  margin-left: 25px;
-  margin-top: 5px;
-}
-
-#page ul.nostyle li {
-  list-style-image: none;
-  list-style-type: none;
-  margin: 0px;
-}
 
 #page div.code {
   margin-left: 5px;
@@ -1702,6 +1711,24 @@ div.pagination_box div.pagination_infos {
 }
 
 
+
+
+#page ol li {
+  margin-top: 5px;
+  margin-left: 25px;
+}
+
+#page ul li {
+  list-style-image: url('images/li.png');
+  margin-top: 5px;
+}
+
+#page ul.nostyle li {
+  list-style-image: none;
+  list-style-type: none;
+  margin: 0px;
+}
+*/
 
 
 

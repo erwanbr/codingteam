@@ -26,7 +26,7 @@ class head_search {
         if ($this->page[1] == 'project' && isset($this->page[2]))
             $this->in_array = array('projects-bugs' => i18n('Bugs'),
                                     'projects-doc' => i18n('Documentation'),
-                    	                'projects-forum' => i18n('Forum'),
+                                    'projects-forum' => i18n('Forum'),
                                     'projects-news' => i18n('News'));
         else
             $this->in_array = array('projects' => i18n('Projects'),
@@ -45,7 +45,7 @@ class head_search {
     function getPageContent()
     {
         echo '
-        <form action="search/" method="get">
+        <form action="search/" method="get" class="search">
 
           <div class="input">';
 
@@ -64,7 +64,12 @@ class head_search {
                      id="inputsearch" placeholder="'.i18n('Search').'" />
           </div>
 
-        </form>';
+        </form>
+
+        <ul id="buttons">
+          <li><a href="projects/add">'.i18n('Add a project').'</a></li>
+          <li><a href="teams/create">'.i18n('Create a group').'</a></li>
+        </ul>';
     }
 }
 ?>

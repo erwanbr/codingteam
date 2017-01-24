@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
     <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=1200px; initial-scale=0.30;" />
     <link href="{tpl:cssdir}mobile.css" rel="stylesheet" type="text/css" media="(max-width: 640px)" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>

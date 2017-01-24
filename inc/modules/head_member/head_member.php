@@ -173,8 +173,6 @@ class head_member {
 
               <li><a href="users/briefcase">'.i18n('Briefcase').'</a></li>
               <li><a href="users/register/'.$nickname.'">'.i18n('Edit profile').'</a></li>
-              <li><a href="projects/add">'.i18n('Add a project').'</a></li>
-              <li><a href="teams/create">'.i18n('Create a group').'</a></li>
               <li><a href="users/logout">'.i18n('Log out').'</a></li>
 
 
