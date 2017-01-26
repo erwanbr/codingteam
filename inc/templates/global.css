@@ -1,4 +1,4 @@
-/* CONTENT ORGANIZATION */
+/* CONTENT ORGANIZATION
 div.content_left {
   width: 49%;
   float: left;
@@ -18,12 +18,12 @@ div.content_sidebar {
 div.content_right {
   width: 49%;
   margin-left: 51%;
-}
+}*/
 
 
 /* MULTICOLORED GRIDS */
 div.grid {
-  margin: 10px;
+  margin: 10px 0px 10px 0px;
   position: relative;
 }
 
@@ -50,27 +50,63 @@ div.cell strong {
 }
 
 div.cell1 {
-  background-color: {color_700};
+  background-color: {color_800};
 }
 
 div.cell2 {
-  background-color: {color_800};
+  background-color: {color_600};
 }
 
 div.cell3 {
-  background-color: {color_600};
-}
-
-div.cell4 {
   background-color: {color_700};
 }
 
-div.cell5 {
+div.cell4 {
   background-color: {color_800};
 }
 
-div.cell6 {
+div.cell5 {
   background-color: {color_600};
+}
+
+div.cell6 {
+  background-color: {color_700};
+}
+
+@media (max-width: 800px) {
+  div.grid div.left_column {
+    position: inherit;
+    width: 100%;
+  }
+
+  div.grid div.right_column {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  div.cell1 {
+    background-color: {color_800};
+  }
+
+  div.cell2 {
+    background-color: {color_800};
+  }
+
+  div.cell3 {
+    background-color: {color_700};
+  }
+
+  div.cell4 {
+    background-color: {color_700};
+  }
+
+  div.cell5 {
+    background-color: {color_600};
+  }
+
+  div.cell6 {
+    background-color: {color_600};
+  }
 }
 
 
@@ -463,12 +499,6 @@ div.prettylist_box {
   margin-right: auto;
 }
 
-@media (max-width: 640px) {
-  div.prettylist_box {
-    width: 100%;
-  }
-}
-
 div.prettylist_box h2 {
   overflow: hidden;
   white-space: nowrap;
@@ -478,7 +508,7 @@ div.prettylist_box h2 {
 ul.prettylist_order {
   list-style-type: none;
   list-style-image: none;
-  margin-top: -30px;/*-2.50em*/
+  margin-top: -30px;
   float: right;
 }
 
@@ -526,12 +556,6 @@ li.prettylist_browsing img {
   margin-right: 10px;
 }
 
-@media (max-width: 640px) {
-  li.prettylist_browsing img {
-    /*margin-top: 5px;*/
-  }
-}
-
 div.prettylist_browsing h3 a {
   font-size: 0.90em;
   color: {color_800};
@@ -541,23 +565,10 @@ li.prettylist_browsing span.desc {
   color: {color_900};
 }
 
-@media (max-width: 640px) {
-  li.prettylist_browsing span.desc {
-    display: none;
-  }
-}
-
 li.prettylist_browsing span.category {
   float: right;
   padding-right: 2px;
   line-height: 14.5px;
-}
-
-@media (max-width: 640px) {
-  li.prettylist_browsing span.category {
-    float: none;
-    display: block;
-  }
 }
 
 li.prettylist_browsing span.date, li.prettylist_browsing span.download {
@@ -568,12 +579,6 @@ li.prettylist_browsing span.date, li.prettylist_browsing span.download {
   float: right;
 }
 
-@media (max-width: 640px) {
-  li.prettylist_browsing span.date, li.prettylist_browsing span.download {
-    margin-top: 0;
-  }
-}
-
 li.prettylist_browsing span.download {
   font-weight: bold;
   background-image: url('../../../public/images/icons/project-download.png');
@@ -581,6 +586,26 @@ li.prettylist_browsing span.download {
 
 li.prettylist_browsing span.date {
   background-image: url('../../../public/images/icons/project-timeline.png');
+}
+
+@media (max-width: 800px) {
+  ul.prettylist_order {
+    display: none;
+  }
+
+  div.prettylist_box h2 {
+    width: 100%;
+  }
+
+  li.prettylist_browsing span.desc {
+    display: block;
+    margin-top: 20px;
+  }
+
+  li.prettylist_browsing span.category, li.prettylist_browsing span.date, li.prettylist_browsing span.download {
+    display: none;
+  }
+
 }
 
 
@@ -633,6 +658,16 @@ div.pagination_box div.pagination_list a:hover {
 
 div.pagination_box div.pagination_infos {
   display: none;
+}
+
+@media (max-width: 800px) {
+  div.pagination_box {
+    max-width: 300px;
+    overflow: scroll;
+    white-space: nowrap;
+    min-height: 50px;
+    padding-top: 20px;
+  }
 }
 
 

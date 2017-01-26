@@ -193,12 +193,6 @@ a:hover {
   padding-top: 7px;
 }
 
-@media (max-width: 640px) {
-  #header_page form, #header_page ul#buttons {
-    display: none;
-  }
-}
-
 
 /* HEADER SEARCH BAR */
 #header_page form {

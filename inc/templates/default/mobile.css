@@ -1,0 +1,11 @@
+div#globalmenu {
+  display: none;
+}
+
+#header_page form, #header_page ul#buttons {
+  display: none;
+}
+
+#content {
+  margin-left: 0%;
+}
