@@ -103,13 +103,10 @@ class ProjectMenu {
             $url = $this->logo;
 
         $this->pagemenu = '<ul>
-        <li><a href="project/'.$this->dbname.'" '.((!isset($this->page[3])) ? 'class="current"' : '').' />'.i18n('Project').'</a></li>';
+        <li><a href="project/'.$this->dbname.'" '.((!isset($this->page[3]) || in_array($this->page[3], array('news', 'doc', 'statistics'))) ? 'class="current"' : '').' />'.i18n('Project').'</a></li>';
 
         if ($this->views['timeline'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/timeline" '.((isset($this->page[3]) && $this->page[3] == 'timeline') ? 'class="current"' : '').' />'.i18n('Timeline').'</a></li>';
-
-        if ($this->views['news'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/news" '.((isset($this->page[3]) && $this->page[3] == 'news') ? 'class="current"' : '').' />'.i18n('News').'</a></li>';
 
         if ($this->views['download'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/download" '.((isset($this->page[3]) && $this->page[3] == 'download') ? 'class="current"' : '').' />'.i18n('Download').'</a></li>';
@@ -120,17 +117,11 @@ class ProjectMenu {
         if ($this->views['roadmap'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap" '.((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap'))) ? 'class="current"' : '').' >'.i18n('Tasks').(($opentickets > 0) ? '&nbsp;<span class="info">'.$opentickets.'</span></a></li>' : '</a></li>');
 
-        if ($this->views['doc'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/doc" '.((isset($this->page[3]) && $this->page[3] == 'doc') ? 'class="current"' : '').' />'.i18n('Documentation').'</a></li>';
-
         if ($this->views['i18n'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n" '.((isset($this->page[3]) && $this->page[3] == 'i18n') ? 'class="current"' : '').' />'.i18n('Internationalization').'</a></li>';
 
         if ($this->views['forum'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/forum" '.((isset($this->page[3]) && $this->page[3] == 'forum') ? 'class="current"' : '').' />'.i18n('Discussions').(($messages_total > 0) ? '&nbsp;<span class="info">'.$messages_total.'</span>' : '').'</a></li>';
-
-        if ($this->views['statistics'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/statistics" '.((isset($this->page[3]) && $this->page[3] == 'statistics') ? 'class="current"' : '').' />'.i18n('Statistics').'</a></li>';
 
         if ($this->ct_session->isLogged())
         {
@@ -148,7 +139,7 @@ class ProjectMenu {
                 else
                     $this->pagemenu .= 'edit/';
 
-                $this->pagemenu .= $this->dbname.'">'.i18n('Edit this project').'</a></li>';
+                $this->pagemenu .= $this->dbname.'"><i class="fas fa-edit fa-fw"></i> '.i18n('Edit').'</a></li>';
             }
         }
         $this->pagemenu .= '</ul>';
@@ -156,7 +147,17 @@ class ProjectMenu {
         $additional = '';
         if (isset($this->page[3]))
         {
-            if ($this->page[3] == 'timeline')
+            if (in_array($this->page[3], array('news', 'doc', 'statistics')))
+                $additional = '
+                <div id="page_menu">
+                  <ul>
+                    <li><a href="project/'.$this->dbname.'" '.(!isset($this->page[3]) ? 'class="current"' : '').'>'.i18n('Homepage').'</a></li>
+                    '.(($this->views['news'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/news" '.(($this->page[3] == 'news') ? 'class="current"' : '').'>'.i18n('News').'</a></li>' : '').'
+                    '.(($this->views['doc'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/doc" '.(($this->page[3] == 'doc') ? 'class="current"' : '').'>'.i18n('Documentation').'</a></li>' : '').'
+                    '.(($this->views['statistics'] == 'TRUE') ? '<li><a href="project/'.$this->dbname.'/statistics" '.(($this->page[3] == 'statistics') ? 'class="current"' : '').'>'.i18n('Statistics').'</a></li>' : '').'
+                  </ul>
+                </div>';
+            elseif ($this->page[3] == 'timeline')
                 $additional = '
                 <div id="page_menu">
                   <ul>
@@ -176,6 +177,7 @@ class ProjectMenu {
                     <li><a href="project/'.$this->dbname.'/bugs/add" '.((isset($this->page[4]) && $this->page[4] == 'add') ? 'class="current"' : '').'>'.i18n('Create a ticket').'</a></li>
                   </ul>
                 </div>';
+            /* TODO: move this.
             elseif ($this->page[3] == 'doc')
             {
                 if (empty($this->page[4]))
@@ -194,6 +196,7 @@ class ProjectMenu {
                   </ul>
                 </div>';
             }
+            */
             elseif ($this->page[3] == 'forum')
                 $additional = '
                 <div id="page_menu">
@@ -205,6 +208,7 @@ class ProjectMenu {
                     <li><a href="project/'.$this->dbname.'/forum/add" '.((isset($this->page[4]) && $this->page[4] == 'add') ? 'class="current"' : '').'>'.i18n('Create a topic').'</a></li>
                   </ul>
                 </div>';
+            /* TODO: move this.
             elseif ($this->page[3] == 'statistics')
                 $additional = '
                 <div id="page_menu">
@@ -213,14 +217,20 @@ class ProjectMenu {
                     <li><a href="project/'.$this->dbname.'/forum/statistics/sourcecode" '.((isset($this->page[5]) && $this->page[5] == 'sourcecode') ? 'class="current"' : '').'>'.i18n('Source code').'</a></li>
                   </ul>
                 </div>';
+            */
             else
                 $additional = '<div id="page_nomenu">&nbsp;</div>';
-
-
-
         }
         else
-            $additional = '<div id="page_nomenu">&nbsp;</div>';
+            $additional = '
+                <div id="page_menu">
+                  <ul>
+                    <li><a href="project/'.$this->dbname.'" class="current">'.i18n('Homepage').'</a></li>
+                    <li><a href="project/'.$this->dbname.'/news">'.i18n('News').'</a></li>
+                    <li><a href="project/'.$this->dbname.'/doc">'.i18n('Documentation').'</a></li>
+                    <li><a href="project/'.$this->dbname.'/statistics">'.i18n('Statistics').'</a></li>
+                  </ul>
+                </div>';
 
 
         return array(// Module menu

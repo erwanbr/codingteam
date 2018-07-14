@@ -315,7 +315,7 @@ a:hover {
 
 #header_menu ul li a {
   display: block;
-  padding: 20px 10px 10px 10px;
+  padding: 20px 20px 10px 20px;
   font-size: 1.0em;
   color: {color_700};
 }
@@ -355,6 +355,7 @@ a:hover {
 #content #page_menu {
   background-color: {color_200};
   margin-left: -12%;
+  padding-left: 12%;
   text-align: center;
   border-bottom: 1px {color_300} solid;
 }
