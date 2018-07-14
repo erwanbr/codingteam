@@ -97,7 +97,7 @@ class Database
             if (strstr($_table, ', '))
             {
                 $table_ = explode(', ', $_table);
-                $table = '';    
+                $table = '';
 
                 for($i=0; $i<count($table_); $i++)
                     $table .= '`'.$table_[$i].'`'.
@@ -403,7 +403,7 @@ class Database
                 $this->time += microtime(true) - $time;
                 return TRUE;
             }
-            
+
             $err = $rs->errorInfo();
             if ($error)
                 $this->error->displayError('An error occured.<br />'.$err[2], 1);

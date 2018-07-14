@@ -572,20 +572,19 @@ li.prettylist_browsing span.category {
 }
 
 li.prettylist_browsing span.date, li.prettylist_browsing span.download {
-  background-repeat: no-repeat;
-  background-position: left center;
-  padding-left: 20px;
   margin-left: 30px;
   float: right;
 }
 
+li.prettylist_browsing span.date i, li.prettylist_browsing span.download i {
+  margin-right: 5px;
+}
+
 li.prettylist_browsing span.download {
   font-weight: bold;
-  background-image: url('../../../public/images/icons/project-download.png');
 }
 
 li.prettylist_browsing span.date {
-  background-image: url('../../../public/images/icons/project-timeline.png');
 }
 
 @media (max-width: 800px) {

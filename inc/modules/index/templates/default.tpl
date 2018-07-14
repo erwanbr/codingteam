@@ -21,8 +21,8 @@
 <? if ($nb_prj > 0): ?>
 <? foreach ($projects as $project): ?>
   <li class="prettylist_browsing">
-    <span class="date"><?=$project['date'];?></span>
-    <span class="download"><?=$project['downloads'];?></span>
+    <span class="date"><i class="fas fa-clock fa-fw"></i><?=$project['date'];?></span>
+    <span class="download"><i class="fas fa-download fa-fw"></i><?=$project['downloads'];?></span>
 
     <img src="<?=$project['logourl'];?>" alt="<?=$project['dbname'];?>" style="width: 42px;height: 42px;" />
     <h3><a href="project/<?=$project['dbname'];?>"><?=$project['name'];?></a></h3>

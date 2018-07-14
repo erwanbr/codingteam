@@ -79,72 +79,42 @@ a:hover {
 
 #globalmenu li.title {
   background-color: {color_600};
-  background-image: url('images/server.png');
-  background-size: 28px 28px;
-  background-position: 10px center;
-  background-repeat: no-repeat;
   color: {color_300};
-  padding: 0px 0px 0px 45px;
+  padding: 0px 0px 0px 10px;
   line-height: 47px;
   font-weight: bold;
   height: 47px;
+  text-transform: uppercase;
 }
 
-#globalmenu li.user {
-  margin-top: 20px;
-  background-color: {color_600};
-  background-size: 28px 28px;
-  background-position: 10px center;
-  background-repeat: no-repeat;
-  color: {color_300};
-  padding: 0px 0px 0px 45px;
-  line-height: 47px;
-  font-weight: bold;
-  height: 47px;
+#globalmenu li.title i {
+  margin-left: 5px;
+  margin-right: 5px;
 }
 
-#globalmenu li.user a {
-  display: inline;
-  padding: 0;
+#globalmenu li.second {
+  border-top: {color_600} 2px solid;
+  margin-bottom: 30px;
 }
 
-#globalmenu li.user a:hover {
-  background-color: {color_600};
+#globalmenu li.second:after {
+  content: "⁂";
+  width: 1.0em;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  color: {color_400};
+  margin-top: 10px;
 }
 
-#globalmenu li.useractions div#up_dash_elem span, #globalmenu li.useractions div#up_mess_elem span {
-  float: right;
-  background-color: {color_600};
-  padding: 2px 5px 2px 5px;
-  font-size: 0.96em;
-  line-height: 1.0em;
-  border-radius: 5px;
-}
-
-#globalmenu #footer {
+#globalmenu ul#footer {
   bottom: 0px;
   position: absolute;
-  margin-bottom: 5px;
-  font-size: 0.95em;
-  line-height: 14px;
+  width: 100%;
 }
 
-#globalmenu #footer a {
-  color: {color_300};
-  display: block;
-}
-
-#globalmenu #footer a {
-  text-decoration: none;
-  color: {color_300};
-}
-
-#globalmenu #footer img {
-  width: 14px;
-  height: 14px;
-  float: left;
-  margin-right: 5px;
-  margin-left: 10px;
+#globalmenu ul#footer li {
+  font-size: 0.90em;
 }
 
 /* HEADER */
@@ -168,15 +138,12 @@ a:hover {
   line-height: 47px;
   font-size: 1.1em;
   font-weight: bold;
+  text-transform: uppercase;
   float: left;
   color: {color_700};
 }
 
-#header_page h1:first-child a {
-  margin-left: 12%;
-}
-
-#header_page h1:nth-child(2) a:before {
+#header_page h1:nth-child(3) a:before {
   content: '/';
   margin-right: 5px;
 }
@@ -188,11 +155,76 @@ a:hover {
 #header_page img.logo {
   width: 40px;
   height: 40px;
-  display: block;
-  margin-left: 50%;
+  margin-left: 12%;
+  padding-right: 10px;
   padding-top: 7px;
+  float: left;
 }
 
+
+/* HEADER USER BAR */
+#header_page ul.userbox {
+  list-style-type: none;
+  list-style-image: none;
+  float: right;
+  padding-top: 0;
+  margin-left: 40px;
+}
+
+#header_page ul.userbox li {
+  float: right;
+}
+
+#header_page li.user {
+  color: {color_400};
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+#header_page li.user img {
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+  margin-right: 10px;
+  float: left;
+}
+
+#header_page li.user a {
+  font-size: 0.80em;
+}
+
+#header_page li.user strong {
+  display: inline-block;
+  max-width: 100px;
+  height: 1.0em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#header_page li.useractions div#up_dash_elem span, #header_page li.useractions div#up_mess_elem span {
+  margin-top: 24px;
+  margin-left: 25px;
+  position: absolute;
+  color: {color_100};
+  background-color: {color_500};
+  padding: 2px 5px 2px 5px;
+  font-size: 0.75em;
+  line-height: 0.75em;
+  border-radius: 5px;
+}
+
+#header_page li.useractions i {
+  width: 16px;
+  height: 16px;
+  margin-left: 20px;
+  margin-top: 10px;
+  font-size: 1.0em;
+}
+
+#header_page li.last {
+  padding-right: 40px;
+}
 
 /* HEADER SEARCH BAR */
 #header_page form {
@@ -204,18 +236,24 @@ a:hover {
 #header_page form div.input {
   height: 29px;
   border: 1px {color_300} solid;
-  background-color: {color_50};
-  background-image: url('/public/images/icons/search.png');
-  background-position: 98% center;
-  background-repeat: no-repeat;
   line-height: 29px;
+  border-radius: 15px;
+  font-size: 0.90em;
+}
+
+#header_page form div.input button {
+  margin-right: 10px;
+  background-color: #fff;
 }
 
 #header_page form div.input label {
   background-color: {color_200};
   color: {color_600};
-  padding: 3px 10px 3px 10px;
-  margin-left: 2px;
+  padding: 5px 10px 5px 10px;
+  margin-left: 1px;
+  margin-right: 10px;
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
 }
 
 #header_page form div.input input {

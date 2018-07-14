@@ -125,6 +125,8 @@ class head_member {
         else
         {
             $user = getUser($_SESSION['id'], $this->ct_db);
+            $firstname =htmlspecialchars($user->getName());
+            $lastname = htmlspecialchars($user->getSurname());
             $nickname = htmlspecialchars($user->getNickname());
             $avatar = htmlspecialchars($user->getAvatar());
             $jid = md5(htmlspecialchars($user->getJid()));
@@ -157,24 +159,29 @@ class head_member {
                                                        $user->getDashboard_lastelement());
 
             echo '
-              <li class="user" style="background-image: url(\''.$logourl.'\');">
-                <a href="users/show/'.$nickname.'">'.$nickname.'</a>
-              </li>
+            <ul class="userbox">
 
-              <li class="useractions">
-                <a href="dashboard">
-                  <div id="up_dash_elem">'.(($activities > 0) ? '<span>'.$activities.'</span>' : '').'
-                  </div>'.i18n('Dashboard').'</a></li>
+              <li class="useractions last"><a href="users/logout"><i class="fas fa-sign-out-alt"></i></a></li>
+
+              <li class="useractions"><a href="users/briefcase"><i class="fas fa-briefcase"></i></a></li>
 
               <li class="useractions">
                 <a href="users/messages">
                   <div id="up_mess_elem">'.(($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                  </div>'.i18n('Messages').'</a></li>
+                  </div><i class="fas fa-envelope"></i></li>
 
-              <li><a href="users/briefcase">'.i18n('Briefcase').'</a></li>
-              <li><a href="users/register/'.$nickname.'">'.i18n('Edit profile').'</a></li>
-              <li><a href="users/logout">'.i18n('Log out').'</a></li>
+              <li class="useractions">
+                <a href="dashboard">
+                  <div id="up_dash_elem">'.(($activities > 0) ? '<span>'.$activities.'</span>' : '').'
+                  </div><i class="fas fa-newspaper"></i></a></li>
 
+              <li class="user">
+                <img src="'.$logourl.'" alt="avatar" />
+                <strong>'.$firstname.' '.$lastname.'</strong><br />
+                <a href="users/show/'.$nickname.'">@'.$nickname.'</a><br />
+              </li>
+
+            </ul>
 
             <script type="text/javascript">
 

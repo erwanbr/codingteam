@@ -9,6 +9,7 @@
     <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <link href="{tpl:cssdir}mobile.css" rel="stylesheet" type="text/css" media="(max-width: 800px)" />
+      <link href="{tpl:baseurl}inc/libs/fontawesome/css/all.css" rel="stylesheet">
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
   <body>
@@ -16,28 +17,29 @@
 
     <div id="globalmenu">
       <ul>
-        <li class="title">Forge</li>
+        <li class="title"><i class="fas fa-project-diagram fa-fw"></i> {forge}</li>
 
         {tpl:notepadmenu}
 
-        {view:head_member}
       </ul>
-      <div id="footer">
-        <a href="http://codingteam.org">
-          <img src="public/images/logos/ct_cube_material.png" alt="CodingTeam" />
-          CodingTeam
-        </a>
-      </div>
+      <ul id="footer">
+        <li><a href="index/about">{link_about}</a></li>
+        <li><a href="index/tou">{link_tou}</a></li>
+        <li class="second"><a href="http://codingteam.org">{poweredby}</a></li>
+      </ul>
     </div>
 
     <div id="header">
       <div id="header_page">
-        <h1><a href="/index">{forge_title}</a></h1>
-        {view:pagename}
-
-        {view:head_search}
 
         <img src="{view:pagelogo}" class="logo" alt="pagelogo" />
+        <h1><a href="/index">{forge_title}</a></h1>
+
+        {view:pagename}
+
+        {view:head_member}
+
+        {view:head_search}
 
         <div id="header_menu">
           {view:pagemenu}

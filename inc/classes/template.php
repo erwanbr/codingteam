@@ -848,6 +848,8 @@ class Template {
         $temp['poweredby'] = i18n('Powered by CodingTeam %(version)s',
                              array('version' => '<strong>'.$v.'</strong>'));
 
+        $temp['forge'] = i18n('Forge');
+
         $temp['link_about'] = i18n('About');
         $temp['link_tou'] = i18n('Terms of Use');
         $temp['link_admin'] = i18n('Administration');
@@ -995,18 +997,7 @@ class Template {
                              'color_700' => '#5A5E6B',
                              'color_800' => '#4D515C',
                              'color_900' => '#000');
-        elseif ($colorpalette == 1) // Color palette n°1: blue
-            $palette = array('color_50'  => '#e3f2fd',
-                             'color_100' => '#bbdefb',
-                             'color_200' => '#90caf9',
-                             'color_300' => '#64b5f6',
-                             'color_400' => '#42a5f5',
-                             'color_500' => '#2196f3',
-                             'color_600' => '#1e88e5',
-                             'color_700' => '#1976d2',
-                             'color_800' => '#1565c0',
-                             'color_900' => '#0d47a1');
-        elseif ($colorpalette == 2) // Color palette n°2: teal
+        elseif ($colorpalette == 1) // Color palette n°1: teal
             $palette = array('color_50'  => '#e0f2f1',
                              'color_100' => '#b2dfdb',
                              'color_200' => '#80cbc4',
@@ -1017,7 +1008,7 @@ class Template {
                              'color_700' => '#00796b',
                              'color_800' => '#00695c',
                              'color_900' => '#004d40');
-        elseif ($colorpalette == 3) // Color palette n°3: grey
+        elseif ($colorpalette == 2) // Color palette n°2: grey
             $palette = array('color_50'  => '#eceff1',
                              'color_100' => '#cfd8dc',
                              'color_200' => '#b0bec5',
@@ -1028,7 +1019,7 @@ class Template {
                              'color_700' => '#455a64',
                              'color_800' => '#37474f',
                              'color_900' => '#263238');
-        elseif ($colorpalette == 4) // Color palette n°4: brown
+        elseif ($colorpalette == 3) // Color palette n°3: brown
             $palette = array('color_50'  => '#efebe9',
                              'color_100' => '#d7ccc8',
                              'color_200' => '#bcaaa4',
@@ -1039,7 +1030,7 @@ class Template {
                              'color_700' => '#5d4037',
                              'color_800' => '#4e342e',
                              'color_900' => '#3e2723');
-        elseif ($colorpalette == 5) // Color palette n°5: cyan
+        elseif ($colorpalette == 4) // Color palette n°4: cyan
             $palette = array('color_50'  => '#e0f7fa',
                              'color_100' => '#b2ebf2',
                              'color_200' => '#80deea',
@@ -1050,18 +1041,7 @@ class Template {
                              'color_700' => '#0097a7',
                              'color_800' => '#00838f',
                              'color_900' => '#006064');
-        elseif ($colorpalette == 6) // Color palette n°6: purple
-            $palette = array('color_50'  => '#f3e5f5',
-                             'color_100' => '#e1bee7',
-                             'color_200' => '#ce93d8',
-                             'color_300' => '#ba68c8',
-                             'color_400' => '#ab47bc',
-                             'color_500' => '#9c27b0',
-                             'color_600' => '#8e24aa',
-                             'color_700' => '#7b1fa2',
-                             'color_800' => '#6a1b9a',
-                             'color_900' => '#4a148c');
-        elseif ($colorpalette == 7) // Color palette n°7: green
+        elseif ($colorpalette == 5) // Color palette n°5: green
             $palette = array('color_50'  => '#e8f5e9',
                              'color_100' => '#c8e6c9',
                              'color_200' => '#a5d6a7',
@@ -1072,18 +1052,7 @@ class Template {
                              'color_700' => '#388e3c',
                              'color_800' => '#2e7d32',
                              'color_900' => '#1b5e20');
-        elseif ($colorpalette == 8) // Color palette n°8: orange
-            $palette = array('color_50'  => '#fbe9e7',
-                             'color_100' => '#ffccbc',
-                             'color_200' => '#ffab91',
-                             'color_300' => '#ff8a65',
-                             'color_400' => '#ff7043',
-                             'color_500' => '#ff5722',
-                             'color_600' => '#f4511e',
-                             'color_700' => '#e64a19',
-                             'color_800' => '#d84315',
-                             'color_900' => '#bf360c');
-        elseif ($colorpalette == 9) // Color palette n°9: black & white
+        elseif ($colorpalette == 6) // Color palette n°6: black & white
             $palette = array('color_50'  => '#fafafa',
                              'color_100' => '#f5f5f5',
                              'color_200' => '#eeeeee',

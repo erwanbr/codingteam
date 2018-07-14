@@ -62,14 +62,17 @@ class head_search {
         echo '<label for="inputsearch">'.$text.'</label>
               <input type="text" size="10" maxlength="255" name="keyword"
                      id="inputsearch" placeholder="'.i18n('Search').'" />
+              <button type="submit"><i class="fas fa-search"></i></button>
           </div>
 
         </form>
 
+        <!--
         <ul id="buttons">
           <li><a href="projects/add">'.i18n('Add a project').'</a></li>
           <li><a href="teams/create">'.i18n('Create a group').'</a></li>
-        </ul>';
+        </ul>
+        -->';
     }
 }
 ?>

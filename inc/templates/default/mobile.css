@@ -6,6 +6,16 @@ div#globalmenu {
   display: none;
 }
 
+#header_page li.user strong, #header_page li.user a {
+  display: none;
+}
+
+#header_menu {
+    overflow: scroll;
+    white-space: nowrap;
+}
+
+
 #content {
   margin-left: 0%;
 }
