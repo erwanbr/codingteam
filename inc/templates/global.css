@@ -1,4 +1,4 @@
-/* CONTENT ORGANIZATION
+/* CONTENT ORGANIZATION */
 div.content_left {
   width: 49%;
   float: left;
@@ -18,7 +18,7 @@ div.content_sidebar {
 div.content_right {
   width: 49%;
   margin-left: 51%;
-}*/
+}
 
 
 /* MULTICOLORED GRIDS */
@@ -195,7 +195,10 @@ div.table_view img {
 
 #page h1 {
   margin-top: 0px;
-  font-size: 1.6em;
+  font-size: 2.0em;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  font-weight: 400;
 }
 
 #page h2 {
@@ -295,16 +298,18 @@ div.table_view img {
 }
 
 #page ul.actiontools li a, #page input.actionbutton {
-  padding: 8px 5px 8px 30px;
+  padding: 8px 5px 8px 5px;
   display: block;
   font-weight: bold;
-  background-repeat: no-repeat;
-  background-position: 5px 50%;
 }
 
 #page ul.actiontools li a:hover, #page input.actionbutton:hover {
   text-decoration: none;
   color: {color_400};
+}
+
+#page ul.actiontools li a i {
+  margin-right: 10px;
 }
 
 
@@ -326,8 +331,12 @@ div.table_view img {
 }
 
 #page div.tags a {
-  color: {color_400};
+  color: {color_600};
   display: block;
+}
+
+#page div.tags i {
+  color: {color_600};
 }
 
 #page div.tags a:hover {
@@ -335,17 +344,17 @@ div.table_view img {
 }
 
 #page div.tags p:hover {
-  background-color: {color_100};
+  background-color: {color_200};
 }
 
 #page div.tags p:hover:before {
-  border-right: 10px solid {color_100};
+  border-right: 10px solid {color_200};
 }
 
 #page div.tags p:before {
-  border-top: 11px solid transparent;
+  border-top: 13px solid transparent;
   border-right: 10px solid {color_100};
-  border-bottom: 11px solid transparent;
+  border-bottom: 13px solid transparent;
   content: "";
   height: 0;
   position: absolute;
@@ -356,23 +365,8 @@ div.table_view img {
   transition-property: border-right;
 }
 
-#page div.tags a:before {
-  background: url('../../../public/images/icons/project-tag.png') no-repeat 0px 0px transparent;
-  width: 16px;
-  height: 16px;
-  content: "";
-  position: absolute;
-  opacity: 0.2;
-  transition-duration: 0.2s;
-  transition-property: opacity;
-}
-
-#page div.tags a:hover:before {
-  opacity: 1;
-}
-
 #page div.tags span {
-  padding-left: 20px;
+  padding-left: 5px;
 }
 
 
@@ -388,8 +382,8 @@ div.table_view img {
 }
 
 #page div.screenshot-box img {
-  width: 48px;
-  height: 48px;
+  width: 100px;
+  height: 100px;
   display: block;
   margin: auto;
   border-radius: 3px 3px 0 0;
@@ -472,6 +466,18 @@ div.table_view img {
   margin-top: 10px;
   width: 150px;
   text-align: center;
+}
+
+div.user-avatar-default strong {
+  color: {color_900};
+}
+
+div.user-avatar-default img {
+  width: 32px;
+  height: 32px;
+  float: left;
+  padding: 2px 5px 2px 2px;
+  border-radius: 10px;
 }
 
 
@@ -705,14 +711,6 @@ div.pagination_box div.pagination_infos {
   height: 100%;
   width: 80%;
 }
-
-
-
-
-
-
-
-
 
 
 

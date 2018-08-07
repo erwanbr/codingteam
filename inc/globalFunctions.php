@@ -214,7 +214,7 @@ function generateCaptcha()
 /**
  * Generate an unique identifier
  *
- * Generate an identifier based on all ASCII characters or only on 
+ * Generate an identifier based on all ASCII characters or only on
  * alphanumeric characters.
  *
  * @param $ascii (optional)
@@ -281,7 +281,7 @@ function getURLbyTags($tag=FALSE)
  */
 function getUser($id, $db, $loadby=FALSE)
 {
-    require_once(CT_BASEDIR.'/inc/modules/users/models/user.php');    
+    require_once(CT_BASEDIR.'/inc/modules/users/models/user.php');
     $user = new User($db);
 
     if (!$loadby)
@@ -537,7 +537,7 @@ function i18nDate($date, $lang, $relative=FALSE)
             $d['day'] = mb_substr($date, 8, 2);
             $d['month'] = mb_substr($date, 5, 2);
             $d['year'] = mb_substr($date, 0, 4);
-            $c = explode(' ', $date); 
+            $c = explode(' ', $date);
 
             $hours = ((isset($c[1])) ? $c[1] : '');
 
@@ -606,7 +606,7 @@ function convertDate($date, $in, $out)
     // Input date is a datetime
     if ($in == 'datetime')
     {
-        // Ouput date is RFC-822 compliant 
+        // Ouput date is RFC-822 compliant
         if ($out == 'rfc')
         {
             list($date, $hours) = explode(' ', $date);
@@ -681,7 +681,7 @@ function convertDate($date, $in, $out)
  * Truncate a string
  *
  * Truncate a string with a certain number of allowed characters and
- * put a `…` after the string. 
+ * put a `…` after the string.
  *
  * @param $str
  *   The string.
@@ -765,7 +765,7 @@ function sendmail($subject, $text, $to, $db)
 /**
  * Verifiy the level of the user
  *
- * Exit with a 401 HTTP code if the level of the user is not the wished one. 
+ * Exit with a 401 HTTP code if the level of the user is not the wished one.
  *
  * @param $user_id
  *   The database id of the user.
@@ -869,7 +869,7 @@ function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e,
 /**
  * Test the level
  *
- * Test if the level of the user is the wished one. 
+ * Test if the level of the user is the wished one.
  *
  * @param $user_id
  *   The database id of the user.
@@ -898,7 +898,7 @@ function is_level($user_id, $wished_level, $db)
 /**
  * Test affiliation
  *
- * Test if the user is affiliated with the project as a project administrator. 
+ * Test if the user is affiliated with the project as a project administrator.
  *
  * @param $user_id
  *   The database id of the user.
@@ -963,7 +963,7 @@ function is_affiliation($user_id, $project_id, $db, $power=NULL)
 /**
  * Delete a cached page
  *
- * Delete the version of a page stored in the cache. 
+ * Delete the version of a page stored in the cache.
  *
  * @param $pagetag
  *   Often $this->page (in module's views).
@@ -1052,13 +1052,13 @@ function format_size($size)
         $size /= 1024;
 
     return round($size, 0).' '.$sizes[$i];
-} 
+}
 
 
 /**
  * Crypt a mail/jabber id (fight SPAM)
  *
- * 
+ *
  * @param $mail
  *   The mail to crypt
  */
@@ -1392,7 +1392,7 @@ function count_new_dashboard_elements($ct_db, $userid, $usernick, $lastseen)
         $last_hash = explode('/', $last_element)[1];
 
         $current_datetime = date('Y-m-d');
-        $days = (int)floor((strtotime($current_datetime) - 
+        $days = (int)floor((strtotime($current_datetime) -
                             strtotime($last_datetime))/86400);
 
         if ($days == 0)
@@ -1552,15 +1552,16 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
         case 'default':
             // Show: avatar, nickname, name
             // Can be used for unregistered users as well.
-            $return = '<img src="'.$user_avatar.'" alt="'.$user_nick.'" '.
-                      'style="width: 32px;height: 32px;float: left;'.
-                      'padding: 2px 5px 2px 2px;" />'.
+            $return = '<div class="user-avatar-default">
+                         <img src="'.$user_avatar.'" alt="'.$user_nick.'"/>
+                         <strong>'.$user_name.'</strong>
+                         <br />'.
                       (($user_registered) ?
                         '<a href="users/show/'.$user_nick.'">' : '').
-                      '<strong>'.$user_nick.'</strong>'.
+                      '@'.$user_nick.
                       (($user_registered) ?
-                        '</a>' : '').
-                      '<br /><span class="text_minus">'.$user_name.'</span>';
+                        '</a>' : '').'
+                       </div>';
         break;
 
         case 'increase':
