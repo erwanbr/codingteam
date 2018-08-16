@@ -1,65 +1,81 @@
 <h1><?=i18n('Download');?></h1>
 
 <div class="feed"><?=$feed;?></div>
+  <? if ($has_version): ?>
 
-<? if ($has_version): ?>
-  <table style="width: 100%;">
-    <caption><?=i18n('Available files');?></caption>
-    <thead>
-      <tr>
-        <th colspan="3" style="width: 30%;">Filename</th>
-        <th style="width: 17%;"><?=i18n('Hash (md5)');?></th>
-        <th style="width: 5%;"><?=i18n('Size');?></th>
-        <th style="width: 10%;"><?=i18n('Downloads');?></th>
-        <th style="width: 12%;"><?=i18n('Date added');?></th>
-      </tr>
-    </thead>
+    <? $vid = 0; ?>
     <? foreach ($all_versions_array as $version => $downloads): ?>
-      <tbody>
-        <tr class="background_normal">
-          <td class="border_bottom_dotted" style="width: 11%;" colspan="2">
-            <ul>
-              <li>
-                <a href="project/<?=$_dbname;?>/download#null" onclick="javascript:hideorshow('<?=$version;?>');" style="display: block;width: 100%;" class="pheader"><strong><?=$version;?></strong></a>
-              </li>
-            </ul>
-          </td>
-          <td class="border_bottom_dotted center" style="background-color: #<?=$downloads[0]['color'];?>;width: 10%;">
-            <?=$downloads[0]['state'];?>
-          </td>
-          <td class="border_bottom_dotted">&nbsp;</td>
-          <td class="border_bottom_dotted">&nbsp;</td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber($downloads[2]['number'], $lang);?></strong></td>
-          <td class="border_bottom_dotted">&nbsp;</td>
-        </tr>
-      </tbody>
-      <tbody id="down<?=$version;?>">
-        <? $i = 0; ?>
-        <? foreach ($downloads[1] as $v): ?>
-          <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-          <tr>
-            <td style="padding: 5px 5px 5px 5px;">
-              <a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a>
-            </td>
-            <td colspan="2">
-              <span class="text_minus">
-                <?=$v['text'];?>
-              </span>
-            </td>
-            <td class="center"><span class="text_minus"><?=$v['hash'];?></span></td>
-            <td class="center"><?=$v['size'];?></td>
-            <td class="center"><?=$v['number'];?></td>
-            <td class="center"><?=$v['date'];?></td>
-          </tr>
-          <? $i ++; ?>
-        <? endforeach; ?>
-      </tbody>
-    <? endforeach; ?>
-  </table>
 
-<? else: ?>
-  <em><?=i18n('This project has no version. You could not download it!');?></em>
-<? endif; ?>
+      <? if ($vid == 0): ?>
+        <div class="prettylist_box">
+          <h2 style="overflow: visible;"><?=i18n('Last available version: %(v)s', array('v' => $version));?>
+            <span class="version_tag" style="background-color: #<?=$downloads[0]['color'];?>;">
+              <strong/><?=$downloads[0]['state'];?></strong></span>
+            <span class="download_tag">
+              <i class="fas fa-download fa-fw"></i> <?=i18nNumber($downloads[2]['number'], $lang);?></span>
+          </h2>
+
+          <ul class="prettylist_content">
+            <? $i = 0; ?>
+            <? foreach ($downloads[1] as $v): ?>
+              <li class="prettylist_browsing">
+                <span class="date"><i class="fas fa-clock fa-fw"></i><?=$v['date'];?></span>
+                <? if ($v['size'] != '-'): ?>
+                  <span class="date"><i class="fas fa-file-archive fa-fw"></i><?=$v['size'];?></span>
+                <? endif; ?>
+                <span class="download"><i class="fas fa-download fa-fw"></i><?=$v['number'];?></span>
+
+                <h4><a href="<?=$v['url'];?>"><?=$v['title'];?></a></h4>
+                <? if ($v['hash'] != '-'): ?>
+                  <span class="second"><?=i18n('Hash (MD5): %(hash)s', array('hash' => '<em>'.$v['hash'].'</em>'));?></span>
+                <? endif; ?>
+                <span class="desc"><?=$v['text'];?></span>
+              </li>
+              <? $i ++; ?>
+            <? endforeach; ?>
+          </ul>
+        </div>
+      <? elseif ($vid == 1): ?>
+          <h2><?=i18n('Older versions available');?></h2>
+      <? endif; ?>
+
+      <? if ($vid > 0): ?>
+        <div class="prettylist_box">
+          <h2 style="overflow: visible;"><a href="project/<?=$_dbname;?>/download#null" onclick="javascript:hideorshow('<?=$version;?>');"><?=$version;?></a>
+            <span class="version_tag" style="background-color: #<?=$downloads[0]['color'];?>;">
+              <strong/><?=$downloads[0]['state'];?></strong></span>
+            <span class="download_tag">
+              <i class="fas fa-download fa-fw"></i> <?=i18nNumber($downloads[2]['number'], $lang);?></span>
+          </h2>
+
+          <ul class="prettylist_content" id="down<?=$version;?>">
+            <? $i = 0; ?>
+            <? foreach ($downloads[1] as $v): ?>
+              <li class="prettylist_browsing">
+                <span class="date"><i class="fas fa-clock fa-fw"></i><?=$v['date'];?></span>
+                <? if ($v['size'] != '-'): ?>
+                  <span class="date"><i class="fas fa-file-archive fa-fw"></i><?=$v['size'];?></span>
+                <? endif; ?>
+                <span class="download"><i class="fas fa-download fa-fw"></i><?=$v['number'];?></span>
+
+                <h4><a href="<?=$v['url'];?>"><?=$v['title'];?></a></h4>
+                <? if ($v['hash'] != '-'): ?>
+                  <span class="second"><?=i18n('Hash (MD5): %(hash)s', array('hash' => '<em>'.$v['hash'].'</em>'));?></span>
+                <? endif; ?>
+                <span class="desc"><?=$v['text'];?></span>
+              </li>
+              <? $i ++; ?>
+            <? endforeach; ?>
+          </ul>
+        </div>
+      <? endif; ?>
+
+      <? $vid ++; ?>
+    <? endforeach; ?>
+
+  <? else: ?>
+    <em><?=i18n('This project has no version. You could not download it!');?></em>
+  <? endif; ?>
 
 <script type="text/javascript">
 function onload()
@@ -80,7 +96,7 @@ function hideorshow(version)
     formconf = document.getElementById('down' + version);
 
     if (formconf.style.display == 'none')
-        formconf.style.display = 'table-row-group';
+        formconf.style.display = 'block';
     else
         formconf.style.display = 'none';
 }

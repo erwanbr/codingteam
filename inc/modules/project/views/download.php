@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -32,7 +32,7 @@ class View {
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             Header ('Location: '.CT_BASEURL.'projects');
-            exit(); 
+            exit();
         }
 
         if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
@@ -163,6 +163,7 @@ class View {
         // Downloads: home
         $construct['__tpl__'] = 'download.tpl';
         $construct['_dbname'] = $this->dbname;
+        $construct['_project_name'] = $this->name;
 
         $construct['all_versions_array'] = array();
 
@@ -225,7 +226,7 @@ class View {
                         $hash = '-';
                     }
 
-                    $date = i18nDate($down['date'], $this->lang);
+                    $date = i18nDate($down['date'], $this->lang, TRUE);
 
                     $construct['all_versions_array'][$ver['version']][2]['number'] += $down['downloads'];
 
@@ -239,7 +240,13 @@ class View {
                               'hash'    => $hash,
                               'size'    => $size));
                 }
+
+                //$first_version_show = array_shift($construct['all_versions_array']);
+
             }
+
+
+
 
             $construct['versions_list'] = '';
             $i = 1;

@@ -550,6 +550,12 @@ ul.prettylist_content {
   list-style-image: none;
 }
 
+ul.prettylist_content span.second {
+  font-size: 0.80em;
+  color: {color_600};
+  float: right;
+}
+
 li.prettylist_browsing {
   border-bottom: 1px solid {color_200};
   padding: 10px;
@@ -712,9 +718,19 @@ div.pagination_box div.pagination_infos {
   width: 80%;
 }
 
+span.version_tag, span.download_tag {
+  margin-left: 30px;
+  padding: 5px 15px 5px 15px;
+  border-radius: 5px;
+  text-transform: lowercase;
+  font-size: 0.80em;
+  color: {color_400};
+}
 
-
-
+span.download_tag {
+  background-color: {color_100};
+  color: {color_500};
+}
 
 
 
