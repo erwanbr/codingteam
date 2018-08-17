@@ -17,7 +17,7 @@
 class View {
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
-    
+
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
         // Variables
@@ -32,7 +32,7 @@ class View {
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             Header ('Location: '.CT_BASEURL.'projects');
-            exit(); 
+            exit();
         }
 
         if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
@@ -72,7 +72,8 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)));
+        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)),
+                                'javascript' => 'inc/libs/Chart.js');
     }
 
     function showFeed()
@@ -107,6 +108,22 @@ class View {
         $classed = $versions;
         usort($classed, 'invertedvsort');
 
+        $available_status = array('planned'     => i18n('Planned'),
+                                  'development' => i18n('Development'),
+                                  'testing'     => i18n('Testing'),
+                                  'alpha'       => i18n('Alpha'),
+                                  'beta'        => i18n('Beta'),
+                                  'stable'      => i18n('Stable'),
+                                  'abandonned'  => i18n('Abandonned'));
+
+        $colors = array('planned'     => 'AFEEEE',
+                        'development' => 'E0FFFF',
+                        'testing'     => 'FAEBD7',
+                        'alpha'       => 'EEE9BF',
+                        'beta'        => 'FFFACD',
+                        'stable'      => 'C1FFC1',
+                        'abandonned'  => 'EEE8AA');
+
         // By milestone
         $construct['widget'] = '';
 
@@ -117,8 +134,6 @@ class View {
             if (count($downloads) >= 1)
             {
                 $version = htmlspecialchars($_version['version']);
-            
-                $construct['widget'] .= '<h3 style="padding-top: 15px;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a></h3>';
 
                 $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
 
@@ -132,23 +147,35 @@ class View {
                 $open_bugs_percent = ($open * 100 / $total_bugs);
                 $closed_bugs_percent = ($closed * 100 / $total_bugs);
 
-                $construct['widget'] .= '
-                <div class="progressbar">
-                  <div class="progressbar_left" style="width: '.(int)( $closed_bugs_percent * 5 ).'px;">
+                $color = $colors[$_version['status']];
+                $state = $available_status[$_version['status']];
+
+                $construct['widget'] .= '<div class="prettylist_box"><h2 style="overflow: visible;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a>
+                <span class="version_tag" style="background-color: #'.$color.';"><strong/>'.$state.'</strong></span>
+                <span class="download_tag"><i class="fas fa-spinner fa-fw"></i> '.(int)$closed_bugs_percent.'%</span>
+                </h2>
+
+                <ul class="prettylist_content">
+                  <li>
+
+                <div class="progressbar" style="height: 15px;">
+                  <div class="progressbar_left" style="width: '.(int)( $closed_bugs_percent * 2).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
 
-                  <div class="progressbar_right" style="width: '.(int)( $open_bugs_percent * 5 ).'px;">
+                  <div class="progressbar_right" style="width: '.(int)( $open_bugs_percent * 2).'px;">
                     <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
                 </div>
 
-                <div style="margin-top: 10px;">
-                  <span style="padding-left: 20px;font-weight: bold;">'.(int)$closed_bugs_percent.'%</span>
-                </div>
-
-                <div style="margin-bottom: 30px;padding-top: 5px;">'.
+                <div style="margin-top: 10px;"><span style="margin-left: 20px;">'.
                 i18n('%(done)s bug(s) on %(total)s are closed.',
                      array('done'  => '<strong>'.$closed.'</strong>',
-                           'total' => '<strong>'.$total_bugs.'</strong>')).'&nbsp;</div>';
+                           'total' => '<strong>'.$total_bugs.'</strong>')).
+                '</span></div>
+
+                    </li>
+                  </ul>
+                </div>
+                <div class="spacer">&nbsp;</div>';
             }
         }
 
@@ -255,7 +282,7 @@ class View {
         {
             if ($i > 3 && count($stats_repart) > 4)
             {
-                $others_sum += $value;            
+                $others_sum += $value;
             }
             else
             {
@@ -268,6 +295,8 @@ class View {
 
         $construct['stats_repart_total'] = ((count($stats_repart) > 4) ? $contribs_sum + $others_sum : $contribs_sum);
         $construct['stats_repart'] = ((count($stats_repart) > 4) ? $contribs_str.i18n('Others').':'.$others_sum : $contribs_str);
+
+        $construct['stats_repart_array'] = $stats_repart;
 
         $construct['stats_dev_prog'] = array();
         foreach ($construct['admins'] as $admin)

@@ -1,4 +1,4 @@
-<Files ~ "\.(css|png|otf|ttf)$">
+<Files ~ "\.(css|png|otf|ttf|js)$">
   Require all granted
 </Files>
 

@@ -718,6 +718,7 @@ div.pagination_box div.pagination_infos {
   width: 80%;
 }
 
+/* TAGS FOR H TITLE */
 span.version_tag, span.download_tag {
   margin-left: 30px;
   padding: 5px 15px 5px 15px;
@@ -732,7 +733,39 @@ span.download_tag {
   color: {color_500};
 }
 
+/* PROGRESS BAR */
+#page .progressbar {
+  padding: 1px;
+  border: 1px {color_600} solid;
+  border-radius: 3px;
+  float: left;
+  height: 20px;
+}
 
+#page .legends_box_pbar_left, #page .progressbar_left {
+  background-color: {color_800};
+  background: linear-gradient(to bottom, {color_600} 0%,{color_700} 50%,{color_800} 51%,{color_900} 100%);
+}
+
+#page .legends_box_pbar_right, #page .progressbar_right {
+  background-color: {color_200};
+  background: linear-gradient(to bottom, {color_50} 0%,{color_100} 50%,{color_200} 51%,{color_300} 100%);
+}
+
+#page .progressbar_left, #page .progressbar_right {
+  float: left;
+  height: 100%;
+  border-radius: 2px;
+}
+
+#page .progressbar a {
+  display: block;
+  height: 100%;
+}
+
+#page .progressbar a:hover {
+  text-decoration: none;
+}
 
 
 
@@ -1172,38 +1205,7 @@ span.download_tag {
   border: 1px #ccc solid;
 }
 
-#page .progressbar {
-  padding: 1px;
-  border: 1px #8e8e8e solid;
-  border-radius: 3px;
-  float: left;
-  height: 20px;
-}
 
-#page .legends_box_pbar_left, #page .progressbar_left {
-  background-color: #4f94cd;
-  background: linear-gradient(to bottom, #609ed2 0%,#72a9d7 50%,#4f94cd 51%,#72a9d7 100%);
-}
-
-#page .legends_box_pbar_right, #page .progressbar_right {
-  background-color: #f1f1f1;
-  background: linear-gradient(to bottom, #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%);
-}
-
-#page .progressbar_left, #page .progressbar_right {
-  float: left;
-  height: 100%;
-  border-radius: 2px;
-}
-
-#page .progressbar a {
-  display: block;
-  height: 100%;
-}
-
-#page .progressbar a:hover {
-  text-decoration: none;
-}
 
 #page div.filterbox span.title {
   display: block;
