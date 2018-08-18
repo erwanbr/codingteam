@@ -115,7 +115,7 @@ class ProjectMenu {
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/browse" '.((isset($this->page[3]) && $this->page[3] == 'browse') ? 'class="current"' : '').' />'.i18n('Source code').'</a></li>';
 
         if ($this->views['roadmap'] == 'TRUE')
-            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap" '.((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap'))) ? 'class="current"' : '').' >'.i18n('Tasks').(($opentickets > 0) ? '&nbsp;<span class="info">'.$opentickets.'</span></a></li>' : '</a></li>');
+            $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/roadmap" '.((isset($this->page[3]) && in_array($this->page[3], array('bugs', 'roadmap', 'board'))) ? 'class="current"' : '').' >'.i18n('Tasks').(($opentickets > 0) ? '&nbsp;<span class="info">'.$opentickets.'</span></a></li>' : '</a></li>');
 
         if ($this->views['i18n'] == 'TRUE')
             $this->pagemenu .= '<li><a href="project/'.$this->dbname.'/i18n" '.((isset($this->page[3]) && $this->page[3] == 'i18n') ? 'class="current"' : '').' />'.i18n('Internationalization').'</a></li>';
@@ -167,7 +167,7 @@ class ProjectMenu {
                     <li><a href="project/'.$this->dbname.'/timeline/?forum=1&forum-answers=1" '.(($_GET == array('forum' => '1', 'forum-answers' => '1')) ? 'class="current"' : '').'>'.i18n('Discussions').'</a></li>
                   </ul>
                 </div>';
-            elseif (in_array($this->page[3], array('bugs', 'roadmap')))
+            elseif (in_array($this->page[3], array('bugs', 'roadmap', 'board')))
                 $additional = '
                 <div id="page_menu">
                   <ul>

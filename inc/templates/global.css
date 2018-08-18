@@ -768,9 +768,78 @@ span.download_tag {
 }
 
 
+/* TASK BOARD */
+#page table.taskboard {
+  width: 100%;
+}
+
+#page table.taskboard th {
+  width: 33%;
+  padding: 10px;
+  background-color: {color_200};
+}
+
+#page table.taskboard div.board_ticket {
+  padding: 15px;
+  margin: 20px 5px 5px 5px;
+  background-color: {color_100};
+  border: 1px {color_200} solid;
+  border-radius: 2px;
+}
+
+#page table.taskboard div.board_ticket h5 {
+  margin-top: 15px;
+
+}
+
+#page table.taskboard div.board_ticket a {
+
+}
+
+#page table.taskboard div.board_ticket div.spacer {
+  clear: both;
+  font-size: 0.80em;
+}
+
+#page table.taskboard div.board_ticket em {
+  font-size: 0.85em;
+}
+
+#page table.taskboard div.board_ticket span {
+  float: right;
+  font-weight: bold;
+  padding-top: 15px;
+  color: {color_600};
+  font-size: 0.85em;
+}
+
+#page table.taskboard div.board_ticket span.left {
+  float: left;
+}
 
 
+#page form.selectlink {
+  float: right;
+  background-color: {color_100};
+  border-radius: 5px;
+  padding: 5px 10px 5px 10px;
+  margin-top: 2.0em;
+  font-size: 0.85em;
+}
 
+#page form.selectlink label {
+  color: {color_600};
+}
+
+#page form.selectlink select {
+  background-color: {color_50};
+  padding: 5px;
+  margin-left: 5px;
+  width: 65px;
+  color: {color_600};
+  border-radius: 5px;
+  border: 1px {color_50} solid;
+}
 
 /* ??? -- reste de l'ancienne css --  */
 
