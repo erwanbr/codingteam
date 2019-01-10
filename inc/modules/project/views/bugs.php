@@ -32,7 +32,7 @@ class View {
         {
             Header ('Status: 301 Moved Permanently', false, 301);
             Header ('Location: '.CT_BASEURL.'projects');
-            exit(); 
+            exit();
         }
 
         if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
@@ -64,12 +64,29 @@ class View {
         if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]) && mb_ereg("^[0-9]+$", $this->page[5]))
         {
             $this->bugid = $this->page[5];
-            $bug = $this->project_bugs->load($this->bugid);
-            if (!$bug)
-                $this->error->displayError(i18n('No bug report found for this id number.'), 0);
 
-            if ($this->id != $this->project_bugs->getProjectid())
-                exit('Error.');
+            $bug = $this->project_bugs->load_by_project($this->bugid,
+                                                        $this->id);
+            if (!$bug)
+            {
+                $bug = $this->project_bugs->load($this->bugid);
+                if (!$bug)
+                    $this->error->displayError(i18n('No bug report found for this id number.'), 0);
+                else
+                {
+                    if ($this->id != $this->project_bugs->getProjectid())
+                                    exit('Error.');
+
+                    // It could be a bug with the old identifier (prior to 10th january 2018)
+                    if (convertDate('2018-01-10 18:42:42', 'datetime', 'timestamp') > convertDate($this->project_bugs->getDatetime(), 'datetime', 'timestamp'))
+                    {
+                        http_response_code(301);
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->project_bugs->getUniqueProjectid());
+                    }
+                    else
+                        exit('Error.');
+                }
+            }
 
             $title = i18n('Show #%(bugid)d - Bug tracking - %(name)s',
                           array('bugid' => $this->bugid,
@@ -158,7 +175,7 @@ class View {
                 $feed_array['threads'][$i]['link'] = CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$bug['id'];
                 $feed_array['threads'][$i]['dc:creator'] = $nick;
                 $feed_array['threads'][$i]['description'] = htmlspecialchars($bug['text']);
-                
+
                 $i ++;
             }
         }
@@ -378,7 +395,7 @@ class View {
 
                             Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
                         }
-                    }  
+                    }
                     else
                         $this->error->displayError(i18n('Insufficient granted powers.'), 0);
             }
@@ -480,7 +497,7 @@ class View {
                             }
                             else
                             {
-                                $this->project_bugs->setAssignedid(0);                            
+                                $this->project_bugs->setAssignedid(0);
                             }
                         }
                         else
@@ -1128,7 +1145,7 @@ class View {
         elseif (empty($this->page[4]))
         {
             // Browse bugs
-            $construct['__tpl__'] = 'bugs-all.tpl';   
+            $construct['__tpl__'] = 'bugs-all.tpl';
 
             $construct['_dbname'] = $this->dbname;
             $construct['_priority'] = $this->priority;
@@ -1334,7 +1351,7 @@ class View {
                     case 'working':
                     case 'confirmed':
                         $st_color = '5F9EA0';
-                    break;                        
+                    break;
 
                     case 'resolved':
                         $st_color = '228B22';
@@ -1346,7 +1363,7 @@ class View {
                 }
 
                 array_push($construct['bugs'],
-                         array('id'               => $bug['id'],
+                         array('id'               => $bug['id_projectunique'],
                                'type'             => $bug['type'],
                                'has_attachements' => $has_attachements,
                                'status'           => $bug['status'],

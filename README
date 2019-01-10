@@ -18,6 +18,8 @@ Depends:
  * mercurial         http://mercurial.selenic.com
  * php               http://www.php.net (>= 5)
  * php-cli           http://www.php.net/features.commandline
+ * php-mbstring	     http://php.net/manual/en/book.mbstring.php
+ * php-xml	     http://php.net/manual/en/book.simplexml.php
  * subversion        http://subversion.tigris.org
 
 Database layer:
@@ -40,7 +42,7 @@ is in the COPYING file.
 
 Also, this software include some files and libraries, modified or not:
 
-                                      ----                                     
+                                      ----
 
 Using icons from these themes:
 
@@ -51,7 +53,7 @@ Using icons from these themes:
               clarity, based on black color.
  Version: 2.0 (09/09/2011)
 
-                                      ----                                     
+                                      ----
 
 Included in CodingTeam:
 

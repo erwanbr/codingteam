@@ -16,9 +16,9 @@
 
 class Bugs {
     private $ct_db;
-    public $id, $projectid, $name, $text, $unregistered_nick, $registered_id,
-           $author_ip, $version, $milestone, $priority, $type, $status,
-           $assignedid, $datetime;
+    public $id, $uniqueprojectid, $projectid, $name, $text, $unregistered_nick,
+           $registered_id, $author_ip, $version, $milestone, $priority, $type,
+           $status, $assignedid, $datetime;
 
     function __construct($db)
     {
@@ -66,7 +66,7 @@ class Bugs {
             if (isset($bugs[$author]))
                 $bugs[$author] = $bugs[$author] + 1;
             else
-                $bugs[$author] = 1; 
+                $bugs[$author] = 1;
         }
 
         return $bugs;
@@ -527,6 +527,7 @@ class Bugs {
             if (count($req) == 1)
             {
                 $this->id = $req[0]['id'];
+                $this->uniqueprojectid = $req[0]['id_projectunique'];
                 $this->projectid = $req[0]['projectid'];
                 $this->name = $req[0]['name'];
                 $this->text = $req[0]['text'];
@@ -549,6 +550,57 @@ class Bugs {
                 return FALSE;
         }
     }
+
+
+    /**
+     * Load by project
+     *
+     * Load a bug from a particular project according to the project's ID.
+     * @param $bug_id_project
+     *   The unique bug's identifier inside the given project.
+     * @param $project_id
+     *   The unique project's identifier.
+     * @return
+     *   TRUE if loaded.
+     */
+    function load_by_project($bug_id_project, $project_id)
+    {
+        if ($this->loaded)
+            return TRUE;
+        else
+        {
+            $req = $this->ct_db->select('projects_bugs',
+                                array('id_projectunique' => $bug_id_project,
+                                      'projectid'        => $project_id),
+                                '*', 'LIMIT 1');
+
+            if (count($req) == 1)
+            {
+                $this->id = $req[0]['id'];
+                $this->uniqueprojectid = $req[0]['id_projectunique'];
+                $this->projectid = $req[0]['projectid'];
+                $this->name = $req[0]['name'];
+                $this->text = $req[0]['text'];
+                $this->allow_nl2br = $req[0]['allow_nl2br'];
+                $this->unregistered_nick = $req[0]['unregistered_nick'];
+                $this->registered_id = $req[0]['registered_id'];
+                $this->author_ip = $req[0]['author_ip'];
+                $this->version = $req[0]['version'];
+                $this->priority = $req[0]['priority'];
+                $this->type = $req[0]['type'];
+                $this->status = $req[0]['status'];
+                $this->milestone = $req[0]['milestone'];
+                $this->assignedid = $req[0]['assignedid'];
+                $this->datetime = $req[0]['datetime'];
+
+                $this->loaded = TRUE;
+                return TRUE;
+            }
+            else
+                return FALSE;
+        }
+    }
+
 
     function delete()
     {
@@ -646,6 +698,18 @@ class Bugs {
     {
         $this->updateField('id', $id);
         $this->id = $id;
+    }
+
+    function getUniqueProjectid()
+    {
+        if ($this->loaded)
+            return $this->uniqueprojectid;
+    }
+
+    function setUniqueProjectid($uniqueprojectid)
+    {
+        $this->updateField('id_projectunique', $uniqueprojectid);
+        $this->uniqueprojectid = $uniqueprojectid;
     }
 
     function getProjectid()

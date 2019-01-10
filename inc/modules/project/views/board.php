@@ -185,11 +185,10 @@ class View {
         {
             $construct['milestone_tickets'] ++;
             $report = array('title' => map_str(htmlspecialchars($ticket['name']), 90),
-                            'id' => $ticket['id'],
+                            'id' => $ticket['id_projectunique'],
                             'priority' => $this->priority[$ticket['priority']],
                             'priority_color' => $pr_color[$ticket['priority']],
                             'status' => $this->status[$ticket['status']],
-                            'status_color' => $st_color[$ticket['status']],
                             'date' => i18nDate($ticket['datetime'], $this->lang, TRUE));
 
             switch ($ticket['status'])
