@@ -1,10 +1,10 @@
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_info)): ?>
+<?php if (is_string($form_info)): ?>
   <div class="box info"><?=$form_info;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <h3><?=i18n('Step 1: Verify your email');?></h3>
 <p><?=i18n('Write the email address of your account. You will soon receive a key for the step 2.');?></p>

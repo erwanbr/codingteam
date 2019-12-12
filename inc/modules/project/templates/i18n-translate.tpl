@@ -14,7 +14,7 @@
 
   <hr />
 
-  <? if ($string['cur'] > 0): ?>
+  <?php if ($string['cur'] > 0): ?>
     <span class="head"><?=i18n('Current translation:');?></span>
 
     <div class="proposal">
@@ -23,14 +23,14 @@
 
       <span class="string prop"><?=$string['cur']['string'];?></span>
     </div>
-  <? else: ?>
+  <?php else: ?>
     <span class="head"><em><?=i18n('Not translated yet.');?></em></span>
-  <? endif; ?>
+  <?php endif; ?>
 
   <hr />
   <span class="head"><?=i18n('Update the translation:');?></span>
 
-  <? if ($is_logged): ?>
+  <?php if ($is_logged): ?>
     <form action="<?=getURLbyTags($this->page);?>" method="post" />
       <p>
         <input type="hidden" name="translation_id" value="<?=$string['id'];?>" />
@@ -42,7 +42,7 @@
         <input class="submit" type="submit" value="<?=i18n('Translate this text');?>" />
       </p>
     </form>
-  <? endif; ?>
+  <?php endif; ?>
 </div>
 
 <div class="translate">
@@ -53,9 +53,9 @@
 <div class="translate">
   <span class="head"><?=i18n('History:');?></span>
 
-  <? foreach ($string['props'] as $prop): ?>
+  <?php foreach ($string['props'] as $prop): ?>
     <div class="proposal">
-      <? if ($_is_projectadmin): ?>
+      <?php if ($_is_projectadmin): ?>
         <form action="<?=getURLbyTags($this->page);?>" method="post">
           <p style="padding:0;margin:0;float: right;">
             <input type="hidden" name="delete-proposal" value="<?=$prop['id'];?>" />
@@ -63,12 +63,12 @@
               onclick="javascript: return confirm('<?=i18n('Do you really want to delete this translation?');?>');" />
           </p>
         </form>
-      <? endif; ?>
+      <?php endif; ?>
 
       <strong><?=$prop['type'];?></strong>
       <span class="text_normal"><?=$prop['txt'];?></span>
 
       <span class="string"><?=$prop['string'];?></span>
     </div>
-  <? endforeach; ?>
+  <?php endforeach; ?>
 </div>

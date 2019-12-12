@@ -37,35 +37,35 @@
       <td style="width: 34%;vertical-align: top;">
         <p>
           <strong><?=i18n('Language(s): ');?></strong><br />
-          <? $i = 1; ?>
-          <? foreach ($_languages as $lang): ?>
-            <a href="index/default/language/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_languages)): ?>,<? endif; ?>
-            <? $i ++; ?>
-          <? endforeach; ?>
+          <?php $i = 1; ?>
+          <?php foreach ($_languages as $lang): ?>
+            <a href="index/default/language/<?=$lang[0];?>"><?=$lang[1];?></a><?php if ($i != count($_languages)): ?>,<?php endif; ?>
+            <?php $i ++; ?>
+          <?php endforeach; ?>
         </p>
       </td>
       <td style="width: 33%;vertical-align: top;">
         <p>
           <strong><?=i18n('Available translation(s): ');?></strong><br />
-          <? $i = 1; ?>
-          <? foreach ($_translations as $lang): ?>
-            <a href="index/default/translation/<?=$lang[0];?>"><?=$lang[1];?></a><? if ($i != count($_translations)): ?>,<? endif; ?>
-            <? $i ++; ?>
-          <? endforeach; ?>
+          <?php $i = 1; ?>
+          <?php foreach ($_translations as $lang): ?>
+            <a href="index/default/translation/<?=$lang[0];?>"><?=$lang[1];?></a><?php if ($i != count($_translations)): ?>,<?php endif; ?>
+            <?php $i ++; ?>
+          <?php endforeach; ?>
         </p>
       </td>
       <td style="width: 33%;vertical-align: top;">
         <p>
           <strong><?=i18n('Targeted system(s): ');?></strong><br />
-          <? if (is_string($_systems)): ?>
+          <?php if (is_string($_systems)): ?>
             <a href="index/default/system/all"><?=$_systems;?></a>
-          <? else: ?>
-            <? $i = 1; ?>
-            <? foreach ($_systems as $system): ?>
-              <a href="index/default/system/<?=$system[0];?>"><?=$system[1];?></a><? if ($i != count($_systems)): ?>,<? endif; ?>
-              <? $i ++; ?>
-            <? endforeach; ?>
-          <? endif; ?>
+          <?php else: ?>
+            <?php $i = 1; ?>
+            <?php foreach ($_systems as $system): ?>
+              <a href="index/default/system/<?=$system[0];?>"><?=$system[1];?></a><?php if ($i != count($_systems)): ?>,<?php endif; ?>
+              <?php $i ++; ?>
+            <?php endforeach; ?>
+          <?php endif; ?>
         </p>
       </td>
     </tr>
@@ -79,9 +79,9 @@
       <td style="width: 66%;vertical-align: top;" colspan="2">
         <p><strong><?=i18n('Tags:');?></strong></p>
         <div class="tags">
-          <? foreach ($_tags as $tag): ?>
+          <?php foreach ($_tags as $tag): ?>
             <p><a href="index/default/tags/<?=$tag[0];?>"><i class="fas fa-tag fa-fw"></i><span><?=$tag[1];?></span></a></p>
-          <? endforeach; ?>
+          <?php endforeach; ?>
         </div>
       </td>
     </tr>
@@ -93,28 +93,28 @@
         </p>
       </td>
       <td style="width: 66%;vertical-align: top;" colspan="2" rowspan="2">
-        <? if ($has_screenshots): ?>
+        <?php if ($has_screenshots): ?>
           <p><strong><?=i18n('Screenshots: ');?></strong></p>
           <p class="spacer">&nbsp;</p>
 
-          <? foreach ($screenshots as $version): ?>
-            <? foreach ($version[1] as $screenshot): ?>
+          <?php foreach ($screenshots as $version): ?>
+            <?php foreach ($version[1] as $screenshot): ?>
               <div class="screenshot-box">
                 <a href="<?=$screenshot['image'];?>" title="<?=$screenshot['name'];?>"><img src="<?=$screenshot['image'];?>" alt="<?=$screenshot['name'];?>" /></a>
               </div>
-            <? endforeach; ?>
-          <? endforeach; ?>
-        <? endif; ?>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </td>
     </tr>
     <tr>
       <td style="width: 34%;vertical-align: top;">
-        <? if (!empty($_website)): ?>
+        <?php if (!empty($_website)): ?>
           <p>
             <strong><?=i18n('Website: ');?></strong><br />
             <a href="<?=$_website;?>"><?=$_website;?></a>
           </p>
-        <? endif; ?>
+        <?php endif; ?>
       </td>
     </tr>
   </table>
@@ -124,37 +124,37 @@
 
   <h2 style="margin-top: -5px;"><?=i18n('Get involved');?></h2>
   <ul class="actiontools">
-    <? if ($donation): ?>
+    <?php if ($donation): ?>
       <li><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=<?=$donation['id'];?>&amp;item_name=<?=$_name;?>%20Donation&amp;no_shipping=1&amp;no_note=1&amp;tax=0&amp;currency_code=<?=$donation['cur'];?>&amp;bn=PP%2dDonationsBF&amp;charset=UTF%2d8">
         <i class="fas fa-credit-card fa-fw"></i><?=i18n('Make a donation');?></a></li>
-    <? endif; ?>
-    <? if ($_feat_act['bugs']): ?>
+    <?php endif; ?>
+    <?php if ($_feat_act['bugs']): ?>
       <li><a href="project/<?=$_dbname;?>/bugs/add"><i class="fas fa-bug fa-fw"></i><?=i18n('Report a bug');?></a></li>
-    <? endif; ?>
-    <? if ($_feat_act['forum']): ?>
+    <?php endif; ?>
+    <?php if ($_feat_act['forum']): ?>
       <li><a href="project/<?=$_dbname;?>/forum/add"><i class="fas fa-comments fa-fw"></i><?=i18n('Post a new topic');?></a></li>
-    <? endif; ?>
-    <? if ($_feat_act['i18n']): ?>
+    <?php endif; ?>
+    <?php if ($_feat_act['i18n']): ?>
       <li><a href="project/<?=$_dbname;?>/i18n"><i class="fas fa-globe-africa fa-fw"></i><?=i18n('Help translate');?></a></li>
-    <? endif; ?>
-    <? if ($_feat_act['browse']): ?>
+    <?php endif; ?>
+    <?php if ($_feat_act['browse']): ?>
       <li><a href="project/<?=$_dbname;?>/browse"><i class="fas fa-terminal fa-fw"></i><?=i18n('Get the sources');?></a></li>
-    <? endif; ?>
+    <?php endif; ?>
   </ul>
 
-  <? if (count($teams) > 0): ?>
+  <?php if (count($teams) > 0): ?>
     <p class="spacer">&nbsp;</p>
 
     <h2><?=i18n('Related teams');?></h2>
     <table style="width: 100%;">
 
-    <? foreach ($teams as $team): ?>
+    <?php foreach ($teams as $team): ?>
       <tr>
         <td><div class="simple-avatar"><img src="<?=$team['logo'];?>" alt="<?=$team['dbname'];?>" /><a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a></div></td>
       </tr>
-    <? endforeach; ?>
+    <?php endforeach; ?>
     </table>
-  <? endif; ?>
+  <?php endif; ?>
 
   <p class="spacer">&nbsp;</p>
 
@@ -164,12 +164,12 @@
       <td style="width: 65%;"><?=$_userprofile;?></td>
       <td><?=i18n('Project leader');?></td>
     </tr>
-    <? foreach ($admins as $admin): ?>
+    <?php foreach ($admins as $admin): ?>
       <tr>
         <td><?=$admin['user'];?></td>
         <td><?=$admin['role'];?></td>
       </tr>
-    <? endforeach; ?>
+    <?php endforeach; ?>
   </table>
 
   <p class="spacer" style="height: 25px;">&nbsp;</p>

@@ -3,9 +3,9 @@
     <strong><?=i18n('Nickname filter:');?></strong><br />
     <input type="text" name="nickfilter" value="<?=$form_nick;?>"  list="ctuseraccounts" autocomplete="off" />
     <datalist id="ctuseraccounts">
-      <? foreach($_ctuserslist as $user): ?>
+      <?php foreach($_ctuserslist as $user): ?>
         <option value="<?=$user;?>">
-      <? endforeach; ?>
+      <?php endforeach; ?>
     </datalist>
     <input type="submit" value="<?=i18n('Search');?>" />
   </p>
@@ -27,8 +27,8 @@
     </tr>
   </tfoot>
   <tbody>
-  <? for($i=0; $i<sizeof($users); $i++): ?>
-  <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+  <?php for($i=0; $i<sizeof($users); $i++): ?>
+  <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
     <tr>
       <td class="<?=$cl;?>">
         <a href="users/register/<?=$users[$i]['nickname'];?>">
@@ -38,9 +38,9 @@
       </td>
       <td class="<?=$cl;?>"><pre class="inlinesrc"><?=$users[$i]['keyid'];?></pre></td>
       <td class="center current-td"><?=$users[$i]['date'];?></td>
-      <? if ($users[$i]['level'] == 'deleted'): ?>
+      <?php if ($users[$i]['level'] == 'deleted'): ?>
         <td class="<?=$cl;?> center"><strong><?=i18n('dead account');?></strong>
-      <? else: ?>
+      <?php else: ?>
         <td class="<?=$cl;?> center">
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p style="padding: 0px;margin: 0px;">
@@ -55,8 +55,8 @@
             </p>
           </form>
         </td>
-      <? endif; ?>
+      <?php endif; ?>
     </tr>
-  <? endfor; ?>
+  <?php endfor; ?>
   </tbody>
 </table>

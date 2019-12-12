@@ -1,7 +1,7 @@
 <h1><?=i18n('Forum');?></h1>
 
 <div style="float: left;">
-  <? if ($is_logged): ?>
+  <?php if ($is_logged): ?>
     <form action="<?=getURLbyTags($this->page);?>" method="post">
       <p>
         <input type="hidden" name="postid" value="<?=$_post_id;?>" />
@@ -10,7 +10,7 @@
         <input type="submit" name="toggleclose" value="<?=i18n('Open/Close this topic');?>" />
       </p>
     </form>
-  <? endif; ?>
+  <?php endif; ?>
 </div>
 
 <ul class="actiontools" style="width: 250px;float: right;">
@@ -22,10 +22,10 @@
 
 <h2>
   <a href="project/<?=$_dbname;?>/forum/category/<?=$_post_cat;?>"><?=$_post_cat_h;?></a> »
-  <a href="project/<?=$_dbname;?>/forum/show/<?=$_post_id;?>" style="<? if (!$_post_isopen): ?>text-decoration: line-through<? endif; ?>"><?=$_post_title;?></a>
+  <a href="project/<?=$_dbname;?>/forum/show/<?=$_post_id;?>" style="<?php if (!$_post_isopen): ?>text-decoration: line-through<?php endif; ?>"><?=$_post_title;?></a>
 </h2>
 
-<? if ($show_topic): ?>
+<?php if ($show_topic): ?>
   <table style="width: 100%;" class="border_bottom border_left">
     <tr>
       <td style="width: 20%;vertical-align: top;" class="background_minor border_right">
@@ -33,12 +33,12 @@
         <br /><br />
         <em><?=$stopic_date;?></em>
 
-        <? if ($can_edit): ?>
+        <?php if ($can_edit): ?>
           <br />
           <ul style="margin-top: 10px;">
             <li><a href="project/<?=$_dbname;?>/forum/add/<?=$_post_id;?>"><?=i18n('Edit');?></a></li>
           </ul>
-        <? endif; ?>
+        <?php endif; ?>
       </td>
       <td style="padding: 5px;vertical-align: top;">
         <div style="display: table;table-layout: fixed;width: 100%;">
@@ -49,9 +49,9 @@
       </td>
     </tr>
   </table>
-<? endif; ?>
+<?php endif; ?>
 
-<? foreach ($answers as $answer): ?>
+<?php foreach ($answers as $answer): ?>
   <table style="margin-top: 20px;width: 100%;" class="border_bottom border_left">
     <tr>
       <td style="width: 20%;vertical-align: top;" class="background_minor border_right" id="answer<?=$answer['id'];?>">
@@ -62,14 +62,14 @@
         <br /><br />
         <em><?=$answer['date'];?></em>
 
-        <? if ($answer['can_edit']): ?>
+        <?php if ($answer['can_edit']): ?>
           <br />
           <ul style="margin-top: 10px;">
             <li><a href="project/<?=$_dbname;?>/forum/answer/<?=$_post_id;?>/<?=$answer['id'];?>"><?=i18n('Edit');?></a></li>
           </ul>
-        <? endif; ?>
+        <?php endif; ?>
 
-        <? if ($is_logged): ?>
+        <?php if ($is_logged): ?>
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p>
               <input type="hidden" name="parentpostid" value="<?=$_post_id;?>" />
@@ -78,7 +78,7 @@
               <input type="submit" name="deleteanswer" value="<?=i18n('Delete');?>" onclick="javascript: return confirm('<?=i18n('Do you really want to delete this answer?');?>');" />
             </p>
           </form>
-        <? endif; ?>
+        <?php endif; ?>
       </td>
       <td style="padding: 5px;vertical-align: top;">
         <div style="display: table;table-layout: fixed;width: 100%;">
@@ -89,7 +89,7 @@
       </td>
     </tr>            
   </table>
-<? endforeach; ?>
+<?php endforeach; ?>
 
 <table style="width: 100%;margin-top: 20px;">
   <tfoot>

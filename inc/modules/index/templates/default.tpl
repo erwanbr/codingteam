@@ -1,9 +1,9 @@
-<? if ($static): ?>
+<?php if ($static): ?>
   <div class="bigtext">
     <h1><?=$static['title'];?></h1>
     <?=$static['content'];?>
   </div>
-<? endif; ?>
+<?php endif; ?>
 
 <p class="spacer" style="height: 5px;">&nbsp;</p>
 
@@ -11,15 +11,15 @@
 <h2><?=$subtitle;?></h2>
 
 <ul class="prettylist_order">
-  <li><a href="index/default<?=$link;?>" class="<? if ($orderby == 'popularity'): ?>current<? endif; ?>"><?=i18n('Trending');?></a></li>
-  <li><a href="index/default<?=$link;?>downloads:desc" class="<? if ($orderby == 'downloads'): ?>current<? endif; ?>"><?=i18n('Most downloaded');?></a></li>
-  <li><a href="index/default<?=$link;?>date:desc" class="<? if ($orderby == 'date'): ?>current<? endif; ?>"><?=i18n('Most recent');?></a></li>
-  <li><a href="index/default<?=$link;?>name:asc" class="<? if ($orderby == 'name'): ?>current<? endif; ?>"><?=i18n('Project name');?></a></li>
+  <li><a href="index/default<?=$link;?>" class="<?php if ($orderby == 'popularity'): ?>current<?php endif; ?>"><?=i18n('Trending');?></a></li>
+  <li><a href="index/default<?=$link;?>downloads:desc" class="<?php if ($orderby == 'downloads'): ?>current<?php endif; ?>"><?=i18n('Most downloaded');?></a></li>
+  <li><a href="index/default<?=$link;?>date:desc" class="<?php if ($orderby == 'date'): ?>current<?php endif; ?>"><?=i18n('Most recent');?></a></li>
+  <li><a href="index/default<?=$link;?>name:asc" class="<?php if ($orderby == 'name'): ?>current<?php endif; ?>"><?=i18n('Project name');?></a></li>
 </ul>
 
 <ul class="prettylist_content">
-<? if ($nb_prj > 0): ?>
-<? foreach ($projects as $project): ?>
+<?php if ($nb_prj > 0): ?>
+<?php foreach ($projects as $project): ?>
   <li class="prettylist_browsing">
     <span class="date"><i class="fas fa-clock fa-fw"></i><?=$project['date'];?></span>
     <span class="download"><i class="fas fa-download fa-fw"></i><?=$project['downloads'];?></span>
@@ -31,10 +31,10 @@
     <span class="text_minus category">
       <?=$project['categories'];?></span>
   </li>
-<? endforeach; ?>
-<? else: ?>
+<?php endforeach; ?>
+<?php else: ?>
 <li><em><?=$noproject;?></em></li>
-<? endif; ?>
+<?php endif; ?>
 </ul>
 </div>
 

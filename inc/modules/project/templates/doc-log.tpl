@@ -12,20 +12,20 @@
     </tr>
   </thead>
   <tbody>
-    <? for($i=0; $i<sizeof($log); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php for($i=0; $i<sizeof($log); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr>
         <td class="current-td center">
           <a href="project/<?=$_dbname;?>/doc/<?=$pagename;?>:<?=$log[$i]['time'];?>"><?=$log[$i]['date'];?></a>
         </td>
         <td class="<?=$cl;?> center"><?=$log[$i]['nick'];?></td>
         <td class="<?=$cl;?>">
-          <? if ($i != (count($log) - 1)): ?>
+          <?php if ($i != (count($log) - 1)): ?>
             <a href="project/<?=$_dbname;?>/doc/diff/<?=$pagename;?>:<?=$log[$i + 1]['time'];?>:<?=$log[$i]['time'];?>"><?=i18n('Differences');?></a> -
-          <? endif; ?>
+          <?php endif; ?>
           <em><?=$log[$i]['log'];?></em>
         </td>
       </tr>
-    <? endfor; ?>
+    <?php endfor; ?>
   </tbody>
 </table>

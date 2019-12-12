@@ -11,9 +11,9 @@
     </tr>
   </thead>
   <tbody>
-  <? if ($has_results): ?>
-    <? for($i=0; $i<sizeof($results); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+  <?php if ($has_results): ?>
+    <?php for($i=0; $i<sizeof($results); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
     <tr>
       <td style="width: <?=$results[$i]['width'];?>%;background-image: url('<?=$results[$i]['image'];?>');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
         <a href="<?=$results[$i]['link'];?>" style="display: block;"><?=$results[$i]['name'];?></a>
@@ -22,16 +22,16 @@
         <?=$results[$i]['text'];?>
       </td>
     </tr>
-    <? endfor; ?>
-  <? else: ?>
+    <?php endfor; ?>
+  <?php else: ?>
     <tr>
       <td colspan="2">&nbsp;<?=i18n('No results.');?></td>
     </tr>
-  <? endif; ?>
+  <?php endif; ?>
   </tbody>
 </table>
 
-<? if ($external_search): ?>
+<?php if ($external_search): ?>
 <p>&nbsp;</p>
 <h2><?=i18n('External results');?></h2>
 <table style="width: 100%;">
@@ -41,7 +41,7 @@
     </tr>
   </thead>
   <tbody>
-  <? foreach ($external_servers as $server): ?>
+  <?php foreach ($external_servers as $server): ?>
     <tr>
       <td colspan="2" class="background_title">
         <ul>
@@ -50,9 +50,9 @@
         </ul>
       </td>
     </tr>
-    <? if ($server['nb']): ?>
-      <? for($i=0; $i<sizeof($server['results']); $i++): ?>
-      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php if ($server['nb']): ?>
+      <?php for($i=0; $i<sizeof($server['results']); $i++): ?>
+      <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr>
         <td style="width: 20%;background-image: url('<?=$server['results'][$i]['image'];?>');background-repeat: no-repeat;padding-left: 20px;" class="current-td">
           <a href="<?=$server['results'][$i]['link'];?>" style="display: block;"><?=$server['results'][$i]['name'];?></a>
@@ -61,16 +61,16 @@
           <?=$server['results'][$i]['text'];?>
         </td>
       </tr>
-      <? endfor; ?>
-    <? else: ?>
+      <?php endfor; ?>
+    <?php else: ?>
       <tr>
         <td colspan="2">&nbsp;<?=i18n('No results.');?></td>
       </tr>
-    <? endif; ?>
-  <? endforeach; ?>
+    <?php endif; ?>
+  <?php endforeach; ?>
   </tbody>
 </table>
-<? endif; ?>
+<?php endif; ?>
 
 <p>&nbsp;</p>
 <h2><?=i18n('Edit criterias');?></h2>
@@ -83,22 +83,22 @@
      <tr>
       <td style="width: 25%;vertical-align: top;" class="border_right"><strong><?=i18n('As:');?></strong></td>
       <td style="padding-left: 10px;">
-      <? foreach ($as_array as $key => $value): ?>
+      <?php foreach ($as_array as $key => $value): ?>
         <label><input type="radio" name="as" value="<?=$key;?>" <?=(($as == $key) ? ' checked="checked"' : '');?> />
           <?=$value;?></label><br />
-      <? endforeach; ?>
+      <?php endforeach; ?>
       </td>
     </tr>
     <tr>
       <td style="width: 25%;vertical-align: top;" class="border_right"><strong><?=i18n('In:');?></strong></td>
       <td style="padding-left: 10px;">
         <select name="in" style="width: 95%;">
-        <? foreach ($in_array as $key => $value): $ex = explode('-', $key); ?>
+        <?php foreach ($in_array as $key => $value): $ex = explode('-', $key); ?>
           <option value="<?=$key;?>" <?=(($in == $key) ? ' selected="selected"' : '');?>>
             <?=((isset($ex[1])) ? '&nbsp;&nbsp;' : '');?>
             <?=$value;?>
           </option>
-        <? endforeach; ?>
+        <?php endforeach; ?>
         </select>
       </td>
     </tr>

@@ -4,7 +4,7 @@
 
 <p class="spacer">&nbsp;</p>
 
-<? foreach ($news as $item): ?>
+<?php foreach ($news as $item): ?>
   <div class="project-news">
     <h2><a href="<?=$item['link'];?>"><?=$item['title'];?></a></h2>
 
@@ -16,7 +16,7 @@
       </p>
     </div>
   </div>
-<? endforeach; ?>
+<?php endforeach; ?>
 
 <table style="width: 100%;">
   <tfoot>

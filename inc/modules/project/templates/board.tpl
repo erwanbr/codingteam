@@ -12,11 +12,11 @@
   <form class="selectlink">
     <label><?=i18n('Select another milestone:');?></label>
     <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById('jscboxurl').value">
-      <? $i = 0; ?>
-      <? foreach ($milestones as $mil): ?>
+      <?php $i = 0; ?>
+      <?php foreach ($milestones as $mil): ?>
         <option value="project/<?=$_dbname;?>/board<?=(($i > 0) ? '/'.$mil : '');?>" <?=(($milestone == $mil) ? 'selected="seleced"' : '');?>><?=$mil;?></option>
-        <? $i ++; ?>
-      <? endforeach; ?>
+        <?php $i ++; ?>
+      <?php endforeach; ?>
     </select>
   </form>
 </div>
@@ -31,9 +31,9 @@
   </thead>
   <tbody>
     <tr valign="top">
-    <? foreach(array('todo', 'workinprogress', 'done') as $state): ?>
+    <?php foreach(array('todo', 'workinprogress', 'done') as $state): ?>
       <td>
-        <? foreach($tickets[$state] as $ticket): ?>
+        <?php foreach($tickets[$state] as $ticket): ?>
           <div class="board_ticket confirmed">
 
             <a href="project/<?=$_dbname;?>/bugs/show/<?=$ticket['id'];?>">#<?=$ticket['id'];?></a>
@@ -46,9 +46,9 @@
             <div class="spacer">&nbsp;</div>
             <em><?=$ticket['date'];?></em>
             </div>
-          <? endforeach; ?>
+          <?php endforeach; ?>
         </td>
-    <? endforeach; ?>
+    <?php endforeach; ?>
     </tr>
   </tbody>
 </table>

@@ -110,7 +110,7 @@
           <tr>
             <td class="reportbox">
 
-              <? if ($has_versions): ?>
+              <?php if ($has_versions): ?>
 
                 <p><?=i18n('Versions and milestones have to be created in order to add versioned content on your project (releases, screenshots…).');?></p>
 
@@ -128,18 +128,18 @@
                     </tr>
                   </thead>
                   <tbody>
-                  <? $i = 0; ?>
-                  <? foreach ($adm_versions as $version): ?>
-                    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+                  <?php $i = 0; ?>
+                  <?php foreach ($adm_versions as $version): ?>
+                    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                     <form action="<?=getURLbyTags($this->page);?>" method="post">
                       <tr>
                         <td class="<?=$cl;?>"><strong><?=$version['version'];?></strong></td>
                         <td style="width: 160px;background-color: #<?=$colors[$version['status']];?>;" class="center">
                           <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
                           <select name="status" style="width: 150px;">
-                            <? foreach ($available_status as $key => $value): ?>
+                            <?php foreach ($available_status as $key => $value): ?>
                               <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
-                            <? endforeach; ?>
+                            <?php endforeach; ?>
                           </select>
                         </td>
                         <td class="<?=$cl;?> center" style="width: 100px;">
@@ -154,11 +154,11 @@
                         </td>
                       </tr>
                     </form>
-                    <? $i ++; ?>
-                  <? endforeach; ?>
+                    <?php $i ++; ?>
+                  <?php endforeach; ?>
                   </tbody>
                 </table>
-              <? endif; ?>
+              <?php endif; ?>
 
           <p>&nbsp;</p>
 
@@ -173,9 +173,9 @@
                 <td>
                   <strong><?=i18n('Status: ');?></strong><br />&nbsp;
                   <select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">
-                    <? foreach ($available_status as $key => $value): ?>
+                    <?php foreach ($available_status as $key => $value): ?>
                       <option value="<?=$key;?>"><?=$value;?></option>
-                    <? endforeach; ?>
+                    <?php endforeach; ?>
                   </select>
                 </td>
                 <td>

@@ -1,6 +1,6 @@
 <h1><?=i18n('Browse the code');?></h1>
 
-<? foreach ($tags as $key => $value): ?> <? endforeach; ?>
+<?php foreach ($tags as $key => $value): ?> <?php endforeach; ?>
 
 <table style="width: 80%;margin-left: auto;margin-right: auto;" class="border_left border_right border_top border_bottom">
   <thead>
@@ -20,9 +20,9 @@
 
         <p class="spacer">&nbsp;</p>
 
-        <? if ($rev > 0): ?>
+        <?php if ($rev > 0): ?>
           <a href="project/<?=$dbname;?>/browse/diff/<?=($rev - 1);?>/<?=$rev;?><?=$value;?>" style="background-image: url('public/images/icons/project-code-diff.png');background-repeat: no-repeat;min-height: 16px;display: block;padding-left: 20px;"><?=i18n('Show the differences');?></a>
-        <? endif; ?>
+        <?php endif; ?>
 
         <form action="<?=getURLByTags($this->page);?>/" method="get">
           <div>
@@ -32,11 +32,11 @@
         </form>
       </td>
       <td style="width: 40%;vertical-align: top;padding: 10px;" class="background_title">
-        <? if ($rev > 0): ?>
+        <?php if ($rev > 0): ?>
           <?=$l_msg;?>
-        <? else: ?>
+        <?php else: ?>
           -
-        <? endif; ?>
+        <?php endif; ?>
       </td>
       <td style="width: 40%;vertical-align: top;">
         <?=i18n('You can get the sources via %(scm)s.', array('scm' => '<strong>'.$_scm_type.'</strong>'));?><br />
@@ -57,19 +57,19 @@
     <li class="dir">
       <a href="project/<?=$dbname;?>/browse<?=$linkr;?>">/</a>
     </li>
-    <? foreach ($tags as $key => $value): ?>
-      <? ((end($tags) == $value) ? $cl = 'file current' : $cl = 'dir'); ?>
+    <?php foreach ($tags as $key => $value): ?>
+      <?php ((end($tags) == $value) ? $cl = 'file current' : $cl = 'dir'); ?>
       <li class="<?=$cl;?>">
         <a href="project/<?=$dbname;?>/browse<?=$value;?><?=$linkr;?>"><?=$key;?></a>
       </li>
-    <? endforeach; ?>
+    <?php endforeach; ?>
   </ul>
 </div>
 
-<? if (!$is_binary): ?>
+<?php if (!$is_binary): ?>
   <?=$code;?>
-<? elseif ($is_binary && !isset($message)): ?>
+<?php elseif ($is_binary && !isset($message)): ?>
   <img src="<?=$img;?>" alt="<?=$value;?>" style="max-width: 100%;" />
-<? else: ?>
+<?php else: ?>
   <?=$message;?>
-<? endif; ?>
+<?php endif; ?>

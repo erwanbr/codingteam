@@ -24,7 +24,7 @@
 
 <hr />
 
-<? foreach($messages as $mess): ?>
+<?php foreach($messages as $mess): ?>
   <div class="message-<?=(($mess['isme']) ? 'me' : 'notme');?>">
     <div class="sender">
       <?=$mess['sender'];?><br />
@@ -36,6 +36,6 @@
   </div>
 
   <p class="spacer" style="clear: both;">&nbsp;</p>
-<? endforeach; ?>
+<?php endforeach; ?>
 
 -->

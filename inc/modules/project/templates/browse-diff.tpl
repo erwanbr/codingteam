@@ -20,7 +20,7 @@
         <?=i18n('(%(a)d added, %(d)d deleted and %(m)d modified)', array('a' => count($sum[0]), 'd' => count($sum[1]), 'm' => count($sum[2])));?>
       </td>
     </tr>
-    <? if ($is_commit): ?>
+    <?php if ($is_commit): ?>
     <tr>
       <td style="padding-left: 10px;width: 20%;vertical-align: top;">
         <?=i18n('Revision %(rev)s', array('rev' => '<strong>'.$rev.'</strong>'));?><br />
@@ -29,7 +29,7 @@
       </td>
       <td style="vertical-align: top;padding: 10px;" class="background_title"><?=$c_msg;?></td>
     </tr>
-    <? endif; ?>
+    <?php endif; ?>
     <tr>
       <td colspan="2">
         <table style="width: 100%;">
@@ -44,28 +44,28 @@
             <tr>
               <td style="vertical-align: top;">
                 <ul>
-                  <? foreach($sum[0] as $item): ?>
+                  <?php foreach($sum[0] as $item): ?>
                     <li><a href="project/<?=$dbname;?>/browse<?=$item;?>/?rev=<?=$next_rev;?>"><?=$item;?></a></li>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </ul>
               </td>
               <td style="vertical-align: top;">
                 <ul>
-                  <? foreach($sum[1] as $item): ?>
+                  <?php foreach($sum[1] as $item): ?>
                     <li><a href="project/<?=$dbname;?>/browse<?=$item;?>/?rev=<?=$prev_rev;?>"><?=$item;?></a></li>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </ul>
               </td>
               <td style="vertical-align: top;">
                 <ul>
-                  <? $i = 0; ?>
-                  <? foreach($sum[2] as $item): ?>
-                    <? $i ++; ?>
+                  <?php $i = 0; ?>
+                  <?php foreach($sum[2] as $item): ?>
+                    <?php $i ++; ?>
                     <li class="modifiedfiles">
                       <a href="project/<?=$dbname;?>/browse<?=$item;?>/?rev=<?=$next_rev;?>"><?=$item;?></a>
                       <span class="anchor"><a href="<?=getURLByTags($this->page);?>#file<?=$i;?>">↓</a></span>
                     </li>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </ul>
               </td>
             </tr>
@@ -76,22 +76,22 @@
   </tbody>
 </table>
 
-<? $i = 0; ?>
-<? foreach($sum[2] as $item): ?>
-  <? if (isset($diff[$item])): ?>
-  <? $i ++; ?>
+<?php $i = 0; ?>
+<?php foreach($sum[2] as $item): ?>
+  <?php if (isset($diff[$item])): ?>
+  <?php $i ++; ?>
     <p>&nbsp;</p>
     <div class="fstree">
       <ul>
         <li class="dir" id="file<?=$i;?>">
           <a href="project/<?=$dbname;?>/browse/?rev=<?=$next_rev;?>">/</a>
         </li>
-        <? foreach ($tags[$item] as $key => $value): ?>
-          <? ((end($tags[$item]) == $value) ? $cl = 'current' : $cl = ''); ?>
+        <?php foreach ($tags[$item] as $key => $value): ?>
+          <?php ((end($tags[$item]) == $value) ? $cl = 'current' : $cl = ''); ?>
           <li class="<?=((end($tags[$item]) == $value) ? 'file' : 'dir');?> <?=$cl;?>">
             <a href="project/<?=$dbname;?>/browse<?=$value;?>/?rev=<?=$next_rev;?>"><?=$key;?></a>
           </li>
-        <? endforeach; ?>
+        <?php endforeach; ?>
       </ul>
     </div>
 
@@ -107,5 +107,5 @@
         <?=$diff[$item];?>
       </tbody>
     </table>
-  <? endif; ?>
-<? endforeach; ?>
+  <?php endif; ?>
+<?php endforeach; ?>

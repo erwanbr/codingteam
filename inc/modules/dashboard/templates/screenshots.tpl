@@ -112,9 +112,9 @@
 
               <table style="width: 100%;">
                 <tbody>
-                <? $i = 0; ?>
-                <? foreach ($screenshots as $v): ?>
-                  <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+                <?php $i = 0; ?>
+                <?php foreach ($screenshots as $v): ?>
+                  <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                   <tr>
                     <td class="border_bottom_dotted <?=$cl;?> center" style="width: 60px;"><a href="<?=$v['image'];?>"><img src="<?=$v['image'];?>" alt="screenshot" style="width: 50px;" /></a></td>
                     <td class="border_bottom_dotted <?=$cl;?>" style="width: 60%;"><strong><?=$v['name'];?></strong></td>
@@ -132,8 +132,8 @@
                       </div>
                     </td>
                   </tr>
-                  <? $i ++; ?>
-                <? endforeach; ?>
+                  <?php $i ++; ?>
+                <?php endforeach; ?>
                 </tbody>
               </table>
 
@@ -141,16 +141,16 @@
 
               <h2><?=i18n('Add a screenshot');?></h2>
 
-              <? if (!$has_versions): ?>
+              <?php if (!$has_versions): ?>
                 <p><?=i18n(' This project has no version. You could not add a screenshot! ');?></p>
-              <? else: ?>
-                <? if (is_string($form_error)): ?>
+              <?php else: ?>
+                <?php if (is_string($form_error)): ?>
                   <div class="box error"><?=$form_error;?></div>
-                <? endif; ?>
+                <?php endif; ?>
               
-                <? if (is_string($form_info)): ?>
+                <?php if (is_string($form_info)): ?>
                   <div class="box info"><?=$form_info;?></div>
-                <? endif; ?>
+                <?php endif; ?>
 
                 <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
                   <table style="width: 100%;">
@@ -161,9 +161,9 @@
 
                         <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />&nbsp;
                         <select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                          <? foreach ($versions as $key => $value): ?>
+                          <?php foreach ($versions as $key => $value): ?>
                             <option value="<?=$key;?>"><?=$value;?></option>
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </select>
                       </td>
                       <td>
@@ -184,7 +184,7 @@
                     </tr>
                   </table>
                 </form>
-              <? endif; ?>
+              <?php endif; ?>
             </td>
           </tr>
         </tbody>

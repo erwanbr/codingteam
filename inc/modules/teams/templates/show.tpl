@@ -24,15 +24,15 @@
         </tr>
         <tr>
           <td style="vertical-align: top;">
-            <? if (!empty($ml_address)): ?>
+            <?php if (!empty($ml_address)): ?>
               <strong><?=i18n('Mailing list:');?></strong><br />
               <img src="public/images/icons/email.png" alt="ml" style="float: left;padding-right: 5px;" /><a href="mailto:<?=$ml_address;?>"><?=$ml_address;?></a><br /><br />
-            <? endif; ?>
+            <?php endif; ?>
 
-            <? if (!empty($xmpp_chatroom)): ?>
+            <?php if (!empty($xmpp_chatroom)): ?>
               <strong><?=i18n('XMPP chatroom:');?></strong><br />
               <img src="public/images/icons/xmpp.png" alt="ml" style="float: left;padding-right: 5px;" /><a href="xmpp:<?=$xmpp_chatroom;?>?join"><?=$xmpp_chatroom;?></a>
-            <? endif; ?>
+            <?php endif; ?>
           </td>
         </tr>
       </table>
@@ -47,9 +47,9 @@
 
       <p class="spacer">&nbsp;</p>
 
-      <? foreach($members as $member): ?>
+      <?php foreach($members as $member): ?>
         <?=$member;?>
-      <? endforeach; ?>
+      <?php endforeach; ?>
 
     </td>
     <td style="vertical-align: top;">
@@ -74,32 +74,32 @@
         </tr>
       </table>
 
-      <? if (count($related_projects) > 0): ?>
+      <?php if (count($related_projects) > 0): ?>
         <p class="spacer">&nbsp;</p>
 
         <h2><?=i18n('Related projects');?></h2>
 
         <ul class="actiontools">
-          <? foreach ($related_projects as $project): ?>
+          <?php foreach ($related_projects as $project): ?>
             <li><a href="project/<?=$project['dbname'];?>" style="background-image: url('<?=$project['logo'];?>');background-size: 16px 16px;"><?=$project['name'];?></a></li>
-          <? endforeach; ?>
+          <?php endforeach; ?>
         </ul>
-      <? endif; ?>
+      <?php endif; ?>
 
 
-      <? if ($_user_is_logged): ?>
+      <?php if ($_user_is_logged): ?>
         <p class="spacer">&nbsp;</p>
 
         <h2><?=i18n('Get involved');?></h2>
 
-        <? if ($_user_in_team): ?>
+        <?php if ($_user_in_team): ?>
           <form action="<?=getURLbyTags($this->page);?>" method="post">
             <p style="margin: 0;padding: 0;">
               <input type="hidden" name="quit" value="ok" />
               <input type="submit" class="actionbutton" value="<?=i18n('Quit team');?>" style="background-image: url('public/images/icons/user-logout.png');" />
             </p>
           </form>
-          <? if ($_user_is_leader): ?>
+          <?php if ($_user_is_leader): ?>
             <hr />
 
             <h4><?=i18n('Managing your team');?></h4>
@@ -110,9 +110,9 @@
               <p style="margin: 0;padding: 0;">
                 <input type="hidden" name="removeaccounts" value="ok" />
                 <select name="account" style="width: 120px;">
-                  <? foreach ($members_arr as $key => $value): ?>
+                  <?php foreach ($members_arr as $key => $value): ?>
                     <option value="<?=$key;?>"><?=$value;?></option>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </select>
                 <input type="submit" class="submit" value="<?=i18n('Delete');?>" />
               </p>
@@ -123,26 +123,26 @@
                 <input type="hidden" name="addaccount" value="ok" />
                 <input type="text" name="account" list="ctuseraccounts" autocomplete="off" style="width: 120px;" />
                 <datalist id="ctuseraccounts">
-                  <? foreach($_ctuserslist as $user): ?>
+                  <?php foreach($_ctuserslist as $user): ?>
                     <option value="<?=$user;?>">
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </datalist>
                 <input type="submit" class="submit" value="<?=i18n('Add');?>" />
               </p>
             </form>
 
-          <? endif; ?>
-        <? else: ?>
-          <? if ($_team_rule == 'public'): ?>
+          <?php endif; ?>
+        <?php else: ?>
+          <?php if ($_team_rule == 'public'): ?>
             <form action="<?=getURLbyTags($this->page);?>" method="post">
               <p style="margin: 0;padding: 0;">
                 <input type="hidden" name="join" value="ok" />
                 <input type="submit" class="actionbutton" value="<?=i18n('Join team');?>" style="background-image: url('public/images/icons/join.png');" />
               </p>
             </form>
-          <? endif; ?>
-        <? endif; ?>
-      <? endif; ?>
+          <?php endif; ?>
+        <?php endif; ?>
+      <?php endif; ?>
     </td>
   </tr>
 </table>

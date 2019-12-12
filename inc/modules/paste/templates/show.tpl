@@ -1,4 +1,4 @@
-<? if ($paste_exists): ?>
+<?php if ($paste_exists): ?>
   <div style="float: right;">
     <a href="paste/download/<?=$id;?>" style="background-image: url('public/images/icons/project-download.png');" class="button"><?=i18n('Download');?></a><br />
     <a href="paste/new/<?=$id.(($pid != 0) ? '/'.$pid : '');?>" style="background-image: url('public/images/icons/paste-new.png');" class="button"><?=i18n('Edit');?></a>
@@ -10,47 +10,47 @@
     <tr>
       <td style="width: 20%;"><?=$user_infos;?></td>
       <td style="vertical-align: top;"><em><?=$date;?></em>
-      <? if ($is_admin): ?>
+      <?php if ($is_admin): ?>
         <form action="<?=getURLbyTags($this->page);?>" method="post">
           <p style="padding: 0; margin: 0;">
             <input type="hidden" name="delete-paste" value="<?=$id;?>" />
             <input type="submit" value="<?=i18n('Delete this paste');?>" />
           </p>
         </form>
-      <? endif; ?>
+      <?php endif; ?>
       </td>
     </tr>
   </table>
 
   <p class="spacer">&nbsp;</p>
 
-  <? if ($has_parent): ?>
+  <?php if ($has_parent): ?>
     <div style="background-image: url('public/images/icons/paste.png');" class="button">
       <strong><?=$parent_title;?></strong> -
       <a href="<?=$parent_link;?>"><?=i18n('Show');?></a> -
       <a href="<?=$parent_new;?>"><?=i18n('Edit');?></a> -
       <a href="<?=$parent_down;?>"><?=i18n('Download');?></a>
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 
-  <? for($i=0; $i<sizeof($children); $i++): ?>
-  <? (($children[$i]['id'] == $id) ? $cl = 'background_important' : $cl = ''); ?>
+  <?php for($i=0; $i<sizeof($children); $i++): ?>
+  <?php (($children[$i]['id'] == $id) ? $cl = 'background_important' : $cl = ''); ?>
     <div style="background-image: url('public/images/icons/document.png'); margin-left: 20px;" class="button">
       <strong class="<?=$cl;?>"><?=$children[$i]['title'];?></strong> -
       <a href="paste/show/<?=$children[$i]['id'];?>"><?=i18n('Show');?></a> -
       <a href="paste/new/<?=$children[$i]['id'];?>/<?=$children[$i]['pid'];?>"><?=i18n('Edit');?></a> -
       <a href="paste/download/<?=$children[$i]['id'];?>"><?=i18n('Download');?></a>
 
-      <? if ($precedent): ?>
+      <?php if ($precedent): ?>
         - <a href="paste/diff/<?=$precedent;?>"><?=i18n('Differences');?></a>
-      <? endif; ?>
+      <?php endif; ?>
     </div>
-  <? endfor; ?>
+  <?php endfor; ?>
 
   <p class="spacer">&nbsp;</p>
 
   <?=$code;?>
 
-<? else: ?>
+<?php else: ?>
   <?=i18n('Error: paste not found.');?>
-<? endif; ?>
+<?php endif; ?>

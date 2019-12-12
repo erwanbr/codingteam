@@ -1,6 +1,6 @@
-<? if(is_string($form_info)): ?>
+<?php if(is_string($form_info)): ?>
   <div class="box info"><?=$form_info;?></div>
-<? else: ?>
+<?php else: ?>
   <h1><?=i18n('Delete %(project)s!', array('project' => $name));?></h1>
   <p><?=i18n('Do you <strong>REALLY</strong> want to delete this project (and all related datas) ?');?><br />
   <?=i18n('If you know what you are doing, you can delete this project. This action is not cancelable.');?></p>
@@ -14,4 +14,4 @@
         'your friends will leave you alone and you gonna be kicked out from your work.');?>');"/>
     </p>
   </form>
-<? endif; ?>
+<?php endif; ?>

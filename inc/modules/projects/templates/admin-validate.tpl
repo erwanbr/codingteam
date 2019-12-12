@@ -1,4 +1,4 @@
-<? if ($projects_waiting): ?>
+<?php if ($projects_waiting): ?>
   <table style="margin-left: auto;margin-right: auto;">
     <caption><?=i18n('Validation');?></caption>
     <thead>
@@ -10,7 +10,7 @@
       </tr>
     </thead>
     <tbody>
-    <? foreach ($projects as $project): ?>
+    <?php foreach ($projects as $project): ?>
       <tr>
         <td class="background_important"><?=$project['name'];?> (<?=$project['dbname'];?>)</td>
         <td class="background_important"><a href="<?=$project['website'];?>"><?=i18n('Go to the website');?></a></td>
@@ -24,9 +24,9 @@
           <a href="admin/projects/validate/approval/<?=$project['id'];?>"><strong><?=i18n('Validate');?></strong></a>
         </td>
       </tr>
-    <? endforeach; ?>
+    <?php endforeach; ?>
     </tbody>
   </table>
-<? else: ?>
+<?php else: ?>
   <em><?=i18n('No projects found.');?></em>
-<? endif; ?>
+<?php endif; ?>

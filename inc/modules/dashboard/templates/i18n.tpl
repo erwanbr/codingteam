@@ -109,9 +109,9 @@
         <tbody>
           <tr>
             <td class="reportbox">
-              <? if(is_string($form_error)): ?>
+              <?php if(is_string($form_error)): ?>
                 <div class="box error"><?=$form_error;?></div>
-              <? endif; ?>
+              <?php endif; ?>
 
               <table style="width: 100%;">
                 <tr>
@@ -123,9 +123,9 @@
                         <input type="hidden" name="type" value="import-pot" />
                         <strong><?=i18n('Base lang: ');?></strong><br />&nbsp;
                         <select name="lang" style="margin-bottom: 8px;width: 205px;">
-                          <? foreach ($langs as $key => $value): ?>
+                          <?php foreach ($langs as $key => $value): ?>
                             <option value="<?=$key;?>"><?=$value;?></option>
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </select><br />
 
                         <strong><?=i18n('File: ');?></strong><br />&nbsp;
@@ -143,9 +143,9 @@
                         <input type="hidden" name="type" value="import-po" />
                         <strong><?=i18n('Lang: ');?></strong><br />&nbsp;
                         <select name="lang" style="margin-bottom: 8px;width: 205px;">
-                          <? foreach ($langs as $key => $value): ?>
+                          <?php foreach ($langs as $key => $value): ?>
                             <option value="<?=$key;?>"><?=$value;?></option>
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </select><br />
 
                         <strong><?=i18n('File: ');?></strong><br />&nbsp;
@@ -165,9 +165,9 @@
                   <input type="hidden" name="type" value="export-po" />
                   <strong><?=i18n('Lang: ');?></strong><br />&nbsp;
                   <select name="lang" style="margin-bottom: 8px;width: 205px;">
-                    <? foreach ($exportlangs as $key => $value): ?>
+                    <?php foreach ($exportlangs as $key => $value): ?>
                       <option value="<?=$key;?>"><?=$value;?></option>
-                    <? endforeach; ?>
+                    <?php endforeach; ?>
                   </select><br />
 
                   <input class="submit" type="submit" value="<?=i18n('Export');?>" />

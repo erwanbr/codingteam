@@ -1,8 +1,8 @@
 <h1><?=i18n('Create a team');?></h1>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" id="form" class="fancyform">
 
@@ -49,9 +49,9 @@
   <div class="inputbox">
     <label style="vertical-align: top;padding-top: 20px;"><?=i18n('Related projects:');?></label>
     <div class="select"><select name="projects[]" multiple="multiple" style="height: 200px;">
-      <? foreach ($projects_list as $project): ?>
+      <?php foreach ($projects_list as $project): ?>
         <option value="<?=$project['id'];?>" <?=((in_array($project['id'], $form_projects)) ? 'selected="selected"' : '');?>><?=$project['name'];?></option>
-      <? endforeach; ?>
+      <?php endforeach; ?>
     </select></div>
   </div>
 
@@ -84,7 +84,7 @@
 
   <div class="inputbox">
     <label class="fulllength"><?=i18n('Logo:');?></label>
-    <? if ($form_action == 'edit'): ?>
+    <?php if ($form_action == 'edit'): ?>
       <div class="radio"><label>
         <input type="radio" name="logo" value="savesettings" checked="checked" />
         <span><?=i18n('Do not change the current logo');?></span>
@@ -93,19 +93,19 @@
         <input type="radio" name="logo" value="no" />
         <span><?=i18n('No logo');?></span>
       </label></div>
-    <? else: ?>
+    <?php else: ?>
       <div class="radio"><label>
         <input type="radio" name="logo" value="no" checked="checked" />
         <span><?=i18n('No logo');?></span>
       </label></div>
-    <? endif; ?>
+    <?php endif; ?>
   </div>
 
-  <? if ($form_action == 'edit'): ?>
+  <?php if ($form_action == 'edit'): ?>
     <div class="uploadpreview">
       <img src="<?=$form_preview_logo;?>" alt="current logo" />
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 
   <div class="inputbox" style="margin-left: 204px;">
     <div class="radio"><label>

@@ -1,8 +1,8 @@
 <h1><?=i18n('Browse the code');?></h1>
 
-<? if ($root): ?>
+<?php if ($root): ?>
   <div class="feed"><?=$feed;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <p class="spacer">&nbsp;</p>
 
@@ -11,12 +11,12 @@
     <li class="dir">
       <a href="project/<?=$dbname;?>/browse">/</a>
     </li>
-    <? foreach ($tags as $key => $value): ?>
-      <? ((end($tags) == $value) ? $cl = 'current' : $cl = ''); ?>
+    <?php foreach ($tags as $key => $value): ?>
+      <?php ((end($tags) == $value) ? $cl = 'current' : $cl = ''); ?>
       <li class="<?=((end($tags) == $value) ? $type : 'dir');?> <?=$cl;?>">
         <a href="project/<?=$dbname;?>/browse<?=$value;?>"><?=$key;?></a>
       </li>
-    <? endforeach; ?>
+    <?php endforeach; ?>
   </ul>
 </div>
 
@@ -31,8 +31,8 @@
     </tr>
   </thead>
   <tbody>
-    <? for($i=0; $i<sizeof($log); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php for($i=0; $i<sizeof($log); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr class="<?=$cl;?>">
         <td class="center">
           <a href="project/<?=$dbname;?>/browse<?=$value;?>/?rev=<?=$log[$i]['rev'];?>"><?=((strlen($log[$i]['rev']) == 40) ? mb_substr($log[$i]['rev'], 0, 7) : $log[$i]['rev']);?></a>
@@ -51,6 +51,6 @@
           <?=$log[$i]['msg'];?>
         </td>
       </tr>
-    <? endfor; ?>
+    <?php endfor; ?>
   </tbody>
 </table>

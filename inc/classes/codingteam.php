@@ -48,7 +48,7 @@ class CodingTeam
             die ('There are no configuration file. CodingTeam cannot start.');
 
         // Check if the configuration file is well formed
-        $xml = new DomDocument();
+        $xml = new DOMDocument();
         $xml->load(CT_BASEDIR.'/inc/codingteam.cfg');
         if (!$xml->schemaValidate(CT_BASEDIR.'/inc/codingteam-conf.xsd'))
             die ('The configuration file is not well formed. '.

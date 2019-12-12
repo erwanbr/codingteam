@@ -1,6 +1,6 @@
-<? if (!$has_paste): ?>
+<?php if (!$has_paste): ?>
   <em><?=i18n('Not yet.');?></em>
-<? else: ?>
+<?php else: ?>
 
   <p class="spacer" style="height: 5px;">&nbsp;</p>
 
@@ -17,15 +17,15 @@
     </ul>
 
     <ul class="prettylist_content">
-    <? for($i=0; $i<sizeof($list); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php for($i=0; $i<sizeof($list); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <li class="prettylist_browsing">
         <h3><a href="<?=$list[$i]['link'];?>"><?=$list[$i]['title'];?></a></h3>
         <span><?=$list[$i]['lang'];?></span>
         <span><?=i18n('Snippet by %(nick)s.', array('nick' => $list[$i]['nick']));?></span>
       </li>
-    <? endfor; ?>
+    <?php endfor; ?>
     </ul>
 
   </div>
-<? endif; ?>
+<?php endif; ?>

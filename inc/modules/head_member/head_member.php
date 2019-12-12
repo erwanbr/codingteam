@@ -168,7 +168,7 @@ class head_member {
               <li class="useractions">
                 <a href="users/messages">
                   <div id="up_mess_elem">'.(($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                  </div><i class="fas fa-envelope"></i></li>
+                  </div><i class="fas fa-envelope"></i></a></li>
 
               <li class="useractions">
                 <a href="dashboard">

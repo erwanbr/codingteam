@@ -3,9 +3,9 @@
 <h2><?=i18n('Send a new message');?></h2>
 
 <p>
-  <? if (is_string($form_error)): ?>
+  <?php if (is_string($form_error)): ?>
     <div class="box error"><?=$form_error;?></div>
-  <? endif; ?>
+  <?php endif; ?>
 </p>
 
 <form method="post" id="form">
@@ -13,9 +13,9 @@
     <strong><?=i18n('Send to:');?></strong><br />
     <input type="text" name="nickname" value="<?=$form_nickname;?>" list="ctuseraccounts" autocomplete="off" />
     <datalist id="ctuseraccounts">
-      <? foreach($_ctuserslist as $user): ?>
+      <?php foreach($_ctuserslist as $user): ?>
         <option value="<?=$user;?>">
-      <? endforeach; ?>
+      <?php endforeach; ?>
     </datalist>
   </p>
   <p>

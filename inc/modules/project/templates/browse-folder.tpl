@@ -18,9 +18,9 @@
 
         <p class="spacer">&nbsp;</p>
 
-        <? if ($rev > 0): ?>
+        <?php if ($rev > 0): ?>
           <a href="project/<?=$dbname;?>/browse/diff/<?=($rev - 1);?>/<?=$rev;?><?=(isset($value) ? $value : '/');?>" style="background-image: url('public/images/icons/project-code-diff.png');background-repeat: no-repeat;min-height: 16px;display: block;padding-left: 20px;"><?=i18n('Show the differences');?></a>
-        <? endif; ?>
+        <?php endif; ?>
 
         <form action="<?=getURLByTags($this->page);?>/" method="get">
           <div>
@@ -30,11 +30,11 @@
         </form>
       </td>
       <td style="width: 40%;vertical-align: top;padding: 10px;" class="background_title">
-        <? if (isset($l_msg)): ?>
+        <?php if (isset($l_msg)): ?>
           <?=$l_msg;?>
-        <? else: ?>
+        <?php else: ?>
           -
-        <? endif; ?>
+        <?php endif; ?>
       </td>
       <td style="width: 40%;vertical-align: top;">
         <?=i18n('You can get the sources via %(scm)s.', array('scm' => '<strong>'.$_scm_type.'</strong>'));?><br />
@@ -51,12 +51,12 @@
     <li class="dir">
       <a href="project/<?=$dbname;?>/browse<?=$linkr;?>">/</a>
     </li>
-    <? foreach ($tags as $key => $value): ?>
-      <? ((end($tags) == $value) ? $cl = 'current' : $cl = ''); ?>
+    <?php foreach ($tags as $key => $value): ?>
+      <?php ((end($tags) == $value) ? $cl = 'current' : $cl = ''); ?>
       <li class="dir <?=$cl;?>">
         <a href="project/<?=$dbname;?>/browse<?=$value;?><?=$linkr;?>"><?=$key;?></a>
       </li>
-    <? endforeach; ?>
+    <?php endforeach; ?>
   </ul>
 </div>
 
@@ -71,28 +71,28 @@
     </tr>
   </thead>
   <tbody>
-    <? if (!$content): ?>
+    <?php if (!$content): ?>
       <tr>
         <td colspan="6"><?=i18n('This directory is empty or not exist at this revision.');?></td>
       </tr>
-    <? else: ?>
-      <? for($i=0; $i<sizeof($ls); $i++): ?>
-      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php else: ?>
+      <?php for($i=0; $i<sizeof($ls); $i++): ?>
+      <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
         <tr class="<?=$cl;?>">
           <td style="width: 16px;"><img src="<?=$ls[$i]['img'];?>" alt="<?=$ls[$i]['type'];?>"/></td>
           <td><a href="project/<?=$dbname;?>/browse/<?=$links;?><?=$ls[$i]['name'];?><?=$linkr;?>" style="display: block;"><?=$ls[$i]['name'];?></a></td>
           <td class="center">
-            <? if ($ls[$i]['type'] == 'file'): ?>
+            <?php if ($ls[$i]['type'] == 'file'): ?>
               <?=$ls[$i]['size'];?>
-            <? else: ?>
+            <?php else: ?>
               -
-            <? endif; ?>
+            <?php endif; ?>
           </td>
           <td class="center"><?=$ls[$i]['last_rev'];?></td>
           <td class="center"><?=$ls[$i]['last_date'];?></td>
           <td class="center"><a href="users/show/<?=$ls[$i]['last_author'];?>"><?=$ls[$i]['last_author'];?></a></td>
         </tr>
-      <? endfor; ?>
-    <? endif; ?>
+      <?php endfor; ?>
+    <?php endif; ?>
   </tbody>
 </table>

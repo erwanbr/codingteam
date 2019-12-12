@@ -120,9 +120,9 @@
           <tr>
             <td colspan="3" style="vertical-align: top;">
               <div class="tags" style="width: 500px;display: block;margin-left: auto;margin-right: auto;">
-                <? foreach ($_tags as $tag): ?>
+                <?php foreach ($_tags as $tag): ?>
                   <p><a href="projects/browse/tags/<?=$tag[0];?>" class="ptag"><span><?=$tag[1];?></span></a></p>
-                <? endforeach; ?>
+                <?php endforeach; ?>
               </div>
 
               <hr />

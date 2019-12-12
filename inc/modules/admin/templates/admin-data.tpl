@@ -1,6 +1,6 @@
 <h1><?=i18n('Edit data');?></h1>
 
-<? if ($home): ?>
+<?php if ($home): ?>
   <h2><?=i18n('Edit data schemas');?></h2>
   <div class="box error">
     <p>
@@ -10,7 +10,7 @@
   </div>
   <p><?=i18n('Start by choosing the data you want to edit in the menu…');?></p>
 
-<? else: ?>
+<?php else: ?>
   <form action="<?=getURLByTags($this->page);?>" method="post">
 
   <h2><?=$what_name;?></h2>
@@ -26,8 +26,8 @@
     </thead>
     <tbody>
       <?$i=0;?>
-      <? foreach ($array as $key => $value): ?>
-      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+      <?php foreach ($array as $key => $value): ?>
+      <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
         <tr class="<?=$cl;?>">
           <td>
             <input type="text" name="key_<?=$i;?>" value="<?=$key;?>" style="margin: 0px;width: 150px;" />
@@ -40,7 +40,7 @@
           </td>
         </tr>
       <?$i++;?>
-      <? endforeach; ?>
+      <?php endforeach; ?>
       <tr>
         <td colspan="3">
           <strong><?=i18n('Add a new entry:');?></strong>
@@ -63,4 +63,4 @@
   </p>
 
   </form>
-<? endif; ?>
+<?php endif; ?>

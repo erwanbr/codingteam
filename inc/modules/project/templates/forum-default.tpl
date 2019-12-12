@@ -16,13 +16,13 @@
     </tr>
   </thead>
   <tbody>
-    <? for($i=0; $i<sizeof($categories); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php for($i=0; $i<sizeof($categories); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr>
         <td class="<?=$cl;?>"><h3><a href="project/<?=$_dbname;?>/forum/category/<?=$categories[$i]['key'];?>"><?=$categories[$i]['value'];?></a></h3></td>
         <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$categories[$i]['topics'];?></td>
         <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$categories[$i]['messages'];?></td>
       </tr>
-    <? endfor; ?>
+    <?php endfor; ?>
   </tbody>
 </table>

@@ -24,7 +24,7 @@
 <form action="" method="post" />
 <input type="hidden" name="quicksubmit" value="yes" />
 
-<? foreach ($strings as $string): ?>
+<?php foreach ($strings as $string): ?>
   <div class="translate" id="msgid-<?=$string['id'];?>">
     <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
       <span class="head"><?=i18n('String #%(id)d', array('id' => $string['id']));?></span></a>
@@ -33,12 +33,12 @@
 
     <hr />
 
-    <? if ($string['cur'] > 0): ?>
-      <? if ($is_logged): ?>
+    <?php if ($string['cur'] > 0): ?>
+      <?php if ($is_logged): ?>
         <label><input type="radio" name="whattodo-<?=$string['id'];?>" value="nothing" checked="checked" />&nbsp;<span class="head"><?=i18n('Current translation:');?></span></label>
-      <? else: ?>
+      <?php else: ?>
         <span class="head"><?=i18n('Current translation:');?></span>      
-      <? endif; ?>
+      <?php endif; ?>
 
       <div class="proposal">
         <strong><?=$string['cur']['type'];?></strong>
@@ -46,13 +46,13 @@
 
         <span class="string prop"><?=$string['cur']['string'];?></span>
       </div>
-    <? else: ?>
+    <?php else: ?>
       <span class="head"><?=i18n('Not translated yet.');?></span>
       <a href="project/<?=$_prjname;?>/i18n/translate/<?=$_lang;?>/<?=$string['id'];?>">
         <?=i18n('Translate it.');?></a>
-    <? endif; ?>
+    <?php endif; ?>
 
-    <? if ($is_logged): ?>
+    <?php if ($is_logged): ?>
       <p>
         <label onclick="document.getElementById('prop-<?=$string['id'];?>').focus();"><input type="checkbox" id="check-<?=$string['id'];?>" name="whattodo-<?=$string['id'];?>" value="submit" />&nbsp;<span class="head"><?=i18n('Quick submit:');?></span></label>
       </p>
@@ -60,16 +60,16 @@
       <div style="padding: 5px;">
         <input type="text" id="prop-<?=$string['id'];?>" name="prop-<?=$string['id'];?>" value="" onclick="document.getElementById('check-<?=$string['id'];?>').checked=true;" /><br />
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
   </div>
-<? endforeach; ?>
+<?php endforeach; ?>
 
-  <? if ($is_logged): ?>
+  <?php if ($is_logged): ?>
     <div class="info box center">
       <input class="submit" type="submit" value="<?=i18n('Translate');?>" />
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 </form>
 
 <table style="width: 100%;">

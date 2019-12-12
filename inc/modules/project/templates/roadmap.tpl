@@ -44,19 +44,19 @@ function getRandomColor() {
 new Chart(document.getElementById("doughnut-chart"), {
     type: 'doughnut',
     data: {
-      labels: [<? foreach ($stats_repart_array as $key => $value): ?>
+      labels: [<?php foreach ($stats_repart_array as $key => $value): ?>
                  "<?=$key;?>",
-               <? endforeach; ?>
+               <?php endforeach; ?>
               ],
       datasets: [
         {
-          data: [<? foreach ($stats_repart_array as $key => $value): ?>
+          data: [<?php foreach ($stats_repart_array as $key => $value): ?>
                    "<?=$value;?>",
-                 <? endforeach; ?>
+                 <?php endforeach; ?>
                 ],
-          backgroundColor: [<? foreach ($stats_repart_array as $key => $value): ?>
+          backgroundColor: [<?php foreach ($stats_repart_array as $key => $value): ?>
                  getRandomColor(),
-               <? endforeach; ?>
+               <?php endforeach; ?>
                ]
         }
       ]
@@ -69,8 +69,8 @@ new Chart(document.getElementById("doughnut-chart"), {
   <h3><?=i18n('Progression');?></h3>
 
   <table style="width: 100%;">
-    <? $i=1; ?>
-    <? foreach ($stats_dev_prog as $admin => $values): ?>
+    <?php $i=1; ?>
+    <?php foreach ($stats_dev_prog as $admin => $values): ?>
       <tr>
         <td style="width: 16px;vertical-align: center;line-height: 5px;">
           <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;assignedto=1&amp;assignedusers=<?=$values['id'];?>"><img src="public/images/icons/project-bug-show.png" alt="project bug" /></a>
@@ -87,8 +87,8 @@ new Chart(document.getElementById("doughnut-chart"), {
             <span style="font-weight: bold;"><?=$values['bar_percent'];?>%</span>
         </td>
       </tr>
-      <? $i++; ?>
-    <? endforeach; ?>
+      <?php $i++; ?>
+    <?php endforeach; ?>
   </table>
 
 </div>

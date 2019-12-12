@@ -1,15 +1,15 @@
-<? if (is_string($form_previsualise)): ?>
+<?php if (is_string($form_previsualise)): ?>
   <div style="margin: 5px;padding: 5px;" class="border_top border_bottom border_left border_right">
     <?=$content;?></div>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_finalize)): ?>
+<?php if (is_string($form_finalize)): ?>
   <div class="box info"><?=$form_finalize;?></div>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
   <p>

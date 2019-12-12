@@ -44,16 +44,16 @@
 
 <p class="spacer" style="clear: right;">&nbsp;</p>
 
-<? foreach ($timeline as $output): ?>
+<?php foreach ($timeline as $output): ?>
   <h2><?=$output[0];?></h2>
   <ul class="timeline">
-    <? foreach ($output[1] as $item): ?>
+    <?php foreach ($output[1] as $item): ?>
       <li class="t-<?=$item['_type'];?>">
         <em><?=$item['time'];?></em>
         <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => '<strong>'.$item['title'].'</strong>', 'nick' => $item['nick'], 'type' => $item['type']));?></span>
         <span class="content"><?=$item['text'];?></span>
         <br /><span class="text_minus"><?=$item['idate'];?></span><?=$item['author'];?>
       </li>
-    <? endforeach; ?>
+    <?php endforeach; ?>
   </ul>
-<? endforeach; ?>
+<?php endforeach; ?>

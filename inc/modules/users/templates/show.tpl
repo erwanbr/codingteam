@@ -1,8 +1,8 @@
 <h1 style="margin-bottom: 10px;"><?=i18n('User profile of %(nick)s.', array('nick' => $nick));?></h1>
 
-<? if ($level == 'deleted'): ?>
+<?php if ($level == 'deleted'): ?>
   <?=i18n('This user has been deleted.'); ?>
-<? else: ?>
+<?php else: ?>
   <div style="width: 50%;float: left;padding-bottom: 20px;padding-right: 30px;">
     <?=$infos;?></div>
 
@@ -30,7 +30,7 @@
       </tr>
     </thead>
     <tbody>
-    <? foreach ($projects as $project): ?>
+    <?php foreach ($projects as $project): ?>
       <tr>
         <td class="center" rowspan="2" style="width: 45px;"><img src="<?=$project['logourl'];?>" alt="<?=$project['dbname'];?>" style="width: 42px;height: 42px;" /></td>
         <td class="background_table_second"><a href="project/<?=$project['dbname'];?>"><strong><?=$project['name'];?></strong></a> (<?=$project['role'];?>)</td>
@@ -45,16 +45,16 @@
       <tr>
         <td colspan="4">
         <ul><li><?=i18n('Filed in: ').$project['category'];?></li></ul></td>
-        <? if (!empty($construct['website'])): ?>
+        <?php if (!empty($construct['website'])): ?>
           <td class="center"><a href="<?=$construct['website'];?>"><strong><?=i18n('Website');?></strong></a></td>
-        <? else: ?>
+        <?php else: ?>
           <td>&nbsp;</td>
-        <? endif; ?>
+        <?php endif; ?>
       </tr>
       <tr>
         <td style="height: 15px;">&nbsp;</td>
       </tr>
-    <? endforeach; ?>
+    <?php endforeach; ?>
     </tobdy>
   </table>
-<? endif; ?>
+<?php endif; ?>

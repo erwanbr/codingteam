@@ -108,7 +108,7 @@
         <tbody>
           <tr>
             <td class="reportbox">
-              <? if ($_view == 'list'): ?>
+              <?php if ($_view == 'list'): ?>
                 <p>
                   <?=i18n('You project is currently %(st)s.', array('st' => '<strong>'.$_state.'</strong>'));?>
                 </p>
@@ -162,24 +162,24 @@
                     <td style="width: 15%;" class="background_minor <?=$admin_css;?> center"><?=i18n('Project leader');?></td>
                     <td style="width: 10%;" class="background_minor <?=$admin_css;?> center"><strong><?=i18n('Initiator');?></strong></td>
                   </tr>
-                  <? foreach ($admins as $admin): ?>
+                  <?php foreach ($admins as $admin): ?>
                     <tr>
                       <td class="background_minor border_bottom_dotted"><a href="users/show/<?=$admin['nick'];?>"><?=$admin['nick'];?></a></td>
 
-                      <? foreach($admin['pws'] as $key => $value): ?>
-                        <? if (mb_substr($key, mb_strlen($key)-5, mb_strlen($key)) != 'basic'): ?>
+                      <?php foreach($admin['pws'] as $key => $value): ?>
+                        <?php if (mb_substr($key, mb_strlen($key)-5, mb_strlen($key)) != 'basic'): ?>
                         <td class="background_minor <?=$admin_css;?>" style="width: 16px;">
-                          <? $keybis = mb_substr($key, 0, mb_strlen($key)-5).'-basic'; ?>
-                          <? if ($value): ?>
+                          <?php $keybis = mb_substr($key, 0, mb_strlen($key)-5).'-basic'; ?>
+                          <?php if ($value): ?>
                             <img src="public/images/accessrights/<?=$key;?>.png" class="powersbuttons" alt="<?=$key;?>" title="<?=$_access[$key];?>" />
-                          <? elseif (mb_substr($key, mb_strlen($key)-5, 5) == '-full' && $admin['pws'][$keybis]): ?>
+                          <?php elseif (mb_substr($key, mb_strlen($key)-5, 5) == '-full' && $admin['pws'][$keybis]): ?>
                             <img src="public/images/accessrights/<?=$keybis;?>.png" class="powersbuttons" alt="<?=$keybis;?>" title="<?=$_access[$keybis];?>" />
-                          <? else: ?>
+                          <?php else: ?>
                             <img src="public/images/accessrights/no.png" class="powersbuttons" />
-                          <? endif; ?>
+                          <?php endif; ?>
                         </td>
-                        <? endif; ?>
-                      <? endforeach; ?>
+                        <?php endif; ?>
+                      <?php endforeach; ?>
 
                       <td class="background_minor border_bottom_dotted center"><?=$admin['role'];?></td>
                       <td class="background_minor border_bottom_dotted">
@@ -199,7 +199,7 @@
                         </div>
                       </td>
                     </tr>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </table>
 
                 <p>&nbsp;</p>
@@ -213,17 +213,17 @@
                         <strong><?=i18n('Nickname: ');?></strong>&nbsp;
                         <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" list="ctuseraccounts" autocomplete="off" />
                         <datalist id="ctuseraccounts">
-                          <? foreach($_ctuserslist as $user): ?>
+                          <?php foreach($_ctuserslist as $user): ?>
                             <option value="<?=$user;?>">
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </datalist>
                       </td>
                       <td>
                         <strong><?=i18n('Role: ');?></strong>&nbsp;
                         <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
-                          <? foreach ($working as $key => $value): ?>
+                          <?php foreach ($working as $key => $value): ?>
                             <option value="<?=$key;?>"><?=$value;?></option>
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </select>
                       </td>
                       <td>
@@ -256,7 +256,7 @@
                     </p>
                   </div>
                 </form>
-              <? else: ?>
+              <?php else: ?>
                 <script type="text/javascript">
                   var powers = <?=$_js_powers;?>
                 </script>
@@ -269,9 +269,9 @@
                     <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
                       <option value="cur"><?=i18n('Current rights');?></option>
                       <option disabled="disabled" class="center">–</option>
-                      <? foreach ($working as $key => $value): ?>
+                      <?php foreach ($working as $key => $value): ?>
                         <option value="<?=$key;?>"><?=$value;?></option>
-                      <? endforeach; ?>
+                      <?php endforeach; ?>
                     </select>
                   <p>
 
@@ -308,7 +308,7 @@
                 <h2><?=i18n('Current rights');?></h2>
 
                 <table style="width: 100%;">
-                  <? foreach($_powers as $power): ?>
+                  <?php foreach($_powers as $power): ?>
                     <tr>
                       <td class="background_minor border_bottom_dotted" style="width: 16px;">
                         <img src="public/images/accessrights/<?=$power;?>.png" class="powersbuttons" alt="<?=$power;?>'" title="<?=$_access[$power];?>"/>
@@ -317,9 +317,9 @@
                         <em><?=$_access[$power];?></em>
                       </td>
                     </tr>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </table>
-              <? endif; ?>
+              <?php endif; ?>
             </td>
           </tr>
         </tbody>

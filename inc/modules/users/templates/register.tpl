@@ -1,16 +1,16 @@
-<? if ($method == 'add'): ?>
+<?php if ($method == 'add'): ?>
   <h1><?=i18n('Register a new account');?></h1>
-<? else: ?>
+<?php else: ?>
   <h1><?=i18n('Edit an existing account');?></h1>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" class="fancyform">
 
-<? if ($form_step == 0): ?>
+<?php if ($form_step == 0): ?>
   <h2><?=i18n('Captcha security:');?></h2>
   <?=i18n('In order to check you are not a robot, please answer to that simple question:');?></p>
   <div class="justify"><?=$captcha[0];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -26,10 +26,10 @@
   </div>
   <p class="spacer">&nbsp;</p>
   <p style="font-weight: bold;"><?=i18n('✔ I read and I accept this Term of use.');?></p>
-<? elseif ($form_step == 1): ?>
+<?php elseif ($form_step == 1): ?>
   <h2><?=i18n('Account information');?></h2>
 
-  <? if ($method == 'add'): ?>
+  <?php if ($method == 'add'): ?>
     <div class="multicolumn">
       <div class="left">
 
@@ -39,14 +39,14 @@
           <span class="title"><?=i18n('You can only use letters, numbers and dashes.');?></span>
         </div>
 
-        <? if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
+        <?php if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
           <div class="inputbox">
             <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
             <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
           </div>
-        <? else: ?>
+        <?php else: ?>
           <p style="height: 51px;"><!-- fake field --></p>
-        <? endif; ?>
+        <?php endif; ?>
 
       </div>
       <div class="right">
@@ -63,9 +63,9 @@
 
       </div>
     </div>
-  <? else: ?>
+  <?php else: ?>
     <?=i18n('You cannot change your nickname and your password here.');?>
-  <? endif; ?>
+  <?php endif; ?>
 
   <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
 
@@ -90,9 +90,9 @@
       <div class="inputbox">
         <label for="formuserlang" style="width: 200px;"><?=i18n('Prefered language:');?></label>
         <div class="select"><select name="lang" id="formuserlang">
-          <? foreach ($this->langlist as $key => $value): ?>
+          <?php foreach ($this->langlist as $key => $value): ?>
             <option value="<?=$value;?>" <?=(($value == $form_lang) ? 'selected="selected"' : '');?>><?=$i18n[$value];?></option>
-          <? endforeach; ?>
+          <?php endforeach; ?>
         </select></div>
       </div>
 
@@ -107,7 +107,7 @@
 
   <div class="inputbox">
     <label><?=i18n('Avatar:');?></label>
-    <? if ($method == 'edit'): ?>
+    <?php if ($method == 'edit'): ?>
       <div class="radio"><label>
         <input type="radio" name="avatar" value="nochange" checked="checked" />
         <span><?=i18n('Do not change avatar');?></span>
@@ -116,19 +116,19 @@
         <input type="radio" name="avatar" value="no" />
         <span><?=i18n('No avatar');?></span>
       </label></div>
-    <? else: ?>
+    <?php else: ?>
       <div class="radio"><label>
         <input type="radio" name="avatar" value="no" checked="checked" />
         <span><?=i18n('No avatar');?></span>
       </label></div>
-    <? endif; ?>
+    <?php endif; ?>
   </div>
 
-  <? if ($method == 'edit'): ?>
+  <?php if ($method == 'edit'): ?>
     <div class="uploadpreview">
       <img src="<?=$form_preview_avatar;?>" alt="current logo" />
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 
   <div class="inputbox" style="margin-left: 144px;">
     <div class="radio"><label>
@@ -159,14 +159,14 @@
         <div class="input"><input type="text" id="formusermail" name="mail" maxlength="30" value="<?=$form_mail;?>" /></div>
       </div>
 
-      <? if (CT_AUTHENTIFICATION_METHOD != 'xmpp'): ?>
+      <?php if (CT_AUTHENTIFICATION_METHOD != 'xmpp'): ?>
         <div class="inputbox">
           <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
           <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
         </div>
-      <? else: ?>
+      <?php else: ?>
         <p style="height: 51px;"><!-- fake field --></p>
-      <? endif; ?>
+      <?php endif; ?>
 
     </div>
     <div class="right">
@@ -180,9 +180,9 @@
         <label for="formusernotifs" style="width: 200px;"><?=i18n('Notifications:');?></label>
         <div class="select"><select name="notifs" id="formusernotifs">
           <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
-          <? if ($allow_xmpp_notifs): ?>
+          <?php if ($allow_xmpp_notifs): ?>
             <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
-          <? endif; ?>
+          <?php endif; ?>
           <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
         </select></div>
       </div>
@@ -191,7 +191,7 @@
   </div>
 
   <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
-<? endif; ?>
+<?php endif; ?>
 
   <p class="buttons">
     <input class="submit" type="submit" value="<?=(($method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />

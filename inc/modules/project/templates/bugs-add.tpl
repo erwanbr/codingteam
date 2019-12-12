@@ -4,9 +4,9 @@
 
 <h2><?=i18n('Report a bug');?></h2>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
   <p>
@@ -17,22 +17,22 @@
     <select style="width:205px;margin-bottom: 10px;" name="version">
       <option value="" <?=(($sel_version == '') ? 'selected="selected"' : '');?>><?=_('No version')?></option>
       <option disabled="disabled" class="center">–</option>
-      <? foreach ($versions as $version): ?>
+      <?php foreach ($versions as $version): ?>
         <option value="<?=$version['version'];?>" <?=(($sel_version == $version['version']) ? 'selected="selected"' : '');?>><?=$version['version'];?> (<?=$available_status[$version['status']];?>)</option>
-      <? endforeach; ?>
+      <?php endforeach; ?>
     </select><br />
 
     <strong><?=i18n('Report type:');?></strong><br />
     <select style="width:205px;margin-bottom: 10px;" name="type">
-      <? foreach ($type as $key => $value): ?>
+      <?php foreach ($type as $key => $value): ?>
         <option value="<?=$key;?>" <?=(($sel_type == $key) ? 'selected="selected"' : '');?>><?=$value;?></option>
-      <? endforeach; ?>
+      <?php endforeach; ?>
     </select><br />
 
     <strong><?=i18n('Describe the bug:');?></strong><br />
     <?=$txt;?><br />
 
-    <? if(!$is_logged): ?>
+    <?php if(!$is_logged): ?>
       <div style="margin: 20px;width: 400px;padding-left: 15px;" class="border_left">
         <strong><?=i18n('Captcha security:');?></strong><br />
         <?=i18n('In order to check you are not a robot, please answer to that simple question:');?><br />
@@ -48,7 +48,7 @@
         <br /><strong><?=i18n('Nickname:');?></strong><br />
         <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="<?=$form_nick;?>" />
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
     <input class="submit" type="submit" value="<?=i18n('Report this bug!');?>" />
   </p>

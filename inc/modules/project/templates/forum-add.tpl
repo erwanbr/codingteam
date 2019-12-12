@@ -1,14 +1,14 @@
 <h1><?=i18n('Forum');?></h1>
 
-<? if ($_action == 'add'): ?>
+<?php if ($_action == 'add'): ?>
   <h2><?=i18n('Post a new topic');?></h2>
-<? else: ?>
+<?php else: ?>
   <h2><?=i18n('Edit a topic');?></h2>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
   <p>
@@ -18,13 +18,13 @@
 
     <strong><?=i18n('Category:');?></strong><br />
     <select name="cat" style="width: 305px;">
-      <? foreach ($_categories as $catkey => $catvalue): ?>
-        <? if ($form_cat == $catkey): ?>
+      <?php foreach ($_categories as $catkey => $catvalue): ?>
+        <?php if ($form_cat == $catkey): ?>
           <option value="<?=$catkey;?>" selected="selected"><?=$catvalue;?></option>
-        <? else: ?>
+        <?php else: ?>
           <option value="<?=$catkey;?>"><?=$catvalue;?></option>
-        <? endif; ?>
-      <? endforeach; ?>
+        <?php endif; ?>
+      <?php endforeach; ?>
     </select>
     <br /><br />
 
@@ -32,7 +32,7 @@
     <?=$textview;?>
   </p>
 
-  <? if (!$is_logged): ?>
+  <?php if (!$is_logged): ?>
     <div style="margin: 20px;width: 400px;padding-left: 15px;" class="border_left">
       <strong><?=i18n('Captcha security:');?></strong><br />
       <?=i18n('In order to check you are not a robot, please answer to that simple question:');?><br />
@@ -47,7 +47,7 @@
       <strong><?=i18n('Nickname:');?></strong><br />
       <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="<?=$form_nick;?>" />
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 
   <p>
     <br />

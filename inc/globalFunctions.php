@@ -1170,7 +1170,10 @@ function spamfilter($userinput, $ct_db)
  */
 function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
 {
-    require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
+    if (file_exists('/usr/share/php-geshi/geshi.php'))
+        require_once('/usr/share/php-geshi/geshi.php');
+    else
+        require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
 
     $geshi = new GeSHi($source, $lang);
     $geshi->enable_line_numbers(GESHI_NO_LINE_NUMBERS);

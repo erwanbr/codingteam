@@ -110,7 +110,7 @@
           <tr>
             <td class="reportbox">
 
-              <? if ($_view == 'default'): ?>
+              <?php if ($_view == 'default'): ?>
                 <table style="width: 100%;">
                   <thead>
                     <tr>
@@ -121,9 +121,9 @@
                     </tr>
                   </thead>
                   <tbody>
-                  <? $i = 0; ?>
-                  <? foreach ($news as $v): ?>
-                    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+                  <?php $i = 0; ?>
+                  <?php foreach ($news as $v): ?>
+                    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                     <tr>
                       <td class="border_bottom_dotted <?=$cl;?>" style="width: 60%;"><a href="<?=$v['link'];?>"><strong><?=$v['title'];?></strong></a></td>
                       <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><a href="users/show/<?=$v['author'];?>"><?=$v['author'];?></a></td>
@@ -147,15 +147,15 @@
                         </div>
                       </td>
                     </tr>
-                    <? $i ++; ?>
-                  <? endforeach; ?>
+                    <?php $i ++; ?>
+                  <?php endforeach; ?>
                   </tbody>
                 </table>
 
                 <p>&nbsp;</p>
 
                 <h2><?=i18n('Add a new post');?></h2>
-              <? endif; ?>
+              <?php endif; ?>
 
                 <form action="" method="post" id="form">
                   <p>

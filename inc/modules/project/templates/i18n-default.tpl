@@ -39,9 +39,9 @@
     </tr>
   </tfoot>
   <tbody>
-  <? $i=0; ?>
-  <? foreach ($langs as $lang): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+  <?php $i=0; ?>
+  <?php foreach ($langs as $lang): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
     <tr class="<?=$cl;?>">
       <td>
         <a href="project/<?=$_dbname;?>/i18n/lang/<?=$lang[0];?>" style="display: block;">
@@ -64,7 +64,7 @@
       </td>
       <td class="center"><strong><?=$lang[6];?></strong></td>
     </tr>
-    <? $i++; ?>
-  <? endforeach; ?>
+    <?php $i++; ?>
+  <?php endforeach; ?>
   </tbody>
 </table>

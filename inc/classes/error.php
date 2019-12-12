@@ -106,7 +106,7 @@ class ErrorHandler
         // Don't show errors for libs used by CodingTeam
         $libs = CT_BASEDIR.'/inc/libs';
         $nlibs = mb_strlen($libs);
-        if (($error[0] == 2048 || $error[0] == 8 || $error[0] == 2)
+        if (($error[0] == 2048 || $error[0] == 8 || $error[0] == 2 || $error[0] == 8192)
             && mb_substr($error[2], 0, $nlibs) == $libs)
             return FALSE;
 

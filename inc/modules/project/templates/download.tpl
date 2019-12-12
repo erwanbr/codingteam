@@ -1,12 +1,12 @@
 <h1><?=i18n('Download');?></h1>
 
 <div class="feed"><?=$feed;?></div>
-  <? if ($has_version): ?>
+  <?php if ($has_version): ?>
 
-    <? $vid = 0; ?>
-    <? foreach ($all_versions_array as $version => $downloads): ?>
+    <?php $vid = 0; ?>
+    <?php foreach ($all_versions_array as $version => $downloads): ?>
 
-      <? if ($vid == 0): ?>
+      <?php if ($vid == 0): ?>
         <div class="prettylist_box">
           <h2 style="overflow: visible;"><?=i18n('Last available version: %(v)s', array('v' => $version));?>
             <span class="version_tag" style="background-color: #<?=$downloads[0]['color'];?>;">
@@ -16,30 +16,30 @@
           </h2>
 
           <ul class="prettylist_content">
-            <? $i = 0; ?>
-            <? foreach ($downloads[1] as $v): ?>
+            <?php $i = 0; ?>
+            <?php foreach ($downloads[1] as $v): ?>
               <li class="prettylist_browsing">
                 <span class="date"><i class="fas fa-clock fa-fw"></i><?=$v['date'];?></span>
-                <? if ($v['size'] != '-'): ?>
+                <?php if ($v['size'] != '-'): ?>
                   <span class="date"><i class="fas fa-file-archive fa-fw"></i><?=$v['size'];?></span>
-                <? endif; ?>
+                <?php endif; ?>
                 <span class="download"><i class="fas fa-download fa-fw"></i><?=$v['number'];?></span>
 
                 <h4><a href="<?=$v['url'];?>"><?=$v['title'];?></a></h4>
-                <? if ($v['hash'] != '-'): ?>
+                <?php if ($v['hash'] != '-'): ?>
                   <span class="second"><?=i18n('Hash (MD5): %(hash)s', array('hash' => '<em>'.$v['hash'].'</em>'));?></span>
-                <? endif; ?>
+                <?php endif; ?>
                 <span class="desc"><?=$v['text'];?></span>
               </li>
-              <? $i ++; ?>
-            <? endforeach; ?>
+              <?php $i ++; ?>
+            <?php endforeach; ?>
           </ul>
         </div>
-      <? elseif ($vid == 1): ?>
+      <?php elseif ($vid == 1): ?>
           <h2><?=i18n('Older versions available');?></h2>
-      <? endif; ?>
+      <?php endif; ?>
 
-      <? if ($vid > 0): ?>
+      <?php if ($vid > 0): ?>
         <div class="prettylist_box">
           <h2 style="overflow: visible;"><a href="project/<?=$_dbname;?>/download#null" onclick="javascript:hideorshow('<?=$version;?>');"><?=$version;?></a>
             <span class="version_tag" style="background-color: #<?=$downloads[0]['color'];?>;">
@@ -49,33 +49,33 @@
           </h2>
 
           <ul class="prettylist_content" id="down<?=$version;?>">
-            <? $i = 0; ?>
-            <? foreach ($downloads[1] as $v): ?>
+            <?php $i = 0; ?>
+            <?php foreach ($downloads[1] as $v): ?>
               <li class="prettylist_browsing">
                 <span class="date"><i class="fas fa-clock fa-fw"></i><?=$v['date'];?></span>
-                <? if ($v['size'] != '-'): ?>
+                <?php if ($v['size'] != '-'): ?>
                   <span class="date"><i class="fas fa-file-archive fa-fw"></i><?=$v['size'];?></span>
-                <? endif; ?>
+                <?php endif; ?>
                 <span class="download"><i class="fas fa-download fa-fw"></i><?=$v['number'];?></span>
 
                 <h4><a href="<?=$v['url'];?>"><?=$v['title'];?></a></h4>
-                <? if ($v['hash'] != '-'): ?>
+                <?php if ($v['hash'] != '-'): ?>
                   <span class="second"><?=i18n('Hash (MD5): %(hash)s', array('hash' => '<em>'.$v['hash'].'</em>'));?></span>
-                <? endif; ?>
+                <?php endif; ?>
                 <span class="desc"><?=$v['text'];?></span>
               </li>
-              <? $i ++; ?>
-            <? endforeach; ?>
+              <?php $i ++; ?>
+            <?php endforeach; ?>
           </ul>
         </div>
-      <? endif; ?>
+      <?php endif; ?>
 
-      <? $vid ++; ?>
-    <? endforeach; ?>
+      <?php $vid ++; ?>
+    <?php endforeach; ?>
 
-  <? else: ?>
+  <?php else: ?>
     <em><?=i18n('This project has no version. You could not download it!');?></em>
-  <? endif; ?>
+  <?php endif; ?>
 
 <script type="text/javascript">
 function onload()

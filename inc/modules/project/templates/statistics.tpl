@@ -95,7 +95,7 @@
       </tr>
     </thead>
 
-    <? foreach ($dates as $key => $value): ?>
+    <?php foreach ($dates as $key => $value): ?>
       <tbody>
         <tr class="background_normal">
           <td class="border_bottom_dotted">
@@ -114,9 +114,9 @@
       </tbody>
 
       <tbody id="year<?=$key;?>" style="width: 100%;">
-        <? $i = 0; ?>
-        <? foreach ($value as $key => $val): ?>
-        <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+        <?php $i = 0; ?>
+        <?php foreach ($value as $key => $val): ?>
+        <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
           <tr>
             <td class="<?=$cl;?>" style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
             <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[0], $_lang);?></td>
@@ -125,10 +125,10 @@
             <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[3], $_lang);?></td>
             <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[4], $_lang);?></td>
           </tr>
-        <? $i ++; ?>
-        <? endforeach; ?>
+        <?php $i ++; ?>
+        <?php endforeach; ?>
       </tbody>
-    <? endforeach; ?>
+    <?php endforeach; ?>
 
   </table>
 
@@ -140,7 +140,7 @@
 </noscript>
 
 <div id="htab1">
-  <? if ($cstats_exists): ?>
+  <?php if ($cstats_exists): ?>
     <table style="width: 100%;margin: 20px;">
       <tr>
         <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
@@ -182,9 +182,9 @@
         </tr>
       </thead>
       <tbody>
-        <? $i == 0; ?>
-        <? foreach ($cstats['languages'] as $lang): ?>
-        <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+        <?php $i == 0; ?>
+        <?php foreach ($cstats['languages'] as $lang): ?>
+        <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
           <tr>
             <td class="<?=$cl;?>">
               <ul>
@@ -199,13 +199,13 @@
             <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
             <td class="<?=$cl;?> center"><?=i18nNumber(($lang['lines_comment'] + $lang['lines_code']), $_lang);?></td>
           </tr>
-        <? $i ++; ?>
-        <? endforeach; ?>
+        <?php $i ++; ?>
+        <?php endforeach; ?>
       </tbody>
     </table>
-  <? else: ?>
+  <?php else: ?>
     <p><?=i18n('The source code of this project has not been analyzed yet.');?></p>
-  <? endif; ?>
+  <?php endif; ?>
 </div>
 
 <script type="text/javascript">

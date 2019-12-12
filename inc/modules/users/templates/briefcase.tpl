@@ -4,9 +4,9 @@
 
 <h2><?=i18n('Upload a file');?></h2>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
 <form action="<?=getURLByTags($this->page);?>" method="post" enctype="multipart/form-data">
   <p>
@@ -27,8 +27,8 @@
     </tr>
   </thead>
   <tbody>
-  <? for($i=0; $i<sizeof($files); $i++): ?>
-  <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+  <?php for($i=0; $i<sizeof($files); $i++): ?>
+  <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
     <tr>
       <td class="<?=$cl;?>" style="width: 16px;"><img src="public/images/icons/document.png" alt="file" /></td>
       <td class="<?=$cl;?>"><a href="<?=$files[$i][2];?>"><?=$files[$i][1];?></a></td>
@@ -43,6 +43,6 @@
         </form>
       </td>
     </tr>
-  <? endfor; ?>
+  <?php endfor; ?>
   </tbody>
 </table>

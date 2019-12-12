@@ -1,16 +1,16 @@
-<? if ($form_action == 'add'): ?>
+<?php if ($form_action == 'add'): ?>
   <h1><?=i18n('Add a project');?></h1>
-<? else: ?>
+<?php else: ?>
   <h1><?=i18n('Edit a project');?></h1>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_error)): ?>
+<?php if (is_string($form_error)): ?>
   <div class="box error"><?=$form_error;?></div>
-<? endif; ?>
+<?php endif; ?>
 
-<? if (is_string($form_info)): ?>
+<?php if (is_string($form_info)): ?>
   <div class="box info"><?=$form_info;?></div>
-<? else: ?>
+<?php else: ?>
 
   <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" id="form" class="fancyform">
     <h2><?=i18n('Basic informations');?></h2>
@@ -28,10 +28,10 @@
         <div class="inputbox">
           <label for="formprojectcategory"><?=i18n('Category:');?></label>
           <div class="select"><select name="category" id="formprojectcategory">
-            <? foreach ($categories as $key => $value): ?>
-              <? $arr = explode('-', $key); ?>
+            <?php foreach ($categories as $key => $value): ?>
+              <?php $arr = explode('-', $key); ?>
               <option value="<?=$key;?>" <?=(($key == $form_c) ? 'selected="selected"' : '');?>><?=((!empty($arr[1])) ? '&nbsp;&nbsp;&nbsp;&nbsp;' : '').$value;?></option>
-            <? endforeach; ?>
+            <?php endforeach; ?>
           </select></div>
         </div>
 
@@ -55,9 +55,9 @@
         <div class="inputbox">
           <label for="formprojectlicense"><?=i18n('License:');?></label>
           <div class="select"><select name="license" id="formprojectlicense">
-            <? foreach ($licenses as $key => $value): ?>
+            <?php foreach ($licenses as $key => $value): ?>
               <option value="<?=$key;?>" <?=(($key == $form_lic) ? 'selected="selected"' : '');?>><?=$value;?></option>
-            <? endforeach; ?>
+            <?php endforeach; ?>
           </select></div>
         </div>
 
@@ -68,7 +68,7 @@
 
     <h2><?=i18n('Say more!');?></h2>
 
-    <? if ($allow_private_projects): ?>
+    <?php if ($allow_private_projects): ?>
       <div class="inputbox">
         <label for="formprojectis_private" class="fulllength"><?=i18n('Private project:');?></label>
         <div class="radio"><label>
@@ -76,14 +76,14 @@
           <span><?=i18n('Yes, mark this project as private (hide it)');?></span>
         </label></div>
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
     <div class="inputbox">
       <label for="formprojectoneline" class="fulllength"><?=i18n('One line description:');?></label>
       <div class="input"><input type="text" id="formprojectoneline" name="oneline" value="<?=$form_oneline;?>" style="width: 600px;" /></div>
     </div>
 
-    <? if ($form_action == 'add'): ?>
+    <?php if ($form_action == 'add'): ?>
       <div class="inputbox">
         <label class="fulllength"><?=i18n('Source Code Management:');?></label>
         <div class="radio"><label>
@@ -99,11 +99,11 @@
           <span>Git</span>
         </label></div>
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
     <div class="inputbox">
       <label class="fulllength"><?=i18n('Logo:');?></label>
-      <? if ($form_action == 'edit'): ?>
+      <?php if ($form_action == 'edit'): ?>
         <div class="radio"><label>
           <input type="radio" name="logo" value="savesettings" checked="checked" />
           <span><?=i18n('Do not change the current logo');?></span>
@@ -112,19 +112,19 @@
           <input type="radio" name="logo" value="no" />
           <span><?=i18n('No logo');?></span>
         </label></div>
-      <? else: ?>
+      <?php else: ?>
         <div class="radio"><label>
           <input type="radio" name="logo" value="no" checked="checked" />
           <span><?=i18n('No logo');?></span>
         </label></div>
-      <? endif; ?>
+      <?php endif; ?>
     </div>
 
-    <? if ($form_action == 'edit'): ?>
+    <?php if ($form_action == 'edit'): ?>
       <div class="uploadpreview">
         <img src="<?=$form_preview_logo;?>" alt="current logo" />
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
     <div class="inputbox" style="margin-left: 204px;">
       <div class="radio"><label>
@@ -144,7 +144,7 @@
       <div class="input"><input type="file" name="logo-upload" style="width: 300px;" /></div>
     </div>
 
-    <? if ($can_donate): ?>
+    <?php if ($can_donate): ?>
       <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
 
       <h2><?=i18n('Donation');?></h2>
@@ -163,15 +163,15 @@
         <div class="inputbox">
           <label for="formprojectcurrency"><?=i18n('Paypal currency:');?></label>
           <div class="select"><select name="currency" id="formprojectcurrency">
-            <? foreach ($currency_list as $key => $value): ?>
+            <?php foreach ($currency_list as $key => $value): ?>
               <option value="<?=$key;?>" <?=(($key == $form_currency) ? 'selected="selected"' : '');?>><?=$value;?></option>
-            <? endforeach; ?>
+            <?php endforeach; ?>
           </select></div>
         </div>
 
         </div>
       </div>
-    <? endif; ?>
+    <?php endif; ?>
 
     <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
 
@@ -233,9 +233,9 @@
         <div class="inputbox">
           <label style="vertical-align: top;padding-top: 20px;"><?=i18n('Language(s):');?></label>
           <div class="select"><select name="language[]" multiple="multiple" style="height: 200px;">
-            <? foreach ($languages as $key => $value): ?>
+            <?php foreach ($languages as $key => $value): ?>
               <option value="<?=$key;?>" <?=(in_array($key, $form_l) ? 'selected="selected"' : '');?>><?=$value;?></option>
-            <? endforeach; ?>
+            <?php endforeach; ?>
           </select></div>
         </div>
 
@@ -245,9 +245,9 @@
         <div class="inputbox">
           <label style="vertical-align: top;padding-top: 20px;"><?=i18n('Translations:');?></label>
           <div class="select"><select name="translations[]" multiple="multiple" style="height: 200px;">
-            <? foreach ($i18n as $key => $value): ?>
+            <?php foreach ($i18n as $key => $value): ?>
               <option value="<?=$key;?>" <?=(in_array($key, $form_i) ? 'selected="selected"' : '');?>><?=$value;?></option>
-            <? endforeach; ?>
+            <?php endforeach; ?>
           </select></div>
         </div>
 
@@ -263,4 +263,4 @@
       <input type="submit" class="submit" value="<?=$form_submit;?>" />
     </p>
   </form>
-<? endif; ?>
+<?php endif; ?>

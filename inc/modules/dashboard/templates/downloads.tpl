@@ -110,9 +110,9 @@
           <tr>
             <td class="reportbox">
 
-              <? if ($_view == 'default'): ?>
+              <?php if ($_view == 'default'): ?>
 
-                <? if ($has_versions): ?>
+                <?php if ($has_versions): ?>
                   <table style="width: 100%;">
                   <thead>
                     <tr>
@@ -124,9 +124,9 @@
                   </thead>
                   <tbody>
                     <tbody>
-                    <? $i = 0; ?>
-                    <? foreach ($all_versions_array as $v): ?>
-                      <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+                    <?php $i = 0; ?>
+                    <?php foreach ($all_versions_array as $v): ?>
+                      <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
                       <tr>
                         <td class="border_bottom_dotted <?=$cl;?>" style="width: 70%;"><a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a></td>
                         <td class="border_bottom_dotted center" style="width: 20%;background-color: #<?=$v['color'];?>;"><?=$v['version'];?></td>
@@ -150,24 +150,24 @@
                           </div>
                         </td>
                       </tr>
-                      <? $i ++; ?>
-                    <? endforeach; ?>
+                      <?php $i ++; ?>
+                    <?php endforeach; ?>
                     </tbody>
                   </table>
-                <? endif; ?>
+                <?php endif; ?>
 
                 <p>&nbsp;</p>
 
                 <h2><?=i18n('Add a file to download');?></h2>
 
-                <? if ($add_down): ?>
-                  <? if (is_string($form_error)): ?>
+                <?php if ($add_down): ?>
+                  <?php if (is_string($form_error)): ?>
                     <div class="box error"><?=$form_error;?></div>
-                  <? endif; ?>
+                  <?php endif; ?>
 
-                  <? if (is_string($form_info)): ?>
+                  <?php if (is_string($form_info)): ?>
                     <div class="box info"><?=$form_info;?></div>
-                  <? endif; ?>
+                  <?php endif; ?>
 
                   <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
                     <table style="width: 100%;">
@@ -181,9 +181,9 @@
 
                           <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
                           &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                            <? foreach ($add_down_array as $key => $value): ?>
+                            <?php foreach ($add_down_array as $key => $value): ?>
                               <option value="<?=$key;?>"><?=$value;?></option>
-                            <? endforeach; ?>
+                            <?php endforeach; ?>
                           </select>
                         </td>
                         <td>
@@ -207,20 +207,20 @@
                       </tr>
                     </table>
                   </form>
-                <? else: ?>
+                <?php else: ?>
                   <p>
                     <?=i18n('This project has no version. You could not add a file!');?>
                   </p>
-                <? endif; ?>
+                <?php endif; ?>
 
-              <? else: ?>
-                <? if (is_string($form_error)): ?>
+              <?php else: ?>
+                <?php if (is_string($form_error)): ?>
                   <div class="box error"><?=$form_error;?></div>
-                <? endif; ?>
+                <?php endif; ?>
 
-                <? if (is_string($form_info)): ?>
+                <?php if (is_string($form_info)): ?>
                   <div class="box info"><?=$form_info;?></div>
-                <? endif; ?>
+                <?php endif; ?>
 
                 <form action="" method="post" enctype="multipart/form-data">
                   <table style="width: 100%;">
@@ -236,9 +236,9 @@
 
                         <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
                         &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                          <? foreach ($versions as $key => $value): ?>
+                          <?php foreach ($versions as $key => $value): ?>
                             <option value="<?=$key;?>" <?=(($key == $version) ? 'selected="selected"' : '');?>><?=$value;?></option>
-                          <? endforeach; ?>
+                          <?php endforeach; ?>
                         </select>
                       </td>
                       <td>
@@ -261,7 +261,7 @@
                     </tr>
                   </table>
                 </form>
-              <? endif; ?>
+              <?php endif; ?>
             </td>
           </tr>
         </tbody>

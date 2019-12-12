@@ -40,22 +40,22 @@
           </tr>
         </tfoot>
         <tbody>
-          <? if (count($own_projects) > 0): ?>
-            <? foreach ($own_projects as $project): ?>
+          <?php if (count($own_projects) > 0): ?>
+            <?php foreach ($own_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
                   <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
-            <? endforeach; ?>
-          <? else: ?>
+            <?php endforeach; ?>
+          <?php else: ?>
             <tr>
               <td>
                 <em><?=i18n('There are no projects.');?></em>
               </td>
             </tr>
-          <? endif; ?>
+          <?php endif; ?>
         </tbody>
       </table>
 
@@ -73,22 +73,22 @@
           </tr>
         </tfoot>
         <tbody>
-          <? if (count($contrib_projects) > 0): ?>
-            <? foreach ($contrib_projects as $project): ?>
+          <?php if (count($contrib_projects) > 0): ?>
+            <?php foreach ($contrib_projects as $project): ?>
               <tr>
                 <td style="width: 65%;">
                   <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
                 </td>
               </tr>
-            <? endforeach; ?>
-          <? else: ?>
+            <?php endforeach; ?>
+          <?php else: ?>
             <tr>
               <td>
                 <em><?=i18n('There are no projects.');?></em>
               </td>
             </tr>
-          <? endif; ?>
+          <?php endif; ?>
         </tbody>
       </table>
 
@@ -106,22 +106,22 @@
           </tr>
         </tfoot>
         <tbody>
-          <? if (count($teams) > 0): ?>
-            <? foreach ($teams as $team): ?>
+          <?php if (count($teams) > 0): ?>
+            <?php foreach ($teams as $team): ?>
               <tr>
                 <td style="width: 65%;">
                   <a href="teams/create/<?=$team['dbname'];?>" title="<?=i18n('Edit this team');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
                   <a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
                 </td>
               </tr>
-            <? endforeach; ?>
-          <? else: ?>
+            <?php endforeach; ?>
+          <?php else: ?>
             <tr>
               <td>
                 <em><?=i18n('There are no teams.');?></em>
               </td>
             </tr>
-          <? endif; ?>
+          <?php endif; ?>
         </tbody>
       </table>
 
@@ -160,10 +160,10 @@
         <tbody>
           <tr>
             <td class="reportbox">
-              <? foreach ($timeline as $output): ?>
+              <?php foreach ($timeline as $output): ?>
                 <h2><?=$output[0];?></h2>
                 <ul class="timeline">
-                  <? foreach ($output[1] as $item): ?>
+                  <?php foreach ($output[1] as $item): ?>
                     <li class="t-<?=$item['_type'];?>">
                       <em><?=$item['time'];?></em>
                       <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => $item['title'], 'nick' => $item['nick'], 'type' => $item['type']));?></span>
@@ -171,9 +171,9 @@
                       <span class="content"><?=$item['text'];?></span>
                       <br /><span class="text_minus"><?=$item['idate'];?></span><?=$item['author'];?>
                     </li>
-                  <? endforeach; ?>
+                  <?php endforeach; ?>
                 </ul>
-              <? endforeach; ?>
+              <?php endforeach; ?>
             </td>
           </tr>
         </tbody>

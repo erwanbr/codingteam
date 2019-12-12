@@ -6,30 +6,30 @@
   <a href="project/<?=$_dbname;?>/doc/edit/<?=$pagename;?>" style="background-image: url('public/images/icons/edit.png');height: 18px;display: block;" class="button"><?=i18n('Edit this page');?></a>
   <a href="project/<?=$_dbname;?>/doc/log/<?=$pagename;?>" style="background-image: url('public/images/icons/content.png');height: 18px;display: block;" class="button"><?=i18n('Revision history');?></a>
 
-  <? if ($wikimenu): ?>
+  <?php if ($wikimenu): ?>
     <div style="font-size: 0.8em;margin-top: 10px;">
       <h3><?=i18n('Page menu');?></h3>
       <ul>
         <?=$wikimenu;?>
       </ul>
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 </div>
 
 <div style="min-height: 100px;">
-  <? if (!$islatest): ?>
+  <?php if (!$islatest): ?>
     <div class="border_left border_right border_top border_bottom background_important" style="width: 60%;margin: 10px;padding: 10px;">
       <?=i18n('Warning: The page you are currently viewing is not the last revision. To view the current version, %(link)s.', 
          array('link' => '<a href="project/'.$_dbname.'/doc/'.$pagename.'">'.i18n('click here').'</a>'));?>
     </div>
-  <? endif; ?>
+  <?php endif; ?>
 
   <div style="padding: 0px 5px 20px 5px;"><?=$content;?></div>
 
-  <? if (!$islatest): ?>
+  <?php if (!$islatest): ?>
     <br />
     <textarea cols="100" rows="20" style="margin-top: 20px;width: 98%;"><?=$contentsource;?></textarea>
-  <? endif; ?>
+  <?php endif; ?>
 </div>
 
 <div style="margin-top: 10px;" class="border_top">&nbsp;</div>

@@ -1,16 +1,16 @@
 <div id="messages_list">
 
   <div class="users">
-    <? if (is_array($messages)): ?>
-      <? foreach($messages as $mess): ?>
+    <?php if (is_array($messages)): ?>
+      <?php foreach($messages as $mess): ?>
         <div class="<?=(($mess['read']) ? '' : 'new_message');?>">
           <h3><a href="users/messages/show/<?=$mess['postid'];?>"><?=$mess['subject'];?></a></h3>
           <?=$mess['sender'];?> - <?=$mess['date'];?>
         </div>
-      <? endforeach; ?>
-    <? else: ?>
+      <?php endforeach; ?>
+    <?php else: ?>
       <em><?=i18n('No messages.');?></em>
-    <? endif; ?>
+    <?php endif; ?>
   </div>
 
 <div class="messages">
@@ -60,8 +60,8 @@ coucou
     </tr>
   </tfoot>
   <tbody>
-    <? if (is_array($messages)): ?>
-      <? foreach($messages as $mess): ?>
+    <?php if (is_array($messages)): ?>
+      <?php foreach($messages as $mess): ?>
         <tr>
           <td class="<?=(($mess['read']) ? '' : 'background_normal');?>">
             <table style="width: 100%;margin:0;">
@@ -84,14 +84,14 @@ coucou
             <?=$mess['date'];?>
           </td>
         </tr>
-      <? endforeach; ?>
-    <? else: ?>
+      <?php endforeach; ?>
+    <?php else: ?>
       <tr>
         <td>
           <em><?=i18n('No messages.');?></em>
         </td>
       </tr>
-    <? endif; ?>
+    <?php endif; ?>
   </tbody>
 </table
 

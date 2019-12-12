@@ -1,19 +1,19 @@
 <h1><?=i18n('Bug tracking');?></h1>
 
-<? if ($is_projectadmin): ?>
-  <? if (is_string($form_error)): ?>
+<?php if ($is_projectadmin): ?>
+  <?php if (is_string($form_error)): ?>
     <div class="box error"><?=$form_error;?></div>
-  <? endif; ?>
-<? endif; ?>
+  <?php endif; ?>
+<?php endif; ?>
 
 <div class="feed" style="font-weight: normal;float: right;"><?=$feed;?></div>
 
 <p class="spacer" style="clear: both;height: 0px;">&nbsp;</p>
 
 <table style="margin-top: 20px;width: 100%;" class="border_top border_bottom border_left border_right">
-<? if ($is_projectadmin): ?>
+<?php if ($is_projectadmin): ?>
   <form action="<?=getURLbyTags($this->page);?>" method="post">
-<? endif; ?>
+<?php endif; ?>
   <thead>
     <tr>
       <th colspan="4" style="padding: 5px;font-size: 1.1em;"><a href="project/<?=$_dbname;?>/bugs/show/<?=$_bugid;?>">#<?=$_bugid;?></a> – <?=$name;?></th>
@@ -26,89 +26,89 @@
 
     <td style="padding-left: 5px;width: 17%;" class="background_title text_title"><?=i18n('Type:');?></td>
     <td style="padding-left: 5px;width: 33%;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="type" style="width: 205px;margin: 0px;">
-          <? foreach ($_type as $key => $value): ?>
-            <? if ($key == $bugtype): ?>
+          <?php foreach ($_type as $key => $value): ?>
+            <?php if ($key == $bugtype): ?>
               <option value="<?=$key;?>" selected="selected"><?=$value;?></option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$key;?>"><?=$value;?></option>
-            <? endif; ?>
-          <? endforeach; ?>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </select>
-      <? else: ?>
+      <?php else: ?>
         <?=$_type[$bugtype];?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
   </tr>
   <tr>
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Status:');?></td>
     <td style="padding-left: 5px;font-weight: bold;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="status" style="width: 205px;margin: 0px;">
-          <? foreach ($_status as $key => $value): ?>
-            <? if ($key == $bugstatus): ?>
+          <?php foreach ($_status as $key => $value): ?>
+            <?php if ($key == $bugstatus): ?>
               <option value="<?=$key;?>" selected="selected"><?=$value;?></option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$key;?>"><?=$value;?></option>
-            <? endif; ?>
-          <? endforeach;?>
+            <?php endif; ?>
+          <?php endforeach;?>
         </select>
-      <? else: ?>
+      <?php else: ?>
         <?=$_status[$bugstatus];?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
 
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Priority:');?></td>
     <td style="padding-left: 5px;font-weight: bold;color: #<?=$colors[$bugpriority];?>;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="priority" style="width: 205px;margin: 0px;">
-          <? foreach ($_priority as $key => $value): ?>
-            <? if ($key == $bugpriority): ?>
+          <?php foreach ($_priority as $key => $value): ?>
+            <?php if ($key == $bugpriority): ?>
               <option value="<?=$key;?>" selected="selected"><?=$value;?></option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$key;?>"><?=$value;?></option>
-            <? endif; ?>
-          <? endforeach; ?>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </select>
         &#x25CF;
-      <? else: ?>
+      <?php else: ?>
         <?=$_priority[$bugpriority];?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
   </tr>
   <tr>
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Affected version:');?></td>
     <td style="padding-left: 5px;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="version" style="width: 205px;margin: 0px;">
-          <? foreach ($versions as $key): ?>
-            <? if ($key['version'] == $adm_version): ?>
+          <?php foreach ($versions as $key): ?>
+            <?php if ($key['version'] == $adm_version): ?>
               <option value="<?=$key['version'];?>" selected="selected"><?=$key['version'];?> (<?=$available_status[$key['status']];?>)</option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$key['version'];?>"><?=$key['version'];?> (<?=$available_status[$key['status']];?>)</option>
-            <? endif; ?>
-          <? endforeach; ?>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </select>
-      <? else: ?>
+      <?php else: ?>
         <?=(!empty($version) ? '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&amp;withversion=1&amp;version='.$version.'">'.$version.'</a>' : '<em>n/a</em>');?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Milestone:');?></td>
     <td style="padding-left: 5px;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="milestone" style="width: 205px;margin: 0px;">
-          <? foreach ($milestones as $key): ?>
-            <? if ($key['version'] == $adm_milestone): ?>
+          <?php foreach ($milestones as $key): ?>
+            <?php if ($key['version'] == $adm_milestone): ?>
               <option value="<?=$key['version'];?>" selected="selected"><?=$key['version'];?> (<?=$available_status[$key['status']];?>)</option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$key['version'];?>"><?=$key['version'];?> (<?=$available_status[$key['status']];?>)</option>
-            <? endif; ?>
-          <? endforeach; ?>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </select>
-      <? else: ?>
+      <?php else: ?>
         <?=(!empty($milestone) ? '<a href="project/'.$_dbname.'/roadmap">'.$milestone.'</a>' : '<em>n/a</em>');?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
   </tr>
   <tr>
@@ -117,22 +117,22 @@
 
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Assigned to:');?></td>
     <td style="padding-left: 5px;" class="background_title">
-      <? if ($is_projectadmin): ?>
+      <?php if ($is_projectadmin): ?>
         <select name="assignto" style="width: 205px;margin: 0px;">
-          <? foreach ($_admins as $admin): ?>
-            <? if ($admin[0] == $curassign): ?>
+          <?php foreach ($_admins as $admin): ?>
+            <?php if ($admin[0] == $curassign): ?>
               <option value="<?=$admin[0];?>" selected="selected"><?=$admin[1];?></option>
-            <? else: ?>
+            <?php else: ?>
               <option value="<?=$admin[0];?>"><?=$admin[1];?></option>
-            <? endif; ?>
-          <? endforeach; ?>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </select>
-      <? else: ?>
+      <?php else: ?>
         <?=$assigned_nick;?>
-      <? endif; ?>
+      <?php endif; ?>
     </td>
   </tr>
-<? if ($is_projectadmin): ?>
+<?php if ($is_projectadmin): ?>
   <tr>
     <td style="padding-left: 5px;" class="background_title text_title"><?=i18n('Save changes:');?></td>
     <td style="padding-left: 5px;" class="background_title">
@@ -150,7 +150,7 @@
       </form>
     </td>
   </tr>
-<? endif; ?>
+<?php endif; ?>
   <tr>
     <td colspan="4" class="border_top_light">
       <div style="display: table;table-layout: fixed;width: 100%;padding: 10px;">
@@ -160,8 +160,8 @@
       </div>
     </td>
   </tr>
-  <? if (count($attachements) == 0 && $bugstatus == 'rejected'): ?>
-  <? else: ?>
+  <?php if (count($attachements) == 0 && $bugstatus == 'rejected'): ?>
+  <?php else: ?>
   <tr>
     <td style="padding-left: 5px;width: 17%;vertical-align: top;" class="background_title text_title"><?=i18n('Attachements:');?></td>
     <td style="padding: 0;padding-left: 5px;width: 33%;vertical-align: top;" class="border_top_light" colspan="3">
@@ -169,7 +169,7 @@
         <tr>
           <td style="width: 60%;vertical-align: top;padding-right: 10px;padding-top: 0px;">
             <table class="bugs-attachements" style="width: 100%;margin: 0;">
-              <? foreach ($attachements as $attach): ?>
+              <?php foreach ($attachements as $attach): ?>
                 <tr>
                   <td class="logo <?=$attach['cl'];?>" style="width: 16px;"><img src="<?=$attach['icon'];?>" alt="attachement" /></td>
                   <td class="<?=$attach['cl'];?>">
@@ -177,7 +177,7 @@
                     <span class="text_minus"><?=i18n('Added on %(date)s', array('date' => '<em>'.$attach['date'].'</em>'));?></span>
                   </td>
 
-                  <? if ($is_projectadmin): ?>
+                  <?php if ($is_projectadmin): ?>
                     <td class="delete <?=$attach['cl'];?>" style="width: 20px;">
                       <form action="<?=getURLbyTags($this->page);?>" method="post">
                         <p style="padding:0;margin:0;">
@@ -187,13 +187,13 @@
                         </p>
                       </form>
                     </td>
-                  <? endif; ?>
+                  <?php endif; ?>
                 </tr>
-              <? endforeach; ?>
+              <?php endforeach; ?>
             </table>
           </td>
           <td style="width: 50%;vertical-align: top;padding-left: 10px;font-size: 0.90em;" class="border_left">
-            <? if ($is_logged && $bugstatus != 'rejected'): ?>
+            <?php if ($is_logged && $bugstatus != 'rejected'): ?>
               <form action="<?=getURLbyTags($this->page);?>" enctype="multipart/form-data" method="post">
                 <p style="margin: 0;">
                   <strong><?=i18n('Add a file:');?></strong><br />
@@ -209,20 +209,20 @@
                   <input type="submit" class="submit" value="<?=i18n('Ok');?>" />
                 </p>
               </form>
-            <? endif; ?>
+            <?php endif; ?>
           </td>
         </tr>
       </table>
     </td>
   </tr>
-  <? endif; ?>
+  <?php endif; ?>
 </tbody>
 </table>
 
 
-<? foreach ($h_log as $event): ?>
+<?php foreach ($h_log as $event): ?>
 
-  <? if ($event['answer']): ?>
+  <?php if ($event['answer']): ?>
     <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right" id="a<?=$event['answer']['id'];?>">
       <tr>
         <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important" colspan="2">
@@ -234,7 +234,7 @@
         <td style="padding-left: 5px;width: 25%;vertical-align: top;" class="border_right">
           <?=$event['answer']['user_infos'];?>
 
-          <? if ($is_projectadmin): ?>
+          <?php if ($is_projectadmin): ?>
             <form action="<?=getURLbyTags($this->page);?>" method="post">
               <p style="margin-top: 10px;margin-left: 2px;">
                 <input type="hidden" name="delete-answer" value="<?=$event['answer']['id'];?>" />
@@ -242,7 +242,7 @@
                  onclick="javascript: return confirm('<?=i18n('Do you really want to delete this answer?');?>');" />
               </p>
             </form>
-          <? endif; ?>
+          <?php endif; ?>
         </td>
         <td style="padding-left: 5px;width: 75%;vertical-align: top;">
           <div style="display: table;table-layout: fixed;width: 100%;">
@@ -253,7 +253,7 @@
         </td>
       </tr>
     </table>
-  <? else: ?>
+  <?php else: ?>
     <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
       <tr>
         <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important" colspan="2">
@@ -268,11 +268,11 @@
         </td>
       </tr>
     </table>
-  <? endif; ?>
+  <?php endif; ?>
 
-<? endforeach; ?>
+<?php endforeach; ?>
 
-<? if ($bugstatus == 'rejected'): ?>
+<?php if ($bugstatus == 'rejected'): ?>
   <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
     <tr>
       <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
@@ -280,7 +280,7 @@
       </td>
     </tr>
   </table>
-<? elseif ($bugstatus == 'resolved'): ?>
+<?php elseif ($bugstatus == 'resolved'): ?>
   <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
     <tr>
       <td style="padding-left: 10px;width: 100%;height: 30px;" class="background_important text_title" colspan="2">
@@ -288,7 +288,7 @@
       </td>
     </tr>
   </table>
-<? endif ;?>
+<?php endif ;?>
 
 <table style="width: 100%;margin-top: 20px;" class="border_top border_bottom border_left border_right">
   <tr>
@@ -298,7 +298,7 @@
   </tr>
   <tr>
     <td style="padding-left: 5px;width: 100%;vertical-align: top;">
-      <? if (in_array($bugstatus, array('rejected', 'resolved'))): ?>
+      <?php if (in_array($bugstatus, array('rejected', 'resolved'))): ?>
 
         <p>
           <strong><?=i18n('This bug report has been closed by a developer.');?></strong><br />
@@ -310,12 +310,12 @@
         </script>
 
         <noscript><hr /></noscript>
-      <? endif; ?>
+      <?php endif; ?>
 
       <div<?=((in_array($bugstatus, array('rejected', 'resolved'))) ? ' id="formconf"' : '');?>>
-        <? if (is_string($form_error)): ?>
+        <?php if (is_string($form_error)): ?>
           <div class="box error"><?=$form_error;?></div>
-        <? endif; ?>
+        <?php endif; ?>
 
         <form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
           <p>
@@ -327,7 +327,7 @@
             <strong><?=i18n('Message:');?></strong><br />
             <?=$textview;?><br /><br />
 
-            <? if(!$is_logged): ?>
+            <?php if(!$is_logged): ?>
               <div style="margin: 20px;width: 400px;padding-left: 15px;" class="border_left">
                 <strong><?=i18n('Captcha security:');?></strong><br />
                 <?=i18n('In order to check you are not a robot, please answer to that simple question:');?><br />
@@ -343,7 +343,7 @@
                 <br /><strong><?=i18n('Nickname:');?></strong><br />
                 <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="<?=$form_nick;?>" />
               </div>
-            <? endif; ?>
+            <?php endif; ?>
 
             <input class="submit" type="submit" value="<?=i18n('Send!');?>" />
           </p>

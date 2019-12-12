@@ -33,9 +33,9 @@
 
             <label><input type="checkbox" name="assignedto" value="1" <?=((isset($filter['assignedto'])) ? 'checked="checked"' : '');?> >&nbsp;<?=i18n('Assigned to:');?></label>
             <select name="assignedusers" style="width: 150px;">
-              <? foreach ($adminslist as $key => $value): ?>
+              <?php foreach ($adminslist as $key => $value): ?>
                 <option <?=((isset($filter['assignedusers']) && $key == $filter['assignedusers']) ? 'selected="selected"' : '');?> value="<?=$key;?>" >&nbsp;<?=$value;?></option>
-              <? endforeach; ?>
+              <?php endforeach; ?>
             </select>
           </td>
         </tr>
@@ -58,7 +58,7 @@
             <input type="text" name="text" value="<?=((isset($filter['text'])) ? htmlspecialchars($filter['text']) : '');?>" />
           </td>
         </tr>
-        <? if(!empty($versions)): ?>
+        <?php if(!empty($versions)): ?>
           <tr>
             <td style="vertical-align: top;">
               <strong><?=i18n('Version:');?></strong><br />
@@ -66,9 +66,9 @@
               <select name="version">
                 <option <?=((isset($filter['version']) && '' == $filter['version']) ? 'selected="selected"' : '');?> value=""><?=_('No version')?></option>
                 <option disabled="disabled" class="center">–</option>
-                <? foreach ($versions as $version): ?>
+                <?php foreach ($versions as $version): ?>
                   <option <?=((isset($filter['version']) && $version['version'] == $filter['version']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
-                <? endforeach; ?>
+                <?php endforeach; ?>
               </select>
             </td>
             <td style="vertical-align: top;">
@@ -77,13 +77,13 @@
               <select name="milestone">
                 <option <?=((isset($filter['milestone']) && '' == $filter['milestone']) ? 'selected="selected"' : '');?> value=""><?=_('No milestone')?></option>
                 <option disabled="disabled" class="center">–</option>
-                <? foreach ($versions as $version) : ?>
+                <?php foreach ($versions as $version) : ?>
                   <option <?=((isset($filter['milestone']) && $version['version'] == $filter['milestone']) ? 'selected="selected"' : '');?> value="<?=$version['version'];?>">&nbsp;<?=$version['version'];?></option>
-                <? endforeach; ?>
+                <?php endforeach; ?>
               </select>
             </td>
           </tr>
-        <? endif; ?>
+        <?php endif; ?>
       </table>
 
       <p>
@@ -194,30 +194,30 @@
     </tr>
   </tfoot>
   <tbody>
-    <? for($i=0; $i<sizeof($bugs); $i++): ?>
-    <? (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
+    <?php for($i=0; $i<sizeof($bugs); $i++): ?>
+    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
       <tr>
         <td class="center <?=$cl;?>" style="font-weight: bold;">
           <a href="project/<?=$_dbname;?>/bugs/show/<?=$bugs[$i]['id'];?>">#<?=$bugs[$i]['id'];?></a>
         </td>
         <td style="padding: 5px;" class="<?=$cl;?>">
-          <? if ($bugs[$i]['type'] == 'featurerequest'): ?>
+          <?php if ($bugs[$i]['type'] == 'featurerequest'): ?>
             <img src="public/images/icons/project-bug-feature.png" title="<?=i18n('Feature request');?>" alt="<?=i18n('Feature request');?>" style="float: right;padding-left: 5px;" />
-          <? endif; ?>
+          <?php endif; ?>
 
-          <? if ($bugs[$i]['has_attachements']): ?>
+          <?php if ($bugs[$i]['has_attachements']): ?>
             <img src="public/images/icons/content.png" title="<?=i18n('Attachement');?>" alt="<?=i18n('Attachement');?>" style="float: right;padding-left: 5px;" />
-          <? endif; ?>
+          <?php endif; ?>
 
-          <? if ($bugs[$i]['status'] == 'unconfirmed'): ?>
+          <?php if ($bugs[$i]['status'] == 'unconfirmed'): ?>
             <img src="public/images/icons/question.png" title="<?=i18n('Unconfirmed');?>" alt="<?=i18n('Unconfirmed');?>" style="float: right;padding-left: 5px;" />
-          <? elseif ($bugs[$i]['status'] == 'resolved'): ?>
+          <?php elseif ($bugs[$i]['status'] == 'resolved'): ?>
             <img src="public/images/icons/ok.png" title="<?=i18n('Resolved and closed');?>" alt="<?=i18n('Resolved and closed');?>" style="float: right;padding-left: 5px;" />
-          <? endif; ?>
+          <?php endif; ?>
 
-          <? if (in_array($bugs[$i]['priority'], array('blocker', 'critical'))): ?>
+          <?php if (in_array($bugs[$i]['priority'], array('blocker', 'critical'))): ?>
             <img src="public/images/icons/alert.png" title="<?=$_priority[$bugs[$i]['priority']];?>" alt="<?=$bugs[$i]['priority'];?>" style="float: right;padding-left: 5px;" />
-          <? endif; ?>
+          <?php endif; ?>
 
           <a href="project/<?=$_dbname;?>/bugs/show/<?=$bugs[$i]['id'];?>" style="display: block;"><?=$bugs[$i]['name'];?></a>
         </td>
@@ -231,6 +231,6 @@
             <?=( (!empty($bugs[$i]['version'])) ? '<a href="project/'.$_dbname.'/bugs/?nbbugs=30&amp;withversion=1&amp;version='.$bugs[$i]['version'].'">'.$bugs[$i]['version'].'</a>' : 'n/a' );?>
         </td>
       </tr>
-    <? endfor; ?>
+    <?php endfor; ?>
   </tbody>
 </table>

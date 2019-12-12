@@ -345,11 +345,8 @@ class View {
             $construct['nb_prj'] = $projects_list[0];
 
             // Projects
-            if ($projects_list[0] == 0)
-            {
-                $construct['noproject'] = i18n('No project found.');
-            }
-            else
+            $construct['noproject'] = i18n('No project found.');
+            if ($projects_list[0] > 0)
             {
                 $construct['projects'] = array();
                 foreach ($projects_list[1] as $project)
