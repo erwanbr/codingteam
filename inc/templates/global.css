@@ -533,7 +533,7 @@ ul.prettylist_order li a:hover {
 }
 
 ul.prettylist_order li a.current {
-  border-bottom: 2px {color_500} solid;
+  border-bottom: 3px {color_500} solid;
   color: {color_500};
   font-weight: bold;
 }
@@ -559,6 +559,11 @@ ul.prettylist_content span.second {
 li.prettylist_browsing {
   border-bottom: 1px solid {color_200};
   padding: 10px;
+  transition: all linear 0.3s;
+}
+
+li.prettylist_browsing:hover {
+  background-color: {color_100};
 }
 
 li.prettylist_browsing img {
