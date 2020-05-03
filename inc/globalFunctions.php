@@ -317,7 +317,7 @@ function getDVCSUser($author, $db)
         return FALSE;
 
     // Try to get the user with an email
-    $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
+    $re = '([\\w\\-+]+(?:\\.[\\w\\-+]+)*@(?:[\\w\\-]+\\.)+[a\\-zA\\-Z]{2,7})';
     if ($c = preg_match_all("/".$re."/is", $author, $matches))
     {
         $email = $matches[1][0];
@@ -374,7 +374,7 @@ function getDVCSUser($author, $db)
  */
 function getDVCSUserName($author)
 {
-    $re = '([\\w-+]+(?:\\.[\\w-+]+)*@(?:[\\w-]+\\.)+[a-zA-Z]{2,7})';
+    $re = '([\\w\\-+]+(?:\\.[\\w\\-+]+)*@(?:[\\w\\-]+\\.)+[a\\-zA\\-Z]{2,7})';
     if ($c = preg_match_all("/".$re."/is", $author, $matches))
     {
         $email = $matches[1][0];
