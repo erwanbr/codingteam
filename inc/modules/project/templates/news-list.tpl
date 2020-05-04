@@ -8,12 +8,11 @@
   <div class="project-news">
     <h2><a href="<?=$item['link'];?>"><?=$item['title'];?></a></h2>
 
+    <div class="infos">
+      <?=$item['infos_a'];?> <span title="<?=$item['infos_d0'];?>"><?=$item['infos_d1'];?></span>
+    </div>
     <div class="content">
       <?=$item['text'];?>
-
-      <p class="infos">
-        <?=$item['infos_a'];?> <span title="<?=$item['infos_d0'];?>"><?=$item['infos_d1'];?></span>
-      </p>
     </div>
   </div>
 <?php endforeach; ?>

@@ -257,19 +257,19 @@ div.table_view img {
 
 /* PARAGRAPHS */
 #page p {
-  margin-top: 10px;
+  margin-top: 1.0em;
 }
 
 #page p.spacer {
   margin: 0;
   padding: 0;
-  height: 15px;
+  height: 1.5em;
   clear: both;
 }
 
-#page div.bigtext {
-  font-size: 1.05em;
+#page div.usertextcontent {
   text-align: justify;
+  line-height: 1.5em;
 }
 
 
@@ -287,14 +287,20 @@ div.table_view img {
 
 /* LIGHTWEIGHT ACTION MENU */
 #page ul.actiontools {
-  padding: 0px;
+  padding: 0;  
 }
 
 #page ul.actiontools li {
   list-style-image: none;
   list-style-type: none;
-  padding: 0px;
-  margin: 0px;
+  padding: 0;
+  margin: 0;
+}
+
+#page ul.actiontools li::before {
+  content: '';
+  margin: 0;
+  padding: 0;
 }
 
 #page ul.actiontools li a, #page input.actionbutton {
@@ -687,6 +693,43 @@ div.pagination_box div.pagination_infos {
 }
 
 
+/* UL/OL */
+#page .project-news .content ol, #page .usertextcontent ol {
+  counter-reset: olcounter;
+  list-style: none;
+}
+
+#page .project-news .content ol li, #page .usertextcontent ol li {
+  margin-top: 1.0em;
+  counter-increment: olcounter;
+}
+
+#page .project-news .content ol li::before, #page .usertextcontent ol li::before {
+  content: counter(olcounter) '. ';
+  margin-top: 1.0em;
+  margin-left: 2.0em;
+  color: {color_500};
+  font-weight: bold;
+  margin-right: 1.0em;
+}
+
+#page .project-news .content ul, #page .usertextcontent ul {
+  list-style: none;
+}
+
+#page .project-news .content ul li, #page .usertextcontent ul li {
+  margin-top: 1.0em;
+}
+
+#page .project-news .content ul li::before, #page .usertextcontent ul li::before {
+  content: "\2022";
+  color: {color_500};
+  font-weight: bold;
+  margin-left: 2.0em;
+  margin-right: 1.0em;
+}
+
+
 /* PRIVATE MESSAGES */
 #messages_list {
   height: 80%;
@@ -846,6 +889,52 @@ span.download_tag {
   border: 1px {color_50} solid;
 }
 
+
+/* PROJECTS' NEWS */
+#page .project-news {
+  border-left: 1px {color_100} solid;
+}
+
+#page .project-news h2 {
+  border-top-left-radius: 0px;
+  padding: 1.0em;
+  background-color: {color_100};
+}
+
+#page .project-news .content {
+  padding: 2.0em;
+  text-align: justify;
+  line-height: 1.5em;
+}
+
+#page .project-news .content p:first-child::first-letter {
+  font-size: 5.0em;
+  font-weight: bold;
+  float: left;
+  color: {color_800};
+  font-family: 'IncosolataEmbed', 'Inconsolata', monospace;
+  padding-right: 0.1em;
+  padding-bottom: 0.1em;
+}
+
+#page .project-news .infos {
+  font-weight: bold;
+  color: {color_400};
+  padding-left: 2.0em;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ??? -- reste de l'ancienne css --  */
 
 
@@ -975,13 +1064,7 @@ span.download_tag {
 
 /* suite de STYLES
 
-#page ul.no {
-  list-style-type: none;
-}
 
-#page ul.no li {
-  padding: 2px;
-}
 
 
 
@@ -1472,29 +1555,6 @@ span.download_tag {
   color: #fff;
 }
 
-#page .project-news {
-  margin: 10px;
-  border-left: 1px #f6f6f6 solid;
-  border-bottom: 1px #f6f6f6 solid;
-  border-bottom-left-radius: 10px;
-  font-size: 1.05em;
-}
-
-#page .project-news h2 {
-  border-top-left-radius: 0px;
-  padding: 10px;
-}
-
-#page .project-news .content {
-  padding: 0 10px 10px 10px;
-}
-
-#page .project-news .infos {
-  padding-top: 15px;
-  text-align: right;
-  font-weight: bold;
-  color: #8e8e8e;
-}
 
 #page div.wiki-menu {
   float: right;
@@ -1837,15 +1897,7 @@ span.download_tag {
 
 
 
-#page ol li {
-  margin-top: 5px;
-  margin-left: 25px;
-}
 
-#page ul li {
-  list-style-image: url('images/li.png');
-  margin-top: 5px;
-}
 
 #page ul.nostyle li {
   list-style-image: none;

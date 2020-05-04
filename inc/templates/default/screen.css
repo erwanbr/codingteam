@@ -138,7 +138,7 @@ a:hover {
 
 /* HEADER PAGE NAME */
 #header_page h1 a {
-  margin-left: 5px;
+  margin-left: 0.3em;
   line-height: 47px;
   font-size: 1.1em;
   font-weight: bold;
@@ -149,7 +149,8 @@ a:hover {
 
 #header_page h1:nth-child(3) a:before {
   content: '/';
-  margin-right: 5px;
+  color: {color_500};
+  margin-right: 0.3em;
 }
 
 #header_page h1 a:hover {

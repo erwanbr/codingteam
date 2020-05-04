@@ -1,4 +1,4 @@
 <?php if ($static): ?>
   <h1><?=$static['title'];?></h1>
-  <?=$static['content'];?>
+  <div class="usertextcontent"><?=$static['content'];?></div>
 <?php endif; ?>

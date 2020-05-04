@@ -1,8 +1,6 @@
 <?php if ($static): ?>
-  <div class="bigtext">
-    <h1><?=$static['title'];?></h1>
-    <?=$static['content'];?>
-  </div>
+  <h1><?=$static['title'];?></h1>
+  <div class="usertextcontent"><?=$static['content'];?></div>
 <?php endif; ?>
 
 <p class="spacer" style="height: 5px;">&nbsp;</p>

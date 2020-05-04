@@ -60,7 +60,7 @@
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element name='theme' type='xs:string'/>
-                            <xs:element name='colorpalette' type='xs:int'/>
+                            <xs:element name='colorpalette' type='xs:string'/>
                             <xs:element name='timezone' type='xs:string'/>
                             <xs:element name='mldomain' type='xs:string'/>
                         </xs:sequence>

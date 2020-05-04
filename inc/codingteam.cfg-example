@@ -31,7 +31,7 @@
     </errors>
     <config>
         <theme>default</theme>
-        <colorpalette>0</colorpalette>
+        <colorpalette>light</colorpalette>
         <timezone>Europe/Paris</timezone>
         <mldomain>lists.example.org</mldomain>
     </config>

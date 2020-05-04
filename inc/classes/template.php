@@ -974,7 +974,7 @@ class Template {
         $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
 
         require_once(CT_BASEDIR.'/inc/templates/'.CT_TEMPLATE_THEME.'/color.php');
-        $palette = $color_palette[(int)$colorpalette];
+        $palette = $color_palette[$colorpalette];
 
         // Edit the CSS
         foreach ($palette as $key => $value)
