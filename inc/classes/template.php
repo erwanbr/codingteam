@@ -967,102 +967,14 @@ class Template {
      * Parse CSS
      *
      * Print the CSS output. #TODO: save it in the cache? it would be nice!
-     * Color palettes are inspired by Google Material design guidelines.
-     * More information: https://www.google.com/design/spec/style/color.html
-     * All 10 available color palettes are:
-     * 0    codingteam      default
-     * 1    blue
-     * 2    teal
-     * 3    grey
-     * 4    brown
-     * 5    cyan
-     * 6    purple
-     * 7    green
-     * 8    orange
-     * 9    black & white
      */
     function parseCSS ()
     {
         $colorpalette = CT_TEMPLATE_COLORPALETTE;
         $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
 
-        if ($colorpalette == 0) //Default color palette
-            $palette = array('color_50'  => '#fff',
-                             'color_100' => '#fafafa',
-                             'color_200' => '#f0f0f0',
-                             'color_300' => '#CECECE',
-                             'color_400' => '#ADADAD',
-                             'color_500' => '#2196f3',
-                             'color_600' => '#6A6E7D',
-                             'color_700' => '#5A5E6B',
-                             'color_800' => '#4D515C',
-                             'color_900' => '#000');
-        elseif ($colorpalette == 1) // Color palette n°1: teal
-            $palette = array('color_50'  => '#e0f2f1',
-                             'color_100' => '#b2dfdb',
-                             'color_200' => '#80cbc4',
-                             'color_300' => '#4db6ac',
-                             'color_400' => '#26a69a',
-                             'color_500' => '#009688',
-                             'color_600' => '#00897b',
-                             'color_700' => '#00796b',
-                             'color_800' => '#00695c',
-                             'color_900' => '#004d40');
-        elseif ($colorpalette == 2) // Color palette n°2: grey
-            $palette = array('color_50'  => '#eceff1',
-                             'color_100' => '#cfd8dc',
-                             'color_200' => '#b0bec5',
-                             'color_300' => '#90a4ae',
-                             'color_400' => '#78909c',
-                             'color_500' => '#607d8b',
-                             'color_600' => '#546e7a',
-                             'color_700' => '#455a64',
-                             'color_800' => '#37474f',
-                             'color_900' => '#263238');
-        elseif ($colorpalette == 3) // Color palette n°3: brown
-            $palette = array('color_50'  => '#efebe9',
-                             'color_100' => '#d7ccc8',
-                             'color_200' => '#bcaaa4',
-                             'color_300' => '#a1887f',
-                             'color_400' => '#8d6e63',
-                             'color_500' => '#795548',
-                             'color_600' => '#6d4c41',
-                             'color_700' => '#5d4037',
-                             'color_800' => '#4e342e',
-                             'color_900' => '#3e2723');
-        elseif ($colorpalette == 4) // Color palette n°4: cyan
-            $palette = array('color_50'  => '#e0f7fa',
-                             'color_100' => '#b2ebf2',
-                             'color_200' => '#80deea',
-                             'color_300' => '#4dd0e1',
-                             'color_400' => '#26c6da',
-                             'color_500' => '#00bcd4',
-                             'color_600' => '#00acc1',
-                             'color_700' => '#0097a7',
-                             'color_800' => '#00838f',
-                             'color_900' => '#006064');
-        elseif ($colorpalette == 5) // Color palette n°5: green
-            $palette = array('color_50'  => '#e8f5e9',
-                             'color_100' => '#c8e6c9',
-                             'color_200' => '#a5d6a7',
-                             'color_300' => '#81c784',
-                             'color_400' => '#66bb6a',
-                             'color_500' => '#4caf50',
-                             'color_600' => '#43a047',
-                             'color_700' => '#388e3c',
-                             'color_800' => '#2e7d32',
-                             'color_900' => '#1b5e20');
-        elseif ($colorpalette == 6) // Color palette n°6: black & white
-            $palette = array('color_50'  => '#fafafa',
-                             'color_100' => '#f5f5f5',
-                             'color_200' => '#eeeeee',
-                             'color_300' => '#e0e0e0',
-                             'color_400' => '#bdbdbd',
-                             'color_500' => '#9e9e9e',
-                             'color_600' => '#757575',
-                             'color_700' => '#616161',
-                             'color_800' => '#424242',
-                             'color_900' => '#212121');
+        require_once(CT_BASEDIR.'/inc/templates/'.CT_TEMPLATE_THEME.'/color.php');
+        $palette = $color_palette[(int)$colorpalette];
 
         // Edit the CSS
         foreach ($palette as $key => $value)
