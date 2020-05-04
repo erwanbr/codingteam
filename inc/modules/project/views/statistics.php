@@ -70,7 +70,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => i18n('Statistics - %(name)s', array('name' => $this->name)),
-                                'javascript' => 'public/notepad.js');
+                                'javascript' => array('public/notepad.js', 'inc/libs/Chart.js'));
 
         $this->project_versions = getClass('project.versions', $this->ct_db);
     }
@@ -120,29 +120,31 @@ class View {
         asort($contribs_temp);
         $contribs_datas = array_reverse($contribs_temp);
 
+        $stats_repart = array();
+        foreach ($contribs_datas as $key => $value)
+        {
+            if (array_key_exists($key, $stats_repart))
+                $stats_repart[$key] += $value;
+            else
+                $stats_repart[$key] = $value;
+        }
+
         $contribs_sum = 0;
         $contribs_str = '';
 
-        $others_sum = 0;
+        asort($stats_repart);
+        $stats_repart = array_reverse($stats_repart);
 
-        $i = 1;
-        foreach ($contribs_datas as $key => $value)
+        foreach ($stats_repart as $key => $value)
         {
-            if ($i > 2 && count($contribs_datas) > 3)
-            {
-                $others_sum += $value;            
-            }
-            else
-            {
                 $contribs_sum += $value;
                 $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
-            }
-
-            $i ++;
         }
 
-        $construct['o_pie_total'] = ((count($contribs_datas) > 3) ? $contribs_sum + $others_sum : $contribs_sum);
-        $construct['o_pie_contribs'] = ((count($contribs_datas) > 3) ? $contribs_str.i18n('Others').':'.$others_sum : $contribs_str);
+        $construct['stats_repart_total'] = $contribs_sum;
+        $construct['stats_repart'] = $contribs_str;
+
+        $construct['stats_repart_array'] = $stats_repart;
 
         // Activity
         $datas = $commits->getProjectHistory($this->id);
@@ -201,21 +203,6 @@ class View {
             $construct['forum_year'][$year] += $value;
         }
 
-        $i18n = getClass('project.i18n', $this->ct_db);
-        $i_datas = $i18n->getProjectHistory($this->id);
-        ksort($i_datas);
-
-        $construct['i18n_year'] = array();
-        foreach ($i_datas as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['i18n_year']))
-                $construct['i18n_year'][$year] = 0;
-
-            $construct['i18n_year'][$year] += $value;
-        }
-
         $doc = getClass('project.doc', $this->ct_db);
         $d_datas = $doc->getProjectHistory($this->id);
         ksort($d_datas);
@@ -236,10 +223,9 @@ class View {
         reset($datas);
         reset($b_datas);
         reset($f_datas);
-        reset($i_datas);
         reset($d_datas);
 
-        $_firsts = array(key($datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+        $_firsts = array(key($datas), key($b_datas), key($f_datas), key($d_datas));
         $vfirsts = array();
         foreach ($_firsts as $item)
             if (!is_null($item))
@@ -285,7 +271,6 @@ class View {
             $construct['dates'][$year][(int)$month] = array(( (array_key_exists($year.'-'.$month, $datas)) ? $datas[$year.'-'.$month] : 0),
                                                             ( (array_key_exists($year.'-'.$month, $b_datas)) ? $b_datas[$year.'-'.$month] : 0),
                                                             ( (array_key_exists($year.'-'.$month, $f_datas)) ? $f_datas[$year.'-'.$month] : 0),
-                                                            ( (array_key_exists($year.'-'.$month, $i_datas)) ? $i_datas[$year.'-'.$month] : 0),
                                                             ( (array_key_exists($year.'-'.$month, $d_datas)) ? $d_datas[$year.'-'.$month] : 0)
                                                            );
             krsort($construct['dates'][$year]);
@@ -302,16 +287,10 @@ class View {
             $i ++;
         }
 
-        $contribs_sum = array_sum($b_datas) + array_sum($f_datas) + array_sum($i_datas) + array_sum($d_datas);
+        $contribs_sum = array_sum($b_datas) + array_sum($f_datas) + array_sum($d_datas);
 
         $construct['average_contribs'] = round($contribs_sum / $months_number, 2);
         $construct['average_commits'] = round(array_sum($datas) / $months_number, 2);
-
-        $construct['b_pie_total'] = $contribs_sum;
-        $construct['b_pie_bugs'] = urlencode(i18n('bug reports')).':'.array_sum($b_datas);
-        $construct['b_pie_forum'] = urlencode(i18n('forum topics')).':'.array_sum($f_datas);
-        $construct['b_pie_i18n'] = urlencode(i18n('translation')).':'.array_sum($i_datas);
-        $construct['b_pie_doc'] = urlencode(i18n('documentation')).':'.array_sum($d_datas);
 
         $cstatsfile = CT_BASEDIR.'/public/codestats/reports/'.$this->dbname;
         if (is_file($cstatsfile))
@@ -322,6 +301,30 @@ class View {
             if (count($codestats['languages']) > 0)
             {
                 $construct['cstats_exists'] = TRUE;
+
+                require_once(CT_BASEDIR.'/inc/data/language.php');
+
+                $codestatsdata = array();
+
+                $others_sum = 0;
+                $i = 1;
+
+                foreach ($codestats['languages'] as $lang)
+                {
+                    if ($i > 4 && count($codestats['languages']) > 5)
+                        $others_sum += $lang['lines_code'];
+                    else
+                    {
+                        $count = $lang['lines_code'];
+                        $name = $language[$lang['name']];
+
+                        $codestatsdata[$name] = $count;
+                    }
+
+                    $i ++;
+                }
+
+                $construct['cstatsarray'] = $codestatsdata;
 
                 $construct['cstats'] = $codestats;
                 $construct['first_lang_name'] = $codestats['languages'][0]['name'];

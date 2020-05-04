@@ -153,16 +153,12 @@ class SVG {
                 $forums = getClass('project.forum', $this->database);
                 $f_datas = $forums->getProjectHistory($this->id);
                 ksort($f_datas);
-            
-                $i18n = getClass('project.i18n', $this->database);
-                $i_datas = $i18n->getProjectHistory($this->id);
-                ksort($i_datas);
 
                 $doc = getClass('project.doc', $this->database);
                 $d_datas = $doc->getProjectHistory($this->id);
                 ksort($d_datas);
 
-                $_firsts = array(key($c_datas), key($b_datas), key($f_datas), key($i_datas), key($d_datas));
+                $_firsts = array(key($c_datas), key($b_datas), key($f_datas), key($d_datas));
                 $vfirsts = array();
                 foreach ($_firsts as $item)
                     if (!is_null($item))
@@ -213,9 +209,6 @@ class SVG {
 
                     if (array_key_exists($key, $f_datas))
                         $datas_bunif[$key] += $f_datas[$key];
-
-                    if (array_key_exists($key, $i_datas))
-                        $datas_bunif[$key] += $i_datas[$key];
 
                     if (array_key_exists($key, $d_datas))
                         $datas_bunif[$key] += $d_datas[$key];

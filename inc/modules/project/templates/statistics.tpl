@@ -15,101 +15,124 @@
 
 <div id="htab0">
 
-  <table style="width: 100%;">
+  <table style="width: 100%;" class="statstable">
     <caption><?=i18n('Current status');?></caption>
 
     <tbody>
       <tr>
-        <td style="width: 16%;padding-top: 5px;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-commits.png');" class="button">
-            <?=i18n('Commits: %(nb)s', array('nb' => '<strong>'.$commits_number.'</strong>'));?>
-          </div>
+        <td style="width: 16%;" class="background_table_second">
+          <i class="fas fa-database fa-fw" id="menuicon"></i>
+          <?=i18n('Commits: %(nb)s', array('nb' => '<strong>'.$commits_number.'</strong>'));?>
         </td>
         <td style="width: 16%;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-bug.png');" class="button">
-            <?=i18n('Bugs: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?>
-          </div>        
+          <i class="fas fa-bug fa-fw" id="menuicon"></i>
+          <?=i18n('Bugs: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?>
         </td>
         <td style="width: 16%;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-forum.png');" class="button">
-            <?=i18n('Topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
-          </div>
+          <i class="fas fa-comment fa-fw" id="menuicon"></i>
+          <?=i18n('Topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
         </td>
-        <td style="width: 16%;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-news.png');" class="button">
-            <?=i18n('News: %(forum)s', array('forum' => '<strong>'.$o_news.'</strong>'));?>
-          </div>
+        <td style="width: 15%;" class="background_table_second">
+          <i class="fas fa-newspaper fa-fw" id="menuicon"></i>
+          <?=i18n('News: %(news)s', array('news' => '<strong>'.$o_news.'</strong>'));?>
         </td>
-        <td style="width: 12%;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-documentation.png');" class="button">
-            <?=i18n('Pages: %(forum)s', array('forum' => '<strong>'.$o_doc.'</strong>'));?>
-          </div>
+        <td style="width: 13%;" class="background_table_second">
+          <i class="fas fa-book fa-fw" id="menuicon"></i>
+          <?=i18n('Pages: %(doc)s', array('doc' => '<strong>'.$o_doc.'</strong>'));?>
         </td>
         <td style="width: 20%;" class="background_table_second">
-          <div style="background-image: url('public/images/icons/project-download.png');" class="button">
-            <?=i18n('Downloads: %(nb)s', array('nb' => '<strong>'.$overalldownload.'</strong>'));?>
-          </div>
+          <i class="fas fa-download fa-fw" id="menuicon"></i>
+          <?=i18n('Downloads: %(nb)s', array('nb' => '<strong>'.$overalldownload.'</strong>'));?>
         </td>
       </tr>
     </tbody>
   </table>
 
-  <table style="width: 100%;margin-bottom: 20px;">
+  <table style="width: 100%;">
     <tr>
-      <td style="width: 70%;vertical-align: top;padding-right: 30px;" class="border_right">
-        <div class="chart"><object data="svg/project/<?=$_dbname;?>/history" width="100%" height="100%" type="image/svg+xml"></object></div>
+      <td style="padding-right: 2.0em;" class="border_right">
+        <div class="chart"><object data="svg/project/<?=$_dbname;?>/history" type="image/svg+xml"></object></div>
       </td>
-      <td style="vertical-align: top;padding-left: 15px;">
-        <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Activity report');?></h3>
+      <td style="vertical-align: top;padding-left: 1.0em;">
+        <h3 style="margin-top: 0;margin-bottom: 1.0em;"><?=i18n('Activity report');?></h3>
 
-        <div style="background-image: url('public/images/icons/project-commit.png');" class="button">
-          <?=i18n('Commits per month: %(averagecommits)s', array('averagecommits' => '<strong>'.$average_commits.'</strong>'));?>
-        </div>
+        <p><i class="fas fa-database fa-fw" id="menuicon"></i>
+        <?=i18n('Commits per month: %(averagecommits)s', array('averagecommits' => '<strong>'.$average_commits.'</strong>'));?></p>
 
-        <div style="background-image: url('public/images/icons/activity.png');" class="button">
-          <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?>
-        </div>
+        <p><i class="fas fa-chart-line fa-fw" id="menuicon"></i>
+        <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?></p>
 
-        <h3 style="margin-top: 0px;margin-bottom: 15px;margin-top: 15px;"><?=i18n('Contributions');?></h3>
+        <h3 style="margin-top: 1.0em;margin-bottom: 1.0em;"><?=i18n('Contributions');?></h3>
 
-        <img src="svg/project/<?=$_dbname;?>/pie/<?=$b_pie_total;?>/150x100/<?=$b_pie_bugs;?>/<?=$b_pie_forum;?>/<?=$b_pie_i18n;?>/<?=$b_pie_doc;?>" height="100" alt="pie" />
+        <canvas id="doughnut-chart" class="statspie" width="100" height="100"></canvas>
+        <script type="text/javascript">
+        function getRandomColor() {
+            var letters = '0123456789ABCDEF'.split('');
+            var color = '#';
+            for (var i = 0; i < 6; i++ ) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        new Chart(document.getElementById("doughnut-chart"), {
+            type: 'doughnut',
+            data: {
+              labels: [<?php foreach ($stats_repart_array as $key => $value): ?>
+                         "<?=$key;?>",
+                       <?php endforeach; ?>
+                      ],
+              datasets: [
+                {
+                  data: [<?php foreach ($stats_repart_array as $key => $value): ?>
+                           "<?=$value;?>",
+                         <?php endforeach; ?>
+                        ],
+                  backgroundColor: [<?php foreach ($stats_repart_array as $key => $value): ?>
+                         getRandomColor(),
+                       <?php endforeach; ?>
+                       ]
+                }
+              ]
+            }
+        });
+        </script>
+
       </td>
     </tr>
   </table>
 
-  <table style="width: 100%;">
+  <table style="width: 100%;" class="statstable">
     <caption><?=i18n('Activity timeline');?></caption>
 
     <thead>
       <tr>
         <th colspan="2">&nbsp;</th>
-        <th colspan="4" class="center"><?=i18n('Contributions');?></th>
+        <th colspan="3" class="center"><?=i18n('Contributions');?></th>
       </tr>
       <tr>
         <th><?=i18n('Year and month');?></th>
         <th style="width: 10%;"><?=i18n('Commits');?></th>
         <th style="width: 10%;"><?=i18n('Bugs');?></th>
         <th style="width: 10%;"><?=i18n('Forum');?></th>
-        <th style="width: 10%;"><?=i18n('Translation');?></th>
         <th style="width: 10%;"><?=i18n('Documentation');?></th>
       </tr>
     </thead>
 
     <?php foreach ($dates as $key => $value): ?>
       <tbody>
-        <tr class="background_normal">
-          <td class="border_bottom_dotted">
-            <ul>
+        <tr class="background_normal statsline">
+          <td class="border_bottom">
+            <ul class="statslink">
               <li>
-                <a href="project/<?=$_dbname;?>/statistics#activity" onclick="javascript:hideorshow('<?=$key;?>');" style="display: block;"><strong><?=$key;?></strong></a>
+                <a onclick="javascript:hideorshow('<?=$key;?>');"><strong><?=$key;?></strong></a>
               </li>
             </ul>
           </td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $i18n_year)) ? $i18n_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom_dotted center"><strong><?=i18nNumber(((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0), $_lang);?></strong></td>
+          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0), $_lang);?></strong></td>
         </tr>
       </tbody>
 
@@ -117,13 +140,12 @@
         <?php $i = 0; ?>
         <?php foreach ($value as $key => $val): ?>
         <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-          <tr>
-            <td class="<?=$cl;?>" style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[0], $_lang);?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[1], $_lang);?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[2], $_lang);?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[3], $_lang);?></td>
-            <td class="<?=$cl;?> center" style="width: 10%;"><?=i18nNumber($val[4], $_lang);?></td>
+          <tr class="<?=$cl;?> statsline">
+            <td style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
+            <td class="center" style="width: 10%;"><?=i18nNumber($val[0], $_lang);?></td>
+            <td class="center" style="width: 10%;"><?=i18nNumber($val[1], $_lang);?></td>
+            <td class="center" style="width: 10%;"><?=i18nNumber($val[2], $_lang);?></td>
+            <td class="center" style="width: 10%;"><?=i18nNumber($val[3], $_lang);?></td>
           </tr>
         <?php $i ++; ?>
         <?php endforeach; ?>
@@ -141,34 +163,55 @@
 
 <div id="htab1">
   <?php if ($cstats_exists): ?>
-    <table style="width: 100%;margin: 20px;">
+    <table style="width: 100%;">
       <tr>
-        <td style="width: 333px;vertical-align: top;padding-right: 30px;" class="border_right">
-          <img src="svg/project/<?=$_dbname;?>/codestats" height="150" alt="pie" />
+        <td style="vertical-align: top;width: 30%;" class="border_right">
+
+          <canvas id="doughnut-chart-code" class="statspie" width="100" height="100"></canvas>
+          <script type="text/javascript">
+          new Chart(document.getElementById("doughnut-chart-code"), {
+              type: 'doughnut',
+              data: {
+                labels: [<?php foreach ($cstatsarray as $key => $value): ?>
+                           "<?=$key;?>",
+                         <?php endforeach; ?>
+                        ],
+                datasets: [
+                  {
+                    data: [<?php foreach ($cstatsarray as $key => $value): ?>
+                             "<?=$value;?>",
+                           <?php endforeach; ?>
+                          ],
+                    backgroundColor: [<?php foreach ($cstatsarray as $key => $value): ?>
+                           getRandomColor(),
+                         <?php endforeach; ?>
+                         ]
+                  }
+                ]
+              }
+          });
+          </script>
+
         </td>
-        <td style="vertical-align: top;padding-left: 15px;">
-          <h3 style="margin-top: 0px;margin-bottom: 15px;"><?=i18n('Code analysis');?></h3>
+        <td style="vertical-align: top;padding-left: 1.0em;">
+          <h3 style="margin-top: 0;margin-bottom: 1.0em;"><?=i18n('Code analysis');?></h3>
 
-          <div style="background-image: url('public/images/icons/glasses.png');" class="button">
-            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'"><strong>'.$langs[$first_lang_name].'</strong></a>'));?>
-          </div>
+          <p><i class="fas fa-code fa-fw" id="menuicon"></i>
+            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'"><strong>'.$langs[$first_lang_name].'</strong></a>'));?></p>
 
-          <div style="background-image: url('public/images/icons/project-bug-open.png');" class="button">
-            <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?>
-          </div>
+          <p><i class="fas fa-comments fa-fw" id="menuicon"></i>
+          <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?></p>
 
-          <div style="background-image: url('public/images/icons/project-bug-all.png');" class="button">
-            <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.i18nNumber($cstats['total']['files'], $_lang).'</strong>'));?>
-          </div>
+          <p><i class="fas fa-file fa-fw" id="menuicon"></i>
+          <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.i18nNumber($cstats['total']['files'], $_lang).'</strong>'));?></p>
 
-          <div style="background-image: url('public/images/icons/paste-new.png');" class="button">
-            <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.i18nNumber($cstats['total']['lines'], $_lang).'</strong>'));?>
-          </div>
+          <p><i class="fas fa-grip-lines fa-fw" id="menuicon"></i>
+          <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.i18nNumber($cstats['total']['lines'], $_lang).'</strong>'));?></p>
         </td>
       </tr>
     </table>
 
-    <table style="width: 100%;">
+    <table style="width: 100%;" class="statstable">
       <caption><?=i18n('Lines of code by languages');?></caption>
 
       <thead>
@@ -185,19 +228,15 @@
         <?php $i == 0; ?>
         <?php foreach ($cstats['languages'] as $lang): ?>
         <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-          <tr>
-            <td class="<?=$cl;?>">
-              <ul>
-                <li>
-                  <strong class="text_important"><a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a></strong>
-                </li>
-              </ul>
+          <tr class="<?=$cl;?>">
+            <td>
+              <a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a>
             </td>
-            <td class="<?=$cl;?> center"><?=i18nNumber($lang['files'], $_lang);?></td>
-            <td class="<?=$cl;?> center current-td"><?=i18nNumber($lang['lines_code'], $_lang);?></td>
-            <td class="<?=$cl;?> center"><?=i18nNumber($lang['lines_comment'], $_lang);?></td>
-            <td class="<?=$cl;?> center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
-            <td class="<?=$cl;?> center"><?=i18nNumber(($lang['lines_comment'] + $lang['lines_code']), $_lang);?></td>
+            <td class="center"><?=i18nNumber($lang['files'], $_lang);?></td>
+            <td class="center current-td"><?=i18nNumber($lang['lines_code'], $_lang);?></td>
+            <td class="center"><?=i18nNumber($lang['lines_comment'], $_lang);?></td>
+            <td class="center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
+            <td class="center"><?=i18nNumber(($lang['lines_comment'] + $lang['lines_code']), $_lang);?></td>
           </tr>
         <?php $i ++; ?>
         <?php endforeach; ?>

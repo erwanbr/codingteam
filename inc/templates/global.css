@@ -194,11 +194,14 @@ div.table_view img {
   background-color: {color_300};
   font-weight: bold;
   padding: 1.0em;
+  margin-left: 2px;
+  margin-right: 2px;
 }
 
 #page thead tr th {
   background-color: {color_200};
   padding: 0.5em;
+  
 }
 
 #page th.current-th {
@@ -246,43 +249,32 @@ div.table_view img {
 #page h1 {
   margin-top: 0px;
   font-size: 2.0em;
-  margin-bottom: 15px;
+  margin-bottom: 0.5em;
   text-transform: uppercase;
   font-weight: 400;
 }
 
 #page h2 {
-  margin-top: 20px;
+  margin-top: 1.0em;
   font-size: 1.5em;
-  padding: 8px 5px 5px 5px;
+  padding: 0.2em;
   border-bottom: 2px solid {color_50};
   color: {color_700};
 }
 
 #page h2.tablinks {
-  background-color: #fff;
-  border-bottom: 1px {color_400} solid;
-  padding: 4px;
-  font-size: 1.0em;
-  box-shadow: 0px 0px 0px #fff;
+  border-bottom: 1px {color_300} solid;
+  padding-bottom: 0.5em;
 }
 
 #page h2.tablinks a {
   margin: 0;
-  padding: 5px 15px 5px 15px;
-  font-size: 1.2em;
+  padding: 0.5em 1.0em 0.5em 1.0em;
   color: {color_300};
 }
 
 #page h2.tablinks a.current {
-  border-top: 1px {color_400} solid;
-  border-left: 1px {color_400} solid;
-  border-right: 1px {color_400} solid;
-  border-bottom: 1px {color_50} solid;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
   color: {color_500};
-  font-size: 1.5em;
 }
 
 #page h2.tablinks a:hover {
@@ -884,8 +876,47 @@ span.download_tag {
   white-space: pre;
   font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
   font-size: 1.0em;
-  }
+}
 
+
+/* STATS */
+
+#page canvas.statspie {
+  max-width: 250px;
+}
+
+#page div.chart {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  border: 1px {color_200} solid;
+}
+
+#page div.chart object {
+  height: 270px;
+  width: 100%;
+}
+
+#page ul.statslink li {
+  list-style-type: none;
+}
+
+#page ul.statslink li a {
+  display: block;
+  cursor: pointer;
+}
+
+#page table.statstable td {
+  padding: 0.7em;
+}
+
+#page tr.statsline:hover {
+  background-color: {color_400};
+  color: {color_50};
+}
+
+#page tr.statsline:hover a {
+  color: {color_50};
+}
 
 /* TASK BOARD */
 #page table.taskboard {
@@ -1589,18 +1620,7 @@ span.download_tag {
   line-height: 18px;
 }
 
-#page div.chart {
-  border: 1px #f4f4f4 solid;
-  padding: 0;
-  width: 570px;
-  height: 270px;
-  overflow-x: scroll;
-  overflow-y: hidden;
-}
 
-#page div.chart object {
-  width: 10000px;
-}
 
 #page pre.inlinesrc {
   font-family: Inconso, "Inconsolata", monospace;
@@ -1611,24 +1631,6 @@ span.download_tag {
   color: #fff;
 }
 
-
-#page div.wiki-menu {
-  float: right;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin-left: 5px;
-  margin-bottom: 5px;
-  width: 19%;
-  border-bottom: 1px #8e8e8e dashed;
-  border-left: 1px #8e8e8e dashed;
-  background: #FFFAFA;
-}
-
-#page h2.wiki a {
-  padding: 7px;
-  color: #363636;
-  display: block;
-}
 
 #page div.translate {
   clear: right;
