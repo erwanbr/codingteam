@@ -24,6 +24,7 @@ RewriteCond %{REQUEST_URI} !^/public/(images|muclogs|upload).*$
 RewriteCond %{REQUEST_URI} !^/public/([a-z-]+)\.js$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/images/.*$
 RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/fonts/.*$
+RewriteCond %{REQUEST_URI} !^/inc/templates/([a-z-]+)/scripts/.*$
 RewriteCond %{REQUEST_URI} !^/inc/libs/fontawesome/.*$
 RewriteCond %{REQUEST_URI} !^/inc/libs/Chart.js$
 RewriteCond %{REQUEST_URI} !^/robots.txt?$
