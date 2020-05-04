@@ -185,6 +185,56 @@ div.table_view img {
 }
 
 
+/* TABLE */
+#page table {
+  margin: 1.0em;
+}
+
+#page table caption {
+  background-color: {color_300};
+  font-weight: bold;
+  padding: 1.0em;
+}
+
+#page thead tr th {
+  background-color: {color_200};
+  padding: 0.5em;
+}
+
+#page th.current-th {
+  background-color: {color_300};
+}
+
+#page tfoot tr td {
+  border-bottom: 1px {color_200} solid;
+  background-color: {color_100};
+}
+
+#page td.current-td {
+  background-color: {color_200};
+}
+
+#page td.center {
+  text-align: center;
+}
+
+#page td {
+  padding: 0.5em;
+}
+
+#page td.background_normal, #page tr.background_table_normal {
+  background-color: {color_50};
+}
+
+#page td.background_table_first, #page tr.background_table_first {
+  background-color: {color_50};
+}
+
+#page td.background_table_second, #page tr.background_table_second {
+  background-color: {color_100};
+}
+
+
 /* TITLES */
 #page h1, #page h2, #page h3, #page h4 {
   font-weight: bold;
@@ -270,6 +320,11 @@ div.table_view img {
 #page div.usertextcontent {
   text-align: justify;
   line-height: 1.5em;
+}
+
+#page div.usertextcontent h3, #page div.usertextcontent h4 {
+  margin-top: 2.0em;
+  margin-bottom: 1.0em;
 }
 
 
@@ -816,6 +871,22 @@ span.download_tag {
 }
 
 
+/* CODE */
+#page div.code {
+  margin: 1.0em;
+  overflow: auto;
+}
+
+#page div.code pre {
+  min-width: 100%;
+  width: 100%;
+  display: table;
+  white-space: pre;
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
+  font-size: 1.0em;
+  }
+
+
 /* TASK BOARD */
 #page table.taskboard {
   width: 100%;
@@ -912,7 +983,7 @@ span.download_tag {
   font-weight: bold;
   float: left;
   color: {color_800};
-  font-family: 'IncosolataEmbed', 'Inconsolata', monospace;
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
   padding-right: 0.1em;
   padding-bottom: 0.1em;
 }
@@ -924,7 +995,41 @@ span.download_tag {
 }
 
 
+/* PROJECTS' DOC */
+#page div.wiki-menu {
+  float: right;
+  padding: 2.0em;
+  margin-left: 2.0em;
+  width: 20%;
+  border-left: 2px {color_200} solid;
+  border-bottom: 2px {color_200} solid;
+  border-bottom-left-radius: 20px;
+  box-shadow: -5px 5px 5px {color_200};
+}
 
+#page div.wiki-menu ul {
+  list-style-type: none;
+  margin-top: 1.0em;
+  margin-bottom: 2.0em;
+}
+
+#page div.wiki-menu h3 {
+  margin-top: 0;
+}
+
+#page textarea.wikitxt {
+  width: 42%;
+  padding: 1.0em;
+  margin: 1.0em;
+  border: 2px {color_100} solid;
+}
+
+#page div.information_box {
+  background: {color_100};
+  padding: 1.0em;
+  margin: 1.0em;
+  
+}
 
 
 
@@ -1086,56 +1191,7 @@ span.download_tag {
   color: #696969;
 }
 
-#page table {
-  margin: 10px 0px 0px 0px;
-}
 
-#page table caption {
-  background-color: #c3c3c3;
-  color: #fff;
-  font-weight: bold;
-  font-size: 1.1em;
-  padding: 10px;
-  margin: 0px 2px 0px 2px;
-}
-
-#page thead tr th {
-  background-color: #dbdbdb;
-  padding: 5px;
-}
-
-#page th.current-th {
-  background-color: #e5d7c5;
-}
-
-#page tfoot tr td {
-  border-bottom: 1px #dedede solid;
-  background-color: #f4f4f4;
-}
-
-#page td.current-td {
-  background-color: #fff2e2;
-}
-
-#page td.center {
-  text-align: center;
-}
-
-#page td {
-  padding: 2px;
-}
-
-#page td.background_normal, #page tr.background_table_normal {
-  background-color: #F8F8FF;
-}
-
-#page td.background_table_first, #page tr.background_table_first {
-  background-color: #fff;
-}
-
-#page td.background_table_second, #page tr.background_table_second {
-  background-color: #f0f0f0;
-}
 
 
 

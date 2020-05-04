@@ -1,7 +1,8 @@
 <h1><?=i18n('Documentation');?></h1>
-<h2><?=i18n('Revision history for %(name)s', array('name' => $pagename));?></h2>
 
 <div class="feed"><?=$feed;?></div>
+
+<h2><?=i18n('Revision history for %(name)s', array('name' => $pagename));?></h2>
 
 <table style="width: 100%;">
   <thead>
