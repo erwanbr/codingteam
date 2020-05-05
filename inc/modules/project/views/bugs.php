@@ -99,7 +99,7 @@ class View {
         }
         elseif (empty($this->page[4]))
         {
-            $title = i18n('Bug tracking - %(name)s', array('name' => $this->name));
+            $title = i18n('Tasks - %(name)s', array('name' => $this->name));
         }
         elseif (!empty($this->page[4]) && mb_substr($this->page[4], 0, 3) == 'all')
         {
@@ -121,7 +121,8 @@ class View {
         // Meta tags
         $this->metatags = array('title'      => $title,
                                 'javascript' => array('public/textview-func.js',
-                                                      'public/timeline-hideshow.js'));
+                                                      'public/timeline-hideshow.js',
+                                                      'inc/libs/multiselect/multiselect.min.js'));
 
         if (empty($this->page[4]))
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs';
@@ -1161,70 +1162,143 @@ class View {
                                  'assignedid' => '',
                                  'priority'   => '');
 
-            if (isset($conf['withversion']) && !is_null($conf['withversion']))
-                if (isset($conf['version']))
-                    $filterparam['version'] = $conf['version'];
+            if (isset($_GET['fancyitems']) && is_numeric($_GET['fancyitems']) && $_GET['fancyitems'] > 0)
+            {
+                $conf = array('nbbugs' => $_GET['fancyitems']);
 
-            if (isset($conf['withmilestone']) && !is_null($conf['withmilestone']))
-                if (isset($conf['milestone']))
-                    $filterparam['milestone'] = $conf['milestone'];
+                $dataget = array('status' => array(),
+                                 'priority' => array(),
+                                 'type' => array(),
+                                 'version' => array(),
+                                 'milestone' => array(),
+                                 'assignedid' => array());
 
-            if (isset($conf['onlybug']) && !is_null($conf['onlybug']))
-                $filterparam['type'] = array('bugreport');
+                foreach ($_GET as $key => $value)
+                    switch ($key)
+                    {
+                        case 'status':
+                            if (in_array('active', $value))
+                                $dataget['status'] = array_merge($dataget['status'], array('confirmed', 'working'));
+                            if (in_array('closed', $value))
+                                $dataget['status'] = array_merge($dataget['status'], array('rejected', 'resolved'));
+                            if (in_array('unconfirmed', $value))
+                                $dataget['status'] = array_merge($dataget['status'], array('unconfirmed'));
+                            if (in_array('waiting', $value))
+                                $dataget['status'] = array_merge($dataget['status'], array('needinformations', 'needcontributors', 'needtests'));
+                        break;
 
-            if (isset($conf['onlyfeaturerequest']) && !is_null($conf['onlyfeaturerequest']))
-                $filterparam['type'] = (!is_array($filterparam['type'])) ? array('featurerequest') : array_merge($filterparam['type'], array('featurerequest'));
+                        case 'priority':
+                            foreach ($value as $val)
+                                if (in_array($val, array_keys($this->priority)))
+                                    $dataget['priority'] = array_merge($dataget['priority'], array($val));
+                        break;
 
-            if (isset($conf['notassign']) && !is_null($conf['notassign']))
-                $filterparam['assignedid'] = array(0);
+                        case 'type':
+                            foreach ($value as $val)
+                                if (in_array($val, array('bugreport', 'featurerequest')))
+                                    $dataget['type'] = array_merge($dataget['type'], array($val));
+                        break;
 
-            if (isset($conf['assignedtome']) && !is_null($conf['assignedtome']))
-                $filterparam['assignedid'] = (!is_array($filterparam['assignedid'])) ? array($_SESSION['id']) : array_merge($filterparam['assignedid'], array($_SESSION['id']));
+                        case 'version':
+                            foreach ($value as $val)
+                            {
+                                if (mb_substr($val, 0, 8) == 'version:')
+                                {
+                                    $userval = mb_substr($val, 8);
+                                    $dataget['version'] = array_merge($dataget['version'], array($userval));
+                                }
+                                elseif (mb_substr($val, 0, 10) == 'milestone:')
+                                {
+                                    $userval = mb_substr($val, 10);
+                                    $dataget['milestone'] = array_merge($dataget['milestone'], array($userval));
+                                }
+                            }
+                        break;
 
-            if (isset($conf['assignedto']) && !is_null($conf['assignedto']))
-                if (isset($conf['assignedusers']) && !is_null($conf['assignedusers']))
-                    $filterparam['assignedid'] = $conf['assignedusers'];
+                        case 'assign':
+                            foreach ($value as $val)
+                                if (is_numeric($val))
+                                    $dataget['assignedid'] = array_merge($dataget['assignedid'], array($val));
+                        break;
+                    }
 
-            // Status
-            if (isset($conf['active']) && !is_null($conf['active']))
-                $filterparam['status'] = array('confirmed', 'working');
+                foreach ($dataget as $key => $value)
+                    if (count($dataget[$key]) > 0)
+                        $filterparam[$key] = $dataget[$key];
 
-            if (isset($conf['closed']) && !is_null($conf['closed']))
-                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('rejected', 'resolved') : array_merge($filterparam['status'], array('rejected', 'resolved'));
+                if (isset($_GET['keywords']) && !is_null($_GET['keywords']))
+                {
+                    $filterparam['name'] = array($_GET['keywords'], 'LIKE');
+                    $filterparam['text'] = array($_GET['keywords'], 'LIKE');
+                }
+            }
+            else
+            {
+                if (isset($conf['withversion']) && !is_null($conf['withversion']))
+                    if (isset($conf['version']))
+                        $filterparam['version'] = $conf['version'];
 
-            if (isset($conf['unconfirmed']) && !is_null($conf['unconfirmed']))
-                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('unconfirmed') : array_merge($filterparam['status'], array('unconfirmed'));
+                if (isset($conf['withmilestone']) && !is_null($conf['withmilestone']))
+                    if (isset($conf['milestone']))
+                        $filterparam['milestone'] = $conf['milestone'];
 
-            if (isset($conf['waiting']) && !is_null($conf['waiting']))
-                $filterparam['status'] = (!is_array($filterparam['status'])) ? array('needinformations', 'needcontributors', 'needtests') : array_merge($filterparam['status'], array('needinformations', 'needcontributors', 'needtests'));
+                if (isset($conf['onlybug']) && !is_null($conf['onlybug']))
+                    $filterparam['type'] = array('bugreport');
 
-            // Priority
-            if (isset($conf['blocker']) && !is_null($conf['blocker']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('blocker') : array_merge($filterparam['priority'], array('blocker'));
+                if (isset($conf['onlyfeaturerequest']) && !is_null($conf['onlyfeaturerequest']))
+                    $filterparam['type'] = (!is_array($filterparam['type'])) ? array('featurerequest') : array_merge($filterparam['type'], array('featurerequest'));
 
-            if (isset($conf['critical']) && !is_null($conf['critical']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('critical') : array_merge($filterparam['priority'], array('critical'));
+                if (isset($conf['notassign']) && !is_null($conf['notassign']))
+                    $filterparam['assignedid'] = array(0);
 
-            if (isset($conf['major']) && !is_null($conf['major']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('major') : array_merge($filterparam['priority'], array('major'));
+                if (isset($conf['assignedtome']) && !is_null($conf['assignedtome']))
+                    $filterparam['assignedid'] = (!is_array($filterparam['assignedid'])) ? array($_SESSION['id']) : array_merge($filterparam['assignedid'], array($_SESSION['id']));
 
-            if (isset($conf['normal']) && !is_null($conf['normal']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('normal') : array_merge($filterparam['priority'], array('normal'));
+                if (isset($conf['assignedto']) && !is_null($conf['assignedto']))
+                    if (isset($conf['assignedusers']) && !is_null($conf['assignedusers']))
+                        $filterparam['assignedid'] = $conf['assignedusers'];
 
-            if (isset($conf['minor']) && !is_null($conf['minor']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('minor') : array_merge($filterparam['priority'], array('minor'));
+                // Status
+                if (isset($conf['active']) && !is_null($conf['active']))
+                    $filterparam['status'] = array('confirmed', 'working');
 
-            if (isset($conf['trivial']) && !is_null($conf['trivial']))
-                $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('trivial') : array_merge($filterparam['priority'], array('trivial'));
+                if (isset($conf['closed']) && !is_null($conf['closed']))
+                    $filterparam['status'] = (!is_array($filterparam['status'])) ? array('rejected', 'resolved') : array_merge($filterparam['status'], array('rejected', 'resolved'));
 
-            // Keywords
-            if (isset($conf['withtitle']) && !is_null($conf['withtitle']))
-                if (isset($conf['title']) && !is_null($conf['title']))
-                    $filterparam['name'] = array($conf['title'], 'LIKE');
+                if (isset($conf['unconfirmed']) && !is_null($conf['unconfirmed']))
+                    $filterparam['status'] = (!is_array($filterparam['status'])) ? array('unconfirmed') : array_merge($filterparam['status'], array('unconfirmed'));
 
-            if (isset($conf['withtext']) && !is_null($conf['withtext']))
-                if (isset($conf['text']) && !is_null($conf['text']))
-                    $filterparam['text'] = array($conf['text'], 'LIKE');
+                if (isset($conf['waiting']) && !is_null($conf['waiting']))
+                    $filterparam['status'] = (!is_array($filterparam['status'])) ? array('needinformations', 'needcontributors', 'needtests') : array_merge($filterparam['status'], array('needinformations', 'needcontributors', 'needtests'));
+
+                // Priority
+                if (isset($conf['blocker']) && !is_null($conf['blocker']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('blocker') : array_merge($filterparam['priority'], array('blocker'));
+
+                if (isset($conf['critical']) && !is_null($conf['critical']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('critical') : array_merge($filterparam['priority'], array('critical'));
+
+                if (isset($conf['major']) && !is_null($conf['major']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('major') : array_merge($filterparam['priority'], array('major'));
+
+                if (isset($conf['normal']) && !is_null($conf['normal']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('normal') : array_merge($filterparam['priority'], array('normal'));
+
+                if (isset($conf['minor']) && !is_null($conf['minor']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('minor') : array_merge($filterparam['priority'], array('minor'));
+
+                if (isset($conf['trivial']) && !is_null($conf['trivial']))
+                    $filterparam['priority'] = (!is_array($filterparam['priority'])) ? array('trivial') : array_merge($filterparam['priority'], array('trivial'));
+
+                // Keywords
+                if (isset($conf['withtitle']) && !is_null($conf['withtitle']))
+                    if (isset($conf['title']) && !is_null($conf['title']))
+                        $filterparam['name'] = array($conf['title'], 'LIKE');
+
+                if (isset($conf['withtext']) && !is_null($conf['withtext']))
+                    if (isset($conf['text']) && !is_null($conf['text']))
+                        $filterparam['text'] = array($conf['text'], 'LIKE');
+            }
 
             foreach ($filterparam as $key => $value)
                if (empty($filterparam[$key]) && !in_array($key, array('version', 'milestone')))
@@ -1304,7 +1378,7 @@ class View {
                                                            $ordersql.'LIMIT '.$start.','.$max);
 
             $linkstr = '';
-            $construct['linkstr'] = '';
+            $construct['linkstr'] = ''; 
             foreach ($_GET as $key => $value)
             {
                 if ($key == 'order')
@@ -1313,8 +1387,17 @@ class View {
                     $construct['linkstr'] .= '&amp;'.$key.'='.$value;
                 else
                 {
-                    $linkstr .= '&amp;'.$key.'='.$value;
-                    $construct['linkstr'] .= '&amp;'.$key.'='.$value;
+                    if (is_array($value))
+                        foreach ($value as $val)
+                        {
+                            $linkstr .= '&amp;'.$key.'[]='.$val;
+                            $construct['linkstr'] .= '&amp;'.$key.'[]='.$val;
+                        }
+                    else
+                    {
+                        $linkstr .= '&amp;'.$key.'='.$value;
+                        $construct['linkstr'] .= '&amp;'.$key.'='.$value;
+                    }
                 }
             }
 
@@ -1328,6 +1411,17 @@ class View {
                                                            'total' => $totalbugs));
 
             $construct['versions'] = $this->project_versions->getVersions($this->id);
+
+
+
+            $overall_tickets = $this->project_bugs->countReports($this->id);
+            if ($overall_tickets == $totalbugs)
+                $construct['countinginfos'] = i18n('Showing %(count)d tickets', array(
+                                                   'count' => $totalbugs));
+            else
+                $construct['countinginfos'] = i18n('Showing %(count)d tickets on %(total)d', array(
+                                                   'count' => $totalbugs,
+                                                   'total' => $overall_tickets));
 
             $construct['bugs'] = array();
             foreach ($bugs as $bug)
@@ -1408,7 +1502,7 @@ class View {
                              'n' => '?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
                              'o' => '?order=status:asc&nbbugs=30&closed=1');
 
-            $url = '?';
+            /*$url = '?';
             foreach ($_GET as $key => $value)
                 $url .= $key.'='.$value.'&';
 
@@ -1418,7 +1512,8 @@ class View {
             if ($key)
                 $construct['filter_used'] = $key;
             else
-                $construct['filter_used'] = FALSE;
+                $construct['filter_used'] = FALSE;*/
+            $construct['filter_used'] = FALSE;
         }
         else
             $this->error->displayError(i18n('Wrong request.'), 0);

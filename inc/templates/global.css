@@ -1063,9 +1063,325 @@ span.download_tag {
 }
 
 
+/* PROJECTS BUGS */
+span.buglist_frquest, span.buglist_attach, span.buglist_status,
+span.buglist_status_ok, span.buglist_priority, span.buglist_version,
+span.buglist_status_no {
+  color: {color_400};
+}
+
+span.buglist_status_ok {
+  font-weight: bold;
+  color: {color_500};
+}
+
+span.buglist_status_no {
+  font-weight: bold;
+}
+
+span.buglist_priority {
+  font-weight: bold;
+  padding: 0.5em;
+  border-radius: 5px;
+  color: {color_50};
+  box-shadow: 1px 1px 5px {color_300};
+  opacity: 0.7;
+}
+
+strong.buglist_number {
+  padding: 0.5em;
+  background-color: {color_200};
+  border-radius: 5px;
+}
+
+ul.buglist li {
+  padding: 1.0em;
+}
+
+ul.buglist a:hover {
+  text-decoration: none;
+}
+
+span.buglist_info {
+  padding-right: 2.0em;
+}
+
+/*div.bugsfilter {
+  margin-top: 1.0em;
+  transition: all 0.2s linear;
+}
+
+div.bugsfilter div.content_left_main {
+  width: 68%;
+}
+
+div.bugsfilter div.content_sidebar {
+  width: 30%;
+}
+
+div.bugsfilter input {
+  vertical-align: middle;
+}
+
+
+div.bugsfilter label.bugstatus {
+  background-color: {color_100};
+  padding: 0.7em;
+  margin-left: 1.0em;
+  display: block;
+  float: left;
+  border-radius: 10px;
+}
+
+div.bugsfilter label.bugstatus input {
+  margin-right: 0.5em;
+}
+
+div.bugsfilter ul.bugsadd li a {
+  background-color: {color_300};
+  width: 10.0em;
+  float: right;
+  color: {color_700};
+  border-radius: 10px;
+}
+
+div.bugsfilter ul.bugsadd li a:hover {
+  background-color: {color_200};
+}
+
+div.bugsfilter label.bugskeyword {
+  display: block;
+  float: left;
+  width: 40%;
+  background-color: {color_100};
+  padding: 0.7em;
+  border-radius: 10px;
+  margin-left: 1.0em;
+}
+
+div.bugsfilter label.bugskeyword input[type="checkbox"] {
+  margin-right: 0.5em;
+}
+
+div.bugsfilter label.bugskeyword input[type="text"] {
+  background-color: {color_50};
+  border: 1px {color_300} solid;
+  margin-left: 0.5em;
+  padding: 0.1em;
+  
+}*/
+
+div.bugsfilterbar {
+  margin: 1.0em;
+  display: block;
+}
+
+div.bugsfilterbar .bar {
+  background-color: {color_100};
+  padding: 1.2em 0.5em 1.2em 0.5em;
+  border-radius: 10px;
+  display: inline;
+}
+
+div.bugsfilterbar input {
+  padding: 0.7em;
+  background-color: {color_50};
+
+}
+
+div.bugsfilterbar input[type="text"].keywords {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border: 1px {color_200} solid;
+  width: 20%;
+}
+
+div.bugsfilterbar input[type="text"].assignations {
+  border: 1px {color_200} solid;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  width: 15%;
+}
+
+.multiselect-wrapper {
+  width: 12%;
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 1.5em;
+}
+
+.multiselect-wrapper .multiselect-input {
+  width: 100%;
+}
+
+.multiselect-wrapper label {
+  display: block;
+}
+
+.multiselect-wrapper .multiselect-list {
+  z-index: 1;
+  position: absolute;
+  display: none;
+  background-color: {color_50};
+  border: 1px solid {color_200};
+  box-shadow: 1px 1px 5px {color_100};
+  margin-top: -2px;
+}
+
+.multiselect-wrapper .multiselect-list.active {
+  display: block;
+}
+
+div.multiselect-list span:first-child label {
+  display: none;
+}
+
+.multiselect-wrapper .multiselect-list > span {
+}
+
+.multiselect-wrapper .multiselect-list .multiselect-checkbox {
+  margin-right: 0.7em;
+  vertical-align: middle;
+}
+
+.multiselect-wrapper .multiselect-list > span,
+.multiselect-wrapper .multiselect-list li {
+  cursor: default;
+}
+
+.multiselect-wrapper .multiselect-list {
+  padding: 0;
+}
+
+.multiselect-wrapper ul {
+  list-style: none;
+  display: block;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 20.0em;
+}
+
+.multiselect-wrapper ul li {
+  display: block;
+  padding: 1.0em;
+}
+
+.multiselect-wrapper ul li.active {
+  background-color: {color_200};
+}
+
+.multiselect-wrapper ul li:hover {
+  background-color: {color_100};
+}
+
+.multiselect-input-div {
+  height: 34px;
+}
+
+.multiselect-input-div input{
+  border: 1px solid {color_200};
+  background-color: {color_50};
+  opacity: 0.5;
+}
+
+.multiselect-count {
+  position: relative;
+  text-align: center;
+  border-radius: 5px;
+  background-color: {color_500};
+  color: {color_50};
+  display: inline-block !important;
+  padding: 0.2em 0.5em 0.2em 0.5em;
+}
+
+.multiselect-wrapper.disabled .multiselect-dropdown-arrow {
+  border-top: 5px solid {color_400};
+}
+
+.multiselect-wrapper.disabled .multiselect-count {
+  background-color: {color_50};
+  color: {color_400};
+}
+
+.multiselect-dropdown-arrow {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid {color_900};
+  position: absolute;
+  display: inline-block !important;
+  margin-top: 1.2em;
+  margin-left: -3.5em;
+}
 
 
 
+
+
+
+
+
+
+
+
+div.bugsfilter button[type="submit"] {
+  color: {color_50};
+  background-color: {color_500};
+  font-weight: bold;
+  padding: 0.8em;
+  border-radius: 10px;
+  float: left;
+  margin-left: 1.0em;
+  margin-right: 2.0em;
+}
+
+div.bugsfilter div#bugsor {
+  border-left: 1px {color_400} solid;
+  float: left;
+  margin-right: 2.0em;
+  min-height: 2.2em;
+  padding-top: 0.9em;
+}
+
+div.bugsfilter div#bugsor span {
+  text-transform: uppercase;
+  color: {color_400};
+  font-size: 0.8em;
+  background-color: {color_50};
+  margin-left: -0.8em;
+}
+
+div.bugsfilter div.bugspreselect select {
+  border-radius: 10px;
+  padding-right: 1.0em;
+  appearance: none;-moz-appearance: none;
+}
+
+
+/*
+div.bugsfilter span#bugsor:before {
+
+  padding-left: 0.0em;
+  
+  vertical-align: middle;
+}*/
+
+div.bugsfilter div.bugspreselect select {
+  padding: 0.7em;
+}
+
+div.bugsfilter a.bugexpand {
+  background-color: {color_200};
+  padding: 0.7em;
+  display: inline-block;
+  float: right;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+div.bugsfilter a.bugexpand:hover {
+  text-decoration: none;
+}
 
 
 

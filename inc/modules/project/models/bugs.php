@@ -150,7 +150,7 @@ class Bugs {
      */
     function addBug($projectid, $array)
     {
-        return $this->ct_db->insert('projects_bugs',
+        $id =  $this->ct_db->insert('projects_bugs',
                       array('projectid'         => $projectid,
                             'name'              => $array['name'],
                             'text'              => $array['text'],
@@ -164,6 +164,10 @@ class Bugs {
                             'type'              => $array['type'],
                             'status'            => 'unconfirmed',
                             'datetime'          => $array['datetime']));
+
+        // Get unique projects identifier
+        $ticket = $this->load($id);
+        return $this->getUniqueProjectid();
     }
 
 
