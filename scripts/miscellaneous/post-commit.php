@@ -167,7 +167,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
                     // Get the bug
                     $bug_class = getClass('project.bugs', $ct_db);
-                    $bug_obj = $bug_class->load($bugid);
+                    $bug_obj = $bug_class->load_by_project($bugid, $prj_id);
                     if ($bug_obj && $bug_class->getProjectid() == $prj_id)
                     {
                         // Add a comment to the bug

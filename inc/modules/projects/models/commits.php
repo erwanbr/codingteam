@@ -164,6 +164,34 @@ class Commits {
 
 
     /**
+     * Retrieve commit
+     *
+     * Attempt to retrieve a commit given a project id and its identifier in
+     * the SCM, not the database one.
+     *
+     * @param $projectid
+     *   A project's unique identifier.
+     * @param $commitid
+     *   Some external value id/new_rev.
+     * @return
+     *   An array of data describing it, or FALSE.
+     */
+    function retrieveCommit($projectid, $commitid)
+    {
+        $req = $this->ct_db->select('projects_commits',
+                                    array('projectid' => $projectid,
+                                          'new_rev'   => $commitid),
+                                          '*', 'LIMIT 1');
+
+        if (count($req) == 1)
+            return array($req[0]['log'], $req[0]['datetime'], $req[0]['author'],
+                         array($req[0]['prev_rev'], $req[0]['new_rev']));
+        else
+            return FALSE;
+    }
+
+
+    /**
      * Push a commit in the database
      *
      * Add a commit in the database.

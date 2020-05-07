@@ -18,7 +18,7 @@ class Bugs {
     private $ct_db;
     public $id, $uniqueprojectid, $projectid, $name, $text, $unregistered_nick,
            $registered_id, $author_ip, $version, $milestone, $priority, $type,
-           $status, $assignedid, $datetime;
+           $status, $assignedid, $tags, $datetime;
 
     function __construct($db)
     {
@@ -163,6 +163,7 @@ class Bugs {
                             'priority'          => 'normal',
                             'type'              => $array['type'],
                             'status'            => 'unconfirmed',
+                            'tags'              => '',
                             'datetime'          => $array['datetime']));
 
         // Get unique projects identifier
@@ -366,7 +367,7 @@ class Bugs {
         foreach ($condition as $name => $value)
             if (!in_array($name, array('type', 'status', 'assignedid',
                                        'version', 'milestone', 'projectid',
-                                       'priority', 'name', 'text')))
+                                       'priority', 'name', 'text', 'tags')))
                 unset($condition[$name]);
 
         return $this->ct_db->select('projects_bugs', $condition,
@@ -507,6 +508,46 @@ class Bugs {
     }
 
 
+    /*
+     * Get tags cloud
+     *
+     * Get all tags used in a project (with all related tickets).
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An arry.
+    */
+    function getTagsCloud($projectid)
+    {
+        $_map = array();
+        $tagscloud = array();
+        $req = $this->ct_db->select('projects_bugs_tags',
+                              array('projectid' => $projectid), '*');
+
+        if (count($req) > 0)
+            foreach ($req as $item)
+            {
+                $tagscloud[$item['id']] = array($item['name'], array());
+                $_map[$item['name']] = $item['id'];
+            }
+
+        foreach ($this->getBugs($projectid) as $bug)
+        {
+            $bugobj = new Bugs($this->ct_db);
+
+            if ($bugobj->load($bug['id']))
+            {
+                $tags = $bugobj->getTags();
+
+                foreach ($tags as $tag)
+                    array_push($tagscloud[$_map[$tag]][1], $bugobj->getUniqueProjectId());
+            }
+        }
+
+        return $tagscloud;
+    }
+
+
     /**
      * Load
      *
@@ -545,6 +586,7 @@ class Bugs {
                 $this->status = $req[0]['status'];
                 $this->milestone = $req[0]['milestone'];
                 $this->assignedid = $req[0]['assignedid'];
+                $this->tags = $req[0]['tags'];
                 $this->datetime = $req[0]['datetime'];
 
                 $this->loaded = TRUE;
@@ -595,6 +637,7 @@ class Bugs {
                 $this->status = $req[0]['status'];
                 $this->milestone = $req[0]['milestone'];
                 $this->assignedid = $req[0]['assignedid'];
+                $this->tags = $req[0]['tags'];
                 $this->datetime = $req[0]['datetime'];
 
                 $this->loaded = TRUE;
@@ -870,6 +913,68 @@ class Bugs {
     {
         $this->updateField('assignedid', $assignedid);
         $this->assignedid = $assignedid;
+    }
+
+    function getTags()
+    {
+        if ($this->loaded)
+        {
+            $tagsarray = array();
+            $_tags = explode(',', $this->tags);
+
+            foreach ($_tags as $item)
+                if (is_numeric($item))
+                {
+                    $req = $this->ct_db->select('projects_bugs_tags',
+                                          array('id'        => $item, 
+                                                'projectid' => $this->projectid),
+                                                '*', 'LIMIT 1');
+                    if (count($req) == 1)
+                        array_push($tagsarray, $req[0]['name']);
+                }
+
+            return $tagsarray;
+        }
+    }
+
+    function setTags($tags)
+    {
+        $ticket_tags = $this->getTags();
+
+        // Check for duplicates and add the tags
+        foreach ($tags as $tag)
+        {
+            if (!in_array($tag, $ticket_tags))
+            {
+                $req = $this->ct_db->select('projects_bugs_tags',
+                                      array('projectid' => $this->projectid,
+                                            'name'      => $tag),
+                                            '*', 'LIMIT 1');
+                if (count($req) != 1)
+                    $this->ct_db->insert('projects_bugs_tags', array(
+                                         'projectid' => $this->projectid,
+                                         'name'      => $tag));
+            }
+        }
+
+        // Attach the tags
+        $_tags_string = '';
+        foreach ($tags as $item)
+            if ($item != '')
+                {
+                    $req = $this->ct_db->select('projects_bugs_tags',
+                                          array('projectid' => $this->projectid,
+                                                'name'      => $item),
+                                                '*', 'LIMIT 1');
+
+                    foreach ($req as $ritem)
+                        $_tags_string .= $ritem['id'].',';
+                }
+
+        $_tags_string = mb_substr($_tags_string, 0, mb_strlen($_tags_string) - 1);
+
+        $this->updateField('tags', $_tags_string);
+        $this->tags = $_tags_string;
     }
 
     function getDatetime()

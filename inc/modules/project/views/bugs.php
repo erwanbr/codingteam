@@ -75,7 +75,7 @@ class View {
                 else
                 {
                     if ($this->id != $this->project_bugs->getProjectid())
-                                    exit('Error.');
+                        exit('Error.');
 
                     // It could be a bug with the old identifier (prior to 10th january 2018)
                     if (convertDate('2018-01-10 18:42:42', 'datetime', 'timestamp') > convertDate($this->project_bugs->getDatetime(), 'datetime', 'timestamp'))
@@ -107,6 +107,8 @@ class View {
         }
         else
             exit('Error.');
+
+        $this->global_bug_identifier = $this->project_bugs->getId();
 
         // Popularity contest
         $previous_popularity = $this->project->getPopularity();
@@ -320,10 +322,10 @@ class View {
                         exit('Error.');
 
                     $this->type = 'file';
-                    $paste = '';
+                    $paste = 0;
                 }
 
-                $file = $this->project_bugs->addAttachements(array('bugid' => $this->bugid,
+                $file = $this->project_bugs->addAttachements(array('bugid' => $this->global_bug_identifier,
                                                                    'type' => $this->type,
                                                                    'file' => $filename,
                                                                    'paste' => $paste,
@@ -333,7 +335,7 @@ class View {
 
                 // Add the attachement to the log
                 $edited_values = array();
-                array_push($edited_values, array('bugid' => $this->bugid));
+                array_push($edited_values, array('bugid' => $this->global_bug_identifier));
                 array_push($edited_values, array('projectid' => $this->id));
                 array_push($edited_values, array('unregistered_nick' => ''));
                 array_push($edited_values, array('registered_id' => $_SESSION['id']));
@@ -387,6 +389,7 @@ class View {
                             $this->project_bugs->deleteAnswerById($answerid);
 
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                         }
                         elseif (isset($_POST['delete']))
                         {
@@ -419,6 +422,23 @@ class View {
                         }
 
                         $this->project_bugs->deleteAttachements($id);
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
+                    }
+                    else
+                        $this->error->displayError(i18n('Insufficient granted powers.'), 0);
+            }
+            elseif (isset($_POST['tickets_tags_list'])) 
+            {
+                if ($this->ct_session->isLogged())
+                    if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-full'))
+                    {
+                        $tags = array();
+                        $_tags = explode(',', htmlspecialchars($_POST['tickets_tags_list']));
+                        foreach ($_tags as $tag)
+                            array_push($tags, trim($tag));
+
+                        $this->project_bugs->setTags($tags);
+                        Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs/show/'.$this->bugid);
                     }
                     else
                         $this->error->displayError(i18n('Insufficient granted powers.'), 0);
@@ -429,7 +449,7 @@ class View {
                     if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-basic') ||  is_affiliation($_SESSION['id'], $this->id, $this->ct_db, 'bug-full'))
                     {
                         $edited_values = array();
-                        array_push($edited_values, array('bugid' => $this->bugid));
+                        array_push($edited_values, array('bugid' => $this->global_bug_identifier));
                         array_push($edited_values, array('projectid' => $this->id));
                         array_push($edited_values, array('unregistered_nick' => ''));
                         array_push($edited_values, array('registered_id' => $_SESSION['id']));
@@ -549,6 +569,7 @@ class View {
                             $this->project_bugs->addLog($logentry);
 
                             deleteCacheVersion('/project/'.$this->dbname.'/bugs', TRUE);
+                            deleteCacheVersion('/project/'.$this->dbname.'/board', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/roadmap', TRUE);
                             deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
@@ -631,7 +652,7 @@ class View {
                 !$this->form_error)
             {
                 $lastid = $this->project_bugs->addAnswer(
-                            array('bugid'             => $this->bugid,
+                            array('bugid'             => $this->global_bug_identifier,
                                   'name'              => $this->form_title,
                                   'text'              => $this->form_text,
                                   'allow_nl2br'       => $allow_nl2br,
@@ -642,7 +663,7 @@ class View {
 
                 // Add the answer to the log
                 $edited_values = array();
-                array_push($edited_values, array('bugid' => $this->bugid));
+                array_push($edited_values, array('bugid' => $this->global_bug_identifier));
                 array_push($edited_values, array('projectid' => $this->id));
                 array_push($edited_values, array('unregistered_nick' => $unregistered_nick));
                 array_push($edited_values, array('registered_id' => $registered_id));
@@ -819,23 +840,25 @@ class View {
             $nick = $this->project_bugs->getUnregistered_nick();
             if (empty($nick))
                 $construct['author_nick'] = show_user_infos($this->project_bugs->getRegistered_id(),
-                                                            $this->ct_db, $this->lang, 'simple');
+                                                            $this->ct_db, $this->lang);
             else
                 $construct['author_nick'] = show_user_infos(htmlspecialchars($nick),
-                                                            $this->ct_db, $this->lang, 'simple');
+                                                            $this->ct_db, $this->lang);
 
             if ($this->project_bugs->getAssignedid() != 0)
             {
-                $user = getUser($this->project_bugs->getAssignedid(), $this->ct_db);
-                $construct['assigned_nick'] = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
+                $construct['assigned_nick'] = show_user_infos($this->project_bugs->getAssignedid(),
+                                                              $this->ct_db, $this->lang);
             }
             else
-                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet!').'</em>';
+                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet.').'</em>';
 
             $construct['_bugid'] = $this->bugid;
             $construct['_type'] = $this->type;
             $construct['_priority'] = $this->priority;
             $construct['_status'] = $this->status;
+            $construct['_tags'] = $this->project_bugs->getTags();
+            $construct['_tags_txt'] = implode(',', $this->project_bugs->getTags());
             $construct['colors'] = $colors;
 
             $construct['h_create'] = i18n('%(date)s - create by %(nick)s',
@@ -843,19 +866,20 @@ class View {
                                             'nick' => $construct['author_nick']));
             $construct['h_log'] = array();
 
+            // Gather every texts of the thread (for the references)
+            $bugs_answers = '';
+
             $log_list = $this->project_bugs->getLog();
             foreach ($log_list as $log_item)
             {
                 $date = $log_item['datetime'];
 
                 if (!empty($log_item['unregistered_nick']))
-                    $nick_ = htmlspecialchars($log_item['unregistered_nick']);
+                    $nick_ = show_user_infos($log_item['unregistered_nick'],
+                                             $this->ct_db, $this->lang);
                 else
-                {
-                    $user = getUser($log_item['registered_id'], $this->ct_db);
-                    $nck = htmlspecialchars($user->getNickname());
-                    $nick_ = '<a href="users/show/'.$nck.'">'.$nck.'</a>';
-                }
+                    $nick_ = show_user_infos($log_item['registered_id'],
+                                             $this->ct_db, $this->lang);
 
                 $editlist = '';
                 if ($log_item['type'] != '!nochange!')
@@ -897,20 +921,34 @@ class View {
                     $attach = $this->project_bugs->getAttachementById($log_item['attachement']);
 
                     if (!empty($attach[0]['file']))
-                        $type = i18n('file');
-                    else
-                        $type = i18n('paste');
+                    {
+                        $fname = CT_BASEDIR.'/public/upload/projects/'.
+                                 $this->dbname.'/bugs/'.$attach[0]['file'];
 
-                    $editlist .= '<li>'.i18n('Attached a %(type)s', array('type' => $type)).'</li>';
+                        if (mb_substr(mime_content_type($fname), 0, '6') == 'image/')
+                            $ctimg = '<a href="project/'.$this->dbname.'/upload/bugs/'.$attach[0]['file'].
+                                     '"><img class="inlinepicture" src="project/'.$this->dbname.
+                                     '/upload/bugs/'.$attach[0]['file'].'" /></a>';
+                        else
+                            $ctimg = '';
+
+                        $editlist .= '<li>'.i18n('Attached a %(type)s',
+                                     array('type' => '<a href="project/'.$this->dbname.'/upload/bugs/'.$attach[0]['file'].'">'.
+                                     i18n('file').'</a>')).$ctimg.'</li>';
+                    }
+                    else
+                        $editlist .= '<li>'.i18n('Attached a %(type)s',
+                                     array('type' => '<a href="paste/show/'.$attach[0]['paste'].'">'.
+                                     i18n('snippet').'</a>'));
+
                 }
 
                 if ($log_item['answer'] != 0)
                 {
                     $answer = $this->project_bugs->getAnswerById($log_item['answer']);
-                    $answer = $answer[0];
-
-                    if (!empty($answer))
+                    if (count($answer) > 0 && !empty($answer[0]))
                     {
+                        $answer = $answer[0];
                         if (!empty($answer['unregistered_nick']))
                             $user_infos = show_user_infos($answer['unregistered_nick'],
                                                           $this->ct_db, $this->lang);
@@ -928,6 +966,8 @@ class View {
                                          'date'       => $date,
                                          'text'       => $text_);
 
+                        $bugs_answers .= $text_;
+
                         array_push($construct['h_log'], array('answer' => $answer_));
                     }
                 }
@@ -940,6 +980,67 @@ class View {
                     array_push($construct['h_log'], $entry);
                 }
             }
+
+            // Tickets references
+            $is_already_referenced = array(array(), array());
+            $refarray = array();
+            $strings = $this->project_bugs->getText() . $bugs_answers;
+
+            if (preg_match_all('/#([0-9]+)/', $strings, $ret))
+            {
+                foreach ($ret[1] as $bugid)
+                {
+                    $prjbg = getClass('project.bugs', $this->ct_db);
+                    $_bg = $prjbg->load_by_project($bugid, $this->id);
+
+                    if (!empty($prjbg->getUnregistered_nick()))
+                        $user_infos = show_user_infos($prjbg->getUnregistered_nick(),
+                                                      $this->ct_db, $this->lang);
+                    else
+                        $user_infos = show_user_infos($prjbg->getRegistered_id(),
+                                                      $this->ct_db, $this->lang);
+
+                    if ($_bg && !in_array($prjbg->getUniqueProjectid(), $is_already_referenced[0]))
+                    {
+                        array_push($is_already_referenced[0], $prjbg->getUniqueProjectid());
+                        array_push($refarray, array(
+                                   'date'   => i18nDate($prjbg->getDatetime(), $this->lang),
+                                   'author' => $user_infos,
+                                   'id'     => $prjbg->getUniqueProjectid(),
+                                   'type'   => $prjbg->getType(),
+                                   'text'   => map_str(htmlspecialchars($prjbg->getName()), 42)));
+                    }
+                }
+            }
+            if (preg_match_all('/r([0-9]+)/', $strings, $ret))
+            {
+                foreach ($ret[1] as $cmtid)
+                {
+                    $prjcmt = getClass('projects.commits', $this->ct_db);
+                    $_cmt = $prjcmt->retrieveCommit($this->id, $cmtid);
+
+                    $usr = getDVCSUser($_cmt[2], $this->ct_db);
+                    if (!$usr)
+                        $user_infos = show_user_infos($_cmt[2],
+                                                      $this->ct_db, $this->lang);
+                    else
+                        $user_infos = show_user_infos($usr->getId(),
+                                                      $this->ct_db, $this->lang);
+
+                    if ($_cmt && !in_array($_cmt[2][1], $is_already_referenced[1]))
+                    {
+                        array_push($is_already_referenced[1], $_cmt[2][1]);
+                        array_push($refarray, array(
+                                   'type'     => 'commit',
+                                   'date'     => i18nDate($_cmt[1], $this->lang),
+                                   'author'   => $user_infos,
+                                   'text'     => map_str(htmlspecialchars($_cmt[0]), 42),
+                                   'new_rev'  => $_cmt[3][1],
+                                   'prev_rev' => $_cmt[3][0]));
+                    }
+                }
+            }
+            $construct['_references'] = $refarray;
 
             // Feed
             $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
@@ -964,8 +1065,8 @@ class View {
             foreach ($attachements_list as $attachement)
             {
                 $date = i18nDate($attachement['datetime'], $this->lang);
-                $user = getUser($attachement['authorid'], $this->ct_db);
-                $nick = '<a href="users/show/'.htmlspecialchars($user->getNickname()).'">'.htmlspecialchars($user->getNickname()).'</a>';
+                $nick = show_user_infos($attachement['authorid'],
+                                        $this->ct_db, $this->lang, 'simple');
 
                 if ($attachement['type'] == 'paste')
                 {
@@ -981,22 +1082,10 @@ class View {
                     $attach = '<a href="project/'.$this->dbname.'/upload/bugs/'.$file.'" title="'.$file.'">'.map_str($file, 20).'</a>';
                 }
 
-                if ($i & 1)
-                    $class = 'background_table_second';
-                else
-                    $class = 'background_table_first';
-
-                if ($attachement['type'] == 'paste')
-                    $icon = 'public/images/icons/paste.png';
-                else
-                    $icon = 'public/images/icons/document.png';
-
                 array_push($construct['attachements'],
                             array('attach' => $attach,
                                   'nick'   => $nick,
                                   'date'   => $date,
-                                  'icon'   => $icon,
-                                  'cl'     => $class,
                                   'type'   => $attachement['type'],
                                   'id'     => $attachement['id']));
 
@@ -1298,6 +1387,15 @@ class View {
                 if (isset($conf['withtext']) && !is_null($conf['withtext']))
                     if (isset($conf['text']) && !is_null($conf['text']))
                         $filterparam['text'] = array($conf['text'], 'LIKE');
+
+                // Tag
+                if (isset($conf['tag']))
+                {
+                    $cloud = $this->project_bugs->getTagsCloud($this->id);
+                    foreach ($cloud as $key => $value)
+                        if ($value[0] == $conf['tag'])
+                            $filterparam['tags'] = array($key, 'LIKE');
+                } 
             }
 
             foreach ($filterparam as $key => $value)
@@ -1336,7 +1434,7 @@ class View {
                          'active', 'closed', 'unconfirmed', 'waiting',
                          'nbbugs', 'page', 'order', 'blocker', 'critical',
                          'major', 'normal', 'minor', 'trivial', 'title', 'text',
-                         'withtitle', 'withtext', 'title', 'text');
+                         'withtitle', 'withtext', 'title', 'text', 'tag');
             foreach ($conf as $key => $value)
             {
                 if (!in_array($key, $ars))
@@ -1347,7 +1445,7 @@ class View {
                         if (!empty($value))
                             exit('Error.');
                 }
-                elseif (!in_array($key, array('version', 'milestone', 'title', 'text')) && $key != 'order')
+                elseif (!in_array($key, array('tag', 'version', 'milestone', 'title', 'text')) && $key != 'order')
                 {
                     if (!mb_ereg("^[0-9]+$", $value))
                         exit ('Error.');

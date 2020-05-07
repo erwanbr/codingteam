@@ -173,7 +173,7 @@ class ProjectMenu {
                   <ul>
                     <li><a href="project/'.$this->dbname.'/roadmap" '.(($this->page[3] == 'roadmap') ? 'class="current"' : '').'>'.i18n('Roadmap').'</a></li>
                     <li><a href="project/'.$this->dbname.'/board" '.(($this->page[3] == 'board') ? 'class="current"' : '').'>'.i18n('Board').'</a></li>
-                    <li><a href="project/'.$this->dbname.'/bugs/?nbbugs=30" '.(($this->page[3] == 'bugs' && !isset($this->page[4])) ? 'class="current"' : '').'>'.i18n('Tasks').'</a></li>
+                    <li><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1" '.(($this->page[3] == 'bugs' && !isset($this->page[4])) ? 'class="current"' : '').'>'.i18n('Tasks').'</a></li>
                     <li><a href="project/'.$this->dbname.'/bugs/add" '.((isset($this->page[4]) && $this->page[4] == 'add') ? 'class="current"' : '').'>'.i18n('Create a ticket').'</a></li>
                   </ul>
                 </div>';

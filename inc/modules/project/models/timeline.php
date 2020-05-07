@@ -213,11 +213,11 @@ class Timeline {
                         $attach = $bugs->getAttachementById($item['attachement']);
 
                         if (!empty($attach[0]['file']))
-                            $type = i18n('file');
+                            $_type = i18n('file');
                         else
-                            $type = i18n('paste');
+                            $_type = i18n('paste');
 
-                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('attached a %(type)s', array('type' => $type));
+                        $editlist .= ((!empty($editlist)) ? ', ' : '').i18n('attached a %(type)s', array('type' => $_type));
                     }
 
                     if ($item['answer'] != 0)

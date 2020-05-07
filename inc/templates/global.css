@@ -366,60 +366,147 @@ div.table_view img {
 }
 
 
-/* TAGS */
-#page div.tags {
-  padding-left: 10px;
-  padding-top: 7px;
-}
-
-#page div.tags p {
-  background-color: {color_100};
-  padding: 3px 5px 3px 0px;
-  margin: 0px 10px 5px 0px;
-  font-weight: bold;
-  position: relative;
+/* MULTISELECT CSS DROPDOWN */
+.multiselect-wrapper {
+  width: 12%;
   display: inline-block;
-  transition-duration: 0.2s;
-  transition-property: background-color;
+  white-space: nowrap;
+  margin-right: 1.5em;
 }
 
-#page div.tags a {
-  color: {color_600};
+.multiselect-wrapper .multiselect-input {
+  width: 100%;
+}
+
+.multiselect-wrapper label {
   display: block;
 }
 
-#page div.tags i {
-  color: {color_600};
+.multiselect-wrapper .multiselect-list {
+  z-index: 1;
+  position: absolute;
+  display: none;
+  background-color: {color_50};
+  border: 1px solid {color_200};
+  box-shadow: 1px 1px 5px {color_100};
+  margin-top: -2px;
 }
 
-#page div.tags a:hover {
-  text-decoration: none;
+.multiselect-wrapper .multiselect-list.active {
+  display: block;
 }
 
-#page div.tags p:hover {
+div.multiselect-list span:first-child label {
+  display: none;
+}
+
+.multiselect-wrapper .multiselect-list > span {
+}
+
+.multiselect-wrapper .multiselect-list .multiselect-checkbox {
+  margin-right: 0.7em;
+  vertical-align: middle;
+}
+
+.multiselect-wrapper .multiselect-list > span,
+.multiselect-wrapper .multiselect-list li {
+  cursor: default;
+}
+
+.multiselect-wrapper .multiselect-list {
+  padding: 0;
+}
+
+.multiselect-wrapper ul {
+  list-style: none;
+  display: block;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 20.0em;
+}
+
+.multiselect-wrapper ul li {
+  display: block;
+  padding: 1.0em;
+}
+
+.multiselect-wrapper ul li.active {
   background-color: {color_200};
 }
 
-#page div.tags p:hover:before {
-  border-right: 10px solid {color_200};
+.multiselect-wrapper ul li:hover {
+  background-color: {color_100};
 }
 
-#page div.tags p:before {
-  border-top: 13px solid transparent;
-  border-right: 10px solid {color_100};
-  border-bottom: 13px solid transparent;
-  content: "";
-  height: 0;
+.multiselect-input-div {
+  height: 34px;
+}
+
+.multiselect-input-div input{
+  border: 1px solid {color_200};
+  background-color: {color_50};
+  opacity: 0.5;
+}
+
+.multiselect-count {
+  position: relative;
+  text-align: center;
+  border-radius: 5px;
+  background-color: {color_500};
+  color: {color_50};
+  display: inline-block !important;
+  padding: 0.2em 0.5em 0.2em 0.5em;
+}
+
+.multiselect-wrapper.disabled .multiselect-dropdown-arrow {
+  border-top: 5px solid {color_400};
+}
+
+.multiselect-wrapper.disabled .multiselect-count {
+  background-color: {color_50};
+  color: {color_400};
+}
+
+.multiselect-dropdown-arrow {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid {color_900};
   position: absolute;
-  top: 0;
-  left: -10px;
-  width: 0;
-  transition-duration: 0.2s;
-  transition-property: border-right;
+  display: inline-block !important;
+  margin-top: 1.2em;
+  margin-left: -3.5em;
 }
 
-#page div.tags span {
-  padding-left: 5px;
+
+/* TAGS */
+ul.tags_list_wdg {
+  list-style-type: none;
+} 
+
+ul.tags_list_wdg li {
+  float: left;
+}
+
+ul.tags_list_wdg li a {
+  display: inline-block;
+  background-color: {color_100};
+  padding: 0.5em;
+  margin: 0.5em;
+  border-radius: 10px;
+  box-shadow: 1px 1px 2px {color_300};
+}
+
+ul.tags_list_wdg li a::before {
+  content: "\f02b";
+  font-weight: 900;
+  font-family: 'Font Awesome 5 Free';
+  padding-right: 0.5em;
+}
+
+ul.tags_list_wdg li a:hover {
+  text-decoration: none;
+  background-color: {color_200};
 }
 
 
@@ -1106,71 +1193,6 @@ span.buglist_info {
   padding-right: 2.0em;
 }
 
-/*div.bugsfilter {
-  margin-top: 1.0em;
-  transition: all 0.2s linear;
-}
-
-div.bugsfilter div.content_left_main {
-  width: 68%;
-}
-
-div.bugsfilter div.content_sidebar {
-  width: 30%;
-}
-
-div.bugsfilter input {
-  vertical-align: middle;
-}
-
-
-div.bugsfilter label.bugstatus {
-  background-color: {color_100};
-  padding: 0.7em;
-  margin-left: 1.0em;
-  display: block;
-  float: left;
-  border-radius: 10px;
-}
-
-div.bugsfilter label.bugstatus input {
-  margin-right: 0.5em;
-}
-
-div.bugsfilter ul.bugsadd li a {
-  background-color: {color_300};
-  width: 10.0em;
-  float: right;
-  color: {color_700};
-  border-radius: 10px;
-}
-
-div.bugsfilter ul.bugsadd li a:hover {
-  background-color: {color_200};
-}
-
-div.bugsfilter label.bugskeyword {
-  display: block;
-  float: left;
-  width: 40%;
-  background-color: {color_100};
-  padding: 0.7em;
-  border-radius: 10px;
-  margin-left: 1.0em;
-}
-
-div.bugsfilter label.bugskeyword input[type="checkbox"] {
-  margin-right: 0.5em;
-}
-
-div.bugsfilter label.bugskeyword input[type="text"] {
-  background-color: {color_50};
-  border: 1px {color_300} solid;
-  margin-left: 0.5em;
-  padding: 0.1em;
-  
-}*/
-
 div.bugsfilterbar {
   margin: 1.0em;
   display: block;
@@ -1186,7 +1208,6 @@ div.bugsfilterbar .bar {
 div.bugsfilterbar input {
   padding: 0.7em;
   background-color: {color_50};
-
 }
 
 div.bugsfilterbar input[type="text"].keywords {
@@ -1202,127 +1223,6 @@ div.bugsfilterbar input[type="text"].assignations {
   border-bottom-right-radius: 10px;
   width: 15%;
 }
-
-.multiselect-wrapper {
-  width: 12%;
-  display: inline-block;
-  white-space: nowrap;
-  margin-right: 1.5em;
-}
-
-.multiselect-wrapper .multiselect-input {
-  width: 100%;
-}
-
-.multiselect-wrapper label {
-  display: block;
-}
-
-.multiselect-wrapper .multiselect-list {
-  z-index: 1;
-  position: absolute;
-  display: none;
-  background-color: {color_50};
-  border: 1px solid {color_200};
-  box-shadow: 1px 1px 5px {color_100};
-  margin-top: -2px;
-}
-
-.multiselect-wrapper .multiselect-list.active {
-  display: block;
-}
-
-div.multiselect-list span:first-child label {
-  display: none;
-}
-
-.multiselect-wrapper .multiselect-list > span {
-}
-
-.multiselect-wrapper .multiselect-list .multiselect-checkbox {
-  margin-right: 0.7em;
-  vertical-align: middle;
-}
-
-.multiselect-wrapper .multiselect-list > span,
-.multiselect-wrapper .multiselect-list li {
-  cursor: default;
-}
-
-.multiselect-wrapper .multiselect-list {
-  padding: 0;
-}
-
-.multiselect-wrapper ul {
-  list-style: none;
-  display: block;
-  position: relative;
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: 20.0em;
-}
-
-.multiselect-wrapper ul li {
-  display: block;
-  padding: 1.0em;
-}
-
-.multiselect-wrapper ul li.active {
-  background-color: {color_200};
-}
-
-.multiselect-wrapper ul li:hover {
-  background-color: {color_100};
-}
-
-.multiselect-input-div {
-  height: 34px;
-}
-
-.multiselect-input-div input{
-  border: 1px solid {color_200};
-  background-color: {color_50};
-  opacity: 0.5;
-}
-
-.multiselect-count {
-  position: relative;
-  text-align: center;
-  border-radius: 5px;
-  background-color: {color_500};
-  color: {color_50};
-  display: inline-block !important;
-  padding: 0.2em 0.5em 0.2em 0.5em;
-}
-
-.multiselect-wrapper.disabled .multiselect-dropdown-arrow {
-  border-top: 5px solid {color_400};
-}
-
-.multiselect-wrapper.disabled .multiselect-count {
-  background-color: {color_50};
-  color: {color_400};
-}
-
-.multiselect-dropdown-arrow {
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 5px solid {color_900};
-  position: absolute;
-  display: inline-block !important;
-  margin-top: 1.2em;
-  margin-left: -3.5em;
-}
-
-
-
-
-
-
-
-
-
-
 
 div.bugsfilter button[type="submit"] {
   color: {color_50};
@@ -1357,15 +1257,6 @@ div.bugsfilter div.bugspreselect select {
   appearance: none;-moz-appearance: none;
 }
 
-
-/*
-div.bugsfilter span#bugsor:before {
-
-  padding-left: 0.0em;
-  
-  vertical-align: middle;
-}*/
-
 div.bugsfilter div.bugspreselect select {
   padding: 0.7em;
 }
@@ -1382,6 +1273,261 @@ div.bugsfilter a.bugexpand {
 div.bugsfilter a.bugexpand:hover {
   text-decoration: none;
 }
+
+div.content_bug_main {
+  width: 80%;
+  float: left;
+}
+
+div.content_bug_sidebar {
+  width: 20%; 
+  margin-left: 70%;
+  overflow: hidden;
+  margin-top: 1.0em;
+  font-size: 0.9em;
+}
+
+div.content_bug_sidebar div {
+  padding: 1.0em;
+}
+
+div.content_bug_sidebar div strong.title {
+  display: block;
+  border-bottom: 1px {color_200} solid;
+  padding-bottom: 0.7em;
+  margin-top: 1.0em;
+  margin-bottom: 1.0em;
+}
+
+div.content_bug_sidebar div._version {
+  text-align: center;
+}
+
+div.content_bug_sidebar div._version a {
+  background-color: {color_100};
+  border-radius: 20px;
+  padding: 0.5em;
+  margin: 1.0em;
+}
+
+div.content_bug_sidebar div._version a:hover {
+  text-decoration: none;
+  background-color: {color_200};
+}
+
+div.content_bug_sidebar div._version a:nth-child(2)::before {
+  content: "\f35a";
+  color: {color_700};
+  font-size: 1.2em;
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
+  margin-left: -0.8em;
+  margin-right: 0.3em;
+}
+
+div.content_bug_sidebar div._version em {
+  text-align: left;
+  margin: -1.0em;
+  display: block;
+}
+
+div.bug_content_block {
+  clear: both;
+  padding-top: 2.0em;
+  margin: 1.0em;
+}
+
+div.bug_content_block div.bug_content_block_title {
+  padding: 1.0em;
+  border-bottom: 1px {color_200} solid;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background-color: {color_100};
+}
+
+div.bug_content_block div.bug_content_block_title a {
+  display: block;
+}
+
+div.bug_content_block div.bug_content_block_user {
+  background-color: {color_100};
+  padding: 1.0em;
+  font-size: 0.95em;
+}
+
+div.bug_content_block div.bug_content_block_user span.date {
+  color: {color_800};
+  margin-top: 1.0em;
+  display: block;
+  float: right;
+}
+
+div.bug_content_block div.bug_content_block_txt {
+  margin-top: 2.0em;
+}
+
+ul.bugshow {
+  border-top: 0px;
+}
+
+ul.bugshow li.prettylist_browsing {
+  background-color: {color_100};
+  padding-top: 1.5em;
+}
+
+ul.bugshow li.prettylist_browsing a.bug_name {
+  display: block;
+  font-size: 1.5em;
+}
+
+div.content_bug_sidebar label {
+  padding-top: 1.0em;
+  padding-bottom: 1.0em;
+  display: block;
+}
+
+div.content_bug_sidebar select {
+  margin-top: 1.0em;
+  padding: 1.0em;
+}
+
+div.content_bug_sidebar input[type="submit"].delete, div.content_bug_sidebar input[type="submit"].submit {
+  margin-top: 1.0em;
+  margin-right: 1.0em;
+  padding: 1.0em;
+  float: left;
+}
+
+div.content_bug_sidebar input[type="submit"].submit {
+  background-color: {color_500};
+  color: {color_50};
+  width: 50%;
+}
+
+div.content_bug_sidebar input[type="text"] {
+  border: 1px {color_200} solid;
+  padding: 0.5em;
+}
+
+input.delete {
+  float: right;
+  padding: 0.2em;
+  font-size: 0.9em;
+}
+
+form.bugattach1 {
+  width: 49%;
+  float: left;
+}
+
+form.bugattach2 {
+  margin-left: 51%;
+  position: relative;
+}
+
+form.bugattach1 div, form.bugattach2 div {
+  padding: 1.0em;
+  background-color: {color_100};
+  height: 2.5em;
+  line-height: 2.5em;
+  border-radius: 10px;
+}
+
+form.bugattach1 div input[type="file"], form.bugattach2 div input[type="text"]{
+  margin-left: 2.0em;
+  width: 10.0em;
+  padding: 0.3em;
+  border: 1px {color_200} solid;
+}
+
+form.bugattach1 div input[type="submit"], form.bugattach2 div input[type="submit"]{
+  background-color: {color_200};
+  padding: 0.3em;
+  margin-left: 2.0em;
+}
+
+div.buganswer {
+  width: 99%;
+}
+
+img.inlinepicture {
+  width: 30%;
+  display: block;
+  margin: 2.0em auto 2.0em  auto;
+}
+
+input[type="submit"].deleteminus {
+  padding: 0.3em;
+  margin: 0.3em;
+  background-color: {color_50};
+  border: 1px {color_200} solid;
+}
+
+div.buganswer input[type="text"], div.buganswer textarea {
+  display: block;
+  margin: 1.0em;
+  padding: 1.0em;
+  border: 1px {color_200} solid;
+  width: 90%;
+}
+
+div.buganswer input[type="submit"] {
+  background-color: {color_500};
+  color: {color_50};
+  font-weight: bold;
+  min-width: 10.0em;
+  display: block;
+  margin: 2.0em;
+  padding: 1.0em;
+}
+
+ul.iconlist {
+  list-style-type: none;
+}
+
+ul.iconlist li {
+  margin-bottom: 2.0em;
+  background-color: {color_100};
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+ul.iconlist li em {
+  padding-left: 1.0em;
+  padding-bottom: 0.5em;
+  display: block;
+}
+
+ul.iconlist li a:first-child {
+  display: block;
+  background-color: {color_100};
+  border-bottom: 1px {color_200} solid;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-weight: bold;
+  padding: 1.0em;
+}
+
+ul.iconlist li a:first-child:hover {
+  background-color: {color_200};
+}
+
+ul.iconlist li a:first-child::before {
+  font-weight: 900;
+  font-family: 'Font Awesome 5 Free';
+  margin-right: 0.5em;
+}
+
+ul.iconlist li.paste a:first-child::before {  content: "\f328"; }
+
+ul.iconlist li.file a:first-child::before {  content: "\f56d"; }
+
+ul.iconlist li.commit a:first-child::before {  content: "\f1c0"; }
+
+ul.iconlist li.bugreport a:first-child::before {  content: "\f188"; }
+
+ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
+
 
 
 
