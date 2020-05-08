@@ -514,35 +514,35 @@ class Bugs {
      * Get all tags used in a project (with all related tickets).
      * @param $projectid
      *   The project's identifier.
+     * @param $milestone
+     *   A milestone to filter tickets that are returned: if not present, the
+     *   function will return a cloud of tags for every tickets of the
+     *   $projectid's project, instead of just those that match $milestone.
      * @return
      *   An arry.
     */
-    function getTagsCloud($projectid)
+    function getTagsCloud($projectid, $milestone=NULL)
     {
-        $_map = array();
         $tagscloud = array();
-        $req = $this->ct_db->select('projects_bugs_tags',
-                              array('projectid' => $projectid), '*');
 
-        if (count($req) > 0)
-            foreach ($req as $item)
-            {
-                $tagscloud[$item['id']] = array($item['name'], array());
-                $_map[$item['name']] = $item['id'];
-            }
+        if (!is_null($milestone))
+            $where_clause = array('projectid' => $projectid,
+                                  'milestone' => $milestone);
+        else
+            $where_clause = array('projectid' => $projectid);
 
-        foreach ($this->getBugs($projectid) as $bug)
-        {
-            $bugobj = new Bugs($this->ct_db);
+        $req = $this->ct_db->select('projects_bugs', $where_clause, '*');
 
-            if ($bugobj->load($bug['id']))
-            {
-                $tags = $bugobj->getTags();
-
-                foreach ($tags as $tag)
-                    array_push($tagscloud[$_map[$tag]][1], $bugobj->getUniqueProjectId());
-            }
-        }
+        // Retrieve data
+        foreach ($req as $item)
+            foreach (explode(',', $item['tags']) as $tickettag)
+                if (!in_array($tickettag, $tagscloud) && $tickettag != '')
+                {
+                    if (!array_key_exists($tickettag, $tagscloud))
+                        $tagscloud[$tickettag] = array($item['id_projectunique']);
+                    else
+                        array_push($tagscloud[$tickettag], $item['id_projectunique']);
+                }
 
         return $tagscloud;
     }
@@ -919,21 +919,11 @@ class Bugs {
     {
         if ($this->loaded)
         {
-            $tagsarray = array();
             $_tags = explode(',', $this->tags);
+            if (count($_tags) == 1 && $_tags[0] == '')
+                $_tags = array();
 
-            foreach ($_tags as $item)
-                if (is_numeric($item))
-                {
-                    $req = $this->ct_db->select('projects_bugs_tags',
-                                          array('id'        => $item, 
-                                                'projectid' => $this->projectid),
-                                                '*', 'LIMIT 1');
-                    if (count($req) == 1)
-                        array_push($tagsarray, $req[0]['name']);
-                }
-
-            return $tagsarray;
+            return $_tags;
         }
     }
 
@@ -941,37 +931,14 @@ class Bugs {
     {
         $ticket_tags = $this->getTags();
 
-        // Check for duplicates and add the tags
-        foreach ($tags as $tag)
-        {
-            if (!in_array($tag, $ticket_tags))
-            {
-                $req = $this->ct_db->select('projects_bugs_tags',
-                                      array('projectid' => $this->projectid,
-                                            'name'      => $tag),
-                                            '*', 'LIMIT 1');
-                if (count($req) != 1)
-                    $this->ct_db->insert('projects_bugs_tags', array(
-                                         'projectid' => $this->projectid,
-                                         'name'      => $tag));
-            }
-        }
-
         // Attach the tags
-        $_tags_string = '';
+        $_tags_array = array();
+
         foreach ($tags as $item)
-            if ($item != '')
-                {
-                    $req = $this->ct_db->select('projects_bugs_tags',
-                                          array('projectid' => $this->projectid,
-                                                'name'      => $item),
-                                                '*', 'LIMIT 1');
+            if ($item != '' && !in_array($item, $_tags_array))
+                array_push($_tags_array, $item);
 
-                    foreach ($req as $ritem)
-                        $_tags_string .= $ritem['id'].',';
-                }
-
-        $_tags_string = mb_substr($_tags_string, 0, mb_strlen($_tags_string) - 1);
+        $_tags_string = implode(',', $_tags_array);
 
         $this->updateField('tags', $_tags_string);
         $this->tags = $_tags_string;

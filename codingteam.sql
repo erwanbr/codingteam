@@ -194,16 +194,6 @@ CREATE TABLE IF NOT EXISTS `projects_bugs_attachements` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
--- Table structure for table `projects_bugs_tags`
---
-
-CREATE TABLE IF NOT EXISTS `projects_bugs_tags` (
-  `id` int(11) NOT NULL,
-  `projectid` int(11) NOT NULL,
-  `name` text COLLATE utf8_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
 -- Table structure for table `projects_bugs_log`
 --
 
@@ -484,9 +474,6 @@ ALTER TABLE `projects_bugs_attachements`
 ALTER TABLE `projects_bugs_log`
  ADD KEY `constr_projects_bugs_bugid` (`bugid`);
 
-ALTER TABLE `projects_bugs_tags`
- ADD PRIMARY KEY (`id`), ADD KEY `constr_projects_bugstags_projectid` (`projectid`);
-
 ALTER TABLE `projects_commits`
  ADD PRIMARY KEY (`id`), ADD KEY `constr_projects_projectid10` (`projectid`);
 
@@ -550,8 +537,6 @@ ALTER TABLE `projects_bugs_answers`
 MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 ALTER TABLE `projects_bugs_attachements`
 MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-ALTER TABLE `projects_bugs_tags`
-MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 ALTER TABLE `projects_commits`
 MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 ALTER TABLE `projects_doc`
@@ -591,9 +576,6 @@ ADD CONSTRAINT `constr_projects_bugs_bugid2` FOREIGN KEY (`bugid`) REFERENCES `p
 
 ALTER TABLE `projects_bugs_log`
 ADD CONSTRAINT `constr_projects_bugs_bugid` FOREIGN KEY (`bugid`) REFERENCES `projects_bugs` (`id`) ON DELETE CASCADE;
-
-ALTER TABLE `projects_bugs_tags`
-ADD CONSTRAINT `constr_projects_bugstags_projectid` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`) ON DELETE CASCADE;
 
 ALTER TABLE `projects_doc`
 ADD CONSTRAINT `constr_projects_projectid7` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`) ON DELETE CASCADE;

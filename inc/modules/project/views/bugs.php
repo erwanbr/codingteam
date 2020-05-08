@@ -1392,9 +1392,10 @@ class View {
                 if (isset($conf['tag']))
                 {
                     $cloud = $this->project_bugs->getTagsCloud($this->id);
-                    foreach ($cloud as $key => $value)
-                        if ($value[0] == $conf['tag'])
-                            $filterparam['tags'] = array($key, 'LIKE');
+
+                    foreach ($cloud as $tag => $issue)
+                        if ($tag == $conf['tag'])
+                            $filterparam['tags'] = array($tag, 'LIKE');
                 } 
             }
 
