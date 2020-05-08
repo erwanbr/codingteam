@@ -145,7 +145,8 @@ CREATE TABLE IF NOT EXISTS `projects_admins` (
 --
 
 CREATE TABLE IF NOT EXISTS `projects_bugs` (
-`id` int(11) NOT NULL,
+  `id` int(11) NOT NULL,
+  `id_projectunique` int(11) NULL,
   `projectid` int(11) NOT NULL,
   `name` tinytext COLLATE utf8_bin NOT NULL,
   `text` text COLLATE utf8_bin NOT NULL,
@@ -158,7 +159,7 @@ CREATE TABLE IF NOT EXISTS `projects_bugs` (
   `priority` enum('blocker','critical','major','normal','minor','trivial') COLLATE utf8_bin NOT NULL,
   `type` enum('bugreport','featurerequest') COLLATE utf8_bin NOT NULL,
   `status` enum('unconfirmed','confirmed','working','needinformations','needcontributors','needtests','resolved','rejected') COLLATE utf8_bin NOT NULL,
-  `assignedid` int(11) NOT NULL,
+  `assignedid` int(11) NULL,
   `tags` tinytext COLLATE utf8_bin NOT NULL,
   `datetime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
@@ -438,6 +439,25 @@ CREATE TABLE IF NOT EXISTS `users` (
   `notifs` enum('mail','xmpp','no') COLLATE utf8_bin NOT NULL,
   `dashboard_lastelement` tinytext COLLATE utf8_bin NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+-- --------------------------------------------------------
+
+DELIMITER $$
+CREATE TRIGGER `unique_project_id` BEFORE INSERT ON `projects_bugs` FOR EACH ROW BEGIN
+
+DECLARE last_project_unique_id INT;
+
+SELECT id_projectunique INTO last_project_unique_id FROM projects_bugs WHERE projectid = NEW.projectid ORDER BY id DESC LIMIT 1;
+
+IF ISNULL(last_project_unique_id) THEN
+SET last_project_unique_id = 0;
+END IF;
+
+SET NEW.id_projectunique = last_project_unique_id + 1;
+
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
