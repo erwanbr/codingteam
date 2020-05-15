@@ -218,7 +218,8 @@ class View {
                 $_tags = array();
 
             foreach ($_tags as $item)
-                array_push($all_tags, $item);
+                if (!in_array($item, $all_tags))
+                    array_push($all_tags, $item);
 
             if (($specified_tag != NULL && in_array($specified_tag, $_tags)) ||
                  $specified_tag == NULL)
