@@ -497,6 +497,12 @@ ul.tags_list_wdg li a {
   box-shadow: 1px 1px 2px {color_300};
 }
 
+ul.tags_list_wdg li a.current {
+  background-color: {color_500};
+  font-weight: bold;
+  color: {color_50};
+}
+
 ul.tags_list_wdg li a::before {
   content: "\f02b";
   font-weight: 900;
@@ -507,6 +513,10 @@ ul.tags_list_wdg li a::before {
 ul.tags_list_wdg li a:hover {
   text-decoration: none;
   background-color: {color_200};
+}
+
+ul.tags_list_wdg li a.current:hover {
+  background-color: {color_500};
 }
 
 
@@ -902,18 +912,28 @@ div.pagination_box div.pagination_infos {
 
 /* TAGS FOR H TITLE */
 span.version_tag, span.download_tag {
-  margin-left: 30px;
-  padding: 5px 15px 5px 15px;
+  margin-left: 2.0em;
+  padding: 0.5em;
   border-radius: 5px;
   text-transform: lowercase;
   font-size: 0.80em;
-  color: {color_400};
+  background-color: {color_100};
+  color: {color_600};
+}
+
+span.version_tag i.boardstatus {
+  line-height: 2.0em;
+  padding: 0.1em 0.5em 0.1em 0.5em;
+  margin-left: -0.5em;
+  margin-right: 0.5em;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
 }
 
 span.download_tag {
-  background-color: {color_100};
   color: {color_500};
 }
+
 
 /* PROGRESS BAR */
 #page .progressbar {
@@ -1006,52 +1026,52 @@ span.download_tag {
 }
 
 /* TASK BOARD */
+#page h2.leftheader {
+  float: left;
+  margin-right: 2.0em;
+  margin-top: -0.2em;
+}
+
 #page table.taskboard {
   width: 100%;
 }
 
 #page table.taskboard th {
   width: 33%;
-  padding: 10px;
+  padding: 1.5em;
+  background-color: {color_200};
+  text-transform: uppercase;
+}
+
+#page table.taskboard th:first-child {
+  border-top-left-radius: 10px;
+}
+
+#page table.taskboard th:last-child {
+  border-top-right-radius: 10px;
+}
+
+a.bugs_board_nofilter {
+  float: left;
+  line-height: 3.5em;
+  margin-left: 1.1em;
+  margin-right: 2.0em;
+  font-weight: bold;
+  padding-right: 2.0em;
+  border-right: 1px {color_200} solid;
+  padding-left: 2.0em;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+a.bugs_board_nofilter:hover {
   background-color: {color_200};
 }
 
-#page table.taskboard div.board_ticket {
-  padding: 15px;
-  margin: 20px 5px 5px 5px;
-  background-color: {color_100};
-  border: 1px {color_200} solid;
-  border-radius: 2px;
-}
-
-#page table.taskboard div.board_ticket h5 {
-  margin-top: 15px;
-
-}
-
-#page table.taskboard div.board_ticket a {
-
-}
-
-#page table.taskboard div.board_ticket div.spacer {
-  clear: both;
-  font-size: 0.80em;
-}
-
-#page table.taskboard div.board_ticket em {
-  font-size: 0.85em;
-}
-
-#page table.taskboard div.board_ticket span {
-  float: right;
-  font-weight: bold;
-  padding-top: 15px;
-  color: {color_600};
-  font-size: 0.85em;
-}
-
-#page table.taskboard div.board_ticket span.left {
+span.bugs_board_filter {
+  line-height: 3.5em;
   float: left;
+  margin-right: 2.0em;
 }
 
 
@@ -1251,14 +1271,27 @@ div.bugsfilter div#bugsor span {
   margin-left: -0.8em;
 }
 
-div.bugsfilter div.bugspreselect select {
+div.bugsfilter div.bugspreselect {
   border-radius: 10px;
-  padding-right: 1.0em;
-  appearance: none;-moz-appearance: none;
+  background-color: {color_100};
+  display: inline-block;
+  padding-right: 1.5em;
+  padding: 0.7em;
+  margin-top: 0.1em;
 }
 
 div.bugsfilter div.bugspreselect select {
-  padding: 0.7em;
+  appearance: none;-moz-appearance: none;
+  padding-right: 1.0em;
+  background-color: transparent;
+}
+
+div.bugsfilter div.bugspreselect::after {
+  content: "\f0d7";
+  color: {color_700};
+  font-size: 1.0em;
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
 }
 
 div.bugsfilter a.bugexpand {

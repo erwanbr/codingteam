@@ -112,6 +112,14 @@ class View {
         $construct['__tpl__'] = 'board.tpl';
         $construct['_dbname'] = $this->dbname;
 
+        // Do we have a tag specified?
+        if (isset($this->page[4]) && mb_substr($this->page[4], 0, 4) == 'tag:')
+            $specified_tag = htmlspecialchars(urldecode(mb_substr($this->page[4], 4)));
+        elseif (isset($this->page[5]) && mb_substr($this->page[5], 0, 4) == 'tag:')
+            $specified_tag = htmlspecialchars(urldecode(mb_substr($this->page[5], 4)));
+        else
+            $specified_tag = NULL;
+
         // Versions arrays
         $available_status = array('planned'     => i18n('Planned'),
                                   'development' => i18n('Development'),
@@ -181,37 +189,67 @@ class View {
                                       'workinprogress' => array(),
                                       'done' => array());
 
+        $all_tags = array();
+
         foreach ($tickets as $ticket)
         {
-            $construct['milestone_tickets'] ++;
-            $report = array('title' => map_str(htmlspecialchars($ticket['name']), 90),
+            $has_attachements = $this->project_bugs->bugHasAttachement($ticket['id']);
+
+            if ($ticket['assignedid'] != 0)
+                $assignto = show_user_infos($ticket['assignedid'],
+                                            $this->ct_db, $this->lang, 'simple');
+            else
+                $assignto = FALSE;
+
+            $report = array('name' => map_str(htmlspecialchars($ticket['name']), 90),
                             'id' => $ticket['id_projectunique'],
                             'priority' => $this->priority[$ticket['priority']],
-                            'priority_color' => $pr_color[$ticket['priority']],
+                            'pr_color' => $pr_color[$ticket['priority']],
+                            'type' => $ticket['type'],
+                            'has_attachements' => $has_attachements,
                             'status' => $this->status[$ticket['status']],
+                            '_status' => $ticket['status'],
+                            'st_color' => 'FF6347',
+                            'assign_to' => $assignto,
                             'date' => i18nDate($ticket['datetime'], $this->lang, TRUE));
 
-            switch ($ticket['status'])
+            $_tags = explode(',', $ticket['tags']);
+            if (count($_tags) == 1 && $_tags[0] == '')
+                $_tags = array();
+
+            foreach ($_tags as $item)
+                array_push($all_tags, $item);
+
+            if (($specified_tag != NULL && in_array($specified_tag, $_tags)) ||
+                 $specified_tag == NULL)
             {
-                case 'unconfirmed':
-                case 'confirmed':
-                    array_push($construct['tickets']['todo'], $report);
-                break;
+                $construct['milestone_tickets'] ++;
 
-                case 'working':
-                case 'needinformations':
-                case 'needcontributors':
-                case 'needtests':
-                    array_push($construct['tickets']['workinprogress'], $report);
-                break;
+                switch ($ticket['status'])
+                {
+                    case 'unconfirmed':
+                    case 'confirmed':
+                        array_push($construct['tickets']['todo'], $report);
+                    break;
 
-                case 'resolved':
-                case 'rejected':
-                    array_push($construct['tickets']['done'], $report);
-                break;
+                    case 'working':
+                    case 'needinformations':
+                    case 'needcontributors':
+                    case 'needtests':
+                        array_push($construct['tickets']['workinprogress'], $report);
+                    break;
+
+                    case 'resolved':
+                    case 'rejected':
+                        array_push($construct['tickets']['done'], $report);
+                    break;
+                }
             }
         }
 
+        $construct['_all_tags'] = $all_tags;
+        $construct['specified_tag'] = $specified_tag;
+        $construct['link_str'] = 'project/'.$this->dbname.'/board/'.$active_milestone;
 
         return $construct;
     }
