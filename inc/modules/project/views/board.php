@@ -248,6 +248,7 @@ class View {
             }
         }
 
+        sort($all_tags);
         $construct['_all_tags'] = $all_tags;
         $construct['specified_tag'] = $specified_tag;
         $construct['link_str'] = 'project/'.$this->dbname.'/board/'.$active_milestone;

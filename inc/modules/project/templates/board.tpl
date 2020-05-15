@@ -26,17 +26,15 @@
 
 <p class="spacer">&nbsp;</p>
 
-<a href="<?=$link_str;?>" class="bugs_board_nofilter"><?=i18n('Everything');?></a>
-<!--
-<span class="bugs_board_filter"><?=i18n('Filter by tag:');?></span>
--->
-<ul class="tags_list_wdg">
-  <?php foreach($_all_tags as $tag): ?>
-    <li><a href="<?=$link_str;?>/tag:<?=$tag;?>" <?=(($specified_tag == $tag) ? 'class="current"' : '');?>><?=$tag;?></a></li>
-  <?php endforeach; ?>
-</ul>
-
-<p class="spacer">&nbsp;</p>
+<?php if (count($_all_tags) > 0): ?>
+  <a href="<?=$link_str;?>" class="bugs_board_nofilter"><?=i18n('Everything');?></a>
+  <ul class="tags_list_wdg">
+    <?php foreach($_all_tags as $tag): ?>
+      <li><a href="<?=$link_str;?>/tag:<?=$tag;?>" <?=(($specified_tag == $tag) ? 'class="current"' : '');?>><?=$tag;?></a></li>
+    <?php endforeach; ?>
+  </ul>
+  <p class="spacer">&nbsp;</p>
+<?php endif; ?>
 
 <table class="taskboard">
   <thead>
@@ -62,33 +60,12 @@
                 <?=$ticket['priority'];?>
               </span>
             <?php endif; ?>
-<!--
-            <?php if ($ticket['type'] == 'featurerequest'): ?>
-              <span class="date buglist_frquest">
-                <i class="fas fa-plus-circle fa-fw"></i>
-                <?=i18n('Feature request');?>
-              </span>
-            <?php endif; ?>
 
-            <?php if ($ticket['has_attachements']): ?>
-              <span class="date buglist_attach">
-                <i class="fas fa-file-alt fa-fw"></i>
-                <?=i18n('Attachement');?>
-              </span>
-            <?php endif; ?>
--->
             <a href="project/<?=$_dbname;?>/bugs/show/<?=$ticket['id'];?>" style="display: block;line-height: 2.0em;">
               <strong class="buglist_number">#<?=$ticket['id'];?></strong>
               <strong><?=$ticket['name'];?></strong>
             </a><br />
-<!--
-            <?php if(!empty($ticket['version'])): ?>
-              <span class="buglist_info buglist_version">
-                <i class="fas fa-code-branch fa-fw"></i>
-                <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;withversion=1&amp;version=<?=$ticket['version'];?>"><?=$ticket['version'];?></a>
-              </span>
-            <?php endif; ?>
--->
+
             <?php if ($ticket['_status'] == 'unconfirmed'): ?>
               <span class="buglist_info buglist_status">
                 <i class="fas fa-question fa-fw"></i>
