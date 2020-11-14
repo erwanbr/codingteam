@@ -178,7 +178,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                         $date = date('Y-m-d H:i:s');
 
                         $lastid = $bug_class->addAnswer(array(
-                                               'bugid'             => $bugid,
+                                               'bugid'             => $bug_class->getId(),
                                                'name'              => $title,
                                                'text'              => $text,
                                                'allow_nl2br'       => TRUE,
@@ -189,7 +189,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
                         // Update bug's log
                         $values = array();
-                        array_push($values, array('bugid' => $bugid));
+                        array_push($values, array('bugid' => $bug_class->getId()));
                         array_push($values, array('projectid' => $prj_id));
                         array_push($values, array('unregistered_nick' => ''));
                         array_push($values, array('registered_id' => $user_id));
@@ -213,7 +213,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                         $bug_class->addLog($logentry);
 
                         $bu = '/project/'.$dbname;
-                        deleteCacheVersion($bu.'/bugs/show/'.$bugid);
+                        deleteCacheVersion($bu.'/bugs/show/'.$bug_class->getId());
                         deleteCacheVersion($bu.'/timeline', TRUE);
 
                         // Close the bug (with status: resolved)
@@ -238,7 +238,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                         $date = date('Y-m-d H:i:s');
 
                         $lastid = $bug_class->addAnswer(array(
-                                               'bugid'             => $bugid,
+                                               'bugid'             => $bug_class->getId(),
                                                'name'              => $title,
                                                'text'              => $text,
                                                'allow_nl2br'       => TRUE,
@@ -249,7 +249,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
                         // Add the answer to the log
                         $values = array();
-                        array_push($values, array('bugid' => $bugid));
+                        array_push($values, array('bugid' => $bug_class->getId()));
                         array_push($values, array('projectid' => $prj_id));
                         array_push($values, array('unregistered_nick' => ''));
                         array_push($values, array('registered_id' => $user_id));
@@ -273,7 +273,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                         $bug_class->addLog($logentry);
 
                         $bu = '/project/'.$dbname;
-                        deleteCacheVersion($bu.'/bugs/show/'.$bugid);
+                        deleteCacheVersion($bu.'/bugs/show/'.$bug_class->getId());
                         deleteCacheVersion($bu.'/timeline', TRUE);
                     }
                 }
