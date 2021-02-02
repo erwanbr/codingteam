@@ -1170,9 +1170,9 @@ function spamfilter($userinput, $ct_db)
  */
 function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
 {
-    if (file_exists('/usr/share/php-geshi/geshi.php'))
-        require_once('/usr/share/php-geshi/geshi.php');
-    else
+    //if (file_exists('/usr/share/php-geshi/geshi.php'))
+    //    require_once('/usr/share/php-geshi/geshi.php');
+    //else
         require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
 
     $geshi = new GeSHi($source, $lang);

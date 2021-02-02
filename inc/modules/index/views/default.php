@@ -27,11 +27,11 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-print_r($this->page);
+
         // Cleaning URL
         if (isset($this->page[1]) && $this->page[1] == 'api')
             array_pop($this->page);
-print_r($this->page);
+
         // List project by tags if tag specified
         if (!empty($this->page[3]) && !empty($this->page[4]))
         {

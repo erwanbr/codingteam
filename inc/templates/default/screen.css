@@ -73,6 +73,14 @@ a:hover {
   padding: 10px;
 }
 
+div#globalmenu #entries li a span {
+  display: inline;
+}
+
+div#globalmenu #entries li a strong {
+  display: none;
+}
+
 #globalmenu li a:hover {
   background-color: {color_800};
   text-decoration: none;

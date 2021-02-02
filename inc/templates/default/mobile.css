@@ -1,5 +1,26 @@
 div#globalmenu {
+  width: 13%;
+}
+
+div#globalmenu #menuabstract {
   display: none;
+}
+
+div#globalmenu #entries li a span {
+  display: none;
+}
+
+div#globalmenu #entries li a strong {
+  display: inline;
+  margin-left: 0.3em;
+}
+
+div#globalmenu #footer {
+  display: none;
+}
+
+#header_page img.logo { 
+  margin-left: 18%;
 }
 
 #header_page form, #header_page ul#buttons {
@@ -11,11 +32,14 @@ div#globalmenu {
 }
 
 #header_menu {
-    overflow: scroll;
-    white-space: nowrap;
+  overflow: scroll;
+  white-space: nowrap;
 }
 
+.userbox li.useractions {
+  display: none;
+}
 
 #content {
-  margin-left: 0%;
+  margin-left: 10%;
 }

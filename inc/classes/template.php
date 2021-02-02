@@ -866,11 +866,16 @@ class Template {
                ($tab['module'] == 'index' && $this->page[1] != 'project' &&
                 !in_array($this->page[1], $modlist)))
                 $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
-                           '" class="current">'.htmlspecialchars($tab['title']).
-                           '</a></li>';
+                           '" class="current"><strong>'.
+                           mb_substr(htmlspecialchars($tab['title']), 0, 2).
+                           '</strong><span>'.htmlspecialchars($tab['title']).
+                           '</span></a></li>';
             else
                 $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
-                           '">'.htmlspecialchars($tab['title']).'</a></li>';
+                           '"><strong>'.
+                           mb_substr(htmlspecialchars($tab['title']), 0, 2).
+                           '</strong><span>'.
+                           htmlspecialchars($tab['title']).'</span></a></li>';
         }
         $temp['tpl:notepadmenu'] = $npmenu;
 
