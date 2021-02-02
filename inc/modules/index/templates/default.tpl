@@ -27,7 +27,7 @@
     <span class="desc"><?=$project['text'];?>&nbsp;</span>
 
     <span class="text_minus category">
-      <?=$project['categories'];?></span>
+      <?=$project['category'];?></span>
   </li>
 <?php endforeach; ?>
 <?php else: ?>

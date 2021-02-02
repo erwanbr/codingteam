@@ -27,7 +27,11 @@ class View {
         $this->error = $error;
         $this->langlist = $langlist;
         $this->lang = $lang;
-
+print_r($this->page);
+        // Cleaning URL
+        if (isset($this->page[1]) && $this->page[1] == 'api')
+            array_pop($this->page);
+print_r($this->page);
         // List project by tags if tag specified
         if (!empty($this->page[3]) && !empty($this->page[4]))
         {
@@ -141,30 +145,28 @@ class View {
     {
     }
 
-    function constructView()
+    private function gatherContent()
     {
-        $construct = array();
-        $construct['__tpl__'] = 'default.tpl';
+        $page_data = array();
 
         $news_limit = 5;
-
         $this->project = getClass('projects.projects', $this->ct_db);
 
         // Welcome message
         $staticpage = getStaticPage($this->ct_db, 'default');
         $users = getClass('users.user', $this->ct_db);
         if ($staticpage)
-            $construct['static'] = array('title' => $staticpage['title'],
+            $page_data['static'] = array('title' => $staticpage['title'],
                                          'content' => $staticpage['text']);
         else
-            $construct['static'] = FALSE;
+            $page_data['static'] = FALSE;
 
         // Statisctics
         $nbu = i18nNumber($users->getUsersNumber(), $this->lang);
         $nbp = i18nNumber($this->project->countProjects(), $this->lang);
 
-        $construct['stats_projects'] = $nbp;
-        $construct['stats_users'] = $nbu;
+        $page_data['stats_projects'] = $nbp;
+        $page_data['stats_users'] = $nbu;
 
         // Projects statistics
         $pr_commits = getClass('projects.commits', $this->ct_db);
@@ -172,82 +174,10 @@ class View {
         $pr_forum = getClass('project.forum', $this->ct_db);
         $pr_doc = getClass('project.doc', $this->ct_db);
 
-        $construct['stats_bugs'] = i18nNumber($pr_bugs->count(), $this->lang);
-        $construct['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
-        $construct['stats_forum'] = i18nNumber($pr_forum->count(), $this->lang);
-        $construct['stats_doc'] = i18nNumber($pr_doc->count(), $this->lang);
-
-        // Latest news
-        $a = 0;
-        $news = getClass('project.news', $this->ct_db);
-        $list = $news->getGlobalLastNews($news_limit * 2);
-        $_news = array();
-        for ($i=0; $i<count($list); $i++)
-        {
-            $this->project->load($list[$i]['projectid']);
-            $project_dbname = htmlspecialchars($this->project->getDbname());
-            $project_name = htmlspecialchars($this->project->getName());
-            $project_logo = htmlspecialchars($this->project->getLogo());
-
-            $valid = $this->project->getValidity();
-            $private = $this->project->getPrivacy();
-
-            if (!$valid || $private)
-            {
-                $this->project->unload();
-                continue;
-            }
-
-            if ($a >= $news_limit)
-            {
-                $this->project->unload();
-                break;
-            }
-
-            $user = getUser($list[$i]['authorid'], $this->ct_db);
-            $user_name = htmlspecialchars($user->getNickname());
-
-            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.
-                            $list[$i]['id'].'-'.
-                            htmlspecialchars($list[$i]['link']);
-
-            $_new['title'] = htmlspecialchars($list[$i]['title']);
-            $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
-            $_new['news_full'] = htmlspecialchars($list[$i]['title']);
-
-            require_once(CT_BASEDIR.'/inc/classes/textview.php');
-            $textview = new Textview();
-
-            $basetext = map_str($list[$i]['text'], 100);
-            $txt = $textview->prepare($basetext, $list[$i]['allow_nl2br']);
-            $_new['text'] = $txt;
-
-            $_new['infos_a'] = i18n('Written by %(author)s',
-                                     array('author' => '<a href="users/show/'.
-                                           $user_name.'">'.$user_name.'</a>'));
-
-            $_new['infos_b'] = i18nDate($list[$i]['datetime'],
-                                        $this->lang, TRUE);
-
-            $_new['project'] = 'project/'.$project_dbname;
-
-            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
-            if ($project_logo == '!none!')
-                $_new['logourl'] = 'public/images/icons/project-logo_128.png';
-            elseif (file_exists(CT_BASEDIR.'/'.$fi))
-                $_new['logourl'] = 'project/'.$project_dbname.
-                                   '/upload/'.$project_logo;
-            else
-                $_new['logourl'] = $project_logo;
-
-            $_new['infos_date'] = i18nDate($list[$i]['datetime'], $this->lang);
-
-            array_push($_news, $_new);
-            $this->project->unload();
-
-            $a ++;
-        }
-        $construct['news'] = $_news;
+        $page_data['stats_bugs'] = i18nNumber($pr_bugs->count(), $this->lang);
+        $page_data['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
+        $page_data['stats_forum'] = i18nNumber($pr_forum->count(), $this->lang);
+        $page_data['stats_doc'] = i18nNumber($pr_doc->count(), $this->lang);
 
         // Projects browsing
         $projects = $this->project;
@@ -319,10 +249,10 @@ class View {
             else
                $link = '/';
 
-            $construct['link'] = $link;
+            $page_data['link'] = $link;
 
             $number = i18nNumber($projects_list[0], $this->lang);
-            $construct['subtitle'] = sprintf($this->header, $number);
+            $page_data['subtitle'] = sprintf($this->header, $number);
 
             if ($this->listby != 'all' && !empty($this->keyword))
                 $link = '/'.$this->listby.'/'.$this->keyword;
@@ -338,17 +268,17 @@ class View {
                                   'max'   => $total,
                                   'total' => $projects_list[0]));
 
-            $construct['pagination'] = array('list' => $p_list,
+            $page_data['pagination'] = array('list' => $p_list,
                                              'infos' => $p_infos);
 
-            $construct['orderby'] = $orderby;
-            $construct['nb_prj'] = $projects_list[0];
+            $page_data['orderby'] = $orderby;
+            $page_data['nb_prj'] = $projects_list[0];
 
             // Projects
-            $construct['noproject'] = i18n('No project found.');
+            $page_data['noproject'] = i18n('No project found.');
             if ($projects_list[0] > 0)
             {
-                $construct['projects'] = array();
+                $page_data['projects'] = array();
                 foreach ($projects_list[1] as $project)
                 {
                     $name = htmlspecialchars($project['name']);
@@ -369,6 +299,7 @@ class View {
                     else
                         $logourl = $logo;
 
+                    $categories = array();
                     $catarray = explode('-', $category);
                     $pjcat = '';
                     for ($j=0; $j<count($catarray); $j++)
@@ -381,40 +312,199 @@ class View {
                         $pjcat .= '<a href="index/default/category/'.$cat.'">'.$this->categories[$cat].'</a>';
                         if (count($catarray) > 1 && $j == 0)
                             $pjcat .= ' » ';
+
+                        array_push($categories, array(
+                                   'URL'  => 'index/default/category/'.$cat,
+                                   'code' => $cat,
+                                   'name' => $this->categories[$cat]));
                     }
 
-                    array_push($construct['projects'],
+                    array_push($page_data['projects'],
                                 array('name'       => $name,
                                       'dbname'     => $dbname,
                                       'logourl'    => $logourl,
                                       'text'       => $text,
                                       'website'    => $website,
                                       'downloads'  => i18nNumber($downloads, $this->lang),
-                                      'category'   => $category,
-                                      'date'       => i18nDate($date, $this->lang),
-                                      'categories' => $pjcat));
+                                      'category'   => $pjcat,
+                                      'categories' => $categories,
+                                      'date'       => i18nDate($date, $this->lang)));
                 }
             }
 
             if ($this->listby == 'category')
             {
-                $construct['show_subcategories'] = TRUE;
+                $page_data['show_subcategories'] = TRUE;
 
                 $base = explode('-', $this->keyword);
                 $bigcat = $base[0].'-';
 
-                $construct['cat_key'] = $base[0];
-                $construct['cat_value'] = $this->categories[$base[0]];
+                $page_data['cat_key'] = $base[0];
+                $page_data['cat_value'] = $this->categories[$base[0]];
 
-                $construct['subcats'] = array();
+                $page_data['subcats'] = array();
 
                 foreach ($this->categories as $subkey => $subvalue)
                     if (substr_count($subkey, $bigcat))
-                        $construct['subcats'][$subkey] = $subvalue;
+                        $page_data['subcats'][$subkey] = $subvalue;
             }
             else
-                $construct['show_subcategories'] = FALSE;
+                $page_data['show_subcategories'] = FALSE;
         }
+
+        return $page_data;
+    }
+
+    function showAPI()
+    {
+        $xml = new DOMDocument('1.0', 'utf-8');
+        $openforge = $xml->createElement('openforge');
+        $xml->appendChild($openforge);
+
+        // Get page data
+        $page_data = $this::gatherContent();
+
+        // Append the forge info
+        $version = file_get_contents(CT_BASEDIR.'/VERSION');
+        $forge = $openforge->appendChild($xml->createElement('forge'));
+        $forge->appendChild($xml->createElement('name', 'CodingTeam'));
+        $forge->appendChild($xml->createElement('url', CT_BASEURL));
+        $forge->appendChild($xml->createElement('version', $version));
+        $forge->appendChild($xml->createElement('apiversion', '0.1'));
+
+        // Welcome message
+        if (is_array($page_data['static']))
+        {
+            $welcome = $openforge->appendChild($xml->createElement('welcome'));
+            $welcome->appendChild($xml->createElement('title', $page_data['static']['title']));
+            $welcome->appendChild($xml->createElement('message', $page_data['static']['content']));
+        }
+
+        // Forge statistics
+        $statistics = $openforge->appendChild($xml->createElement('statistics'));
+        $statistics->appendChild($xml->createElement('projects', $page_data['stats_projects']));
+        $statistics->appendChild($xml->createElement('users', $page_data['stats_users']));
+        $statistics->appendChild($xml->createElement('tasks', $page_data['stats_bugs']));
+        $statistics->appendChild($xml->createElement('commits', $page_data['stats_ci']));
+        $statistics->appendChild($xml->createElement('conversations', $page_data['stats_forum']));
+        $statistics->appendChild($xml->createElement('documentations', $page_data['stats_doc']));
+
+        // Projects browsing
+        $projects = $openforge->appendChild($xml->createElement('projects'));
+        foreach ($page_data['projects'] as $project)
+        {
+            $project_xml = $projects->appendChild($xml->createElement('project'));
+            $project_xml->appendChild($xml->createElement('name', $project['name']));
+            $project_xml->appendChild($xml->createElement('creation_date', $project['date']));
+            $project_xml->appendChild($xml->createElement('downloads_total', $project['downloads']));
+            $project_xml->appendChild($xml->createElement('image', CT_BASEURL.$project['logourl']));
+            $project_xml->appendChild($xml->createElement('URL', CT_BASEURL.'project/'.$project['dbname']));
+            $project_xml->appendChild($xml->createElement('description_text', $project['text']));
+            $project_categories = $project_xml->appendChild($xml->createElement('categories'));
+            foreach ($project['categories'] as $category)
+            {
+                $category_xml = $project_categories->appendChild($xml->createElement('category'));
+                $category_xml->appendChild($xml->createElement('URL', CT_BASEURL.$category['URL']));
+                $category_xml->appendChild($xml->createElement('code', $category['code']));
+                $category_xml->appendChild($xml->createElement('name', $category['name']));
+            }
+        }
+
+
+
+
+
+
+        // Show XML error
+        $xml->formatOutput = TRUE;
+        echo $xml->saveXML();
+    }
+
+    function constructView()
+    {
+        $construct = array();
+        $construct['__tpl__'] = 'default.tpl';
+
+        $page_data = $this::gatherContent();
+
+        foreach ($page_data as $key => $value)
+            $construct[$key] = $value;
+
+        /* TODO: Delete or re-integrate ?
+        // Latest news
+        $a = 0;
+        $news = getClass('project.news', $this->ct_db);
+        $list = $news->getGlobalLastNews($news_limit * 2);
+        $_news = array();
+        for ($i=0; $i<count($list); $i++)
+        {
+            $this->project->load($list[$i]['projectid']);
+            $project_dbname = htmlspecialchars($this->project->getDbname());
+            $project_name = htmlspecialchars($this->project->getName());
+            $project_logo = htmlspecialchars($this->project->getLogo());
+
+            $valid = $this->project->getValidity();
+            $private = $this->project->getPrivacy();
+
+            if (!$valid || $private)
+            {
+                $this->project->unload();
+                continue;
+            }
+
+            if ($a >= $news_limit)
+            {
+                $this->project->unload();
+                break;
+            }
+
+            $user = getUser($list[$i]['authorid'], $this->ct_db);
+            $user_name = htmlspecialchars($user->getNickname());
+
+            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.
+                            $list[$i]['id'].'-'.
+                            htmlspecialchars($list[$i]['link']);
+
+            $_new['title'] = htmlspecialchars($list[$i]['title']);
+            $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
+            $_new['news_full'] = htmlspecialchars($list[$i]['title']);
+
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $textview = new Textview();
+
+            $basetext = map_str($list[$i]['text'], 100);
+            $txt = $textview->prepare($basetext, $list[$i]['allow_nl2br']);
+            $_new['text'] = $txt;
+
+            $_new['infos_a'] = i18n('Written by %(author)s',
+                                     array('author' => '<a href="users/show/'.
+                                           $user_name.'">'.$user_name.'</a>'));
+
+            $_new['infos_b'] = i18nDate($list[$i]['datetime'],
+                                        $this->lang, TRUE);
+
+            $_new['project'] = 'project/'.$project_dbname;
+
+            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
+            if ($project_logo == '!none!')
+                $_new['logourl'] = 'public/images/icons/project-logo_128.png';
+            elseif (file_exists(CT_BASEDIR.'/'.$fi))
+                $_new['logourl'] = 'project/'.$project_dbname.
+                                   '/upload/'.$project_logo;
+            else
+                $_new['logourl'] = $project_logo;
+
+            $_new['infos_date'] = i18nDate($list[$i]['datetime'], $this->lang);
+
+            array_push($_news, $_new);
+            $this->project->unload();
+
+            $a ++;
+        }
+        $construct['news'] = $_news;
+        */
+
+
 
         return $construct;
     }

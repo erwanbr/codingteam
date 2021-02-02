@@ -18,8 +18,9 @@
  * @file
  * This file contains the Template class
  *
- * Parse request of the user.
- * This can output XHTML, RSS, ATOM, SVG or XML/OpenForge.
+ * It parses the request of the user.and renders an output.
+ * This one can be outpute in XHTML (HTTP default), RSS, ATOM, SVG, CSS or
+ * XML/OpenForge.
  */
 
 
@@ -108,10 +109,12 @@ class Template {
     /**
      * Parse API
      *
-     * Print the XML output
+     * Print the XML output (OpenForge format)
      */
     function parseAPI ()
     {
+    /* TODO: REPLACE THIS: EVERYTHING MUST HAVE A XML OUTPUT!
+    
         // Find the module that can generate the request
         if ($this->page[2] == 'user') // OpenForge user
             $mod = CT_BASEDIR.'/inc/modules/users/views/show.php';
@@ -123,6 +126,12 @@ class Template {
             $mod = CT_BASEDIR.'/inc/modules/users/views/messages.php';
         else
             exit('CodingTeam OpenForge API');
+    */
+        $mod = CT_BASEDIR.'/inc/modules/'.$this->page[2];
+        if (isset($this->page[3]))
+            $mod .= '/views/'.$this->page[3].'.php';
+        else
+            $mod .= '/views/default.php';
 
         // Open the module view in the CodingTeam way
         if (is_file($mod))
@@ -130,10 +139,34 @@ class Template {
             require($mod);
             $view_api = new View($this->ct_session, $this->ct_db, $this->page,
                                  $this->error, $this->langlist, $this->lang);
-            $view_api->showAPI();
+
+            if (method_exists($view_api, 'showAPI'))
+                $view_api->showAPI();
+            else
+            {
+                $xml = new DOMDocument('1.0', 'utf-8');
+                $openforge = $xml->createElement('openforge');
+                $xml->appendChild($openforge);
+
+                // Append the forge info
+                $version = file_get_contents(CT_BASEDIR.'/VERSION');
+                $forge = $openforge->appendChild($xml->createElement('forge'));
+                $forge->appendChild($xml->createElement('name', 'CodingTeam'));
+                $forge->appendChild($xml->createElement('url', CT_BASEURL));
+                $forge->appendChild($xml->createElement('version', $version));
+                $forge->appendChild($xml->createElement('apiversion', '0.1'));
+
+                $error = $openforge->appendChild($xml->createElement('error'));
+                $error->appendChild($xml->createElement('code', '001'));
+                $error->appendChild($xml->createElement('context', 'Nothing to show'));
+
+                // Show XML error
+                $xml->formatOutput = TRUE;
+                echo $xml->saveXML();
+            }
         }
         else
-            exit('CodingTeam OpenForge API');
+            exit('Error.');
     }
 
 
