@@ -444,8 +444,16 @@ class View {
 
                             // Delete the file
                             $return = $this->project_bugs->getAttachementById($id);
+
+                            // Only an attachment of this bug (so of this
+                            // project), and only a plain file name
+                            if (count($return) != 1 ||
+                                $return[0]['bugid'] != $this->project_bugs->getId())
+                                $this->error->displayError(i18n('Attachment not found.'), 0);
+
                             $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/bugs/'.$return[0]['file'];
-                            if (file_exists($file) && is_file($file))
+                            if ($return[0]['file'] === basename($return[0]['file']) &&
+                                is_file($file))
                                 unlink($file);
                         }
 
