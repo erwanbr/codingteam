@@ -118,6 +118,9 @@ class Session extends BaseSession
                 $auth_jab = new XMPPHP_XMPP($this->cfg->get('jabber', 'server'), 5222, $this->cfg->get('jabber', 'username'), $this->cfg->get('jabber', 'password'), 'AUTHBOT'.md5($jabberid));
                 $auth_jab->connect();
 
+                // Random identifier of this authentication request
+                $transaction = bin2hex(random_bytes(16));
+
                 while(!$auth_jab->isDisconnected())
                 {
                     $payloads = $auth_jab->processUntil(array('session_start', 'message'));
@@ -129,6 +132,12 @@ class Session extends BaseSession
                         switch($event[0])
                         {
                             case 'message':
+                                // Ignore messages that do not come from
+                                // the account that tries to log in
+                                $from = explode('/', (string)$pl['from'], 2);
+                                if (mb_strtolower($from[0]) != mb_strtolower($jabberid))
+                                    break;
+
                                 if ($pl['type'] == 'error')
                                 {
                                     $auth_jab->disconnect();
@@ -141,13 +150,26 @@ class Session extends BaseSession
                                 {
                                     $auth_jab->disconnect();
 
-                                    // Retrieve XMPP stanza
-                                    $confirm = $pl['xml']->subs[1]->name;
-                                    $ns_c = $pl['xml']->subs[1]->ns;
+                                    // Test if the XMPP client has accepted:
+                                    // either our <confirm/> sent back
+                                    // (XEP-0070) or an "OK" answer
                                     $ns_s = 'http://jabber.org/protocol/http-auth';
+                                    $accepted = FALSE;
 
-                                    // Test if the XMPP client has accepted
-                                    if ($confirm == $confirm && $ns_c == $ns_s)
+                                    foreach ($pl['xml']->subs as $sub)
+                                        if ($sub->name == 'confirm' &&
+                                            $sub->ns == $ns_s &&
+                                            isset($sub->attrs['id']) &&
+                                            hash_equals($transaction, (string)$sub->attrs['id']))
+                                            $accepted = TRUE;
+
+                                    if (mb_strtolower(trim((string)$pl['body'])) == 'ok')
+                                        $accepted = TRUE;
+
+                                    if ($pl['xml']->hasSub('error'))
+                                        $accepted = FALSE;
+
+                                    if ($accepted)
                                     {
                                         $_SESSION['id'] = $user->getId();
                                         $_SESSION['keyid'] = $user->getKeyid();
@@ -190,8 +212,8 @@ class Session extends BaseSession
                                 "reply with 'No'.";
 
                                 $pl = "<confirm xmlns='http://jabber.org/protocol/http-auth' ".
-                                      "id='CodingTeam-Authentification' method='POST'".
-                                      " url='".$_referer."'/>";
+                                      "id='".$transaction."' method='POST'".
+                                      " url='".htmlspecialchars((string)$_referer, ENT_QUOTES | ENT_XML1)."'/>";
 
                                 $auth_jab->message($jabberid, $text, 'normal', NULL, $pl);
                             break;
