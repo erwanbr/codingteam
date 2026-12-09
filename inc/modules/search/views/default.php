@@ -172,7 +172,7 @@ class View {
             {
                 $prjclass = getClass('projects.projects', $this->ct_db);
                 if ($prjclass->load($this->project, 'dbname'))
-                    $sql .= 'AND `projectid` = "'.$prjclass->getId().'" ';
+                    $sql .= 'AND `projectid` = '.(int)$prjclass->getId().' ';
             }
 
             if (!empty($this->version) && !in_array($this->in,
@@ -184,7 +184,8 @@ class View {
                     $vrnclass = getClass('project.versions', $this->ct_db);
                     if ($vrnclass->versionExist($prjclass->getId(),
                                                 $this->version))
-                        $sql .= 'AND `version` = "'.$this->version.'" ';
+                        $sql .= 'AND `version` = '.
+                                $this->ct_db->dbclass->quote($this->version).' ';
                 }
             }
         }
@@ -202,8 +203,10 @@ class View {
 
         if (!empty($this->keyword))
         {
-            if (isset($_GET['max']))
-                $max = $_GET['max'];
+            // Never concatenate the raw value into the SQL request
+            if (isset($_GET['max']) && in_array($_GET['max'], array('20', '40',
+                '60', '80', '100', '120'), TRUE))
+                $max = (int)$_GET['max'];
             else
                 $max = 20;
 

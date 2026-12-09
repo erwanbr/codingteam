@@ -47,9 +47,15 @@ class Database
             switch ($type)
             {
                 case 'mysql':
+                    // Refuse several statements in one request: an SQL
+                    // injection cannot then chain its own UPDATE or DELETE.
+                    $multi = class_exists('Pdo\Mysql') ?
+                             \Pdo\Mysql::ATTR_MULTI_STATEMENTS :
+                             PDO::MYSQL_ATTR_MULTI_STATEMENTS;
                     $this->dbclass = new PDO('mysql:host='.$hostname.
                                              ';dbname='.$database, $username,
-                                             $password);
+                                             $password,
+                                             array($multi => FALSE));
                     // CodingTeam was written for MySQL 5.x, which was not
                     // strict by default: many INSERTs omit NOT NULL columns
                     // without default and some GROUP BY are not "full".

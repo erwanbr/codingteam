@@ -61,9 +61,11 @@ class View {
                            $this->page[5].'/'.
                            $module_xml->dependencies->sql['import']);
 
-                    // Execute them
-                    $rs = $this->ct_db->dbclass->prepare($sql);
-                    $rs->execute();
+                    // Execute them, one statement at a time: the database
+                    // connection refuses several statements in one request.
+                    foreach (preg_split('/;\s*$/m', $sql) as $statement)
+                        if (trim(preg_replace('/^\s*--.*$/m', '', $statement)) != '')
+                            $this->ct_db->dbclass->exec($statement);
                 }
 
                 deleteCacheVersion('-'.$this->page[5], TRUE);
