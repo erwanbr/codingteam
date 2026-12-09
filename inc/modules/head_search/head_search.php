@@ -15,6 +15,10 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class head_search {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $in_array;
+
     private $ct_session, $ct_db, $page;
 
     function __construct($ct_session, $ct_db, $page)

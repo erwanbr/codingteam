@@ -21,6 +21,11 @@
 
 
 class Forum {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $datetime,
+           $loaded;
+
     private $ct_db;
     public $id, $projectid, $category, $title, $text, $allow_nl2br,
            $unregistered_nick, $registered_id, $author_ip, $answers,

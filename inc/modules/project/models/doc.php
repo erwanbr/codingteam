@@ -15,6 +15,10 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class Doc {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $loaded;
+
     private $ct_db;
     public $id, $projectid, $link, $text, $log, $allow_nl2br, $is_public, 
            $datetime, $unregistered_nick, $registered_id, $author_ip;

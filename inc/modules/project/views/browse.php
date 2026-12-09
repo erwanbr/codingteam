@@ -15,6 +15,29 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class View {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $config,
+           $dbname,
+           $features,
+           $id,
+           $isprivate,
+           $isvalid,
+           $linkr,
+           $links,
+           $logo,
+           $mode,
+           $name,
+           $next_rev,
+           $path,
+           $prev_rev,
+           $project,
+           $rev,
+           $scm,
+           $tags,
+           $text,
+           $userid;
+
     public $metatags, $maincontent;
     private $ct_session, $ct_db, $page, $error, $langlist, $lang, $URI, $svnsurf;
 

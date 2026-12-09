@@ -25,6 +25,10 @@ require(CT_BASEDIR.'/inc/modules/project/models/browser.php');
 
 
 class Hgbrowser extends CodeBrowser {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $manifest;
+
     public $hg, $error;
 
     function __construct($arg)

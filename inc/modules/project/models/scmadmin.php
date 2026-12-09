@@ -15,6 +15,11 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class Scmadmin {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $apache_conf_specific,
+           $scm;
+
     private $project, $basedir, $command_svn, $apache_conf;
 
     function __construct($infos)

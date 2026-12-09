@@ -15,6 +15,32 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class View {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $action,
+           $form_allow_nl2br,
+           $form_dbname,
+           $form_error,
+           $form_logo,
+           $form_logo_,
+           $form_mailinglist,
+           $form_name,
+           $form_projects,
+           $form_rule,
+           $form_text,
+           $form_xmppchatroom,
+           $project_allow_nl2br,
+           $team,
+           $team_dbname,
+           $team_logo,
+           $team_mailinglist,
+           $team_name,
+           $team_projects,
+           $team_rule,
+           $team_text,
+           $team_xmppchatroom,
+           $title;
+
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
     public $metatags, $maincontent;
     

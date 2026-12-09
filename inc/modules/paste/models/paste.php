@@ -22,6 +22,10 @@
  */
 
 class Paste {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $loaded;
+
     private $ct_db;
     protected $id, $pid, $title, $unregistered_nick, $registered_id,
               $author_ip, $language, $source, $code, $time, $date;

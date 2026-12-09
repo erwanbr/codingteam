@@ -15,6 +15,18 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 class ProjectMenu {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $dbname,
+           $features,
+           $id,
+           $logo,
+           $name,
+           $oneline,
+           $scm,
+           $views,
+           $website;
+
     private $ct_db, $lang, $ct_session, $page, $xmlmodule;
     public $notepadmenu, $pagemenu;
 

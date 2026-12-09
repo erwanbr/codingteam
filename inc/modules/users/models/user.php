@@ -26,6 +26,11 @@
  * User class
  */
 class User {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $dashboard_lastelement,
+           $loaded;
+
     protected $id, $nickname, $surname, $name, $date, $email, $jid, $url,
               $avatar, $level, $lang, $unread_messages, $notifs;
     private $password, $apache_password, $keyid, $ct_db;

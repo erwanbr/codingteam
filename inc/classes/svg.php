@@ -24,6 +24,12 @@
  * SVG class
  */
 class SVG {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $dbname,
+           $id,
+           $project;
+
     private $database, $page, $xmloutput;
 
     function __construct ($database, $page)

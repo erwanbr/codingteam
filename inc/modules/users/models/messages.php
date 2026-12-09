@@ -21,6 +21,10 @@
 
 
 class Messages {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $loaded;
+
     private $ct_db;
     public $id, $pid, $sender_id, $recipient_id, $datetime, $subject, $message,
            $attachement, $read;

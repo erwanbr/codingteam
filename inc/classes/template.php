@@ -28,6 +28,13 @@
  * Template class
  */
 class Template {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $cache_max_files,
+           $forge_title,
+           $tpl_file,
+           $tpl_show;
+
     private $tpl, $page, $ct_session, $ct_db, $langlist, $lang,
             $error, $start_time;
 

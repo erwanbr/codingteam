@@ -28,6 +28,11 @@
  */
 class Database
 {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $dbclass,
+           $time;
+
     private $type, $hostname, $database, $username, $password, $error;
 
     function __construct($type, $hostname, $database, $username,

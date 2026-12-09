@@ -21,6 +21,18 @@
 
 
 class News {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $allow_nl2br,
+           $authorid,
+           $datetime,
+           $id,
+           $link,
+           $loaded,
+           $projectid,
+           $text,
+           $title;
+
     private $ct_db;
 
     function __construct($db)

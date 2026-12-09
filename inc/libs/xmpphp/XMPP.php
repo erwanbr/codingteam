@@ -42,6 +42,10 @@ require_once dirname(__FILE__) . "/Roster.php";
  * @version	$Id$
  */
 class XMPPHP_XMPP extends XMPPHP_XMLStream {
+    // Properties declared explicitly: dynamic properties are deprecated
+    // since PHP 8.2 and will be an error in PHP 9.
+    public $jid;
+
 	/**
 	 * @var string
 	 */
