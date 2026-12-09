@@ -248,6 +248,29 @@ class CodingTeam
                                  '403 Forbidden');
         }
 
+        // Preview of the Markdown editor (POST only, so with a CSRF token)
+        if ($ct_get_uri == '/markdown/preview' &&
+            ($_SERVER['REQUEST_METHOD'] ?? 'GET') == 'POST')
+        {
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $text = $_POST['text'] ?? '';
+
+            Header('Content-Type: text/html; charset=UTF-8');
+            Header('X-Content-Type-Options: nosniff');
+            Header('Cache-Control: no-store');
+
+            if (!is_string($text) ||
+                mb_strlen($text) > Textview::PREVIEW_MAX_LENGTH)
+            {
+                Header('HTTP/1.1 413 Payload Too Large');
+                exit();
+            }
+
+            $textview = new Textview();
+            echo $textview->prepare($text, Textview::FORMAT_MARKDOWN);
+            exit();
+        }
+
         // Get the SESSION.lang if the user force a lang
         if (!empty($_SESSION['lang']))
             if (in_array($_SESSION['lang'], $langlist))

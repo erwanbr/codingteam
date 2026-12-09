@@ -115,7 +115,9 @@ class View {
             $this->news_id = $this->project_news->getId();
             $this->news_link = htmlspecialchars($this->project_news->getLink());
             $this->news_title = htmlspecialchars($this->project_news->getTitle());
-            $this->news_text = htmlspecialchars($this->project_news->getText());
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->news_text = htmlspecialchars(Textview::forEdition($this->project_news->getText(),
+                                                                     $this->project_news->getAllownl2br()));
             $this->allow_nl2br = $this->project_news->getAllownl2br();
 
             $this->edit = (int)$arr[0];
@@ -163,10 +165,9 @@ class View {
 
                     if (isset($_POST['title']) && isset($_POST['text']))
                     {
-                        if (isset($_POST['allow_nl2br']))
-                            $this->form_allow_nl2br = TRUE;
-                        else
-                            $this->form_allow_nl2br = FALSE;
+                        // Texts are now written in Markdown
+                        require_once(CT_BASEDIR.'/inc/classes/textview.php');
+                        $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
                         $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
                         $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);

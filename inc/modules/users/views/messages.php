@@ -117,10 +117,9 @@ class View {
 
             $text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
-            if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
-            else
-                $allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             if (!empty($text))
                 $this->messages->answer(array(
@@ -166,10 +165,9 @@ class View {
                 $this->form_message = $text;
             }
 
-            if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
-            else
-                $allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             if (!$this->form_error)
             {

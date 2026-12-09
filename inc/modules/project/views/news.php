@@ -141,7 +141,8 @@ class View {
             {
                 require_once(CT_BASEDIR.'/inc/classes/textview.php');    
                 $textview = new Textview();
-                $text = $textview->prepare($list[1][$i]['text']);
+                $text = $textview->prepare($list[1][$i]['text'],
+                                          $list[1][$i]['allow_nl2br'] ?? TRUE);
 
                 $user = getUser($list[1][$i]['authorid'], $this->ct_db);
 

@@ -645,10 +645,9 @@ class View {
             $this->form_title = $this->ct_db->cleanentry($_POST['title'], TRUE);
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
 
-            if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
-            else
-                $allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             if ($this->ct_session->isLogged())
             {
@@ -750,10 +749,9 @@ class View {
                 if (!is_scalar($value))
                     exit('Error.');
 
-            if (isset($_POST['allow_nl2br']))
-                $allow_nl2br = TRUE;
-            else
-                $allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);

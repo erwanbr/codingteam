@@ -208,7 +208,7 @@ class View {
                     $this->error->displayError(i18n('Reply not found.'), 0);
 
                 $this->post_text = $answer['text'];
-                $this->allow_nl2br = (bool)$answer['allow_nl2br'];
+                $this->allow_nl2br = (int)$answer['allow_nl2br'];
 
                 if (!$this->ct_session->isLogged())
                     exit('Error.');
@@ -353,10 +353,9 @@ class View {
             if (empty($this->form_text) || empty($this->form_title))
                 $this->form_error = i18n('Please write a title and a text.');
 
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             if ($this->ct_session->isLogged())
             {
@@ -436,10 +435,9 @@ class View {
             if (empty($this->form_text))
                 $this->form_error = i18n('Please write a text.');
 
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             if ($this->ct_session->isLogged())
             {
@@ -859,7 +857,8 @@ class View {
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
             elseif (!empty($this->post_text))
-                $value = htmlspecialchars($this->post_text);
+                $value = htmlspecialchars(Textview::forEdition($this->post_text,
+                                                               $this->allow_nl2br ?? TRUE));
             else
                 $value = '';
 
@@ -915,7 +914,8 @@ class View {
             if (!empty($this->form_text))
                 $value = htmlspecialchars($this->form_text);
             elseif (!empty($this->post_text))
-                $value = htmlspecialchars($this->post_text);
+                $value = htmlspecialchars(Textview::forEdition($this->post_text,
+                                                               $this->allow_nl2br ?? TRUE));
             else
                 $value = '';
 

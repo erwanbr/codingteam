@@ -113,7 +113,9 @@ class View {
             $this->project_website = htmlspecialchars($this->project->getWebsite());
             $this->project_paypalid = htmlspecialchars($this->project->getPaypal());
             $this->project_tags = htmlspecialchars($this->project->getTags());
-            $this->project_text = htmlspecialchars($this->project->getText());
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->project_text = htmlspecialchars(Textview::forEdition($this->project->getText(),
+                                                                        $this->project->getAllownl2br()));
             $this->project_allow_nl2br = $this->project->getAllownl2br();
             $this->project_paypalcur = $this->project->getCurrency();
             $this->project_license = $this->project->getLicense();
@@ -180,10 +182,9 @@ class View {
 
             $projects = getClass('projects.projects', $this->ct_db);
 
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))

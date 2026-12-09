@@ -57,10 +57,9 @@ class View {
 
         if (count($_POST))
         {
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             // Others variables
             $user = getUser($_SESSION['id'], $this->ct_db);
@@ -130,7 +129,8 @@ class View {
         if (!empty($this->form_text))
             $value = htmlspecialchars($this->form_text);
         elseif (!empty($txtval['text']))
-            $value = htmlspecialchars($txtval['text']);
+            $value = htmlspecialchars(Textview::forEdition($txtval['text'],
+                                                           $txtval['allow_nl2br']));
         else
             $value = '';
 

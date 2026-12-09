@@ -75,7 +75,9 @@ class View {
             $this->team_mailinglist = $this->team->getMailinglist();
             $this->team_logo = htmlspecialchars($this->team->getLogo());
             $this->team_xmppchatroom = htmlspecialchars($this->team->getXmppchatroom());
-            $this->team_text = htmlspecialchars($this->team->getText());
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->team_text = htmlspecialchars(Textview::forEdition($this->team->getText(),
+                                                                     $this->team->getAllownl2br()));
 
             $this->team_projects = explode(',', $this->team->getRelatedprojects());
 
@@ -113,10 +115,9 @@ class View {
                 if ($key != 'projects' && !is_scalar($value))
                     exit('Error.');
 
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             $this->form_name = $this->ct_db->cleanentry($_POST['name'], TRUE);
             if (empty($this->form_name))

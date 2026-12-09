@@ -3473,17 +3473,89 @@ msgstr ""
 msgid "Not enough values to proceed!"
 msgstr "Pas assez de valeurs pour procéder !"
 
-#: ../../inc/classes/textview.php:67
-msgid "Insert specified code:"
-msgstr "Insérer le code spécifié :"
+#: ../../inc/classes/textview.php
+msgid "Bold"
+msgstr "Gras"
 
-#: ../../inc/classes/textview.php:72
-msgid "Allow automatic line breaks"
-msgstr "Autoriser les retours automatiques à la ligne"
+#: ../../inc/classes/textview.php
+msgid "Italic"
+msgstr "Italique"
 
-#: ../../inc/classes/textview.php:75
-msgid "Authorized (X)HTML tags: %(markups)s."
-msgstr "Balises (X)HTML autorisées : %(markups)s."
+#: ../../inc/classes/textview.php
+msgid "Link"
+msgstr "Lien"
+
+#: ../../inc/classes/textview.php
+msgid "Image"
+msgstr "Image"
+
+#: ../../inc/classes/textview.php
+msgid "List"
+msgstr "Liste"
+
+#: ../../inc/classes/textview.php
+msgid "Numbered list"
+msgstr "Liste numérotée"
+
+#: ../../inc/classes/textview.php
+msgid "Quote"
+msgstr "Citation"
+
+#: ../../inc/classes/textview.php
+msgid "Inline code"
+msgstr "Code dans le texte"
+
+#: ../../inc/classes/textview.php
+msgid "Insert a code block"
+msgstr "Insérer un bloc de code"
+
+#: ../../inc/classes/textview.php
+msgid "Code block…"
+msgstr "Bloc de code…"
+
+#: ../../inc/classes/textview.php
+msgid "Formatting with %(markdown)s: %(examples)s."
+msgstr "Mise en forme en %(markdown)s : %(examples)s."
+
+#: ../../inc/classes/textview.php
+msgid "Strikethrough"
+msgstr "Barré"
+
+#: ../../inc/classes/textview.php
+msgid "Table"
+msgstr "Tableau"
+
+#: ../../inc/classes/textview.php
+msgid "Horizontal line"
+msgstr "Ligne horizontale"
+
+#: ../../inc/classes/textview.php
+msgid "Write"
+msgstr "Écrire"
+
+#: ../../inc/classes/textview.php
+msgid "Nothing to preview."
+msgstr "Rien à prévisualiser."
+
+#: ../../inc/classes/textview.php
+msgid "The preview is not available."
+msgstr "L'aperçu n'est pas disponible."
+
+#: ../../inc/classes/textview.php
+msgid "This text was written before Markdown and has been converted: check it before saving."
+msgstr "Ce texte a été écrit avant le passage à Markdown et vient d'être converti : vérifiez-le avant d'enregistrer."
+
+#: ../../inc/classes/textview.php
+msgid "bold"
+msgstr "gras"
+
+#: ../../inc/classes/textview.php
+msgid "italic"
+msgstr "italique"
+
+#: ../../inc/classes/textview.php
+msgid "list"
+msgstr "liste"
 
 #: ../../inc/classes/session.xmpp.php:136
 #: ../../inc/classes/session.xmpp.php:178

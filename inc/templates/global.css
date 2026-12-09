@@ -2522,3 +2522,142 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 
 
+
+
+/* MARKDOWN EDITOR AND TEXTS */
+#page .mdeditor {
+  display: block;
+}
+
+#page .mdeditor_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+#page .mdeditor_toolbar[hidden] {
+  display: none;
+}
+
+#page .mdeditor_button {
+  min-width: 2em;
+  height: 2em;
+  padding: 0 0.4em;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #f7f7f7;
+  color: #333;
+  cursor: pointer;
+}
+
+#page .mdeditor_button:hover, #page .mdeditor_button:focus {
+  background: #e8e8e8;
+}
+
+#page .mdeditor_tabs {
+  display: inline-flex;
+  margin-right: 0.8em;
+}
+
+#page .mdeditor_tab {
+  height: 2em;
+  padding: 0 0.8em;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+}
+
+#page .mdeditor_tab:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+#page .mdeditor_tab:last-child {
+  border-left: none;
+  border-radius: 0 3px 3px 0;
+}
+
+#page .mdeditor_tab_active {
+  background: #e8e8e8;
+  color: #000;
+  font-weight: bold;
+}
+
+#page .mdeditor_buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+#page .mdeditor_buttons[hidden], #page .mdeditor_preview[hidden],
+#page .mdeditor textarea[hidden] {
+  display: none;
+}
+
+#page .mdeditor textarea {
+  box-sizing: border-box;
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  resize: vertical;
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
+  line-height: 1.4em;
+}
+
+#page .mdeditor_preview {
+  display: block;
+  box-sizing: border-box;
+  width: 98%;
+  padding: 0.5em 1em;
+  border: 1px dashed #ccc;
+  text-align: justify;
+  line-height: 1.5em;
+}
+
+#page .mdeditor_preview.mdeditor_loading {
+  opacity: 0.5;
+}
+
+#page .mdeditor_notice {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0.4em 0.8em;
+  border-left: 3px solid #e0a800;
+  background: #fff8e1;
+}
+
+#page .mdeditor_lang {
+  height: 2em;
+  margin-left: 0.5em;
+  max-width: 14em;
+}
+
+#page .mdeditor_help {
+  display: block;
+  margin-top: 2px;
+}
+
+#page .mdeditor_help code, #page .usertextcontent :not(pre) > code,
+#page .project-news .content :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
+}
+
+#page .usertextcontent h5, #page .usertextcontent h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+}
+
+#page .usertextcontent img {
+  max-width: 100%;
+}
+
+#page .usertextcontent table th, #page .usertextcontent table td {
+  padding: 0.2em 0.6em;
+  border: 1px solid #ddd;
+}

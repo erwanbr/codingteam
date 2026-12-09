@@ -119,7 +119,10 @@ class View {
                         $this->error->displayError(i18n('This page is not writable by everyone.'), 0);
                 }
 
-                $this->page_content = $this->project_doc->getText();
+                // Texts written before Markdown are converted to Markdown
+                require_once(CT_BASEDIR.'/inc/classes/textview.php');
+                $this->page_content = Textview::forEdition($this->project_doc->getText(),
+                                                           $this->project_doc->getAllownl2br());
             }
             else
                 $this->page_content = i18n('This is a new page!');
@@ -313,10 +316,9 @@ class View {
             else
                 $this->form_rule = TRUE;
 
-            if (isset($_POST['allow_nl2br']))
-                $this->form_allow_nl2br = TRUE;
-            else
-                $this->form_allow_nl2br = FALSE;
+            // Texts are now written in Markdown
+            require_once(CT_BASEDIR.'/inc/classes/textview.php');
+            $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
             $this->form_log = $this->ct_db->cleanentry($_POST['log'], TRUE);
