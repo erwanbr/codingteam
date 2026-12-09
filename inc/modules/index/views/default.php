@@ -117,9 +117,12 @@ class View {
                 break;
 
             case 'tags':
-                $this->keyword = urldecode($this->keyword);
-                $this->header = i18n('Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</strong>.', array('tag' => $this->keyword));
-                $title = i18n('Browsing projects available related to %(tag)s', array('tag' => $this->keyword));
+                // Decode the raw tag first, then escape it for the page:
+                // escaping before urldecode() let "%3Cscript%3E" through.
+                $this->keyword = urldecode($this->page[4]);
+                $html_tag = htmlspecialchars($this->keyword);
+                $this->header = i18n('Browsing <strong>%d</strong> projects available related to <strong>%(tag)s</strong>.', array('tag' => str_replace('%', '%%', $html_tag)));
+                $title = i18n('Browsing projects available related to %(tag)s', array('tag' => $html_tag));
                 break;
             }
 
@@ -254,7 +257,9 @@ class View {
                                  $orderby, 'LIMIT '.$start.','.$max,
                                  strtoupper($rule));
 
-            if ($this->listby != 'all')
+            if ($this->listby == 'tags')
+                $link = '/tags/'.htmlspecialchars(rawurlencode($this->keyword)).'/';
+            elseif ($this->listby != 'all')
                 $link = '/'.$this->listby.'/'.$this->keyword.'/';
             else
                $link = '/';
@@ -264,7 +269,9 @@ class View {
             $number = i18nNumber($projects_list[0], $this->lang);
             $page_data['subtitle'] = sprintf($this->header, $number);
 
-            if ($this->listby != 'all' && !empty($this->keyword))
+            if ($this->listby == 'tags' && !empty($this->keyword))
+                $link = '/tags/'.htmlspecialchars(rawurlencode($this->keyword));
+            elseif ($this->listby != 'all' && !empty($this->keyword))
                 $link = '/'.$this->listby.'/'.$this->keyword;
             else
                 $link = '';
