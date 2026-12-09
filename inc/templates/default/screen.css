@@ -244,6 +244,89 @@ div#globalmenu #entries li a i {
   padding-right: 40px;
 }
 
+/* HEADER LOGIN FORM (anonymous visitors) */
+#header_page #loginform form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#header_page #loginform input[type="text"],
+#header_page #loginform input[type="password"] {
+  width: 110px;
+  height: 29px;
+  padding: 0 10px 0 28px;
+  border: 1px {color_300} solid;
+  border-radius: 15px;
+  color: {color_900};
+  background-color: {color_50};
+  /* The icon is set inline by head_member.php: show it once, on the left */
+  background-repeat: no-repeat;
+  background-position: 9px center;
+  font-size: 0.90em;
+}
+
+#header_page #loginform input[type="text"]:focus,
+#header_page #loginform input[type="password"]:focus {
+  outline: none;
+  border-color: {color_500};
+}
+
+#header_page #loginform div.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85em;
+  color: {color_600};
+}
+
+#header_page #loginform input.submit {
+  height: 29px;
+  padding: 0 14px;
+  border-radius: 15px;
+  color: #fff;
+  background-color: {color_500};
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#header_page #loginform input.submit:hover {
+  filter: brightness(1.1);
+}
+
+#header_page #userlinks {
+  float: right;
+  margin-right: 15px;
+}
+
+#header_page #userlinks ul.login {
+  list-style: none;
+}
+
+#header_page #userlinks a {
+  display: inline-flex;
+  align-items: center;
+  height: 47px;
+  margin-left: 12px;
+  font-size: 0.85em;
+  color: {color_600};
+}
+
+#header_page #userlinks a img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Icons only: the text stays for screen readers, the link has a title */
+#header_page #userlinks a span.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* HEADER SEARCH BAR */
 #header_page form {
   float: right;

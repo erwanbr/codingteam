@@ -3901,6 +3901,10 @@ msgstr "Jabber ID :"
 msgid "Password:"
 msgstr "Mot de passe :"
 
+#: ../../inc/modules/head_member/head_member.php:109
+msgid "Password"
+msgstr "Mot de passe"
+
 #: ../../inc/modules/users/templates/register.tpl:60
 msgid "Retype your password:"
 msgstr "Retapez votre mot de passe :"

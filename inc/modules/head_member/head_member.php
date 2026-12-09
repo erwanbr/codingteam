@@ -106,12 +106,12 @@ class head_member {
 
             if (CT_AUTHENTIFICATION_METHOD == 'sql')
                 echo '
-                  <input type="text" size="15" maxlength="255" name="login_nickname" tabindex="1" style="background-image: url(\'public/images/icons/user-profile.png\');" />
-                  <input type="password" size="15" maxlength="255" name="login_password" tabindex="2" style="background-image: url(\'public/images/icons/license.png\');" />
+                  <input type="text" size="15" maxlength="255" name="login_nickname" tabindex="1" placeholder="'.i18n('Nickname').'" aria-label="'.i18n('Nickname').'" style="background-image: url(\'public/images/icons/user-profile.png\');" />
+                  <input type="password" size="15" maxlength="255" name="login_password" tabindex="2" placeholder="'.i18n('Password').'" aria-label="'.i18n('Password').'" style="background-image: url(\'public/images/icons/license.png\');" />
                   <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
             elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
                 echo '
-                  <input type="text" size="15" maxlength="255" name="login_jabberid" tabindex="1" style="background-image: url(\'public/images/icons/xmpp.png\');" />
+                  <input type="text" size="15" maxlength="255" name="login_jabberid" tabindex="1" placeholder="'.rtrim(i18n('Jabber ID:'), ' :').'" aria-label="'.rtrim(i18n('Jabber ID:'), ' :').'" style="background-image: url(\'public/images/icons/xmpp.png\');" />
                   <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
 
             echo '
@@ -121,9 +121,9 @@ class head_member {
 
             <div id="userlinks">
               <ul class="login">
-                  <a href="users/register">
+                  <a href="users/register" title="'.i18n('Register a new account').'">
                     <img src="public/images/icons/user-register_24.png" alt="register" /><span class="title">'.i18n('Register a new account').'</span></a>
-                  <a href="users/password">
+                  <a href="users/password" title="'.i18n('Retrieve your password').'">
                     <img src="public/images/icons/user-passwordretrieve_24.png" alt="password retrieve" /><span class="title">'.i18n('Retrieve your password').'</span></a>
               </ul>
             </div>
