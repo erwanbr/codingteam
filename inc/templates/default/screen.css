@@ -32,7 +32,9 @@ html, body {
 
 a:link, a:visited {
   color: {color_800};
-  background: transparent;
+  /* background-color only: the shorthand would wipe the inline icons
+     (background-image + no-repeat) of many links */
+  background-color: transparent;
   text-decoration: none;
   outline: none;
   transition: all linear 0.3s;
@@ -40,7 +42,7 @@ a:link, a:visited {
 
 a:hover {
   color: {color_500};
-  background: transparent;
+  background-color: transparent;
   text-decoration: underline;
 }
 
