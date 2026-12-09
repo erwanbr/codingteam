@@ -174,23 +174,28 @@ class View {
         else
             $page_data['static'] = FALSE;
 
-        // Statisctics
-        $nbu = i18nNumber($users->getUsersNumber(), $this->lang);
-        $nbp = i18nNumber($this->project->countProjects(), $this->lang);
-
-        $page_data['stats_projects'] = $nbp;
-        $page_data['stats_users'] = $nbu;
-
-        // Projects statistics
+        // Statistics: one card per kind of content, each with its total,
+        // a 12-month trend and the latest public items.
         $pr_commits = getClass('projects.commits', $this->ct_db);
         $pr_bugs = getClass('project.bugs', $this->ct_db);
         $pr_forum = getClass('project.forum', $this->ct_db);
         $pr_doc = getClass('project.doc', $this->ct_db);
 
-        $page_data['stats_bugs'] = i18nNumber($pr_bugs->count(), $this->lang);
-        $page_data['stats_ci'] = i18nNumber($pr_commits->count(), $this->lang);
-        $page_data['stats_forum'] = i18nNumber($pr_forum->count(), $this->lang);
-        $page_data['stats_doc'] = i18nNumber($pr_doc->count(), $this->lang);
+        $totals = array('projects' => (int)$this->project->countProjects(),
+                        'users'    => (int)$users->getUsersNumber(),
+                        'bugs'     => (int)$pr_bugs->count(),
+                        'commits'  => (int)$pr_commits->count(),
+                        'forum'    => (int)$pr_forum->count(),
+                        'doc'      => (int)$pr_doc->count());
+
+        $page_data['stats_projects'] = i18nNumber($totals['projects'], $this->lang);
+        $page_data['stats_users'] = i18nNumber($totals['users'], $this->lang);
+        $page_data['stats_bugs'] = i18nNumber($totals['bugs'], $this->lang);
+        $page_data['stats_ci'] = i18nNumber($totals['commits'], $this->lang);
+        $page_data['stats_forum'] = i18nNumber($totals['forum'], $this->lang);
+        $page_data['stats_doc'] = i18nNumber($totals['doc'], $this->lang);
+
+        $page_data['stats_cards'] = $this->statsCards($totals, $page_data);
 
         // Projects browsing
         $projects = $this->project;
@@ -370,6 +375,228 @@ class View {
         }
 
         return $page_data;
+    }
+
+    /**
+     * Statistics cards
+     *
+     * Build the data of the home page statistics cards: label, total,
+     * items added in the last 30 days, a 12-month series and the latest
+     * public items, each with a link.
+     */
+    private function statsCards($totals, $page_data)
+    {
+        // table, date column, icon, label, latest items title
+        $cards = array(
+            'projects' => array('projects', 'date', 'projects',
+                                '%(val)s registered projects',
+                                'Latest projects'),
+            'users'    => array('users', 'date', 'users',
+                                '%(val)s registered users',
+                                'Latest members'),
+            'bugs'     => array('projects_bugs', 'datetime', 'bugs',
+                                '%(val)s tasks reported',
+                                'Latest tasks'),
+            'commits'  => array('projects_commits', 'datetime', 'commits',
+                                '%(val)s commits stored',
+                                'Latest commits'),
+            'forum'    => array('projects_forum', 'datetime', 'forumtopics',
+                                '%(val)s forum topics',
+                                'Latest forum topics'),
+            'doc'      => array('projects_doc', 'datetime', 'doc',
+                                '%(val)s documentation pages',
+                                'Latest documentation changes'));
+
+        $formatted = array('projects' => $page_data['stats_projects'],
+                           'users'    => $page_data['stats_users'],
+                           'bugs'     => $page_data['stats_bugs'],
+                           'commits'  => $page_data['stats_ci'],
+                           'forum'    => $page_data['stats_forum'],
+                           'doc'      => $page_data['stats_doc']);
+
+        $result = array();
+        $i = 1;
+        foreach ($cards as $key => list($table, $column, $icon, $label, $latest))
+        {
+            $series = $this->monthlySeries($table, $column);
+            $recent = $this->countSince($table, $column, 30);
+
+            $result[] = array(
+                'key'      => $key,
+                'num'      => $i++,
+                'icon'     => 'public/images/icons/homepage_grid_'.$icon.'.png',
+                'total'    => $totals[$key],
+                'label'    => i18n($label, array('val' => '<strong class="statcard_value" data-count="'.$totals[$key].'">'.$formatted[$key].'</strong>')),
+                'recent'   => $recent,
+                'trend'    => i18n('+%(val)s in the last 30 days', array('val' => i18nNumber($recent, $this->lang))),
+                'series'   => $series,
+                'max'      => max(1, max(array_column($series, 'count'))),
+                'latest_title' => i18n($latest),
+                'latest'   => $this->latestItems($key));
+        }
+
+        return $result;
+    }
+
+
+    /**
+     * Monthly series
+     *
+     * Count the rows of a table created in each of the last 12 months,
+     * oldest first. The current month is the last one.
+     */
+    private function monthlySeries($table, $column)
+    {
+        $first = new DateTimeImmutable('first day of this month 00:00:00');
+        $first = $first->modify('-11 months');
+
+        $rows = $this->ct_db->select($table,
+                    array($column => array($first->format('Y-m-d H:i:s'),
+                                           date('Y-m-d H:i:s', time() + 86400),
+                                           'BETWEEN')),
+                    'LEFT(`'.$column.'`, 7) AS month, COUNT(*) AS n',
+                    'GROUP BY month');
+
+        $counts = array();
+        foreach ((array)$rows as $row)
+            $counts[$row['month']] = (int)$row['n'];
+
+        $series = array();
+        for ($m = 0; $m < 12; $m++)
+        {
+            $month = $first->modify('+'.$m.' months')->format('Y-m');
+            $series[] = array('month' => $month,
+                              'count' => $counts[$month] ?? 0);
+        }
+
+        return $series;
+    }
+
+
+    /**
+     * Count since
+     *
+     * Count the rows of a table created in the last $days days.
+     */
+    private function countSince($table, $column, $days)
+    {
+        $rows = $this->ct_db->select($table,
+                    array($column => array(date('Y-m-d H:i:s', time() - 86400 * $days),
+                                           date('Y-m-d H:i:s', time() + 86400),
+                                           'BETWEEN')),
+                    'COUNT(*) AS n');
+
+        return (int)($rows[0]['n'] ?? 0);
+    }
+
+
+    /**
+     * Latest items
+     *
+     * The 5 latest items of a kind. Items of private or not yet validated
+     * projects are left out, so are hidden documentation pages and banned
+     * or deleted users.
+     */
+    private function latestItems($key)
+    {
+        $public = 'p.`is_private` = 0 AND p.`is_valid` = 1';
+        $limit = 'LIMIT 5';
+
+        switch ($key)
+        {
+        case 'projects':
+            $rows = $this->ct_db->select('projects',
+                        array('is_valid' => TRUE, 'is_private' => FALSE),
+                        '`name`, `dbname`, `date`', 'ORDER BY `date` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+                $items[] = array('link' => 'project/'.$r['dbname'],
+                                 'name' => $r['name'],
+                                 'info' => '',
+                                 'date' => $r['date']);
+            break;
+
+        case 'users':
+            $rows = $this->ct_db->select('users',
+                        "WHERE `level` IN ('administrator', 'member')",
+                        '`nickname`, `date`', 'ORDER BY `date` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+                $items[] = array('link' => 'users/show/'.rawurlencode($r['nickname']),
+                                 'name' => $r['nickname'],
+                                 'info' => '',
+                                 'date' => $r['date']);
+            break;
+
+        case 'bugs':
+            $rows = $this->ct_db->select('',
+                        'FROM `projects_bugs` b JOIN `projects` p ON p.`id` = b.`projectid` WHERE '.$public,
+                        'b.`id`, b.`id_projectunique`, b.`name`, b.`datetime`, p.`name` AS project, p.`dbname`',
+                        'ORDER BY b.`datetime` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+                $items[] = array('link' => 'project/'.$r['dbname'].'/bugs/show/'.($r['id_projectunique'] ?? $r['id']),
+                                 'name' => map_str($r['name'], 60),
+                                 'info' => $r['project'],
+                                 'date' => $r['datetime']);
+            break;
+
+        case 'commits':
+            $rows = $this->ct_db->select('',
+                        'FROM `projects_commits` c JOIN `projects` p ON p.`id` = c.`projectid` WHERE '.$public,
+                        'c.`log`, c.`author`, c.`datetime`, p.`name` AS project, p.`dbname`',
+                        'ORDER BY c.`datetime` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+            {
+                $log = trim(strtok((string)$r['log'], "\n"));
+                $items[] = array('link' => 'project/'.$r['dbname'].'/timeline',
+                                 'name' => map_str($log !== '' ? $log : '…', 60),
+                                 'info' => $r['project'].' · '.$r['author'],
+                                 'date' => $r['datetime']);
+            }
+            break;
+
+        case 'forum':
+            $rows = $this->ct_db->select('',
+                        'FROM `projects_forum` f JOIN `projects` p ON p.`id` = f.`projectid` WHERE '.$public,
+                        'f.`id`, f.`title`, f.`datetime`, p.`name` AS project, p.`dbname`',
+                        'ORDER BY f.`datetime` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+                $items[] = array('link' => 'project/'.$r['dbname'].'/forum/show/'.$r['id'],
+                                 'name' => map_str($r['title'], 60),
+                                 'info' => $r['project'],
+                                 'date' => $r['datetime']);
+            break;
+
+        case 'doc':
+            $rows = $this->ct_db->select('',
+                        'FROM `projects_doc` d JOIN `projects` p ON p.`id` = d.`projectid` WHERE d.`is_public` = 1 AND '.$public,
+                        'd.`link`, d.`log`, d.`datetime`, p.`name` AS project, p.`dbname`',
+                        'ORDER BY d.`datetime` DESC '.$limit);
+            $items = array();
+            foreach ((array)$rows as $r)
+                $items[] = array('link' => 'project/'.$r['dbname'].'/doc/'.rawurlencode($r['link']),
+                                 'name' => $r['link'],
+                                 'info' => $r['project'].($r['log'] !== '' ? ' · '.map_str($r['log'], 40) : ''),
+                                 'date' => $r['datetime']);
+            break;
+
+        default:
+            $items = array();
+        }
+
+        // Everything below goes to the page as is: escape it here.
+        foreach ($items as &$item)
+        {
+            $item['link'] = htmlspecialchars($item['link']);
+            $item['name'] = htmlspecialchars($item['name']);
+            $item['info'] = htmlspecialchars($item['info']);
+            $item['date'] = i18nDate(mb_substr($item['date'], 0, 10), $this->lang);
+        }
+
+        return $items;
     }
 
     function showAPI()

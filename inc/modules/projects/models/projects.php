@@ -206,7 +206,8 @@ class Projects {
      */
     function countProjects()
     {
-        return count($this->ct_db->select('projects', FALSE, 'id'));
+        $sql = $this->ct_db->select('projects', FALSE, 'COUNT(id)');
+        return (int)$sql[0]['COUNT(id)'];
     }
 
 

@@ -50,15 +50,35 @@
 <p class="spacer">&nbsp;</p>
 
 <h2><?=i18n('A few statistics');?></h2>
-<div class="grid">
-  <div class="left_column">
-    <div class="cell cell1" style="background-image: url('public/images/icons/homepage_grid_projects.png');"><?=i18n('%(val)s registered projects', array('val' => '<strong>'.$stats_projects.'</strong>'));?></div>
-    <div class="cell cell3" style="background-image: url('public/images/icons/homepage_grid_bugs.png');"><?=i18n('%(val)s tasks reported', array('val' => '<strong>'.$stats_bugs.'</strong>'));?></div>
-    <div class="cell cell5" style="background-image: url('public/images/icons/homepage_grid_forumtopics.png');"><?=i18n('%(val)s forum topics', array('val' => '<strong>'.$stats_forum.'</strong>'));?></div>
-  </div>
-  <div class="right_column">
-    <div class="cell cell2" style="background-image: url('public/images/icons/homepage_grid_users.png');"><?=i18n('%(val)s registered users', array('val' => '<strong>'.$stats_users.'</strong>'));?></div>
-    <div class="cell cell4" style="background-image: url('public/images/icons/homepage_grid_commits.png');"><?=i18n('%(val)s commits stored', array('val' => '<strong>'.$stats_ci.'</strong>'));?></div>
-    <div class="cell cell6" style="background-image: url('public/images/icons/homepage_grid_doc.png');"><?=i18n('%(val)s documentation pages', array('val' => '<strong>'.$stats_doc.'</strong>'));?></div>
-  </div>
+<div class="homestats" id="homestats">
+<?php foreach ($stats_cards as $card): ?>
+  <details class="statcard statcard<?=$card['num'];?>" name="homestats">
+    <summary>
+      <span class="statcard_icon" style="background-image: url('<?=$card['icon'];?>');"></span>
+      <span class="statcard_label"><?=$card['label'];?></span>
+      <span class="statcard_trend<?php if ($card['recent'] == 0): ?> statcard_trend_none<?php endif; ?>"><?=$card['trend'];?></span>
+      <svg class="statcard_spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="<?=i18n('Last 12 months');?>">
+<?php foreach ($card['series'] as $n => $point): ?>
+<?php $h = $point['count'] > 0 ? max(2, round(28 * $point['count'] / $card['max'])) : 1; ?>
+        <rect x="<?=$n * 10;?>" y="<?=30 - $h;?>" width="8" height="<?=$h;?>" data-month="<?=$point['month'];?>" data-count="<?=$point['count'];?>"><title><?=$point['month'];?> : <?=$point['count'];?></title></rect>
+<?php endforeach; ?>
+      </svg>
+      <span class="statcard_more" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+    </summary>
+    <div class="statcard_detail">
+      <h3><?=$card['latest_title'];?></h3>
+<?php if (count($card['latest']) > 0): ?>
+      <ul>
+<?php foreach ($card['latest'] as $item): ?>
+        <li><a href="<?=$item['link'];?>"><?=$item['name'];?></a>
+          <span class="text_minus"><?php if ($item['info'] !== ''): ?><?=$item['info'];?> · <?php endif; ?><?=$item['date'];?></span></li>
+<?php endforeach; ?>
+      </ul>
+<?php else: ?>
+      <p><em><?=i18n('Nothing public yet.');?></em></p>
+<?php endif; ?>
+    </div>
+  </details>
+<?php endforeach; ?>
 </div>
+<script type="text/javascript" src="public/home-stats.js"></script>

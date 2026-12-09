@@ -21,92 +21,138 @@ div.content_right {
 }
 
 
-/* MULTICOLORED GRIDS */
-div.grid {
+/* HOME PAGE STATISTICS CARDS */
+div.homestats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   margin: 10px 0px 10px 0px;
-  position: relative;
+  align-items: start;
 }
 
-div.grid div.left_column {
-  position: absolute;
-  width: 50%
-}
-
-div.grid div.right_column {
-  position: relative;
-  margin-left: 50%;
-  width: 50%;
-}
-
-div.cell {
-  background-position: 10px center;
-  background-repeat: no-repeat;
-  padding: 25px 5px 25px 70px;
+details.statcard {
   color: {color_50};
+  background-color: {color_700};
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-div.cell strong {
+details.statcard1, details.statcard4 { background-color: {color_800}; }
+details.statcard2, details.statcard5 { background-color: {color_600}; }
+
+details.statcard:hover, details.statcard[open] {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+details.statcard summary {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  grid-template-areas: "icon label more"
+                       "icon trend more"
+                       "spark spark spark";
+  column-gap: 8px;
+  padding: 12px 12px 8px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.statcard summary::-webkit-details-marker {
+  display: none;
+}
+
+details.statcard summary:focus-visible {
+  outline: 2px solid {color_50};
+  outline-offset: -4px;
+}
+
+span.statcard_icon {
+  grid-area: icon;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 48px;
+}
+
+span.statcard_label { grid-area: label; }
+
+span.statcard_label strong {
   display: block;
+  font-size: 1.6em;
+  font-variant-numeric: tabular-nums;
 }
 
-div.cell1 {
-  background-color: {color_800};
+span.statcard_trend {
+  grid-area: trend;
+  font-size: 0.85em;
+  opacity: 0.85;
 }
 
-div.cell2 {
-  background-color: {color_600};
+span.statcard_trend_none { opacity: 0.55; }
+
+span.statcard_more {
+  grid-area: more;
+  align-self: center;
+  transition: transform 0.2s ease;
 }
 
-div.cell3 {
-  background-color: {color_700};
+details.statcard[open] span.statcard_more { transform: rotate(180deg); }
+
+svg.statcard_spark {
+  grid-area: spark;
+  width: 100%;
+  height: 30px;
+  margin-top: 8px;
 }
 
-div.cell4 {
-  background-color: {color_800};
+svg.statcard_spark rect {
+  fill: {color_50};
+  opacity: 0.45;
+  transition: opacity 0.1s ease;
 }
 
-div.cell5 {
-  background-color: {color_600};
+svg.statcard_spark rect:last-of-type { opacity: 0.75; }
+svg.statcard_spark rect:hover { opacity: 1; }
+
+div.statcard_detail {
+  background-color: {color_50};
+  color: {color_900};
+  padding: 8px 12px 10px 12px;
 }
 
-div.cell6 {
-  background-color: {color_700};
+div.statcard_detail h3 {
+  margin: 0 0 6px 0;
+  font-size: 1em;
+}
+
+div.statcard_detail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+div.statcard_detail li {
+  padding: 3px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+div.statcard_detail li span.text_minus {
+  display: block;
+  font-size: 0.85em;
+}
+
+@media (max-width: 1100px) {
+  div.homestats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 800px) {
-  div.grid div.left_column {
-    position: inherit;
-    width: 100%;
-  }
+  div.homestats { grid-template-columns: minmax(0, 1fr); }
+}
 
-  div.grid div.right_column {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  div.cell1 {
-    background-color: {color_800};
-  }
-
-  div.cell2 {
-    background-color: {color_800};
-  }
-
-  div.cell3 {
-    background-color: {color_700};
-  }
-
-  div.cell4 {
-    background-color: {color_700};
-  }
-
-  div.cell5 {
-    background-color: {color_600};
-  }
-
-  div.cell6 {
-    background-color: {color_600};
-  }
+@media (prefers-reduced-motion: reduce) {
+  details.statcard, span.statcard_more, svg.statcard_spark rect { transition: none; }
+  details.statcard:hover, details.statcard[open] { transform: none; }
 }
 
 

@@ -65,7 +65,8 @@ class User {
      */
     function getUsersNumber()
     {
-        return count($this->ct_db->select('users', FALSE));
+        $sql = $this->ct_db->select('users', FALSE, 'COUNT(id)');
+        return (int)$sql[0]['COUNT(id)'];
     }
 
 

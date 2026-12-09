@@ -5368,6 +5368,34 @@ msgstr "%(val)s sujets"
 msgid "%(val)s documentation pages"
 msgstr "%(val)s pages"
 
+#: inc/modules/index/views/default.php
+msgid "%(val)s tasks reported"
+msgstr "%(val)s tâches"
+
+#: inc/modules/index/views/default.php
+msgid "+%(val)s in the last 30 days"
+msgstr "+%(val)s ces 30 derniers jours"
+
+#: inc/modules/index/templates/default.tpl
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+#: inc/modules/index/views/default.php
+msgid "Latest members"
+msgstr "Derniers inscrits"
+
+#: inc/modules/index/views/default.php
+msgid "Latest tasks"
+msgstr "Dernières tâches"
+
+#: inc/modules/index/views/default.php
+msgid "Latest documentation changes"
+msgstr "Dernières modifications de la documentation"
+
+#: inc/modules/index/templates/default.tpl
+msgid "Nothing public yet."
+msgstr "Rien de public pour l'instant."
+
 #: ../../inc/modules/index/templates/default.tpl:29
 msgid "Most downloaded projects"
 msgstr "Projets les plus téléchargés"
