@@ -410,6 +410,7 @@ class View {
             else
                 $value = htmlspecialchars($this->page_content);
 
+            $textview->setProjectLanguages($this->project->getLanguages());
             $construct['textview'] = $textview->loadView($value, $allow);
             $construct['form_error'] = $this->form_error;
 

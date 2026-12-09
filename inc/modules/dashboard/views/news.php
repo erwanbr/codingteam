@@ -279,6 +279,7 @@ class View {
 
         require_once(CT_BASEDIR.'/inc/classes/textview.php');    
         $textview = new TextView();
+        $textview->setProjectLanguages($this->project->getLanguages());
         $construct['textview'] = $textview->loadView($value, $check);
 
         return $construct;

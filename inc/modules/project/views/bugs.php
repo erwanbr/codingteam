@@ -1193,6 +1193,7 @@ class View {
             else
                 $value = '';
 
+            $textview->setProjectLanguages($this->project->getLanguages());
             $construct['textview'] = $textview->loadView($value, TRUE, TRUE);
 
             if (!$this->ct_session->isLogged())
@@ -1247,6 +1248,7 @@ class View {
 
             $construct['type'] = $this->type;
 
+            $textview->setProjectLanguages($this->project->getLanguages());
             if (!empty($this->form_text))
                 $construct['txt'] = $textview->loadView(htmlspecialchars($this->form_text),
                                                         TRUE, TRUE);

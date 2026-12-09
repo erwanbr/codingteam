@@ -111,6 +111,27 @@ class Textview {
     /** TRUE once a text written before Markdown was converted for edition */
     private static $converted = FALSE;
 
+    /** Languages of the current project, listed first in the editor */
+    private $project_languages = array();
+
+
+    /**
+     * Set project languages
+     *
+     * List the languages of a project first in the code block menu.
+     * @param $languages
+     *   The languages of the project, as stored (keys separated by spaces).
+     */
+    function setProjectLanguages($languages)
+    {
+        $known = self::getLanguages();
+        $this->project_languages = array();
+
+        foreach (preg_split('/\s+/', (string)$languages, -1, PREG_SPLIT_NO_EMPTY) as $key)
+            if (array_key_exists($key, $known))
+                $this->project_languages[$key] = $known[$key];
+    }
+
 
     /**
      * Load the view
@@ -130,6 +151,7 @@ class Textview {
     function loadView ($value, $check=TRUE, $serious=FALSE, $tiny=FALSE)
     {
         $languages = self::getLanguages();
+        uasort($languages, 'strnatcasecmp');
 
         $buttons = array(array('bold', 'fa-bold', i18n('Bold'), 'Ctrl+B'),
                          array('italic', 'fa-italic', i18n('Italic'), 'Ctrl+I'),
@@ -168,9 +190,29 @@ class Textview {
         $view .= '<select class="mdeditor_lang" title="'.
                  i18n('Insert a code block').'">'.
                  '<option value="">'.i18n('Code block…').'</option>';
-        foreach ($languages as $key => $name)
-            $view .= '<option value="'.htmlspecialchars($key).'">'.
-                     htmlspecialchars($name).'</option>';
+
+        $option = function ($key, $name)
+        {
+            return '<option value="'.htmlspecialchars($key).'">'.
+                   htmlspecialchars($name).'</option>';
+        };
+
+        if ($this->project_languages)
+        {
+            // Languages of the project first, then all the others
+            $view .= '<optgroup label="'.i18n('Languages of the project').'">';
+            foreach ($this->project_languages as $key => $name)
+                $view .= $option($key, $name);
+            $view .= '</optgroup><optgroup label="'.i18n('Other languages').'">';
+            foreach ($languages as $key => $name)
+                if (!isset($this->project_languages[$key]))
+                    $view .= $option($key, $name);
+            $view .= '</optgroup>';
+        }
+        else
+            foreach ($languages as $key => $name)
+                $view .= $option($key, $name);
+
         $view .= '</select></span></span>';
 
         $view .= '<textarea name="text" class="mdeditor_text" cols="100" '.

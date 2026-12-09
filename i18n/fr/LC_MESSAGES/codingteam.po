@@ -3546,6 +3546,14 @@ msgid "This text was written before Markdown and has been converted: check it be
 msgstr "Ce texte a été écrit avant le passage à Markdown et vient d'être converti : vérifiez-le avant d'enregistrer."
 
 #: ../../inc/classes/textview.php
+msgid "Languages of the project"
+msgstr "Langages du projet"
+
+#: ../../inc/classes/textview.php
+msgid "Other languages"
+msgstr "Autres langages"
+
+#: ../../inc/classes/textview.php
 msgid "bold"
 msgstr "gras"
 
