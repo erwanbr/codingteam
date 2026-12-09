@@ -78,6 +78,23 @@ function i18n($str, $args=array())
 
 
 /**
+ * Is release file
+ *
+ * Check that the file of a download is a plain file name (a file uploaded
+ * in the releases directory), not an URL or a path.
+ * @param $file
+ *   The file of the download.
+ * @return
+ *   A boolean.
+ */
+function is_release_file($file)
+{
+    return is_string($file) && $file !== '' && $file === basename($file) &&
+           $file != '.' && $file != '..' && strpos($file, ':') === FALSE;
+}
+
+
+/**
  * CSRF token
  *
  * Get the anti-CSRF token of the current session (created if needed).

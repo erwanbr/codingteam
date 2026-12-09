@@ -104,7 +104,11 @@ class View {
         if (isset($_POST['delete-file']))
         {
             $file = $this->ct_db->cleanentry($_POST['delete-file'], TRUE);
-            if (file_exists($this->folder.'/'.$file))
+
+            // Only a file of this briefcase (no "../", no sub-directory)
+            if ($file !== '' && $file === basename($file) &&
+                $file != '.' && $file != '..' &&
+                is_file($this->folder.'/'.$file))
                 unlink($this->folder.'/'.$file);
 
             Header('Location: '.CT_BASEURL.'users/briefcase');

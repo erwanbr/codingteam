@@ -145,8 +145,11 @@ class View {
                         $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
 
                     $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
-        
-                    if (file_exists($file) && is_file($file))
+
+                    // getFile() may be an URL typed by the user: only delete
+                    // a real file of the releases directory.
+                    if (is_release_file($this->project_downloads->getFile()) &&
+                        is_file($file))
                         unlink($file);
 
                     $new = $this->project->getDownloads() - $this->project_downloads->getDownloads();
@@ -227,14 +230,18 @@ class View {
                         {
                             $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/releases/'.$this->project_downloads->getFile();
 
-                            if (isset($filename))
+                            if (!is_release_file($this->project_downloads->getFile()))
+                            {
+                                // Previous download was an URL: nothing to delete
+                            }
+                            elseif (isset($filename))
                             {
                                 if ($this->project_downloads->getFile() != $filename)
-                                    if (file_exists($file) && is_file($file))
+                                    if (is_file($file))
                                         unlink($file);
                             }
                             elseif ($this->form_file_)
-                                if (file_exists($file))
+                                if (is_file($file))
                                     unlink($file);
 
                             $this->project_downloads->setFile($this->form_file_);
