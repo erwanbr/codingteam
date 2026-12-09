@@ -1242,7 +1242,7 @@ class View {
             $construct['type'] = $this->type;
 
             if (!empty($this->form_text))
-                $construct['txt'] = $textview->loadView($this->form_text,
+                $construct['txt'] = $textview->loadView(htmlspecialchars($this->form_text),
                                                         TRUE, TRUE);
             else
                 $construct['txt'] = $textview->loadView('', TRUE, TRUE);

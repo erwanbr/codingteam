@@ -345,7 +345,7 @@ class View {
             natsort($construct['_ctuserslist']);
 
             if (isset($this->form_message))
-                $form_message = $this->form_message;
+                $form_message = htmlspecialchars($this->form_message);
             else
                 $form_message = '';
 

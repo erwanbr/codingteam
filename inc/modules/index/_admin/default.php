@@ -130,7 +130,7 @@ class View {
         if (!empty($this->form_text))
             $value = htmlspecialchars($this->form_text);
         elseif (!empty($txtval['text']))
-            $value = $txtval['text'];
+            $value = htmlspecialchars($txtval['text']);
         else
             $value = '';
 
