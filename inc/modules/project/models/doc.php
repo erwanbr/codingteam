@@ -273,10 +273,12 @@ class Doc {
             return $this->link;
     }
 
-    function getText()
+    function getText(): string
     {
         if ($this->loaded)
-            return $this->text;
+            return (string)$this->text;
+
+        return '';
     }
 
     function getLog()

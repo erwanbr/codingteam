@@ -18,12 +18,14 @@
     <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
   </div>
   <p class="spacer">&nbsp;</p>
+<?php if ($terms): ?>
   <h2><?=$terms['title'];?></h2>
   <div class="evidence">
     <?=$terms['text'];?>
     <br /><br />
     <span style="font-style: italic;"><?=i18n('Last modification: %(date)s', array('date' => $terms_d));?></span>
   </div>
+<?php endif; ?>
   <p class="spacer">&nbsp;</p>
   <p style="font-weight: bold;"><?=i18n('✔ I read and I accept this Term of use.');?></p>
 <?php elseif ($form_step == 1): ?>

@@ -43,9 +43,17 @@ class SearchMenu {
         return $this->notepadmenu;
     }
 
-    function getPageMenu()
+    function getPageMenu($page_title = '')
     {
-        return $this->pagemenu;
+        return array(// Module menu
+                     $this->pagemenu,
+                     // Page title and URL
+                     array(),
+                     // Additional menu
+                     '',
+                     // Page logo
+                     'public/images/logos/ct_cube.png'
+                     );
     }
 }
 ?>

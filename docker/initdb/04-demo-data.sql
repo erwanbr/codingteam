@@ -22,3 +22,6 @@ INSERT INTO `teams` (`id`, `name`, `dbname`, `rule`, `logo`, `text`, `allow_nl2b
 (1, 'Demo team', 'demo-team', 'public', '', 'A demo team.', 1, NOW(), 1, '1', '', '');
 
 INSERT INTO `teams_members` (`team_id`, `user_id`) VALUES (1, 1);
+
+INSERT INTO `texts` (`page`, `title`, `text`, `allow_nl2br`, `date`, `author`) VALUES
+('tou', 'Terms of use', 'Demo terms of use for local testing.', 1, NOW(), 'admin');

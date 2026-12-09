@@ -147,6 +147,8 @@ class head_member {
                 $logourl = $none;
             elseif (file_exists(CT_BASEDIR.'/'.$file))
                 $logourl = 'users/avatar/'.$nickname;
+            else
+                $logourl = $none;
 
             if ($user->getUnread_messages() > 0)
                 $mess = TRUE;

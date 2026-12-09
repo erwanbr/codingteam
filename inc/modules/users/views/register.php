@@ -332,8 +332,11 @@ class View {
         if ($this->form_step == 0)
         {
             $construct['terms'] = getStaticPage($this->ct_db, 'tou');
-            $construct['terms_d'] = i18nDate($construct['terms']['date'],
-                                             $this->lang);
+            if ($construct['terms'])
+                $construct['terms_d'] = i18nDate($construct['terms']['date'],
+                                                 $this->lang);
+            else
+                $construct['terms_d'] = '';
         }
 
         $construct['omnij'] = $this->config->get('jabber', 'omnipresence-jid');

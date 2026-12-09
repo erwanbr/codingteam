@@ -61,8 +61,8 @@ class View {
                                 'users' => i18n('Users'));
 
         // Retrieve all search criterias
-        $this->keyword = $_GET['keyword'];
-        $this->in = $_GET['in'];
+        $this->keyword = $_GET['keyword'] ?? '';
+        $this->in = $_GET['in'] ?? '';
 
         foreach (array('as', 'project', 'version', 'max') as $key)
             if (!empty($_GET[$key]))
