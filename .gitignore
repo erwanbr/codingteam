@@ -1,0 +1,14 @@
+# Local configuration
+/inc/codingteam.cfg
+# Generated at runtime (see INSTALL, section 2)
+/public/cache/
+/public/upload/
+/public/codestats/
+/public/svn/
+/public/hg/
+/public/git/
+/error.log
+# Built from codingteam.po
+/i18n/*/LC_MESSAGES/codingteam.mo
+# Local Docker settings (see .env.example)
+/.env

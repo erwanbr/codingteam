@@ -80,7 +80,11 @@ class CodingTeam
             $url_prefix = 'http';
 
         // Set the base URL of CodingTeam
-        define('CT_BASEURL', $url_prefix.'://'.$_SERVER['SERVER_NAME'].'/');
+        // The Host header keeps the port (e.g. localhost:8080); only accept a plain host[:port]
+        $ct_host = $_SERVER['HTTP_HOST'] ?? '';
+        if (!preg_match('/^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/D', $ct_host))
+            $ct_host = $_SERVER['SERVER_NAME'];
+        define('CT_BASEURL', $url_prefix.'://'.$ct_host.'/');
 
         // Set the template theme (CSS)
         define('CT_TEMPLATE_THEME', $xml->config->theme);
