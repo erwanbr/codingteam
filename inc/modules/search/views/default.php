@@ -194,6 +194,13 @@ class View {
         if ($this->in == 'projects')
             $sql .= 'AND is_valid = 1 AND is_private = 0 ';
 
+        // Don't show bugs, docs, forums or news of private or not yet
+        // validated projects
+        if (in_array($this->in, array('projects-bugs', 'projects-doc',
+                                      'projects-forum', 'projects-news')))
+            $sql .= 'AND `projectid` IN (SELECT `id` FROM `projects` '.
+                    'WHERE is_valid = 1 AND is_private = 0) ';
+
         // Show newer before
         $sql .= 'ORDER BY '.$rules['date'].' DESC';
 
@@ -222,7 +229,8 @@ class View {
                                 );
 
                 $this->projects_results = $this->ct_db->select('projects',
-                                        $p_where, '*', 'LIMIT 0, '.$max, 'OR');
+                                        $p_where, '*', 'AND is_valid = 1 AND '.
+                                        'is_private = 0 LIMIT 0, '.$max, 'OR');
                 $this->users_results = $this->ct_db->select('users',
                                         $u_where, '*', 'LIMIT 0, '.$max, 'OR');
             }
