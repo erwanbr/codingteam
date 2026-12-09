@@ -62,6 +62,27 @@ class Hgbrowser extends CodeBrowser {
 
 
     /**
+     * Shell path
+     *
+     * Turn a path of the code browser (it comes from the URL) into a safe
+     * argument for the hg command line.
+     * @param $path
+     *   The path, starting with a slash.
+     * @return
+     *   An empty string for the root, or " -- 'path'".
+     */
+    private static function shellPath($path)
+    {
+        $path = mb_substr($path, 1);
+
+        if ($path === '')
+            return '';
+
+        return ' -- '.escapeshellarg($path);
+    }
+
+
+    /**
      * Get infos
      *
      * Retrieve informations about a given path.
@@ -74,13 +95,12 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getInfos($path, $rev=FALSE)
     {
-        $path = str_replace(' ', '\ ', $path);
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
 
         if (is_numeric($rev))
-            $cmd = 'hg --cwd '.$this->hg.' getinfo -r '.$rev.' '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' getinfo -r '.(int)$rev.$path;
         else
-            $cmd = 'hg --cwd '.$this->hg.' getinfo -r tip '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' getinfo -r tip '.$path;
 
         $output = json_decode(self::cmdlaunch($cmd));
 
@@ -116,18 +136,16 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getLog($path, $rev=FALSE)
     {
-        $path = str_replace(' ', '\ ', $path);
-
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
         $template = '--template \'{rev}\n{author}\n{date|isodate}\n{desc}'.
                     '\n.\n\'';
 
         if (is_numeric($rev))
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' log -r '.$rev.' '.
-                                                          $path.' '.$template);
+            $out = self::cmdlaunch('hg --cwd '.escapeshellarg($this->hg).' log -r '.(int)$rev.
+                                   ' '.$template.$path);
         else
-            $out = self::cmdlaunch('hg --cwd '.$this->hg.' log '.$path.' '.
-                                                                    $template);
+            $out = self::cmdlaunch('hg --cwd '.escapeshellarg($this->hg).' log '.
+                                   $template.$path);
 
         $log = array();
         $gexp = explode("\n.\n", $out, -1);
@@ -165,13 +183,12 @@ class Hgbrowser extends CodeBrowser {
      */
     public function listDirectory($path, $rev=FALSE)
     {
-        $path = str_replace(' ', '\ ', $path);
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
 
         if (is_numeric($rev))
-            $cmd = 'hg --cwd '.$this->hg.' listdir -r '.$rev.' '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' listdir -r '.(int)$rev.$path;
         else
-            $cmd = 'hg --cwd '.$this->hg.' listdir -r tip '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' listdir -r tip '.$path;
 
         $output = json_decode(self::cmdlaunch($cmd));
 
@@ -255,14 +272,12 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getFile($path, $rev=FALSE)
     {
-        $path = str_replace(' ', '\ ', $path);
-
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
 
         if (is_numeric($rev))
-            $cmd = 'hg --cwd '.$this->hg.' cat -r '.$rev.' '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' cat -r '.(int)$rev.$path;
         else
-            $cmd = 'hg --cwd '.$this->hg.' cat -r tip '.$path;
+            $cmd = 'hg --cwd '.escapeshellarg($this->hg).' cat -r tip '.$path;
 
         return self::cmdlaunch($cmd, FALSE);
     }
@@ -283,13 +298,11 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getDifferencesSummary($path, $prev_rev, $next_rev)
     {
-        $path = str_replace(' ', '\ ', $path);
-
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
         $modified = array();
 
-        $cmd = 'hg --cwd '.$this->hg.' diffsummary -r '.$prev_rev.':'.
-               $next_rev.' '.$path;
+        $cmd = 'hg --cwd '.escapeshellarg($this->hg).' diffsummary -r '.(int)$prev_rev.':'.
+               (int)$next_rev.$path;
 
         $output = json_decode(self::cmdlaunch($cmd));
 
@@ -362,13 +375,12 @@ class Hgbrowser extends CodeBrowser {
      */
     public function getRawDiff($path, $prev_rev, $next_rev)
     {
-        $path = str_replace(' ', '\ ', $path);
-        $path = mb_substr($path, 1);
+        $path = self::shellPath($path);
 
-        $prev_rev = ($prev_rev == -1) ? '000000' : $prev_rev;
+        $prev_rev = ($prev_rev == -1) ? '000000' : (int)$prev_rev;
 
-        $cmd = 'hg diff --cwd '.$this->hg.' -r '.$prev_rev.':'.$next_rev.
-                                                               ' '.$path;
+        $cmd = 'hg diff --cwd '.escapeshellarg($this->hg).' -r '.$prev_rev.':'.(int)$next_rev.
+                                                               $path;
 
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
