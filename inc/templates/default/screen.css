@@ -73,12 +73,17 @@ a:hover {
   padding: 10px;
 }
 
+div#globalmenu #entries li a {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
 div#globalmenu #entries li a span {
   display: inline;
 }
 
-div#globalmenu #entries li a strong {
-  display: none;
+div#globalmenu #entries li a i {
+  margin-right: 0.5em;
 }
 
 #globalmenu li a:hover {

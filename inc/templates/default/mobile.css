@@ -10,8 +10,7 @@ div#globalmenu #entries li a span {
   display: none;
 }
 
-div#globalmenu #entries li a strong {
-  display: inline;
+div#globalmenu #entries li a i {
   margin-left: 0.3em;
 }
 

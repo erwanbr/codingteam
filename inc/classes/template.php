@@ -865,25 +865,26 @@ class Template {
         }
         ksort($tabs_);
 
-        // Show the tabs
+        // Show the tabs: an icon, and the title which is hidden when the
+        // menu is folded
         $npmenu = '';
         foreach ($tabs_ as $tab)
         {
+            $title = htmlspecialchars($tab['title']);
+            $icon = htmlspecialchars($tab['icon'] ?? 'fa-cube');
+
             if ($tab['module'] == $this->page[1] ||
                ($tab['module'] == 'projects' && $this->page[1] == 'project') ||
                ($tab['module'] == 'index' && $this->page[1] != 'project' &&
                 !in_array($this->page[1], $modlist)))
-                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
-                           '" class="current"><strong>'.
-                           mb_substr(htmlspecialchars($tab['title']), 0, 2).
-                           '</strong><span>'.htmlspecialchars($tab['title']).
-                           '</span></a></li>';
+                $current = ' class="current"';
             else
-                $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).
-                           '"><strong>'.
-                           mb_substr(htmlspecialchars($tab['title']), 0, 2).
-                           '</strong><span>'.
-                           htmlspecialchars($tab['title']).'</span></a></li>';
+                $current = '';
+
+            $npmenu .= '<li><a href="'.htmlspecialchars($tab['link']).'"'.
+                       $current.' title="'.$title.'"><i class="fas '.$icon.
+                       ' fa-fw" aria-hidden="true"></i><span>'.$title.
+                       '</span></a></li>';
         }
         $temp['tpl:notepadmenu'] = $npmenu;
 

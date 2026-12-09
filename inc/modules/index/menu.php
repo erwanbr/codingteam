@@ -35,6 +35,7 @@ class IndexMenu {
         $this->notepadmenu = array('module' => 'index',
                                    'link' => 'index',
                                    'title' => i18n('Projects'),
+                                   'icon' => 'fa-folder-open',
                                    'position' => 0,
                                    'force_login' => FALSE);
 

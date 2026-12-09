@@ -35,6 +35,7 @@ class PasteMenu {
         $this->notepadmenu = array('module' => 'paste',
                                    'link' => 'paste',
                                    'title' => i18n('Snippets'),
+                                   'icon' => 'fa-code',
                                    'position' => 4,
                                    'force_login' => FALSE);
 

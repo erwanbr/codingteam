@@ -23,7 +23,6 @@ function togglemenu()
     var content = document.getElementById('content');
 
     var menu_txt = document.querySelectorAll('ul#entries > li > a > span');
-    var menu_abs = document.querySelectorAll('ul#entries > li > a > strong');
 
     if (widemenu == true)
     {
@@ -32,10 +31,6 @@ function togglemenu()
         abstract.style.display = small_values[2];
         footer.style.display = small_values[3];
         content.style.marginLeft = small_values[4];
-
-        menu_abs.forEach(function(item) {
-          item.style.display = 'block';
-        });
 
         menu_txt.forEach(function(item) {
           item.style.display = 'none';
@@ -51,12 +46,8 @@ function togglemenu()
         footer.style.display = wide_values[3];
         content.style.marginLeft = wide_values[4];
 
-        menu_abs.forEach(function(item) {
-          item.style.display = 'none';
-        });
-
         menu_txt.forEach(function(item) {
-          item.style.display = 'block';
+          item.style.display = 'inline';
         });
 
         widemenu = true;
