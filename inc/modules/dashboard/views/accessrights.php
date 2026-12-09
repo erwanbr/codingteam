@@ -35,7 +35,7 @@ class View {
         $this->cuser = getUser($_SESSION['id'], $this->ct_db);
 
         // Project
-        if (!isset($this->page[3]) || !mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
+        if (!isset($this->page[3]) || !preg_match('/^[0-9a-z_-]+$/D', $this->page[3]))
             exit('Error.');
 
         $this->project = getClass('projects.projects', $this->ct_db);
@@ -78,7 +78,7 @@ class View {
             $u_admin = $this->ct_db->cleanentry($_GET['edit'], TRUE);
 
             // Get exadmin
-            if (!mb_ereg("^[0-9A-Za-z_-]+$", $u_admin))
+            if (!preg_match('/^[0-9A-Za-z_-]+$/D', $u_admin))
                 exit('Error.');
 
             // Check if admin exists
@@ -195,7 +195,7 @@ class View {
                     $admin = $this->ct_db->cleanentry($_POST['delete-admin'], TRUE);
 
                     // Get exadmin
-                    if (!mb_ereg("^[0-9A-Za-z_-]+$", $admin))
+                    if (!preg_match('/^[0-9A-Za-z_-]+$/D', $admin))
                         exit('Error.');
 
                     $exadmin = getUser($admin, $this->ct_db, 'nickname');

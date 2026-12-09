@@ -45,7 +45,7 @@ class Template {
         // Remove empty data
         $page = explode('/', $page);
         foreach ($page as $key => $value)
-            if (!empty($value) || $value == 0)
+            if ($value === '' || !empty($value) || $value == 0) // PHP 7 kept "" here ("" == 0)
                 $this->page[$key] = $value;
 
         /* Popularity contest.

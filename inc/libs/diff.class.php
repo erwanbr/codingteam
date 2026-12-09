@@ -42,7 +42,7 @@ class Diff
 {
     var $output='';
      
-    function Diff( $f1 , $f2 , $show_equal = 0 )
+    function __construct( $f1 , $f2 , $show_equal = 0 )
     {
         $c1         = 0 ;                   # current line of left
         $c2         = 0 ;                   # current line of right

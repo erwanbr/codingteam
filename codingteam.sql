@@ -462,7 +462,7 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 ALTER TABLE `config`
- ADD UNIQUE KEY `key` (`group`,`field`,`value`(255),`text`(255));
+ ADD UNIQUE KEY `key` (`group`,`field`,`value`(85),`text`(85));
 
 ALTER TABLE `messages`
  ADD PRIMARY KEY (`id`);

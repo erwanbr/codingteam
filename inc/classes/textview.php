@@ -213,7 +213,7 @@ class Textview {
                 if ($arg[0][0] == '!')
                     return mb_substr($arg[0], 1);
                 else
-                    if (mb_ereg("^(([A-Z]{1}[a-z]+){2,})$", $arg[1]))
+                    if (preg_match('/^(([A-Z]{1}[a-z]+){2,})$/D', $arg[1]))
                         return $arg[0][0].'<a href="project/'.$projectdbname.'/doc/'.$arg[1].'">'.$arg[3].'</a>';
                     else
                         return $arg[0];

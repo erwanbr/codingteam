@@ -35,7 +35,7 @@ class View {
             exit(); 
         }
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $this->page[2]))
             exit('Error.');
 
         // Load project informations
@@ -336,7 +336,7 @@ class View {
                 $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
 
                 // No special chars in the nickname
-                if (!mb_ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                if (!preg_match('/^[0-9A-Za-z_-]+$/D', $unregistered_nick))
                     $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
@@ -344,7 +344,7 @@ class View {
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
                 // Check captcha
-                if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
+                if (!preg_match('/^([0-9a-z]{40})$/D', $captcha_))
                     exit('Error.');
                 if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
@@ -419,7 +419,7 @@ class View {
                 $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
 
                 // No special chars in the nickname
-                if (!mb_ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                if (!preg_match('/^[0-9A-Za-z_-]+$/D', $unregistered_nick))
                     $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
@@ -427,7 +427,7 @@ class View {
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
                 // Check captcha
-                if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
+                if (!preg_match('/^([0-9a-z]{40})$/D', $captcha_))
                     exit('Error.');
                 if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');

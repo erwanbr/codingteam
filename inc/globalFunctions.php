@@ -57,6 +57,12 @@ function i18n($str, $args=array())
             // String value
             elseif (is_string($value))
                 $type = 's';
+            // Anything else (NULL, boolean): print it as a string
+            else
+            {
+                $type = 's';
+                $value = (string)$value;
+            }
 
             // Authorize errors
             if (!strstr($str, '%('.$key.')d') && $type == 'd')

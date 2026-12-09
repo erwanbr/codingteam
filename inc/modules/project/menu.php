@@ -43,7 +43,7 @@ class ProjectMenu {
     function getPageMenu($page_title)
     {
         // Project name
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $this->page[2]))
             exit('Error.');
 
         $project = getClass('projects.projects', $this->ct_db);

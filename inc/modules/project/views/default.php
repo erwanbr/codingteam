@@ -40,7 +40,7 @@ class View {
         else
             $project_to_show = $this->page[2];
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $project_to_show))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $project_to_show))
             exit('Error.');
 
         // Load project informations

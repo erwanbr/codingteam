@@ -33,7 +33,7 @@ class View {
 
         // Get project
         $this->form_info = 0;
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $this->page[3]))
             exit('Error.');
 
         // Load project informations

@@ -18,7 +18,7 @@
 $start_time = microtime(true);
 
 // Reports all errors
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 
 // Set Unicode (utf-8) as default encoding for strings manipulation
 mb_internal_encoding('UTF-8');

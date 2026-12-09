@@ -16,7 +16,7 @@
 //   along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 // Handle args and find SCM
-if ((!empty($argv[1]) && $argv[1] == '--git') && (!empty($argv[2]) && mb_ereg("^[0-9a-z_-]+$", $argv[2])))
+if ((!empty($argv[1]) && $argv[1] == '--git') && (!empty($argv[2]) && preg_match('/^[0-9a-z_-]+$/D', $argv[2])))
 {
     define('SCM', 'git');
 
@@ -33,7 +33,7 @@ elseif (!empty($argv[1]) && !empty($argv[2]))
     $rev = $argv[2];
     $prev_rev = $rev - 1;
 }
-elseif (!empty($argv[1]) && mb_ereg("^[0-9a-z_-]+$", $argv[1]))
+elseif (!empty($argv[1]) && preg_match('/^[0-9a-z_-]+$/D', $argv[1]))
 {
     define('SCM', 'hg');
 
@@ -160,7 +160,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $lines = explode("\n", $log);
         foreach ($lines as $line)
         {
-            if (mb_eregi('.*fixe[d|s] #([0-9]+).*', $line, $ret))
+            if (preg_match('/.*fixe[d|s] #([0-9]+).*/Di', $line, $ret))
                 if (isset($ret[1]))
                 {
                     $bugid = $ret[1];
@@ -221,7 +221,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                     }
                 }
 
-            if (mb_eregi('.*reference[d|s]? #([0-9]+).*', $line, $ret))
+            if (preg_match('/.*reference[d|s]? #([0-9]+).*/Di', $line, $ret))
                 if (isset($ret[1]))
                 {
                     $bugid = $ret[1];

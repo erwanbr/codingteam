@@ -45,6 +45,11 @@ class Database
                     $this->dbclass = new PDO('mysql:host='.$hostname.
                                              ';dbname='.$database, $username,
                                              $password);
+                    // CodingTeam was written for MySQL 5.x, which was not
+                    // strict by default: many INSERTs omit NOT NULL columns
+                    // without default and some GROUP BY are not "full".
+                    // MySQL >= 5.7 rejects these, so use the old behaviour.
+                    $this->dbclass->exec("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION'");
                 break;
 
                 case 'pgsql':

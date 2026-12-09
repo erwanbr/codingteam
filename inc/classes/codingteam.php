@@ -58,20 +58,20 @@ class CodingTeam
         $xml = simplexml_load_file(CT_BASEDIR.'/inc/codingteam.cfg');
 
         // Define constants for SCMs
-        define('CT_SVN_SUBDOMAIN', $xml->svn->subdomain);
-        define('CT_SVN_LOCATION', $xml->svn->location);
+        define('CT_SVN_SUBDOMAIN', (string)$xml->svn->subdomain);
+        define('CT_SVN_LOCATION', (string)$xml->svn->location);
 
-        define('CT_HG_SUBDOMAIN', $xml->hg->subdomain);
-        define('CT_HG_LOCATION', $xml->hg->location);
+        define('CT_HG_SUBDOMAIN', (string)$xml->hg->subdomain);
+        define('CT_HG_LOCATION', (string)$xml->hg->location);
 
-        define('CT_GIT_SUBDOMAIN', $xml->git->subdomain);
-        define('CT_GIT_LOCATION', $xml->git->location);
+        define('CT_GIT_SUBDOMAIN', (string)$xml->git->subdomain);
+        define('CT_GIT_LOCATION', (string)$xml->git->location);
 
         // Set default datetime timezone
         date_default_timezone_set($xml->config->timezone);
 
         // Get subdomain for mailing-lists
-        define('CT_ML_DOMAIN', $xml->config->mldomain);
+        define('CT_ML_DOMAIN', (string)$xml->config->mldomain);
 
         // Change the protocol if using HTTPS
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
@@ -87,8 +87,8 @@ class CodingTeam
         define('CT_BASEURL', $url_prefix.'://'.$ct_host.'/');
 
         // Set the template theme (CSS)
-        define('CT_TEMPLATE_THEME', $xml->config->theme);
-        define('CT_TEMPLATE_COLORPALETTE', $xml->config->colorpalette);
+        define('CT_TEMPLATE_THEME', (string)$xml->config->theme);
+        define('CT_TEMPLATE_COLORPALETTE', (string)$xml->config->colorpalette);
 
         // Request URI datas
         $ct_get_uri = $_SERVER['REQUEST_URI'];
@@ -96,7 +96,7 @@ class CodingTeam
 
         // Remove empty data
         foreach ($pagetag as $key => $value)
-            if (empty($value) || $value != 0)
+            if (empty($value) || (is_numeric($value) && $value != 0))
                 unset($pagetag[$key]);
 
         // Redirect if no request
@@ -170,7 +170,7 @@ class CodingTeam
                                          (int)$xml->errors->catch_fatal);
 
         // Handler function
-        function ecatch($errno, $errstr, $errfile, $errline, $errcontext)
+        function ecatch($errno, $errstr, $errfile, $errline, $errcontext = NULL)
         {
             global $error;
 
@@ -193,7 +193,7 @@ class CodingTeam
         }
 
         // Start errors handler
-        set_error_handler('ecatch', E_ALL | E_STRICT);
+        set_error_handler('ecatch', E_ALL);
 
         // Catch PHP fatal errors
         if ((int)$xml->errors->catch_fatal)
@@ -220,7 +220,7 @@ class CodingTeam
         $ct_dbconfig = Config::listkeys($ct_db);
 
         // Store the authentification type
-        $auth_type = $xml->auth->method;
+        $auth_type = (string)$xml->auth->method;
         define('CT_AUTHENTIFICATION_METHOD', $auth_type);
 
         // Select an authentification method

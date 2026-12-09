@@ -85,8 +85,31 @@ class ErrorHandler
     function displayError($error, $status, $http='')
     {
         // If the configuration tell to ignore E_NOTICE, ignore them
-        if (!$this->show_notice && $status == 3 && ($error[0] == 8 || $error[0] == 8192))
+        // Deprecations (E_DEPRECATED, E_USER_DEPRECATED) never block a page,
+        // but they are logged: they become errors in the next PHP versions.
+        if ($status == 3 && ($error[0] == 8192 || $error[0] == 16384))
+        {
+            error_log('CodingTeam deprecated: '.$error[1].' in '.
+                      $error[2].':'.$error[3]);
             return FALSE;
+        }
+
+        if (!$this->show_notice && $status == 3 && $error[0] == 8)
+            return FALSE;
+
+        // PHP 8 turned several E_NOTICE into E_WARNING (undefined variable,
+        // array key, property, offset on null). Treat them as notices again,
+        // but log them so they can be fixed one by one.
+        if (!$this->show_notice && $status == 3 && $error[0] == 2 &&
+            preg_match('/^(Undefined (array key|variable|property|offset)|'.
+                       'Trying to access array offset on (value of type )?(null|bool|int|false|true)|'.
+                       'Uninitialized string offset|'.
+                       'Attempt to read property)/', $error[1]))
+        {
+            error_log('CodingTeam PHP8 notice: '.$error[1].' in '.
+                      $error[2].':'.$error[3]);
+            return FALSE;
+        }
 
         /* In this file, if an external server (for OpenForge external search)
          * is not online, we get an ugly warning, just ignore it (that's not

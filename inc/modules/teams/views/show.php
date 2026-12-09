@@ -31,7 +31,7 @@ class View {
         if (empty($this->page[3]))
             exit('Error.');
 
-        if (!mb_ereg("^[0-9a-z-]+$", $this->page[3]))
+        if (!preg_match('/^[0-9a-z-]+$/D', $this->page[3]))
             exit('Error.');
 
         // Load project informations

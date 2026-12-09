@@ -35,7 +35,7 @@ class View {
             exit(); 
         }
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $this->page[2]))
             exit('Error.');
 
         $this->project = getClass('projects.projects', $this->ct_db, FALSE);

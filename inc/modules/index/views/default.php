@@ -189,14 +189,14 @@ class View {
                 array('name:asc', 'name:desc', 'date:asc', 'date:desc',
                       'downloads:asc', 'popularity:asc', 'downloads:desc')))
                 $order = $this->checkone;
-            elseif (!empty($this->checkone) && mb_ereg("^[0-9]+$", $this->checkone))
+            elseif (!empty($this->checkone) && preg_match('/^[0-9]+$/D', $this->checkone))
                 $page = $this->checkone;
 
             if (!isset($order))
                 $order = 'popularity:desc';
 
             if (!isset($page) && !empty($this->checktwo) &&
-                mb_ereg("^[0-9]+$", $this->checktwo))
+                preg_match('/^[0-9]+$/D', $this->checktwo))
                 $page = $this->checktwo;
             elseif (!isset($page))
                 $page = FALSE;

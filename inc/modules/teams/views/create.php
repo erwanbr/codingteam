@@ -36,7 +36,7 @@ class View {
         $this->team = getClass('teams.teams', $this->ct_db);
 
         // Check if ADD or EDIT
-        if (!empty($this->page[3]) && mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
+        if (!empty($this->page[3]) && preg_match('/^[0-9a-z_-]+$/D', $this->page[3]))
         {
             // Load informations
             $team = $this->team->load($this->page[3], 'dbname');
@@ -101,7 +101,7 @@ class View {
                 $this->form_dbname = $this->ct_db->cleanentry($_POST['dbname'], TRUE);
                 if (empty($this->form_dbname) && $this->action == 'add')
                     $this->form_error = i18n('You should write the URL name of your team.');
-                if (!mb_ereg("^[0-9a-z-]+$", $this->form_dbname) && $this->action == 'add')
+                if (!preg_match('/^[0-9a-z-]+$/D', $this->form_dbname) && $this->action == 'add')
                     $this->form_error = i18n('No special characters in URL name '.
                                              '(Authorized characters are 0-9, a-z and -).');
                 if ($this->action == 'add' && $this->team->teamExists($this->form_dbname, 'dbname'))

@@ -28,7 +28,7 @@ class DrawSVGChart {
             $xml_elements, $evolution;
     public $has_errors;
 
-    function createChart($datas=array(), $legend=array(), $link,
+    function createChart($datas, $legend, $link,
                          $evolution=FALSE)
     {
         $this->has_errors = FALSE;

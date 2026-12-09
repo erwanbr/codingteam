@@ -35,7 +35,7 @@ class View {
             exit();
         }
 
-        if (!mb_ereg("^[0-9a-z_-]+$", $this->page[2]))
+        if (!preg_match('/^[0-9a-z_-]+$/D', $this->page[2]))
             exit('Error.');
 
         // Load project informations
@@ -61,7 +61,7 @@ class View {
         $this->project_versions = getClass('project.versions', $this->ct_db);
         $this->project_bugs = getClass('project.bugs', $this->ct_db);
 
-        if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]) && mb_ereg("^[0-9]+$", $this->page[5]))
+        if (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]) && preg_match('/^[0-9]+$/D', $this->page[5]))
         {
             $this->bugid = $this->page[5];
 
@@ -624,7 +624,7 @@ class View {
                 $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
 
                 // No special chars in the nickname
-                if (!mb_ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                if (!preg_match('/^[0-9A-Za-z_-]+$/D', $unregistered_nick))
                     $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
@@ -632,7 +632,7 @@ class View {
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
                 // Check captcha
-                if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
+                if (!preg_match('/^([0-9a-z]{40})$/D', $captcha_))
                     exit('Error.');
                 if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
@@ -744,7 +744,7 @@ class View {
                 $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
 
                 // No special chars in the nickname
-                if (!mb_ereg("^[0-9A-Za-z_-]+$", $unregistered_nick))
+                if (!preg_match('/^[0-9A-Za-z_-]+$/D', $unregistered_nick))
                     $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
@@ -752,7 +752,7 @@ class View {
                 $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
 
                 // Check captcha
-                if (!mb_ereg("^([0-9a-z]{40})$" , $captcha_))
+                if (!preg_match('/^([0-9a-z]{40})$/D', $captcha_))
                     exit('Error.');
                 if (sha1($captcha . $_SESSION['alea']) != $captcha_)
                     $this->form_error = i18n('Please verify the captcha.');
@@ -819,7 +819,7 @@ class View {
             $explode = array();
 
         if (!empty($this->page[4]) && $this->page[4] == 'show' &&
-            !empty($this->page[5]) && mb_ereg("^[0-9]+$", $this->page[5]))
+            !empty($this->page[5]) && preg_match('/^[0-9]+$/D', $this->page[5]))
         {
             // Show a bug
             $construct['__tpl__'] = 'bugs-show.tpl';
@@ -1423,7 +1423,7 @@ class View {
 
             $max = ($conf['nbbugs'] > 0) ? $conf['nbbugs'] : 30;
 
-            if (!empty($_GET['page']) && mb_ereg("^[0-9]+$", $_GET['page']))
+            if (!empty($_GET['page']) && preg_match('/^[0-9]+$/D', $_GET['page']))
                 $page = $_GET['page'];
             else
                 $page = 0;
@@ -1448,7 +1448,7 @@ class View {
                 }
                 elseif (!in_array($key, array('tag', 'version', 'milestone', 'title', 'text')) && $key != 'order')
                 {
-                    if (!mb_ereg("^[0-9]+$", $value))
+                    if (!preg_match('/^[0-9]+$/D', $value))
                         exit ('Error.');
                 }
                 elseif ($key == 'order')

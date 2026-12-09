@@ -34,7 +34,7 @@ class PieGraph
 	* @param height of the piegraph
 	* @param array data for the piegraph
 	*/
-    function PieGraph($w=200, $h=150, $data)
+    function __construct($w, $h, $data)
     {
 		if(!function_exists("imagecreatetruecolor"))
 		{

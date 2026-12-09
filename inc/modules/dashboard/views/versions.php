@@ -35,7 +35,7 @@ class View {
         $this->cuser = getUser($_SESSION['id'], $this->ct_db);
 
         // Project
-        if (!isset($this->page[3]) || !mb_ereg("^[0-9a-z_-]+$", $this->page[3]))
+        if (!isset($this->page[3]) || !preg_match('/^[0-9a-z_-]+$/D', $this->page[3]))
             exit('Error.');
 
         $this->project = getClass('projects.projects', $this->ct_db);
@@ -122,7 +122,7 @@ class View {
                     if (!in_array($status, array('planned', 'development', 'testing', 'alpha', 'beta', 'stable', 'abandonned')))
                         exit('Error.');
 
-                    if (!mb_ereg("^[0-9A-Za-z._-]+$", $version))
+                    if (!preg_match('/^[0-9A-Za-z._-]+$/D', $version))
                         $this->form_error = i18n('No special characters in version number!');
 
                     if (!$this->form_error)

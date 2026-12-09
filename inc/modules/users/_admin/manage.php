@@ -113,7 +113,7 @@ class View {
             $construct['form_nick'] = '';
 
         // Select
-        if (!empty($pagination) && mb_ereg("^[0-9]+$", $pagination))
+        if (!empty($pagination) && preg_match('/^[0-9]+$/D', $pagination))
             $page = $pagination;
 
         $max = 50;
