@@ -117,15 +117,17 @@ class View {
 
             if (isset($this->page[5]) && is_numeric($this->page[5]))
                 $this->prev_rev = (int)$this->page[5];
-            elseif (isset($this->page[5]) && !is_numeric($this->page[5]) && $this->scm == 'git')
-                $this->prev_rev = htmlspecialchars($this->page[5]);
+            elseif (isset($this->page[5]) && $this->scm == 'git' &&
+                    preg_match('/^[0-9a-f]{4,64}$/D', $this->page[5]))
+                $this->prev_rev = $this->page[5];
             else
                 exit('Error.');
 
             if (isset($this->page[6]) && is_numeric($this->page[6]))
                 $this->next_rev = (int)$this->page[6];
-            elseif (isset($this->page[6]) && !is_numeric($this->page[6]) && $this->scm == 'git')
-                $this->next_rev = htmlspecialchars($this->page[6]);
+            elseif (isset($this->page[6]) && $this->scm == 'git' &&
+                    preg_match('/^[0-9a-f]{4,64}$/D', $this->page[6]))
+                $this->next_rev = $this->page[6];
             else
                 exit('Error.');
 

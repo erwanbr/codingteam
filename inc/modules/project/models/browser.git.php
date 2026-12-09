@@ -68,14 +68,14 @@ class Gitbrowser extends CodeBrowser {
      */
      private function getManifest($tree=FALSE)
      {
-        if (!$tree)
+        if (!$tree || !self::isRevision($tree))
             $tree = 'HEAD';
 
         if (is_array($this->manifest))
             return $this->manifest;
 
-        $out = self::cmdlaunch('GIT_DIR='.$this->git.' git ls-tree '.
-                               '-rl --full-tree '.$tree);
+        $out = self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).' git ls-tree '.
+                               '-rl --full-tree '.escapeshellarg($tree));
 
         $exp = explode("\n", $out, -1);
         $content = array('/' => array());
@@ -139,7 +139,7 @@ class Gitbrowser extends CodeBrowser {
                             'm' => '-',
                             'd' => '-'));
 
-        $cmd = 'GIT_DIR='.$this->git.' git log -n 1 -- '.escapeshellarg(mb_substr($path, 1));
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log -n 1 -- '.escapeshellarg(mb_substr($path, 1));
 
         $output = self::cmdlaunch($cmd);
 
@@ -184,7 +184,7 @@ class Gitbrowser extends CodeBrowser {
         $path = mb_substr($path, 1);
         $path = ((empty($path)) ? '' : '-- '.escapeshellarg($path));
 
-        $cmd = 'GIT_DIR='.$this->git.' git log --format="%n%h %at %aN <%aE>%n%B" '.$path;
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log --format="%n%h %at %aN <%aE>%n%B" '.$path;
         $output = self::cmdlaunch($cmd);
 
         $blocks = explode("\n\n", $output);
@@ -370,7 +370,12 @@ class Gitbrowser extends CodeBrowser {
             $path = $key[0];
         }
 
-        $cmd = 'GIT_DIR='.$this->git.' git show '.$path;
+        // $path must now be a blob hash taken from the manifest: never give
+        // a path coming from the URL to the shell.
+        if (!self::isRevision($path))
+            return '';
+
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git show '.escapeshellarg($path);
         $output = self::cmdlaunch($cmd);
 
         return $output;
@@ -392,7 +397,10 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getDifferencesSummary($path, $prev_rev, $next_rev)
     {
-        $cmd = 'GIT_DIR='.$this->git.' git diff --summary '.$prev_rev.' '.$next_rev;
+        if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
+            return array();
+
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff --summary '.escapeshellarg($prev_rev).' '.escapeshellarg($next_rev);
         $output = self::cmdlaunch($cmd, FALSE);
 
         $lines = explode("\n", $output);
@@ -472,11 +480,30 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getRawDiff($path, $prev_rev, $next_rev)
     {
-        $cmd = 'GIT_DIR='.$this->git.' git diff -p '.$prev_rev.' '.$next_rev;
+        if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
+            return '';
+
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff -p '.escapeshellarg($prev_rev).' '.escapeshellarg($next_rev);
 
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
 
+    }
+
+
+    /**
+     * Is revision
+     *
+     * Check that a string is a commit, tree or blob hash (abbreviated or not).
+     * Only such strings may be given to git as a revision.
+     * @param $rev
+     *   The string to check.
+     * @return
+     *   TRUE if it is a hash.
+     */
+    public static function isRevision($rev)
+    {
+        return is_string($rev) && preg_match('/^[0-9a-f]{4,64}$/D', $rev) === 1;
     }
 
 
