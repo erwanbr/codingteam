@@ -317,7 +317,7 @@ class View {
                 if(!is_uploaded_file($tmp_file))
                     $this->form_error = i18n('File not found.');
 
-                if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['logo-upload']['name']))
+                if(!is_safe_upload_name($_FILES['logo-upload']['name']))
                     exit('Error: Unidentified error occurred.');
     
                 $type_file = $_FILES['logo-upload']['type'];

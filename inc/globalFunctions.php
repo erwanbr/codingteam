@@ -78,6 +78,42 @@ function i18n($str, $args=array())
 
 
 /**
+ * Is safe upload name
+ *
+ * Check the name of an uploaded file: no control characters, no path, no
+ * hidden file (.htaccess) and no extension that a web server could run
+ * (PHP…) or that a browser could open as a page on this site (HTML, SVG…).
+ * The check covers every extension of the name: "a.php.txt" may also be
+ * run by some Apache configurations.
+ * @param $name
+ *   The name of the file, as sent by the browser.
+ * @return
+ *   A boolean.
+ */
+function is_safe_upload_name($name)
+{
+    if (!is_string($name) || $name === '' ||
+        preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $name) ||
+        mb_substr($name, 0, 1) == '.')
+        return FALSE;
+
+    $forbidden = array('php', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8',
+                       'phtml', 'pht', 'phps', 'phar', 'shtml', 'html', 'htm',
+                       'xhtml', 'xht', 'svg', 'svgz', 'xml', 'xsl',
+                       'htaccess', 'htpasswd');
+
+    $parts = explode('.', mb_strtolower($name));
+    array_shift($parts);
+
+    foreach ($parts as $extension)
+        if (in_array(trim($extension), $forbidden))
+            return FALSE;
+
+    return TRUE;
+}
+
+
+/**
  * Is release file
  *
  * Check that the file of a download is a plain file name (a file uploaded

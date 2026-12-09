@@ -334,7 +334,7 @@ class View {
                     if(!is_uploaded_file($tmp_file))
                         exit('Error.');
 
-                    if(preg_match('#[\x00-\x1F\x7F-\x9F/\\\\]#', $_FILES['upload']['name']))
+                    if(!is_safe_upload_name($_FILES['upload']['name']))
                         exit('Error: Unidentified error occurred.');
 
                     $hash = '.'.mb_substr(sha1($this->bugid.time()), 0, 5);
