@@ -204,6 +204,9 @@ class View {
             }
 
             $this->form_website = $this->ct_db->cleanentry($_POST['website'], TRUE);
+            if (!empty($this->form_website) &&
+                !preg_match('#^https?://#i', $this->form_website))
+                $this->form_error = i18n('Website address should start with http:// or https://.');
             $this->form_tags = $this->ct_db->cleanentry($_POST['tags'], TRUE).' ';
 
             if ($this->donation)
