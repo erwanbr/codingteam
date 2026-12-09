@@ -32,10 +32,13 @@ class head_member {
 
     function treatForms()
     {
-        if (isset($_SERVER['HTTP_REFERER']))
+        // Go back to the previous page after login, only if it is a page of
+        // this forge (no redirection to another site)
+        if (isset($_SERVER['HTTP_REFERER']) &&
+            mb_substr($_SERVER['HTTP_REFERER'], 0, mb_strlen(CT_BASEURL)) == CT_BASEURL)
             $server_referer = $_SERVER['HTTP_REFERER'];
         else
-            $server_referer = 'index';
+            $server_referer = CT_BASEURL.'index';
 
         // SQL authentification method (default)
         if (CT_AUTHENTIFICATION_METHOD == 'sql')

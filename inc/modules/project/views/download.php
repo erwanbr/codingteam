@@ -96,13 +96,23 @@ class View {
         // Download the file
         if (!empty($_GET['extern']))
         {
-            if ($this->project_downloads->downloadFile($this->id, urldecode($_GET['extern'])))
-            {
-                $new = $this->downloads + 1;
-                $this->project->setDownloads($new);
-            }
+            // Only redirect to an external download of this project, never
+            // to any URL given in the link (open redirect)
+            // (links are built with urlencode(htmlspecialchars($file)))
+            if (!is_string($_GET['extern']))
+                exit('Error.');
 
-            Header('Location: '.$_GET['extern']);
+            $extern = htmlspecialchars_decode($_GET['extern'], ENT_QUOTES);
+
+            if (!preg_match('#^(https?|ftp)://#i', $extern) ||
+                (!$this->project_downloads->downloadFile($this->id, $extern) &&
+                 !$this->project_downloads->downloadFile($this->id, urldecode($_GET['extern']))))
+                $this->error->displayError(i18n('Download not found.'), 0);
+
+            $new = $this->downloads + 1;
+            $this->project->setDownloads($new);
+
+            Header('Location: '.$extern);
 
             exit();
         }
