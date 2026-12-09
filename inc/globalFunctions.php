@@ -78,6 +78,70 @@ function i18n($str, $args=array())
 
 
 /**
+ * CSRF token
+ *
+ * Get the anti-CSRF token of the current session (created if needed).
+ * @return
+ *   The token.
+ */
+function csrf_token()
+{
+    if (empty($_SESSION['csrf_token']))
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+    return $_SESSION['csrf_token'];
+}
+
+
+/**
+ * Check CSRF token
+ *
+ * Every POST request must carry the token of the session, so that another
+ * site cannot send a form on behalf of a member.
+ * @return
+ *   TRUE if the request is not a POST or if its token is right.
+ */
+function csrf_check()
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') != 'POST')
+        return TRUE;
+
+    $token = $_POST['ct_csrf_token'] ?? '';
+    unset($_POST['ct_csrf_token']);
+
+    return is_string($token) && !empty($_SESSION['csrf_token']) &&
+           hash_equals($_SESSION['csrf_token'], $token);
+}
+
+
+/**
+ * Add CSRF token to forms
+ *
+ * Add a hidden field with the anti-CSRF token in every POST form of a
+ * page. It is done on the final output, after the cache, so each visitor
+ * gets their own token.
+ * @param $html
+ *   The page.
+ * @return
+ *   The page with the tokens.
+ */
+function csrf_protect_forms($html)
+{
+    $field = '<input type="hidden" name="ct_csrf_token" value="'.
+             csrf_token().'" />';
+
+    return preg_replace_callback('#<form\b[^>]*>#i',
+        function ($m) use ($field)
+        {
+            if (!preg_match('#\bmethod\s*=\s*["\']?post#i', $m[0]))
+                return $m[0];
+
+            return $m[0].'<div style="display: none;">'.$field.'</div>';
+        }, $html);
+}
+
+
+/**
  * Generate a captcha
  *
  * Create a random question and an hash based on a previously generated

@@ -644,7 +644,8 @@ class Template {
         }
 
         // Show the page
-        echo str_replace('{tpl:baseurl}', CT_BASEURL, $content);
+        echo csrf_protect_forms(str_replace('{tpl:baseurl}', CT_BASEURL,
+                                            $content));
     }
 
 

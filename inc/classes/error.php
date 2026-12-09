@@ -401,7 +401,7 @@ class ErrorHandler
         }
         $output = str_replace($search, $replace, $html);
 
-        echo $output;
+        echo csrf_protect_forms($output);
         exit();
     }
 }

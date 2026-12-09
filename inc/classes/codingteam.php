@@ -237,6 +237,17 @@ class CodingTeam
         $ct_session = new Session($ct_db, $error);
         $ct_session->init($_SERVER['REMOTE_ADDR']);
 
+        // Refuse POST requests sent by another site (CSRF)
+        if (!csrf_check())
+        {
+            $_POST = array();
+            $_FILES = array();
+            $error->displayError(i18n('Your session has expired or this form '.
+                                      'was sent from another site. Please '.
+                                      'reload the page and try again.'), 0,
+                                 '403 Forbidden');
+        }
+
         // Get the SESSION.lang if the user force a lang
         if (!empty($_SESSION['lang']))
             if (in_array($_SESSION['lang'], $langlist))

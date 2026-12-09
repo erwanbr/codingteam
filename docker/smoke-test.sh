@@ -30,8 +30,14 @@ check() {   # check <path> [label]
     fi
 }
 
+csrf_token() {   # csrf_token <path>: the anti-CSRF token of the session, from the forms of a page
+    curl -s -b "$JAR" -c "$JAR" -H 'Accept-Language: en' "$BASE$1" \
+        | grep -o 'name="ct_csrf_token" value="[0-9a-f]*"' | head -1 | sed 's/.*value="//; s/"$//'
+}
+
 post_check() {   # post_check <path> <urlencoded data>: POST a form, then load the page it redirects to
     local path="$1" data="$2" out loc msg
+    data="$data&ct_csrf_token=$(csrf_token "$path")"
     out="$(curl -s -b "$JAR" -c "$JAR" -H 'Accept-Language: en' -D - -o /tmp/ct-post-body.$$ --data "$data" "$BASE$path")"
     loc="$(grep -i '^Location:' <<<"$out" | tr -d '\r' | sed -E 's#^[Ll]ocation: *https?://[^/]+##')"
     if [[ -n "$loc" ]]; then
@@ -60,7 +66,7 @@ for p in /index /index/about /index/tou /search "/search/?keyword=demo" /paste /
 done
 
 echo "== Login as admin"
-curl -s -b "$JAR" -c "$JAR" -o /dev/null -d 'login_nickname=admin&login_password=admin' "$BASE/index"
+curl -s -b "$JAR" -c "$JAR" -o /dev/null -d "login_nickname=admin&login_password=admin&ct_csrf_token=$(csrf_token /index)" "$BASE/index"
 if curl -s -b "$JAR" "$BASE/index" | grep -q 'users/logout'; then echo "OK    logged in"; else echo "FAIL  login did not stick"; FAIL=$((FAIL+1)); fi
 
 echo "== Logged-in pages"
