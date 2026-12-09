@@ -50,7 +50,9 @@ abstract class BaseSession
      */
     protected function init($ip)
     {
-        // Construct session
+        // Construct session: its cookie is not readable by Javascript and
+        // is not sent with cross-site POST requests.
+        session_set_cookie_params(self::cookieOptions(0));
         session_start();
         $_SESSION['ip'] = $ip;
 
@@ -184,7 +186,47 @@ abstract class BaseSession
     protected function unsetcookie($cookie)
     {
         // Delete wrong cookie
-        setcookie($cookie, '', 0, '/', '', 0);
+        setcookie($cookie, '', self::cookieOptions(1));
+    }
+
+
+    /**
+     * Cookie options
+     *
+     * Options for the cookies of CodingTeam (session and automatic login).
+     * @param $expires
+     *   The expiry timestamp (0 for a session cookie).
+     * @return
+     *   An array for setcookie() or session_set_cookie_params().
+     */
+    protected static function cookieOptions($expires)
+    {
+        $options = array('path'     => '/',
+                         'secure'   => (isset($_SERVER['HTTPS']) &&
+                                        $_SERVER['HTTPS'] == 'on'),
+                         'httponly' => TRUE,
+                         'samesite' => 'Lax');
+
+        if ($expires)
+            $options['expires'] = $expires;
+        else
+            $options['lifetime'] = 0;
+
+        return $options;
+    }
+
+
+    /**
+     * Set automatic login cookie
+     *
+     * @param $user
+     *   The instance of User class.
+     */
+    protected function setAutologinCookie($user)
+    {
+        $data = $user->getId().'-'.$user->getKeyid();
+        $time = time() + 365 * 24 * 60 * 60;
+        setcookie('ctcookieautoc', $data, self::cookieOptions($time));
     }
 
 

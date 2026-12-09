@@ -63,10 +63,10 @@ class View {
             $user = getUser($email, $this->ct_db, 'email');
             if ($user)
             {
-                $key = $user->getKeyid();
-                $text = i18n('This is your personnal key (42 characters) for '.
-                             'the second step of password recovering:'."\n".
-                             '%(key)s', array('key' => $key));
+                $key = self::resetKey($user, time() + 24 * 3600);
+                $text = i18n('This is your personal key, valid for 24 hours, '.
+                             'for the second step of password recovering:'.
+                             "\n".'%(key)s', array('key' => $key));
                 $mail = sendmail(i18n('Recovering password: your key'),
                                  $text, $user->getEmail(), $this->ct_db);
                 if (!$mail)
@@ -79,19 +79,19 @@ class View {
         }
         elseif (count($_POST) == 3)
         {
-            $key = $this->ct_db->cleanentry($_POST['key'], TRUE);
+            $key = trim($this->ct_db->cleanentry($_POST['key'], TRUE));
             $password0 = $this->ct_db->cleanentry($_POST['password0'], TRUE);
             $password1 = $this->ct_db->cleanentry($_POST['password1'], TRUE);
         
-            if (strlen($key) != 42)
-                $this->form_error = i18n('Key length is wrong!');
+            $user = self::checkResetKey($key, $this->ct_db);
+            if (!$user)
+                $this->form_error = i18n('This key is wrong or expired.');
 
             if ($password0 != $password1)
                 $this->form_error = i18n('Please confirm your password!');
 
             if (!$this->form_error)
             {
-                $user = getUser($key, $this->ct_db, 'keyid');
                 $classadm = getClass('project.admins', $this->ct_db);
                 $classprj = getClass('projects.projects', $this->ct_db);
 
@@ -130,6 +130,13 @@ class View {
                     }
 
                     $user->setPassword(md5($password0));
+
+                    // A new keyid closes the other sessions, the automatic
+                    // login cookies and makes this reset key unusable.
+                    $keyid = generateUniqueID();
+                    while (getUser($keyid, $this->ct_db, 'keyid'))
+                        $keyid = generateUniqueID();
+                    $user->setKeyid($keyid);
                     
                     $this->ct_session->login($user->getNickname(),
                                              $password0, 0);
@@ -140,6 +147,57 @@ class View {
             }
         }
     }
+
+    /**
+     * Reset key
+     *
+     * Build a password reset key: it expires, and it can be used only once
+     * because it is signed with the current password hash and keyid.
+     * @param $user
+     *   The instance of User class.
+     * @param $expires
+     *   The expiry timestamp.
+     * @return
+     *   The key, "id-expires-signature".
+     */
+    private static function resetKey($user, $expires)
+    {
+        $data = $user->getId().'-'.$expires;
+        $sig = hash_hmac('sha256', $data.'-'.$user->getPassword(),
+                         $user->getKeyid());
+
+        return $data.'-'.$sig;
+    }
+
+
+    /**
+     * Check reset key
+     *
+     * @param $key
+     *   The key written by the user.
+     * @param $db
+     *   The instance of the database class.
+     * @return
+     *   The instance of User class, or FALSE.
+     */
+    private static function checkResetKey($key, $db)
+    {
+        if (!preg_match('/^([0-9]+)-([0-9]+)-([0-9a-f]{64})$/D', $key, $m))
+            return FALSE;
+
+        if ((int)$m[2] < time())
+            return FALSE;
+
+        $user = getUser((int)$m[1], $db);
+        if (!$user)
+            return FALSE;
+
+        if (!hash_equals(self::resetKey($user, $m[2]), $key))
+            return FALSE;
+
+        return $user;
+    }
+
 
     function constructView()
     {

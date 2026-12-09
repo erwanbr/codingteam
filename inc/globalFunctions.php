@@ -241,7 +241,8 @@ function generateUniqueID($ascii=TRUE)
     for($i=1; $i<=$hash_nb; $i++)
     {
         $nb = strlen($hash_str);
-        $nb = mt_rand(0, ($nb-1));
+        // random_int() is a CSPRNG: these IDs are used as secret keys
+        $nb = random_int(0, ($nb-1));
         $hash .= $hash_str[$nb];
     }
 

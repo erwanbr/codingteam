@@ -159,9 +159,7 @@ class Session extends BaseSession
                                         if (!$_autoconnect)
                                             if (!isset($_COOKIE['ctcookieautoc']))
                                             {
-                                                $data = $user->getId().'-'.$user->getKeyid();
-                                                $time = time() + 365 * 24 * 60 * 60;
-                                                setcookie('ctcookieautoc', $data, $time, '/');   
+                                                $this->setAutologinCookie($user);
                                             }
 
                                         // Relocate the user
