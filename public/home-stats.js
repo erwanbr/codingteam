@@ -1,6 +1,7 @@
 // Home page statistics cards: counters that count up when the cards come
 // into view, sparkline bars that show their month and value on hover, and
-// only one card open at a time. Everything works without this script.
+// only one card open at a time, closed by Escape or a click elsewhere.
+// Everything works without this script.
 (function () {
   'use strict';
 
@@ -41,6 +42,14 @@
         card.open = false;
         card.querySelector('summary').focus();
       }
+    });
+  });
+
+  // A click outside the open card closes it.
+  document.addEventListener('click', function (event) {
+    cards.forEach(function (card) {
+      if (card.open && !card.contains(event.target))
+        card.open = false;
     });
   });
 

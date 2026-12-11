@@ -81,4 +81,4 @@
   </details>
 <?php endforeach; ?>
 </div>
-<script type="text/javascript" src="public/home-stats.js"></script>
+<script type="text/javascript" src="public/home-stats.js?v=<?=filemtime(CT_BASEDIR.'/public/home-stats.js');?>"></script>
