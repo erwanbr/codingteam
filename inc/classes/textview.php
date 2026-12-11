@@ -340,10 +340,14 @@ class Textview {
      *   line breaks if TRUE.
      * @param $is_wiki (optional)
      *   The name of the project if the text is a page from a wiki.
+     * @param $options (optional)
+     *   For a Markdown text: 'breaks' (FALSE: a single line break does not
+     *   break the line, as in a README) and 'base' (see rebaseURLs()).
      * @return
      *   The safe HTML, or for a wiki an array with the menu and the content.
      */
-    function prepare($txt, $format=self::FORMAT_MARKDOWN, $is_wiki=FALSE)
+    function prepare($txt, $format=self::FORMAT_MARKDOWN, $is_wiki=FALSE,
+                     $options=array())
     {
         $txt = str_replace(array("\r\n", "\r"), "\n", (string)$txt);
 
@@ -363,12 +367,15 @@ class Textview {
             // the output is still cleaned below.
             $parsedown = new CodingTeamParsedown();
             $parsedown->setSafeMode(TRUE);
-            $parsedown->setBreaksEnabled(TRUE);
+            $parsedown->setBreaksEnabled($options['breaks'] ?? TRUE);
             $parsedown->setUrlsLinked(TRUE);
             $html = $parsedown->text($txt);
 
             $html = self::extractCodeBlocks($html, $store_code);
             $html = self::sanitize($html, self::ALLOWED_TAGS);
+
+            if (isset($options['base']))
+                $html = self::rebaseURLs($html, $options['base']);
         }
         else
             $html = self::prepareLegacy($txt, (bool)$format, $store_code);
@@ -969,6 +976,85 @@ class Textview {
         };
 
         $clean($root);
+
+        return self::saveFragment($doc, $root);
+    }
+
+
+    /**
+     * Rebase URLs
+     *
+     * Make the relative links and images of a text taken from a repository
+     * (a README) point to the code browser.
+     * @param $html
+     *   The cleaned HTML.
+     * @param $base
+     *   An array: 'dir' (the directory of the text in the repository, empty
+     *   or ending with a slash), 'link' (the URL that shows a file, ending
+     *   with a slash) and 'file' (the URL that sends a file, for images).
+     * @return
+     *   The HTML.
+     */
+    public static function rebaseURLs($html, $base)
+    {
+        if (trim($html) === '')
+            return $html;
+
+        $doc = self::loadFragment($html);
+        if (!$doc)
+            return $html;
+        list($doc, $root) = $doc;
+
+        $targets = array('a' => array('href', $base['link']),
+                         'img' => array('src', $base['file']));
+
+        foreach ($targets as $tag => $target)
+        {
+            list($attribute, $url) = $target;
+
+            foreach ($root->getElementsByTagName($tag) as $element)
+            {
+                $value = trim($element->getAttribute($attribute));
+
+                // Absolute URLs, anchors and paths from the site root stay
+                if ($value === '' ||
+                    preg_match('#^([a-zA-Z][a-zA-Z0-9+.-]*:|[/\\#?])#', $value))
+                    continue;
+
+                // The path inside the repository (a scheme that Parsedown
+                // made harmless by encoding it is dropped)
+                $path = rawurldecode(preg_replace('/[?#].*$/s', '', $value));
+                if (preg_match('#^[a-zA-Z][a-zA-Z0-9+.-]*:#', $path))
+                {
+                    $element->removeAttribute($attribute);
+                    continue;
+                }
+                $segments = array();
+                foreach (explode('/', $base['dir'].$path) as $segment)
+                {
+                    if ($segment === '' || $segment === '.')
+                        continue;
+
+                    if ($segment === '..')
+                    {
+                        if (count($segments) == 0)
+                        {
+                            // Outside the repository
+                            $segments = FALSE;
+                            break;
+                        }
+                        array_pop($segments);
+                    }
+                    else
+                        $segments[] = rawurlencode($segment);
+                }
+
+                if ($segments === FALSE || count($segments) == 0)
+                    $element->removeAttribute($attribute);
+                else
+                    $element->setAttribute($attribute, $url.implode('/', $segments));
+            }
+        }
 
         return self::saveFragment($doc, $root);
     }

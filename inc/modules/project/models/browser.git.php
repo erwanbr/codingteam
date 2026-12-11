@@ -543,5 +543,31 @@ class Gitbrowser extends CodeBrowser {
 
         return $kind;
     }
+
+
+    /**
+     * Get README
+     *
+     * See CodeBrowser::getReadme().
+     */
+    public function getReadme()
+    {
+        $git = 'GIT_DIR='.escapeshellarg($this->git).' git ';
+
+        $names = explode("\n", self::cmdlaunchRaw($git.'ls-tree --name-only HEAD 2>/dev/null'));
+        $name = self::pickReadme($names);
+        if ($name === FALSE)
+            return FALSE;
+
+        $object = escapeshellarg('HEAD:'.$name);
+        if (trim(self::cmdlaunchRaw($git.'cat-file -t '.$object.' 2>/dev/null')) !== 'blob')
+            return FALSE;
+
+        $content = $this->readLimited($git.'cat-file blob '.$object);
+        if ($content === FALSE)
+            return FALSE;
+
+        return array('name' => $name, 'path' => $name, 'content' => $content);
+    }
 }
 ?>

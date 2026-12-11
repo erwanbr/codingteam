@@ -1394,6 +1394,61 @@ span.download_tag {
   background-color: {color_100};
 }
 
+#page div.code {
+  display: flex;
+  align-items: stretch;
+}
+
+#page div.code div.lines {
+  flex: none;
+  padding: 0.6em 0.6em 0.6em 0.8em;
+  border-right: 1px solid {color_200};
+  background-color: {color_200};
+  color: {color_600};
+  text-align: right;
+  white-space: normal;
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
+  font-size: 1.0em;
+  line-height: 1.5;
+  user-select: none;
+}
+
+#page div.code div.lines span.linenumber {
+  display: block;
+  line-height: 1.5;
+}
+
+#page div.code div.lines a {
+  color: inherit;
+}
+
+#page div.code div.src {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6em 0;
+  overflow-x: auto;
+}
+
+#page div.code div.src pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* The global "*" rule sets a font on every element: the spans of a
+   colorized block take the font of their block */
+#page pre *, #page code * {
+  font-family: inherit;
+}
+
+#page div.code div.src span.line {
+  display: block;
+  padding: 0 0.8em;
+}
+
 #page div.code pre {
   min-width: 100%;
   width: 100%;
@@ -2663,4 +2718,67 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   border: 1px solid {color_200};
   border-radius: var(--ct-radius);
   background-color: {color_100};
+}
+
+
+/* README OF THE PROJECT (project homepage) */
+#page section.readme {
+  clear: both;
+  margin: 0.5em 0 0 0;
+  border: 1px solid {color_200};
+  border-radius: var(--ct-radius-lg, 12px);
+  background-color: {color_50};
+  box-shadow: var(--ct-shadow-sm, none);
+  overflow: hidden;
+}
+
+#page section.readme h2.readme_title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.7em 1.2em;
+  border-bottom: 1px solid {color_200};
+  background-color: {color_100};
+  font-size: 1.0em;
+}
+
+#page section.readme h2.readme_title i {
+  color: {color_500};
+}
+
+#page section.readme div.readme_content {
+  padding: 0.4em 1.8em 1.4em 1.8em;
+  overflow-wrap: break-word;
+}
+
+#page section.readme div.readme_content > :first-child {
+  margin-top: 1.0em;
+}
+
+#page section.readme div.readme_content h3 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid {color_200};
+}
+
+#page section.readme div.readme_content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+#page section.readme pre.readme_text {
+  margin: 1.0em 0 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: pre-wrap;
+  font-family: 'InconsolataEmbed', 'Inconsolata', monospace;
+}
+
+@media (max-width: 800px) {
+  #page section.readme div.readme_content {
+    padding: 0.2em 1.0em 1.0em 1.0em;
+  }
 }

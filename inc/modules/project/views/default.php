@@ -495,6 +495,10 @@ class View {
         $textview = getClass('textview');
         $construct['_text'] = $textview->prepare($this->text, $this->allow_nl2br);
 
+        $construct['readme'] = FALSE;
+        if ($this->feat_act['browse'])
+            $construct['readme'] = $this->getReadme($textview);
+
         $construct['feed'] = i18n('This page feed: %(rss)s or %(atom)s.',
                               array('rss' => '<a href="rss/project/'.$this->dbname.'/timeline">'.
                                              i18n('RSS').'</a>',
@@ -552,6 +556,67 @@ class View {
         }
 
         return $construct;
+    }
+
+
+    /**
+     * Get README
+     *
+     * Render the README found at the root of the project's repository.
+     * @param $textview
+     *   The Textview object.
+     * @return
+     *   FALSE, or an array: 'name', 'url' (the file in the code browser)
+     *   and 'html' (the safe HTML).
+     */
+    private function getReadme($textview)
+    {
+        $scms = array('svn' => array('browser.svn.php', 'Svnbrowser'),
+                      'hg'  => array('browser.hg.php', 'Hgbrowser'),
+                      'git' => array('browser.git.php', 'Gitbrowser'));
+
+        // The same order as the code browser
+        $browse = NULL;
+        foreach ($scms as $dir => $class)
+            if (is_dir(CT_BASEDIR.'/public/'.$dir.'/'.$this->dbname))
+            {
+                require_once(CT_BASEDIR.'/inc/modules/project/models/'.$class[0]);
+                $browse = new $class[1](array($this->dbname, $this->error));
+                break;
+            }
+
+        if (!$browse)
+            return FALSE;
+
+        $readme = $browse->getReadme();
+        if (!$readme)
+            return FALSE;
+
+        // Repositories may hold any encoding: show UTF-8 only
+        $content = $readme['content'];
+        if (strncmp($content, "\xEF\xBB\xBF", 3) == 0)
+            $content = substr($content, 3);
+        if (!mb_check_encoding($content, 'UTF-8'))
+            $content = mb_convert_encoding($content, 'UTF-8', 'ISO-8859-1');
+
+        $browse_url = 'project/'.$this->dbname.'/browse/';
+        $path_url = implode('/', array_map('rawurlencode', explode('/', $readme['path'])));
+        $dir = (strpos($readme['path'], '/') !== FALSE) ?
+               mb_substr($readme['path'], 0, strrpos($readme['path'], '/') + 1) : '';
+
+        if (preg_match('/\.(md|markdown)$/iD', $readme['name']))
+            $html = $textview->prepare($content, Textview::FORMAT_MARKDOWN,
+                                       FALSE,
+                                       array('breaks' => FALSE,
+                                             'base' => array('dir'  => $dir,
+                                                             'link' => $browse_url,
+                                                             'file' => $browse_url.'download/')));
+        else
+            $html = '<pre class="readme_text">'.htmlspecialchars($content, ENT_QUOTES, 'UTF-8').'</pre>';
+
+        return array('name' => htmlspecialchars($readme['name'], ENT_QUOTES, 'UTF-8'),
+                     'url'  => $browse_url.$path_url,
+                     'html' => $html);
     }
 }
 ?>

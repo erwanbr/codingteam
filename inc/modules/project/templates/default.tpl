@@ -180,3 +180,15 @@
 </div>
 
 <p class="spacer">&nbsp;</p>
+
+<?php if ($readme): ?>
+  <section class="readme" id="readme">
+    <h2 class="readme_title">
+      <i class="fas fa-book-open fa-fw"></i>
+      <a href="<?=$readme['url'];?>"><?=$readme['name'];?></a>
+    </h2>
+    <div class="readme_content usertextcontent">
+      <?=$readme['html'];?>
+    </div>
+  </section>
+<?php endif; ?>

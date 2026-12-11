@@ -385,5 +385,32 @@ class Hgbrowser extends CodeBrowser {
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
     }
+
+
+    /**
+     * Get README
+     *
+     * See CodeBrowser::getReadme().
+     */
+    public function getReadme()
+    {
+        $hg = 'hg --cwd '.escapeshellarg($this->hg).' ';
+
+        // Files at the root only
+        $names = array();
+        foreach (explode("\n", self::cmdlaunchRaw($hg.'manifest -r tip 2>/dev/null')) as $file)
+            if ($file !== '' && strpos($file, '/') === FALSE)
+                $names[] = $file;
+
+        $name = self::pickReadme($names);
+        if ($name === FALSE)
+            return FALSE;
+
+        $content = $this->readLimited($hg.'cat -r tip -- '.escapeshellarg($name));
+        if ($content === FALSE)
+            return FALSE;
+
+        return array('name' => $name, 'path' => $name, 'content' => $content);
+    }
 }
 ?>

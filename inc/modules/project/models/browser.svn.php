@@ -374,5 +374,36 @@ class Svnbrowser extends CodeBrowser {
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
     }
+
+
+    /**
+     * Get README
+     *
+     * See CodeBrowser::getReadme(). A Subversion repository often keeps its
+     * files in /trunk: look there when there is no README at the root.
+     */
+    public function getReadme()
+    {
+        foreach (array('', 'trunk/') as $dir)
+        {
+            $names = array();
+            $out = self::cmdlaunchRaw('svn ls '.escapeshellarg($this->svn.'/'.$dir).' 2>/dev/null');
+            foreach (explode("\n", $out) as $entry)
+                if ($entry !== '' && substr($entry, -1) != '/')
+                    $names[] = $entry;
+
+            $name = self::pickReadme($names);
+            if ($name === FALSE)
+                continue;
+
+            $content = $this->readLimited('svn cat '.escapeshellarg($this->svn.'/'.$dir.$name));
+            if ($content === FALSE)
+                return FALSE;
+
+            return array('name' => $name, 'path' => $dir.$name, 'content' => $content);
+        }
+
+        return FALSE;
+    }
 }
 ?>

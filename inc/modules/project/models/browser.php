@@ -96,5 +96,92 @@ abstract class CodeBrowser {
 
         return $icons;
     }
+
+
+    /** Names of a README, by order of preference (case is ignored) */
+    const README_NAMES = array('readme.md', 'readme.markdown', 'readme',
+                               'readme.txt');
+
+    /** Largest README shown on the project page, in bytes */
+    const README_MAX_SIZE = 262144;
+
+
+    /**
+     * Pick README
+     *
+     * Choose the README among the names of a directory.
+     * @param $names
+     *   The names of the files of the directory.
+     * @return
+     *   The name of the README as it is written in the repository, or FALSE.
+     */
+    protected static function pickReadme($names)
+    {
+        $found = array();
+        foreach ($names as $name)
+        {
+            $name = trim($name);
+            $key = array_search(strtolower($name), self::README_NAMES, TRUE);
+            if ($name !== '' && $key !== FALSE && !isset($found[$key]))
+                $found[$key] = $name;
+        }
+
+        if (count($found) == 0)
+            return FALSE;
+
+        ksort($found);
+        return reset($found);
+    }
+
+
+    /**
+     * Read limited
+     *
+     * Run a command that prints a file, but read at most one byte more than
+     * README_MAX_SIZE.
+     * @param $cmd
+     *   The command line.
+     * @return
+     *   The content, or FALSE if it is empty or too large.
+     */
+    protected function readLimited($cmd)
+    {
+        $content = self::cmdlaunchRaw($cmd.' 2>/dev/null | head -c '.
+                                      (self::README_MAX_SIZE + 1));
+
+        if ($content === '' || strlen($content) > self::README_MAX_SIZE)
+            return FALSE;
+
+        return $content;
+    }
+
+
+    /**
+     * Launch a command (raw output)
+     *
+     * @param $cmd
+     *   The command line.
+     * @return
+     *   The output of the command.
+     */
+    protected static function cmdlaunchRaw($cmd)
+    {
+        ob_start();
+        passthru($cmd);
+        return ob_get_clean();
+    }
+
+
+    /**
+     * Get README
+     *
+     * Find the README at the root of the repository (for Subversion, at
+     * the root or in /trunk) and read it.
+     * @return
+     *   FALSE, or an array: 'name' (the file name), 'path' (its path in the
+     *   code browser, from the root, without a leading slash) and
+     *   'content'.
+     */
+    abstract public function getReadme();
 }
 ?>
