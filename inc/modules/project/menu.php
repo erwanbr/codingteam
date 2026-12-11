@@ -107,9 +107,9 @@ class ProjectMenu {
         // Page menu
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
-        if ($this->logo == '!none!')
+        if ($this->logo == '!none!' || $this->logo === '')
             $url = 'public/images/icons/project-logo_128.png';
-        elseif (file_exists(CT_BASEDIR.'/'.$file))
+        elseif (is_file(CT_BASEDIR.'/'.$file))
             $url = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
             $url = $this->logo;

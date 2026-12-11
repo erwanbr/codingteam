@@ -1,44 +1,272 @@
+/* SMALL SCREENS (max-width: 800px, see main.tpl)
+   The global menu becomes a drawer opened by the header's menu button, so
+   the page keeps the whole width of the screen. */
+:root {
+  --ct-menu-w: 260px;
+  --ct-header-h: 52px;
+  --ct-page-pad: 14px;
+}
+
+html.ct-menu-collapsed {
+  --ct-menu-w: 260px;
+}
+
+#container {
+  padding-left: 0;
+}
+
 div#globalmenu {
-  width: 13%;
+  z-index: 1000;
+  width: var(--ct-menu-w);
+  max-width: 85vw;
+  transform: translateX(-105%);
+  box-shadow: none;
 }
 
-div#globalmenu #menuabstract {
+html.ct-menu-open div#globalmenu {
+  transform: none;
+  box-shadow: var(--ct-shadow-lg);
+}
+
+/* The drawer always shows the labels, whatever the desktop state */
+html.ct-menu-collapsed div#globalmenu #menuabstract,
+html.ct-menu-collapsed div#globalmenu #entries li a span {
+  display: inline;
+}
+
+html.ct-menu-collapsed div#globalmenu #footer {
+  display: block;
+}
+
+html.ct-menu-collapsed div#globalmenu #entries li a {
+  justify-content: flex-start;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+html.ct-menu-collapsed #globalmenu li.title a i {
+  transform: none;
+}
+
+#globalmenu li a {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#menuoverlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(16, 24, 40, 0.45);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ct-slow) ease, visibility var(--ct-slow);
+}
+
+html.ct-menu-open #menuoverlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+html.ct-menu-open, html.ct-menu-open body {
+  overflow: hidden;
+}
+
+/* HEADER */
+#header_page {
+  flex-wrap: wrap;
+  column-gap: 4px;
+  padding: 0 8px;
+}
+
+#menubutton {
+  order: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: {color_700};
+  background-color: transparent;
+  font-size: 1.15em;
+  cursor: pointer;
+  transition: background-color var(--ct-fast) ease;
+}
+
+#menubutton:hover, #menubutton:active {
+  background-color: {color_200};
+}
+
+#header_page img.logo {
+  width: 30px;
+  height: 30px;
+  margin-right: 2px;
+}
+
+/* Only the deepest title (the project's) when there is one */
+#header_page h1 {
+  flex: 1 1 0;
+  height: var(--ct-header-h);
+}
+
+#header_page h1:has(+ h1) {
   display: none;
 }
 
-div#globalmenu #entries li a span {
+#header_page h1 + h1 a:before {
+  content: none;
+}
+
+#header_page h1 a {
+  font-size: 1.0em;
+}
+
+#header_page form.search, #header_page #loginform, #header_page ul#buttons {
   display: none;
 }
 
-div#globalmenu #entries li a i {
-  margin-left: 0.3em;
+#header_page ul.userbox {
+  margin-left: auto;
+  gap: 0;
 }
 
-div#globalmenu #footer {
-  display: none;
-}
-
-#header_page img.logo { 
-  margin-left: 18%;
-}
-
-#header_page form, #header_page ul#buttons {
-  display: none;
+#header_page #userlinks {
+  margin-left: auto;
 }
 
 #header_page li.user strong, #header_page li.user a {
   display: none;
 }
 
-#header_menu {
-  overflow: scroll;
-  white-space: nowrap;
+#header_page li.user {
+  margin-right: 0;
+  margin-left: 2px;
 }
 
-.userbox li.useractions {
+#header_page li.user img {
+  width: 30px;
+  height: 30px;
+}
+
+#header_page li.useractions a {
+  width: 34px;
+  height: 34px;
+}
+
+/* Tabs scroll sideways, with a hint of what is hidden */
+#header_menu {
+  margin: 0 -8px;
+  padding: 0 8px;
+  text-align: left;
+}
+
+#header_page > .ct-scroller {
+  margin: 0 -8px;
+}
+
+#header_menu ul li a {
+  padding: 8px 10px 10px 10px;
+}
+
+#header_menu ul li a::after {
+  left: 10px;
+  right: 10px;
+}
+
+#content #page_menu {
+  text-align: left;
+}
+
+#content #page_menu ul {
+  padding: 8px;
+}
+
+/* CONTENT: the columns stack */
+#content #page {
+  padding-top: 18px;
+}
+
+div.content_left, div.content_left_main, div.content_right,
+div.content_sidebar, div.content_bug_main, div.content_bug_sidebar {
+  float: none;
+  width: auto;
+  margin-left: 0;
+}
+
+#page table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+a#page_add_content {
+  right: 16px;
+  bottom: 16px;
+}
+
+a#page_add_content span.title {
   display: none;
 }
 
-#content {
-  margin-left: 10%;
+#page div.wiki-menu {
+  float: none;
+  width: auto;
+  margin: 0 0 1.0em 0;
+}
+
+#page h1 {
+  font-size: 1.6em;
+}
+
+/* Bugs: the filter fields go two by two */
+div.bugsfilterbar .bar .multiselect-wrapper {
+  flex-basis: calc(50% - 4px);
+}
+
+div.bugsfilterbar input[type="text"].keywords {
+  flex-basis: 100%;
+}
+
+div.bugsfilter div.bugspreselect {
+  flex: 1 1 100%;
+}
+
+div.bug_content_block {
+  margin: 1.0em 0;
+}
+
+ul.bugshow li.prettylist_browsing span.date {
+  float: none;
+  display: inline-block;
+  margin: 0 0 0.5em 0;
+}
+
+#page div.usercard ul.actiontools {
+  margin-left: 0;
+  clear: both;
+}
+
+#page div.usercard {
+  height: auto;
+}
+
+/* Very narrow screens: the title keeps some room */
+@media (max-width: 380px) {
+  #header_page img.logo {
+    display: none;
+  }
+
+  #header_page li.useractions a, #header_page #userlinks a {
+    width: 30px;
+  }
+
+  #header_page li.user img {
+    width: 28px;
+    height: 28px;
+  }
 }

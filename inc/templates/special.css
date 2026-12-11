@@ -1,19 +1,34 @@
 @import url('default/screen.css');
 
+/* Error, warning and login pages: a centred card, without the global menu */
+html, body {
+  background-color: {color_100};
+}
+
+#container {
+  padding: 48px 16px;
+  box-sizing: border-box;
+}
+
 #forgebanner {
-  background-color: #4F94CD;
-  padding: 5px 0px 0px 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #4F94CD 0%, #2f6fb0 100%);
+  padding: 12px 20px;
   margin-bottom: 20px;
 }
 
 #forgebanner img {
-  float: left
+  width: 40px;
+  height: 40px;
 }
 
 #forgebanner h1 a {
-  line-height: 50px;
-  margin-left: 10px;
+  line-height: 40px;
   color: #fff;
+  font-size: 1.1em;
+  letter-spacing: 0.02em;
 }
 
 #forgebanner h1 a:hover {
@@ -22,19 +37,26 @@
 
 #page {
   padding: 0;
-  border-bottom: 2px #4F94CD solid;
-  border-left: 2px #4F94CD solid;
-  border-right: 2px #4F94CD solid;
-  width: 990px;
+  max-width: 990px;
   margin-left: auto;
   margin-right: auto;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
+  overflow: hidden;
+  background-color: {color_50};
+  border: 1px {color_200} solid;
+  border-radius: var(--ct-radius-lg);
+  box-shadow: var(--ct-shadow);
+  animation: ct-page-in 0.35s var(--ct-ease);
+}
+
+#page::after {
+  content: '';
+  display: block;
+  clear: both;
 }
 
 #page h1.title {
-  font-size: 2.0em;
-  padding-left: 15px;
+  font-size: 1.8em;
+  padding: 0 20px;
 }
 
 #page div.error, #page div.info {
@@ -50,10 +72,21 @@
   padding-bottom: 30px;
 }
 
+#page div.pagecontent::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+#page div.box:empty {
+  display: none;
+}
+
 #page input {
   background-repeat: no-repeat;
-  padding-left: 20px;
-  color: #363636;
+  background-position: 6px center;
+  padding-left: 26px;
+  color: {color_900};
 }
 
 #page label {

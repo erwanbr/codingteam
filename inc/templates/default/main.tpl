@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link href="{tpl:cssdir}screen.css" rel="stylesheet" type="text/css" media="all" />
     <link href="{tpl:cssdir}print.css" rel="stylesheet" type="text/css" media="print" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="{tpl:cssdir}mobile.css" rel="stylesheet" type="text/css" media="(max-width: 800px)" />
     <link href="{tpl:baseurl}inc/libs/fontawesome/css/all.css" rel="stylesheet" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
@@ -19,7 +19,7 @@
     <div id="globalmenu">
       <ul>
         <li class="title">
-          <a onclick="javascript:togglemenu();"><i class="fas fa-project-diagram fa-fw" id="menuicon"></i></a>
+          <a onclick="javascript:togglemenu();" role="button" tabindex="0" aria-label="Menu"><i class="fas fa-project-diagram fa-fw" id="menuicon"></i></a>
           <span id="menuabstract">{forge}</span></li>
       </ul>
       <ul id="entries">
@@ -32,8 +32,12 @@
       </ul>
     </div>
 
+    <div id="menuoverlay" onclick="javascript:ct_menu_close();"></div>
+
     <div id="header">
       <div id="header_page">
+
+        <button type="button" id="menubutton" onclick="javascript:togglemenu();" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
 
         <img src="{view:pagelogo}" class="logo" alt="pagelogo" id="pagelogo" />
         <h1><a href="/index">{forge_title}</a></h1>
