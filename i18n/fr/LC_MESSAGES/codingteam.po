@@ -6714,3 +6714,9 @@ msgstr "Chercher une branche ou un tag…"
 
 msgid "default"
 msgstr "par défaut"
+
+msgid "More"
+msgstr "Plus"
+
+msgid "More sections"
+msgstr "Autres sections"

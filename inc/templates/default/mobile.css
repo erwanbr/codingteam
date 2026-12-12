@@ -270,3 +270,261 @@ ul.bugshow li.prettylist_browsing span.date {
     height: 28px;
   }
 }
+
+/* TAB BAR: a project's sections at the bottom of the screen, the others
+   in a sheet opened by "More" (built by functions.js) */
+html.ct-has-tabbar #header_page > .ct-scroller,
+html.ct-has-tabbar #header_menu {
+  display: none;
+}
+
+html.ct-has-tabbar body {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.ct-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 997;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) 4px;
+  background-color: color-mix(in srgb, {color_50} 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px);
+  backdrop-filter: saturate(1.6) blur(12px);
+  border-top: 1px solid {color_200};
+  box-shadow: 0 -6px 20px -12px rgba(16, 24, 40, 0.2);
+}
+
+.ct-tabbar .ct-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--ct-radius-sm);
+  background: none;
+  color: {color_600};
+  font: inherit;
+  font-size: 0.72em;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ct-tabbar .ct-tab:hover {
+  color: {color_900};
+  text-decoration: none;
+}
+
+.ct-tabbar .ct-tab i {
+  font-size: 1.45em;
+  transition: transform var(--ct-fast) var(--ct-ease);
+}
+
+.ct-tabbar .ct-tab:active i {
+  transform: scale(0.88);
+}
+
+.ct-tabbar .ct-tab span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ct-tabbar .ct-tab.current, .ct-tabbar .ct-tab-more[aria-expanded="true"] {
+  color: {color_500};
+  font-weight: bold;
+}
+
+.ct-tabbar .ct-tab.current::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 3px;
+  background-color: {color_500};
+  animation: ct-rise var(--ct-slow) var(--ct-ease);
+}
+
+.ct-tabbar .ct-tab em {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 6px);
+  padding: 0 5px;
+  border-radius: var(--ct-radius-pill);
+  background-color: {color_500};
+  color: #fff;
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.ct-sheet-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 995;
+  display: block;
+  background-color: rgba(0, 0, 0, 0.3);
+  animation: ct-fade var(--ct-slow) ease;
+}
+
+.ct-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 996;
+  display: block;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 10px 12px calc(76px + env(safe-area-inset-bottom)) 12px;
+  border-radius: 18px 18px 0 0;
+  background-color: {color_50};
+  box-shadow: 0 -12px 32px rgba(16, 24, 40, 0.18);
+  animation: ct-sheet-up 0.25s var(--ct-ease);
+}
+
+.ct-sheet[hidden], .ct-sheet-shade[hidden] {
+  display: none;
+}
+
+.ct-sheet::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 10px auto;
+  border-radius: 4px;
+  background-color: {color_300};
+}
+
+.ct-sheet strong {
+  display: block;
+  padding: 4px 8px 8px 8px;
+  color: {color_600};
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ct-sheet a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  border-radius: var(--ct-radius);
+  color: {color_900};
+}
+
+.ct-sheet a + a {
+  border-top: 1px solid {color_200};
+}
+
+.ct-sheet a:hover {
+  background-color: {color_100};
+  text-decoration: none;
+}
+
+.ct-sheet a i {
+  width: 20px;
+  text-align: center;
+  color: {color_600};
+}
+
+.ct-sheet a.current, .ct-sheet a.current i {
+  color: {color_500};
+  font-weight: bold;
+}
+
+.ct-sheet a em {
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: var(--ct-radius-pill);
+  background-color: {color_200};
+  color: {color_600};
+  font-size: 0.8em;
+  font-style: normal;
+}
+
+@keyframes ct-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: none; }
+}
+
+@keyframes ct-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* SUB-PAGES: a row of pills under the header, stuck to it; a page that
+   creates something (a ticket, a topic) becomes a round "+" button */
+html.ct-has-tabbar #content #page_menu {
+  position: sticky;
+  top: var(--ct-header-h);
+  z-index: 990;
+  background-color: color-mix(in srgb, {color_100} 92%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px);
+  backdrop-filter: saturate(1.6) blur(12px);
+}
+
+#content #page_menu ul {
+  display: flex;
+  align-items: center;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+#content #page_menu ul li:has(> a[href$="/add"]) {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  margin-left: auto;
+  padding: 0 6px 0 18px;
+  background: linear-gradient(90deg, transparent, {color_100} 14px);
+}
+
+/* The "+" stays in sight: no arrow over it */
+.ct-scroller:has(#page_menu a[href$="/add"]) .ct-scroller-next {
+  right: 46px;
+}
+
+#content #page_menu ul li a[href$="/add"] {
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: {color_500};
+  color: #fff;
+  font-size: 0;
+  box-shadow: var(--ct-shadow-sm);
+}
+
+#content #page_menu ul li a[href$="/add"]::before {
+  content: "\f067";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 15px;
+}
+
+#content #page_menu ul li a[href$="/add"].current {
+  box-shadow: 0 0 0 3px var(--ct-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-sheet, .ct-sheet-shade, .ct-tabbar .ct-tab.current::before {
+    animation: none;
+  }
+}

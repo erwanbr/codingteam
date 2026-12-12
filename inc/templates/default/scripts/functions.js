@@ -153,7 +153,144 @@ function ct_scroller(bar)
     update();
 }
 
+/*
+ * Tab bar at the bottom of small screens (see mobile.css).
+ *
+ * The sections of #header_menu (a project's) are copied into a bar at the
+ * bottom of the screen: four of them, and a "More" button that opens a
+ * sheet with the others. Without JavaScript, the top bar stays.
+ */
+function ct_tabbar(menu)
+{
+    var links = Array.prototype.slice.call(menu.querySelectorAll('ul > li > a'));
+    if (links.length < 3)
+        return;
+
+    var icons = {'': 'fa-home', 'timeline': 'fa-stream', 'download': 'fa-download',
+                 'browse': 'fa-code', 'roadmap': 'fa-tasks', 'i18n': 'fa-language',
+                 'forum': 'fa-comments'};
+    var first = ['', 'browse', 'roadmap', 'forum'];
+
+    var items = links.map(function (link) {
+        var parts = (link.getAttribute('href') || '').split('/');
+        var key = (parts[0] === 'project') ? (parts[2] || '') : '?';
+        var badge = link.querySelector('span.info');
+        var own = link.querySelector('i');
+        var label = link.cloneNode(true);
+
+        Array.prototype.forEach.call(label.querySelectorAll('span.info, i'), function (el) {
+            el.parentNode.removeChild(el);
+        });
+
+        return {href: link.getAttribute('href'), key: key,
+                label: label.textContent.replace(/\u00a0/g, ' ').trim(),
+                icon: own ? own.className.replace(/\bfa-fw\b/, '').trim() :
+                      'fas ' + (icons[key] || 'fa-circle'),
+                badge: badge ? badge.textContent.trim() : '',
+                current: link.classList.contains('current')};
+    });
+
+    // Four tabs, the current section always among them
+    var tabs = [];
+    first.forEach(function (key) {
+        items.forEach(function (item) {
+            if (item.key === key && tabs.length < 4)
+                tabs.push(item);
+        });
+    });
+    items.forEach(function (item) {
+        if (tabs.length < 4 && tabs.indexOf(item) === -1)
+            tabs.push(item);
+    });
+    items.forEach(function (item) {
+        if (item.current && tabs.indexOf(item) === -1)
+            tabs[tabs.length - 1] = item;
+    });
+    tabs.sort(function (a, b) { return items.indexOf(a) - items.indexOf(b); });
+    var rest = items.filter(function (item) { return tabs.indexOf(item) === -1; });
+
+    function link(item, cls)
+    {
+        var a = document.createElement('a');
+        a.href = item.href;
+        a.className = cls + (item.current ? ' current' : '');
+        if (item.current)
+            a.setAttribute('aria-current', 'page');
+
+        var i = document.createElement('i');
+        i.className = item.icon;
+        i.setAttribute('aria-hidden', 'true');
+        a.appendChild(i);
+
+        var span = document.createElement('span');
+        span.textContent = item.label;
+        a.appendChild(span);
+
+        if (item.badge) {
+            var em = document.createElement('em');
+            em.textContent = item.badge;
+            a.appendChild(em);
+        }
+
+        return a;
+    }
+
+    var bar = document.createElement('nav');
+    bar.className = 'ct-tabbar';
+    bar.setAttribute('aria-label', menu.getAttribute('data-more-title') || '');
+    tabs.forEach(function (item) { bar.appendChild(link(item, 'ct-tab')); });
+
+    if (rest.length) {
+        var sheet = document.createElement('div');
+        sheet.className = 'ct-sheet';
+        sheet.id = 'ct-sheet';
+        sheet.hidden = true;
+
+        var title = document.createElement('strong');
+        title.textContent = menu.getAttribute('data-more-title') || '';
+        sheet.appendChild(title);
+        rest.forEach(function (item) { sheet.appendChild(link(item, 'ct-sheet-link')); });
+
+        var shade = document.createElement('div');
+        shade.className = 'ct-sheet-shade';
+        shade.hidden = true;
+
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'ct-tab ct-tab-more';
+        more.setAttribute('aria-expanded', 'false');
+        more.setAttribute('aria-controls', 'ct-sheet');
+        more.innerHTML = '<i class="fas fa-ellipsis-h" aria-hidden="true"></i><span></span>';
+        more.querySelector('span').textContent = menu.getAttribute('data-more') || '…';
+
+        var toggle = function (open) {
+            sheet.hidden = !open;
+            shade.hidden = !open;
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.documentElement.classList.toggle('ct-sheet-open', open);
+        };
+
+        more.addEventListener('click', function () { toggle(sheet.hidden); });
+        shade.addEventListener('click', function () { toggle(false); });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !sheet.hidden)
+                toggle(false);
+        });
+
+        bar.appendChild(more);
+        document.body.appendChild(shade);
+        document.body.appendChild(sheet);
+    }
+
+    document.body.appendChild(bar);
+    document.documentElement.classList.add('ct-has-tabbar');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+    var menu = document.getElementById('header_menu');
+    if (menu)
+        ct_tabbar(menu);
+
     ['header_menu', 'page_menu'].forEach(function (id) {
         var bar = document.getElementById(id);
 

@@ -811,6 +811,8 @@ class Template {
         $this->tpl_file = file_get_contents($this->tpl);
         $temp['tpl:lang'] = mb_substr($this->lang, 0, 2);
         $temp['tpl:cssdir'] = 'inc/templates/'.CT_TEMPLATE_THEME.'/';
+        // Browsers fetch the scripts again when they change
+        $temp['tpl:jsversion'] = (string)@filemtime(CT_BASEDIR.'/inc/templates/default/scripts/functions.js');
         $temp['tpl:images'] = 'public/images/';
         $temp['tpl:logosimages'] = 'public/images/logos/';
 
@@ -900,6 +902,8 @@ class Template {
         $temp['link_about'] = i18n('About');
         $temp['link_tou'] = i18n('Terms of Use');
         $temp['link_admin'] = i18n('Administration');
+        $temp['label_more'] = i18n('More');
+        $temp['label_more_sections'] = i18n('More sections');
 
         // Set global views
         if (array_key_exists('head_member', $head))

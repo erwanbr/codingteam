@@ -11,7 +11,7 @@
     <link href="{tpl:cssdir}mobile.css" rel="stylesheet" type="text/css" media="(max-width: 800px)" />
     <link href="{tpl:baseurl}inc/libs/fontawesome/css/all.css" rel="stylesheet" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
-    <script type="text/javascript" src="{tpl:baseurl}inc/templates/default/scripts/functions.js"></script>
+    <script type="text/javascript" src="{tpl:baseurl}inc/templates/default/scripts/functions.js?v={tpl:jsversion}"></script>
   </head>
   <body>
   <div id="container">
@@ -48,7 +48,7 @@
 
         {view:head_search}
 
-        <div id="header_menu">
+        <div id="header_menu" data-more="{label_more}" data-more-title="{label_more_sections}">
           {view:pagemenu}
         </div>
       </div>

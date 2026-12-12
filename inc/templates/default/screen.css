@@ -999,3 +999,8 @@ a#page_add_content:hover span.title {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* TAB BAR (small screens only, see mobile.css and functions.js) */
+.ct-tabbar, .ct-sheet, .ct-sheet-shade {
+  display: none;
+}
