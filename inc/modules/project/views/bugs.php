@@ -150,14 +150,14 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $title,
-                                'javascript' => array('public/textview-func.js',
-                                                      'public/timeline-hideshow.js',
-                                                      'inc/libs/multiselect/multiselect.min.js'));
+                                'javascript' => array('public/textview-func.js'));
 
         if (empty($this->page[4]))
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs';
         elseif (isset($this->page[4]) && $this->page[4] == 'show')
             $this->metatags['feed'] = 'project/'.$this->dbname.'/bugs/show/'.$this->bugid;
+
+        require_once(CT_BASEDIR.'/inc/modules/project/templates/tickets-ui.php');
 
         // Arrays
         $this->type = array('bugreport'      => i18n('Bug report'),
@@ -873,19 +873,26 @@ class View {
 
             $nick = $this->project_bugs->getUnregistered_nick();
             if (empty($nick))
-                $construct['author_nick'] = show_user_infos($this->project_bugs->getRegistered_id(),
-                                                            $this->ct_db, $this->lang);
-            else
-                $construct['author_nick'] = show_user_infos(htmlspecialchars($nick),
-                                                            $this->ct_db, $this->lang);
-
-            if ($this->project_bugs->getAssignedid() != 0)
             {
-                $construct['assigned_nick'] = show_user_infos($this->project_bugs->getAssignedid(),
-                                                              $this->ct_db, $this->lang);
+                $construct['author_nick'] = show_user_infos($this->project_bugs->getRegistered_id(),
+                                                            $this->ct_db, $this->lang, 'simple');
+                $construct['author_name'] = show_user_infos($this->project_bugs->getRegistered_id(),
+                                                            $this->ct_db, $this->lang, 'nickname');
             }
             else
-                $construct['assigned_nick'] = '<em>'.i18n('Not assigned yet.').'</em>';
+            {
+                $construct['author_nick'] = show_user_infos($nick, $this->ct_db, $this->lang, 'simple');
+                $construct['author_name'] = htmlspecialchars($nick);
+            }
+            $construct['date_rel'] = i18nDate($construct['datetime'], $this->lang, TRUE);
+            $construct['date_abs'] = i18nDate($construct['datetime'], $this->lang);
+            $construct['is_closed'] = tk_is_closed($construct['bugstatus']);
+
+            if ($this->project_bugs->getAssignedid() != 0)
+                $construct['assigned_nick'] = show_user_infos($this->project_bugs->getAssignedid(),
+                                                              $this->ct_db, $this->lang, 'simple');
+            else
+                $construct['assigned_nick'] = FALSE;
 
             $construct['_bugid'] = $this->bugid;
             $construct['_type'] = $this->type;
@@ -899,6 +906,7 @@ class View {
                                       array('date' => '<em>'.i18nDate($construct['datetime'], $this->lang).'</em>',
                                             'nick' => $construct['author_nick']));
             $construct['h_log'] = array();
+            $construct['nb_answers'] = 0;
 
             // Gather every texts of the thread (for the references)
             $bugs_answers = '';
@@ -910,10 +918,22 @@ class View {
 
                 if (!empty($log_item['unregistered_nick']))
                     $nick_ = show_user_infos($log_item['unregistered_nick'],
-                                             $this->ct_db, $this->lang);
+                                             $this->ct_db, $this->lang, 'simple');
                 else
                     $nick_ = show_user_infos($log_item['registered_id'],
-                                             $this->ct_db, $this->lang);
+                                             $this->ct_db, $this->lang, 'simple');
+
+                // The icon of the change
+                if ($log_item['status'] != '!nochange!')
+                    $icon = tk_status_info($log_item['status'])[1].' tk-st-'.$log_item['status'];
+                elseif ($log_item['attachement'] != 0)
+                    $icon = 'fas fa-paperclip';
+                elseif ($log_item['assignedid'] != 0)
+                    $icon = 'fas fa-user-plus';
+                elseif ($log_item['milestone'] != '!nochange!' && $log_item['milestone'] != '')
+                    $icon = 'fas fa-flag';
+                else
+                    $icon = 'fas fa-pen';
 
                 $editlist = '';
                 if ($log_item['type'] != '!nochange!')
@@ -985,20 +1005,28 @@ class View {
                         $answer = $answer[0];
                         if (!empty($answer['unregistered_nick']))
                             $user_infos = show_user_infos($answer['unregistered_nick'],
-                                                          $this->ct_db, $this->lang);
+                                                          $this->ct_db, $this->lang, 'simple');
                         else
                             $user_infos = show_user_infos($answer['registered_id'],
-                                                          $this->ct_db, $this->lang);
+                                                          $this->ct_db, $this->lang, 'simple');
 
                         $date = i18nDate($answer['datetime'], $this->lang);
 
                         $text_ = $textview->prepare($answer['text'], $answer['allow_nl2br']);
 
+                        // A title is shown only when it says more than the ticket's
+                        $aname = trim($answer['name']);
+                        if ($aname === '' || $aname === 'Re: '.$this->project_bugs->getName() || $aname === $this->project_bugs->getName())
+                            $aname = '';
+
                         $answer_ = array('id'         => $answer['id'],
-                                         'name'       => htmlspecialchars($answer['name']),
+                                         'name'       => htmlspecialchars($aname),
                                          'user_infos' => $user_infos,
+                                         'is_author'  => (!empty($answer['registered_id']) && $answer['registered_id'] == $this->project_bugs->getRegistered_id()),
                                          'date'       => $date,
+                                         'date_rel'   => i18nDate($answer['datetime'], $this->lang, TRUE),
                                          'text'       => $text_);
+                        $construct['nb_answers'] = ($construct['nb_answers'] ?? 0) + 1;
 
                         $bugs_answers .= $text_;
 
@@ -1009,6 +1037,8 @@ class View {
                 {
                     $entry = array('modifications' => $editlist,
                                    'date'          => i18nDate($date, $this->lang),
+                                   'date_rel'      => i18nDate($date, $this->lang, TRUE),
+                                   'icon'          => $icon,
                                    'nick'          => $nick_,
                                    'answer'        => FALSE);
                     array_push($construct['h_log'], $entry);
@@ -1028,11 +1058,10 @@ class View {
                     $_bg = $prjbg->load_by_project($bugid, $this->id);
 
                     if (!empty($prjbg->getUnregistered_nick()))
-                        $user_infos = show_user_infos($prjbg->getUnregistered_nick(),
-                                                      $this->ct_db, $this->lang);
+                        $user_infos = htmlspecialchars($prjbg->getUnregistered_nick());
                     else
                         $user_infos = show_user_infos($prjbg->getRegistered_id(),
-                                                      $this->ct_db, $this->lang);
+                                                      $this->ct_db, $this->lang, 'nickname');
 
                     if ($_bg && !in_array($prjbg->getUniqueProjectid(), $is_already_referenced[0]))
                     {
@@ -1041,6 +1070,7 @@ class View {
                                    'date'   => i18nDate($prjbg->getDatetime(), $this->lang),
                                    'author' => $user_infos,
                                    'id'     => $prjbg->getUniqueProjectid(),
+                                   'status' => $prjbg->getStatus(),
                                    'type'   => $prjbg->getType(),
                                    'text'   => map_str(htmlspecialchars($prjbg->getName()), 42)));
                     }
@@ -1056,10 +1086,10 @@ class View {
                     $usr = getDVCSUser($_cmt[2], $this->ct_db);
                     if (!$usr)
                         $user_infos = show_user_infos($_cmt[2],
-                                                      $this->ct_db, $this->lang);
+                                                      $this->ct_db, $this->lang, 'nickname');
                     else
                         $user_infos = show_user_infos($usr->getId(),
-                                                      $this->ct_db, $this->lang);
+                                                      $this->ct_db, $this->lang, 'nickname');
 
                     if ($_cmt && !in_array($_cmt[2][1], $is_already_referenced[1]))
                     {
@@ -1299,6 +1329,10 @@ class View {
                                  'assignedid' => array());
 
                 foreach ($_GET as $key => $value)
+                {
+                    if (!is_array($value))
+                        continue;
+
                     switch ($key)
                     {
                         case 'status':
@@ -1346,16 +1380,20 @@ class View {
                                     $dataget['assignedid'] = array_merge($dataget['assignedid'], array($val));
                         break;
                     }
+                }
 
                 foreach ($dataget as $key => $value)
                     if (count($dataget[$key]) > 0)
                         $filterparam[$key] = $dataget[$key];
 
-                if (isset($_GET['keywords']) && !is_null($_GET['keywords']))
-                {
-                    $filterparam['name'] = array($_GET['keywords'], 'LIKE');
-                    $filterparam['text'] = array($_GET['keywords'], 'LIKE');
-                }
+                if (isset($_GET['keywords']) && is_string($_GET['keywords']) && trim($_GET['keywords']) !== '')
+                    $filterparam['name'] = array(trim($_GET['keywords']), 'LIKE');
+
+                // Tag
+                if (isset($_GET['tag']) && is_string($_GET['tag']))
+                    foreach ($this->project_bugs->getTagsCloud($this->id) as $tag => $issue)
+                        if ($tag == $_GET['tag'])
+                            $filterparam['tags'] = array($tag, 'LIKE');
             }
             else
             {
@@ -1474,7 +1512,7 @@ class View {
                          'withtitle', 'withtext', 'title', 'text', 'tag');
             foreach ($conf as $key => $value)
             {
-                if (!in_array($key, $ars))
+                if (!in_array($key, $ars) || !is_scalar($value))
                     exit('Error.');
                 elseif (in_array($key, array('version', 'milestone')))
                 {
@@ -1512,31 +1550,15 @@ class View {
             $bugs = $this->project_bugs->getBugsWithFilter($this->id, $filterparam, '*',
                                                            $ordersql.'LIMIT '.$start.','.$max);
 
-            $linkstr = '';
-            $construct['linkstr'] = ''; 
-            foreach ($_GET as $key => $value)
-            {
-                if ($key == 'order')
-                    $linkstr .= '&amp;'.$key.'='.$value;
-                elseif ($key == 'page')
-                    $construct['linkstr'] .= '&amp;'.$key.'='.$value;
-                else
-                {
-                    if (is_array($value))
-                        foreach ($value as $val)
-                        {
-                            $linkstr .= '&amp;'.$key.'[]='.$val;
-                            $construct['linkstr'] .= '&amp;'.$key.'[]='.$val;
-                        }
-                    else
-                    {
-                        $linkstr .= '&amp;'.$key.'='.$value;
-                        $construct['linkstr'] .= '&amp;'.$key.'='.$value;
-                    }
-                }
-            }
+            // Links keep the other parameters
+            $query = $_GET;
+            unset($query['page']);
+            $construct['linkstr'] = (count($query) > 0) ? '&amp;'.htmlspecialchars(http_build_query($query)) : '';
+            $query_noorder = $query;
+            unset($query_noorder['order']);
+            $linkstr = (count($query_noorder) > 0) ? '&amp;'.htmlspecialchars(http_build_query($query_noorder)) : '';
 
-            $pagination = generate_pagination($totalbugs, $max, $page, 'project/'.$this->dbname.'/bugs/?page=', $linkstr, TRUE);
+            $pagination = generate_pagination($totalbugs, $max, $page, 'project/'.$this->dbname.'/bugs/?page=', $construct['linkstr'], TRUE);
             $write = $pagination[1]['write'];
             $total = $pagination[1]['total'];
             $construct['pagination']['links'] = $pagination[0];
@@ -1544,10 +1566,92 @@ class View {
                                                      array('start' => $write,
                                                            'max'   => $total,
                                                            'total' => $totalbugs));
+            $construct['linkstr'] = $linkstr;
 
             $construct['versions'] = $this->project_versions->getVersions($this->id);
+            usort($construct['versions'], 'invertedvsort');
 
+            // Open and closed tickets with the same filters
+            $open_status = array('unconfirmed', 'confirmed', 'working', 'needinformations', 'needcontributors', 'needtests');
+            $closed_status = array('rejected', 'resolved');
 
+            $nostatus = $filterparam;
+            unset($nostatus['status']);
+            $count_open = $this->project_bugs->getBugsWithFilter($this->id, array_merge($nostatus, array('status' => $open_status)), 'COUNT(id)');
+            $count_closed = $this->project_bugs->getBugsWithFilter($this->id, array_merge($nostatus, array('status' => $closed_status)), 'COUNT(id)');
+            $construct['count_open'] = (int)$count_open[0]['COUNT(id)'];
+            $construct['count_closed'] = (int)$count_closed[0]['COUNT(id)'];
+
+            $current_status = (isset($filterparam['status']) && is_array($filterparam['status'])) ? array_unique($filterparam['status']) : array();
+            sort($current_status);
+            $sorted_open = $open_status;
+            sort($sorted_open);
+            if ($current_status == $sorted_open)
+                $construct['state'] = 'open';
+            elseif ($current_status == $closed_status)
+                $construct['state'] = 'closed';
+            else
+                $construct['state'] = FALSE;
+
+            $state_query = $_GET;
+            foreach (array('page', 'status', 'active', 'closed', 'unconfirmed', 'waiting') as $key)
+                unset($state_query[$key]);
+            if (isset($state_query['fancyitems']))
+            {
+                $open_query = array_merge($state_query, array('status' => array('active', 'waiting', 'unconfirmed')));
+                $closed_query = array_merge($state_query, array('status' => array('closed')));
+            }
+            else
+            {
+                if (!isset($state_query['nbbugs']))
+                    $state_query['nbbugs'] = 30;
+                $open_query = array_merge($state_query, array('active' => 1, 'waiting' => 1, 'unconfirmed' => 1));
+                $closed_query = array_merge($state_query, array('closed' => 1));
+            }
+            $construct['open_url'] = 'project/'.$this->dbname.'/bugs/?'.htmlspecialchars(http_build_query($open_query));
+            $construct['closed_url'] = 'project/'.$this->dbname.'/bugs/?'.htmlspecialchars(http_build_query($closed_query));
+
+            // What the filters show as selected
+            $sel = array('status' => array(), 'priority' => array(), 'type' => array(),
+                         'version' => array(), 'assign' => array(), 'keywords' => '', 'tag' => '');
+            if (isset($_GET['fancyitems']))
+            {
+                foreach (array('status', 'priority', 'type', 'version', 'assign') as $key)
+                    if (isset($_GET[$key]) && is_array($_GET[$key]))
+                        $sel[$key] = array_map('strval', $_GET[$key]);
+                if (isset($_GET['keywords']) && is_string($_GET['keywords']))
+                    $sel['keywords'] = $_GET['keywords'];
+            }
+            else
+            {
+                foreach (array('active', 'closed', 'waiting', 'unconfirmed') as $key)
+                    if (isset($conf[$key]))
+                        $sel['status'][] = $key;
+                foreach (array_keys($this->priority) as $key)
+                    if (isset($conf[$key]))
+                        $sel['priority'][] = $key;
+                if (isset($conf['onlybug']))
+                    $sel['type'][] = 'bugreport';
+                if (isset($conf['onlyfeaturerequest']))
+                    $sel['type'][] = 'featurerequest';
+                if (isset($conf['withversion'], $conf['version']))
+                    $sel['version'][] = 'version:'.$conf['version'];
+                if (isset($conf['withmilestone'], $conf['milestone']))
+                    $sel['version'][] = 'milestone:'.$conf['milestone'];
+                if (isset($conf['notassign']))
+                    $sel['assign'][] = '0';
+                if (isset($conf['assignedtome']) && isset($_SESSION['id']))
+                    $sel['assign'][] = (string)$_SESSION['id'];
+                if (isset($conf['assignedto'], $conf['assignedusers']))
+                    $sel['assign'][] = (string)$conf['assignedusers'];
+                if (isset($conf['withtitle'], $conf['title']))
+                    $sel['keywords'] = $conf['title'];
+            }
+            if (isset($_GET['tag']) && is_string($_GET['tag']))
+                $sel['tag'] = $_GET['tag'];
+            $construct['sel'] = $sel;
+            $construct['has_filters'] = (count($sel['priority']) + count($sel['type']) + count($sel['version']) +
+                                         count($sel['assign']) + strlen($sel['keywords']) + strlen($sel['tag'])) > 0;
 
             $overall_tickets = $this->project_bugs->countReports($this->id);
             if ($overall_tickets == $totalbugs)
@@ -1561,49 +1665,30 @@ class View {
             $construct['bugs'] = array();
             foreach ($bugs as $bug)
             {
-                $has_attachements = $this->project_bugs->bugHasAttachement($bug['id']);
-
-                if (in_array($bug['status'], array('resolved', 'rejected')))
-                    $name = '<span style="text-decoration: line-through;">'.map_str(htmlspecialchars($bug['name']), 90).'</span>';
+                if (!empty($bug['unregistered_nick']))
+                    $author = htmlspecialchars($bug['unregistered_nick']);
                 else
-                    $name = map_str(htmlspecialchars($bug['name']), 90);
+                    $author = show_user_infos($bug['registered_id'], $this->ct_db, $this->lang, 'nickname');
 
-                switch ($bug['status'])
-                {
-                    case 'unconfirmed':
-                    case 'needinformations':
-                    case 'needcontributors':
-                    case 'needtests':
-                        $st_color = '696969';
-                    break;
+                $answers = $this->ct_db->select('projects_bugs_answers', array('bugid' => $bug['id']), 'COUNT(id)');
 
-                    case 'working':
-                    case 'confirmed':
-                        $st_color = '5F9EA0';
-                    break;
-
-                    case 'resolved':
-                        $st_color = '228B22';
-                    break;
-
-                    case 'rejected':
-                        $st_color = 'FF6347';
-                    break;
-                }
-
-                array_push($construct['bugs'],
-                         array('id'               => $bug['id_projectunique'],
-                               'type'             => $bug['type'],
-                               'has_attachements' => $has_attachements,
-                               'status'           => $bug['status'],
-                               'priority'         => $bug['priority'],
-                               'version'          => htmlspecialchars($bug['version']),
-                               'name'             => $name,
-                               'pr_color'         => $colors[$bug['priority']],
-                               'st_color'         => $st_color));
+                $construct['bugs'][] = array('id'               => $bug['id_projectunique'],
+                                             'type'             => $bug['type'],
+                                             'has_attachements' => $this->project_bugs->bugHasAttachement($bug['id']),
+                                             'status'           => $bug['status'],
+                                             'priority'         => $bug['priority'],
+                                             'version'          => htmlspecialchars($bug['version']),
+                                             'milestone'        => htmlspecialchars($bug['milestone']),
+                                             'name'             => htmlspecialchars($bug['name']),
+                                             'tags'             => $bug['tags'],
+                                             'author'           => $author,
+                                             'date'             => i18nDate($bug['datetime'], $this->lang, TRUE),
+                                             'answers'          => (int)$answers[0]['COUNT(id)'],
+                                             'assignee'         => (!empty($bug['assignedid'])) ? show_user_infos($bug['assignedid'], $this->ct_db, $this->lang, 'mini') : '');
             }
 
             $construct['orderby'] = $orderby;
+            $construct['order'] = (isset($_GET['order']) && is_string($_GET['order'])) ? $_GET['order'] : 'id:desc';
             $construct['filter'] = $conf;
 
             $prjadmins = getClass('project.admins', $this->ct_db);
@@ -1614,41 +1699,25 @@ class View {
             foreach ($admins as $item)
             {
                 $user = getUser($item['userid'], $this->ct_db);
-                $nick = htmlspecialchars($user->getNickname());
-
-                $adms[$item['userid']] = $nick;
+                $adms[$item['userid']] = htmlspecialchars($user->getNickname());
             }
             $construct['adminslist'] = $adms;
+            $construct['is_logged'] = $this->ct_session->isLogged();
 
-            // Filters
-            $filters = array('a' => '?order=id:desc',
-                             'b' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1',
-                             'c' => '?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1',
-                             'd' => '?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1',
-                             'e' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1',
-                             'f' => '?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1',
-                             'g' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1',
-                             'h' => '?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1',
-                             'i' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1',
-                             'j' => '?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1',
-                             'k' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version=',
-                             'l' => '?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
-                             'm' => '?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
-                             'n' => '?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=',
-                             'o' => '?order=status:asc&nbbugs=30&closed=1');
-
-            /*$url = '?';
-            foreach ($_GET as $key => $value)
-                $url .= $key.'='.$value.'&';
-
-            $url_final = mb_substr($url, 0, -1);
-
-            $key = array_search($url_final, $filters);
-            if ($key)
-                $construct['filter_used'] = $key;
-            else
-                $construct['filter_used'] = FALSE;*/
-            $construct['filter_used'] = FALSE;
+            // Pre-selected filters
+            $construct['presets'] = array(
+                array(i18n('All opened reports'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1'),
+                array(i18n('Most recents reports'), '?order=id:desc'),
+                array(i18n('Opened bugs only'), '?nbbugs=30&amp;onlybug=1&amp;active=1&amp;waiting=1&amp;unconfirmed=1'),
+                array(i18n('Opened feature requests only'), '?nbbugs=30&amp;onlyfeaturerequest=1&amp;active=1&amp;waiting=1&amp;unconfirmed=1'),
+                array(i18n('Opened important (blocker, critical or major) reports'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;blocker=1&amp;critical=1&amp;major=1'),
+                array(i18n('Opened and unassigned reports'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;notassign=1'),
+                array(i18n('Opened reports without milestone'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;withmilestone=1&amp;milestone='),
+                array(i18n('Opened reports without version'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;withversion=1&amp;version='),
+                array(i18n('Closed reports (by status)'), '?order=status:asc&amp;nbbugs=30&amp;closed=1'));
+            if ($this->ct_session->isLogged())
+                array_splice($construct['presets'], 2, 0, array(
+                    array(i18n('Opened reports assigned to me'), '?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1&amp;assignedtome=1')));
         }
         else
             $this->error->displayError(i18n('Wrong request.'), 0);

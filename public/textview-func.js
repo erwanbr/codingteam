@@ -248,7 +248,8 @@
         var minHeight = field.offsetHeight;
         var grow = function ()
         {
-            field.style.height = 'auto';
+            // Measured from its first height: rows or the stylesheet's
+            field.style.height = minHeight + 'px';
             field.style.height = Math.max(minHeight, Math.min(field.scrollHeight + 2,
                                          window.innerHeight * 0.75)) + 'px';
         };

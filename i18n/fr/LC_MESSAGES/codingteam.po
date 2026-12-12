@@ -674,7 +674,7 @@ msgstr "version changée pour %(version)s"
 
 #: ../../inc/modules/project/models/timeline.php:200
 msgid "milestone changed to %(milestone)s"
-msgstr "milestone changée pour %(milestone)s"
+msgstr "jalon changé pour %(milestone)s"
 
 #: ../../inc/modules/project/models/timeline.php:208
 msgid "assign to %(nick)s"
@@ -971,7 +971,7 @@ msgstr "Version changée pour %(version)s"
 #: ../../inc/modules/project/views/bugs.php:204
 #: ../../inc/modules/project/views/bugs.php:867
 msgid "Milestone changed to %(milestone)s"
-msgstr "Milestone changé pour %(milestone)s"
+msgstr "Jalon changé pour %(milestone)s"
 
 #: ../../inc/modules/project/views/bugs.php:212
 #: ../../inc/modules/project/views/bugs.php:876
@@ -1121,7 +1121,7 @@ msgstr "Abandonné"
 
 #: ../../inc/modules/project/views/bugs.php:767
 msgid "Do not shedule a bug fix in a milestone"
-msgstr "Ne pas planifier une correction dans un milestone"
+msgstr "Ne pas planifier une correction dans un jalon"
 
 #: ../../inc/modules/project/views/bugs.php:768
 msgid "No version matches"
@@ -4763,15 +4763,15 @@ msgstr "Afficher seulement la version :"
 #: ../../inc/modules/project/templates/bugs-all.tpl:75
 #: ../../inc/modules/project/templates/bugs-show.tpl:101
 msgid "Milestone:"
-msgstr "Milestone :"
+msgstr "Jalon :"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:76
 msgid "Show only milestone:"
-msgstr "Afficher seulement le milestone :"
+msgstr "Afficher seulement le jalon :"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:78
 msgid "No milestone"
-msgstr "Pas de milestone"
+msgstr "Pas de jalon"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:90
 #: ../../inc/modules/project/templates/timeline.tpl:37
@@ -4839,15 +4839,15 @@ msgstr "Rapports ouverts sans version"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:122
 msgid "Opened reports without milestone"
-msgstr "Rapports ouverts sans milestone"
+msgstr "Rapports ouverts sans jalon"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:123
 msgid "Opened feature requests without milestone"
-msgstr "Demandes de fonctionnalité ouvertes sans milestone"
+msgstr "Demandes de fonctionnalité ouvertes sans jalon"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:124
 msgid "Opened feature requests without milestone (by version)"
-msgstr "Demandes de fonctionnalité ouvertes sans milestone (par version)"
+msgstr "Demandes de fonctionnalité ouvertes sans jalon (par version)"
 
 #: ../../inc/modules/project/templates/bugs-all.tpl:125
 msgid "Closed reports (by status)"
@@ -5102,7 +5102,7 @@ msgstr "Poster"
 
 #: ../../inc/modules/project/templates/roadmap.tpl:16
 msgid "Milestone"
-msgstr "Milestone"
+msgstr "Jalon"
 
 #: ../../inc/modules/project/templates/roadmap.tpl:24
 msgid "Overall progression"
@@ -5867,7 +5867,7 @@ msgstr "Tableau de bord pour %(nick)s"
 #: ../../inc/modules/dashboard/templates/screenshots.tpl:21
 #: ../../inc/modules/dashboard/templates/briefcase.tpl:21
 msgid "Versions, milestones"
-msgstr "Versions, milestones"
+msgstr "Versions, jalons"
 
 #: ../../inc/modules/dashboard/templates/edit.tpl:29
 #: ../../inc/modules/dashboard/templates/features.tpl:29
@@ -6807,3 +6807,288 @@ msgstr "%(who)s a répondu %(when)s"
 
 msgid "Your answer"
 msgstr "Votre réponse"
+
+msgid "1 comment"
+msgstr "1 commentaire"
+
+msgid "%(nb)d comments"
+msgstr "%(nb)d commentaires"
+
+msgid "1 open ticket"
+msgstr "1 ticket ouvert"
+
+msgid "%(nb)d open tickets"
+msgstr "%(nb)d tickets ouverts"
+
+msgid "1 open ticket nobody works on"
+msgstr "1 ticket ouvert sans personne dessus"
+
+msgid "%(nb)d open tickets nobody works on"
+msgstr "%(nb)d tickets ouverts sans personne dessus"
+
+msgid "1 ticket"
+msgstr "1 ticket"
+
+msgid "%(nb)d tickets"
+msgstr "%(nb)d tickets"
+
+msgid "1 ticket is not planned in a milestone"
+msgstr "1 ticket n'est planifié dans aucun jalon"
+
+msgid "%(nb)d tickets are not planned in a milestone"
+msgstr "%(nb)d tickets ne sont planifiés dans aucun jalon"
+
+msgid "Add a comment"
+msgstr "Ajouter un commentaire"
+
+msgid "Add an attachement"
+msgstr "Joindre un fichier"
+
+msgid "Affected version"
+msgstr "Version concernée"
+
+msgid "Affects %(version)s"
+msgstr "Concerne %(version)s"
+
+msgid "A good ticket"
+msgstr "Un bon ticket"
+
+msgid "An idea to make the project better"
+msgstr "Une idée pour améliorer le projet"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Assignee"
+msgstr "Assigné à"
+
+msgid "Assignment"
+msgstr "Assignation"
+
+msgid "Attachements"
+msgstr "Pièces jointes"
+
+msgid "Attachment not found."
+msgstr "Pièce jointe introuvable."
+
+msgid "Being resolved or rejected, this report has been closed by a developer, thus you may not need to add an answer."
+msgstr "Résolu ou rejeté, ce ticket a été fermé par un développeur : vous n'avez sans doute pas besoin d'y répondre."
+
+msgid "Board"
+msgstr "Tableau"
+
+msgid "Board - %(name)s"
+msgstr "Tableau - %(name)s"
+
+msgid "Check that it has not been reported yet."
+msgstr "Vérifiez qu'il n'a pas déjà été signalé."
+
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+msgid "Comment"
+msgstr "Commenter"
+
+msgid "Comments"
+msgstr "Commentaires"
+
+msgid "Create the ticket"
+msgstr "Créer le ticket"
+
+msgid "Current"
+msgstr "En cours"
+
+msgid "Delete this ticket"
+msgstr "Supprimer ce ticket"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "done"
+msgstr "terminés"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "%(done)d done, %(progress)d in progress, %(todo)d to do"
+msgstr "%(done)d terminés, %(progress)d en cours, %(todo)d à faire"
+
+msgid "Do you really want to delete this ticket?"
+msgstr "Voulez-vous vraiment supprimer ce ticket ?"
+
+msgid "Enter a snippet id:"
+msgstr "Numéro d'un snippet :"
+
+msgid "Everything"
+msgstr "Tout"
+
+msgid "Every ticket of this milestone is closed."
+msgstr "Tous les tickets de ce jalon sont fermés."
+
+msgid "Filter by %(what)s"
+msgstr "Filtrer par %(what)s"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Give the steps to reproduce the problem, what you expected and what happened."
+msgstr "Donnez les étapes pour reproduire le problème, ce que vous attendiez et ce qui s'est passé."
+
+msgid "in progress"
+msgstr "en cours"
+
+msgid "Keywords"
+msgstr "Mots-clés"
+
+msgid "Labels"
+msgstr "Étiquettes"
+
+msgid "Milestones"
+msgstr "Jalons"
+
+msgid "%(nb)d closed"
+msgstr "%(nb)d fermés"
+
+msgid "%(nb)d open"
+msgstr "%(nb)d ouverts"
+
+msgid "Newest"
+msgstr "Les plus récents"
+
+msgid "New ticket"
+msgstr "Nouveau ticket"
+
+msgid "Nobody is assigned to a ticket yet."
+msgstr "Personne n'est encore assigné à un ticket."
+
+msgid "Not assigned yet"
+msgstr "Pas encore assigné"
+
+msgid "Not assigned yet."
+msgstr "Pas encore assigné."
+
+msgid "Nothing clipped yed."
+msgstr "Aucune pièce jointe."
+
+msgid "Nothing here"
+msgstr "Rien ici"
+
+msgid "Nothing referenced yet."
+msgstr "Aucune référence."
+
+msgid "No ticket is planned in a milestone yet."
+msgstr "Aucun ticket n'est encore planifié dans un jalon."
+
+msgid "No ticket matches these filters."
+msgstr "Aucun ticket ne correspond à ces filtres."
+
+msgid "No ticket planned in this milestone yet."
+msgstr "Aucun ticket n'est encore planifié dans ce jalon."
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Oldest"
+msgstr "Les plus anciens"
+
+msgid "Open"
+msgstr "Ouverts"
+
+msgid "Open bugs"
+msgstr "Bogues ouverts"
+
+msgid "%(open)d of %(total)d open"
+msgstr "%(open)d ouverts sur %(total)d"
+
+msgid "%(open)d open tickets, %(closed)d closed"
+msgstr "%(open)d tickets ouverts, %(closed)d fermés"
+
+msgid "opened %(when)s by %(who)s"
+msgstr "ouvert %(when)s par %(who)s"
+
+msgid "Plan tickets in a milestone to follow them here."
+msgstr "Planifiez des tickets dans un jalon pour les suivre ici."
+
+msgid "References"
+msgstr "Références"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Search in the titles…"
+msgstr "Chercher dans les titres…"
+
+msgid "See every open ticket"
+msgstr "Voir tous les tickets ouverts"
+
+msgid "See the open tickets"
+msgstr "Voir les tickets ouverts"
+
+msgid "See the tickets"
+msgstr "Voir les tickets"
+
+msgid "Separated by a comma"
+msgstr "Séparées par une virgule"
+
+msgid "snippet"
+msgstr "snippet"
+
+msgid "Something does not work as expected"
+msgstr "Quelque chose ne marche pas comme prévu"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Sum it up in a few words"
+msgstr "Résumez en quelques mots"
+
+msgid "Switch milestone"
+msgstr "Changer de jalon"
+
+msgid "Tasks"
+msgstr "Tâches"
+
+msgid "Tasks - %(name)s"
+msgstr "Tâches - %(name)s"
+
+msgid "Team"
+msgstr "Équipe"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "to do"
+msgstr "à faire"
+
+msgid "To do"
+msgstr "À faire"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Update tags"
+msgstr "Modifier les étiquettes"
+
+msgid "Upload a file:"
+msgstr "Envoyer un fichier :"
+
+msgid "What do you want to report?"
+msgstr "Que voulez-vous signaler ?"
+
+msgid "%(who)s opened this ticket %(when)s"
+msgstr "%(who)s a ouvert ce ticket %(when)s"
+
+msgid "Work in progress"
+msgstr "En cours"
+
+msgid "Write #12 to link another ticket."
+msgstr "Écrivez #12 pour faire référence à un autre ticket."
+
+msgid "No ticket yet."
+msgstr "Pas encore de ticket."
+
+msgid "Report a bug or suggest a feature: the milestones and their progress will show here."
+msgstr "Signalez un bogue ou proposez une fonctionnalité : les jalons et leur avancée s'afficheront ici."

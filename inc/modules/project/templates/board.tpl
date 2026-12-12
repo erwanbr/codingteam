@@ -1,113 +1,94 @@
-<h1><?=i18n('Board');?></h1>
-
-<div class="bugsfilter">
-  <div class="bugsfilterbtn">
-    <h2 class="leftheader"><?=i18n('Milestone: %(v)s', array('v' => '<u>' . $milestone . '</u>'));?>
-      <span class="version_tag">
-        <i class="fas fa-info-circle boardstatus" style="background-color: #<?=$milestone_color;?>;"></i>
-        <strong/><?=$milestone_state;?></strong></span>
-      <span class="version_tag">
-        <i class="fas fa-tasks fa-fw"></i>
-        <?=i18n('%(tickets)d tickets', array('tickets' => $milestone_tickets));?></span>
-    </h2>
-    <div id="bugsor"><span><?=i18n('or');?></span></div>
-    <div class="bugspreselect">
-      <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById('jscboxurl').value">
-        <option disabled="disabled" selected="selected"><?=i18n('Select another milestone');?></option>
-        <?php $i = 0; ?>
-        <?php foreach ($milestones as $mil): ?>
-          <option value="project/<?=$_dbname;?>/board<?=(($i > 0) ? '/'.$mil : '');?>"><?=$mil;?></option>
-          <?php $i ++; ?>
-        <?php endforeach; ?>
-      </select>
+<?php require_once(__DIR__.'/tickets-ui.php'); ?>
+<div class="tk tk-board-page">
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('Board');?></h1>
+      <?php if ($milestone !== FALSE): ?>
+        <p><?=(($milestone_tickets == 1) ? i18n('1 ticket') : i18n('%(nb)d tickets', array('nb' => $milestone_tickets)));?></p>
+      <?php endif; ?>
     </div>
-  </div>
-</div>
+    <div class="tk-head-actions">
+      <?php if ($milestone !== FALSE): ?>
+        <details class="tk-menu">
+          <summary class="tk-btn"><i class="fas fa-flag"></i><?=$milestone;?><?=tk_version_status($milestone_status);?><i class="fas fa-caret-down tk-caret"></i></summary>
+          <div class="tk-menu-panel">
+            <strong class="tk-menu-title"><?=i18n('Switch milestone');?></strong>
+            <?php foreach ($milestones as $m): ?>
+              <a href="project/<?=$_dbname;?>/board/<?=rawurlencode(html_entity_decode($m['version']));?>"<?=(($m['version'] === $milestone) ? ' class="current"' : '');?>>
+                <i class="fas fa-check tk-menu-check"></i>
+                <span class="tk-menu-label"><?=$m['version'];?></span>
+                <?=tk_version_status($m['status']);?>
+                <span class="tk-menu-count"><?=i18n('%(open)d of %(total)d open', array('open' => $m['open'], 'total' => $m['total']));?></span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </details>
+      <?php endif; ?>
+      <a class="tk-btn tk-btn-primary" href="project/<?=$_dbname;?>/bugs/add"><i class="fas fa-plus"></i><?=i18n('New ticket');?></a>
+    </div>
+  </header>
 
-<p class="spacer">&nbsp;</p>
+  <?php if ($milestone === FALSE): ?>
+    <div class="tk-empty">
+      <i class="fas fa-columns"></i>
+      <p><strong><?=i18n('No ticket is planned in a milestone yet.');?></strong></p>
+      <p><?=i18n('Plan tickets in a milestone to follow them here.');?></p>
+      <a class="tk-btn" href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1"><?=i18n('See the tickets');?></a>
+    </div>
+  <?php else: ?>
 
-<?php if (count($_all_tags) > 0): ?>
-  <a href="<?=$link_str;?>" class="bugs_board_nofilter"><?=i18n('Everything');?></a>
-  <ul class="tags_list_wdg">
-    <?php foreach($_all_tags as $tag): ?>
-      <li><a href="<?=$link_str;?>/tag:<?=$tag;?>" <?=(($specified_tag == $tag) ? 'class="current"' : '');?>><?=$tag;?></a></li>
-    <?php endforeach; ?>
-  </ul>
-  <p class="spacer">&nbsp;</p>
-<?php endif; ?>
-
-<table class="taskboard">
-  <thead>
-    <tr>
-      <th><?=i18n('To do');?></th>
-      <th><?=i18n('Work in progress');?></th>
-      <th><?=i18n('Done');?></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr valign="top">
-    <?php foreach(array('todo', 'workinprogress', 'done') as $state): ?>
-      <td><ul class="prettylist_content buglist">
-        <?php foreach($tickets[$state] as $ticket): ?>
-          <li class="prettylist_browsing">
-            <?php if (in_array($ticket['priority'], array('blocker', 'critical'))): ?>
-              <span class="date buglist_priority" style="background-color: #<?=$ticket['pr_color'];?>;">
-                <i class="fas fa-exclamation-circle fa-fw"></i>
-                <?=$ticket['priority'];?>
-              </span>
-            <?php else: ?>
-              <span class="date buglist_priority" style="background-color: #<?=$ticket['pr_color'];?>;">
-                <?=$ticket['priority'];?>
-              </span>
-            <?php endif; ?>
-
-            <a href="project/<?=$_dbname;?>/bugs/show/<?=$ticket['id'];?>" style="display: block;line-height: 2.0em;">
-              <strong class="buglist_number">#<?=$ticket['id'];?></strong>
-              <strong><?=$ticket['name'];?></strong>
-            </a><br />
-
-            <?php if ($ticket['_status'] == 'unconfirmed'): ?>
-              <span class="buglist_info buglist_status">
-                <i class="fas fa-question fa-fw"></i>
-                <?=i18n('Unconfirmed');?>
-              </span>
-            <?php elseif ($ticket['_status'] == 'resolved'): ?>
-              <span class="buglist_info buglist_status_ok">
-                <i class="fas fa-check-circle fa-fw"></i>
-                <?=i18n('Resolved and closed');?>
-              </span>
-            <?php elseif ($ticket['_status'] == 'rejected'): ?>
-              <span class="buglist_info buglist_status_no" style="color: #<?=$ticket['st_color'];?>;">
-                <i class="fas fa-ban fa-fw"></i>
-                <?=i18n('Rejected');?>
-              </span>
-            <?php elseif (in_array($ticket['_status'], array('needinformations', 'needcontributors', 'needtests'))): ?>
-              <span class="buglist_info buglist_status">
-                <i class="fas fa-exclamation fa-fw"></i>
-                <?=$ticket['status'];?>
-              </span>
-            <?php elseif ($ticket['_status'] == 'confirmed'): ?>
-              <span class="buglist_info buglist_status">
-                <i class="fas fa-thumbs-up fa-fw"></i>
-                <?=$ticket['status'];?>
-              </span>
-            <?php else: ?>
-              <span class="buglist_info buglist_status">
-                <i class="fas fa-spinner fa-fw"></i>
-                <?=$ticket['status'];?>
-              </span>
-            <?php endif; ?>
-
-            <span style="float: right;">
-              <?php if ($ticket['assign_to'] != FALSE): ?>
-                <?=$ticket['assign_to'];?>
-              <?php endif; ?>
-            </span>
-
-          </li>
+    <?php if (count($_all_tags) > 0): ?>
+      <nav class="tk-chips" aria-label="<?=i18n('Tags');?>">
+        <a href="<?=$link_str;?>" class="tk-chip<?=(($specified_tag === NULL) ? ' current' : '');?>"><?=i18n('Everything');?></a>
+        <?php foreach ($_all_tags as $tag): ?>
+          <a href="<?=$link_str;?>/tag:<?=rawurlencode(html_entity_decode($tag));?>" class="tk-chip<?=(($specified_tag === $tag) ? ' current' : '');?>"><i class="fas fa-tag"></i><?=$tag;?></a>
         <?php endforeach; ?>
-      </ul></td>
-    <?php endforeach; ?>
-    </tr>
-  </tbody>
-</table>
+      </nav>
+    <?php endif; ?>
+
+    <?php $columns = array('todo'           => array(i18n('To do'), 'far fa-circle'),
+                           'workinprogress' => array(i18n('Work in progress'), 'fas fa-play-circle'),
+                           'done'           => array(i18n('Done'), 'fas fa-check-circle')); ?>
+    <div class="tk-board">
+      <?php foreach ($columns as $state => $col): ?>
+        <section class="tk-col tk-col-<?=$state;?>">
+          <header class="tk-col-head">
+            <i class="<?=$col[1];?>"></i>
+            <h2><?=$col[0];?></h2>
+            <span class="tk-count"><?=count($tickets[$state]);?></span>
+          </header>
+          <div class="tk-col-body">
+            <?php foreach ($tickets[$state] as $t): ?>
+              <article class="tk-card-ticket tk-pr-border-<?=$t['priority'];?>">
+                <div class="tk-card-top">
+                  <?=tk_type($t['type'], FALSE);?>
+                  <span class="tk-id">#<?=$t['id'];?></span>
+                  <?=tk_priority($t['priority'], TRUE);?>
+                </div>
+                <h3><a href="project/<?=$_dbname;?>/bugs/show/<?=$t['id'];?>"><?=$t['name'];?></a></h3>
+                <?php if (count($t['tags']) > 0): ?>
+                  <div class="tk-tags"><?=tk_tags($t['tags'], $_dbname);?></div>
+                <?php endif; ?>
+                <footer class="tk-card-foot-row">
+                  <?php if ($state == 'workinprogress' || $t['status'] == 'rejected'): ?>
+                    <?=tk_status($t['status']);?>
+                  <?php else: ?>
+                    <span class="tk-muted"><?=$t['date'];?></span>
+                  <?php endif; ?>
+                  <span class="tk-card-icons">
+                    <?php if ($t['attachments']): ?><i class="fas fa-paperclip" title="<?=i18n('Attachements');?>"></i><?php endif; ?>
+                    <?php if ($t['answers'] > 0): ?><span title="<?=i18n('Comments');?>"><i class="far fa-comment"></i><?=$t['answers'];?></span><?php endif; ?>
+                    <?=$t['assignee'];?>
+                  </span>
+                </footer>
+              </article>
+            <?php endforeach; ?>
+            <?php if (count($tickets[$state]) == 0): ?>
+              <p class="tk-col-empty"><?=i18n('Nothing here');?></p>
+            <?php endif; ?>
+          </div>
+        </section>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</div>

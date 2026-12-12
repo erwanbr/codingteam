@@ -944,8 +944,12 @@ class Template {
                     $value = array($value);
 
                 foreach ($value as $item)
+                {
+                    // The file's date keeps browsers from running an old copy
+                    $mtime = (strpos($item, '?') === FALSE) ? @filemtime(CT_BASEDIR.'/'.$item) : FALSE;
                     $meta .= "<script type='text/javascript' ".
-                             "src='".$item."'></script>\n";
+                             "src='".$item.(($mtime) ? '?v='.$mtime : '')."'></script>\n";
+                }
                 break;
 
             default:

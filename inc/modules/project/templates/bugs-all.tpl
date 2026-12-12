@@ -1,195 +1,162 @@
-<h1><?=i18n('Tasks');?></h1>
+<?php require_once(__DIR__.'/tickets-ui.php'); ?>
+<?php
+// A dropdown of checkboxes of the filters form
+$tk_filter = function ($name, $label, $options, $selected, $icon) {
+    $n = count($selected);
+    $out = '<details class="tk-menu tk-filter'.(($n > 0) ? ' tk-filter-on' : '').'">'.
+           '<summary class="tk-filter-btn"><i class="'.$icon.'"></i>'.$label.
+           (($n > 0) ? '<em>'.$n.'</em>' : '').'<i class="fas fa-caret-down tk-caret"></i></summary>'.
+           '<div class="tk-menu-panel"><strong class="tk-menu-title">'.i18n('Filter by %(what)s', array('what' => mb_strtolower($label))).'</strong>';
+    foreach ($options as $value => $text)
+    {
+        if (is_int($value) && is_string($text) && mb_substr($text, 0, 3) == '---')
+        {
+            $out .= '<span class="tk-menu-sep">'.mb_substr($text, 3).'</span>';
+            continue;
+        }
+        $out .= '<label class="tk-check"><input type="checkbox" name="'.$name.'[]" value="'.htmlspecialchars($value).'"'.
+                ((in_array((string)$value, $selected, TRUE)) ? ' checked="checked"' : '').' /><span>'.$text.'</span></label>';
+    }
+    return $out.'<button type="submit" class="tk-btn tk-btn-primary tk-btn-small">'.i18n('Apply').'</button></div></details>';
+};
 
-<form method="get" action="<?=getURLbyTags($this->page);?>/">
-  <div class="bugsfilter">
+$opt_status = array('unconfirmed' => tk_status_icon('unconfirmed').i18n('Unconfirmed'),
+                    'active'      => tk_status_icon('working').i18n('Active'),
+                    'waiting'     => tk_status_icon('needinformations').i18n('Waiting'),
+                    'closed'      => tk_status_icon('resolved').i18n('Closed'));
+$opt_priority = array();
+foreach (array('blocker', 'critical', 'major', 'normal', 'minor', 'trivial') as $p)
+    $opt_priority[$p] = tk_priority($p);
+$opt_type = array('bugreport' => tk_type('bugreport'), 'featurerequest' => tk_type('featurerequest'));
+$opt_version = array('---'.i18n('Milestone'));
+foreach ($versions as $v)
+    $opt_version['milestone:'.$v['version']] = '<i class="fas fa-flag tk-faint"></i>'.htmlspecialchars($v['version']);
+$opt_version['milestone:'] = '<em>'.i18n('No milestone').'</em>';
+$opt_version[] = '---'.i18n('Affected version');
+foreach ($versions as $v)
+    $opt_version['version:'.$v['version']] = '<i class="fas fa-code-branch tk-faint"></i>'.htmlspecialchars($v['version']);
+$opt_version['version:'] = '<em>'.i18n('No version').'</em>';
+$opt_assign = array('0' => '<em>'.i18n('Not assigned yet').'</em>');
+foreach ($adminslist as $key => $value)
+    $opt_assign[(string)$key] = '<i class="fas fa-user tk-faint"></i>'.$value;
+
+$orders = array('id:desc'       => i18n('Newest'),
+                'id:asc'        => i18n('Oldest'),
+                'priority:asc'  => i18n('Priority'),
+                'status:asc'    => i18n('Status'),
+                'version:desc'  => i18n('Version'),
+                'name:asc'      => i18n('Title'));
+$base = 'project/'.$_dbname.'/bugs/';
+?>
+<div class="tk">
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('Tasks');?></h1>
+      <p><?=$countinginfos;?></p>
+    </div>
+    <div class="tk-head-actions">
+      <a class="tk-btn" href="project/<?=$_dbname;?>/board"><i class="fas fa-columns"></i><?=i18n('Board');?></a>
+      <a class="tk-btn tk-btn-primary" href="project/<?=$_dbname;?>/bugs/add"><i class="fas fa-plus"></i><?=i18n('New ticket');?></a>
+    </div>
+  </header>
+
+  <form method="get" action="<?=$base;?>" class="tk-filters">
     <input type="hidden" name="fancyitems" value="30" />
+    <?php if ($sel['tag'] !== ''): ?><input type="hidden" name="tag" value="<?=htmlspecialchars($sel['tag']);?>" /><?php endif; ?>
+    <?php if ($order != 'id:desc' && isset($orders[$order])): ?><input type="hidden" name="order" value="<?=htmlspecialchars($order);?>" /><?php endif; ?>
 
-    <div class="bugsfilterbar"><div class="bar">
-      <input type="text" name="keywords" value="" class="keywords" placeholder="<?=i18n('Keywords');?>" />
-
-      <select name="status[]" multiple="multiple" id="selectstatus" size="1">
-        <option value="active"><?=i18n('Active');?></option>
-        <option value="closed"><?=i18n('Closed');?></option>
-        <option value="waiting"><?=i18n('Waiting');?></option>
-        <option value="unconfirmed"><?=i18n('Unconfirmed');?></option>
-      </select>
-      <script type="text/javascript">
-        document.multiselect('#selectstatus');
-        document.getElementById('selectstatus_input').placeholder = "<?=i18n('Status');?>";
-      </script>
-
-      <select name="priority[]" multiple="multiple" id="selectpriority" size="1">
-        <option value="blocker"><?=i18n('Blocker');?></option>
-        <option value="critical"><?=i18n('Critical');?></option>
-        <option value="major"><?=i18n('Major');?></option>
-        <option value="normal"><?=i18n('Normal');?></option>
-        <option value="minor"><?=i18n('Minor');?></option>
-        <option value="trivial"><?=i18n('Trivial');?></option>
-      </select>
-      <script type="text/javascript">
-        document.multiselect('#selectpriority');
-        document.getElementById('selectpriority_input').placeholder = "<?=i18n('Priority');?>";
-      </script>
-
-      <select name="type[]" multiple="multiple" id="selectkind" size="1">
-        <option value="bugreport"><?=i18n('Bug');?></option>
-        <option value="featurerequest"><?=i18n('Feature request');?></option>
-      </select>
-      <script type="text/javascript">
-        document.multiselect('#selectkind');
-        document.getElementById('selectkind_input').placeholder = "<?=i18n('Type');?>";
-      </script>
-
-      <select name="version[]" multiple="multiple" id="selectversion" size="1">
-        <?php foreach ($versions as $version): ?>
-          <option value="version:<?=$version['version'];?>">version:<?=$version['version'];?></option>
-          <option value="milestone:<?=$version['version'];?>">milestone:<?=$version['version'];?></option>
-        <?php endforeach; ?>
-      </select>
-      <script type="text/javascript">
-        document.multiselect('#selectversion');
-        document.getElementById('selectversion_input').placeholder = "<?=i18n('Versions');?>";
-      </script>
-
-      <select name="assign[]" multiple="multiple" id="selectassign" size="1">
-          <option value="0"><?=i18n('Not assigned yet');?></option>
-        <?php foreach ($adminslist as $key => $value): ?>
-          <option value="<?=$key;?>"><?=$value;?></option>
-        <?php endforeach; ?>
-      </select>
-      <script type="text/javascript">
-        document.multiselect('#selectassign');
-        document.getElementById('selectassign_input').placeholder = "<?=i18n('Assigned to');?>";
-      </script>
-    </div></div>
-
-    <div class="bugsfilterbtn">
-      <button type="submit">
-        <i class="fas fa-check-circle fa-fw"></i>
-        <?=i18n('Filter');?></button>
-      <div id="bugsor"><span><?=i18n('or');?></span></div>
-      <div class="bugspreselect">
-        <select id="jscboxurl" name="sel" onChange="window.location=document.getElementById('jscboxurl').value">
-          <option value="" <?=((!$filter_used) ? 'selected="selected"' : '');?> disabled="disabled"><?=i18n('Apply a pre-selected filter');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=id:desc" <?=(($filter_used == 'a') ? 'selected="selected"' : '');?>><?=i18n('Most recents reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'b') ? 'selected="selected"' : '');?>><?=i18n('All opened reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'c') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests only');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlybug=1&active=1&waiting=1&unconfirmed=1" <?=(($filter_used == 'd') ? 'selected="selected"' : '');?>><?=i18n('Opened bugs only');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1" <?=(($filter_used == 'e') ? 'selected="selected"' : '');?>><?=i18n('Opened reports assigned to me');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=status:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&assignedtome=1" <?=(($filter_used == 'f') ? 'selected="selected"' : '');?>><?=i18n('Opened reports assigned to me (by status)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1" <?=(($filter_used == 'g') ? 'selected="selected"' : '');?>><?=i18n('Opened and unassigned reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&notassign=1" <?=(($filter_used == 'h') ? 'selected="selected"' : '');?>><?=i18n('Opened and unassigned reports (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1" <?=(($filter_used == 'i') ? 'selected="selected"' : '');?>><?=i18n('Opened important (blocker, critical or major) reports');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&active=1&waiting=1&unconfirmed=1&blocker=1&critical=1&major=1" <?=(($filter_used == 'j') ? 'selected="selected"' : '');?>><?=i18n('Opened important (blocker, critical or major) reports (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withversion=1&version=" <?=(($filter_used == 'k') ? 'selected="selected"' : '');?>><?=i18n('Opened reports without version');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'l') ? 'selected="selected"' : '');?>><?=i18n('Opened reports without milestone');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'm') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests without milestone');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=version:desc&nbbugs=30&onlyfeaturerequest=1&active=1&waiting=1&unconfirmed=1&withmilestone=1&milestone=" <?=(($filter_used == 'n') ? 'selected="selected"' : '');?>><?=i18n('Opened feature requests without milestone (by version)');?></option>
-          <option value="project/<?=$_dbname;?>/bugs/?order=status:asc&nbbugs=30&closed=1" <?=(($filter_used == 'o') ? 'selected="selected"' : '');?>><?=i18n('Closed reports (by status)');?></option>
-        </select>
-      </div>
+    <div class="tk-searchbar">
+      <details class="tk-menu tk-presets">
+        <summary class="tk-btn"><i class="fas fa-filter"></i><span class="tk-hide-sm"><?=i18n('Filters');?></span><i class="fas fa-caret-down tk-caret"></i></summary>
+        <div class="tk-menu-panel">
+          <strong class="tk-menu-title"><?=i18n('Apply a pre-selected filter');?></strong>
+          <?php foreach ($presets as $preset): ?>
+            <a href="<?=$base.$preset[1];?>"><?=$preset[0];?></a>
+          <?php endforeach; ?>
+        </div>
+      </details>
+      <label class="tk-search">
+        <i class="fas fa-search"></i>
+        <input type="search" name="keywords" value="<?=htmlspecialchars($sel['keywords']);?>" placeholder="<?=i18n('Search in the titles…');?>" aria-label="<?=i18n('Keywords');?>" />
+      </label>
+      <button type="submit" class="tk-btn"><?=i18n('Search');?></button>
     </div>
 
-  </div>
-</form>
-
-
-<p class="spacer">&nbsp;</p>
-
-<h2><?=$countinginfos;?></h2>
-
-  <ul class="prettylist_order">
-    <li><a href="project/<?=$_dbname;?>/bugs/?order=id:desc<?=$linkstr;?>" <?=(($orderby == 'id') ? 'class="current"' : '');?>>Date</a></li>
-    <li><a href="project/<?=$_dbname;?>/bugs/?order=priority:asc<?=$linkstr;?>" <?=(($orderby == 'priority') ? 'class="current"' : '');?>>Priority</a></li>
-    <li><a href="project/<?=$_dbname;?>/bugs/?order=status:asc<?=$linkstr;?>" <?=(($orderby == 'status') ? 'class="current"' : '');?>>Status</a></li>
-    <li><a href="project/<?=$_dbname;?>/bugs/?order=version:desc<?=$linkstr;?>" <?=(($orderby == 'version') ? 'class="current"' : '');?>>Version</a></li>
-  </ul>
-
-  <ul class="prettylist_content buglist">
-    <?php for($i=0; $i<sizeof($bugs); $i++): ?>
-    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-      <li class="prettylist_browsing">
-
-        <?php if (in_array($bugs[$i]['priority'], array('blocker', 'critical'))): ?>
-          <span class="date buglist_priority" style="background-color: #<?=$bugs[$i]['pr_color'];?>;">
-            <i class="fas fa-exclamation-circle fa-fw"></i>
-            <?=$_priority[$bugs[$i]['priority']];?>
-          </span>
-        <?php else: ?>
-          <span class="date buglist_priority" style="background-color: #<?=$bugs[$i]['pr_color'];?>;">
-            <?=$_priority[$bugs[$i]['priority']];?>
-          </span>
+    <?php if ($has_filters): ?>
+      <div class="tk-active-filters">
+        <?php if ($sel['tag'] !== ''): ?>
+          <span class="tk-chip current"><i class="fas fa-tag"></i><?=htmlspecialchars(html_entity_decode($sel['tag']));?></span>
         <?php endif; ?>
+        <a href="<?=$base;?>?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1" class="tk-clear"><i class="fas fa-times"></i><?=i18n('Clear the filters');?></a>
+      </div>
+    <?php endif; ?>
 
-        <?php if ($bugs[$i]['type'] == 'featurerequest'): ?>
-          <span class="date buglist_frquest">
-            <i class="fas fa-plus-circle fa-fw"></i>
-            <?=i18n('Feature request');?>
-          </span>
-        <?php endif; ?>
+    <div class="tk-box">
+      <div class="tk-box-head">
+        <nav class="tk-states">
+          <a href="<?=$open_url;?>"<?=(($state == 'open') ? ' class="current"' : '');?>><i class="far fa-dot-circle"></i><?=i18n('%(nb)d open', array('nb' => $count_open));?></a>
+          <a href="<?=$closed_url;?>"<?=(($state == 'closed') ? ' class="current"' : '');?>><i class="fas fa-check"></i><?=i18n('%(nb)d closed', array('nb' => $count_closed));?></a>
+        </nav>
+        <div class="tk-filter-row">
+          <?=$tk_filter('status', i18n('Status'), $opt_status, $sel['status'], 'far fa-dot-circle');?>
+          <?=$tk_filter('priority', i18n('Priority'), $opt_priority, $sel['priority'], 'fas fa-signal');?>
+          <?=$tk_filter('type', i18n('Type'), $opt_type, $sel['type'], 'fas fa-shapes');?>
+          <?=$tk_filter('version', i18n('Milestone'), $opt_version, $sel['version'], 'fas fa-flag');?>
+          <?=$tk_filter('assign', i18n('Assignee'), $opt_assign, $sel['assign'], 'fas fa-user');?>
+          <details class="tk-menu tk-filter tk-sort">
+            <summary class="tk-filter-btn"><i class="fas fa-sort-amount-down"></i><?=i18n('Sort');?><i class="fas fa-caret-down tk-caret"></i></summary>
+            <div class="tk-menu-panel">
+              <strong class="tk-menu-title"><?=i18n('Sort by');?></strong>
+              <?php foreach ($orders as $key => $label): ?>
+                <a href="<?=$base;?>?order=<?=$key;?><?=$linkstr;?>"<?=(($order == $key) ? ' class="current"' : '');?>><i class="fas fa-check tk-menu-check"></i><?=$label;?></a>
+              <?php endforeach; ?>
+            </div>
+          </details>
+        </div>
+      </div>
 
-        <?php if ($bugs[$i]['has_attachements']): ?>
-          <span class="date buglist_attach">
-            <i class="fas fa-file-alt fa-fw"></i>
-            <?=i18n('Attachement');?>
-          </span>
-        <?php endif; ?>
+      <?php if (count($bugs) > 0): ?>
+        <ul class="tk-list">
+          <?php foreach ($bugs as $bug): ?>
+            <li class="tk-row<?=((tk_is_closed($bug['status'])) ? ' tk-row-closed' : '');?>">
+              <?=tk_status_icon($bug['status']);?>
+              <div class="tk-row-body">
+                <div class="tk-row-title">
+                  <a href="project/<?=$_dbname;?>/bugs/show/<?=$bug['id'];?>"><?=$bug['name'];?></a>
+                  <?=tk_priority($bug['priority'], TRUE);?>
+                  <?php if ($bug['type'] == 'featurerequest'): ?><?=tk_type('featurerequest');?><?php endif; ?>
+                  <?=tk_tags($bug['tags'], $_dbname);?>
+                </div>
+                <div class="tk-row-meta">
+                  <span>#<?=$bug['id'];?> · <?=i18n('opened %(when)s by %(who)s', array('when' => mb_strtolower(rtrim($bug['date'], '.')), 'who' => '<strong>'.$bug['author'].'</strong>'));?></span>
+                  <?php if (!in_array($bug['status'], array('unconfirmed', 'confirmed', 'resolved'))): ?>
+                    <span class="tk-row-status tk-st-<?=$bug['status'];?>"><?=tk_status_info($bug['status'])[0];?></span>
+                  <?php endif; ?>
+                  <?=tk_milestone($bug['milestone'], $_dbname);?>
+                </div>
+              </div>
+              <div class="tk-row-side">
+                <?php if ($bug['has_attachements']): ?><i class="fas fa-paperclip" title="<?=i18n('Attachement');?>"></i><?php endif; ?>
+                <?php if ($bug['answers'] > 0): ?><a href="project/<?=$_dbname;?>/bugs/show/<?=$bug['id'];?>" class="tk-comments" title="<?=i18n('Comments');?>"><i class="far fa-comment"></i><?=$bug['answers'];?></a><?php endif; ?>
+                <?=$bug['assignee'];?>
+              </div>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php else: ?>
+        <div class="tk-empty tk-empty-flat">
+          <i class="fas fa-search"></i>
+          <p><strong><?=i18n('No ticket matches these filters.');?></strong></p>
+          <p><a href="<?=$base;?>?nbbugs=30&amp;active=1&amp;waiting=1&amp;unconfirmed=1"><?=i18n('See every open ticket');?></a></p>
+        </div>
+      <?php endif; ?>
+    </div>
+  </form>
 
-        <a href="project/<?=$_dbname;?>/bugs/show/<?=$bugs[$i]['id'];?>" style="display: block;">
-          <strong class="buglist_number">#<?=$bugs[$i]['id'];?></strong>
-          <strong><?=$bugs[$i]['name'];?></strong>
-        </a><br />
-
-        <?php if(!empty($bugs[$i]['version'])): ?>
-          <span class="buglist_info buglist_version">
-            <i class="fas fa-code-branch fa-fw"></i>
-            <a href="project/<?=$_dbname;?>/bugs/?nbbugs=30&amp;withversion=1&amp;version=<?=$bugs[$i]['version'];?>"><?=$bugs[$i]['version'];?></a>
-          </span>
-        <?php endif; ?>
-
-        <?php if ($bugs[$i]['status'] == 'unconfirmed'): ?>
-          <span class="buglist_info buglist_status">
-            <i class="fas fa-question fa-fw"></i>
-            <?=i18n('Unconfirmed');?>
-          </span>
-        <?php elseif ($bugs[$i]['status'] == 'resolved'): ?>
-          <span class="buglist_info buglist_status_ok">
-            <i class="fas fa-check-circle fa-fw"></i>
-            <?=i18n('Resolved and closed');?>
-          </span>
-        <?php elseif ($bugs[$i]['status'] == 'rejected'): ?>
-          <span class="buglist_info buglist_status_no" style="color: #<?=$bugs[$i]['st_color'];?>;">
-            <i class="fas fa-ban fa-fw"></i>
-            <?=i18n('Rejected');?>
-          </span>
-        <?php elseif (in_array($bugs[$i]['status'], array('needinformations', 'needcontributors', 'needtests'))): ?>
-          <span class="buglist_info buglist_status">
-            <i class="fas fa-exclamation fa-fw"></i>
-            <?=$_status[$bugs[$i]['status']];?>
-          </span>
-        <?php elseif ($bugs[$i]['status'] == 'confirmed'): ?>
-          <span class="buglist_info buglist_status">
-            <i class="fas fa-thumbs-up fa-fw"></i>
-            <?=$_status[$bugs[$i]['status']];?>
-          </span>
-        <?php else: ?>
-          <span class="buglist_info buglist_status">
-            <i class="fas fa-spinner fa-fw"></i>
-            <?=$_status[$bugs[$i]['status']];?>
-          </span>
-        <?php endif; ?>
-
-      </li>
-    <?php endfor; ?>
-  </ul>
-
-<p class="spacer">&nbsp;</p>
-
-<div class="pagination_box">
-  <div class="pagination_list">
-  <?=$pagination['links'];?>
-  </div>
-  <div class="pagination_infos">
-    <?=$pagination['infos'];?>
-  </div>
+  <?php if (trim(strip_tags($pagination['links'])) !== ''): ?>
+    <div class="tk-pagination">
+      <span class="tk-pagination-links"><?=$pagination['links'];?></span>
+      <span class="tk-muted"><?=$pagination['infos'];?></span>
+    </div>
+  <?php endif; ?>
 </div>

@@ -88,8 +88,9 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)),
-                                'javascript' => 'inc/libs/Chart.js');
+        $this->metatags = array('title' => i18n('Roadmap - %(name)s', array('name' => $this->name)));
+
+        require_once(CT_BASEDIR.'/inc/modules/project/templates/tickets-ui.php');
     }
 
     function showFeed()
@@ -105,219 +106,96 @@ class View {
         $construct['__tpl__'] = 'roadmap.tpl';
         $construct['_dbname'] = $this->dbname;
 
-        $adminrefid = array();
+        $all = $this->project_bugs->count(array('projectid' => $this->id));
+        $construct['empty'] = ($all == 0);
+        if ($construct['empty'])
+            return $construct;
 
-        $admins = $this->project_admins->getAdmins($this->id, 'project');
-        $admins[] = array('userid' => $this->userid);
-        foreach ($admins as $admin)
-        {
-            $onenewadmin = getUser($admin['userid'], $this->ct_db);
-            $nick = htmlspecialchars($onenewadmin->getNickname());
-
-            $adminrefid[$onenewadmin->getId()] = $nick;
-        }
-
+        // The milestones, the latest first
         $versions = $this->project_versions->getVersions($this->id);
-        $states = array('open'   => i18n('Issues still open'),
-                        'closed' => i18n('Issues closed'));
+        usort($versions, 'invertedvsort');
 
-        $classed = $versions;
-        usort($classed, 'invertedvsort');
-
-        $available_status = array('planned'     => i18n('Planned'),
-                                  'development' => i18n('Development'),
-                                  'testing'     => i18n('Testing'),
-                                  'alpha'       => i18n('Alpha'),
-                                  'beta'        => i18n('Beta'),
-                                  'stable'      => i18n('Stable'),
-                                  'abandonned'  => i18n('Abandonned'));
-
-        $colors = array('planned'     => 'AFEEEE',
-                        'development' => 'E0FFFF',
-                        'testing'     => 'FAEBD7',
-                        'alpha'       => 'EEE9BF',
-                        'beta'        => 'FFFACD',
-                        'stable'      => 'C1FFC1',
-                        'abandonned'  => 'EEE8AA');
-
-        // By milestone
-        $construct['widget'] = '';
-
-        foreach ($classed as $_version)
+        $construct['milestones'] = array();
+        $current = FALSE;
+        foreach ($versions as $_version)
         {
-            $downloads = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
+            $tickets = $this->project_bugs->getBugsByVersion($this->id, $_version['version'],
+                                                             'ORDER BY FIELD(priority, "blocker", "critical", "major", "normal", "minor", "trivial"), id_projectunique',
+                                                             TRUE);
+            $count = array('todo' => 0, 'workinprogress' => 0, 'done' => 0);
+            $kinds = array('bugreport' => 0, 'featurerequest' => 0);
+            $open = array();
 
-            if (count($downloads) >= 1)
+            foreach ($tickets as $ticket)
             {
-                $version = htmlspecialchars($_version['version']);
+                $count[tk_column($ticket['status'])] ++;
 
-                $total_bugs = $this->project_bugs->countReports($this->id, $version, '', TRUE);
-
-                $rejected = $this->project_bugs->countReportsByStatus($this->id, 'rejected', $_version['version'], TRUE);
-                $resolved = $this->project_bugs->countReportsByStatus($this->id, 'resolved', $_version['version'], TRUE);
-                $closed = $rejected + $resolved;
-                $open = $total_bugs - $closed;
-
-                $total_bugs_percent = $total_bugs * 100 / $total_bugs;
-
-                $open_bugs_percent = ($open * 100 / $total_bugs);
-                $closed_bugs_percent = ($closed * 100 / $total_bugs);
-
-                $color = $colors[$_version['status']];
-                $state = $available_status[$_version['status']];
-
-                $construct['widget'] .= '<div class="prettylist_box"><h2 style="overflow: visible;"><a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'">'.$version.'</a>
-                <span class="version_tag" style="background-color: #'.$color.';"><strong/>'.$state.'</strong></span>
-                <span class="download_tag"><i class="fas fa-spinner fa-fw"></i> '.(int)$closed_bugs_percent.'%</span>
-                </h2>
-
-                <ul class="prettylist_content">
-                  <li>
-
-                <div class="progressbar" style="height: 15px;">
-                  <div class="progressbar_left" style="width: '.(int)( $closed_bugs_percent * 2).'px;">
-                    <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;closed=1">&nbsp;</a></div>
-
-                  <div class="progressbar_right" style="width: '.(int)( $open_bugs_percent * 2).'px;">
-                    <a href="project/'.$this->dbname.'/bugs/?nbbugs=30&amp;withmilestone=1&amp;milestone='.$version.'&amp;active=1&amp;waiting=1&amp;unconfirmed=1">&nbsp;</a></div>
-                </div>
-
-                <div style="margin-top: 10px;"><span style="margin-left: 20px;">'.
-                i18n('%(done)s bug(s) on %(total)s are closed.',
-                     array('done'  => '<strong>'.$closed.'</strong>',
-                           'total' => '<strong>'.$total_bugs.'</strong>')).
-                '</span></div>
-
-                    </li>
-                  </ul>
-                </div>
-                <div class="spacer">&nbsp;</div>';
-            }
-        }
-
-        // By users
-
-        $stats_repart_total = 0;
-        $stats_repart = array();
-
-        $stats_dev_prog = array();
-
-        $construct['widgets'] = array();
-        $construct['admins'] = array();
-
-        $devs = $this->project_bugs->getDevelopersByProject($this->id);
-
-        foreach ($devs as $dev)
-        {
-            $admin = $adminrefid[$dev];
-            array_push($construct['admins'], $admin);
-            $str = '';
-
-            $tmp_closed = 0;
-            $tmp_total = 0;
-
-            $stats_repart[$admin] = 0;
-
-            foreach ($classed as $_version)
-            {
-                $milestones = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
-
-                if (count($milestones) > 0)
+                if (!tk_is_closed($ticket['status']))
                 {
-                    $version = htmlspecialchars($_version['version']);
-
-                    $total_bugs = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version);
-                    if ($total_bugs == 0)
-                        continue;
-
-                    $stats_repart[$admin] += $total_bugs;
-                    $stats_repart_total += $total_bugs;
-
-                    $rejected = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version, 'rejected');
-                    $resolved = $this->project_bugs->getBugsCountByAssignation($this->id, $dev, $version, 'resolved');
-                    $closed = $rejected + $resolved;
-                    $open = $total_bugs - $closed;
-
-                    $total_bugs_percent = $total_bugs * 100 / $total_bugs;
-
-                    $open_bugs_percent = ($open * 100 / $total_bugs);
-                    $closed_bugs_percent = ($closed * 100 / $total_bugs);
-
-                    $tmp_closed += $closed;
-                    $tmp_total += $total_bugs;
+                    $kinds[$ticket['type']] ++;
+                    $open[] = array('id'       => $ticket['id_projectunique'],
+                                    'name'     => htmlspecialchars($ticket['name']),
+                                    'status'   => $ticket['status'],
+                                    'priority' => $ticket['priority'],
+                                    'type'     => $ticket['type'],
+                                    'assignee' => ($ticket['assignedid'] != 0) ? show_user_infos($ticket['assignedid'], $this->ct_db, $this->lang, 'mini') : '');
                 }
             }
 
-            // Global version stats
-            if ($tmp_total > 0)
-                $stats_dev_prog[$admin] = array('bar_closed'  => (int)($tmp_closed * 100 / $tmp_total),
-                                                'bar_open'    => (int)(($tmp_total - $tmp_closed) * 100 / $tmp_total),
-                                                'bar_percent' => (int)($tmp_closed * 100 / $tmp_total),
-                                                'nickname'    => show_user_infos($dev, $this->ct_db, $this->lang, 'simple'),
-                                                'id'          => $dev);
+            $total = count($tickets);
+            $version = htmlspecialchars($_version['version']);
+            $is_current = (!$current && $total > 0 && in_array($_version['status'], array('development', 'testing', 'alpha', 'beta')));
+            if ($is_current)
+                $current = TRUE;
+
+            $construct['milestones'][] = array('version'    => $version,
+                                               'url'        => rawurlencode($_version['version']),
+                                               'status'     => $_version['status'],
+                                               'total'      => $total,
+                                               'count'      => $count,
+                                               'kinds'      => $kinds,
+                                               'percent'    => ($total > 0) ? (int)floor($count['done'] * 100 / $total) : 0,
+                                               'open'       => $open,
+                                               'is_current' => $is_current);
         }
 
-        natcasesort($construct['admins']);
-
-        $listadm = '';
-        foreach ($construct['admins'] as $adm)
-            $listadm .= "'".$adm."', ";
-
-        $construct['listadm'] = mb_substr($listadm, 0, -2);
-
-        // Statistics
-        $all = $this->project_bugs->count(array('projectid' => $this->id));
-        $res = $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'resolved')) + $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'rejected'));
+        // The whole project
+        $res = $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'resolved')) +
+               $this->project_bugs->count(array('projectid' => $this->id, 'status' => 'rejected'));
+        $working = 0;
+        foreach (array('working', 'needinformations', 'needcontributors', 'needtests') as $status)
+            $working += $this->project_bugs->count(array('projectid' => $this->id, 'status' => $status));
 
         $construct['all_bugs'] = $all;
         $construct['res_bugs'] = $res;
         $construct['ope_bugs'] = $all - $res;
-        $construct['unv_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'version' => ''));
-        $construct['fea_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest')) - ( $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'resolved')) + $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'rejected')) );
+        $construct['wip_bugs'] = $working;
+        $construct['global_percent'] = (int)floor($res * 100 / $all);
+        $construct['unv_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'milestone' => ''));
+        $construct['fea_bugs'] = $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest')) -
+                                 ($this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'resolved')) +
+                                  $this->project_bugs->count(array('projectid' => $this->id, 'type' => 'featurerequest', 'status' => 'rejected')));
+        $construct['bug_bugs'] = $construct['ope_bugs'] - $construct['fea_bugs'];
 
-        if ($all > 0)
+        // The team: who works on what
+        $construct['team'] = array();
+        foreach ($this->project_bugs->getDevelopersByProject($this->id) as $dev)
         {
-            $construct['global_closed'] = (int)(($res * 100 / $all) * 2);
-            $construct['global_open'] = ($all - $res) * 2;
-            $construct['global_percent'] = (int)($res * 100 / $all);
+            $total = $this->project_bugs->count(array('projectid' => $this->id, 'assignedid' => $dev));
+            $closed = $this->project_bugs->count(array('projectid' => $this->id, 'assignedid' => $dev, 'status' => 'resolved')) +
+                      $this->project_bugs->count(array('projectid' => $this->id, 'assignedid' => $dev, 'status' => 'rejected'));
+
+            $construct['team'][] = array('id'      => (int)$dev,
+                                         'user'    => show_user_infos($dev, $this->ct_db, $this->lang, 'simple'),
+                                         'total'   => $total,
+                                         'open'    => $total - $closed,
+                                         'percent' => ($total > 0) ? (int)floor($closed * 100 / $total) : 0);
         }
-        else
-        {
-            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/bugs');
-        }
+        usort($construct['team'], function ($a, $b) { return $b['open'] <=> $a['open']; });
 
-        $contribs_sum = 0;
-        $contribs_str = '';
-        $others_sum = 0;
-
-        asort($stats_repart);
-        $stats_repart = array_reverse($stats_repart);
-
-        $i = 1;
-        foreach ($stats_repart as $key => $value)
-        {
-            if ($i > 3 && count($stats_repart) > 4)
-            {
-                $others_sum += $value;
-            }
-            else
-            {
-                $contribs_sum += $value;
-                $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
-            }
-
-            $i ++;
-        }
-
-        $construct['stats_repart_total'] = ((count($stats_repart) > 4) ? $contribs_sum + $others_sum : $contribs_sum);
-        $construct['stats_repart'] = ((count($stats_repart) > 4) ? $contribs_str.i18n('Others').':'.$others_sum : $contribs_str);
-
-        $construct['stats_repart_array'] = $stats_repart;
-
-        $construct['stats_dev_prog'] = array();
-        foreach ($construct['admins'] as $admin)
-            if (array_key_exists($admin, $stats_dev_prog))
-                $construct['stats_dev_prog'][$admin] = $stats_dev_prog[$admin];
+        $construct['unassigned'] = 0;
+        foreach (array('unconfirmed', 'confirmed', 'working', 'needinformations', 'needcontributors', 'needtests') as $status)
+            $construct['unassigned'] += $this->project_bugs->count(array('projectid' => $this->id, 'assignedid' => 0, 'status' => $status));
 
         return $construct;
     }

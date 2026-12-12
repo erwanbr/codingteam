@@ -94,6 +94,8 @@ class View {
         // Meta tags
         $this->metatags = array('title' => i18n('Board - %(name)s', array('name' => $this->name)));
 
+        require_once(CT_BASEDIR.'/inc/modules/project/templates/tickets-ui.php');
+
         // Reports arrays
         $this->type = array('bugreport'      => i18n('Bug report'),
                             'featurerequest' => i18n('Feature request'));
@@ -140,70 +142,56 @@ class View {
         else
             $specified_tag = NULL;
 
-        // Versions arrays
-        $available_status = array('planned'     => i18n('Planned'),
-                                  'development' => i18n('Development'),
-                                  'testing'     => i18n('Testing'),
-                                  'alpha'       => i18n('Alpha'),
-                                  'beta'        => i18n('Beta'),
-                                  'stable'      => i18n('Stable'),
-                                  'abandonned'  => i18n('Abandonned'));
-
-        $colors = array('planned'     => 'AFEEEE',
-                        'development' => 'E0FFFF',
-                        'testing'     => 'FAEBD7',
-                        'alpha'       => 'EEE9BF',
-                        'beta'        => 'FFFACD',
-                        'stable'      => 'C1FFC1',
-                        'abandonned'  => 'EEE8AA');
-
-        $pr_color = array('blocker'  => 'CD2626',
-                          'critical' => 'FFA500',
-                          'major'    => 'FFD700',
-                          'normal'   => '0000CD',
-                          'minor'    => '4169E1',
-                          'trivial'  => '00BFFF');
-
         $versions = $this->project_versions->getVersions($this->id);
         $classed = $versions;
         usort($classed, 'invertedvsort');
 
+        // The milestones that have tickets, the latest first
         $first_version = '';
+        $current_version = '';
         $available_milestones = array();
         $states = array();
-        $i = 0;
+        $construct['milestones'] = array();
         foreach ($classed as $_version)
         {
-            $reports = $this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE);
+            $total = count($this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE));
 
-            if (count($reports) >= 1)
+            if ($total >= 1)
             {
                 $version = htmlspecialchars($_version['version']);
+                $open = count($this->project_bugs->getBugsByVersion($this->id, $_version['version'], '', TRUE, 0));
 
-                if ($i == 0)
+                if ($first_version === '')
                     $first_version = $version;
+                if ($current_version === '' && in_array($_version['status'], array('development', 'testing', 'alpha', 'beta')))
+                    $current_version = $version;
 
-                array_push($available_milestones, $version);
+                $available_milestones[] = $version;
                 $states[$version] = $_version['status'];
-                $i ++;
+                $construct['milestones'][] = array('version' => $version,
+                                                   'status'  => $_version['status'],
+                                                   'open'    => $open,
+                                                   'total'   => $total);
             }
         }
 
-        $active_milestone = $first_version;
+        if (count($available_milestones) == 0)
+        {
+            $construct['milestone'] = FALSE;
+            return $construct;
+        }
 
-        if ($this->milestone_forced)
-            if (in_array($this->milestone_forced, $available_milestones))
-                $active_milestone = $this->milestone_forced;
+        $active_milestone = ($current_version !== '') ? $current_version : $first_version;
+        if ($this->milestone_forced && mb_substr($this->milestone_forced, 0, 4) != 'tag:' &&
+            in_array($this->milestone_forced, $available_milestones))
+            $active_milestone = $this->milestone_forced;
 
         $construct['milestone'] = $active_milestone;
-        $construct['milestone_color'] = $colors[$states[$active_milestone]];
-        $construct['milestone_state'] = $available_status[$states[$active_milestone]];
+        $construct['milestone_status'] = $states[$active_milestone];
         $construct['milestone_tickets'] = 0;
 
-        $construct['milestones'] = $available_milestones;
-
-        $tickets = $this->project_bugs->getBugsByVersion($this->id,
-                    $active_milestone, 'ORDER BY priority', TRUE, 2);
+        $tickets = $this->project_bugs->getBugsByVersion($this->id, html_entity_decode($active_milestone),
+                    'ORDER BY FIELD(priority, "blocker", "critical", "major", "normal", "minor", "trivial"), id_projectunique', TRUE, 2);
 
         $construct['tickets'] = array('todo' => array(),
                                       'workinprogress' => array(),
@@ -213,65 +201,35 @@ class View {
 
         foreach ($tickets as $ticket)
         {
-            $has_attachements = $this->project_bugs->bugHasAttachement($ticket['id']);
-
-            if ($ticket['assignedid'] != 0)
-                $assignto = show_user_infos($ticket['assignedid'],
-                                            $this->ct_db, $this->lang, 'simple');
-            else
-                $assignto = FALSE;
-
-            $report = array('name' => map_str(htmlspecialchars($ticket['name']), 90),
-                            'id' => $ticket['id_projectunique'],
-                            'priority' => $this->priority[$ticket['priority']],
-                            'pr_color' => $pr_color[$ticket['priority']],
-                            'type' => $ticket['type'],
-                            'has_attachements' => $has_attachements,
-                            'status' => $this->status[$ticket['status']],
-                            '_status' => $ticket['status'],
-                            'st_color' => 'FF6347',
-                            'assign_to' => $assignto,
-                            'date' => i18nDate($ticket['datetime'], $this->lang, TRUE));
-
-            $_tags = explode(',', $ticket['tags']);
-            if (count($_tags) == 1 && $_tags[0] == '')
-                $_tags = array();
+            $_tags = array_values(array_filter(array_map('trim', explode(',', $ticket['tags'])), 'strlen'));
 
             foreach ($_tags as $item)
                 if (!in_array($item, $all_tags))
-                    array_push($all_tags, $item);
+                    $all_tags[] = $item;
 
-            if (($specified_tag != NULL && in_array($specified_tag, $_tags)) ||
-                 $specified_tag == NULL)
-            {
-                $construct['milestone_tickets'] ++;
+            if ($specified_tag !== NULL && !in_array($specified_tag, $_tags))
+                continue;
 
-                switch ($ticket['status'])
-                {
-                    case 'unconfirmed':
-                    case 'confirmed':
-                        array_push($construct['tickets']['todo'], $report);
-                    break;
+            $answers = $this->ct_db->select('projects_bugs_answers', array('bugid' => $ticket['id']), 'COUNT(id)');
 
-                    case 'working':
-                    case 'needinformations':
-                    case 'needcontributors':
-                    case 'needtests':
-                        array_push($construct['tickets']['workinprogress'], $report);
-                    break;
-
-                    case 'resolved':
-                    case 'rejected':
-                        array_push($construct['tickets']['done'], $report);
-                    break;
-                }
-            }
+            $construct['milestone_tickets'] ++;
+            $construct['tickets'][tk_column($ticket['status'])][] =
+                array('name'        => htmlspecialchars($ticket['name']),
+                      'id'          => $ticket['id_projectunique'],
+                      'priority'    => $ticket['priority'],
+                      'type'        => $ticket['type'],
+                      'status'      => $ticket['status'],
+                      'tags'        => $_tags,
+                      'attachments' => $this->project_bugs->bugHasAttachement($ticket['id']),
+                      'answers'     => (int)$answers[0]['COUNT(id)'],
+                      'assignee'    => ($ticket['assignedid'] != 0) ? show_user_infos($ticket['assignedid'], $this->ct_db, $this->lang, 'mini') : '',
+                      'date'        => i18nDate($ticket['datetime'], $this->lang, TRUE));
         }
 
         sort($all_tags);
         $construct['_all_tags'] = $all_tags;
         $construct['specified_tag'] = $specified_tag;
-        $construct['link_str'] = 'project/'.$this->dbname.'/board/'.$active_milestone;
+        $construct['link_str'] = 'project/'.$this->dbname.'/board/'.rawurlencode(html_entity_decode($active_milestone));
 
         return $construct;
     }
