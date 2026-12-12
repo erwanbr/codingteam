@@ -1,59 +1,51 @@
-<h1><?=i18n('Timeline');?></h1>
-
-<div class="filterbox">
-  <span onclick="javascript:hideorshow();" class="title">
-    <?=i18n('Configure this timeline');?>
-  </span>
-  <form action="<?=getURLbyTags($this->page);?>/" method="get">
-  <div id="formconf">
-    <table style="width: 100%;">
-      <tr>
-        <td style="width: 50%;vertical-align: top;">
-      <strong><?=i18n('View activity from:');?></strong>&nbsp;
-      <input type="text" name="date" value="<?=$tdate;?>" size="8" />
-        </td>
-        <td style="width: 50%;vertical-align: top;">
-      <strong><?=i18n('Days back:');?></strong>&nbsp;
-      <input type="text" name="days" value="<?=$tdays;?>" size="2" />
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top;">
-          <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label><br />
-          <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label><br />
-          <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label><br />
-          <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label>
-        </td>
-        <td>
-          <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label><br />
-          <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label><br />
-          <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label><br />
-          <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label><br />
-          <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label>
-        </td>
-      </tr>
-    </table>
-    <p>
-      <input type="submit" value="<?=i18n('Update');?>" class="submit" />
-    </p>
-  </div>
-  </form>
+<?php $tl_icons = array('download' => 'fa-download', 'bugs' => 'fa-bug',
+                         'news' => 'fa-newspaper', 'doc' => 'fa-book',
+                         'browse' => 'fa-code', 'forum' => 'fa-comments',
+                         'i18n' => 'fa-globe-africa'); ?>
+<div class="tl-header">
+  <h1><?=i18n('Timeline');?></h1>
+  <div class="feed"><?=$feed;?></div>
 </div>
 
-<div class="feed" style="float: right;margin: 10px 10px 0px 0px;"><?=$feed;?></div>
-
-<p class="spacer" style="clear: right;">&nbsp;</p>
+<details class="tl-filters">
+  <summary><i class="fas fa-sliders-h fa-fw"></i><?=i18n('Configure this timeline');?><i class="fas fa-chevron-down tl-filters-more"></i></summary>
+  <form action="<?=getURLbyTags($this->page);?>/" method="get">
+    <div class="tl-filters-dates">
+      <label><span><?=i18n('View activity from:');?></span>
+        <input type="text" name="date" value="<?=$tdate;?>" size="10" /></label>
+      <label><span><?=i18n('Days back:');?></span>
+        <input type="text" name="days" value="<?=$tdays;?>" size="3" /></label>
+    </div>
+    <div class="tl-chips">
+      <?php foreach (array('forum' => 'Forum', 'forum-answers' => 'Forum answers',
+                           'download' => 'Download', 'news' => 'News',
+                           'bugs' => 'Bugs', 'bugs-updates' => 'Bugs updates',
+                           'doc' => 'Documentation', 'code' => 'Code',
+                           'i18n' => 'Internationalization') as $tkey => $tname): ?>
+        <label class="tl-chip"><input type="checkbox" name="<?=$tkey;?>" value="1" <?=(($tfeeds[$tkey]) ? 'checked="checked"' : '');?> /><?=i18n($tname);?></label>
+      <?php endforeach; ?>
+    </div>
+    <p><input type="submit" value="<?=i18n('Update');?>" class="submit" /></p>
+  </form>
+</details>
 
 <?php foreach ($timeline as $output): ?>
-  <h2><?=$output[0];?></h2>
-  <ul class="timeline">
-    <?php foreach ($output[1] as $item): ?>
-      <li class="t-<?=$item['_type'];?>">
-        <em><?=$item['time'];?></em>
-        <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => '<strong>'.$item['title'].'</strong>', 'nick' => $item['nick'], 'type' => $item['type']));?></span>
-        <span class="content"><?=$item['text'];?></span>
-        <br /><span class="text_minus"><?=$item['idate'];?></span><?=$item['author'];?>
-      </li>
-    <?php endforeach; ?>
-  </ul>
+  <section class="tl-day">
+    <h2><span><?=$output[0];?></span><small><?=((count($output[1]) == 1) ? i18n('1 event') : i18n('%(nb)d events', array('nb' => count($output[1]))));?></small></h2>
+    <ul class="timeline">
+      <?php foreach ($output[1] as $item): ?>
+        <li class="t-<?=$item['_type'];?>">
+          <span class="tl-dot" aria-hidden="true"><i class="fas <?=$tl_icons[$item['_type']] ?? 'fa-circle';?> fa-fw"></i></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => '<strong>'.$item['title'].'</strong>', 'nick' => $item['nick'], 'type' => $item['type']));?></span>
+              <time class="tl-time" title="<?=$item['idate'];?>"><?=mb_substr($item['time'], 0, 5);?></time>
+            </div>
+            <?php if (trim($item['text']) !== ''): ?><p class="content"><?=$item['text'];?></p><?php endif; ?>
+            <div class="tl-foot"><?=$item['author'];?><span class="text_minus"><?=$item['idate'];?></span></div>
+          </div>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </section>
 <?php endforeach; ?>

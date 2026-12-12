@@ -1,8 +1,7 @@
 <h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
 
-<table style="width: 100%;margin-top: 10px;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
+<div class="dashboard-layout">
+  <aside class="dashboard-side">
 
       <table style="width: 100%;margin-bottom: 20px;">
         <thead>
@@ -126,19 +125,17 @@
       </table>
 
       <h4><?=i18n('Configure this timeline');?></h4>
-      
+
       <form action="<?=getURLbyTags($this->page);?>/" method="get">
-        <p>
-          <label><input type="checkbox" name="forum" value="1" <?=(($tfeeds['forum']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum');?></label><br />
-          <label><input type="checkbox" name="forum-answers" value="1" <?=(($tfeeds['forum-answers']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Forum answers');?></label><br />
-          <label><input type="checkbox" name="download" value="1" <?=(($tfeeds['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Download');?></label><br />
-          <label><input type="checkbox" name="news" value="1" <?=(($tfeeds['news']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('News');?></label><br />
-          <label><input type="checkbox" name="bugs" value="1" <?=(($tfeeds['bugs']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs');?></label><br />
-          <label><input type="checkbox" name="bugs-updates" value="1" <?=(($tfeeds['bugs-updates']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Bugs updates');?></label><br />
-          <label><input type="checkbox" name="doc" value="1" <?=(($tfeeds['doc']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Documentation');?></label><br />
-          <label><input type="checkbox" name="code" value="1" <?=(($tfeeds['code']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code');?></label><br />
-          <label><input type="checkbox" name="i18n" value="1" <?=(($tfeeds['i18n']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Internationalization');?></label><br />
-        </p>
+        <div class="tl-chips">
+          <?php foreach (array('forum' => 'Forum', 'forum-answers' => 'Forum answers',
+                               'download' => 'Download', 'news' => 'News',
+                               'bugs' => 'Bugs', 'bugs-updates' => 'Bugs updates',
+                               'doc' => 'Documentation', 'code' => 'Code',
+                               'i18n' => 'Internationalization') as $tkey => $tname): ?>
+            <label class="tl-chip"><input type="checkbox" name="<?=$tkey;?>" value="1" <?=(($tfeeds[$tkey]) ? 'checked="checked"' : '');?> /><?=i18n($tname);?></label>
+          <?php endforeach; ?>
+        </div>
         <p>
           <input type="submit" value="<?=i18n('Update');?>" class="submit" />
         </p>
@@ -148,37 +145,37 @@
 
       <div class="feed"><?=$feed;?></div>
 
-    </td>
-    <td style="vertical-align: top;width: 68%;">
+  </aside>
+  <div class="dashboard-main">
 
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th><?=i18n('Personal timeline');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-              <?php foreach ($timeline as $output): ?>
-                <h2><?=$output[0];?></h2>
-                <ul class="timeline">
-                  <?php foreach ($output[1] as $item): ?>
-                    <li class="t-<?=$item['_type'];?>">
-                      <em><?=$item['time'];?></em>
-                      <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => $item['title'], 'nick' => $item['nick'], 'type' => $item['type']));?></span>
-                      <a href="project/<?=$item['prj_dbname'];?>" style="float: right;" class="project"><strong><?=$item['prj_name'];?></strong><br /><img src="<?=$item['prj_logo'];?>" alt="logo" /></a>
-                      <span class="content"><?=$item['text'];?></span>
-                      <br /><span class="text_minus"><?=$item['idate'];?></span><?=$item['author'];?>
-                    </li>
-                  <?php endforeach; ?>
-                </ul>
+<?php $tl_icons = array('download' => 'fa-download', 'bugs' => 'fa-bug',
+                         'news' => 'fa-newspaper', 'doc' => 'fa-book',
+                         'browse' => 'fa-code', 'forum' => 'fa-comments',
+                         'i18n' => 'fa-globe-africa'); ?>
+      <div class="tl-board">
+        <h2 class="tl-board-title"><i class="fas fa-stream fa-fw"></i><?=i18n('Personal timeline');?></h2>
+        <?php foreach ($timeline as $output): ?>
+          <section class="tl-day">
+            <h2><span><?=$output[0];?></span><small><?=((count($output[1]) == 1) ? i18n('1 event') : i18n('%(nb)d events', array('nb' => count($output[1]))));?></small></h2>
+            <ul class="timeline">
+              <?php foreach ($output[1] as $item): ?>
+                <li class="t-<?=$item['_type'];?>">
+                  <span class="tl-dot" aria-hidden="true"><i class="fas <?=$tl_icons[$item['_type']] ?? 'fa-circle';?> fa-fw"></i></span>
+                  <div class="tl-card">
+                    <div class="tl-head">
+                      <a href="project/<?=$item['prj_dbname'];?>" class="tl-project"><img src="<?=$item['prj_logo'];?>" alt="" /><span><?=$item['prj_name'];?></span></a>
+                      <time class="tl-time" title="<?=$item['idate'];?>"><?=mb_substr($item['time'], 0, 5);?></time>
+                    </div>
+                    <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => '<strong>'.$item['title'].'</strong>', 'nick' => $item['nick'], 'type' => $item['type']));?></span>
+                    <?php if (trim($item['text']) !== ''): ?><p class="content"><?=$item['text'];?></p><?php endif; ?>
+                    <div class="tl-foot"><?=$item['author'];?><span class="text_minus"><?=$item['idate'];?></span></div>
+                  </div>
+                </li>
               <?php endforeach; ?>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </ul>
+          </section>
+        <?php endforeach; ?>
+      </div>
 
-    </td>
-  </tr>
-</table>
+  </div>
+</div>

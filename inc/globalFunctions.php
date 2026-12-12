@@ -673,6 +673,44 @@ function i18nDate($date, $lang, $relative=FALSE)
 
 
 /**
+ * Internationalize day
+ *
+ * Name a day for the headings of a timeline.
+ *
+ * @param $date
+ *   A date (YYYY-MM-DD).
+ * @param $lang
+ *   A language code.
+ * @return
+ *   "Today", "Yesterday" or the date written in full (HTML-safe).
+ */
+function i18nDay($date, $lang)
+{
+    $day = DateTime::createFromFormat('!Y-m-d', mb_substr((string)$date, 0, 10));
+    if (!$day)
+        return htmlspecialchars((string)$date);
+
+    $today = new DateTime('today');
+    $diff = (int)$today->diff($day)->format('%r%a');
+
+    if ($diff == 0)
+        return i18n('Today');
+    if ($diff == -1)
+        return i18n('Yesterday');
+
+    $months = array(1 => 'January', 'February', 'March', 'April', 'May',
+                    'June', 'July', 'August', 'September', 'October',
+                    'November', 'December');
+    $month = i18n($months[(int)$day->format('n')]);
+
+    if (mb_substr($lang, 0, 2) == 'fr')
+        return (int)$day->format('j').' '.mb_strtolower($month).' '.$day->format('Y');
+
+    return $month.' '.(int)$day->format('j').', '.$day->format('Y');
+}
+
+
+/**
  * Internationalize number
  *
  * Change the numbers in a human readable format.

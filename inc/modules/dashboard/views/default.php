@@ -143,6 +143,9 @@ class View {
                     $this->classprj->unload();
                 }
         }
+        // A project the user leads may also list them as an administrator
+        $prjids = array_values(array_unique($prjids));
+
         $this->timeline = $this->project_timeline->getTimeline($prjids,
                                                                $this->f,
                                                                $this->tdate,
@@ -284,7 +287,7 @@ class View {
 
         foreach ($this->timeline as $date)
         {
-            $items = array(i18nDate($date[0], $this->lang), array());
+            $items = array(i18nDay($date[0], $this->lang), array());
 
             $date_entries = $this->timeline[$date[0]];
             krsort($date_entries[1], SORT_NUMERIC);

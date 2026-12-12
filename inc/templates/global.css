@@ -2429,83 +2429,358 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   padding: 5px;
 }
 
-#page ul.timeline {
+/* Type colors of the timeline */
+#page ul.timeline li { --tl-color: {color_600}; }
+#page ul.timeline li.t-bugs { --tl-color: #e5484d; }
+#page ul.timeline li.t-download { --tl-color: #30a46c; }
+#page ul.timeline li.t-news { --tl-color: #f76b15; }
+#page ul.timeline li.t-doc { --tl-color: #8e4ec6; }
+#page ul.timeline li.t-browse { --tl-color: #0090ff; }
+#page ul.timeline li.t-forum { --tl-color: #12a594; }
+#page ul.timeline li.t-i18n { --tl-color: #d6409f; }
+
+#page div.tl-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+#page div.tl-header h1 {
+  margin-bottom: 0;
+}
+
+/* Settings of the project timeline */
+#page details.tl-filters {
+  margin: 16px 0 8px 0;
+  border: 1px solid {color_200};
+  border-radius: var(--ct-radius-lg);
+  background-color: {color_100};
+}
+
+#page details.tl-filters summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: bold;
+  color: {color_700};
+  border-radius: var(--ct-radius-lg);
+}
+
+#page details.tl-filters summary::-webkit-details-marker {
+  display: none;
+}
+
+#page details.tl-filters summary:hover {
+  color: {color_500};
+}
+
+#page details.tl-filters .tl-filters-more {
+  margin-left: auto;
+  transition: transform var(--ct-fast) ease;
+}
+
+#page details.tl-filters[open] .tl-filters-more {
+  transform: rotate(180deg);
+}
+
+#page details.tl-filters form {
+  padding: 4px 14px 14px 14px;
+  animation: ct-rise var(--ct-slow) var(--ct-ease);
+}
+
+#page div.tl-filters-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 12px;
+}
+
+#page div.tl-filters-dates label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#page div.tl-filters-dates label span {
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+#page details.tl-filters p {
+  margin: 12px 0 0 0;
+}
+
+/* Kinds of events: checkboxes drawn as chips */
+#page div.tl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#page label.tl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid {color_300};
+  border-radius: 999px;
+  background-color: {color_50};
+  font-size: 0.9em;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--ct-fast) ease, border-color var(--ct-fast) ease, color var(--ct-fast) ease;
+}
+
+#page label.tl-chip:hover {
+  border-color: {color_500};
+}
+
+#page label.tl-chip:has(input:checked) {
+  border-color: {color_500};
+  background-color: var(--ct-accent-soft);
+  color: {color_900};
+}
+
+#page label.tl-chip input {
+  margin: 0;
+}
+
+/* Days */
+#page section.tl-day {
+  margin-top: 22px;
+}
+
+#page section.tl-day > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px 0;
   padding: 0;
+  font-size: 1.15em;
+}
+
+#page section.tl-day > h2 small {
+  font-size: 0.75em;
+  font-weight: normal;
+  color: {color_600};
+}
+
+/* Events: a line with a colored dot for each one, and a card */
+#page ul.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 46px;
+}
+
+#page ul.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 16px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient({color_200}, {color_300} 40%, {color_200});
 }
 
 #page ul.timeline li {
-  margin-bottom: 6px;
-  padding: 8px 10px 8px 34px;
-  list-style-type: none;
-  list-style-image: none;
-  background-repeat: no-repeat;
-  background-position: 9px 10px;
-  border: 1px transparent solid;
-  border-radius: var(--ct-radius);
-  overflow: hidden;
-  transition: background-color var(--ct-fast) ease, border-color var(--ct-fast) ease;
+  position: relative;
+  margin: 0 0 10px 0;
+  padding: 0;
+  list-style: none;
+  animation: ct-rise var(--ct-slow) var(--ct-ease) both;
 }
 
 #page ul.timeline li::before {
   content: none;
 }
 
-#page ul.timeline li:hover {
+#page ul.timeline span.tl-dot {
+  position: absolute;
+  top: 10px;
+  left: -46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  background-color: var(--tl-color);
+  box-shadow: 0 0 0 4px {color_50}, 0 2px 6px color-mix(in srgb, var(--tl-color) 45%, transparent);
+  font-size: 0.85em;
+  transition: transform var(--ct-fast) var(--ct-ease);
+}
+
+#page ul.timeline div.tl-card {
+  padding: 10px 14px;
+  border: 1px solid {color_200};
+  border-left: 3px solid var(--tl-color);
+  border-radius: var(--ct-radius);
+  background-color: {color_50};
+  box-shadow: var(--ct-shadow-sm);
+  transition: transform var(--ct-fast) var(--ct-ease), box-shadow var(--ct-fast) var(--ct-ease), border-color var(--ct-fast) ease;
+}
+
+#page ul.timeline li:hover div.tl-card {
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, var(--tl-color) 35%, {color_200});
+  border-left-color: var(--tl-color);
+  box-shadow: var(--ct-shadow);
+}
+
+#page ul.timeline li:hover span.tl-dot {
+  transform: scale(1.08);
+}
+
+#page ul.timeline div.tl-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+#page ul.timeline div.tl-head > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#page ul.timeline time.tl-time {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
   background-color: {color_100};
-  border-color: {color_200};
+  color: {color_600};
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
 }
 
-#page ul.timeline li.t-download {
-  background-image: url('../../../public/images/icons/project-download.png');
+#page ul.timeline span.title {
+  display: block;
+  color: {color_700};
 }
 
-#page ul.timeline li.t-bugs, #page ul.timeline li.t-bugs-updates {
-  background-image: url('../../../public/images/icons/project-roadmap.png');
+#page ul.timeline span.title strong a {
+  color: {color_900};
 }
 
-#page ul.timeline li.t-news {
-  background-image: url('../../../public/images/icons/project-news.png');
+#page ul.timeline span.title strong a:hover {
+  color: var(--tl-color);
 }
 
-#page ul.timeline li.t-doc {
-  background-image: url('../../../public/images/icons/project-documentation.png');
+#page ul.timeline p.content {
+  margin: 4px 0 0 0;
+  color: {color_700};
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-#page ul.timeline li.t-browse {
-  background-image: url('../../../public/images/icons/project-code.png');
+#page ul.timeline div.tl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 0.9em;
 }
 
-#page ul.timeline li.t-forum, #page ul.timeline li.t-forum-answers {
-  background-image: url('../../../public/images/icons/project-forum.png');
+#page ul.timeline div.tl-foot div.simple-avatar {
+  display: inline-flex;
+  align-items: center;
+  float: none;
+  margin: 0;
 }
 
-#page ul.timeline li.t-i18n {
-  background-image: url('../../../public/images/icons/project-i18n.png');
+#page ul.timeline div.tl-foot div.simple-avatar img {
+  float: none;
+  margin: 0 6px 0 0;
 }
 
-#page ul.timeline li div.simple-avatar {
-  float: left;
-  margin-top: 5px;
+#page ul.timeline div.tl-foot div.simple-avatar strong {
+  line-height: 1.4;
 }
 
-#page ul.timeline li .text_minus {
-  padding-right: 10px;
+#page ul.timeline div.tl-foot .text_minus {
+  padding: 0;
+  font-style: normal;
 }
 
-#page ul.timeline li em:first-child {
+#page ul.timeline div.tl-foot .text_minus::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+/* Dashboard: the project of each event */
+#page div.tl-board h2.tl-board-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px 0;
+  font-size: 1.3em;
+}
+
+#page div.tl-board h2.tl-board-title i {
+  color: {color_500};
+}
+
+#page ul.timeline a.tl-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 10px 2px 2px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--tl-color) 10%, {color_50});
+  color: {color_800};
+  font-size: 0.85em;
   font-weight: bold;
 }
 
-#page ul.timeline li em:first-child, #page ul.timeline li span.title {
-  font-size: 1.1em;
-  padding-right: 10px;
+#page ul.timeline div.tl-head > a.tl-project {
+  flex: 0 1 auto;
+  margin-right: auto;
 }
 
-#page ul.timeline li a.project img {
-  width: 30px;
-  height: 30px;
-  float: right;
-  border-radius: var(--ct-radius-sm);
+#page ul.timeline a.tl-project:hover {
+  background-color: color-mix(in srgb, var(--tl-color) 18%, {color_50});
+  text-decoration: none;
+}
+
+#page ul.timeline a.tl-project img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: {color_50};
+}
+
+#page ul.timeline a.tl-project span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page div.tl-board ul.timeline span.title {
+  margin-top: 6px;
+}
+
+@media (max-width: 800px) {
+  #page ul.timeline { padding-left: 38px; }
+  #page ul.timeline::before { left: 13px; }
+  #page ul.timeline span.tl-dot { left: -38px; width: 28px; height: 28px; font-size: 0.75em; }
+  #page ul.timeline div.tl-card { padding: 9px 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page ul.timeline li { animation: none; }
+  #page ul.timeline li:hover div.tl-card, #page ul.timeline li:hover span.tl-dot { transform: none; }
 }
 
 
@@ -2834,4 +3109,27 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   #page section.readme div.readme_content {
     padding: 0.2em 1.0em 1.0em 1.0em;
   }
+}
+
+
+/* DASHBOARD LAYOUT */
+#page div.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+#page aside.dashboard-side > table {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1000px) {
+  #page div.dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The timeline first, the menus after */
+  #page div.dashboard-main { order: -1; }
 }

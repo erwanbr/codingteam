@@ -6621,3 +6621,15 @@ msgstr ""
 #~ msgstr ""
 #~ "Une réponse a été postée sur le rapport d'anomalie : %(title)s. Cliquez "
 #~ "ici : %(link)s"
+
+msgid "Today"
+msgstr "Aujourd'hui"
+
+msgid "Yesterday"
+msgstr "Hier"
+
+msgid "%(nb)d events"
+msgstr "%(nb)d événements"
+
+msgid "1 event"
+msgstr "1 événement"

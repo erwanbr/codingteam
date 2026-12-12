@@ -42,9 +42,9 @@ class Timeline {
                 $_f = htmlspecialchars($project->getLogo());
                 $file = 'public/upload/projects/'.$dbname.'/'.$_f;
 
-                if ($_f == '!none!')
+                if ($_f == '!none!' || $_f === '')
                     $logo = 'public/images/icons/project-logo_128.png';
-                elseif (file_exists(CT_BASEDIR.'/'.$file))
+                elseif (is_file(CT_BASEDIR.'/'.$file))
                     $logo = 'project/'.$dbname.'/upload/'.$_f;
                 else
                     $logo = $_f;

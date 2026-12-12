@@ -94,8 +94,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => i18n('Timeline - %(name)s', array('name' => $this->name)),
-                                'feed'       => 'project/'.$this->dbname.'/timeline',
-                                'javascript' => 'public/timeline-hideshow.js');
+                                'feed'       => 'project/'.$this->dbname.'/timeline');
 
         // Timeline options
         if (isset($_GET['date']))
@@ -232,7 +231,7 @@ class View {
         krsort($this->timeline);
         foreach ($this->timeline as $date)
         {
-            $items = array(i18nDate($date[0], $this->lang), array());
+            $items = array(i18nDay($date[0], $this->lang), array());
 
             $date_entries = $this->timeline[$date[0]];
             krsort($date_entries[1], SORT_NUMERIC);
