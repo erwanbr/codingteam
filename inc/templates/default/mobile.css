@@ -528,3 +528,63 @@ html.ct-has-tabbar #content #page_menu {
     animation: none;
   }
 }
+
+/* Account menu and login: icons only, the panel spans the screen */
+#header_page div.hm-user, #header_page div.hm-guest {
+  margin-left: auto;
+  gap: 2px;
+}
+
+#header_page a.hm-icon {
+  width: 36px;
+  height: 36px;
+}
+
+#header_page summary.hm-me {
+  margin-left: 2px;
+  padding: 2px;
+}
+
+#header_page summary.hm-me img {
+  width: 32px;
+  height: 32px;
+}
+
+#header_page i.hm-caret {
+  display: none;
+}
+
+#header_page .hm-btn {
+  height: 34px;
+  padding: 0 12px;
+}
+
+#header_page summary.hm-btn span {
+  display: none;
+}
+
+#header_page summary.hm-btn {
+  width: 34px;
+  justify-content: center;
+  padding: 0;
+}
+
+#header_page div.hm-panel {
+  position: fixed;
+  top: calc(var(--ct-header-h) + 6px);
+  right: 8px;
+  left: 8px;
+  width: auto;
+  max-height: calc(100vh - var(--ct-header-h) - 90px);
+  overflow-y: auto;
+}
+
+#header_page label.hm-field input {
+  font-size: 16px;
+}
+
+@media (max-width: 380px) {
+  #header_page a.hm-btn-primary span {
+    display: none;
+  }
+}

@@ -1004,3 +1004,393 @@ a#page_add_content:hover span.title {
 .ct-tabbar, .ct-sheet, .ct-sheet-shade {
   display: none;
 }
+
+
+/* HEADER: ACCOUNT MENU AND LOGIN (hm-*) */
+#header_page div.hm-user, #header_page div.hm-guest {
+  order: 6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+}
+
+#header_page details.hm-menu {
+  position: relative;
+}
+
+#header_page details.hm-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+#header_page details.hm-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+#header_page a.hm-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: {color_600};
+  font-size: 1.05em;
+  transition: background-color var(--ct-fast) ease, color var(--ct-fast) ease;
+}
+
+#header_page a.hm-icon:hover {
+  background-color: var(--ct-accent-soft);
+  color: {color_500};
+  text-decoration: none;
+}
+
+#header_page span.hm-badge span {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: var(--ct-radius-pill);
+  background-color: #e5484d;
+  box-shadow: 0 0 0 2px {color_100};
+  color: #fff;
+  font-size: 0.68em;
+  font-weight: bold;
+  line-height: 17px;
+  text-align: center;
+  animation: ct-rise var(--ct-slow) var(--ct-ease);
+}
+
+/* The member: avatar and name, opening the menu */
+#header_page summary.hm-me {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: 4px;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid transparent;
+  border-radius: var(--ct-radius-pill);
+  transition: background-color var(--ct-fast) ease, border-color var(--ct-fast) ease;
+}
+
+#header_page summary.hm-me:hover, #header_page details[open] > summary.hm-me {
+  border-color: {color_200};
+  background-color: {color_50};
+}
+
+#header_page summary.hm-me:focus-visible, #header_page summary.hm-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ct-accent-ring);
+}
+
+#header_page summary.hm-me img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: {color_50};
+  box-shadow: 0 0 0 1px {color_200};
+  object-fit: cover;
+}
+
+#header_page span.hm-me-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+#header_page span.hm-me-name strong {
+  max-width: 150px;
+  overflow: hidden;
+  color: {color_800};
+  font-size: 0.92em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#header_page span.hm-me-name small {
+  color: {color_500};
+  font-size: 0.78em;
+}
+
+#header_page i.hm-caret {
+  color: {color_400};
+  font-size: 0.7em;
+  transition: transform var(--ct-fast) var(--ct-ease);
+}
+
+#header_page details[open] i.hm-caret {
+  transform: rotate(180deg);
+}
+
+/* Buttons of the visitors */
+#header_page .hm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid {color_300};
+  border-radius: var(--ct-radius-pill);
+  background-color: {color_50};
+  color: {color_800};
+  font-size: 0.92em;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: border-color var(--ct-fast) ease, box-shadow var(--ct-fast) ease, filter var(--ct-fast) ease;
+}
+
+#header_page .hm-btn:hover, #header_page details[open] > summary.hm-btn {
+  border-color: {color_500};
+  text-decoration: none;
+}
+
+#header_page .hm-btn i {
+  color: {color_500};
+}
+
+#header_page a.hm-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, {color_500} 88%, #fff), {color_500});
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.15);
+}
+
+#header_page a.hm-btn-primary i {
+  color: #fff;
+}
+
+#header_page a.hm-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 12px -2px var(--ct-accent-ring);
+}
+
+/* The panel */
+#header_page div.hm-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  width: 290px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid {color_200};
+  border-radius: var(--ct-radius-lg);
+  background-color: {color_50};
+  box-shadow: var(--ct-shadow-lg);
+  animation: hm-in 0.16s var(--ct-ease);
+}
+
+@keyframes hm-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+#header_page a.hm-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--ct-radius);
+  color: {color_900};
+}
+
+#header_page a.hm-panel-head:hover {
+  background-color: var(--ct-accent-soft);
+  text-decoration: none;
+}
+
+#header_page a.hm-panel-head img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: {color_100};
+  object-fit: cover;
+}
+
+#header_page a.hm-panel-head span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#header_page a.hm-panel-head strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#header_page a.hm-panel-head small {
+  color: {color_500};
+  font-size: 0.82em;
+}
+
+#header_page nav.hm-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid {color_200};
+}
+
+#header_page nav.hm-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: var(--ct-radius);
+  color: {color_800};
+  font-size: 0.93em;
+}
+
+#header_page nav.hm-links a i {
+  color: {color_500};
+}
+
+#header_page nav.hm-links a span {
+  flex: 1;
+}
+
+#header_page nav.hm-links a em {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: var(--ct-radius-pill);
+  background-color: #e5484d;
+  color: #fff;
+  font-size: 0.78em;
+  font-style: normal;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+}
+
+#header_page nav.hm-links a:hover {
+  background-color: var(--ct-accent-soft);
+  text-decoration: none;
+}
+
+#header_page nav.hm-links a[href="users/logout"] i {
+  color: #e5484d;
+}
+
+/* The login form */
+#header_page form.hm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 10px 6px;
+}
+
+#header_page strong.hm-panel-title {
+  color: {color_900};
+  font-size: 1.1em;
+}
+
+#header_page label.hm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  color: {color_800};
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+#header_page label.hm-field input {
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid {color_300};
+  border-radius: var(--ct-radius);
+  background-color: {color_50};
+  color: {color_900};
+  font: inherit;
+  font-size: 1.05em;
+  font-weight: normal;
+  transition: border-color var(--ct-fast) ease, box-shadow var(--ct-fast) ease;
+}
+
+#header_page label.hm-field input:focus {
+  border-color: {color_500};
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ct-accent-ring);
+}
+
+#header_page div.hm-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.85em;
+}
+
+#header_page label.hm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: {color_700};
+  cursor: pointer;
+}
+
+#header_page label.hm-check input {
+  margin: 0;
+  accent-color: {color_500};
+}
+
+#header_page button.hm-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin: 2px 0 0;
+  border: 0;
+  border-radius: var(--ct-radius);
+  background: linear-gradient(180deg, color-mix(in srgb, {color_500} 88%, #fff), {color_500});
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter var(--ct-fast) ease, box-shadow var(--ct-fast) ease;
+}
+
+#header_page button.hm-submit:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 12px -2px var(--ct-accent-ring);
+}
+
+#header_page p.hm-panel-foot {
+  margin: 6px 0 0;
+  padding: 12px 10px 6px;
+  border-top: 1px solid {color_200};
+  color: {color_600};
+  font-size: 0.88em;
+  text-align: center;
+}
+
+#header_page p.hm-panel-foot a {
+  font-weight: bold;
+}
+
+@media (max-width: 1100px) {
+  #header_page span.hm-me-name {
+    display: none;
+  }
+
+  #header_page summary.hm-me {
+    padding-right: 8px;
+  }
+}

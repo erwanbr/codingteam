@@ -1,201 +1,210 @@
-<?php if ($method == 'add'): ?>
-  <h1><?=i18n('Register a new account');?></h1>
-<?php else: ?>
-  <h1><?=i18n('Edit an existing account');?></h1>
-<?php endif; ?>
+<?php $fm_add = ($method == 'add'); ?>
+<?php $fm_avatar = ($form_avatar !== '') ? $form_avatar : (($fm_add) ? 'no' : 'nochange'); ?>
+<div class="tk fm<?=(($form_step == 0) ? ' fm-narrow' : '');?>">
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=(($fm_add) ? i18n('Create your account') : i18n('Edit your profile'));?></h1>
+      <p><?=(($fm_add) ? i18n('Join the forge to create projects, report bugs and work with others.') : i18n('How the other members see you, and how the forge reaches you.'));?></p>
+    </div>
+  </header>
 
-<?php if (is_string($form_error)): ?>
-  <div class="box error"><?=$form_error;?></div>
-<?php endif; ?>
+  <?php if ($fm_add): ?>
+    <ol class="fm-steps">
+      <li class="<?=(($form_step == 0) ? 'fm-step-on' : 'fm-step-done');?>"><span><?=(($form_step == 0) ? '1' : '<i class="fas fa-check"></i>');?></span><?=i18n('Check');?></li>
+      <li class="<?=(($form_step == 1) ? 'fm-step-on' : '');?>"><span>2</span><?=i18n('Your account');?></li>
+    </ol>
+  <?php endif; ?>
 
-<form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" class="fancyform">
+  <?php if (is_string($form_error)): ?>
+    <div class="fm-error" role="alert"><i class="fas fa-exclamation-circle"></i><div><strong><?=(($form_step == 0) ? i18n('Let us try again') : i18n('The account could not be saved'));?></strong><?=$form_error;?></div></div>
+  <?php endif; ?>
 
 <?php if ($form_step == 0): ?>
-  <h2><?=i18n('Captcha security:');?></h2>
-  <?=i18n('In order to check you are not a robot, please answer to that simple question:');?></p>
-  <div class="justify"><?=$captcha[0];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <input type="text" style="width:40px;" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" />
-    <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
-  </div>
-  <p class="spacer">&nbsp;</p>
-<?php if ($terms): ?>
-  <h2><?=$terms['title'];?></h2>
-  <div class="evidence">
-    <?=$terms['text'];?>
-    <br /><br />
-    <span style="font-style: italic;"><?=i18n('Last modification: %(date)s', array('date' => $terms_d));?></span>
-  </div>
-<?php endif; ?>
-  <p class="spacer">&nbsp;</p>
-  <p style="font-weight: bold;"><?=i18n('✔ I read and I accept this Term of use.');?></p>
-<?php elseif ($form_step == 1): ?>
-  <h2><?=i18n('Account information');?></h2>
-
-  <?php if ($method == 'add'): ?>
-    <div class="multicolumn">
-      <div class="left">
-
-        <div class="inputbox">
-          <label for="formusernickname"><?=i18n('Nickname:');?></label>
-          <div class="input"><input type="text" id="formusernickname" name="nickname" maxlength="30" value="<?=$form_nickname;?>" /></div>
-          <span class="title"><?=i18n('You can only use letters, numbers and dashes.');?></span>
-        </div>
-
-        <?php if (CT_AUTHENTIFICATION_METHOD == 'xmpp'): ?>
-          <div class="inputbox">
-            <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
-            <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
-          </div>
-        <?php else: ?>
-          <p style="height: 51px;"><!-- fake field --></p>
-        <?php endif; ?>
-
+  <form action="<?=getURLbyTags($this->page);?>" method="post" class="fm-form">
+    <section class="tk-card fm-section">
+      <h2><span class="fm-step"><i class="fas fa-user-check"></i></span><?=i18n('A quick check');?></h2>
+      <p class="fm-lead"><?=i18n('In order to check you are not a robot, please answer to that simple question:');?></p>
+      <div class="fm-captcha">
+        <span><?=$captcha[0];?></span>
+        <input type="text" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" required="required" autocomplete="off" autofocus="autofocus" aria-label="<?=i18n('Your answer');?>" placeholder="<?=i18n('Answer');?>" />
+        <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" tabindex="-1" />
       </div>
-      <div class="right">
+    </section>
 
-        <div class="inputbox">
-          <label for="formuserpassword1" style="width: 200px;"><?=i18n('Password:');?></label>
-          <div class="input"><input type="password" id="formuserpassword1" name="password1" maxlength="40" /></div>
-        </div>
-
-        <div class="inputbox">
-          <label for="formuserpassword2" style="width: 200px;"><?=i18n('Retype your password:');?></label>
-          <div class="input"><input type="password" id="formuserpassword2" name="password2" maxlength="40" /></div>
-        </div>
-
-      </div>
-    </div>
-  <?php else: ?>
-    <?=i18n('You cannot change your nickname and your password here.');?>
-  <?php endif; ?>
-
-  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
-
-  <h2><?=i18n('Personnal information');?></h2>
-
-  <div class="multicolumn">
-    <div class="left">
-
-      <div class="inputbox">
-        <label for="formusername"><?=i18n('Name:');?></label>
-        <div class="input"><input type="text" id="formusername" name="name" maxlength="30" value="<?=$form_name;?>" /></div>
-      </div>
-
-      <div class="inputbox">
-        <label for="formusersurname"><?=i18n('Surname:');?></label>
-        <div class="input"><input type="text" id="formusersurname" name="surname" maxlength="30" value="<?=$form_surname;?>" /></div>
-      </div>
-
-    </div>
-    <div class="right">
-
-      <div class="inputbox">
-        <label for="formuserlang" style="width: 200px;"><?=i18n('Prefered language:');?></label>
-        <div class="select"><select name="lang" id="formuserlang">
-          <?php foreach ($this->langlist as $key => $value): ?>
-            <option value="<?=$value;?>" <?=(($value == $form_lang) ? 'selected="selected"' : '');?>><?=$i18n[$value];?></option>
-          <?php endforeach; ?>
-        </select></div>
-      </div>
-
-      <p style="height: 51px;"><!-- fake field --></p>
-
-    </div>
-  </div>
-
-  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
-
-  <h2><?=i18n('Avatar');?></h2>
-
-  <div class="inputbox">
-    <label><?=i18n('Avatar:');?></label>
-    <?php if ($method == 'edit'): ?>
-      <div class="radio"><label>
-        <input type="radio" name="avatar" value="nochange" checked="checked" />
-        <span><?=i18n('Do not change avatar');?></span>
-      </label></div>
-      <div class="radio"><label>
-        <input type="radio" name="avatar" value="no" />
-        <span><?=i18n('No avatar');?></span>
-      </label></div>
-    <?php else: ?>
-      <div class="radio"><label>
-        <input type="radio" name="avatar" value="no" checked="checked" />
-        <span><?=i18n('No avatar');?></span>
-      </label></div>
+    <?php if ($terms): ?>
+      <section class="tk-card fm-section">
+        <h2><span class="fm-step"><i class="fas fa-file-contract"></i></span><?=$terms['title'];?></h2>
+        <p class="fm-lead"><?=i18n('Last modification: %(date)s', array('date' => $terms_d));?></p>
+        <div class="fm-terms usertextcontent"><?=$terms['text'];?></div>
+      </section>
     <?php endif; ?>
-  </div>
 
-  <?php if ($method == 'edit'): ?>
-    <div class="uploadpreview">
-      <img src="<?=$form_preview_avatar;?>" alt="current logo" />
+    <div class="fm-actions">
+      <?php if ($terms): ?><p><?=i18n('By continuing, you accept the terms of use.');?></p><?php endif; ?>
+      <button type="submit" class="tk-btn tk-btn-primary"><?=(($terms) ? i18n('Accept and continue') : i18n('Continue'));?><i class="fas fa-arrow-right"></i></button>
     </div>
-  <?php endif; ?>
+  </form>
 
-  <div class="inputbox" style="margin-left: 144px;">
-    <div class="radio"><label>
-      <input type="radio" name="avatar" value="jabber" />
-      <span><?=i18n('Use the avatar of your Jabber/XMPP account');?></span>
-    </label>
-    <span class="title"><?=i18n('Register to %(jid)s.', array('jid' => '<a href="xmpp:'.$omnij.'">'.$omnij.'</a>'));?></span></div>
-  </div>
+<?php elseif ($form_step == 1): ?>
+  <div class="tk-layout">
+    <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" class="fm-form">
 
-  <div class="inputbox" style="margin-left: 144px;">
-    <div class="radio"><label>
-      <input type="radio" name="avatar" value="upload" <?=(($method == 'add') ? 'checked="checked"' : '');?> />
-      <span><?=i18n('This avatar:');?></span>
-    </label></div>
+      <?php $fm_n = 1; ?>
+      <?php if ($fm_add): ?>
+        <section class="tk-card fm-section">
+          <h2><span class="fm-step"><?=$fm_n++;?></span><?=i18n('Sign in details');?></h2>
+          <p class="fm-lead"><?=i18n('Your nickname is your address on the forge. It can not be changed later.');?></p>
+          <div class="fm-grid">
+            <label class="fm-field fm-wide">
+              <span class="fm-label"><?=i18n('Nickname');?> <b>*</b></span>
+              <span class="fm-prefix"><span><bdi>@</bdi></span><input type="text" name="nickname" maxlength="30" value="<?=$form_nickname;?>" required="required" pattern="[0-9A-Za-z_\-]+" autocomplete="username" /></span>
+              <small class="fm-hint"><?=i18n('Letters, numbers, dashes and underscores.');?></small>
+            </label>
 
-    <div class="input"><input type="file" name="userfile" style="width: 300px;" /></div>
-  </div>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Password');?> <b>*</b></span>
+              <span class="fm-with-btn"><input type="password" name="password1" maxlength="40" required="required" autocomplete="new-password" /><button type="button" data-fm-reveal="1" hidden="hidden" title="<?=i18n('Show the password');?>" aria-label="<?=i18n('Show the password');?>"><i class="far fa-eye"></i></button></span>
+            </label>
 
-  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Password again');?> <b>*</b></span>
+              <span class="fm-with-btn"><input type="password" name="password2" maxlength="40" required="required" autocomplete="new-password" /><button type="button" data-fm-reveal="1" hidden="hidden" title="<?=i18n('Show the password');?>" aria-label="<?=i18n('Show the password');?>"><i class="far fa-eye"></i></button></span>
+              <small class="fm-hint" data-fm-match="1" data-fm-ok="<?=i18n('Both passwords are the same.');?>" data-fm-ko="<?=i18n('The passwords are not the same.');?>"></small>
+            </label>
 
-  <h2><?=i18n('Contact information');?></h2>
-
-  <div class="multicolumn">
-    <div class="left">
-
-      <div class="inputbox">
-        <label for="formusermail"><?=i18n('Mail:');?></label>
-        <div class="input"><input type="text" id="formusermail" name="mail" maxlength="30" value="<?=$form_mail;?>" /></div>
-      </div>
-
-      <?php if (CT_AUTHENTIFICATION_METHOD != 'xmpp'): ?>
-        <div class="inputbox">
-          <label for="formuserjabberid"><?=i18n('Jabber ID:');?></label>
-          <div class="input"><input type="text" id="formuserjabberid" name="jabberid" maxlength="30" value="<?=$form_jabberid;?>" /></div>
-        </div>
-      <?php else: ?>
-        <p style="height: 51px;"><!-- fake field --></p>
+            <?php if ($xmpp_auth): ?>
+              <label class="fm-field fm-wide">
+                <span class="fm-label"><?=i18n('Jabber ID');?> <b>*</b></span>
+                <input type="text" name="jabberid" maxlength="255" value="<?=$form_jabberid;?>" required="required" placeholder="you@example.org" />
+              </label>
+            <?php endif; ?>
+          </div>
+        </section>
       <?php endif; ?>
 
-    </div>
-    <div class="right">
+      <section class="tk-card fm-section">
+        <h2><span class="fm-step"><?=$fm_n++;?></span><?=i18n('About you');?></h2>
+        <p class="fm-lead"><?=i18n('Shown on your profile.');?></p>
+        <div class="fm-grid">
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('First name');?> <b>*</b></span>
+            <input type="text" name="name" maxlength="60" value="<?=$form_name;?>"<?=(($fm_add) ? ' required="required"' : '');?> autocomplete="given-name" />
+          </label>
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Last name');?> <b>*</b></span>
+            <input type="text" name="surname" maxlength="60" value="<?=$form_surname;?>"<?=(($fm_add) ? ' required="required"' : '');?> autocomplete="family-name" />
+          </label>
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Language of the forge');?></span>
+            <select name="lang">
+              <?php foreach ($this->langlist as $value): ?>
+                <option value="<?=$value;?>"<?=(($value == $form_lang) ? ' selected="selected"' : '');?>><?=$i18n[$value];?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Website');?> <em><?=i18n('optional');?></em></span>
+            <input type="url" name="website" maxlength="255" value="<?=$form_website;?>" placeholder="https://" autocomplete="url" />
+          </label>
+        </div>
+      </section>
 
-      <div class="inputbox">
-        <label for="formuserwebsite" style="width: 200px;"><?=i18n('Website:');?></label>
-        <div class="input"><input type="text" id="formuserwebsite" name="website" maxlength="30" value="<?=$form_website;?>" /></div>
-      </div>
+      <section class="tk-card fm-section">
+        <h2><span class="fm-step"><?=$fm_n++;?></span><?=i18n('Avatar');?></h2>
+        <p class="fm-lead"><?=i18n('A square picture of you, in PNG, JPEG, GIF or BMP.');?></p>
+        <div class="fm-image" data-fm-image="1" data-fm-none="<?=$avatar_none;?>" data-fm-current="<?=((!$fm_add) ? $form_preview_avatar : '');?>">
+          <span class="fm-image-preview fm-image-round"><img src="<?=((!$fm_add) ? $form_preview_avatar : $avatar_none);?>" alt="" data-fm-image-preview="1" /></span>
+          <div>
+            <div class="fm-segments">
+              <?php if (!$fm_add): ?>
+                <label><input type="radio" name="avatar" value="nochange"<?=(($fm_avatar == 'nochange') ? ' checked="checked"' : '');?> /><span><i class="fas fa-check"></i><?=i18n('Keep the current one');?></span></label>
+              <?php endif; ?>
+              <label><input type="radio" name="avatar" value="upload"<?=(($fm_avatar == 'upload') ? ' checked="checked"' : '');?> /><span><i class="fas fa-upload"></i><?=i18n('Send a picture');?></span></label>
+              <?php if ($omnij): ?>
+                <label><input type="radio" name="avatar" value="jabber"<?=(($fm_avatar == 'jabber') ? ' checked="checked"' : '');?> /><span><i class="fas fa-comment-dots"></i><?=i18n('From Jabber');?></span></label>
+              <?php endif; ?>
+              <label><input type="radio" name="avatar" value="no"<?=(($fm_avatar == 'no') ? ' checked="checked"' : '');?> /><span><i class="fas fa-ban"></i><?=i18n('No avatar');?></span></label>
+            </div>
+            <div class="fm-image-panel fm-image-upload">
+              <label class="fm-file">
+                <input type="file" name="userfile" accept="image/png,image/jpeg,image/gif,image/bmp" />
+                <i class="fas fa-portrait"></i>
+                <span><strong data-fm-file-name="1"><?=i18n('Choose a picture');?></strong><small><?=i18n('PNG, JPEG, GIF or BMP');?></small></span>
+              </label>
+            </div>
+            <?php if ($omnij): ?>
+              <div class="fm-image-panel fm-image-jabber">
+                <small class="fm-hint"><?=i18n('The avatar of your Jabber account is used: add %(jid)s to your contacts so that the forge can see it.', array('jid' => '<a href="xmpp:'.$omnij.'">'.$omnij.'</a>'));?></small>
+              </div>
+            <?php endif; ?>
+          </div>
+        </div>
+      </section>
 
-      <div class="inputbox">
-        <label for="formusernotifs" style="width: 200px;"><?=i18n('Notifications:');?></label>
-        <div class="select"><select name="notifs" id="formusernotifs">
-          <option value="mail" <?=(($form_notifs == 'mail') ? 'selected="selected"' : '');?>><?=i18n('Via e-mail');?></option>
-          <?php if ($allow_xmpp_notifs): ?>
-            <option value="xmpp" <?=(($form_notifs == 'xmpp') ? 'selected="selected"' : '');?>><?=i18n('Via Jabber/XMPP');?></option>
+      <section class="tk-card fm-section">
+        <h2><span class="fm-step"><?=$fm_n++;?></span><?=i18n('Contact and notifications');?></h2>
+        <p class="fm-lead"><?=i18n('Your e-mail address is never shown to people who are not signed in.');?></p>
+        <div class="fm-grid">
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('E-mail');?> <b>*</b></span>
+            <input type="email" name="mail" maxlength="255" value="<?=$form_mail;?>"<?=(($fm_add) ? ' required="required"' : '');?> autocomplete="email" placeholder="you@example.org" />
+          </label>
+          <?php if (!$xmpp_auth): ?>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Jabber ID');?> <em><?=i18n('optional');?></em></span>
+              <input type="text" name="jabberid" maxlength="255" value="<?=$form_jabberid;?>" placeholder="you@example.org" />
+            </label>
+          <?php elseif (!$fm_add): ?>
+            <input type="hidden" name="jabberid" value="<?=$form_jabberid;?>" />
           <?php endif; ?>
-          <option value="no" <?=(($form_notifs == 'no') ? 'selected="selected"' : '');?>><?=i18n('Disable');?></option>
-        </select></div>
+
+          <fieldset class="fm-field fm-wide">
+            <legend class="fm-label"><?=i18n('Notifications');?></legend>
+            <div class="fm-choices">
+              <label class="fm-choice"><input type="radio" name="notifs" value="mail"<?=(($form_notifs == 'mail') ? ' checked="checked"' : '');?> /><span><i class="far fa-envelope"></i><strong><?=i18n('By e-mail');?></strong><em><?=i18n('To your e-mail address');?></em></span></label>
+              <?php if ($allow_xmpp_notifs): ?>
+                <label class="fm-choice"><input type="radio" name="notifs" value="xmpp"<?=(($form_notifs == 'xmpp') ? ' checked="checked"' : '');?> /><span><i class="fas fa-comment-dots"></i><strong><?=i18n('By Jabber');?></strong><em><?=i18n('To your Jabber ID');?></em></span></label>
+              <?php endif; ?>
+              <label class="fm-choice"><input type="radio" name="notifs" value="no"<?=(($form_notifs == 'no') ? ' checked="checked"' : '');?> /><span><i class="far fa-bell-slash"></i><strong><?=i18n('None');?></strong><em><?=i18n('Look at the dashboard instead');?></em></span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <div class="fm-actions">
+        <p><?=i18n('Fields marked with * are required.');?></p>
+        <?php if (!$fm_add): ?><a href="users/show/<?=$form_nickname;?>" class="tk-btn"><?=i18n('Cancel');?></a><?php endif; ?>
+        <button type="submit" class="tk-btn tk-btn-primary"><i class="fas <?=(($fm_add) ? 'fa-user-plus' : 'fa-check');?>"></i><?=(($fm_add) ? i18n('Create my account') : i18n('Save the changes'));?></button>
       </div>
+    </form>
 
-    </div>
+    <aside class="fm-side">
+      <section class="tk-card">
+        <h2><i class="far fa-eye"></i><?=i18n('Preview');?></h2>
+        <div class="fm-card-preview">
+          <span class="fm-image-preview fm-image-round"><img src="<?=((!$fm_add) ? $form_preview_avatar : $avatar_none);?>" alt="" data-fm-image-preview="1" /></span>
+          <strong data-fm-bind="name surname" data-fm-empty="<?=i18n('Your name');?>"></strong>
+          <?php if ($fm_add): ?>
+            <p data-fm-bind="nickname" data-fm-prefix="@" data-fm-empty="@…"></p>
+          <?php else: ?>
+            <p>@<?=$form_nickname;?></p>
+          <?php endif; ?>
+        </div>
+      </section>
+
+      <section class="tk-card fm-tips-card">
+        <h2><i class="far fa-lightbulb"></i><?=i18n('Good to know');?></h2>
+        <ul class="fm-tips">
+          <?php if ($fm_add): ?>
+            <li><?=i18n('Your nickname appears in the addresses of your profile and of your files.');?></li>
+            <li><?=i18n('Choose a password that you do not use anywhere else.');?></li>
+          <?php else: ?>
+            <li><?=i18n('Your nickname and your password can not be changed here.');?></li>
+          <?php endif; ?>
+          <li><?=i18n('Notifications tell you about the activity of your projects and your messages.');?></li>
+        </ul>
+      </section>
+    </aside>
   </div>
-
-  <p class="spacer" style="clear: both;height: 20px;">&nbsp;</p>
 <?php endif; ?>
-
-  <p class="buttons">
-    <input class="submit" type="submit" value="<?=(($method == 'add') ? i18n('Register a new account') : i18n('Edit your account'));?>" />
-  </p>
-</form>
+</div>

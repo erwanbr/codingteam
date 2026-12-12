@@ -96,7 +96,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $this->title,
-                                'javascript' => 'public/textview-func.js');
+                                'javascript' => array('public/textview-func.js', 'public/forms.js'));
     }
 
     function showFeed()
@@ -355,40 +355,34 @@ class View {
         // List projets
         $classadm = getClass('project.admins', $this->ct_db);
         $classprj = getClass('projects.projects', $this->ct_db);
- 
         $_projects = array();
         foreach (array('projects', 'projects_admins') as $type)
-        {
-            $projects = $classadm->getAdmins($_SESSION['id'], 'user', $type);
- 
-            if (count($projects) > 0)
-                foreach ($projects as $project)
-                {
-                    if (isset($project['projectid']))
-                        $id = $project['projectid'];
-                    else
-                        $id = $project['id'];
- 
-                    $classprj->load($id);
-                    $prj = array();
- 
-                    $prj['name'] = htmlspecialchars($classprj->getName());
-                    $prj['id'] = $classprj->getId();
- 
-                    array_push($_projects, $prj);
-                    $classprj->unload();
-                }
-        }
- 
-        function users_projects_cmp($a, $b)
-        {
-            if (strtoupper($a['name']) == strtoupper($b['name'])) {
-                return 0;
-            }
-            return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
-        }
-        usort($_projects, 'users_projects_cmp');
+            foreach ($classadm->getAdmins($_SESSION['id'], 'user', $type) as $project)
+            {
+                $id = (int)($project['projectid'] ?? $project['id']);
+                if (isset($_projects[$id]) || !$classprj->load($id))
+                    continue;
 
+                $dbname = htmlspecialchars($classprj->getDbname());
+                $logo = htmlspecialchars((string)$classprj->getLogo());
+                if ($logo == '!none!' || $logo === '')
+                    $logourl = 'public/images/icons/project-logo_128.png';
+                elseif (file_exists(CT_BASEDIR.'/public/upload/projects/'.$dbname.'/'.$logo))
+                    $logourl = 'project/'.$dbname.'/upload/'.$logo;
+                else
+                    $logourl = $logo;
+
+                $_projects[$id] = array('name'    => htmlspecialchars($classprj->getName()),
+                                        'id'      => $id,
+                                        'logourl' => $logourl,
+                                        'oneline' => htmlspecialchars((string)$classprj->getOneline()));
+                $classprj->unload();
+            }
+        usort($_projects, function ($a, $b) { return strcasecmp($a['name'], $b['name']); });
+
+        $construct['logo_none'] = 'public/images/icons/teams_128.png';
+        $construct['form_logo_url'] = ($construct['form_select'] == 'url') ? htmlspecialchars((string)$this->form_logo_) : '';
+        $construct['base'] = CT_BASEURL;
         $construct['projects_list'] = $_projects;
 
         return $construct;

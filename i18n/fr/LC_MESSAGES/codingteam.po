@@ -8303,3 +8303,372 @@ msgstr "Vous ne faites encore partie d'aucune équipe."
 
 msgid "You are not working on any project yet."
 msgstr "Vous ne participez encore à aucun projet."
+
+msgid "%(category)s (in general)"
+msgstr "%(category)s (en général)"
+
+msgid "%d chosen"
+msgstr "%d choisis"
+
+msgid "A quick check"
+msgstr "Une petite vérification"
+
+msgid "A short and clear sentence makes people want to know more."
+msgstr "Une phrase courte et claire donne envie d'en savoir plus."
+
+msgid "A square image of PNG, JPEG, GIF or BMP is best."
+msgstr "Une image carrée en PNG, JPEG, GIF ou BMP, c'est l'idéal."
+
+msgid "A square picture of you, in PNG, JPEG, GIF or BMP."
+msgstr "Une photo carrée de vous, en PNG, JPEG, GIF ou BMP."
+
+msgid "A team can be related to several projects."
+msgstr "Une équipe peut être liée à plusieurs projets."
+
+msgid "A team works on projects: start with adding yours."
+msgstr "Une équipe travaille sur des projets : commencez par ajouter le vôtre."
+
+msgid "About you"
+msgstr "À propos de vous"
+
+msgid "Accept and continue"
+msgstr "Accepter et continuer"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Answer"
+msgstr "Réponse"
+
+msgid "Both passwords are the same."
+msgstr "Les deux mots de passe sont identiques."
+
+msgid "Bring people together around one or several projects."
+msgstr "Rassemblez des personnes autour d'un ou de plusieurs projets."
+
+msgid "By Jabber"
+msgstr "Par Jabber"
+
+msgid "By continuing, you accept the terms of use."
+msgstr "En continuant, vous acceptez les conditions d'utilisation."
+
+msgid "By e-mail"
+msgstr "Par e-mail"
+
+msgid "Centralised"
+msgstr "Centralisé"
+
+msgid "Change how your project is presented on the forge."
+msgstr "Modifiez la présentation de votre projet sur la forge."
+
+msgid "Change how your team is presented on the forge."
+msgstr "Modifiez la présentation de votre équipe sur la forge."
+
+msgid "Check"
+msgstr "Vérification"
+
+msgid "Choose a password that you do not use anywhere else."
+msgstr "Choisissez un mot de passe que vous n'utilisez nulle part ailleurs."
+
+msgid "Choose a picture"
+msgstr "Choisir une photo"
+
+msgid "Choose an image"
+msgstr "Choisir une image"
+
+msgid "Contact and notifications"
+msgstr "Contact et notifications"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Create my account"
+msgstr "Créer mon compte"
+
+msgid "Create the project"
+msgstr "Créer le projet"
+
+msgid "Create the team"
+msgstr "Créer l'équipe"
+
+msgid "Create your account"
+msgstr "Créez votre compte"
+
+msgid "Currency"
+msgstr "Devise"
+
+msgid "Donations"
+msgstr "Dons"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Edit your profile"
+msgstr "Modifier votre profil"
+
+msgid "Everybody sees the team and can join it"
+msgstr "Tout le monde voit l'équipe et peut la rejoindre"
+
+msgid "Everybody sees the team, you add its members"
+msgstr "Tout le monde voit l'équipe, vous en ajoutez les membres"
+
+msgid "Fields marked with * are required."
+msgstr "Les champs marqués d'une * sont obligatoires."
+
+msgid "First name"
+msgstr "Prénom"
+
+msgid "From Jabber"
+msgstr "Depuis Jabber"
+
+msgid "From an address"
+msgstr "Depuis une adresse"
+
+msgid "Give your project a home: a page, a code repository, tickets, a forum and more."
+msgstr "Offrez un foyer à votre projet : une page, un dépôt de code, des tickets, un forum et plus encore."
+
+msgid "Good to know"
+msgstr "Bon à savoir"
+
+msgid "Hidden from the other members of the forge."
+msgstr "Caché aux autres membres de la forge."
+
+msgid "How the other members see you, and how the forge reaches you."
+msgstr "Ce que les autres membres voient de vous, et comment la forge vous joint."
+
+msgid "In one sentence"
+msgstr "En une phrase"
+
+msgid "Jabber ID"
+msgstr "Identifiant Jabber"
+
+msgid "Join the forge to create projects, report bugs and work with others."
+msgstr "Rejoignez la forge pour créer des projets, signaler des bogues et travailler avec d'autres."
+
+msgid "Keep the current one"
+msgstr "Garder l'actuel"
+
+msgid "Language of the forge"
+msgstr "Langue de la forge"
+
+msgid "Last name"
+msgstr "Nom"
+
+msgid "Let people support your project with Paypal."
+msgstr "Permettez de soutenir votre projet avec Paypal."
+
+msgid "Let us try again"
+msgstr "Essayons encore"
+
+msgid "Letters, numbers, dashes and underscores."
+msgstr "Lettres, chiffres, tirets et tirets bas."
+
+msgid "Look at the dashboard instead"
+msgstr "Consulter le tableau de bord à la place"
+
+msgid "Lowercase letters, numbers and dashes. It can not be changed later."
+msgstr "Minuscules, chiffres et tirets. Elle ne pourra plus être modifiée."
+
+msgid "Lowercase letters, numbers, dashes and underscores. It can not be changed later."
+msgstr "Minuscules, chiffres, tirets et tirets bas. Elle ne pourra plus être modifiée."
+
+msgid "Mailing list"
+msgstr "Liste de diffusion"
+
+msgid "My great project"
+msgstr "Mon super projet"
+
+msgid "None"
+msgstr "Aucune"
+
+msgid "Nothing matches your search."
+msgstr "Rien ne correspond à votre recherche."
+
+msgid "Notifications tell you about the activity of your projects and your messages."
+msgstr "Les notifications vous informent de l'activité de vos projets et de vos messages."
+
+msgid "Only its members see the team"
+msgstr "Seuls ses membres voient l'équipe"
+
+msgid "PNG, JPEG, GIF or BMP"
+msgstr "PNG, JPEG, GIF ou BMP"
+
+msgid "Password again"
+msgstr "Confirmation du mot de passe"
+
+msgid "Paypal ID"
+msgstr "Identifiant Paypal"
+
+msgid "Platforms"
+msgstr "Plateformes"
+
+msgid "Save the changes"
+msgstr "Enregistrer les modifications"
+
+msgid "Search a language…"
+msgstr "Chercher un langage…"
+
+msgid "Search a translation…"
+msgstr "Chercher une traduction…"
+
+msgid "See the project"
+msgstr "Voir le projet"
+
+msgid "Send a picture"
+msgstr "Envoyer une photo"
+
+msgid "Send an image"
+msgstr "Envoyer une image"
+
+msgid "Separate them with spaces."
+msgstr "Séparez-les par des espaces."
+
+msgid "Show the password"
+msgstr "Afficher le mot de passe"
+
+msgid "Shown on the home page of the project. Markdown is supported."
+msgstr "Affichée sur la page d'accueil du projet. Markdown est pris en charge."
+
+msgid "Shown on your profile."
+msgstr "Affiché sur votre profil."
+
+msgid "Sign in details"
+msgstr "Identifiants"
+
+msgid "Simple and distributed"
+msgstr "Simple et décentralisé"
+
+msgid "Some platforms only"
+msgstr "Certaines plateformes seulement"
+
+msgid "Team name"
+msgstr "Nom de l'équipe"
+
+msgid "Technical details"
+msgstr "Détails techniques"
+
+msgid "The account could not be saved"
+msgstr "Le compte n'a pas pu être enregistré"
+
+msgid "The address can not be changed."
+msgstr "L'adresse ne peut pas être modifiée."
+
+msgid "The avatar of your Jabber account is used: add %(jid)s to your contacts so that the forge can see it."
+msgstr "L'avatar de votre compte Jabber est utilisé : ajoutez %(jid)s à vos contacts pour que la forge puisse le voir."
+
+msgid "The essentials"
+msgstr "L'essentiel"
+
+msgid "The kind of repository created for your code. It can not be changed later."
+msgstr "Le type de dépôt créé pour votre code. Il ne pourra plus être modifié."
+
+msgid "The most used today"
+msgstr "Le plus utilisé aujourd'hui"
+
+msgid "The passwords are not the same."
+msgstr "Les mots de passe ne sont pas identiques."
+
+msgid "The project could not be saved"
+msgstr "Le projet n'a pas pu être enregistré"
+
+msgid "The projects the team works on, among yours."
+msgstr "Les projets sur lesquels l'équipe travaille, parmi les vôtres."
+
+msgid "The team could not be saved"
+msgstr "L'équipe n'a pas pu être enregistrée"
+
+msgid "The translators"
+msgstr "Les traducteurs"
+
+msgid "Then invite other members to work with you in the access rights of the project."
+msgstr "Invitez ensuite d'autres membres à travailler avec vous depuis les droits d'accès du projet."
+
+msgid "They help people find your project."
+msgstr "Ils aident à trouver votre projet."
+
+msgid "To your Jabber ID"
+msgstr "À votre identifiant Jabber"
+
+msgid "To your e-mail address"
+msgstr "À votre adresse e-mail"
+
+msgid "What does your project do?"
+msgstr "Que fait votre projet ?"
+
+msgid "What everybody sees first."
+msgstr "Ce que tout le monde voit en premier."
+
+msgid "Where the members talk to each other."
+msgstr "Là où les membres échangent."
+
+msgid "Who can join?"
+msgstr "Qui peut la rejoindre ?"
+
+msgid "Who you are, what you do and how to join you. Markdown is supported."
+msgstr "Qui vous êtes, ce que vous faites et comment vous rejoindre. Markdown est pris en charge."
+
+msgid "XMPP chatroom"
+msgstr "Salon XMPP"
+
+msgid "You can change everything but the address and the kind of repository later, from your dashboard."
+msgstr "Tout reste modifiable plus tard depuis votre tableau de bord, sauf l'adresse et le type de dépôt."
+
+msgid "You can change everything but the address later, from your dashboard."
+msgstr "Tout reste modifiable plus tard depuis votre tableau de bord, sauf l'adresse."
+
+msgid "You lead the team you create, and you are its first member."
+msgstr "Vous dirigez l'équipe que vous créez, et vous en êtes le premier membre."
+
+msgid "Your account"
+msgstr "Votre compte"
+
+msgid "Your e-mail address is never shown to people who are not signed in."
+msgstr "Votre adresse e-mail n'est jamais montrée aux personnes non connectées."
+
+msgid "Your name"
+msgstr "Votre nom"
+
+msgid "Your nickname and your password can not be changed here."
+msgstr "Votre pseudonyme et votre mot de passe ne peuvent pas être modifiés ici."
+
+msgid "Your nickname appears in the addresses of your profile and of your files."
+msgstr "Votre pseudonyme apparaît dans l'adresse de votre profil et de vos fichiers."
+
+msgid "Your nickname is your address on the forge. It can not be changed later."
+msgstr "Votre pseudonyme est votre adresse sur la forge. Il ne pourra plus être modifié."
+
+msgid "game 3d opengl"
+msgstr "jeu 3d opengl"
+
+msgid "optional"
+msgstr "facultatif"
+
+msgid "Create an account"
+msgstr "Créer un compte"
+
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "New here?"
+msgstr "Pas encore de compte ?"
+
+msgid "See my profile"
+msgstr "Voir mon profil"
+
+msgid "Stay signed in"
+msgstr "Rester connecté"
+
+msgid "Welcome back"
+msgstr "Bon retour parmi nous"
+
+msgid "Dashboard: 1 new event"
+msgstr "Tableau de bord : 1 nouvel événement"
+
+msgid "Dashboard: %(nb)s new events"
+msgstr "Tableau de bord : %(nb)s nouveaux événements"
+
+msgid "Messages: 1 unread"
+msgstr "Messages : 1 non lu"
+
+msgid "Messages: %(nb)s unread"
+msgstr "Messages : %(nb)s non lus"

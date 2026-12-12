@@ -140,7 +140,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => $this->title,
-                                'javascript' => 'public/textview-func.js');
+                                'javascript' => array('public/textview-func.js', 'public/forms.js'));
 
         // Load global datas
         require(CT_BASEDIR.'/inc/data/language.php');
@@ -362,6 +362,7 @@ class View {
             
             case '_':
                 $platforms = array('posix', 'bsd', 'msdos', 'others');
+                $plat = '';
                 $p = $this->ct_db->cleanentry($_POST['platform-desc'], TRUE);
                 if (!empty($p))
                 {
@@ -604,6 +605,20 @@ class View {
             $construct['form_preview_logo'] = $logourl;
         }
 
+        $construct['logo_none'] = 'public/images/icons/project-logo_128.png';
+        $construct['form_logo_url'] = ($construct['form_select'] == 'url') ? htmlspecialchars((string)$this->form_logo_) : '';
+        $construct['base'] = CT_BASEURL;
+
+        // Categories, by group
+        $construct['category_groups'] = array();
+        foreach ($this->datas_category as $key => $value)
+        {
+            $group = explode('-', $key)[0];
+            if (!isset($construct['category_groups'][$group]))
+                $construct['category_groups'][$group] = array('name' => $this->datas_category[$group] ?? $value, 'items' => array());
+            $construct['category_groups'][$group]['items'][$key] = ($key == $group) ? i18n('%(category)s (in general)', array('category' => $value)) : $value;
+        }
+
         // Donation
         if (!empty($this->form_paypal))
             $construct['form_paypal'] = htmlspecialchars($this->form_paypal);
@@ -656,11 +671,12 @@ class View {
             $construct['form_p'] = array();
         }
 
+        uasort($this->datas_language, 'strnatcasecmp');
         $construct['languages'] = $this->datas_language;
         $construct['form_l'] = array();
         if (isset($this->form_code) && is_array($this->form_code))
             $construct['form_l'] = $this->form_code;
-        if (isset($this->project_language) && is_array($this->project_language))
+        elseif (isset($this->project_language) && is_array($this->project_language))
             $construct['form_l'] = $this->project_language;
 
         asort($this->datas_i18n);
@@ -668,7 +684,7 @@ class View {
         $construct['form_i'] = array();
         if (isset($this->form_i18n) && is_array($this->form_i18n))
             $construct['form_i'] = $this->form_i18n;
-        if (isset($this->project_i18n) && is_array($this->project_i18n))
+        elseif (isset($this->project_i18n) && is_array($this->project_i18n))
             $construct['form_i'] = $this->project_i18n;
 
         $textview = getClass('textview', $this->ct_db);

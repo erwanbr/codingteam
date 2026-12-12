@@ -50,7 +50,8 @@ class View {
         // Meta tags
         if ($this->ct_session->isLogged() && isset($this->page[3]))
         {
-            $this->metatags = array('title' => i18n('Edit an account'));
+            $this->metatags = array('title' => i18n('Edit an account'),
+                                    'javascript' => 'public/forms.js');
             $this->form_step = 1;
 
             // Test if the user exists
@@ -77,7 +78,8 @@ class View {
         }
         elseif (!$this->ct_session->isLogged())
         {
-            $this->metatags = array('title' => i18n('Register an account'));
+            $this->metatags = array('title' => i18n('Register an account'),
+                                    'javascript' => 'public/forms.js');
             $this->method = 'add';
         }
         else
@@ -402,6 +404,10 @@ class View {
             $construct['form_notifs'] = $this->user->getNotifs();
         else
             $construct['form_notifs'] = 'mail';
+
+        $construct['avatar_none'] = 'public/images/icons/user-avatar_128.png';
+        $construct['form_avatar'] = in_array($_POST['avatar'] ?? '', array('jabber', 'upload', 'no', 'nochange')) ? $_POST['avatar'] : '';
+        $construct['xmpp_auth'] = (CT_AUTHENTIFICATION_METHOD == 'xmpp');
 
         // Avatar
         if ($this->method == 'edit')

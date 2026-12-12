@@ -100,32 +100,40 @@ class head_member {
     {
         if (!$this->ct_session->isLogged($this->ct_db))
         {
+            $register = $this->config->get('users', 'allow-registration');
+
             echo '
-            <div id="loginform">
-              <form action="'.getURLbyTags($this->page).'" method="post">';
+            <div class="hm-guest">
+              <details class="hm-menu hm-login">
+                <summary class="hm-btn" title="'.i18n('Log in').'"><i class="fas fa-sign-in-alt"></i><span>'.i18n('Log in').'</span></summary>
+                <div class="hm-panel">
+                  <form action="'.getURLbyTags($this->page).'" method="post" class="hm-form">
+                    <strong class="hm-panel-title">'.i18n('Welcome back').'</strong>';
 
             if (CT_AUTHENTIFICATION_METHOD == 'sql')
                 echo '
-                  <input type="text" size="15" maxlength="255" name="login_nickname" tabindex="1" placeholder="'.i18n('Nickname').'" aria-label="'.i18n('Nickname').'" style="background-image: url(\'public/images/icons/user-profile.png\');" />
-                  <input type="password" size="15" maxlength="255" name="login_password" tabindex="2" placeholder="'.i18n('Password').'" aria-label="'.i18n('Password').'" style="background-image: url(\'public/images/icons/license.png\');" />
-                  <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
+                    <label class="hm-field"><span>'.i18n('Nickname').'</span>
+                      <input type="text" maxlength="255" name="login_nickname" autocomplete="username" required="required" data-hm-focus="1" /></label>
+                    <label class="hm-field"><span>'.i18n('Password').'</span>
+                      <input type="password" maxlength="255" name="login_password" autocomplete="current-password" required="required" /></label>';
             elseif (CT_AUTHENTIFICATION_METHOD == 'xmpp')
                 echo '
-                  <input type="text" size="15" maxlength="255" name="login_jabberid" tabindex="1" placeholder="'.rtrim(i18n('Jabber ID:'), ' :').'" aria-label="'.rtrim(i18n('Jabber ID:'), ' :').'" style="background-image: url(\'public/images/icons/xmpp.png\');" />
-                  <div class="checkbox"><input type="checkbox" name="auto" checked="checked" tabindex="3" /><label>'.i18n('Automatic').'</label></div>';
+                    <label class="hm-field"><span>'.rtrim(i18n('Jabber ID:'), ' :').'</span>
+                      <input type="text" maxlength="255" name="login_jabberid" autocomplete="username" required="required" data-hm-focus="1" placeholder="you@example.org" /></label>';
 
             echo '
-                <input class="submit" type="submit" value="'.i18n('Log in').'" />
-              </form>
-            </div>
-
-            <div id="userlinks">
-              <ul class="login">
-                  <a href="users/register" title="'.i18n('Register a new account').'">
-                    <img src="public/images/icons/user-register_24.png" alt="register" /><span class="title">'.i18n('Register a new account').'</span></a>
-                  <a href="users/password" title="'.i18n('Retrieve your password').'">
-                    <img src="public/images/icons/user-passwordretrieve_24.png" alt="password retrieve" /><span class="title">'.i18n('Retrieve your password').'</span></a>
-              </ul>
+                    <div class="hm-form-row">
+                      <label class="hm-check"><input type="checkbox" name="auto" checked="checked" /><span>'.i18n('Stay signed in').'</span></label>'.
+                      ((CT_AUTHENTIFICATION_METHOD == 'sql') ? '<a href="users/password">'.i18n('Forgot your password?').'</a>' : '').'
+                    </div>
+                    <button type="submit" class="hm-submit"><i class="fas fa-sign-in-alt"></i>'.i18n('Log in').'</button>
+                  </form>'.
+                  (($register) ? '
+                  <p class="hm-panel-foot">'.i18n('New here?').' <a href="users/register">'.i18n('Create an account').'</a></p>' : '').'
+                </div>
+              </details>'.
+              (($register) ? '
+              <a href="users/register" class="hm-btn hm-btn-primary" title="'.i18n('Create an account').'"><i class="fas fa-user-plus"></i><span>'.i18n('Create an account').'</span></a>' : '').'
             </div>
             ';
         }
@@ -167,30 +175,50 @@ class head_member {
                                                        $nickname,
                                                        $user->getDashboard_lastelement());
 
+            $fullname = trim($firstname.' '.$lastname);
+            if ($fullname === '')
+                $fullname = $nickname;
+            $dash_title = ($activities > 1) ? i18n('Dashboard: %(nb)s new events', array('nb' => $activities))
+                        : (($activities == 1) ? i18n('Dashboard: 1 new event') : i18n('Dashboard'));
+            $mess_title = ($unread > 1) ? i18n('Messages: %(nb)s unread', array('nb' => $unread))
+                        : (($unread == 1) ? i18n('Messages: 1 unread') : i18n('Messages'));
+            $badge = function ($nb) { return ($nb > 0) ? '<span>'.(($nb > 99) ? '99+' : $nb).'</span>' : ''; };
+            $item = function ($href, $icon, $label, $extra='') {
+                return '<a href="'.$href.'" role="menuitem"><i class="'.$icon.' fa-fw"></i><span>'.$label.'</span>'.$extra.'</a>';
+            };
+
             echo '
-            <ul class="userbox">
-
-              <li class="useractions last"><a href="users/logout"><i class="fas fa-sign-out-alt"></i></a></li>
-
-              <li class="useractions"><a href="users/briefcase"><i class="fas fa-briefcase"></i></a></li>
-
-              <li class="useractions">
-                <a href="users/messages">
-                  <div id="up_mess_elem">'.(($unread > 0) ? '<span>'.$unread.'</span>' : '').'
-                  </div><i class="fas fa-envelope"></i></a></li>
-
-              <li class="useractions">
-                <a href="dashboard">
-                  <div id="up_dash_elem">'.(($activities > 0) ? '<span>'.$activities.'</span>' : '').'
-                  </div><i class="fas fa-newspaper"></i></a></li>
-
-              <li class="user">
-                <img src="'.$logourl.'" alt="avatar" />
-                <strong>'.$firstname.' '.$lastname.'</strong><br />
-                <a href="users/show/'.$nickname.'">@'.$nickname.'</a><br />
-              </li>
-
-            </ul>
+            <div class="hm-user">
+              <a href="dashboard" class="hm-icon" id="hm_dash" title="'.$dash_title.'" aria-label="'.$dash_title.'" data-hm-title="'.i18n('Dashboard').'" data-hm-one="'.i18n('Dashboard: 1 new event').'" data-hm-many="'.i18n('Dashboard: %(nb)s new events', array('nb' => '%d')).'"><i class="fas fa-stream"></i><span id="up_dash_elem" class="hm-badge">'.$badge($activities).'</span></a>
+              <a href="users/messages" class="hm-icon" id="hm_mess" title="'.$mess_title.'" aria-label="'.$mess_title.'" data-hm-title="'.i18n('Messages').'" data-hm-one="'.i18n('Messages: 1 unread').'" data-hm-many="'.i18n('Messages: %(nb)s unread', array('nb' => '%d')).'"><i class="far fa-envelope"></i><span id="up_mess_elem" class="hm-badge">'.$badge($unread).'</span></a>
+              <details class="hm-menu hm-account">
+                <summary class="hm-me" aria-label="'.i18n('My account').'">
+                  <img src="'.$logourl.'" alt="" />
+                  <span class="hm-me-name"><strong>'.$fullname.'</strong><small>@'.$nickname.'</small></span>
+                  <i class="fas fa-chevron-down hm-caret"></i>
+                </summary>
+                <div class="hm-panel" role="menu">
+                  <a href="users/show/'.$nickname.'" class="hm-panel-head" role="menuitem">
+                    <img src="'.$logourl.'" alt="" />
+                    <span><strong>'.$fullname.'</strong><small>'.i18n('See my profile').'</small></span>
+                  </a>
+                  <nav class="hm-links">'.
+                    $item('dashboard', 'fas fa-stream', i18n('Dashboard'), ($activities > 0) ? '<em>'.$activities.'</em>' : '').
+                    $item('users/messages', 'far fa-envelope', i18n('Messages'), ($unread > 0) ? '<em>'.$unread.'</em>' : '').
+                    $item('users/briefcase', 'fas fa-briefcase', i18n('Briefcase')).
+                    $item('users/register/'.$nickname, 'fas fa-user-cog', i18n('Edit profile')).'
+                  </nav>
+                  <nav class="hm-links">'.
+                    $item('projects/add', 'fas fa-folder-plus', i18n('Add a project')).
+                    $item('teams/create', 'fas fa-users', i18n('Create a team')).
+                    ((is_level($_SESSION['id'], 'administrator', $this->ct_db)) ? $item('admin', 'fas fa-shield-alt', i18n('Administration')) : '').'
+                  </nav>
+                  <nav class="hm-links">'.
+                    $item('users/logout', 'fas fa-sign-out-alt', i18n('Log out')).'
+                  </nav>
+                </div>
+              </details>
+            </div>
 
             <script type="text/javascript">
 
@@ -245,6 +273,16 @@ window.setInterval(function interval_user()
     sp1.innerHTML = \'<span>\' + messages + \'</span>\';
   else
     sp1.innerHTML = \'\';
+
+  [[\'hm_mess\', messages], [\'hm_dash\', dashboard]].forEach(function (item) {
+    var link = document.getElementById(item[0]);
+    if (!link)
+      return;
+    var label = (item[1] > 1) ? link.getAttribute(\'data-hm-many\').replace(\'%d\', item[1])
+              : link.getAttribute((item[1] == 1) ? \'data-hm-one\' : \'data-hm-title\');
+    link.setAttribute(\'title\', label);
+    link.setAttribute(\'aria-label\', label);
+  });
 
   if (dashboard > 0)
     sp2.innerHTML = \'<span>\' + dashboard + \'</span>\';
