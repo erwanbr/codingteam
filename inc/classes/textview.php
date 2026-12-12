@@ -821,13 +821,20 @@ class Textview {
         $menu = array();
         $i = 0;
 
-        $html = preg_replace_callback('#<h([34])>(.+?)</h\1>#s',
-            function ($arg) use (&$menu, &$i)
+        // The highest level of title in the page gives the entries of the
+        // menu, the next one their sub-entries: "#" or "##" in Markdown
+        if (!preg_match_all('#<h([345])>#', $html, $levels))
+            return array($html, $menu);
+        $top = min($levels[1]);
+        $sub = $top + 1;
+
+        $html = preg_replace_callback('#<h(['.$top.$sub.'])>(.+?)</h\1>#s',
+            function ($arg) use (&$menu, &$i, $sub)
             {
-                if ($arg[1] == '4' && count($menu) > 0)
+                if ($arg[1] == $sub && count($menu) > 0)
                 {
                     $menu[count($menu) - 1][1][] = $arg[2];
-                    $return = '<h4 id="subtitle-'.$i.'">'.$arg[2].'</h4>';
+                    $return = '<h'.$sub.' id="subtitle-'.$i.'">'.$arg[2].'</h'.$sub.'>';
                     $i ++;
                 }
                 else

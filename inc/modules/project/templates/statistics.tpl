@@ -1,276 +1,179 @@
-<h1><?=i18n('Statistics');?></h1>
+<?php
+$st_kinds = array('commits' => array(i18n('Commits'), 1),
+                  'bugs'    => array(i18n('Tickets'), 2),
+                  'forum'   => array(i18n('Topics'), 3),
+                  'doc'     => array(i18n('Documentation edits'), 4));
+$st_n = function ($nb) use ($_lang) { return i18nNumber($nb, $_lang); };
+?>
+<div class="tk st">
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('Statistics');?></h1>
+      <p><?=i18n('Activity since %(month)s', array('month' => $first_month));?></p>
+    </div>
+    <div class="tk-head-actions">
+      <a class="tk-btn" href="project/<?=$_dbname;?>/statistics#st-activity"><i class="fas fa-chart-bar"></i><span class="tk-hide-sm"><?=i18n('Activity');?></span></a>
+      <a class="tk-btn" href="project/<?=$_dbname;?>/statistics#st-code"><i class="fas fa-code"></i><span class="tk-hide-sm"><?=i18n('Source code');?></span></a>
+    </div>
+  </header>
 
-<p class="spacer">&nbsp;</p>
+  <section class="st-cards">
+    <a class="tk-stat" href="project/<?=$_dbname;?>/browse"><i class="fas fa-code-branch st-c1"></i><strong><?=$o_commits;?></strong><span><?=i18n('commits');?></span></a>
+    <a class="tk-stat" href="project/<?=$_dbname;?>/bugs"><i class="fas fa-bug st-c2"></i><strong><?=$o_bugs;?></strong><span><?=i18n('tickets');?></span></a>
+    <a class="tk-stat" href="project/<?=$_dbname;?>/forum"><i class="fas fa-comments st-c3"></i><strong><?=$o_forum;?></strong><span><?=i18n('topics');?></span></a>
+    <a class="tk-stat" href="project/<?=$_dbname;?>/doc"><i class="fas fa-book st-c4"></i><strong><?=$o_doc;?></strong><span><?=i18n('documentation pages');?></span></a>
+    <a class="tk-stat" href="project/<?=$_dbname;?>/news"><i class="far fa-newspaper st-c0"></i><strong><?=$o_news;?></strong><span><?=i18n('news');?></span></a>
+    <a class="tk-stat" href="project/<?=$_dbname;?>/download"><i class="fas fa-download st-c0"></i><strong><?=$overalldownload;?></strong><span><?=i18n('downloads');?></span></a>
+  </section>
 
-<script type="text/javascript">
-  document.write("<h2 class=\"tablinks\">");
-  document.write("<a href=\"project/<?=$_dbname;?>/statistics#overview\" onclick=\"javascript:toggle_show('htab', 'overview');\" id=\"htablink0\" class=\"current\"><?=i18n('Overview');?></a>");
-  document.write("<a href=\"project/<?=$_dbname;?>/statistics#sourcecode\" onclick=\"javascript:toggle_show('htab', 'sourcecode');\" id=\"htablink1\"><?=i18n('Source code');?></a>");
-  document.write("</h2>");
-</script>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <section class="tk-card st-chart-card" id="st-activity">
+        <div class="st-card-head">
+          <h2><i class="fas fa-chart-bar"></i><?=i18n('Activity by month');?></h2>
+          <?php if ($nb_months > 12): ?>
+            <div class="st-range" role="group" aria-label="<?=i18n('Period');?>">
+              <button type="button" data-st-range="12" class="st-range-on"><?=i18n('12 months');?></button>
+              <?php if ($nb_months > 24): ?><button type="button" data-st-range="24"><?=i18n('2 years');?></button><?php endif; ?>
+              <button type="button" data-st-range="0"><?=i18n('All');?></button>
+            </div>
+          <?php endif; ?>
+        </div>
+        <ul class="st-legend">
+          <?php foreach ($st_kinds as $kind => $k): ?>
+            <li><span class="st-swatch st-bg<?=$k[1];?>"></span><?=$k[0];?> <strong><?=$st_n($totals[$kind]);?></strong></li>
+          <?php endforeach; ?>
+        </ul>
+        <div class="st-chart">
+          <canvas id="st-activity-chart" role="img" aria-label="<?=i18n('Commits, tickets, topics and documentation edits by month');?>"></canvas>
+        </div>
+        <script type="application/json" id="st-activity-data"><?=json_encode(array('labels' => $chart['labels'], 'titles' => $chart['titles'],
+            'series' => array(array('label' => $st_kinds['commits'][0], 'data' => $chart['commits']),
+                              array('label' => $st_kinds['bugs'][0], 'data' => $chart['bugs']),
+                              array('label' => $st_kinds['forum'][0], 'data' => $chart['forum']),
+                              array('label' => $st_kinds['doc'][0], 'data' => $chart['doc']))), JSON_HEX_TAG | JSON_HEX_AMP);?></script>
+        <details class="st-table">
+          <summary><i class="fas fa-table"></i><?=i18n('See the numbers');?></summary>
+          <div class="st-table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><?=i18n('Month');?></th>
+                  <?php foreach ($st_kinds as $k): ?><th scope="col"><span class="st-swatch st-bg<?=$k[1];?>"></span><?=$k[0];?></th><?php endforeach; ?>
+                </tr>
+              </thead>
+              <?php foreach ($years as $year => $y): ?>
+                <tbody>
+                  <tr class="st-year">
+                    <th scope="row"><?=$year;?></th>
+                    <?php foreach ($st_kinds as $kind => $k): ?><td><?=$st_n($y['total'][$kind]);?></td><?php endforeach; ?>
+                  </tr>
+                  <?php foreach ($y['months'] as $m): ?>
+                    <tr>
+                      <th scope="row"><?=$months[$m['month']];?></th>
+                      <?php foreach ($st_kinds as $kind => $k): ?><td<?=(($m[$kind] == 0) ? ' class="st-zero"' : '');?>><?=$st_n($m[$kind]);?></td><?php endforeach; ?>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              <?php endforeach; ?>
+            </table>
+          </div>
+        </details>
+      </section>
 
-<noscript>
-  <h2 id="overview"><?=i18n('Overview');?></h2>
-</noscript>
+      <section class="tk-card" id="st-code">
+        <div class="st-card-head">
+          <h2><i class="fas fa-code"></i><?=i18n('Source code');?></h2>
+        </div>
+        <?php if (!$cstats_exists): ?>
+          <div class="st-empty">
+            <i class="fas fa-microscope"></i>
+            <p><?=i18n('The source code of this project has not been analyzed yet.');?></p>
+          </div>
+        <?php else: ?>
+          <div class="st-code-facts">
+            <div><span class="tk-muted"><?=i18n('Mostly written in');?></span><a href="projects/browse/language/<?=$cstats_main['key'];?>"><strong><?=$cstats_main['name'];?></strong></a></div>
+            <div><span class="tk-muted"><?=i18n('Lines of code');?></span><strong><?=$cstats_code;?></strong></div>
+            <div><span class="tk-muted"><?=i18n('Files');?></span><strong><?=$cstats_files;?></strong></div>
+            <div><span class="tk-muted"><?=i18n('Comments');?></span><strong><?=$st_n($cstats_ratio);?>%</strong></div>
+          </div>
 
-<div id="htab0">
+          <div class="st-langbar" role="img" aria-label="<?=i18n('Share of each language in the lines of code');?>">
+            <?php foreach ($cstats_bar as $b): ?>
+              <span class="st-bg<?=$b['slot'];?>" style="width: <?=max(0.5, $b['share']);?>%" title="<?=$b['name'];?> · <?=$b['share'];?>%"></span>
+            <?php endforeach; ?>
+          </div>
+          <ul class="st-legend st-legend-langs">
+            <?php foreach ($cstats_bar as $b): ?>
+              <li><span class="st-swatch st-bg<?=$b['slot'];?>"></span><?=$b['name'];?> <span class="tk-muted"><?=$st_n($b['share']);?>%</span></li>
+            <?php endforeach; ?>
+          </ul>
 
-  <table style="width: 100%;" class="statstable">
-    <caption><?=i18n('Current status');?></caption>
+          <div class="st-table-scroll">
+            <table class="st-code-table">
+              <thead>
+                <tr>
+                  <th scope="col"><?=i18n('Language');?></th>
+                  <th scope="col"><?=i18n('Files');?></th>
+                  <th scope="col"><?=i18n('Code lines');?></th>
+                  <th scope="col"><?=i18n('Comment lines');?></th>
+                  <th scope="col"><?=i18n('Comment ratio');?></th>
+                  <th scope="col"><?=i18n('Total lines');?></th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($cstats_langs as $l): ?>
+                  <tr>
+                    <th scope="row"><span class="st-swatch st-bg<?=$l['slot'];?>"></span><a href="projects/browse/language/<?=$l['key'];?>"><?=$l['name'];?></a></th>
+                    <td><?=$l['files'];?></td>
+                    <td><strong><?=$l['code'];?></strong></td>
+                    <td><?=$l['comments'];?></td>
+                    <td><?=$st_n($l['ratio']);?>%</td>
+                    <td><?=$l['lines'];?></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+      </section>
+    </div>
 
-    <tbody>
-      <tr>
-        <td style="width: 16%;" class="background_table_second">
-          <i class="fas fa-database fa-fw" id="menuicon"></i>
-          <?=i18n('Commits: %(nb)s', array('nb' => '<strong>'.$commits_number.'</strong>'));?>
-        </td>
-        <td style="width: 16%;" class="background_table_second">
-          <i class="fas fa-bug fa-fw" id="menuicon"></i>
-          <?=i18n('Bugs: %(bugs)s', array('bugs' => '<strong>'.$o_bugs.'</strong>'));?>
-        </td>
-        <td style="width: 16%;" class="background_table_second">
-          <i class="fas fa-comment fa-fw" id="menuicon"></i>
-          <?=i18n('Topics: %(forum)s', array('forum' => '<strong>'.$o_forum.'</strong>'));?>
-        </td>
-        <td style="width: 15%;" class="background_table_second">
-          <i class="fas fa-newspaper fa-fw" id="menuicon"></i>
-          <?=i18n('News: %(news)s', array('news' => '<strong>'.$o_news.'</strong>'));?>
-        </td>
-        <td style="width: 13%;" class="background_table_second">
-          <i class="fas fa-book fa-fw" id="menuicon"></i>
-          <?=i18n('Pages: %(doc)s', array('doc' => '<strong>'.$o_doc.'</strong>'));?>
-        </td>
-        <td style="width: 20%;" class="background_table_second">
-          <i class="fas fa-download fa-fw" id="menuicon"></i>
-          <?=i18n('Downloads: %(nb)s', array('nb' => '<strong>'.$overalldownload.'</strong>'));?>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+    <aside class="tk-side">
+      <section class="tk-card">
+        <h2><i class="fas fa-tachometer-alt"></i><?=i18n('Pace');?></h2>
+        <dl class="st-facts">
+          <div><dt><?=i18n('Commits per month');?></dt><dd><?=$st_n($average_commits);?></dd></div>
+          <div><dt><?=i18n('Contributions per month');?></dt><dd><?=$st_n($average_contribs);?></dd></div>
+          <div><dt><?=i18n('Commits in the last 30 days');?></dt><dd><?=$st_n($recent_commits);?>
+            <?php if ($recent_commits != $previous_commits): ?>
+              <span class="st-trend <?=(($recent_commits > $previous_commits) ? 'st-up' : 'st-down');?>" title="<?=i18n('%(nb)d in the 30 days before', array('nb' => $previous_commits));?>"><i class="fas <?=(($recent_commits > $previous_commits) ? 'fa-arrow-up' : 'fa-arrow-down');?>"></i><?=abs($recent_commits - $previous_commits);?></span>
+            <?php endif; ?></dd></div>
+          <?php if ($busiest): ?>
+            <div><dt><?=i18n('Busiest month');?></dt><dd><?=$busiest['title'];?> <span class="tk-muted">(<?=$st_n($busiest['nb']);?>)</span></dd></div>
+          <?php endif; ?>
+          <div><dt><?=i18n('Visits');?></dt><dd><?=$visits;?> <span class="tk-muted" title="<?=i18n('Share of the visits of the forge');?>">(<?=$st_n($popularity);?>%)</span></dd></div>
+        </dl>
+      </section>
 
-  <table style="width: 100%;">
-    <tr>
-      <td style="padding-right: 2.0em;" class="border_right">
-        <div class="chart"><object data="svg/project/<?=$_dbname;?>/history" type="image/svg+xml"></object></div>
-      </td>
-      <td style="vertical-align: top;padding-left: 1.0em;">
-        <h3 style="margin-top: 0;margin-bottom: 1.0em;"><?=i18n('Activity report');?></h3>
-
-        <p><i class="fas fa-database fa-fw" id="menuicon"></i>
-        <?=i18n('Commits per month: %(averagecommits)s', array('averagecommits' => '<strong>'.$average_commits.'</strong>'));?></p>
-
-        <p><i class="fas fa-chart-line fa-fw" id="menuicon"></i>
-        <?=i18n('Contributions per month: %(averagecontribs)s', array('averagecontribs' => '<strong>'.$average_contribs.'</strong>'));?></p>
-
-        <h3 style="margin-top: 1.0em;margin-bottom: 1.0em;"><?=i18n('Contributions');?></h3>
-
-        <canvas id="doughnut-chart" class="statspie" width="100" height="100"></canvas>
-        <script type="text/javascript">
-        function getRandomColor() {
-            var letters = '0123456789ABCDEF'.split('');
-            var color = '#';
-            for (var i = 0; i < 6; i++ ) {
-                color += letters[Math.floor(Math.random() * 16)];
-            }
-            return color;
-        }
-
-        new Chart(document.getElementById("doughnut-chart"), {
-            type: 'doughnut',
-            data: {
-              labels: [<?php foreach ($stats_repart_array as $key => $value): ?>
-                         "<?=$key;?>",
-                       <?php endforeach; ?>
-                      ],
-              datasets: [
-                {
-                  data: [<?php foreach ($stats_repart_array as $key => $value): ?>
-                           "<?=$value;?>",
-                         <?php endforeach; ?>
-                        ],
-                  backgroundColor: [<?php foreach ($stats_repart_array as $key => $value): ?>
-                         getRandomColor(),
-                       <?php endforeach; ?>
-                       ]
-                }
-              ]
-            }
-        });
-        </script>
-
-      </td>
-    </tr>
-  </table>
-
-  <table style="width: 100%;" class="statstable">
-    <caption><?=i18n('Activity timeline');?></caption>
-
-    <thead>
-      <tr>
-        <th colspan="2">&nbsp;</th>
-        <th colspan="3" class="center"><?=i18n('Contributions');?></th>
-      </tr>
-      <tr>
-        <th><?=i18n('Year and month');?></th>
-        <th style="width: 10%;"><?=i18n('Commits');?></th>
-        <th style="width: 10%;"><?=i18n('Bugs');?></th>
-        <th style="width: 10%;"><?=i18n('Forum');?></th>
-        <th style="width: 10%;"><?=i18n('Documentation');?></th>
-      </tr>
-    </thead>
-
-    <?php foreach ($dates as $key => $value): ?>
-      <tbody>
-        <tr class="background_normal statsline">
-          <td class="border_bottom">
-            <ul class="statslink">
+      <section class="tk-card">
+        <h2><i class="fas fa-users"></i><?=i18n('Committers');?> <span class="tk-count"><?=$committers_total;?></span></h2>
+        <?php if (count($committers) == 0): ?>
+          <p class="tk-muted st-side-text"><?=i18n('No commit has been recorded yet.');?></p>
+        <?php else: ?>
+          <ol class="st-people">
+            <?php foreach ($committers as $c): ?>
               <li>
-                <a onclick="javascript:hideorshow('<?=$key;?>');"><strong><?=$key;?></strong></a>
+                <div class="st-people-top"><span class="st-people-name"><?=$c['name'];?></span><span class="tk-muted"><?=$c['nb'];?> · <?=$st_n($c['percent']);?>%</span></div>
+                <div class="st-people-bar"><span style="width: <?=$c['width'];?>%"></span></div>
               </li>
-            </ul>
-          </td>
-          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $commits_year)) ? $commits_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $bugs_year)) ? $bugs_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $forum_year)) ? $forum_year[$key] : 0), $_lang);?></strong></td>
-          <td class="border_bottom center"><strong><?=i18nNumber(((array_key_exists($key, $doc_year)) ? $doc_year[$key] : 0), $_lang);?></strong></td>
-        </tr>
-      </tbody>
-
-      <tbody id="year<?=$key;?>" style="width: 100%;">
-        <?php $i = 0; ?>
-        <?php foreach ($value as $key => $val): ?>
-        <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-          <tr class="<?=$cl;?> statsline">
-            <td style="padding: 5px 5px 5px 10px;"><?=$months[$key];?></td>
-            <td class="center" style="width: 10%;"><?=i18nNumber($val[0], $_lang);?></td>
-            <td class="center" style="width: 10%;"><?=i18nNumber($val[1], $_lang);?></td>
-            <td class="center" style="width: 10%;"><?=i18nNumber($val[2], $_lang);?></td>
-            <td class="center" style="width: 10%;"><?=i18nNumber($val[3], $_lang);?></td>
-          </tr>
-        <?php $i ++; ?>
-        <?php endforeach; ?>
-      </tbody>
-    <?php endforeach; ?>
-
-  </table>
-
+            <?php endforeach; ?>
+          </ol>
+          <?php if ($committers_others['people'] > 0): ?>
+            <p class="tk-muted st-side-text"><?=i18n('And %(people)d others: %(nb)s commits.', array('people' => $committers_others['people'], 'nb' => $committers_others['nb']));?></p>
+          <?php endif; ?>
+        <?php endif; ?>
+      </section>
+    </aside>
+  </div>
 </div>
-
-<noscript>
-  <p>&nbsp;</p>
-  <h2 id="sourcecode"><?=i18n('Source code');?></h2>
-</noscript>
-
-<div id="htab1">
-  <?php if ($cstats_exists): ?>
-    <table style="width: 100%;">
-      <tr>
-        <td style="vertical-align: top;width: 30%;" class="border_right">
-
-          <canvas id="doughnut-chart-code" class="statspie" width="100" height="100"></canvas>
-          <script type="text/javascript">
-          new Chart(document.getElementById("doughnut-chart-code"), {
-              type: 'doughnut',
-              data: {
-                labels: [<?php foreach ($cstatsarray as $key => $value): ?>
-                           "<?=$key;?>",
-                         <?php endforeach; ?>
-                        ],
-                datasets: [
-                  {
-                    data: [<?php foreach ($cstatsarray as $key => $value): ?>
-                             "<?=$value;?>",
-                           <?php endforeach; ?>
-                          ],
-                    backgroundColor: [<?php foreach ($cstatsarray as $key => $value): ?>
-                           getRandomColor(),
-                         <?php endforeach; ?>
-                         ]
-                  }
-                ]
-              }
-          });
-          </script>
-
-        </td>
-        <td style="vertical-align: top;padding-left: 1.0em;">
-          <h3 style="margin-top: 0;margin-bottom: 1.0em;"><?=i18n('Code analysis');?></h3>
-
-          <p><i class="fas fa-code fa-fw" id="menuicon"></i>
-            <?=i18n('Mostly written in %(lang)s', array('lang' => '<a href="projects/browse/language/'.$first_lang_name.'"><strong>'.$langs[$first_lang_name].'</strong></a>'));?></p>
-
-          <p><i class="fas fa-comments fa-fw" id="menuicon"></i>
-          <?=i18n('Overall comment ratio: %(ratio)s%', array('ratio' => '<strong>'.$cstats['total']['comment_ratio'].'</strong>'));?></p>
-
-          <p><i class="fas fa-file fa-fw" id="menuicon"></i>
-          <?=i18n('Total source code files: %(files)s', array('files' => '<strong>'.i18nNumber($cstats['total']['files'], $_lang).'</strong>'));?></p>
-
-          <p><i class="fas fa-grip-lines fa-fw" id="menuicon"></i>
-          <?=i18n('Total lines: %(lines)s', array('lines' => '<strong>'.i18nNumber($cstats['total']['lines'], $_lang).'</strong>'));?></p>
-        </td>
-      </tr>
-    </table>
-
-    <table style="width: 100%;" class="statstable">
-      <caption><?=i18n('Lines of code by languages');?></caption>
-
-      <thead>
-        <tr>
-          <th><?=i18n('Language');?></th>
-          <th style="width: 10%;"><?=i18n('Files');?></th>
-          <th style="width: 10%;" class="current-th"><?=i18n('Code lines');?></th>
-          <th style="width: 10%;"><?=i18n('Comment lines');?></th>
-          <th style="width: 10%;"><?=i18n('Comment ratio');?></th>
-          <th style="width: 10%;"><?=i18n('Total lines');?></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php $i == 0; ?>
-        <?php foreach ($cstats['languages'] as $lang): ?>
-        <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-          <tr class="<?=$cl;?>">
-            <td>
-              <a href="projects/browse/language/<?=$lang['name'];?>"><?=$langs[$lang['name']];?></a>
-            </td>
-            <td class="center"><?=i18nNumber($lang['files'], $_lang);?></td>
-            <td class="center current-td"><?=i18nNumber($lang['lines_code'], $_lang);?></td>
-            <td class="center"><?=i18nNumber($lang['lines_comment'], $_lang);?></td>
-            <td class="center"><?=round(($lang['lines_comment'] / ($lang['lines_comment'] + $lang['lines_code']) * 100), 2);?>%</td>
-            <td class="center"><?=i18nNumber(($lang['lines_comment'] + $lang['lines_code']), $_lang);?></td>
-          </tr>
-        <?php $i ++; ?>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  <?php else: ?>
-    <p><?=i18n('The source code of this project has not been analyzed yet.');?></p>
-  <?php endif; ?>
-</div>
-
-<script type="text/javascript">
-  var pages = new Array('overview', 'sourcecode');
-  start_notepad('htab', pages);
-
-function onload()
-{
-    var load_years = new Array(<?=$years_list;?>);
-    load_years.shift();
-
-    for (var i=0; i<load_years.length; i++)
-    {
-        var year = load_years[i];
-        document.getElementById('year' + year).style.display='none';
-    }
-}
-window.onload = onload();
-
-function hideorshow(year)
-{
-    formconf = document.getElementById('year' + year);
-
-    if (formconf.style.display == 'none')
-        formconf.style.display = 'table-row-group';
-    else
-        formconf.style.display = 'none';
-}
-</script>

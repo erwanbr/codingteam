@@ -7664,3 +7664,324 @@ msgstr "Voir dans le code source"
 
 msgid "Language of the translation"
 msgstr "Langue de la traduction"
+
+msgid "%(month)s %(day)d, %(year)d"
+msgstr "%(day)d %(month)s %(year)d"
+
+msgid "1 news"
+msgstr "1 actualité"
+
+msgid "%(nb)d news"
+msgstr "%(nb)d actualités"
+
+msgid "Subscribe"
+msgstr "S’abonner"
+
+msgid "Write a news"
+msgstr "Écrire une actualité"
+
+msgid "No news yet."
+msgstr "Aucune actualité pour le moment."
+
+msgid "The announcements of the project will be published here."
+msgstr "Les annonces du projet seront publiées ici."
+
+msgid "Write the first news"
+msgstr "Écrire la première actualité"
+
+msgid "%(nb)d min read"
+msgstr "%(nb)d min de lecture"
+
+msgid "Read more"
+msgstr "Lire la suite"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Newer"
+msgstr "Plus récentes"
+
+msgid "Older"
+msgstr "Plus anciennes"
+
+msgid "Archive"
+msgstr "Archives"
+
+msgid "Follow the news"
+msgstr "Suivre l’actualité"
+
+msgid "Get the new announcements in your feed reader."
+msgstr "Recevez les nouvelles annonces dans votre lecteur de flux."
+
+msgid "Copy the link"
+msgstr "Copier le lien"
+
+msgid "Manage the news"
+msgstr "Gérer les actualités"
+
+msgid "Other news"
+msgstr "Autres actualités"
+
+msgid "Previous news"
+msgstr "Actualité précédente"
+
+msgid "Next news"
+msgstr "Actualité suivante"
+
+msgid "Latest news"
+msgstr "Dernières actualités"
+
+msgid "All the news"
+msgstr "Toutes les actualités"
+
+msgid "Line %(nb)d"
+msgstr "Ligne %(nb)d"
+
+msgid "Edited by %(author)s"
+msgstr "Modifiée par %(author)s"
+
+msgid "%(nb)d revisions"
+msgstr "%(nb)d révisions"
+
+msgid "Only the project members can edit this page."
+msgstr "Seuls les membres du projet peuvent modifier cette page."
+
+msgid "Protected"
+msgstr "Protégée"
+
+msgid "You are reading an old revision of this page, from %(date)s."
+msgstr "Vous lisez une ancienne révision de cette page, du %(date)s."
+
+msgid "Compare with the current version"
+msgstr "Comparer avec la version actuelle"
+
+msgid "The documentation has not been written yet."
+msgstr "La documentation n’a pas encore été écrite."
+
+msgid "The page %(name)s does not exist yet."
+msgstr "La page « %(name)s » n’existe pas encore."
+
+msgid "Anyone can start it: write in Markdown, and link to other pages by writing their name, such as InstallGuide."
+msgstr "Tout le monde peut la commencer : écrivez en Markdown, et faites un lien vers une autre page en écrivant son nom, comme InstallGuide."
+
+msgid "Create this page"
+msgstr "Créer cette page"
+
+msgid "On this page"
+msgstr "Sur cette page"
+
+msgid "Source of this revision"
+msgstr "Source de cette révision"
+
+msgid "Improve this page"
+msgstr "Améliorer cette page"
+
+msgid "New page"
+msgstr "Nouvelle page"
+
+msgid "Create %(name)s"
+msgstr "Créer « %(name)s »"
+
+msgid "Summary of the changes"
+msgstr "Résumé des modifications"
+
+msgid "Write the first version"
+msgstr "Écrire la première version"
+
+msgid "Fix a typo, add a section…"
+msgstr "Corriger une coquille, ajouter une section…"
+
+msgid "Who can edit this page"
+msgstr "Qui peut modifier cette page"
+
+msgid "Everyone"
+msgstr "Tout le monde"
+
+msgid "Visitors and members can improve it."
+msgstr "Les visiteurs et les membres peuvent l’améliorer."
+
+msgid "Project members"
+msgstr "Les membres du projet"
+
+msgid "Only the members of the project can change it."
+msgstr "Seuls les membres du projet peuvent la modifier."
+
+msgid "Create the page"
+msgstr "Créer la page"
+
+msgid "Save the page"
+msgstr "Enregistrer la page"
+
+msgid "Writing tips"
+msgstr "Conseils de rédaction"
+
+msgid "Titles (%(h2)s, %(h3)s) build the table of contents of the page."
+msgstr "Les titres (%(h2)s, %(h3)s) forment la table des matières de la page."
+
+msgid "Write the name of a page, such as %(page)s, to link to it; %(no)s writes the word without a link."
+msgstr "Écrivez le nom d’une page, comme %(page)s, pour faire un lien vers elle ; %(no)s écrit le mot sans lien."
+
+msgid "%(link)s gives a link with another text."
+msgstr "%(link)s donne un lien avec un autre texte."
+
+msgid "installation"
+msgstr "installation"
+
+msgid "Every change is kept in the history of the page."
+msgstr "Chaque modification est conservée dans l’historique de la page."
+
+msgid "History of %(name)s"
+msgstr "Historique de « %(name)s »"
+
+msgid "1 revision"
+msgstr "1 révision"
+
+msgid "1 author"
+msgstr "1 auteur"
+
+msgid "%(nb)d authors"
+msgstr "%(nb)d auteurs"
+
+msgid "See the page"
+msgstr "Voir la page"
+
+msgid "Revisions"
+msgstr "Révisions"
+
+msgid "Compare the selected revisions"
+msgstr "Comparer les révisions choisies"
+
+msgid "Older revision"
+msgstr "Révision la plus ancienne"
+
+msgid "Newer revision"
+msgstr "Révision la plus récente"
+
+msgid "Visitor"
+msgstr "Visiteur"
+
+msgid "No summary"
+msgstr "Pas de résumé"
+
+msgid "Compare with the previous revision"
+msgstr "Comparer avec la révision précédente"
+
+msgid "Changes"
+msgstr "Modifications"
+
+msgid "See this revision"
+msgstr "Voir cette révision"
+
+msgid "Changes to %(name)s"
+msgstr "Modifications de « %(name)s »"
+
+msgid "lines"
+msgstr "lignes"
+
+msgid "Before"
+msgstr "Avant"
+
+msgid "After"
+msgstr "Après"
+
+msgid "current version"
+msgstr "version actuelle"
+
+msgid "These two revisions have the same text."
+msgstr "Ces deux révisions ont le même texte."
+
+msgid "No page has been written yet."
+msgstr "Aucune page n’a encore été écrite."
+
+msgid "PageName"
+msgstr "NomDeLaPage"
+
+msgid "Two words or more, each one with a capital letter, without spaces: InstallGuide."
+msgstr "Deux mots ou plus, chacun avec une majuscule, sans espaces : InstallGuide."
+
+msgid "Recent changes"
+msgstr "Modifications récentes"
+
+msgid "Documentation edits"
+msgstr "Modifications de la documentation"
+
+msgid "Activity since %(month)s"
+msgstr "Activité depuis %(month)s"
+
+msgid "Activity"
+msgstr "Activité"
+
+msgid "commits"
+msgstr "commits"
+
+msgid "tickets"
+msgstr "tickets"
+
+msgid "topics"
+msgstr "sujets"
+
+msgid "documentation pages"
+msgstr "pages de documentation"
+
+msgid "Activity by month"
+msgstr "Activité par mois"
+
+msgid "Period"
+msgstr "Période"
+
+msgid "12 months"
+msgstr "12 mois"
+
+msgid "2 years"
+msgstr "2 ans"
+
+msgid "Commits, tickets, topics and documentation edits by month"
+msgstr "Commits, tickets, discussions et modifications de la documentation par mois"
+
+msgid "See the numbers"
+msgstr "Voir les chiffres"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "Mostly written in"
+msgstr "Écrit surtout en"
+
+msgid "Lines of code"
+msgstr "Lignes de code"
+
+msgid "Share of each language in the lines of code"
+msgstr "Part de chaque langage dans les lignes de code"
+
+msgid "Pace"
+msgstr "Rythme"
+
+msgid "Commits per month"
+msgstr "Commits par mois"
+
+msgid "Contributions per month"
+msgstr "Contributions par mois"
+
+msgid "Commits in the last 30 days"
+msgstr "Commits ces 30 derniers jours"
+
+msgid "%(nb)d in the 30 days before"
+msgstr "%(nb)d les 30 jours précédents"
+
+msgid "Busiest month"
+msgstr "Mois le plus actif"
+
+msgid "Visits"
+msgstr "Visites"
+
+msgid "Share of the visits of the forge"
+msgstr "Part des visites de la forge"
+
+msgid "Committers"
+msgstr "Auteurs des commits"
+
+msgid "No commit has been recorded yet."
+msgstr "Aucun commit n’a encore été enregistré."
+
+msgid "And %(people)d others: %(nb)s commits."
+msgstr "Et %(people)d autres : %(nb)s commits."

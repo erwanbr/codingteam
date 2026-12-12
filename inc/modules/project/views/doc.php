@@ -35,6 +35,7 @@ class View {
            $name,
            $page_content,
            $page_name,
+           $page_exists,
            $page_name_diff,
            $project,
            $project_admins,
@@ -96,6 +97,14 @@ class View {
         $new_overall = $previous_overall + 1;
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
+        // The form to create a page, without JavaScript
+        if (!empty($this->page[4]) && $this->page[4] == 'edit' && empty($this->page[5]) &&
+            isset($_GET['page']) && is_string($_GET['page']) && preg_match('/^(([A-Z]{1}[a-z]+){2,})$/D', $_GET['page']))
+        {
+            Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/doc/edit/'.$_GET['page']);
+            exit();
+        }
+
         // Meta tags
         if (!empty($this->page[4]) && $this->page[4] == 'edit' && !empty($this->page[5]))
         {
@@ -125,7 +134,7 @@ class View {
                                                            $this->project_doc->getAllownl2br());
             }
             else
-                $this->page_content = i18n('This is a new page!');
+                $this->page_content = '';
 
             $title = i18n('Edit %(title)s - Documentation - %(name)s',
                           array('title' => $this->page_name,
@@ -161,8 +170,8 @@ class View {
                 $this->page_name_diff = $this->page[5];
 
             $forcedate = explode(':', $this->page_name_diff);
-            if (!isset($forcedate[1]))
-                exit('Error.');
+            if (count($forcedate) != 3 || !ctype_digit($forcedate[1]) || !ctype_digit($forcedate[2]))
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
             $title = i18n('%(title)s - Differences - Documentation - %(name)s',
                           array('title' => $forcedate[0],
@@ -188,17 +197,23 @@ class View {
             else
                 $date = 'LATEST';
 
-            if ($this->project_doc->load($this->id, $this->page_name, $date))
+            if ($date != 'LATEST' && !ctype_digit($date))
+                $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+
+            $this->page_exists = $this->project_doc->load($this->id, $this->page_name, $date);
+            if ($this->page_exists)
             {
                 $this->page_content = $this->project_doc->getText();
                 $this->allow_nl2br = $this->project_doc->getAllownl2br();
             }
             else
             {
-                $this->page_content = i18n("This page doesn't exit yet.<br /><br />
-                To make a link you have to use the !CamelCase style, for example: HomePage.<br />
-                You can also make a [wiki=HomePage link to a !CamelCase page] (by using <em>[wiki=!PageName link name]</em>)!");
-                $this->allow_nl2br = FALSE;
+                // An old revision that does not exist
+                if ($date != 'LATEST')
+                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
+
+                $this->page_content = '';
+                $this->allow_nl2br = 2;
             }
 
             $title = i18n('%(title)s - Documentation - %(name)s',
@@ -211,7 +226,7 @@ class View {
 
         $this->metatags['title'] = $title;
         $this->metatags['feed'] = 'project/'.$this->dbname.'/doc/log/'.$this->page_name;
-        $this->metatags['javascript'] = 'public/textview-func.js';
+        $this->metatags['javascript'] = array('public/textview-func.js', 'public/doc.js');
 
         // Check if the given pagename is correct
         $is_valid_pagename = preg_match('/^(([A-Z]{1}[a-z]+){2,})$/D', urldecode($this->page_name));
@@ -302,10 +317,10 @@ class View {
             {
                 if (is_level($_SESSION['id'], 'administrator', $this->ct_db) || is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
                 {
-                    if (!in_array($_POST['rule'], array('true', 'false')))
+                    if (!in_array($_POST['rule'] ?? 'true', array('true', 'false')))
                         exit('Error.');
 
-                    if ($_POST['rule'] == 'false')
+                    if (($_POST['rule'] ?? 'true') == 'false')
                         $this->form_rule = FALSE;
                     else
                         $this->form_rule = TRUE;
@@ -321,7 +336,7 @@ class View {
             $this->form_allow_nl2br = Textview::FORMAT_MARKDOWN;
 
             $this->form_text = $this->ct_db->cleanentry($_POST['text'], FALSE);
-            $this->form_log = $this->ct_db->cleanentry($_POST['log'], TRUE);
+            $this->form_log = $this->ct_db->cleanentry($_POST['log'] ?? '', TRUE);
 
             if ($this->ct_session->isLogged())
             {
@@ -330,15 +345,16 @@ class View {
             }
             else
             {
-                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
+                $unregistered_nick = $this->ct_db->cleanentry($_POST['nickname'] ?? '', TRUE);
+                $this->form_nickname = $unregistered_nick;
 
                 // No special chars in the nickname
                 if (!preg_match('/^[0-9A-Za-z_-]+$/D', $unregistered_nick))
                     $this->form_error = i18n('No special characters in nickname (Authorized characters are 0-9, A-Z and a-z).');
 
                 // Captcha
-                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha']], TRUE);
-                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'], TRUE);
+                $captcha = $this->ct_db->cleanentry($_POST[$_SESSION['captcha'] ?? ''] ?? '', TRUE);
+                $captcha_ = $this->ct_db->cleanentry($_POST['captcha_'] ?? '', TRUE);
 
                 // Check captcha
                 if (!preg_match('/^([0-9a-z]{40})$/D', $captcha_))
@@ -354,7 +370,8 @@ class View {
                                         'restrictions, please register and '.
                                         'login.');
 
-                $registered_id = '';
+                // The column is an integer: 0 is nobody
+                $registered_id = 0;
             }
 
             if (!$this->form_error)
@@ -380,14 +397,233 @@ class View {
                     deleteCacheVersion('/project/'.$this->dbname.'/timeline', TRUE);
 
                     Header('Location: '.CT_BASEURL.'project/'.$this->dbname.'/doc/'.$this->page_name);
+                    exit();
                 }
             }
         }
     }
 
+    /**
+     * The author of a revision, as an avatar and a name
+     */
+    private function author($row)
+    {
+        if (!empty($row['unregistered_nick']) || empty($row['registered_id']))
+            return array('html' => '<span class="dc-author"><span class="dc-anon"><i class="fas fa-user-secret"></i></span><strong>'.
+                                   htmlspecialchars($row['unregistered_nick']).'</strong></span>',
+                         'name' => htmlspecialchars($row['unregistered_nick']),
+                         'guest' => TRUE);
+
+        $nick = show_user_infos((int)$row['registered_id'], $this->ct_db, $this->lang, 'nickname');
+        return array('html' => '<span class="dc-author">'.show_user_infos((int)$row['registered_id'], $this->ct_db, $this->lang, 'mini').
+                               '<a href="users/show/'.$nick.'">'.$nick.'</a></span>',
+                     'name' => $nick,
+                     'guest' => FALSE);
+    }
+
+
+    /**
+     * A page name for the eyes: "InstallGuide" gives "Install guide"
+     */
+    public static function title($name)
+    {
+        $words = preg_split('/(?<=[a-z])(?=[A-Z])/', $name);
+        $title = array_shift($words);
+        foreach ($words as $word)
+            $title .= ' '.mb_strtolower($word);
+
+        return htmlspecialchars($title);
+    }
+
+
+    /**
+     * The pages of the project and the latest changes, for the side
+     */
+    private function sideLists(&$construct)
+    {
+        $construct['pages'] = array();
+        foreach ($this->project_doc->getPages($this->id) as $row)
+            $construct['pages'][] = array('name'    => htmlspecialchars($row['link']),
+                                          'title'   => self::title($row['link']),
+                                          'current' => ($row['link'] == $this->page_name),
+                                          'home'    => ($row['link'] == 'HomePage'));
+        usort($construct['pages'], function ($a, $b) {
+            return ($b['home'] <=> $a['home']) ?: strcmp($a['title'], $b['title']);
+        });
+
+        $construct['recent'] = array();
+        foreach (array_slice($this->project_doc->getLatest($this->id), 0, 5) as $row)
+        {
+            $author = $this->author($row);
+            $construct['recent'][] = array('name'     => htmlspecialchars($row['link']),
+                                           'title'    => self::title($row['link']),
+                                           'url'      => 'project/'.$this->dbname.'/doc/'.htmlspecialchars($row['link']),
+                                           'author'   => $author['name'],
+                                           'log'      => htmlspecialchars($row['log']),
+                                           'date'     => i18nDate($row['datetime'], $this->lang),
+                                           'date_rel' => i18nDate($row['datetime'], $this->lang, TRUE));
+        }
+    }
+
+
+    /**
+     * Can the current user edit the page
+     */
+    private function canEdit($is_public)
+    {
+        if ($is_public)
+            return TRUE;
+
+        return $this->ct_session->isLogged() &&
+               (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                is_affiliation($_SESSION['id'], $this->id, $this->ct_db));
+    }
+
+
+    /**
+     * Line differences between two texts
+     *
+     * @return
+     *   The rows of a table (HTML), the number of added lines and the number
+     *   of deleted lines.
+     */
+    private static function diffRows($old, $new)
+    {
+        $a = explode("\n", str_replace("\r\n", "\n", $old));
+        $b = explode("\n", str_replace("\r\n", "\n", $new));
+
+        // Common beginning and end, then the longest common subsequence
+        $start = 0;
+        while ($start < count($a) && $start < count($b) && $a[$start] === $b[$start])
+            $start ++;
+        $end = 0;
+        while ($end < count($a) - $start && $end < count($b) - $start &&
+               $a[count($a) - 1 - $end] === $b[count($b) - 1 - $end])
+            $end ++;
+
+        $ma = array_slice($a, $start, count($a) - $start - $end);
+        $mb = array_slice($b, $start, count($b) - $start - $end);
+        $n = count($ma);
+        $m = count($mb);
+
+        $ops = array();
+        for ($i = 0; $i < $start; $i++)
+            $ops[] = array('=', $a[$i], $i + 1, $i + 1);
+
+        if ($n * $m > 4000000)
+        {
+            // Too big for the table: everything changed
+            foreach ($ma as $i => $line)
+                $ops[] = array('-', $line, $start + $i + 1, 0);
+            foreach ($mb as $j => $line)
+                $ops[] = array('+', $line, 0, $start + $j + 1);
+        }
+        else
+        {
+            $len = array_fill(0, $n + 1, array_fill(0, $m + 1, 0));
+            for ($i = $n - 1; $i >= 0; $i--)
+                for ($j = $m - 1; $j >= 0; $j--)
+                    $len[$i][$j] = ($ma[$i] === $mb[$j]) ? $len[$i + 1][$j + 1] + 1 : max($len[$i + 1][$j], $len[$i][$j + 1]);
+
+            $i = 0;
+            $j = 0;
+            while ($i < $n || $j < $m)
+            {
+                if ($i < $n && $j < $m && $ma[$i] === $mb[$j])
+                {
+                    $ops[] = array('=', $ma[$i], $start + $i + 1, $start + $j + 1);
+                    $i ++;
+                    $j ++;
+                }
+                elseif ($i < $n && ($j == $m || $len[$i + 1][$j] >= $len[$i][$j + 1]))
+                {
+                    // Deletions first, as in a unified diff
+                    $ops[] = array('-', $ma[$i], $start + $i + 1, 0);
+                    $i ++;
+                }
+                else
+                {
+                    $ops[] = array('+', $mb[$j], 0, $start + $j + 1);
+                    $j ++;
+                }
+            }
+        }
+
+        for ($k = $end; $k > 0; $k--)
+            $ops[] = array('=', $a[count($a) - $k], count($a) - $k + 1, count($b) - $k + 1);
+
+        // Keep three lines of context around the changes
+        $show = array();
+        foreach ($ops as $k => $op)
+            if ($op[0] != '=')
+                for ($c = max(0, $k - 3); $c <= min(count($ops) - 1, $k + 3); $c++)
+                    $show[$c] = TRUE;
+
+        $rows = '';
+        $add = 0;
+        $del = 0;
+        $previous = -2;
+        $latest_del = FALSE;
+        foreach ($ops as $k => $op)
+        {
+            if (!isset($show[$k]))
+                continue;
+
+            if ($k != $previous + 1)
+                $rows .= '<tr class="d-hunk"><td class="ln"></td><td class="ln"></td><td class="code">'.
+                         i18n('Line %(nb)d', array('nb' => ($op[2]) ? $op[2] : $op[3])).'</td></tr>';
+            $previous = $k;
+
+            $code = htmlspecialchars($op[1]);
+            if ($op[0] == '-')
+            {
+                $rows .= '<tr class="d-del"><td class="ln">'.$op[2].'</td><td class="ln"></td><td class="code"><span class="d-sign">-</span>'.$code.'</td></tr>';
+                $del ++;
+                $latest_del = $op[1];
+            }
+            elseif ($op[0] == '+')
+            {
+                // Show what changed in the line
+                if ($latest_del !== FALSE && $latest_del !== '' && $op[1] !== '')
+                {
+                    $p = 0;
+                    $max = min(mb_strlen($latest_del), mb_strlen($op[1]));
+                    while ($p < $max && mb_substr($latest_del, $p, 1) === mb_substr($op[1], $p, 1))
+                        $p ++;
+                    $q = 0;
+                    while ($q < $max - $p && mb_substr($latest_del, -1 - $q, 1) === mb_substr($op[1], -1 - $q, 1))
+                        $q ++;
+                    $changed = mb_substr($op[1], $p, mb_strlen($op[1]) - $p - $q);
+                    if ($changed !== '' && $changed !== $op[1])
+                        $code = htmlspecialchars(mb_substr($op[1], 0, $p)).'<span class="diffnew">'.htmlspecialchars($changed).'</span>'.
+                                htmlspecialchars(mb_substr($op[1], mb_strlen($op[1]) - $q));
+                }
+                $rows .= '<tr class="d-add"><td class="ln"></td><td class="ln">'.$op[3].'</td><td class="code"><span class="d-sign">+</span>'.$code.'</td></tr>';
+                $add ++;
+                $latest_del = FALSE;
+            }
+            else
+            {
+                $rows .= '<tr><td class="ln">'.$op[2].'</td><td class="ln">'.$op[3].'</td><td class="code"><span class="d-sign"> </span>'.$code.'</td></tr>';
+                $latest_del = FALSE;
+            }
+        }
+
+        return array($rows, $add, $del);
+    }
+
+
     function constructView()
     {
         $textview = getClass('textview');
+
+        $construct = array();
+        $construct['_dbname'] = $this->dbname;
+        $construct['pagename'] = $this->page_name;
+        $construct['pagetitle'] = self::title($this->page_name);
+        $base = 'project/'.$this->dbname.'/doc/';
+        $construct['base'] = $base;
+        $construct['ui_lang'] = $this->lang;
 
         if (!empty($this->page[4]) && $this->page[4] == 'edit' &&
             !empty($this->page[5]))
@@ -395,17 +631,16 @@ class View {
             // Edit a page
             $construct['__tpl__'] = 'doc-edit.tpl';
 
-            $construct['pagename'] = $this->page_name;
+            $construct['is_new'] = !$this->project_doc->getId();
 
-            if (!empty($this->page_content))
-                if (isset($this->form_allow_nl2br))
-                    $allow = $this->form_allow_nl2br;
-                else
-                    $allow = $this->project_doc->getAllownl2br();
+            if (isset($this->form_allow_nl2br))
+                $allow = $this->form_allow_nl2br;
+            elseif (!$construct['is_new'])
+                $allow = $this->project_doc->getAllownl2br();
             else
                 $allow = TRUE;
 
-            if (!empty($this->form_text))
+            if (isset($this->form_text) && $this->form_text !== '')
                 $value = htmlspecialchars($this->form_text);
             else
                 $value = htmlspecialchars($this->page_content);
@@ -422,31 +657,21 @@ class View {
             else
                 $construct['form_previsualise'] = FALSE;
 
-            if (!empty($this->form_log))
-                $construct['form_log'] = htmlspecialchars($this->form_log);
-            else
-                $construct['form_log'] = '';
+            $construct['form_log'] = (!empty($this->form_log)) ? htmlspecialchars($this->form_log) : '';
 
-            if ($this->ct_session->isLogged())
-                $construct['is_logged'] = TRUE;
-            else
+            $construct['is_logged'] = $this->ct_session->isLogged();
+            if (!$construct['is_logged'])
             {
-                $construct['is_logged'] = FALSE;
                 $construct['captcha'] = generateCaptcha();
-
-                if (!empty($this->form_nickname))
-                    $construct['form_nick'] = htmlspecialchars($this->form_nickname);
-                else
-                    $construct['form_nick'] = '';
+                $construct['form_nick'] = (!empty($this->form_nickname)) ? htmlspecialchars($this->form_nickname) : '';
             }
 
-            $construct['is_projectadmin'] = FALSE;
-            if ($this->ct_session->isLogged())
-                if (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
-                    is_affiliation($_SESSION['id'], $this->id, $this->ct_db))
-                    $construct['is_projectadmin'] = TRUE;
+            $construct['is_projectadmin'] = $this->ct_session->isLogged() &&
+                                            (is_level($_SESSION['id'], 'administrator', $this->ct_db) ||
+                                             is_affiliation($_SESSION['id'], $this->id, $this->ct_db));
 
-            $construct['page_ispublic'] = $this->project_doc->getIs_public();
+            $construct['page_ispublic'] = (isset($this->form_rule)) ? $this->form_rule :
+                                          (($construct['is_new']) ? TRUE : $this->project_doc->getIs_public());
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'log' &&
                 !empty($this->page[5]))
@@ -454,39 +679,32 @@ class View {
             // Page log
             $construct['__tpl__'] = 'doc-log.tpl';
 
-            $construct['_dbname'] = $this->dbname;
-            $construct['pagename'] = $this->page_name;
-
-            $construct['feed'] = i18n('This page feed: %(rss)s or %(atom)s.',
-                                  array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
-                                                 i18n('RSS').'</a>',
-                                        'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
-                                                  i18n('Atom').'</a>'));
-
             $construct['log'] = array();
-
             $log = $this->project_doc->getPageLog();
-            foreach ($log as $item)
+            $authors = array();
+            foreach ($log as $i => $item)
             {
-                $date = explode(' ', i18nDate($item['datetime'], $this->lang));
                 $time = convertDate($item['datetime'], 'datetime', 'timestamp');
+                $author = $this->author($item);
+                $authors[$author['name']] = TRUE;
 
-                $nck = $item['unregistered_nick'];
-                if (!empty($nck))
-                    $nickname = '<strong>'.htmlspecialchars($item['unregistered_nick']).'</strong>';
-                else
-                {
-                    $user = getUser($item['registered_id'], $this->ct_db);
-                    $nick = htmlspecialchars($user->getNickname());
-                    $nickname = '<a href="users/show/'.$nick.'">'.$nick.'</a>';
-                }
-
-                array_push($construct['log'],
-                    array('date' => $date[0],
-                          'time' => $time,
-                          'nick' => $nickname,
-                          'log'  => htmlspecialchars($item['log'])));
+                $construct['log'][] = array('time'     => $time,
+                                            'url'      => $base.$this->page_name.':'.$time,
+                                            'author'   => $author['html'],
+                                            'guest'    => $author['guest'],
+                                            'log'      => htmlspecialchars($item['log']),
+                                            'size'     => mb_strlen($item['text']),
+                                            'date'     => i18nDate($item['datetime'], $this->lang),
+                                            'date_rel' => i18nDate($item['datetime'], $this->lang, TRUE),
+                                            'diff'     => isset($log[$i + 1]) ?
+                                                          $base.'diff/'.$this->page_name.':'.convertDate($log[$i + 1]['datetime'], 'datetime', 'timestamp').':'.$time : FALSE);
             }
+
+            // The size of each change
+            foreach ($construct['log'] as $i => $item)
+                $construct['log'][$i]['delta'] = isset($construct['log'][$i + 1]) ? $item['size'] - $construct['log'][$i + 1]['size'] : $item['size'];
+
+            $construct['nb_authors'] = count($authors);
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'diff' &&
                 !empty($this->page[5]))
@@ -494,101 +712,81 @@ class View {
             // Differences
             $construct['__tpl__'] = 'doc-diff.tpl';
 
-            $construct['pagename'] = $this->page_name;
-
             $req = explode(':', $this->page_name_diff);
-            $first_version = $req[1];
-            $second_version = $req[2];
+            $versions = array();
+            foreach (array($req[1], $req[2]) as $n => $version)
+            {
+                $this->project_doc->unload();
+                if (!$this->project_doc->load($this->id, $this->page_name, $version))
+                    $this->error->displayError(i18n('404 Document not found.'), 0, '404 Not Found');
 
-            // Get datas for the first revision
-            if (!$this->project_doc->load($this->id, $this->page_name, $first_version))
-                exit('Error');
+                $row = array('unregistered_nick' => $this->project_doc->getUnregistered_nick(),
+                             'registered_id'     => $this->project_doc->getRegistered_id());
+                $author = $this->author($row);
+                $versions[$n] = array('text'     => $this->project_doc->getText(),
+                                      'url'      => $base.$this->page_name.':'.$version,
+                                      'author'   => $author['html'],
+                                      'log'      => htmlspecialchars($this->project_doc->getLog()),
+                                      'latest'   => $this->project_doc->isLatest(),
+                                      'date'     => i18nDate($this->project_doc->getDatetime(), $this->lang),
+                                      'date_rel' => i18nDate($this->project_doc->getDatetime(), $this->lang, TRUE));
+            }
 
-            $first_text = $this->project_doc->getText();
-            $first_date = $this->project_doc->getDatetime();
-
-            // Reset the object
-            $this->project_doc->unload();
-
-            // Get datas for the second revision
-            if (!$this->project_doc->load($this->id, $this->page_name, $second_version))
-                exit('Error');
-
-            $second_text = $this->project_doc->getText();
-            $second_date = $this->project_doc->getDatetime();
-
-            // Request diff lib
-            require(CT_BASEDIR.'/inc/libs/diff.class.php');
-            $diff = new Diff(explode("\n", $first_text),
-                             explode("\n", $second_text), 1);
-
-            $construct['output'] = $diff->output;
-
-            $construct['infos'] = i18n('Differences between %(first)s and %(second)s (latest).',
-                array('first' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($first_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($first_date, $this->lang).'</strong></a>',
-                      'second' => '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.':'.convertDate($second_date, 'datetime', 'timestamp').'"><strong>'.i18nDate($second_date, $this->lang).'</strong></a>'));
-
-            $construct['fsrc'] = htmlspecialchars($first_text);
-            $construct['ssrc'] = htmlspecialchars($second_text);
+            list($construct['rows'], $construct['add'], $construct['del']) = self::diffRows($versions[0]['text'], $versions[1]['text']);
+            unset($versions[0]['text'], $versions[1]['text']);
+            $construct['old'] = $versions[0];
+            $construct['new'] = $versions[1];
         }
-        elseif (empty($this->page[5]))
+        else
         {
             // Page
             $construct['__tpl__'] = 'doc-page.tpl';
 
-            $output = $textview->prepare($this->page_content,
-                                         $this->allow_nl2br,
-                                         $this->dbname);
+            $construct['exists'] = $this->page_exists;
+            $construct['toc'] = array();
+            $construct['content'] = '';
 
-            $construct['_dbname'] = $this->dbname;
-            $construct['pagename'] = $this->page_name;
-
-            $wikimenu = $output['menu'];
-            if (!empty($output['menu']))
+            if ($this->page_exists)
             {
-                $menu = '';
+                $output = $textview->prepare($this->page_content, $this->allow_nl2br, $this->dbname);
+                $construct['content'] = $output['content'];
 
-                $i = 0;
+                // The anchors that Textview gives to the titles
                 $j = 1;
-                foreach ($wikimenu as $element)
+                $i = 0;
+                foreach ($output['menu'] as $element)
                 {
-                    $menu .= '<li style="margin-top: 10px;">
-                    <a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#title-'.$j.'" style="font-weight: bold;">'.strip_tags($element[0]).'</a><br />';
-                    $j ++;
-
+                    $subs = array();
                     foreach ($element[1] as $subelement)
-                    {
-                        $menu .= '<a href="project/'.$this->dbname.'/doc/'.$this->page_name.'#subtitle-'.$i.'" style="font-style: italic;">'.strip_tags($subelement).'</a><br />';
-                        $i ++;
-                    }
-
-                    $menu .= '</li>';
+                        $subs[] = array('anchor' => 'subtitle-'.($i++), 'title' => strip_tags($subelement));
+                    $construct['toc'][] = array('anchor' => 'title-'.($j++), 'title' => strip_tags($element[0]), 'subs' => $subs);
                 }
 
-                $construct['wikimenu'] = $menu;
+                $author = $this->author(array('unregistered_nick' => $this->project_doc->getUnregistered_nick(),
+                                              'registered_id'     => $this->project_doc->getRegistered_id()));
+                $construct['author'] = $author['html'];
+                $construct['log'] = htmlspecialchars($this->project_doc->getLog());
+                $construct['date'] = i18nDate($this->project_doc->getDatetime(), $this->lang);
+                $construct['date_rel'] = i18nDate($this->project_doc->getDatetime(), $this->lang, TRUE);
+                $construct['islatest'] = $this->project_doc->isLatest();
+                $construct['revisions'] = count($this->project_doc->getPageLog());
+                $construct['can_edit'] = $this->canEdit($this->project_doc->getIs_public());
+                $construct['contentsource'] = htmlspecialchars($this->project_doc->getText());
+
+                if (!$construct['islatest'])
+                {
+                    $log = $this->project_doc->getPageLog();
+                    $construct['diff_latest'] = $base.'diff/'.$this->page_name.':'.
+                                                convertDate($this->project_doc->getDatetime(), 'datetime', 'timestamp').':'.
+                                                convertDate($log[0]['datetime'], 'datetime', 'timestamp');
+                }
             }
             else
-                $construct['wikimenu'] = FALSE;
-
-            $construct['islatest'] = $this->project_doc->isLatest();
-            $construct['content'] = $output['content'];
-            $construct['contentsource'] = htmlspecialchars($this->project_doc->getText());
-
-            // Feeds
-            $construct['feed_page'] = i18n('This page feed: %(rss)s or %(atom)s.',
-                                       array('rss' => '<a href="rss/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
-                                                      i18n('RSS').'</a>',
-                                             'atom' => '<a href="atom/project/'.$this->dbname.'/doc/log/'.$this->page_name.'">'.
-                                                       i18n('Atom').'</a>'));
-
-            $construct['feed_global'] = i18n('Global feed: %(rss)s or %(atom)s.',
-                                         array('rss' => '<a href="rss/project/'.$this->dbname.'/doc">'.
-                                                        i18n('RSS').'</a>',
-                                               'atom' => '<a href="atom/project/'.$this->dbname.'/doc">'.
-                                                         i18n('Atom').'</a>'));
+                $construct['can_edit'] = TRUE;
         }
+
+        $this->sideLists($construct);
 
         return $construct;
     }
 }
-?>

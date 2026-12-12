@@ -85,7 +85,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => i18n('Statistics - %(name)s', array('name' => $this->name)),
-                                'javascript' => array('public/notepad.js', 'inc/libs/Chart.js'));
+                                'javascript' => array('inc/libs/Chart.js', 'public/statistics.js'));
 
         $this->project_versions = getClass('project.versions', $this->ct_db);
     }
@@ -98,6 +98,16 @@ class View {
     {
     }
 
+    /**
+     * The name of a committer, without the email address
+     */
+    private static function committer($author)
+    {
+        $name = trim(preg_replace('/\s*<[^>]*>\s*$/', '', (string)$author));
+        return ($name === '') ? (string)$author : $name;
+    }
+
+
     function constructView()
     {
         $construct = array();
@@ -105,262 +115,190 @@ class View {
 
         $construct['_lang'] = $this->lang;
         $construct['_dbname'] = $this->dbname;
+        $construct['features'] = $this->features;
 
+        $months = array(1  => i18n('January'), 2  => i18n('February'), 3  => i18n('March'),
+                        4  => i18n('April'), 5  => i18n('May'), 6  => i18n('June'),
+                        7  => i18n('July'), 8  => i18n('August'), 9  => i18n('September'),
+                        10 => i18n('October'), 11 => i18n('November'), 12 => i18n('December'));
+        $construct['months'] = $months;
+
+        // The history of each kind of contribution, by month
+        $commits = getClass('projects.commits', $this->ct_db);
+        $histories = array('commits' => $commits->getProjectHistory($this->id),
+                           'bugs'    => getClass('project.bugs', $this->ct_db)->getProjectHistory($this->id),
+                           'forum'   => getClass('project.forum', $this->ct_db)->getProjectHistory($this->id),
+                           'doc'     => getClass('project.doc', $this->ct_db)->getProjectHistory($this->id));
+
+        // Every month from the first contribution to now
+        $first = date('Y-m');
+        foreach ($histories as $history)
+            foreach (array_keys($history) as $month)
+                if (preg_match('/^\d{4}-\d{2}$/', $month) && $month < $first)
+                    $first = $month;
+
+        $series = array();
+        $cursor = strtotime($first.'-01');
+        $now = date('Y-m');
+        while (date('Y-m', $cursor) <= $now)
+        {
+            $key = date('Y-m', $cursor);
+            $row = array('key'   => $key,
+                         'year'  => date('Y', $cursor),
+                         'month' => (int)date('n', $cursor));
+            foreach ($histories as $kind => $history)
+                $row[$kind] = (int)($history[$key] ?? 0);
+            $series[] = $row;
+            $cursor = strtotime('+1 month', $cursor);
+        }
+        $nb_months = max(1, count($series));
+
+        $construct['first_month'] = $months[$series[0]['month']].' '.$series[0]['year'];
+        $construct['nb_months'] = $nb_months;
+
+        // The chart: every month, the labels written once
+        $construct['chart'] = array('labels' => array(), 'titles' => array(),
+                                    'commits' => array(), 'bugs' => array(), 'forum' => array(), 'doc' => array());
+        foreach ($series as $row)
+        {
+            $construct['chart']['labels'][] = mb_substr($months[$row['month']], 0, 3).(($row['month'] == 1 || count($construct['chart']['labels']) == 0) ? ' '.$row['year'] : '');
+            $construct['chart']['titles'][] = $months[$row['month']].' '.$row['year'];
+            foreach (array('commits', 'bugs', 'forum', 'doc') as $kind)
+                $construct['chart'][$kind][] = $row[$kind];
+        }
+
+        // The table: years, newest first, with their months
+        $construct['years'] = array();
+        foreach (array_reverse($series) as $row)
+        {
+            if (!isset($construct['years'][$row['year']]))
+                $construct['years'][$row['year']] = array('total' => array('commits' => 0, 'bugs' => 0, 'forum' => 0, 'doc' => 0),
+                                                          'months' => array());
+            foreach (array('commits', 'bugs', 'forum', 'doc') as $kind)
+                $construct['years'][$row['year']]['total'][$kind] += $row[$kind];
+            $construct['years'][$row['year']]['months'][] = $row;
+        }
+
+        // Totals and averages
+        $construct['totals'] = array();
+        foreach ($histories as $kind => $history)
+            $construct['totals'][$kind] = array_sum($history);
+
+        $construct['commits_number'] = $construct['totals']['commits'];
+        $construct['average_commits'] = round($construct['totals']['commits'] / $nb_months, 1);
+        $construct['average_contribs'] = round(($construct['totals']['bugs'] + $construct['totals']['forum'] + $construct['totals']['doc']) / $nb_months, 1);
+
+        // The busiest month
+        $construct['busiest'] = FALSE;
+        $best = 0;
+        foreach ($series as $row)
+        {
+            $sum = $row['commits'] + $row['bugs'] + $row['forum'] + $row['doc'];
+            if ($sum > $best)
+            {
+                $best = $sum;
+                $construct['busiest'] = array('title' => $months[$row['month']].' '.$row['year'], 'nb' => $sum);
+            }
+        }
+
+        // The last 30 days against the 30 days before
+        $construct['recent_commits'] = 0;
+        $construct['previous_commits'] = 0;
+        foreach ($this->ct_db->select('projects_commits', array('projectid' => $this->id,
+                                                                'datetime'  => array(date('Y-m-d H:i:s', time() - 60 * 86400), date('Y-m-d H:i:s'), 'BETWEEN')),
+                                      'datetime') as $row)
+            if (strtotime($row['datetime']) > time() - 30 * 86400)
+                $construct['recent_commits'] ++;
+            else
+                $construct['previous_commits'] ++;
+
+        // Popularity: the share of the visits of the forge
         $overall = $this->config->get('projects', 'overall-popularity');
-        if ($overall > 0)
-            $pop = number_format(($this->popularity / $overall * 100), 2);
-        else
-            $pop = 0;
+        $construct['popularity'] = ($overall > 0) ? round($this->popularity / $overall * 100, 2) : 0;
+        $construct['visits'] = i18nNumber($this->popularity, $this->lang);
 
         $construct['overalldownload'] = i18nNumber($this->downloads, $this->lang);
-        $construct['popularity'] = $pop;
+        $construct['o_forum'] = i18nNumber($construct['totals']['forum'], $this->lang);
+        $construct['o_bugs'] = i18nNumber($construct['totals']['bugs'], $this->lang);
+        $construct['o_news'] = i18nNumber(getClass('project.news', $this->ct_db)->count($this->id), $this->lang);
+        $construct['o_doc'] = i18nNumber(count(getClass('project.doc', $this->ct_db)->getPages($this->id)), $this->lang);
+        $construct['o_commits'] = i18nNumber($construct['totals']['commits'], $this->lang);
 
-        $construct['months'] = array(1  => i18n('January'),
-                                     2  => i18n('February'),
-                                     3  => i18n('March'),
-                                     4  => i18n('April'),
-                                     5  => i18n('May'),
-                                     6  => i18n('June'),
-                                     7  => i18n('July'),
-                                     8  => i18n('August'),
-                                     9  => i18n('September'),
-                                     10 => i18n('October'),
-                                     11 => i18n('November'),
-                                     12 => i18n('December'));
-
-        $commits = getClass('projects.commits', $this->ct_db);
-
-        // Contributors
-        $contribs_temp = $commits->getProjectContributors($this->id);
-        asort($contribs_temp);
-        $contribs_datas = array_reverse($contribs_temp);
-
-        $stats_repart = array();
-        foreach ($contribs_datas as $key => $value)
+        // Committers, the same person under one name
+        $committers = array();
+        foreach ($commits->getProjectContributors($this->id) as $author => $nb)
         {
-            if (array_key_exists($key, $stats_repart))
-                $stats_repart[$key] += $value;
+            $name = self::committer($author);
+            $committers[$name] = ($committers[$name] ?? 0) + $nb;
+        }
+        arsort($committers);
+
+        $construct['committers'] = array();
+        $construct['committers_total'] = count($committers);
+        $others = 0;
+        $i = 0;
+        foreach ($committers as $name => $nb)
+        {
+            if ($i++ < 8)
+                $construct['committers'][] = array('name'    => htmlspecialchars($name),
+                                                   'nb'      => i18nNumber($nb, $this->lang),
+                                                   'percent' => ($construct['totals']['commits'] > 0) ? round($nb / $construct['totals']['commits'] * 100, 1) : 0,
+                                                   'width'   => ($i == 1 || reset($committers) == 0) ? 100 : round($nb / reset($committers) * 100, 1));
             else
-                $stats_repart[$key] = $value;
+                $others += $nb;
         }
+        $construct['committers_others'] = array('nb' => i18nNumber($others, $this->lang), 'people' => count($committers) - 8);
 
-        $contribs_sum = 0;
-        $contribs_str = '';
-
-        asort($stats_repart);
-        $stats_repart = array_reverse($stats_repart);
-
-        foreach ($stats_repart as $key => $value)
-        {
-                $contribs_sum += $value;
-                $contribs_str .= urlencode(map_str($key, 15, FALSE)).':'.$value.'/';
-        }
-
-        $construct['stats_repart_total'] = $contribs_sum;
-        $construct['stats_repart'] = $contribs_str;
-
-        $construct['stats_repart_array'] = $stats_repart;
-
-        // Activity
-        $datas = $commits->getProjectHistory($this->id);
-        ksort($datas);
-
-        $construct['commits_number'] = 0;
-        foreach ($datas as $k => $v)
-            $construct['commits_number'] += $v;
-
-        $construct['commits_history'] = array();
-        $construct['commits_year'] = array();
-
-        foreach ($datas as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['commits_history']))
-            {
-                $construct['commits_history'][$year] = array();
-                $construct['commits_year'][$year] = 0;
-            }
-
-            $construct['commits_history'][$year][(int)$month] = $value;
-            $construct['commits_year'][$year] += $value;
-            krsort($construct['commits_history'][$year]);
-        }
-        krsort($construct['commits_history']);
-
-        $bugs = getClass('project.bugs', $this->ct_db);
-        $b_datas = $bugs->getProjectHistory($this->id);
-        ksort($b_datas);
-
-        $construct['bugs_year'] = array();
-        foreach ($b_datas as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['bugs_year']))
-                $construct['bugs_year'][$year] = 0;
-
-            $construct['bugs_year'][$year] += $value;
-        }
-
-        $forums = getClass('project.forum', $this->ct_db);
-        $f_datas = $forums->getProjectHistory($this->id);
-        ksort($f_datas);
-
-        $construct['forum_year'] = array();
-        foreach ($f_datas as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['forum_year']))
-                $construct['forum_year'][$year] = 0;
-
-            $construct['forum_year'][$year] += $value;
-        }
-
-        $doc = getClass('project.doc', $this->ct_db);
-        $d_datas = $doc->getProjectHistory($this->id);
-        ksort($d_datas);
-
-        $construct['doc_year'] = array();
-        foreach ($d_datas as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['doc_year']))
-                $construct['doc_year'][$year] = 0;
-
-            $construct['doc_year'][$year] += $value;
-        }
-
-        $months_number = 0;
-
-        reset($datas);
-        reset($b_datas);
-        reset($f_datas);
-        reset($d_datas);
-
-        $_firsts = array(key($datas), key($b_datas), key($f_datas), key($d_datas));
-        $vfirsts = array();
-        foreach ($_firsts as $item)
-            if (!is_null($item))
-                array_push($vfirsts, $item);
-            else
-                array_push($vfirsts, date('Y-m'));
-
-        $firsts = array_values($vfirsts);
-
-        sort($firsts);
-        $first_date = current($firsts);
-        $exp = explode('-', $first_date);
-        $c_years = date('Y') - $exp[0];
-        $c_months_s = $exp[1];
-        $c_months_e = date('m');
-        $dates = array();
-        for ($i=0; $i<=$c_years; $i++)
-        {
-            $year = $exp[0] + $i;
-
-            for ($month=1; $month<=12; $month++)
-            {
-                if ($i == 0 && $month < $c_months_s)
-                    continue;
-
-                $data = $year.'-'.(($month < 10) ? '0' : '').$month;
-                $dates[$data] = NULL;
-
-                if (date('Y-m') == $data)
-                    break;
-            }
-        }
-        $construct['dates'] = array();
-        foreach ($dates as $key => $value)
-        {
-            list($year, $month) = explode('-', $key);
-
-            if (!array_key_exists($year, $construct['dates']))
-            {
-                $construct['dates'][$year] = array();
-            }
-
-            $construct['dates'][$year][(int)$month] = array(( (array_key_exists($year.'-'.$month, $datas)) ? $datas[$year.'-'.$month] : 0),
-                                                            ( (array_key_exists($year.'-'.$month, $b_datas)) ? $b_datas[$year.'-'.$month] : 0),
-                                                            ( (array_key_exists($year.'-'.$month, $f_datas)) ? $f_datas[$year.'-'.$month] : 0),
-                                                            ( (array_key_exists($year.'-'.$month, $d_datas)) ? $d_datas[$year.'-'.$month] : 0)
-                                                           );
-            krsort($construct['dates'][$year]);
-            $months_number += 1;
-        }
-        krsort($construct['dates']);
-
-        $construct['years_list'] = '';
-        $i = 1;
-        foreach($construct['dates'] as $key => $value)
-        {
-            $endstr = (($i == count($construct['dates'])) ? "'" : "', ");
-            $construct['years_list'] .= "'".$key.$endstr;
-            $i ++;
-        }
-
-        $contribs_sum = array_sum($b_datas) + array_sum($f_datas) + array_sum($d_datas);
-
-        $construct['average_contribs'] = round($contribs_sum / $months_number, 2);
-        $construct['average_commits'] = round(array_sum($datas) / $months_number, 2);
-
+        // The analysis of the source code
+        require_once(CT_BASEDIR.'/inc/data/language.php');
+        $construct['cstats_exists'] = FALSE;
         $cstatsfile = CT_BASEDIR.'/public/codestats/reports/'.$this->dbname;
         if (is_file($cstatsfile))
         {
-            $data = file_get_contents($cstatsfile);
-            $codestats = unserialize($data);
+            $codestats = @unserialize(file_get_contents($cstatsfile), array('allowed_classes' => FALSE));
 
-            if (count($codestats['languages']) > 0)
+            if (is_array($codestats) && !empty($codestats['languages']))
             {
                 $construct['cstats_exists'] = TRUE;
 
-                require_once(CT_BASEDIR.'/inc/data/language.php');
+                $code_total = 0;
+                foreach ($codestats['languages'] as $l)
+                    $code_total += (int)$l['lines_code'];
 
-                $codestatsdata = array();
-
-                $others_sum = 0;
-                $i = 1;
-
-                foreach ($codestats['languages'] as $lang)
+                $construct['cstats_langs'] = array();
+                $other = 0;
+                foreach ($codestats['languages'] as $i => $l)
                 {
-                    if ($i > 4 && count($codestats['languages']) > 5)
-                        $others_sum += $lang['lines_code'];
-                    else
-                    {
-                        $count = $lang['lines_code'];
-                        $name = $language[$lang['name']];
-
-                        $codestatsdata[$name] = $count;
-                    }
-
-                    $i ++;
+                    $lines = (int)$l['lines_code'] + (int)$l['lines_comment'];
+                    $item = array('key'       => htmlspecialchars($l['name']),
+                                  'name'      => htmlspecialchars($language[$l['name']] ?? ucfirst($l['name'])),
+                                  'files'     => i18nNumber($l['files'], $this->lang),
+                                  'code'      => i18nNumber($l['lines_code'], $this->lang),
+                                  'comments'  => i18nNumber($l['lines_comment'], $this->lang),
+                                  'ratio'     => ($lines > 0) ? round($l['lines_comment'] / $lines * 100, 1) : 0,
+                                  'lines'     => i18nNumber($lines, $this->lang),
+                                  'share'     => ($code_total > 0) ? round($l['lines_code'] / $code_total * 100, 1) : 0,
+                                  'slot'      => ($i < 5) ? $i + 1 : 0);
+                    $construct['cstats_langs'][] = $item;
                 }
 
-                $construct['cstatsarray'] = $codestatsdata;
+                // Five languages in the bar, the others together
+                $construct['cstats_bar'] = array();
+                foreach ($construct['cstats_langs'] as $i => $item)
+                    if ($i < 5)
+                        $construct['cstats_bar'][] = $item;
+                    else
+                        $other += $item['share'];
+                if ($other > 0)
+                    $construct['cstats_bar'][] = array('name' => i18n('Other'), 'share' => round($other, 1), 'slot' => 0, 'key' => '');
 
-                $construct['cstats'] = $codestats;
-                $construct['first_lang_name'] = $codestats['languages'][0]['name'];
+                $construct['cstats_main'] = $construct['cstats_langs'][0];
+                $construct['cstats_files'] = i18nNumber($codestats['total']['files'] ?? 0, $this->lang);
+                $construct['cstats_lines'] = i18nNumber($codestats['total']['lines'] ?? 0, $this->lang);
+                $construct['cstats_code'] = i18nNumber($code_total, $this->lang);
+                $construct['cstats_ratio'] = $codestats['total']['comment_ratio'] ?? 0;
             }
-            else
-                $construct['cstats_exists'] = FALSE;
         }
-        else
-            $construct['cstats_exists'] = FALSE;
-
-        require_once(CT_BASEDIR.'/inc/data/language.php');
-        $construct['langs'] = $language;
-
-        $construct['o_forum'] = i18nNumber(array_sum($f_datas), $this->lang);
-        $construct['o_bugs'] = i18nNumber(array_sum($b_datas), $this->lang);
-
-        $news = getClass('project.news', $this->ct_db);
-        $construct['o_news'] = i18nNumber($news->count($this->id), $this->lang);
-
-        $doc = getClass('project.doc', $this->ct_db);
-        $construct['o_doc'] = i18nNumber($doc->count($this->id), $this->lang);
 
         return $construct;
     }

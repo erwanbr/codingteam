@@ -737,7 +737,8 @@ function i18nNumber($number, $lang)
     else
         return $number;
 
-    $virg = explode($decimal_separator, $number);
+    // PHP writes decimals with a dot, whatever the language
+    $virg = explode('.', (string)$number);
     if (isset($virg[1]))
         $decimal_number = mb_strlen($virg[1]);
     else

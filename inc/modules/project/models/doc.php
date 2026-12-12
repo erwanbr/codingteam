@@ -109,6 +109,24 @@ class Doc {
 
 
     /**
+     * Get pages
+     *
+     * List the pages of a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An array: the name of each page, the date of its latest revision and
+     *   its number of revisions.
+     */
+    function getPages($projectid)
+    {
+        return $this->ct_db->select('', '',
+                'link, MAX(datetime) AS updated, COUNT(*) AS revisions FROM projects_doc WHERE projectid = '.(int)$projectid.' GROUP BY link',
+                'ORDER BY link');
+    }
+
+
+    /**
      * Get latest
      *
      * Get 10 latest documentation pages.
