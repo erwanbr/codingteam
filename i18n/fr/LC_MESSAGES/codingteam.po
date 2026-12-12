@@ -8672,3 +8672,45 @@ msgstr "Messages : 1 non lu"
 
 msgid "Messages: %(nb)s unread"
 msgstr "Messages : %(nb)s non lus"
+
+msgid "It happens. Get a key by email, then choose a new password."
+msgstr "Ça arrive. Recevez une clé par e-mail, puis choisissez un nouveau mot de passe."
+
+msgid "Get a key"
+msgstr "Recevoir une clé"
+
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+msgid "The email holds a key, valid for 24 hours. Paste it below."
+msgstr "L'e-mail contient une clé valable 24 heures. Collez-la ci-dessous."
+
+msgid "Your email address"
+msgstr "Votre adresse e-mail"
+
+msgid "I already have a key"
+msgstr "J'ai déjà une clé"
+
+msgid "Send me a key"
+msgstr "M'envoyer une clé"
+
+msgid "Choose a new password"
+msgstr "Choisir un nouveau mot de passe"
+
+msgid "Confirm the password"
+msgstr "Confirmez le mot de passe"
+
+msgid "Your other sessions will be closed, and you will be logged in right away."
+msgstr "Vos autres sessions seront fermées et vous serez connecté immédiatement."
+
+msgid "Send a new key"
+msgstr "Envoyer une nouvelle clé"
+
+msgid "Save the password"
+msgstr "Enregistrer le mot de passe"
+
+msgid "Remember it after all?"
+msgstr "Finalement, vous vous en souvenez ?"
+
+msgid "This key is wrong or expired."
+msgstr "Cette clé est erronée ou a expiré."

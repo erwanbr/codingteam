@@ -13441,3 +13441,88 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 #page div.fm-narrow {
   margin: 0 auto;
 }
+
+
+/* PASSWORD RECOVERY (users/password) */
+#page div.pw {
+  max-width: 560px;
+}
+
+#page div.pw div.pw-sent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--tk-green) 35%, transparent);
+  border-radius: var(--ct-radius);
+  background-color: color-mix(in srgb, var(--tk-green) 9%, var(--ct-surface));
+  color: var(--ct-text);
+}
+
+#page div.pw div.pw-sent > i {
+  margin-top: 2px;
+  color: var(--tk-green);
+  font-size: 1.2em;
+}
+
+#page div.pw div.pw-sent strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+#page div.pw input.pw-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+}
+
+#page div.pw div.pw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#page div.pw div.pw-actions a {
+  font-size: 0.92em;
+}
+
+#page div.pw p.pw-note {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin: 16px 0 0;
+  color: var(--ct-text-soft);
+  font-size: 0.88em;
+}
+
+#page div.pw p.pw-note i {
+  color: var(--ct-accent);
+}
+
+#page div.pw p.pw-back {
+  margin: 18px 0 0;
+  color: var(--ct-text-soft);
+  font-size: 0.92em;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  #page div.pw div.pw-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  #page div.pw div.pw-actions a {
+    text-align: center;
+  }
+
+  #page div.pw div.pw-actions .tk-btn {
+    justify-content: center;
+  }
+}
+
+

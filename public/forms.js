@@ -221,8 +221,12 @@
     });
     var match = root.querySelector('[data-fm-match]');
     if (match) {
-      var first = field('password1');
-      var second = field('password2');
+      // data-fm-match="first,second" names the two fields, the default is
+      // the pair of the account form
+      var names = (match.getAttribute('data-fm-match').indexOf(',') > 0)
+        ? match.getAttribute('data-fm-match').split(',') : ['password1', 'password2'];
+      var first = field(names[0]);
+      var second = field(names[1]);
       var check = function () {
         if (!second.value) {
           match.textContent = '';

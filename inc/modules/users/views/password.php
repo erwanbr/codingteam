@@ -34,7 +34,8 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Password recovering'));
+        $this->metatags = array('title' => i18n('Password recovering'),
+                                'javascript' => 'public/forms.js');
 
         // Exit if logged
         if ($this->ct_session->isLogged())
@@ -206,6 +207,14 @@ class View {
 
         $construct['form_error'] = $this->form_error;
         $construct['form_info'] = $this->form_info;
+
+        // The second step once the key is sent, asked for or being used
+        $construct['form_step'] = (is_string($this->form_info) || isset($_POST['key']) ||
+                                   (isset($this->page[3]) && $this->page[3] == 'key')) ? 2 : 1;
+        $construct['form_mail'] = (isset($_POST['mail']) && is_scalar($_POST['mail'])) ?
+                                  htmlspecialchars($_POST['mail']) : '';
+        $construct['form_key'] = (isset($_POST['key']) && is_scalar($_POST['key'])) ?
+                                 htmlspecialchars(trim($_POST['key'])) : '';
 
         return $construct;
     }

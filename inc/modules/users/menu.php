@@ -49,7 +49,7 @@ class UsersMenu {
 
         $show = TRUE;
         // These pages have their own buttons
-        if (isset($this->page[2]) && in_array($this->page[2], array('messages', 'show', 'briefcase', 'register')))
+        if (isset($this->page[2]) && in_array($this->page[2], array('messages', 'show', 'briefcase', 'register', 'password')))
             $show = FALSE;
 
         if ($show)
