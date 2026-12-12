@@ -9272,3 +9272,12 @@ msgstr "Les règles de cette forge"
 
 msgid "Who runs this forge, and why"
 msgstr "Qui fait vivre cette forge, et pourquoi"
+
+msgid "Find among %(n)s projects"
+msgstr "Chercher parmi %(n)s projets"
+
+msgid "Find a project by its name"
+msgstr "Trouver un projet par son nom"
+
+msgid "Find"
+msgstr "Trouver"

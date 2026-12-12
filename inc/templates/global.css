@@ -17337,3 +17337,141 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
     display: block;
   }
 }
+
+/* Home page: a filter for the forges with many projects */
+#page form.hm-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0 6px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid {color_200};
+  border-radius: var(--ct-radius-pill);
+  background-color: var(--ct-surface);
+}
+
+#page form.hm-filter:focus-within {
+  border-color: var(--ct-accent);
+  box-shadow: 0 0 0 3px var(--ct-accent-ring);
+}
+
+#page form.hm-filter > i {
+  color: var(--ct-text-muted);
+  font-size: 0.85em;
+}
+
+#page form.hm-filter input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#page form.hm-filter .tk-btn {
+  border-radius: var(--ct-radius-pill);
+}
+
+#page div.hm-pagination span.hm-gap {
+  align-self: center;
+  padding: 0 4px;
+  color: var(--ct-text-muted);
+}
+
+/* Home page: the life of the forge, as light cards */
+#page section.hm-life details.statcard {
+  --hm-c: {color_500};
+  border: 1px solid {color_200};
+  background-color: var(--ct-surface);
+  background-image: none;
+  color: {color_900};
+}
+
+#page section.hm-life details.statcard2 { --hm-c: #14a39a; }
+#page section.hm-life details.statcard3 { --hm-c: #e0912f; }
+#page section.hm-life details.statcard4 { --hm-c: #7c4ddb; }
+#page section.hm-life details.statcard5 { --hm-c: #3aa757; }
+#page section.hm-life details.statcard6 { --hm-c: #e0606e; }
+
+#page section.hm-life details.statcard:hover {
+  border-color: {color_300};
+}
+
+#page section.hm-life details.statcard summary {
+  grid-template-columns: 48px 1fr auto;
+  column-gap: 12px;
+}
+
+#page section.hm-life details.statcard summary:focus-visible {
+  outline-color: var(--hm-c);
+}
+
+#page section.hm-life span.statcard_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--hm-c) 14%, transparent);
+  color: var(--hm-c);
+  font-size: 1.1em;
+}
+
+#page section.hm-life span.statcard_label strong {
+  color: {color_900};
+}
+
+#page section.hm-life span.statcard_trend {
+  color: var(--ct-text-muted);
+  opacity: 1;
+}
+
+#page section.hm-life span.statcard_more {
+  color: var(--ct-text-muted);
+}
+
+#page section.hm-life svg.statcard_spark rect {
+  fill: var(--hm-c);
+  opacity: 0.3;
+}
+
+#page section.hm-life svg.statcard_spark rect:last-of-type {
+  opacity: 0.8;
+}
+
+#page section.hm-life svg.statcard_spark rect:hover {
+  opacity: 1;
+}
+
+#page section.hm-life div.statcard_detail {
+  margin: 0 -1px;
+  border: 1px solid {color_200};
+  border-top: 1px solid {color_200};
+  background-color: var(--ct-surface);
+  background-image: none;
+  color: {color_900};
+}
+
+#page section.hm-life div.statcard_detail h3,
+#page section.hm-life div.statcard_detail a {
+  color: {color_900};
+}
+
+#page section.hm-life div.statcard_detail h3 {
+  color: var(--hm-c);
+  opacity: 1;
+}
+
+#page section.hm-life div.statcard_detail li:hover {
+  background-color: {color_100};
+}
+
+#page section.hm-life div.statcard_detail li span.text_minus,
+#page section.hm-life div.statcard_detail p {
+  color: var(--ct-text-muted);
+  opacity: 1;
+}

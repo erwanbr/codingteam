@@ -83,6 +83,15 @@
           </nav>
         </div>
 
+        <?php if ($nb_prj > 15): ?>
+          <form action="search/" method="get" class="hm-filter" role="search">
+            <input type="hidden" name="in" value="projects" />
+            <i class="fas fa-filter"></i>
+            <input type="search" name="keyword" placeholder="<?=i18n('Find among %(n)s projects', array('n' => $nb_prj));?>" aria-label="<?=i18n('Find a project by its name');?>" />
+            <button type="submit" class="tk-btn tk-btn-small"><?=i18n('Find');?></button>
+          </form>
+        <?php endif; ?>
+
         <?php if ($nb_prj > 0): ?>
           <ul class="hm-list">
             <?php foreach ($projects as $project): ?>
@@ -110,7 +119,7 @@
 
         <?php if ($nb_prj > 15): ?>
           <div class="pagination_box hm-pagination">
-            <div class="pagination_list"><?=$pagination['list'];?></div>
+            <div class="pagination_list"><?=str_replace('<strong>…</strong>', '<span class="hm-gap">…</span>', $pagination['list']);?></div>
             <div class="pagination_infos"><?=$pagination['infos'];?></div>
           </div>
         <?php endif; ?>
@@ -179,13 +188,15 @@
   </div>
 
   <?php if ($is_home): ?>
+  <?php $hm_life_icons = array('projects' => 'fa-folder-open', 'users' => 'fa-users', 'bugs' => 'fa-tasks',
+                                'commits' => 'fa-code-branch', 'forum' => 'fa-comments', 'doc' => 'fa-book'); ?>
   <section class="hm-life">
     <h2><i class="fas fa-heartbeat"></i><?=i18n('Life of the forge');?></h2>
     <div class="homestats" id="homestats">
     <?php foreach ($stats_cards as $card): ?>
       <details class="statcard statcard<?=$card['num'];?>" name="homestats">
         <summary>
-          <span class="statcard_icon" style="background-image: url('<?=$card['icon'];?>');"></span>
+          <span class="statcard_icon"><i class="fas <?=($hm_life_icons[$card['key']] ?? 'fa-chart-bar');?>"></i></span>
           <span class="statcard_label"><?=$card['label'];?></span>
           <span class="statcard_trend<?php if ($card['recent'] == 0): ?> statcard_trend_none<?php endif; ?>"><?=$card['trend'];?></span>
           <svg class="statcard_spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="<?=i18n('Last 12 months');?>">
