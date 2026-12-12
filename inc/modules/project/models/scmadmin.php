@@ -193,6 +193,10 @@ cd ".CT_BASEDIR."/scripts/miscellaneous
         else
             exit('Error.');
 
+        // No password file yet: nobody to remove
+        if (!is_file($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd'))
+            return TRUE;
+
         if (is_dir($this->basedir.'/public/'.$p.'/'.$this->project))
         {
             $file = fopen($this->basedir.'/public/'.$p.'/_authz/'.$this->project.'.passwd', 'r');

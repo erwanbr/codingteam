@@ -928,10 +928,13 @@ function sendmail($subject, $text, $to, $db)
     'MIME-Version: 1.0'."\r\n".
     'Content-type: text/plain; charset=utf-8'."\r\n";
 
-    if (mail($to, $subject, $text_, $headers))
-        return TRUE;
+    // A server without a mail transport makes mail() warn: the callers
+    // already tell the member when the mail could not be sent
+    set_error_handler(function () { return TRUE; });
+    $sent = mail($to, $subject, $text_, $headers);
+    restore_error_handler();
 
-    return FALSE;
+    return (bool)$sent;
 }
 
 
