@@ -54,6 +54,8 @@ class I18n {
     {
         $allids = array();
         $goodids = array();
+        $stats = array('strings' => 0, 'new' => 0, 'obsolete' => 0,
+                       'translations' => 0, 'known' => 0, 'fuzzy' => 0);
 
         $req = $this->ct_db->select('projects_i18n',
                                     array('projectid' => $projectid));
@@ -62,6 +64,10 @@ class I18n {
 
         foreach ($content as $item)
         {
+            $stats['strings'] ++;
+            if (!empty($item['fuzzy']))
+                $stats['fuzzy'] ++;
+
             $refs = implode(' ', $item['refs']);
             $msgid = $item['msgid'];
             $msgstr = $item['msgstr'];
@@ -69,21 +75,38 @@ class I18n {
             $istxt = $this->ct_db->select('projects_i18n',
                                           array('projectid' => $projectid,
                                                 'text'      => $msgid));
-            if (count($istxt) == 1)
+            if (count($istxt) >= 1)
             {
                 array_push($goodids, $istxt[0]['id']);
 
                 if ($type == 'pot')
                 {
-                    if ($istxt[0]['references'] != $refs)
+                    if ($istxt[0]['references'] != $refs || !$istxt[0]['is_active'])
                         $this->ct_db->update('projects_i18n',
                                              array('references' => $refs,
                                                    'is_active'  => TRUE),
                                              array('projectid'  => $projectid,
                                                    'text'       => $msgid));
                 }
-                elseif ($type == 'po' && !empty($msgstr))
+                elseif ($type == 'po' && $msgstr !== '')
                 {
+                    // A translation already proposed is not a new one: an
+                    // old file imported again does not undo later changes
+                    $known = FALSE;
+                    $props = $this->ct_db->select('projects_i18n_proposals',
+                                                  array('text_id' => $istxt[0]['id'],
+                                                        'lang'    => $lang), 'text');
+                    foreach ($props as $prop)
+                        if ($prop['text'] === $msgstr)
+                            $known = TRUE;
+                    if ($known)
+                    {
+                        $stats['known'] ++;
+                        continue;
+                    }
+
+                    $stats['translations'] ++;
+
                     self::pushProposal($projectid, $istxt[0]['id'],
                                         array('author' => $_SESSION['id'],
                                               'string' => $msgstr,
@@ -103,6 +126,7 @@ class I18n {
                                                  'is_active'     => TRUE));
 
                 array_push($goodids, $id);
+                $stats['new'] ++;
             }
         }
 
@@ -114,7 +138,10 @@ class I18n {
                                      array('is_active' => FALSE),
                                      array('projectid'  => $projectid,
                                            'id'         => $item));
+            $stats['obsolete'] = count($array);
         }
+
+        return $stats;
     }
 
 
@@ -205,9 +232,9 @@ class I18n {
         if (isset($addwhere['is_translated']))
         {
             if ($addwhere['is_translated'])
-                $where .= ' B.is_translated LIKE "%'.$lang.'%" AND';
+                $where .= ' CONCAT("-", B.is_translated) LIKE "%-'.$lang.'-%" AND';
             elseif (!$addwhere['is_translated'])
-                $where .= ' B.is_translated NOT LIKE "%'.$lang.'%" AND';
+                $where .= ' CONCAT("-", B.is_translated) NOT LIKE "%-'.$lang.'-%" AND';
 
             unset($addwhere['is_translated']);
         }
@@ -266,11 +293,14 @@ class I18n {
     {
         $result = array();
 
+        // The translated state is checked below: a LIKE on the language
+        // code would mix pt and pt_BR
+        $translated = NULL;
         if (isset($addwhere['is_translated']))
-            if ($addwhere['is_translated'])
-                $addwhere['is_translated'] = array($lang, 'LIKE');
-            elseif (!$addwhere['is_translated'])
-                $addwhere['is_translated'] = array($lang, 'NOT LIKE');
+        {
+            $translated = (bool)$addwhere['is_translated'];
+            unset($addwhere['is_translated']);
+        }
 
         $where = array('projectid' => $projectid);
         foreach ($addwhere as $key => $value)
@@ -280,14 +310,105 @@ class I18n {
 
         foreach ($req as $item)
         {
+            if (!is_null($translated) &&
+                in_array($lang, explode('-', $item['is_translated'])) != $translated)
+                continue;
+
             $props = $this->ct_db->select('projects_i18n_proposals',
                                           array('text_id' => $item['id'],
-                                                'lang'    => $lang));
+                                                'lang'    => $lang), '*',
+                                          'ORDER BY id ASC');
 
             array_push($result, array($item, $props));
         }
 
         return $result;
+    }
+
+
+    /**
+     * Get catalog
+     *
+     * Get every active string of a project with its proposals in a
+     * language, in two requests.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $lang
+     *   The lang.
+     * @return
+     *   An array of arrays: the string and its proposals, oldest first.
+     */
+    public function getCatalog($projectid, $lang)
+    {
+        $strings = $this->ct_db->select('projects_i18n',
+                                        array('projectid' => (int)$projectid,
+                                              'is_active' => 1),
+                                        '*', 'ORDER BY id ASC');
+
+        $props = array();
+        $sql = $this->ct_db->select('', '',
+                 'A.* FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE B.projectid='.(int)$projectid.' AND B.is_active=1 AND A.lang="'.preg_replace('/[^A-Za-z_]/', '', $lang).'"',
+                 'ORDER BY A.id ASC');
+        foreach ($sql as $prop)
+            $props[$prop['text_id']][] = $prop;
+
+        $result = array();
+        foreach ($strings as $item)
+            $result[] = array($item, isset($props[$item['id']]) ? $props[$item['id']] : array());
+
+        return $result;
+    }
+
+
+    /**
+     * Get summary
+     *
+     * Get, for each language, the number of translated active strings and
+     * of contributors, and the latest proposal.
+     * @param $projectid
+     *   The project's identifier.
+     * @return
+     *   An array: the number of active strings, and the languages.
+     */
+    public function getSummary($projectid)
+    {
+        $projectid = (int)$projectid;
+
+        $req = $this->ct_db->select('', '', 'COUNT(*) AS nb FROM `projects_i18n` WHERE is_active=1 AND projectid='.$projectid);
+        $total = (int)$req[0]['nb'];
+
+        $langs = array();
+        $sql = $this->ct_db->select('', '',
+                 'A.lang, COUNT(DISTINCT A.text_id) AS translated, COUNT(DISTINCT A.authorid) AS contributors, MAX(A.id) AS latest FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE B.is_active=1 AND B.projectid='.$projectid.' GROUP BY A.lang');
+        foreach ($sql as $item)
+        {
+            $latest = $this->ct_db->select('projects_i18n_proposals',
+                                           array('id' => $item['latest']));
+            $langs[$item['lang']] = array('translated'   => (int)$item['translated'],
+                                          'contributors' => (int)$item['contributors'],
+                                          'latest'       => (count($latest) == 1) ? $latest[0] : FALSE);
+        }
+
+        return array($total, $langs);
+    }
+
+
+    /**
+     * Get recent proposals
+     *
+     * Get the latest proposals of a project.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $limit
+     *   The number of proposals.
+     * @return
+     *   The proposals with the original text.
+     */
+    public function getRecentProposals($projectid, $limit=8)
+    {
+        return $this->ct_db->select('', '',
+                 'A.*, B.text AS base_text FROM `projects_i18n_proposals` A INNER JOIN `projects_i18n` B ON A.text_id = B.id WHERE B.projectid='.(int)$projectid,
+                 'ORDER BY A.id DESC LIMIT '.(int)$limit);
     }
 
 
@@ -468,20 +589,33 @@ array('projects_i18n.projectid'        => $projectid,
      * @param $id
      *   The identifier.
      */
-    public function deleteProposal($lang, $stringid, $id)
+    public function deleteProposal($lang, $stringid, $id, $projectid=NULL)
     {
+        // The proposal must be one of this string, in this project
+        $orig = $this->ct_db->select('projects_i18n',
+                                     array('id' => $stringid));
+        if (count($orig) != 1 ||
+            (!is_null($projectid) && $orig[0]['projectid'] != $projectid))
+            return FALSE;
+
+        $prop = $this->ct_db->select('projects_i18n_proposals',
+                                     array('id' => $id, 'lang' => $lang,
+                                           'text_id' => $stringid));
+        if (count($prop) != 1)
+            return FALSE;
+
         // Delete the proposal translation
         $this->ct_db->delete('projects_i18n_proposals',
                              array('lang' => $lang, 'id' => $id));
 
-        // Update the original translation status if needed
+        // Update the original translation status if no other proposal
+        // exists in this language
         $istxt = $this->ct_db->select('projects_i18n_proposals',
-                                      array('text_id' => $stringid));
+                                      array('text_id' => $stringid,
+                                            'lang'    => $lang));
 
         if (count($istxt) == 0)
         {
-            $orig = $this->ct_db->select('projects_i18n',
-                                         array('id' => $stringid));
 
             $translated = $orig[0]['is_translated'];
             $etrans = explode('-', $translated);
@@ -495,6 +629,8 @@ array('projects_i18n.projectid'        => $projectid,
                                      array('is_translated' => $ntrans),
                                      array('id'            => $stringid));
         }
+
+        return TRUE;
     }
 
 
@@ -507,6 +643,13 @@ array('projects_i18n.projectid'        => $projectid,
      */
     public function clean($projectid)
     {
+        // The proposals first, or they would stay without their strings
+        $strings = $this->ct_db->select('projects_i18n',
+                                        array('projectid' => $projectid), 'id');
+        foreach ($strings as $item)
+            $this->ct_db->delete('projects_i18n_proposals',
+                                 array('text_id' => $item['id']));
+
         $this->ct_db->delete('projects_i18n', array('projectid' => $projectid));
     }
 }
@@ -514,8 +657,17 @@ array('projects_i18n.projectid'        => $projectid,
 
 /**
  * Gettext class
+ *
+ * The strings are stored as they are written in a PO file, that is with
+ * their escapes (\n, \", \\…). A string with a context is stored as
+ * "context\x04msgid" and a plural one as "msgid\nmsgid_plural": a real line
+ * break never appears in an escaped PO string, so it can split the forms.
+ * The plural translations are stored the same way, one form per line.
  */
 class Gettext {
+
+    const CONTEXT_SEP = "\x04";
+    const FORM_SEP = "\n";
 
 
     /**
@@ -525,100 +677,267 @@ class Gettext {
      * @param $file_
      *   The file.
      * @return
-     *   An array.
+     *   An array of entries: refs, msgid, msgstr (both stored forms),
+     *   fuzzy and plural.
      */
     public static function import($file_)
     {
+        $content = @file_get_contents($file_);
+        if ($content === FALSE)
+            return array();
+
+        // Byte order mark and Windows or old Mac line endings
+        if (substr($content, 0, 3) == "\xEF\xBB\xBF")
+            $content = substr($content, 3);
+        $content = str_replace(array("\r\n", "\r"), "\n", $content);
+
         $document = array();
+        $entry = self::emptyEntry();
+        $last = FALSE;
 
-        $refs = array();
-        $msgid = $msgstr = '';
-
-        $file = file($file_);
-        $lines = count($file);
-        $l = 0;
-
-        for ($l=0; $l <= $lines; $l++)
+        foreach (explode("\n", $content) as $line)
         {
-            if (isset($file[$l]) && mb_stripos($file[$l], '#') === 0)
+            $line = trim($line);
+
+            if ($line === '')
             {
-                switch (mb_substr($file[$l], 1, 1))
-                {
-                    case ':':
-                        $ref = mb_substr($file[$l], 2);
-                        $eref = explode(' ', $ref);
-                        array_shift($eref);
-
-                        foreach ($eref as $ref)
-                            array_push($refs, mb_substr($ref, 0, -1));
-
-                        unset($ref);
-                        unset($eref);
-                        break;
-                }
+                self::closeEntry($entry, $document);
+                $entry = self::emptyEntry();
+                $last = FALSE;
+                continue;
             }
 
-            if (isset($file[$l]) && mb_stripos($file[$l], 'msgid ') === 0)
+            if ($line[0] == '#')
             {
-                if ((mb_stripos($file[$l], '"') + 1) ==
-                     mb_strrpos($file[$l], '"'))
+                // A comment after the strings starts a new entry
+                if ($entry['msgid'] !== NULL && count($entry['msgstr']) > 0)
                 {
-                    while (mb_stripos($file[$l + 1], '"') === 0)
-                    {
-                        $l ++;
+                    self::closeEntry($entry, $document);
+                    $entry = self::emptyEntry();
+                }
 
-                        $line = mb_substr($file[$l], mb_stripos($file[$l], '"'));
-                        $msgid .= mb_substr($line, 1, mb_strlen($line) - 3);
-                    }
-                }
-                else
+                $kind = substr($line, 1, 1);
+                if ($kind == ':')
                 {
-                    $start = mb_stripos($file[$l], '"') + 1;
-                    $len = mb_strrpos($file[$l], '"') - 7;
-                    $msgid = mb_substr($file[$l], $start, $len);
+                    foreach (preg_split('/\s+/', trim(substr($line, 2))) as $ref)
+                        if ($ref !== '')
+                            $entry['refs'][] = $ref;
                 }
+                elseif ($kind == ',')
+                {
+                    foreach (explode(',', substr($line, 2)) as $flag)
+                        if (trim($flag) == 'fuzzy')
+                            $entry['fuzzy'] = TRUE;
+                }
+                elseif ($kind == '~')
+                    $entry['obsolete'] = TRUE;
+
+                $last = FALSE;
+                continue;
             }
 
-            if (isset($file[$l]) && mb_stripos($file[$l], 'msgstr ') === 0)
+            if ($line[0] == '"')
             {
-                if ((mb_stripos($file[$l], '"') + 1) ==
-                     mb_strrpos($file[$l], '"'))
-                {
-                    if (isset($file[$l + 1]))
-                    {
-                        while (stripos($file[$l + 1], '"') === 0)
-                        {
-                            $l ++;
+                $str = self::quoted($line);
+                if ($last === 'msgctxt')
+                    $entry['msgctxt'] .= $str;
+                elseif ($last === 'msgid')
+                    $entry['msgid'] .= $str;
+                elseif ($last === 'msgid_plural')
+                    $entry['msgid_plural'] .= $str;
+                elseif (is_int($last))
+                    $entry['msgstr'][$last] .= $str;
+                continue;
+            }
 
-                            $line = mb_substr($file[$l], mb_stripos($file[$l], '"'));
+            if (!preg_match('/^(msgctxt|msgid_plural|msgid|msgstr(?:\[(\d+)\])?)\s+(".*)$/', $line, $match))
+                continue;
 
-                            $line_ = mb_substr($line, 1, mb_strlen($line) - 2);
-                            if (mb_substr($line_, mb_strlen($line_) - 1, 1) == '"')
-                               $line_ = mb_substr($line, 1, mb_strlen($line) - 3);
+            $keyword = $match[1];
+            $str = self::quoted($match[3]);
 
-                           $msgstr .= $line_;
-                       }
-                    }
-                }
-                else
-                {
-                    $start = mb_stripos($file[$l], '"') + 1;
-                    $len = mb_strrpos($file[$l], '"') - 8;
-                    $msgstr = mb_substr($file[$l], $start, $len);
-                }
+            // A new msgctxt or msgid after the translation starts a new entry
+            if (($keyword == 'msgctxt' || $keyword == 'msgid') && count($entry['msgstr']) > 0)
+            {
+                self::closeEntry($entry, $document);
+                $entry = self::emptyEntry();
+            }
 
-                if (!empty($msgid))
-                    array_push($document,
-                        array('refs'   => $refs,
-                              'msgid'  => $msgid,
-                              'msgstr' => $msgstr));
-
-                $refs = array();
-                $msgid = $msgstr = '';
+            if ($keyword == 'msgctxt' || $keyword == 'msgid' || $keyword == 'msgid_plural')
+            {
+                $entry[$keyword] = $str;
+                $last = $keyword;
+            }
+            else
+            {
+                $form = (isset($match[2]) && $match[2] !== '') ? (int)$match[2] : 0;
+                $entry['msgstr'][$form] = $str;
+                $last = $form;
             }
         }
 
+        self::closeEntry($entry, $document);
+
         return $document;
+    }
+
+
+    private static function emptyEntry()
+    {
+        return array('refs' => array(), 'fuzzy' => FALSE, 'obsolete' => FALSE,
+                     'msgctxt' => NULL, 'msgid' => NULL,
+                     'msgid_plural' => NULL, 'msgstr' => array());
+    }
+
+
+    private static function closeEntry($entry, &$document)
+    {
+        // The header (empty msgid) and the obsolete entries are left out
+        if ($entry['msgid'] === NULL || $entry['msgid'] === '' || $entry['obsolete'])
+            return;
+
+        $plural = ($entry['msgid_plural'] !== NULL);
+
+        $msgid = $entry['msgid'];
+        if ($plural)
+            $msgid .= self::FORM_SEP.$entry['msgid_plural'];
+        if ($entry['msgctxt'] !== NULL)
+            $msgid = $entry['msgctxt'].self::CONTEXT_SEP.$msgid;
+
+        ksort($entry['msgstr']);
+        $forms = array_values($entry['msgstr']);
+
+        // A translation is kept only when no form is missing
+        $msgstr = '';
+        if (!$entry['fuzzy'] && count($forms) > 0 && !in_array('', $forms, TRUE))
+            $msgstr = implode(self::FORM_SEP, $forms);
+
+        $document[] = array('refs'   => $entry['refs'],
+                            'msgid'  => $msgid,
+                            'msgstr' => $msgstr,
+                            'fuzzy'  => $entry['fuzzy'],
+                            'plural' => $plural);
+    }
+
+
+    /**
+     * The content of a quoted PO string, still escaped
+     */
+    private static function quoted($str)
+    {
+        $str = trim($str);
+        if (strlen($str) >= 2 && $str[0] == '"' && substr($str, -1) == '"')
+            return substr($str, 1, -1);
+
+        return '';
+    }
+
+
+    /**
+     * Split
+     *
+     * Split a stored string.
+     * @param $text
+     *   The stored msgid.
+     * @return
+     *   An array: context (or FALSE), and the forms (one, or the singular
+     *   and the plural).
+     */
+    public static function split($text)
+    {
+        $context = FALSE;
+        $pos = strpos($text, self::CONTEXT_SEP);
+        if ($pos !== FALSE)
+        {
+            $context = substr($text, 0, $pos);
+            $text = substr($text, $pos + 1);
+        }
+
+        return array($context, explode(self::FORM_SEP, $text));
+    }
+
+
+    /**
+     * Forms
+     *
+     * The forms of a stored translation.
+     */
+    public static function forms($text)
+    {
+        return explode(self::FORM_SEP, $text);
+    }
+
+
+    /**
+     * Unescape
+     *
+     * The real text of an escaped PO string.
+     */
+    public static function unescape($str)
+    {
+        return preg_replace_callback('/\\\\(.)/s', function ($m) {
+            $map = array('n' => "\n", 't' => "\t", 'r' => "\r", '"' => '"', '\\' => '\\', 'a' => "\x07", 'b' => "\x08", 'f' => "\x0c", 'v' => "\x0b");
+            return isset($map[$m[1]]) ? $map[$m[1]] : $m[0];
+        }, $str);
+    }
+
+
+    /**
+     * Escape
+     *
+     * Escape a real text (such as a translation typed in a form) as a PO
+     * string.
+     */
+    public static function escape($str)
+    {
+        $str = str_replace(array("\r\n", "\r"), "\n", $str);
+        $str = preg_replace('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', '', $str);
+
+        return strtr($str, array('\\' => '\\\\', '"' => '\\"', "\n" => '\\n', "\t" => '\\t'));
+    }
+
+
+    /**
+     * Plural forms
+     *
+     * The plural forms of a language.
+     * @param $lang
+     *   The language code.
+     * @return
+     *   An array: the number of forms, the C expression for the
+     *   Plural-Forms header and examples of numbers for each form.
+     */
+    public static function pluralForms($lang)
+    {
+        static $families = array(
+            array(2, 'n != 1', array('1', '0, 2, 3, 4, 5…'), 'aa ab ad ae af an as av ay az ba bg bh bi bm bn ca ce ch co cr cu cv da de dv ee el en eo es et eu fi fj fo fy gl gn gu gv ha he hi ho ht hu hz ia ie ig ik io it iu kg ki kj kk kl kn kr ks ku kv kw ky la lb lg li lu mh mi ml mn mr na nb nd ne ng nl nn no nr nv ny oj om or os pa pi ps pt qu rm rn rw sa sc sd se sg si sm sn so sq ss st sv sw ta te tg tk tl tn to ts tw ty ur ve vo wo xh yi yo za zu sa_NO'),
+            array(2, 'n > 1', array('0, 1', '2, 3, 4, 5, 6…'), 'ak am br fa ff fr hy ln mg oc ti tr uz wa pt_BR'),
+            array(6, 'n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5', array('0', '1', '2', '3, 4, 5, 6, 7…', '11, 12, 13, 14, 15…', '100, 101, 102, 200, 201…'), 'ar'),
+            array(3, 'n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2', array('1, 21, 31, 41, 51…', '2, 3, 4, 22, 23…', '0, 5, 6, 7, 8…'), 'be bs hr ru sr uk'),
+            array(1, '0', array('0, 1, 2, 3, 4…'), 'bo dz id ii ja jv ka km ko lo ms my su th tt ug vi zh'),
+            array(3, '(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2', array('1', '2, 3, 4', '0, 5, 6, 7, 8…'), 'cs sk'),
+            array(4, '(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3', array('1', '2', '0, 3, 4, 5, 6…', '8, 11'), 'cy'),
+            array(5, 'n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>6 && n<11) ? 3 : 4', array('1', '2', '3, 4, 5, 6', '7, 8, 9, 10', '0, 11, 12, 13, 14…'), 'ga'),
+            array(4, '(n==1 || n==11) ? 0 : (n==2 || n==12) ? 1 : (n > 2 && n < 20) ? 2 : 3', array('1, 11', '2, 12', '3, 4, 5, 6, 7…', '0, 20, 21, 22, 23…'), 'gd'),
+            array(2, 'n%10!=1 || n%100==11', array('1, 21, 31, 41, 51…', '0, 2, 3, 4, 5…'), 'is'),
+            array(3, 'n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2', array('1, 21, 31, 41, 51…', '2, 3, 4, 5, 6…', '0, 10, 11, 12, 13…'), 'lt'),
+            array(3, 'n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2', array('1, 21, 31, 41, 51…', '2, 3, 4, 5, 6…', '0'), 'lv'),
+            array(2, 'n==1 || n%10==1 ? 0 : 1', array('1, 11, 21, 31, 41…', '0, 2, 3, 4, 5…'), 'mk'),
+            array(3, 'n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2', array('1', '0, 2, 3, 4, 5…', '20, 21, 22, 23, 24…'), 'mo ro'),
+            array(4, 'n==1 ? 0 : n==0 || ( n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20 ) ? 2 : 3', array('1', '0, 2, 3, 4, 5…', '11, 12, 13, 14, 15…', '20, 21, 22, 23, 24…'), 'mt'),
+            array(3, 'n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2', array('1', '2, 3, 4, 22, 23…', '0, 5, 6, 7, 8…'), 'pl'),
+            array(4, 'n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3', array('1, 101, 201, 301, 401…', '2, 102, 202, 302, 402…', '3, 4, 103, 104, 203…', '0, 5, 6, 7, 8…'), 'sl'),
+        );
+
+        foreach ($families as $family)
+            if (in_array($lang, explode(' ', $family[3])))
+                return array($family[0], $family[1], $family[2]);
+
+        $base = explode('_', $lang);
+        if ($base[0] != $lang)
+            return self::pluralForms($base[0]);
+
+        return array($families[0][0], $families[0][1], $families[0][2]);
     }
 
 
@@ -633,6 +952,10 @@ class Gettext {
      */
     public static function export($phpstruct, $lang, $name)
     {
+        // Without language, the template (.pot)
+        if ($lang === FALSE)
+            return self::exportTemplate($phpstruct, $name);
+
         // Header
         global $shutdown_i18n;
         $shutdown_i18n = TRUE;
@@ -642,6 +965,16 @@ class Gettext {
 
         $shutdown_i18n = FALSE;
 
+        list($nplurals, $plural) = self::pluralForms($lang);
+
+        // The date of the latest translation: the same translations give
+        // the same file
+        $revision = '';
+        foreach ($phpstruct as $item)
+            if (count($item[1]) >= 1 && $item[1][0]['datetime'] > $revision)
+                $revision = $item[1][0]['datetime'];
+        $revision = ($revision !== '') ? date('Y-m-d H:iO', strtotime($revision)) : date('Y-m-d H:iO');
+
         $content = "# ".$en_lang." translations for ".$name." package.\n".
                    "# This file is distributed under the same license as".
                    " the ".$name." package.\n".
@@ -649,8 +982,64 @@ class Gettext {
                    CT_BASEURL.">.\n".
                    "msgid \"\"\n".
                    "msgstr \"\"\n".
-                   "\"Project-Id-Version: ".$name."\\n\"\n".
-                   "\"PO-Revision-Date: ".date('Y-m-d H:i:s')."\\n\"\n".
+                   "\"Project-Id-Version: ".self::escape($name)."\\n\"\n".
+                   "\"PO-Revision-Date: ".$revision."\\n\"\n".
+                   "\"Language: ".$lang."\\n\"\n".
+                   "\"MIME-Version: 1.0\\n\"\n".
+                   "\"Content-Type: text/plain; charset=UTF-8\\n\"\n".
+                   "\"Content-Transfer-Encoding: 8bit\\n\"\n".
+                   "\"Plural-Forms: nplurals=".$nplurals."; plural=".(($nplurals == 1) ? '0' : '('.$plural.')').";\\n\"\n\n";
+
+        foreach ($phpstruct as $item)
+        {
+            $totranslate = $item[0];
+            $translated = $item[1];
+
+            $s = ($totranslate['is_active']) ? '' : '#~ ';
+
+            $refs = '';
+            if (trim($totranslate['references']) !== '' && $totranslate['is_active'])
+                foreach (explode(' ', $totranslate['references']) as $r)
+                    if ($r !== '')
+                        $refs .= "#: ".$r."\n";
+
+            list($context, $msgid) = self::split($totranslate['text']);
+            $msgstr = (count($translated) >= 1) ? self::forms($translated[0]['text']) : array();
+
+            $content .= $refs;
+            if ($context !== FALSE)
+                $content .= $s."msgctxt \"".$context."\"\n";
+            $content .= $s."msgid \"".$msgid[0]."\"\n";
+
+            if (count($msgid) > 1)
+            {
+                $content .= $s."msgid_plural \"".$msgid[1]."\"\n";
+                for ($i = 0; $i < $nplurals; $i++)
+                    $content .= $s."msgstr[".$i."] \"".(isset($msgstr[$i]) ? $msgstr[$i] : '')."\"\n";
+            }
+            else
+                $content .= $s."msgstr \"".((count($msgstr) > 0) ? $msgstr[0] : '')."\"\n";
+
+            $content .= "\n";
+        }
+
+        return $content;
+    }
+
+
+    /**
+     * Export template
+     *
+     * Create a Gettext template (.pot) with the active strings.
+     */
+    public static function exportTemplate($phpstruct, $name)
+    {
+        $content = "# Translation template for ".$name.".\n".
+                   "# This file was exported from CodingTeam at <".CT_BASEURL.">.\n".
+                   "#, fuzzy\n".
+                   "msgid \"\"\n".
+                   "msgstr \"\"\n".
+                   "\"Project-Id-Version: ".self::escape($name)."\\n\"\n".
                    "\"MIME-Version: 1.0\\n\"\n".
                    "\"Content-Type: text/plain; charset=UTF-8\\n\"\n".
                    "\"Content-Transfer-Encoding: 8bit\\n\"\n\n";
@@ -658,31 +1047,386 @@ class Gettext {
         foreach ($phpstruct as $item)
         {
             $totranslate = $item[0];
-            $translated = $item[1];
+            if (!$totranslate['is_active'])
+                continue;
 
-            if ($totranslate['is_active'])
-                $s = '';
+            foreach (explode(' ', $totranslate['references']) as $r)
+                if ($r !== '')
+                    $content .= "#: ".$r."\n";
+
+            list($context, $msgid) = self::split($totranslate['text']);
+            if ($context !== FALSE)
+                $content .= "msgctxt \"".$context."\"\n";
+            $content .= "msgid \"".$msgid[0]."\"\n";
+            if (count($msgid) > 1)
+                $content .= "msgid_plural \"".$msgid[1]."\"\n".
+                            "msgstr[0] \"\"\n".
+                            "msgstr[1] \"\"\n\n";
             else
-                $s = '#~ ';
-
-            $refs = "";
-            $_r = explode(' ', $totranslate['references']);
-            foreach ($_r as $r)
-                $refs .= "#: ".$r."\n";
-
-            $msgid = $totranslate['text'];
-
-            if (count($translated) == 1)
-                $msgstr = $translated[0]['text'];
-            else
-                $msgstr = '';
-
-            $content .= $refs.
-                        $s."msgid \"".$msgid."\"\n".
-                        $s."msgstr \"".$msgstr."\"\n\n";
+                $content .= "msgstr \"\"\n\n";
         }
 
         return $content;
     }
 }
-?>
+
+
+/**
+ * Translations repository class
+ *
+ * Finds the sources of the strings in the project's repository, and commits
+ * the translation files to it (Git, Subversion or Mercurial, hosted by
+ * CodingTeam).
+ */
+class TranslationsRepository {
+    /** The tree of an empty repository: the parent of a first commit */
+    const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+
+    public $kind, $path, $dbname;
+
+    function __construct($dbname)
+    {
+        $this->dbname = $dbname;
+        $this->kind = FALSE;
+        $this->path = FALSE;
+
+        // The same order as the code browser
+        foreach (array('svn', 'hg', 'git') as $kind)
+            if (is_dir(CT_BASEDIR.'/public/'.$kind.'/'.$dbname))
+            {
+                $this->kind = $kind;
+                $this->path = CT_BASEDIR.'/public/'.$kind.'/'.$dbname;
+                break;
+            }
+    }
+
+
+    /**
+     * Run a command and return its output, or FALSE when it fails
+     */
+    private static function run($cmd, &$status=NULL)
+    {
+        $output = array();
+        exec($cmd.' 2>&1', $output, $status);
+
+        return ($status === 0) ? implode("\n", $output) : FALSE;
+    }
+
+
+    private function git($args)
+    {
+        return 'GIT_DIR='.escapeshellarg($this->path).' git '.$args;
+    }
+
+
+    /**
+     * Branches
+     *
+     * @return
+     *   The branches of a Git or Mercurial repository and the default one.
+     */
+    public function getBranches()
+    {
+        $branches = array();
+        $default = FALSE;
+
+        if ($this->kind == 'git')
+        {
+            $out = self::run($this->git('for-each-ref --format=%(refname:short) refs/heads'));
+            if ($out !== FALSE)
+                foreach (explode("\n", $out) as $b)
+                    if ($b !== '')
+                        $branches[] = $b;
+
+            $head = self::run($this->git('symbolic-ref --short HEAD'));
+            $default = ($head !== FALSE && trim($head) !== '') ? trim($head) : 'master';
+            if (!in_array($default, $branches))
+                array_unshift($branches, $default);
+        }
+        elseif ($this->kind == 'hg')
+        {
+            $out = self::run('hg -R '.escapeshellarg($this->path).' branches --template '.escapeshellarg('{branch}\n'));
+            if ($out !== FALSE)
+                foreach (explode("\n", $out) as $b)
+                    if ($b !== '')
+                        $branches[] = $b;
+            $default = 'default';
+            if (!in_array($default, $branches))
+                array_unshift($branches, $default);
+        }
+
+        return array($branches, $default);
+    }
+
+
+    /**
+     * Files
+     *
+     * @return
+     *   The files of the repository's main line.
+     */
+    public function getFiles()
+    {
+        $out = FALSE;
+
+        if ($this->kind == 'git')
+            $out = self::run($this->git('ls-tree -r --name-only HEAD'));
+        elseif ($this->kind == 'hg')
+            $out = self::run('hg --cwd '.escapeshellarg($this->path).' files -r tip');
+        elseif ($this->kind == 'svn')
+        {
+            // The folders end with a slash
+            $out = self::run('svnlook tree --full-paths '.escapeshellarg($this->path));
+            if ($out !== FALSE)
+                $out = implode("\n", array_filter(explode("\n", $out), function ($l) { return substr($l, -1) != '/'; }));
+        }
+
+        if ($out === FALSE)
+            return array();
+
+        $files = array();
+        foreach (explode("\n", $out) as $file)
+            if ($file !== '')
+                $files[] = ltrim($file, '/');
+
+        return $files;
+    }
+
+
+    /**
+     * Source link
+     *
+     * The code browser's address of a reference such as "../src/main.c:42".
+     * @param $ref
+     *   The reference written in the PO file.
+     * @param $files
+     *   The files of the repository.
+     * @return
+     *   The address, or FALSE when the file is not in the repository.
+     */
+    public function sourceLink($ref, $files)
+    {
+        $line = FALSE;
+        if (preg_match('/^(.*):(\d+)$/', $ref, $match))
+        {
+            $ref = $match[1];
+            $line = (int)$match[2];
+        }
+
+        $ref = preg_replace('#^(\./|\.\./)+#', '', $ref);
+        if ($ref === '')
+            return FALSE;
+
+        $found = FALSE;
+        foreach ($files as $file)
+            if ($file === $ref || mb_substr($file, -mb_strlen($ref) - 1) === '/'.$ref)
+            {
+                $found = $file;
+                break;
+            }
+
+        if ($found === FALSE)
+            return FALSE;
+
+        return 'project/'.$this->dbname.'/browse/'.implode('/', array_map('rawurlencode', explode('/', $found))).
+               (($line) ? '#line-'.$line : '');
+    }
+
+
+    /**
+     * Commit
+     *
+     * Commit files to the repository.
+     * @param $files
+     *   An array: path in the repository => content.
+     * @param $branch
+     *   The branch (Git and Mercurial).
+     * @param $message
+     *   The commit message.
+     * @param $name
+     *   The author's name.
+     * @param $email
+     *   The author's email address.
+     * @return
+     *   An array: status (committed, unchanged or error), and the revision
+     *   or the error message.
+     */
+    public function commit($files, $branch, $message, $name, $email)
+    {
+        foreach (array_keys($files) as $path)
+            if (!self::isSafePath($path))
+                return array('error', i18n('This path is not valid: %(path)s', array('path' => htmlspecialchars($path))));
+
+        $tmp = sys_get_temp_dir().'/ct-i18n-'.bin2hex(random_bytes(6));
+        if (!mkdir($tmp, 0700))
+            return array('error', i18n('The temporary folder could not be created.'));
+
+        $msgfile = $tmp.'/message';
+        file_put_contents($msgfile, $message);
+
+        try
+        {
+            if ($this->kind == 'git')
+                return $this->commitGit($files, $branch, $msgfile, $name, $email, $tmp);
+            if ($this->kind == 'svn')
+                return $this->commitSvn($files, $msgfile, $name, $tmp);
+            if ($this->kind == 'hg')
+                return $this->commitHg($files, $branch, $msgfile, $name, $email, $tmp);
+
+            return array('error', i18n('Repository not available.'));
+        }
+        finally
+        {
+            self::run('rm -rf '.escapeshellarg($tmp));
+        }
+    }
+
+
+    /**
+     * A relative path, without "..", that a repository accepts
+     */
+    public static function isSafePath($path)
+    {
+        if ($path === '' || $path[0] == '/' || strlen($path) > 200 ||
+            !preg_match('#^[A-Za-z0-9._/@+-]+$#D', $path))
+            return FALSE;
+
+        foreach (explode('/', $path) as $part)
+            if ($part === '' || $part === '.' || $part === '..' || $part === '.git' || $part === '.hg' || $part === '.svn')
+                return FALSE;
+
+        return TRUE;
+    }
+
+
+    private function commitGit($files, $branch, $msgfile, $name, $email, $tmp)
+    {
+        $check = self::run('git check-ref-format --branch '.escapeshellarg($branch));
+        if ($check === FALSE)
+            return array('error', i18n('This branch name is not valid.'));
+
+        $ref = 'refs/heads/'.$branch;
+        $parent = self::run($this->git('rev-parse --verify -q '.escapeshellarg($ref.'^{commit}')));
+        $parent = ($parent !== FALSE) ? trim($parent) : FALSE;
+
+        $env = 'GIT_INDEX_FILE='.escapeshellarg($tmp.'/index').' ';
+        if ($parent)
+        {
+            if (self::run($env.$this->git('read-tree '.escapeshellarg($parent))) === FALSE)
+                return array('error', i18n('The branch could not be read.'));
+        }
+
+        $i = 0;
+        foreach ($files as $path => $content)
+        {
+            $file = $tmp.'/file'.($i++);
+            file_put_contents($file, $content);
+            $sha = self::run($this->git('hash-object -w '.escapeshellarg($file)));
+            if ($sha === FALSE ||
+                self::run($env.$this->git('update-index --add --cacheinfo '.escapeshellarg('100644,'.trim($sha).','.$path))) === FALSE)
+                return array('error', i18n('The file %(path)s could not be added.', array('path' => htmlspecialchars($path))));
+        }
+
+        $tree = self::run($env.$this->git('write-tree'));
+        if ($tree === FALSE)
+            return array('error', i18n('The commit could not be created.'));
+        $tree = trim($tree);
+
+        if ($parent && trim((string)self::run($this->git('rev-parse '.escapeshellarg($parent.'^{tree}')))) === $tree)
+            return array('unchanged', $parent);
+
+        $who = 'GIT_AUTHOR_NAME='.escapeshellarg($name).' GIT_AUTHOR_EMAIL='.escapeshellarg($email).
+               ' GIT_COMMITTER_NAME='.escapeshellarg($name).' GIT_COMMITTER_EMAIL='.escapeshellarg($email).' ';
+        $commit = self::run($who.$this->git('commit-tree '.escapeshellarg($tree).
+                            (($parent) ? ' -p '.escapeshellarg($parent) : '').' -F '.escapeshellarg($msgfile)));
+        if ($commit === FALSE)
+            return array('error', i18n('The commit could not be created.'));
+        $commit = trim($commit);
+
+        // The branch moves only if nobody pushed in the meantime
+        $old = ($parent) ? $parent : str_repeat('0', 40);
+        if (self::run($this->git('update-ref '.escapeshellarg($ref).' '.escapeshellarg($commit).' '.escapeshellarg($old))) === FALSE)
+            return array('error', i18n('The branch has changed in the meantime, try again.'));
+
+        return array('committed', $commit, ($parent) ? $parent : self::EMPTY_TREE);
+    }
+
+
+    private function commitSvn($files, $msgfile, $name, $tmp)
+    {
+        $url = 'file://'.$this->path;
+        $ops = array();
+        $dirs = array();
+        $i = 0;
+
+        foreach ($files as $path => $content)
+        {
+            // Unchanged files are left out
+            $old = self::run('svn cat '.escapeshellarg($url.'/'.$path));
+            if ($old !== FALSE && $old === rtrim($content, "\n"))
+                continue;
+
+            $parts = explode('/', $path);
+            array_pop($parts);
+            $dir = '';
+            foreach ($parts as $part)
+            {
+                $dir .= (($dir === '') ? '' : '/').$part;
+                if (!isset($dirs[$dir]))
+                {
+                    $dirs[$dir] = (self::run('svn info '.escapeshellarg($url.'/'.$dir)) !== FALSE);
+                    if (!$dirs[$dir])
+                    {
+                        $ops[] = 'mkdir '.escapeshellarg($dir);
+                        $dirs[$dir] = TRUE;
+                    }
+                }
+            }
+
+            $file = $tmp.'/file'.($i++);
+            file_put_contents($file, $content);
+            $ops[] = 'put '.escapeshellarg($file).' '.escapeshellarg($path);
+        }
+
+        if (count($ops) == 0)
+            return array('unchanged', FALSE);
+
+        $out = self::run('svnmucc --non-interactive --username '.escapeshellarg($name).' -U '.escapeshellarg($url).
+                         ' -F '.escapeshellarg($msgfile).' '.implode(' ', $ops));
+        if ($out === FALSE || !preg_match('/r(\d+) committed/', $out, $match))
+            return array('error', i18n('The commit could not be created.'));
+
+        return array('committed', $match[1], $match[1] - 1);
+    }
+
+
+    private function commitHg($files, $branch, $msgfile, $name, $email, $tmp)
+    {
+        $wc = $tmp.'/wc';
+        if (self::run('hg clone -q -r '.escapeshellarg($branch).' '.escapeshellarg($this->path).' '.escapeshellarg($wc)) === FALSE &&
+            self::run('hg clone -q '.escapeshellarg($this->path).' '.escapeshellarg($wc)) === FALSE)
+            return array('error', i18n('The repository could not be read.'));
+
+        $hg = 'HGPLAIN=1 hg -R '.escapeshellarg($wc).' ';
+        self::run($hg.'update -q '.escapeshellarg($branch));
+
+        foreach ($files as $path => $content)
+        {
+            $dir = dirname($wc.'/'.$path);
+            if (!is_dir($dir))
+                mkdir($dir, 0700, TRUE);
+            file_put_contents($wc.'/'.$path, $content);
+            self::run($hg.'add -q '.escapeshellarg($wc.'/'.$path));
+        }
+
+        if (trim((string)self::run($hg.'status')) === '')
+            return array('unchanged', FALSE);
+
+        $parent = trim((string)self::run($hg.'log -r . --template {node}'));
+        if (self::run($hg.'commit -q -u '.escapeshellarg($name.' <'.$email.'>').' -l '.escapeshellarg($msgfile)) === FALSE ||
+            self::run($hg.'push -q '.escapeshellarg($this->path)) === FALSE)
+            return array('error', i18n('The commit could not be created.'));
+
+        return array('committed', trim((string)self::run($hg.'log -r . --template {node}')), $parent);
+    }
+}

@@ -7194,3 +7194,473 @@ msgstr "Télécharger"
 
 msgid "Open the link"
 msgstr "Ouvrir le lien"
+
+msgid "1 contributor"
+msgstr "1 contributeur"
+
+msgid "1 translation"
+msgstr "1 traduction"
+
+msgid "1 translation saved. Thank you!"
+msgstr "1 traduction enregistrée. Merci !"
+
+msgid "1 translation to save"
+msgstr "1 traduction à enregistrer"
+
+msgid "A better wording"
+msgstr "Une meilleure formulation"
+
+msgid "A mistake, a typo"
+msgstr "Une erreur, une coquille"
+
+msgid "Average progression"
+msgstr "Progression moyenne"
+
+msgid "Choose the languages"
+msgstr "Choisir les langues"
+
+msgid "Choose your language, then propose a translation for the strings that still need one. Each proposal is kept in the history of the string."
+msgstr "Choisissez votre langue, puis proposez une traduction pour les chaînes qui n'en ont pas encore. Chaque proposition est conservée dans l'historique de la chaîne."
+
+msgid "Clear the search"
+msgstr "Effacer la recherche"
+
+msgid "Complete"
+msgstr "Complète"
+
+msgid "complete translation"
+msgstr "traduction complète"
+
+msgid "complete translations"
+msgstr "traductions complètes"
+
+msgid "Context"
+msgstr "Contexte"
+
+msgid "contributor"
+msgstr "contributeur"
+
+msgid "contributors"
+msgstr "contributeurs"
+
+msgid "Copy the original"
+msgstr "Copier l'original"
+
+msgid "Copy the original into the field"
+msgstr "Copier l'original dans le champ"
+
+msgid "Ctrl + Enter saves, Alt + arrows go to the previous or next string."
+msgstr "Ctrl + Entrée enregistre, Alt + flèches passe à la chaîne précédente ou suivante."
+
+msgid "Delete this proposal"
+msgstr "Supprimer cette proposition"
+
+#, python-format
+msgid "%(done)d of %(total)d strings translated"
+msgstr "%(done)d chaînes traduites sur %(total)d"
+
+#, python-format
+msgid "%(done)s of %(total)s strings translated"
+msgstr "%(done)s chaînes traduites sur %(total)s"
+
+msgid "Everything is translated!"
+msgstr "Tout est traduit !"
+
+msgid "Fill in every plural form to save the translation."
+msgstr "Remplissez toutes les formes plurielles pour enregistrer la traduction."
+
+#, python-format
+msgid "Form %(n)d"
+msgstr "Forme %(n)d"
+
+
+msgid "Import a template"
+msgstr "Importer un modèle"
+
+msgid "Import or export"
+msgstr "Importer ou exporter"
+
+msgid "Improve the translation"
+msgstr "Améliorer la traduction"
+
+msgid "Improve this translation…"
+msgstr "Améliorer cette traduction…"
+
+msgid "in the search results"
+msgstr "dans les résultats de la recherche"
+
+#, python-format
+msgid "Keep the placeholders such as %(ph)s: they are replaced by values."
+msgstr "Gardez les variables comme %(ph)s : elles sont remplacées par des valeurs."
+
+msgid "Kind of change"
+msgstr "Type de modification"
+
+
+msgid "language"
+msgstr "langue"
+
+msgid "languages"
+msgstr "langues"
+
+msgid "Latest activity"
+msgstr "Dernière activité"
+
+msgid "Latest translations"
+msgstr "Dernières traductions"
+
+msgid "Located in"
+msgstr "Utilisée dans"
+
+msgid "Look at the other strings of the list to keep the same words."
+msgstr "Regardez les autres chaînes de la liste pour garder le même vocabulaire."
+
+#, python-format
+msgid "%(nb)d contributors"
+msgstr "%(nb)d contributeurs"
+
+#, python-format
+msgid "%(nb)d translations"
+msgstr "%(nb)d traductions"
+
+#, python-format
+msgid "%(nb)d translations saved. Thank you!"
+msgstr "%(nb)d traductions enregistrées. Merci !"
+
+#, python-format
+msgid "%(nb)d translations to save"
+msgstr "%(nb)d traductions à enregistrer"
+
+#, python-format
+msgid "%(nb)d translations were not saved: every plural form must be filled in."
+msgstr "%(nb)d traductions n'ont pas été enregistrées : toutes les formes plurielles doivent être remplies."
+
+#, python-format
+msgid "%(nb)d versions"
+msgstr "%(nb)d versions"
+
+#, python-format
+msgid "%(nb)s strings to translate into %(langs)d languages"
+msgstr "%(nb)s chaînes à traduire en %(langs)d langues"
+
+#, python-format
+msgid "%(nb)s to translate"
+msgstr "%(nb)s à traduire"
+
+msgid "Next"
+msgstr "Suivante"
+
+msgid "Next page"
+msgstr "Page suivante"
+
+msgid "Next string"
+msgstr "Chaîne suivante"
+
+msgid "Next untranslated"
+msgstr "Prochaine à traduire"
+
+#, python-format
+msgid "%(nl)s marks a line break and %(sp)s a space to keep."
+msgstr "%(nl)s marque un retour à la ligne et %(sp)s une espace à garder."
+
+msgid "Nobody has started yet."
+msgstr "Personne n'a encore commencé."
+
+msgid "No language is open for translation yet."
+msgstr "Aucune langue n'est encore ouverte à la traduction."
+
+msgid "No string matches."
+msgstr "Aucune chaîne ne correspond."
+
+msgid "No translation was changed."
+msgstr "Aucune traduction n'a été modifiée."
+
+msgid "Not translated yet"
+msgstr "Pas encore traduite"
+
+msgid "Only the filled fields are saved."
+msgstr "Seuls les champs remplis sont enregistrés."
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Plural"
+msgstr "Pluriel"
+
+msgid "Plural forms"
+msgstr "Formes plurielles"
+
+
+msgid "Previous"
+msgstr "Précédente"
+
+msgid "Previous page"
+msgstr "Page précédente"
+
+msgid "Previous string"
+msgstr "Chaîne précédente"
+
+msgid "Propose a new version"
+msgstr "Proposer une nouvelle version"
+
+msgid "Restore the current one"
+msgstr "Revenir à l'actuelle"
+
+msgid "Save and go to the next"
+msgstr "Enregistrer et passer à la suivante"
+
+msgid "Save the translations"
+msgstr "Enregistrer les traductions"
+
+msgid "Search in the originals and the translations…"
+msgstr "Chercher dans les originaux et les traductions…"
+
+msgid "Sign in to propose translations."
+msgstr "Connectez-vous pour proposer des traductions."
+
+msgid "Singular"
+msgstr "Singulier"
+
+msgid "Start from the current one"
+msgstr "Partir de l'actuelle"
+
+msgid "strings"
+msgstr "chaînes"
+
+msgid "Switch to another language"
+msgstr "Passer à une autre langue"
+
+msgid "The project team chooses the languages to translate in the project settings."
+msgstr "L'équipe du projet choisit les langues à traduire dans les paramètres du projet."
+
+msgid "The proposal is deleted."
+msgstr "La proposition est supprimée."
+
+msgid "There is nothing to translate yet."
+msgstr "Il n'y a encore rien à traduire."
+
+msgid "These placeholders of the original are missing:"
+msgstr "Ces variables de l'original manquent :"
+
+msgid "The strings to translate come from a gettext template (.pot) imported by the project team."
+msgstr "Les chaînes à traduire proviennent d'un modèle gettext (.pot) importé par l'équipe du projet."
+
+msgid "The translation is empty."
+msgstr "La traduction est vide."
+
+msgid "This string does not exist."
+msgstr "Cette chaîne n'existe pas."
+
+msgid "This string is not used anymore."
+msgstr "Cette chaîne n'est plus utilisée."
+
+msgid "Tips"
+msgstr "Conseils"
+
+msgid "Translate this string"
+msgstr "Traduire cette chaîne"
+
+#, python-format
+msgid "Translations of %(date)s"
+msgstr "Traductions du %(date)s"
+
+msgid "Type the translation…"
+msgstr "Saisissez la traduction…"
+
+msgid "Your translation is saved. Thank you!"
+msgstr "Votre traduction est enregistrée. Merci !"
+
+#, python-format
+msgid "original language: %(lang)s"
+msgstr "langue d'origine : %(lang)s"
+
+msgid "Languages to translate"
+msgstr "Langues à traduire"
+
+#, python-format
+msgid "String %(pos)d of %(total)d"
+msgstr "Chaîne %(pos)d sur %(total)d"
+
+#, python-format
+msgid "This language has %(nb)d plural forms. Each one is used for these numbers:"
+msgstr "Cette langue a %(nb)d formes plurielles. Chacune sert pour ces nombres :"
+
+msgid "Current version"
+msgstr "Version actuelle"
+
+msgid "Change the language"
+msgstr "Changer de langue"
+
+msgid "Manage the translations"
+msgstr "Gérer les traductions"
+
+msgid "Import a template to start translating."
+msgstr "Importez un modèle pour commencer la traduction."
+
+msgid "See the translations"
+msgstr "Voir les traductions"
+
+msgid "Update the strings"
+msgstr "Mettre à jour les chaînes"
+
+msgid "Import the gettext template (.pot) of the project: new strings are added, the ones that disappeared are kept in the history but not translated anymore."
+msgstr "Importez le modèle gettext (.pot) du projet : les nouvelles chaînes sont ajoutées, celles qui ont disparu restent dans l’historique mais ne sont plus à traduire."
+
+msgid "Original language"
+msgstr "Langue d’origine"
+
+msgid "Choose a .pot file"
+msgstr "Choisir un fichier .pot"
+
+msgid "Import the template"
+msgstr "Importer le modèle"
+
+msgid "Import a translation"
+msgstr "Importer une traduction"
+
+msgid "Import an existing translation (.po): each new translation is added to the history of its string, and the ones already known are left out."
+msgstr "Importez une traduction existante (.po) : chaque nouvelle traduction rejoint l’historique de sa chaîne, celles déjà connues sont ignorées."
+
+msgid "Import the template first."
+msgstr "Importez d’abord le modèle."
+
+msgid "Choose the languages to translate in the project settings first."
+msgstr "Choisissez d’abord les langues à traduire dans les paramètres du projet."
+
+msgid "Choose a .po file"
+msgstr "Choisir un fichier .po"
+
+msgid "Import the translation"
+msgstr "Importer la traduction"
+
+msgid "Download the files"
+msgstr "Télécharger les fichiers"
+
+msgid "Template (.pot)"
+msgstr "Modèle (.pot)"
+
+msgid "Commit to the repository"
+msgstr "Enregistrer dans le dépôt"
+
+msgid "The project has no repository on this forge: download the files above and add them to your sources."
+msgstr "Le projet n’a pas de dépôt sur cette forge : téléchargez les fichiers ci-dessus et ajoutez-les à vos sources."
+
+msgid "Write the translations in the %(scm)s repository of the project, in one commit signed with your name."
+msgstr "Écrit les traductions dans le dépôt %(scm)s du projet, en un seul commit signé de votre nom."
+
+msgid "Branch"
+msgstr "Branche"
+
+msgid "Path of the translations"
+msgstr "Chemin des traductions"
+
+msgid "%(lang)s is replaced by the language code."
+msgstr "%(lang)s est remplacé par le code de la langue."
+
+msgid "Files to commit"
+msgstr "Fichiers à enregistrer"
+
+msgid "The template"
+msgstr "Le modèle"
+
+msgid "Path of the template"
+msgstr "Chemin du modèle"
+
+msgid "Commit message"
+msgstr "Message du commit"
+
+msgid "Update translations from CodingTeam"
+msgstr "Mise à jour des traductions depuis CodingTeam"
+
+msgid "Commit the files"
+msgstr "Enregistrer les fichiers"
+
+msgid "Danger zone"
+msgstr "Zone dangereuse"
+
+msgid "Delete every string and every translation of the project. This cannot be undone: download the files first."
+msgstr "Supprime toutes les chaînes et toutes les traductions du projet. C’est irréversible : téléchargez d’abord les fichiers."
+
+msgid "Delete every string and every translation of the project?"
+msgstr "Supprimer toutes les chaînes et toutes les traductions du projet ?"
+
+msgid "Delete the translations"
+msgstr "Supprimer les traductions"
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid "Extract the strings of your sources with xgettext into a .pot file."
+msgstr "Extrayez les chaînes de vos sources avec xgettext dans un fichier .pot."
+
+msgid "Import it here each time the strings change."
+msgstr "Importez-le ici à chaque changement des chaînes."
+
+msgid "Contributors translate on the project page."
+msgstr "Les contributeurs traduisent sur la page du projet."
+
+msgid "Commit or download the .po files and compile them with msgfmt."
+msgstr "Enregistrez ou téléchargez les fichiers .po et compilez-les avec msgfmt."
+
+msgid "Translations - %(name)s - Dashboard"
+msgstr "Traductions - %(name)s - Tableau de bord"
+
+msgid "Choose a gettext file (.po or .pot)."
+msgstr "Choisissez un fichier gettext (.po ou .pot)."
+
+msgid "No string was found in this file."
+msgstr "Aucune chaîne n’a été trouvée dans ce fichier."
+
+msgid "%(nb)d strings imported: %(new)d new, %(old)d not used anymore."
+msgstr "Chaînes importées : %(nb)d, dont %(new)d nouvelles ; %(old)d ne sont plus utilisées."
+
+msgid "%(nb)d translations imported in %(lang)s. %(known)d were already known, %(fuzzy)d approximate ones were left out."
+msgstr "Traductions importées en %(lang)s : %(nb)d. Déjà connues : %(known)d ; approximatives ignorées : %(fuzzy)d."
+
+msgid "The path of the translations must contain {lang}."
+msgstr "Le chemin des traductions doit contenir {lang}."
+
+msgid "Choose at least one file to commit."
+msgstr "Choisissez au moins un fichier à enregistrer."
+
+msgid "The repository already has these files: nothing to commit."
+msgstr "Le dépôt contient déjà ces fichiers : rien à enregistrer."
+
+msgid "%(nb)d files committed to the repository."
+msgstr "Fichiers enregistrés dans le dépôt : %(nb)d."
+
+msgid "See the changes"
+msgstr "Voir les modifications"
+
+msgid "The strings and their translations are deleted."
+msgstr "Les chaînes et leurs traductions sont supprimées."
+
+msgid "This path is not valid: %(path)s"
+msgstr "Ce chemin n’est pas valide : %(path)s"
+
+msgid "The temporary folder could not be created."
+msgstr "Le dossier temporaire n’a pas pu être créé."
+
+msgid "This branch name is not valid."
+msgstr "Ce nom de branche n’est pas valide."
+
+msgid "The branch could not be read."
+msgstr "La branche n’a pas pu être lue."
+
+msgid "The file %(path)s could not be added."
+msgstr "Le fichier %(path)s n’a pas pu être ajouté."
+
+msgid "The commit could not be created."
+msgstr "Le commit n’a pas pu être créé."
+
+msgid "The branch has changed in the meantime, try again."
+msgstr "La branche a changé entre-temps, réessayez."
+
+msgid "The repository could not be read."
+msgstr "Le dépôt n’a pas pu être lu."
+
+msgid "See in the source code"
+msgstr "Voir dans le code source"
+
+msgid "Language of the translation"
+msgstr "Langue de la traduction"
