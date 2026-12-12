@@ -334,6 +334,7 @@ class View {
         $construct['keyword'] = $this->keyword;
         $construct['project'] = $this->project;
         $construct['version'] = $this->version;
+        $construct['max'] = ((isset($_GET['max']) && in_array($_GET['max'], array('20', '40', '60', '80', '100', '120'), TRUE)) ? (int)$_GET['max'] : 20);
 
         $results = array();
         if (!empty($this->keyword) && count($this->search_results) > 0)
@@ -342,12 +343,15 @@ class View {
 
             foreach ($this->search_results as $result)
             {
+                $prjname = '';
                 if (isset($result['projectid']))
                 {
                     $prjclass = getClass('projects.projects', $this->ct_db);
                     $prjclass->load($result['projectid']);
                     $dbname = htmlspecialchars($prjclass->getDbname());
+                    $prjname = htmlspecialchars($prjclass->getName());
                 }
+                $count_before = count($results);
 
                 switch ($this->in)
                 {
@@ -414,6 +418,16 @@ class View {
                                     'text' => htmlspecialchars($result['name']).' '.htmlspecialchars($result['surname']));
                         array_push($results, $re);
                         break;
+                }
+
+                // The project and the date of the result, for the page
+                if (count($results) > $count_before)
+                {
+                    $datefield = array('projects' => 'date', 'notepad' => 'date', 'users' => 'date');
+                    $datefield = $datefield[$this->in] ?? 'datetime';
+                    $results[count($results) - 1]['project'] = $prjname;
+                    $results[count($results) - 1]['date'] = (empty($result[$datefield]) ? '' :
+                        i18nDate(mb_substr($result[$datefield], 0, 10), $this->lang));
                 }
             }
 

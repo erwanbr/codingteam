@@ -9134,3 +9134,48 @@ msgstr "<strong>%s</strong> projets"
 
 msgid "Projects list"
 msgstr "Liste des projets"
+
+msgid "Projects, tasks, documentation, forum, news, snippets and members of the forge."
+msgstr "Projets, tâches, documentation, forum, actualités, extraits de code et membres de la forge."
+
+msgid "What are you looking for?"
+msgstr "Que cherchez-vous ?"
+
+msgid "Search by"
+msgstr "Chercher par"
+
+msgid "More filters"
+msgstr "Plus de filtres"
+
+msgid "Address of the project"
+msgstr "Adresse du projet"
+
+msgid "Results"
+msgstr "Résultats"
+
+msgid "Search in"
+msgstr "Chercher dans"
+
+msgid "Start typing above"
+msgstr "Commencez à taper ci-dessus"
+
+msgid "Pick where to look with the tabs: projects, tasks, documentation…"
+msgstr "Choisissez où chercher avec les onglets : projets, tâches, documentation…"
+
+msgid "Search by author with a nickname, or by date with the start of a date such as 2026-11."
+msgstr "Cherchez par auteur avec un pseudonyme, ou par date avec le début d'une date comme 2026-11."
+
+msgid "More filters narrow the results to one project or one version."
+msgstr "Plus de filtres restreint les résultats à un projet ou à une version."
+
+msgid "for “%(k)s”"
+msgstr "pour « %(k)s »"
+
+msgid "Only the %(n)d most recent results are shown: refine the search or show more results."
+msgstr "Seuls les %(n)d résultats les plus récents sont affichés : affinez la recherche ou affichez plus de résultats."
+
+msgid "Search in the content instead"
+msgstr "Chercher plutôt dans le contenu"
+
+msgid "Search in the projects"
+msgstr "Chercher dans les projets"
