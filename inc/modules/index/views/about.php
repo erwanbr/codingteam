@@ -42,17 +42,9 @@ class View {
 
     function constructView()
     {
-        $construct = array();
-        $construct['__tpl__'] = 'simple.tpl';
-
-        $page = getStaticPage($this->ct_db, 'about');
-        if ($page)
-            $construct['static'] = array('title' => $page['title'],
-                                         'content' => $page['text']);
-        else
-            $construct['static'] = FALSE;
-
-        return $construct;
+        require_once(CT_BASEDIR.'/inc/modules/index/static_page.php');
+        return staticPageConstruct('about', $this->ct_db, $this->ct_session,
+                                   $this->lang);
     }
 }
 ?>

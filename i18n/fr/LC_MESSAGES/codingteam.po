@@ -9236,3 +9236,39 @@ msgstr "Pour un lien vers une ligne, cliquez sur son numéro."
 
 msgid "Back to the snippets"
 msgstr "Retour aux extraits"
+
+msgid "Updated on %(date)s"
+msgstr "Mis à jour le %(date)s"
+
+msgid "%(n)d min read"
+msgstr "%(n)d min de lecture"
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "This forge has not told its story yet."
+msgstr "Cette forge n'a pas encore raconté son histoire."
+
+msgid "This forge has not published its terms of use yet."
+msgstr "Cette forge n'a pas encore publié ses conditions d'utilisation."
+
+msgid "Write this page"
+msgstr "Rédiger cette page"
+
+msgid "Contents"
+msgstr "Sommaire"
+
+msgid "Administrators"
+msgstr "Administrateurs"
+
+msgid "This forge runs CodingTeam, a free software forge published under the GNU Affero General Public License."
+msgstr "Cette forge fonctionne avec CodingTeam, une forge libre publiée sous la licence publique générale GNU Affero."
+
+msgid "Version %(v)s"
+msgstr "Version %(v)s"
+
+msgid "The rules of this forge"
+msgstr "Les règles de cette forge"
+
+msgid "Who runs this forge, and why"
+msgstr "Qui fait vivre cette forge, et pourquoi"

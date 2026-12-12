@@ -37,7 +37,7 @@ class UsersAdminMenu {
     {
         $this->adminmenu .= '
             <option disabled="disabled" style="text-align: center;">- '.i18n('Users').' -</option>
-            <option value="admin/users/tou" '.(($this->current[0] == 'users' && $this->current[1] == 'tou') ? 'selected="selected"' : '').'>'.i18n('Terms of Use').'</option>
+            <option value="admin/users/tou" '.(($this->current[0] == 'users' && $this->current[1] == 'tou') ? 'selected="selected"' : '').'>'.i18n('Terms of use').'</option>
             <option value="admin/users/manage" '.(($this->current[0] == 'users' && $this->current[1] == 'manage') ? 'selected="selected"' : '').'>'.i18n('Manage').'</option>';
 
         return $this->adminmenu;

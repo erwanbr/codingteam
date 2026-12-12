@@ -900,7 +900,7 @@ class Template {
         $temp['forge'] = i18n('Forge');
 
         $temp['link_about'] = i18n('About');
-        $temp['link_tou'] = i18n('Terms of Use');
+        $temp['link_tou'] = i18n('Terms of use');
         $temp['link_admin'] = i18n('Administration');
         $temp['label_more'] = i18n('More');
         $temp['label_more_sections'] = i18n('More sections');

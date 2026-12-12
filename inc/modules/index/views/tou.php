@@ -29,7 +29,7 @@ class View {
         $this->lang = $lang;
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Terms of Use'));
+        $this->metatags = array('title' => i18n('Terms of use'));
     }
 
     function showFeed()
@@ -42,17 +42,9 @@ class View {
 
     function constructView()
     {
-        $construct = array();
-        $construct['__tpl__'] = 'simple.tpl';
-
-        $page = getStaticPage($this->ct_db, 'tou');
-        if ($page)
-            $construct['static'] = array('title' => $page['title'],
-                                         'content' => $page['text']);
-        else
-            $construct['static'] = FALSE;
-
-        return $construct;
+        require_once(CT_BASEDIR.'/inc/modules/index/static_page.php');
+        return staticPageConstruct('tou', $this->ct_db, $this->ct_session,
+                                   $this->lang);
     }
 }
 ?>
