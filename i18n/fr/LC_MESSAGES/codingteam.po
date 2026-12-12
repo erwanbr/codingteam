@@ -6437,9 +6437,6 @@ msgstr ""
 #~ msgid "Projects categories"
 #~ msgstr "Catégories des projets"
 
-#~ msgid "Yes"
-#~ msgstr "Oui"
-
 #~ msgid "URL name (%(regex)s):"
 #~ msgstr "Nom URL (%(regex)s) :"
 
@@ -8714,3 +8711,195 @@ msgstr "Finalement, vous vous en souvenez ?"
 
 msgid "This key is wrong or expired."
 msgstr "Cette clé est erronée ou a expiré."
+
+msgid "%(dirs)d folders, %(files)d files"
+msgstr "%(dirs)d dossiers, %(files)d fichiers"
+
+msgid "%(nb)d members whose nickname contains “%(filter)s”"
+msgstr "%(nb)d membres dont le pseudonyme contient « %(filter)s »"
+
+msgid "%(nb)d members, the newest first"
+msgstr "%(nb)d membres, les plus récents d'abord"
+
+msgid "%(nb)d projects wait for your approval."
+msgstr "%(nb)d projets attendent votre validation."
+
+msgid "One project waits for your approval."
+msgstr "Un projet attend votre validation."
+
+msgid "%(nb)s files"
+msgstr "%(nb)s fichiers"
+
+msgid "%(on)d of %(all)d modules are active. Turn off a module to hide its pages from the whole forge."
+msgstr "%(on)d modules actifs sur %(all)d. Désactiver un module masque ses pages sur toute la forge."
+
+msgid "%(on)d/%(all)d pages"
+msgstr "%(on)d/%(all)d pages"
+
+msgid "A disabled page answers with an error, and its links disappear from the menus."
+msgstr "Une page désactivée répond par une erreur et ses liens disparaissent des menus."
+
+msgid "About page"
+msgstr "Page « À propos »"
+
+msgid "All the members"
+msgstr "Tous les membres"
+
+msgid "All the modules"
+msgstr "Tous les modules"
+
+msgid "Atom feeds"
+msgstr "Flux Atom"
+
+msgid "RSS feeds"
+msgstr "Flux RSS"
+
+msgid "Clear"
+msgstr "Vider"
+
+msgid "Configuration"
+msgstr "Configuration"
+
+msgid "Content and members"
+msgstr "Contenus et membres"
+
+msgid "Data"
+msgstr "Données"
+
+msgid "Delete %(file)s? It cannot be undone."
+msgstr "Supprimer %(file)s ? C'est définitif."
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Entries"
+msgstr "Entrées"
+
+msgid "Entries marked for deletion are removed when you save."
+msgstr "Les entrées marquées pour suppression disparaissent à l'enregistrement."
+
+msgid "Filter the settings"
+msgstr "Filtrer les réglages"
+
+msgid "Find a member by nickname"
+msgstr "Trouver un membre par son pseudonyme"
+
+msgid "Forge"
+msgstr "Forge"
+
+msgid "Groups"
+msgstr "Groupes"
+
+msgid "Home page"
+msgstr "Page d'accueil"
+
+msgid "Level of %(nick)s"
+msgstr "Niveau de %(nick)s"
+
+msgid "Location"
+msgstr "Emplacement"
+
+msgid "New projects will show up here."
+msgstr "Les nouveaux projets apparaîtront ici."
+
+msgid "No"
+msgstr "Non"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No entry matches this filter."
+msgstr "Aucune entrée ne correspond à ce filtre."
+
+msgid "No member found."
+msgstr "Aucun membre trouvé."
+
+msgid "No setting matches this filter."
+msgstr "Aucun réglage ne correspond à ce filtre."
+
+msgid "Not saved yet"
+msgstr "Pas encore enregistré"
+
+msgid "Nothing to validate"
+msgstr "Rien à valider"
+
+msgid "PHP version"
+msgstr "Version de PHP"
+
+msgid "Pages of the module"
+msgstr "Pages du module"
+
+msgid "Projects to validate"
+msgstr "Projets à valider"
+
+msgid "Required"
+msgstr "Indispensable"
+
+msgid "Save the configuration"
+msgstr "Enregistrer la configuration"
+
+msgid "Save the list"
+msgstr "Enregistrer la liste"
+
+msgid "See the profile"
+msgstr "Voir le profil"
+
+msgid "Settings, members and maintenance of the whole forge."
+msgstr "Réglages, membres et maintenance de toute la forge."
+
+msgid "Terms of use"
+msgstr "Conditions d'utilisation"
+
+msgid "The Atom feeds of the projects and members."
+msgstr "Les flux Atom des projets et des membres."
+
+msgid "The RSS feeds of the projects and members."
+msgstr "Les flux RSS des projets et des membres."
+
+msgid "The cache has been cleared."
+msgstr "Le cache a été vidé."
+
+msgid "The categories a project can be filed in."
+msgstr "Les catégories dans lesquelles ranger un projet."
+
+msgid "The descriptions of the settings are in English only."
+msgstr "Les descriptions des réglages sont en anglais uniquement."
+
+msgid "The human languages a project can be translated into."
+msgstr "Les langues dans lesquelles un projet peut être traduit."
+
+msgid "The level of the member has been changed."
+msgstr "Le niveau du membre a été modifié."
+
+msgid "The licenses a project can be published under."
+msgstr "Les licences sous lesquelles un projet peut être publié."
+
+msgid "The lists offered to the members when they describe their projects."
+msgstr "Les listes proposées aux membres quand ils décrivent leurs projets."
+
+msgid "The page that presents the forge and its team."
+msgstr "La page qui présente la forge et son équipe."
+
+msgid "The pages generated for the visitors."
+msgstr "Les pages générées pour les visiteurs."
+
+msgid "The programming languages a project can be written in."
+msgstr "Les langages de programmation dans lesquels un projet peut être écrit."
+
+msgid "The settings of the forge, grouped by module. They apply as soon as they are saved."
+msgstr "Les réglages de la forge, regroupés par module. Ils s'appliquent dès l'enregistrement."
+
+msgid "The terms that each new member accepts when creating an account."
+msgstr "Les conditions que chaque nouveau membre accepte en créant son compte."
+
+msgid "The text shown on the home page of the forge, above the projects."
+msgstr "Le texte affiché sur la page d'accueil de la forge, au-dessus des projets."
+
+msgid "This folder is empty."
+msgstr "Ce dossier est vide."
+
+msgid "Validating a project creates its repository and tells its initiator."
+msgstr "Valider un projet crée son dépôt et prévient son initiateur."
+
+msgid "Written in Markdown. The page is updated for everybody as soon as it is saved."
+msgstr "Écrit en Markdown. La page est mise à jour pour tout le monde dès l'enregistrement."

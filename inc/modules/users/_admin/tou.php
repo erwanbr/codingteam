@@ -111,6 +111,12 @@ class View {
         $texts = getClass('texts', $this->ct_db);
         $txtval = $texts->get('tou');
 
+        $construct['doc_name'] = i18n('Terms of use');
+        $construct['doc_url'] = 'index/tou';
+        $construct['doc_desc'] = i18n('The terms that each new member accepts when creating an account.');
+        $construct['doc_date'] = (!empty($txtval['date'])) ? rtrim(i18nDate($txtval['date'], $this->lang, TRUE), '.') : '';
+        $construct['doc_author'] = (!empty($txtval['author'])) ? htmlspecialchars($txtval['author']) : '';
+
         $construct['form_previsualise'] = $this->form_previsualise;
         $construct['form_finalize'] = $this->form_finalize;
         $construct['form_error'] = $this->form_error;

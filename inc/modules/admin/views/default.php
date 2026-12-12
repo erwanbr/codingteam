@@ -71,7 +71,7 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
-        $construct['version'] = file_get_contents(CT_BASEDIR.'/VERSION');
+        $construct['version'] = trim(file_get_contents(CT_BASEDIR.'/VERSION'));
         $construct['server'] = str_replace('address', 'em',
                                            $_SERVER['SERVER_SIGNATURE']);
 
@@ -87,6 +87,24 @@ class View {
 
         $construct['nb_atom'] = i18n('<strong>%(f)d</strong> files',
                                      array('f' => $files_atom));
+
+        $construct['caches'] = array(
+            array('clean-xhtml', i18n('Pages'), i18n('The pages generated for the visitors.'), $files_xhtml, 'far fa-file-code'),
+            array('clean-rss', i18n('RSS feeds'), i18n('The RSS feeds of the projects and members.'), $files_rss, 'fas fa-rss'),
+            array('clean-atom', i18n('Atom feeds'), i18n('The Atom feeds of the projects and members.'), $files_atom, 'fas fa-rss-square'));
+
+        // The forge at a glance
+        $count = function ($table, $where) {
+            $req = $this->ct_db->select($table, $where, 'COUNT(*)');
+            return (int)$req[0]['COUNT(*)'];
+        };
+        $construct['nb_members'] = $count('users', array('level' => array('deleted', '!')));
+        $construct['nb_projects'] = $count('projects', array('is_valid' => 1));
+        $construct['nb_waiting'] = $count('projects', array('is_valid' => 0));
+        $construct['nb_teams'] = $count('teams', FALSE);
+        $construct['php_version'] = PHP_VERSION;
+        $construct['cleared'] = (isset($_POST['action']) && is_scalar($_POST['action'])) ?
+                                htmlspecialchars($_POST['action']) : '';
 
         return $construct;
     }

@@ -111,6 +111,12 @@ class View {
         $texts = getClass('texts', $this->ct_db);
         $txtval = $texts->get('about');
 
+        $construct['doc_name'] = i18n('About page');
+        $construct['doc_url'] = 'index/about';
+        $construct['doc_desc'] = i18n('The page that presents the forge and its team.');
+        $construct['doc_date'] = (!empty($txtval['date'])) ? rtrim(i18nDate($txtval['date'], $this->lang, TRUE), '.') : '';
+        $construct['doc_author'] = (!empty($txtval['author'])) ? htmlspecialchars($txtval['author']) : '';
+
         $construct['form_previsualise'] = $this->form_previsualise;
         $construct['form_finalize'] = $this->form_finalize;
         $construct['form_error'] = $this->form_error;

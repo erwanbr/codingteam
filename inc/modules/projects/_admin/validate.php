@@ -128,7 +128,10 @@ class View {
                                  'dbname'  => htmlspecialchars($prj['dbname']),
                                  'website' => htmlspecialchars($prj['website']),
                                  'nick'    => htmlspecialchars($user->getNickname()),
-                                 'date'    => i18nDate($prj['date'], $this->lang),
+                                 'date'    => rtrim(i18nDate($prj['date'], $this->lang, TRUE), '.'),
+                                 'oneline' => htmlspecialchars($prj['oneline']),
+                                 'scm'     => htmlspecialchars($prj['scm']),
+                                 'private' => !empty($prj['is_private']),
                                  'id'      => $prj['id']));
             }
         }

@@ -192,6 +192,8 @@ class View {
 
                 $construct['module_name'] = htmlspecialchars($name['name']);
                 $construct['module_desc'] = htmlspecialchars($module_xml->description);
+                $construct['module_dir'] = htmlspecialchars($this->page[5]);
+                $construct['module_active'] = ($module_xml['active'] == 'TRUE');
 
                 $construct['module_views'] = array();
                 foreach ($module_xml->views->view as $view)
@@ -258,11 +260,24 @@ class View {
                     else
                         $link = '-';
 
+                    $views = 0;
+                    $views_on = 0;
+                    if (isset($module_xml->views->view))
+                        foreach ($module_xml->views->view as $view)
+                        {
+                            $views ++;
+                            if ($view['active'] == 'TRUE')
+                                $views_on ++;
+                        }
+
                     array_push($construct['modules'], array('is_active' => $bl,
                                                             'name' => $name,
                                                             'desc' => $desc,
                                                             'mod' => $module,
-                                                            'link' => $link));
+                                                            'link' => $link,
+                                                            'locked' => in_array($module, array('users', 'index', 'projects', 'project')),
+                                                            'views' => $views,
+                                                            'views_on' => $views_on));
                 }
             }
 

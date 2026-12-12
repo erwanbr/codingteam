@@ -1,33 +1,70 @@
-<h1><?=i18n('File manager');?></h1>
-<p style="margin-bottom: 20px;"><?=i18n('This feature allows you to manage files uploaded and stored in cache.');?></p>
+<?php require_once(CT_BASEDIR.'/inc/modules/admin/nav.php'); ?>
+<?php
+  $adm_dirs = 0; $adm_files = 0;
+  foreach ($filelist as $f) { if ($f['type'] == 'dir') $adm_dirs++; else $adm_files++; }
+  $adm_ext = function ($name) {
+      $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+      $map = array('png' => 'far fa-file-image', 'jpg' => 'far fa-file-image', 'jpeg' => 'far fa-file-image', 'gif' => 'far fa-file-image', 'svg' => 'far fa-file-image', 'webp' => 'far fa-file-image',
+                   'zip' => 'far fa-file-archive', 'gz' => 'far fa-file-archive', 'tgz' => 'far fa-file-archive', 'bz2' => 'far fa-file-archive', 'xz' => 'far fa-file-archive',
+                   'pdf' => 'far fa-file-pdf', 'txt' => 'far fa-file-alt', 'md' => 'far fa-file-alt', 'po' => 'far fa-file-alt', 'pot' => 'far fa-file-alt',
+                   'js' => 'far fa-file-code', 'css' => 'far fa-file-code', 'html' => 'far fa-file-code', 'xml' => 'far fa-file-code', 'php' => 'far fa-file-code');
+      return isset($map[$ext]) ? $map[$ext] : 'far fa-file';
+  };
+?>
+<div class="tk adm">
+  <?=admin_crumbs(i18n('File manager'));?>
 
-<div class="fstree">
-  <ul>
-  <?php foreach ($locationbar as $loc): ?>
-    <li class="dir <?=(($loc['is_current']) ? 'current' : '');?>">
-      <a href="admin/admin/filemanager<?=$loc['place'];?>">
-        <strong><?=$loc['name'];?></strong></a></li>
-  <?php endforeach; ?>
-  </ul>
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('File manager');?></h1>
+      <p><?=i18n('This feature allows you to manage files uploaded and stored in cache.');?></p>
+    </div>
+  </header>
+
+  <div class="tk-layout">
+    <div class="tk-main">
+      <section class="tk-card adm-files">
+        <nav class="adm-path" aria-label="<?=i18n('Location');?>">
+          <?php foreach ($locationbar as $n => $loc): ?>
+            <?php if ($n > 0): ?><i class="fas fa-chevron-right"></i><?php endif; ?>
+            <?php if ($loc['is_current']): ?>
+              <span><i class="far fa-folder-open"></i><?=$loc['name'];?></span>
+            <?php else: ?>
+              <a href="admin/admin/filemanager<?=$loc['place'];?>"><i class="far fa-folder"></i><?=$loc['name'];?></a>
+            <?php endif; ?>
+          <?php endforeach; ?>
+          <small><?=i18n('%(dirs)d folders, %(files)d files', array('dirs' => $adm_dirs, 'files' => $adm_files));?></small>
+        </nav>
+
+        <?php if (count($filelist) == 0): ?>
+          <div class="tk-empty"><i class="far fa-folder-open"></i><p><?=i18n('This folder is empty.');?></p></div>
+        <?php else: ?>
+          <ul class="adm-filelist">
+            <?php foreach ($filelist as $file): ?>
+              <li class="<?=(($file['type'] == 'dir') ? 'adm-dir' : 'adm-file');?>">
+                <a href="admin/admin/filemanager<?=$file['place'];?>" class="adm-file-name"<?=(($file['type'] == 'dir') ? '' : ' title="'.i18n('Download').'"');?>>
+                  <i class="<?=(($file['type'] == 'dir') ? 'fas fa-folder' : $adm_ext($file['name']));?> fa-fw"></i>
+                  <span><?=$file['name'];?></span>
+                </a>
+                <?php if ($file['type'] == 'dir'): ?>
+                  <span class="adm-file-size"></span>
+                  <span class="adm-file-actions"><i class="fas fa-chevron-right"></i></span>
+                <?php else: ?>
+                  <span class="adm-file-size"><?=$file['size'];?></span>
+                  <span class="adm-file-actions">
+                    <a href="admin/admin/filemanager<?=$file['place'];?>" class="ms-icon-btn" title="<?=i18n('Download');?>" aria-label="<?=i18n('Download');?>"><i class="fas fa-download"></i></a>
+                    <a href="admin/admin/filemanager/delete<?=$file['place'];?>" class="ms-icon-btn adm-danger" title="<?=i18n('Delete');?>" aria-label="<?=i18n('Delete');?>" onclick="return confirm('<?=htmlspecialchars(addslashes(i18n('Delete %(file)s? It cannot be undone.', array('file' => $file['name']))), ENT_QUOTES);?>');"><i class="far fa-trash-alt"></i></a>
+                  </span>
+                <?php endif; ?>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </section>
+    </div>
+
+    <aside class="tk-side">
+      <?=admin_side_nav($this->page, $this->ct_db);?>
+    </aside>
+  </div>
 </div>
-
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th colspan="2"><?=i18n('File name');?></th>
-      <th style="width: 10%;"><?=i18n('Size');?></th>
-      <th style="width: 10%;" class="current-th"><?=i18n('Options');?></th>
-    </tr>
-  </thead>
-  <tbody>
-  <?php for($i=0; $i<sizeof($filelist); $i++): ?>
-  <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-    <tr>
-      <td class="<?=$cl;?>" style="width: 16px;"><img src="public/images/icons/<?=(($filelist[$i]['type'] == 'dir') ? 'folder.png' : 'document.png');?>" alt="dir+file" /></td>
-      <td class="<?=$cl;?>"><a href="admin/admin/filemanager<?=$filelist[$i]['place'];?>"><?=$filelist[$i]['name'];?></a></td>
-      <td class="<?=$cl;?> center"><?=$filelist[$i]['size'];?></td>
-      <td class="<?=$cl;?> center current-td"><?=$filelist[$i]['delete'];?></td>
-    </tr>
-  <?php endfor; ?>
-  </tbody>
-</table>

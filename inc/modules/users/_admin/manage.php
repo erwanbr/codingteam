@@ -145,6 +145,8 @@ class View {
         $write = $pagination[1]['write'];
         $total = $pagination[1]['total'];
         $construct['pagination_list'] = $pagination[0];
+        $construct['users_total'] = $users_list[0];
+        $construct['users_changed'] = (isset($this->form_user_id) && $this->form_user_id) ? TRUE : FALSE;
         $construct['pagination_infos'] = i18n('%(start)d → %(max)d of %(total)d',
                                               array('start' => $write,
                                                     'max'   => $total,
@@ -155,8 +157,23 @@ class View {
 
         foreach ($users_list[1] as $user)
         {
+            // The avatar, as user_avatar_url() finds it, without loading
+            // each member again
+            $nick = htmlspecialchars($user['nickname']);
+            if ($user['avatar'] == '!deleted!' || $user['level'] == 'deleted')
+                $avatar = 'public/images/icons/user-deleted_128.png';
+            elseif ($user['avatar'] != '!no!' && $user['avatar'] != '!jabber!' &&
+                    is_file(CT_BASEDIR.'/public/upload/avatars/'.$nick))
+                $avatar = 'users/avatar/'.$nick;
+            else
+                $avatar = 'public/images/icons/user-avatar_128.png';
+
             $_user = array('nickname' => htmlspecialchars($user['nickname']),
-                           'date' => i18nDate($user['date'], $this->lang),
+                           'fullname' => htmlspecialchars(trim($user['name'].' '.$user['surname'])),
+                           'email' => htmlspecialchars($user['email']),
+                           'avatar' => $avatar,
+                           'date' => rtrim(i18nDate($user['date'], $this->lang, TRUE), '.'),
+                           'date_full' => i18nDate($user['date'], $this->lang),
                            'level' => $user['level'],
                            'id' => $user['id'],
                            'keyid' => htmlspecialchars($user['keyid']));
