@@ -48,8 +48,8 @@ class UsersMenu {
         $this->pagemenu .= '';
 
         $show = TRUE;
-        // The messages and profile pages have their own button
-        if (isset($this->page[2]) && in_array($this->page[2], array('messages', 'show')))
+        // These pages have their own buttons
+        if (isset($this->page[2]) && in_array($this->page[2], array('messages', 'show', 'briefcase')))
             $show = FALSE;
 
         if ($show)

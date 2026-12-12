@@ -8219,3 +8219,87 @@ msgstr "mer."
 
 msgid "You are not a member of any project yet."
 msgstr "Vous n'êtes encore membre d'aucun projet."
+
+msgid "%(nb)s files · %(free)s free"
+msgstr "%(nb)s fichiers · %(free)s libres"
+
+msgid "About %(n)d %(unit)s ago."
+msgstr "Il y a environ %(n)d %(unit)s."
+
+msgid "Choose files"
+msgstr "Choisir des fichiers"
+
+msgid "Copy the link of a file and give it to whoever needs it: an account is not needed to download it."
+msgstr "Copiez le lien d'un fichier et donnez-le à qui en a besoin : pas besoin de compte pour le télécharger."
+
+msgid "Delete the file when it is not needed anymore, to free some space."
+msgstr "Supprimez le fichier quand il ne sert plus, pour libérer de la place."
+
+msgid "Drop your files here"
+msgstr "Déposez vos fichiers ici"
+
+msgid "Link copied"
+msgstr "Lien copié"
+
+msgid "No file matches your filter."
+msgstr "Aucun fichier ne correspond à votre filtre."
+
+msgid "Nothing shared yet. Your files will be listed here with their link."
+msgstr "Rien de partagé pour l'instant. Vos fichiers apparaîtront ici avec leur lien."
+
+msgid "Send a file, then share its link: anyone who has the link can download it."
+msgstr "Envoyez un fichier, puis partagez son lien : toute personne qui a le lien peut le télécharger."
+
+msgid "Send one or several files."
+msgstr "Envoyez un ou plusieurs fichiers."
+
+msgid "Storage"
+msgstr "Espace"
+
+msgid "This file is too large: the limit is %(max)s."
+msgstr "Ce fichier est trop gros : la limite est de %(max)s."
+
+msgid "This kind of file can not be shared here."
+msgstr "Ce type de fichier ne peut pas être partagé ici."
+
+msgid "Up to %(max)s a file · %(free)s free"
+msgstr "Jusqu'à %(max)s par fichier · %(free)s libres"
+
+msgid "Your files"
+msgstr "Vos fichiers"
+
+msgid "of %(quota)s"
+msgstr "sur %(quota)s"
+
+msgid "or"
+msgstr "ou"
+
+msgid "Choose the events shown from your projects, over the last %(nb)d days."
+msgstr "Choisissez les événements de vos projets à afficher, sur les %(nb)d derniers jours."
+
+msgid "Events"
+msgstr "Événements"
+
+msgid "Filter the timeline"
+msgstr "Filtrer le fil"
+
+msgid "Follow this timeline"
+msgstr "Suivre ce fil"
+
+msgid "Over the last %(nb)d days"
+msgstr "Sur les %(nb)d derniers jours"
+
+msgid "Show %(nb)d more"
+msgstr "Afficher %(nb)d de plus"
+
+msgid "Show all"
+msgstr "Tout afficher"
+
+msgid "Unread"
+msgstr "Non lus"
+
+msgid "You are not in any team yet."
+msgstr "Vous ne faites encore partie d'aucune équipe."
+
+msgid "You are not working on any project yet."
+msgstr "Vous ne participez encore à aucun projet."

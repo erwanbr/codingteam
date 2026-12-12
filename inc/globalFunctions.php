@@ -618,7 +618,17 @@ function i18nDate($date, $lang, $relative=FALSE)
 
         $interval = $current->diff($old);
 
-        if ($interval->y > 0)
+        // "About 3 days ago" rather than "about 3 days and 0 hour ago"
+        if ($interval->y > 0 && $interval->m == 0)
+            $txt = i18n('About %(n)d %(unit)s ago.',
+                        array('n' => $interval->y, 'unit' => ($interval->y > 1 ? i18n('years') : i18n('year'))));
+        elseif ($interval->y == 0 && $interval->m > 0 && $interval->d == 0)
+            $txt = i18n('About %(n)d %(unit)s ago.',
+                        array('n' => $interval->m, 'unit' => ($interval->m > 1 ? i18n('months') : i18n('month'))));
+        elseif ($interval->y == 0 && $interval->m == 0 && $interval->d > 0 && $interval->h == 0)
+            $txt = i18n('About %(n)d %(unit)s ago.',
+                        array('n' => $interval->d, 'unit' => ($interval->d > 1 ? i18n('days') : i18n('day'))));
+        elseif ($interval->y > 0)
             $txt = i18n('About %(y)d %(yt)s and %(m)d %(mt)s ago.',
             array('y' => $interval->y, 'm' => $interval->m,
                   'yt' => ($interval->y > 1 ? i18n('years') : i18n('year')),

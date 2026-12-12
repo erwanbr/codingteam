@@ -1,149 +1,117 @@
 <h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
 
-<div class="dashboard-layout">
-  <aside class="dashboard-side">
+<?php $db_n = function ($nb) use ($ui_lang) { return i18nNumber($nb, $ui_lang); }; ?>
+<div class="dashboard-layout db-layout">
+  <aside class="dashboard-side db-side">
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th><?=i18n('My account');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <ul class="actiontools">
-                <li><a href="users/show/<?=$nick;?>" style="background-image: url('public/images/icons/user-profile.png');"><?=i18n('User profile');?></a></li>
-                <li><a href="users/messages" style="background-image: url('public/images/icons/mail_24.png');background-size: 16px 16px;"><?=i18n('Messages');?></a></li>
-                <li><a href="users/briefcase" style="background-image: url('public/images/icons/user-briefcase.png');"><?=i18n('Briefcase');?></a></li>
-                <li><a href="users/register/<?=$nick;?>" style="background-image: url('public/images/icons/user-profileedit.png');"><?=i18n('Edit profile');?></a></li>
-                <li><a href="projects/add" style="background-image: url('public/images/icons/user-projectadd.png');"><?=i18n('Add a project');?></a></li>
-                <li><a href="teams/create" style="background-image: url('public/images/icons/user-teamcreate.png');"><?=i18n('Create a team');?></a></li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="db-hero">
+      <div class="db-me">
+        <a href="users/show/<?=$nick;?>" class="db-avatar"><img src="<?=$avatar;?>" alt="" /></a>
+        <div class="db-me-text">
+          <strong><?=$name;?></strong>
+          <a href="users/show/<?=$nick;?>">@<?=$nick;?></a>
+        </div>
+        <a href="users/register/<?=$nick;?>" class="ms-icon-btn" title="<?=i18n('Edit profile');?>" aria-label="<?=i18n('Edit profile');?>"><i class="fas fa-user-cog"></i></a>
+      </div>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th><?=i18n('My projects');?></th>
-          </tr>
-        </thead>
-        <tfoot>
-          <tr>
-            <td>
-              <?=i18n('%(nb)d projects', array('nb' => count($own_projects)));?>
-            </td>
-          </tr>
-        </tfoot>
-        <tbody>
-          <?php if (count($own_projects) > 0): ?>
-            <?php foreach ($own_projects as $project): ?>
-              <tr>
-                <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
-                  <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <tr>
-              <td>
-                <em><?=i18n('There are no projects.');?></em>
-              </td>
-            </tr>
-          <?php endif; ?>
-        </tbody>
-      </table>
+      <dl class="db-stats">
+        <div><dt><?=i18n('Projects');?></dt><dd><?=$db_n(count($projects));?></dd></div>
+        <div><dt><?=i18n('Teams');?></dt><dd><?=$db_n(count($teams));?></dd></div>
+        <div title="<?=i18n('Over the last %(nb)d days', array('nb' => $days));?>"><dt><?=i18n('Events');?></dt><dd><?=$db_n($events);?></dd></div>
+      </dl>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th><?=i18n('Projects in which I contribute');?></th>
-          </tr>
-        </thead>
-        <tfoot>
-          <tr>
-            <td>
-              <?=i18n('%(nb)d projects', array('nb' => count($contrib_projects)));?>
-            </td>
-          </tr>
-        </tfoot>
-        <tbody>
-          <?php if (count($contrib_projects) > 0): ?>
-            <?php foreach ($contrib_projects as $project): ?>
-              <tr>
-                <td style="width: 65%;">
-                  <a href="dashboard/edit/<?=$project['dbname'];?>" title="<?=i18n('Edit this project');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
-                  <a href="project/<?=$project['dbname'];?>"><strong><?=$project['lname'];?></strong></a>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <tr>
-              <td>
-                <em><?=i18n('There are no projects.');?></em>
-              </td>
-            </tr>
-          <?php endif; ?>
-        </tbody>
-      </table>
+      <nav class="db-actions" aria-label="<?=i18n('My account');?>">
+        <a href="users/messages"><i class="far fa-envelope"></i><span><?=i18n('Messages');?></span><?php if ($unread > 0): ?><em class="db-badge" title="<?=i18n('Unread');?>"><?=$unread;?></em><?php endif; ?></a>
+        <a href="users/briefcase"><i class="fas fa-briefcase"></i><span><?=i18n('Briefcase');?></span><?php if ($briefcase > 0): ?><em class="db-badge db-badge-soft"><?=$briefcase;?></em><?php endif; ?></a>
+        <a href="users/show/<?=$nick;?>"><i class="far fa-id-badge"></i><span><?=i18n('User profile');?></span></a>
+        <a href="projects/add"><i class="fas fa-folder-plus"></i><span><?=i18n('Add a project');?></span></a>
+        <a href="teams/create"><i class="fas fa-users"></i><span><?=i18n('Create a team');?></span></a>
+        <a href="paste"><i class="fas fa-code"></i><span><?=i18n('Snippets');?></span></a>
+      </nav>
+    </section>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th><?=i18n('My teams');?></th>
-          </tr>
-        </thead>
-        <tfoot>
-          <tr>
-            <td>
-              <?=i18n('%(nb)d teams', array('nb' => count($teams)));?>
-            </td>
-          </tr>
-        </tfoot>
-        <tbody>
-          <?php if (count($teams) > 0): ?>
-            <?php foreach ($teams as $team): ?>
-              <tr>
-                <td style="width: 65%;">
-                  <a href="teams/create/<?=$team['dbname'];?>" title="<?=i18n('Edit this team');?>"><img src="public/images/icons/edit.png" alt="edit" /></a>
-                  <a href="teams/show/<?=$team['dbname'];?>"><strong><?=$team['name'];?></strong></a>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <tr>
-              <td>
-                <em><?=i18n('There are no teams.');?></em>
-              </td>
-            </tr>
-          <?php endif; ?>
-        </tbody>
-      </table>
+    <section class="tk-card db-card db-projects">
+      <h2><i class="far fa-folder"></i><?=i18n('My projects');?> <span class="tk-count"><?=count($projects);?></span>
+        <a href="projects/add" class="ms-icon-btn db-add" title="<?=i18n('Add a project');?>" aria-label="<?=i18n('Add a project');?>"><i class="fas fa-plus"></i></a>
+      </h2>
+      <?php if (count($projects) > 0): ?>
+        <ul class="db-list">
+          <?php foreach ($projects as $i => $project): ?>
+            <?php if ($i == 6): ?></ul><details class="db-more"><summary><?=i18n('Show %(nb)d more', array('nb' => count($projects) - 6));?></summary><ul class="db-list"><?php endif; ?>
+            <li>
+              <a href="project/<?=$project['dbname'];?>" class="db-item">
+                <img src="<?=$project['logourl'];?>" alt="" loading="lazy" />
+                <span class="db-item-text">
+                  <strong><?=$project['name'];?><?php if ($project['private']): ?> <i class="fas fa-lock" title="<?=i18n('Private');?>"></i><?php endif; ?></strong>
+                  <small class="<?=(($project['is_leader']) ? 'db-role-lead' : '');?>"><?=$project['role'];?></small>
+                </span>
+              </a>
+              <a href="dashboard/edit/<?=$project['dbname'];?>" class="ms-icon-btn db-edit" title="<?=i18n('Edit this project');?>" aria-label="<?=i18n('Edit this project');?>"><i class="fas fa-sliders-h"></i></a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if (count($projects) > 6): ?></details><?php endif; ?>
+      <?php else: ?>
+        <div class="db-empty">
+          <p><?=i18n('You are not working on any project yet.');?></p>
+          <a href="projects/add" class="tk-btn tk-btn-small"><i class="fas fa-plus"></i><?=i18n('Add a project');?></a>
+        </div>
+      <?php endif; ?>
+    </section>
 
-      <h4><?=i18n('Configure this timeline');?></h4>
+    <section class="tk-card db-card db-teams">
+      <h2><i class="fas fa-users"></i><?=i18n('My teams');?> <span class="tk-count"><?=count($teams);?></span>
+        <a href="teams/create" class="ms-icon-btn db-add" title="<?=i18n('Create a team');?>" aria-label="<?=i18n('Create a team');?>"><i class="fas fa-plus"></i></a>
+      </h2>
+      <?php if (count($teams) > 0): ?>
+        <ul class="db-list">
+          <?php foreach ($teams as $team): ?>
+            <li>
+              <a href="teams/show/<?=$team['dbname'];?>" class="db-item">
+                <img src="<?=$team['logourl'];?>" alt="" loading="lazy" />
+                <span class="db-item-text">
+                  <strong><?=$team['name'];?><?php if ($team['private']): ?> <i class="fas fa-lock" title="<?=i18n('Private');?>"></i><?php endif; ?></strong>
+                  <small class="<?=(($team['leader']) ? 'db-role-lead' : '');?>"><?=(($team['leader']) ? i18n('Leader') : i18n('Member'));?></small>
+                </span>
+              </a>
+              <?php if ($team['leader']): ?>
+                <a href="teams/create/<?=$team['dbname'];?>" class="ms-icon-btn db-edit" title="<?=i18n('Edit this team');?>" aria-label="<?=i18n('Edit this team');?>"><i class="fas fa-sliders-h"></i></a>
+              <?php endif; ?>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php else: ?>
+        <div class="db-empty">
+          <p><?=i18n('You are not in any team yet.');?></p>
+          <a href="teams/create" class="tk-btn tk-btn-small"><i class="fas fa-plus"></i><?=i18n('Create a team');?></a>
+        </div>
+      <?php endif; ?>
+    </section>
 
-      <form action="<?=getURLbyTags($this->page);?>/" method="get">
-        <div class="tl-chips">
-          <?php foreach (array('forum' => 'Forum', 'forum-answers' => 'Forum answers',
-                               'download' => 'Download', 'news' => 'News',
-                               'bugs' => 'Bugs', 'bugs-updates' => 'Bugs updates',
-                               'doc' => 'Documentation', 'code' => 'Code',
-                               'i18n' => 'Internationalization') as $tkey => $tname): ?>
-            <label class="tl-chip"><input type="checkbox" name="<?=$tkey;?>" value="1" <?=(($tfeeds[$tkey]) ? 'checked="checked"' : '');?> /><?=i18n($tname);?></label>
+    <section class="tk-card db-card db-filter">
+      <h2><i class="fas fa-filter"></i><?=i18n('Filter the timeline');?>
+        <?php if (!$all_kinds): ?><a href="dashboard/" class="db-reset"><?=i18n('Show all');?></a><?php endif; ?>
+      </h2>
+      <p class="db-hint"><?=i18n('Choose the events shown from your projects, over the last %(nb)d days.', array('nb' => $days));?></p>
+      <form action="<?=getURLbyTags($this->page);?>/" method="get" data-db-filter="1">
+        <div class="db-kinds">
+          <?php foreach ($filters as $f): ?>
+            <label class="db-kind db-kind-<?=$f['kind'];?>">
+              <input type="checkbox" name="<?=$f['key'];?>" value="1"<?=(($f['checked']) ? ' checked="checked"' : '');?> />
+              <i class="<?=$f['icon'];?> fa-fw"></i><span><?=$f['label'];?></span>
+            </label>
           <?php endforeach; ?>
         </div>
-        <p>
-          <input type="submit" value="<?=i18n('Update');?>" class="submit" />
+        <p class="db-filter-actions">
+          <button type="submit" class="tk-btn tk-btn-small tk-btn-primary"><i class="fas fa-check"></i><?=i18n('Update');?></button>
         </p>
       </form>
-
-      <hr />
-
-      <div class="feed"><?=$feed;?></div>
+      <div class="db-feeds">
+        <span><i class="fas fa-rss"></i><?=i18n('Follow this timeline');?></span>
+        <a href="<?=$feed_rss;?>" class="tk-btn tk-btn-small"><?=i18n('RSS');?></a>
+        <a href="<?=$feed_atom;?>" class="tk-btn tk-btn-small"><?=i18n('Atom');?></a>
+      </div>
+    </section>
 
   </aside>
   <div class="dashboard-main">

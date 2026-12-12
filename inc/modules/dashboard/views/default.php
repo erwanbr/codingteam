@@ -70,7 +70,8 @@ class View {
                                      md5($this->cuser->getKeyid());
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Dashboard'));
+        $this->metatags = array('title' => i18n('Dashboard'),
+                                'javascript' => 'public/dashboard.js');
 
         // Timeline
         $this->project_timeline = getClass('project.timeline', $this->ct_db);
@@ -194,77 +195,116 @@ class View {
         $construct = array();
         $construct['__tpl__'] = 'default.tpl';
 
+        $uid = (int)$this->cuser->getId();
         $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
+        $construct['ui_lang'] = $this->lang;
 
-        $this->config = getClass('config', $this->ct_db);
-        $overall = $this->config->get('projects', 'overall-popularity');
+        // The member
+        $name = trim(htmlspecialchars((string)$this->cuser->getName()).' '.htmlspecialchars((string)$this->cuser->getSurname()));
+        $construct['name'] = ($name !== '') ? $name : $construct['nick'];
+        $construct['avatar'] = user_avatar_url($this->cuser, $this->ct_db);
+        $construct['unread'] = (int)$this->cuser->getUnread_messages();
 
-        $construct['own_projects'] = array();
-        $construct['contrib_projects'] = array();
+        $folder = CT_BASEDIR.'/public/upload/briefcase/'.$construct['nick'];
+        $construct['briefcase'] = (is_dir($folder)) ? count(array_filter(scandir($folder), function ($f) use ($folder) {
+            return $f[0] != '.' && is_file($folder.'/'.$f);
+        })) : 0;
 
+        // Projects: the ones the member leads first
+        $working = array('projectleader'   => i18n('Project leader'),
+                         'graphicdesigner' => i18n('Graphic designer'),
+                         'developer'       => i18n('Developer'),
+                         'translater'      => i18n('Translater'),
+                         'packager'        => i18n('Packager'),
+                         'contributer'     => i18n('Contributer'));
+
+        $construct['projects'] = array();
+        $seen = array();
         foreach (array('projects', 'projects_admins') as $type)
-        {
-            $projects = $this->classadm->getAdmins($this->cuser->getId(), 'user', $type);
+            foreach ($this->classadm->getAdmins($uid, 'user', $type) as $project)
+            {
+                $id = (int)($project['projectid'] ?? $project['id']);
+                if (isset($seen[$id]) || !$this->classprj->load($id))
+                    continue;
+                $seen[$id] = TRUE;
 
-            if (count($projects) > 0)
-                foreach ($projects as $project)
+                if ($this->classprj->getValidity())
                 {
-                    if (isset($project['projectid']))
-                        $id = $project['projectid'];
+                    $role = ($type == 'projects') ? 'projectleader' : $this->classadm->getRole($id, $uid);
+                    $dbname = htmlspecialchars($this->classprj->getDbname());
+                    $logo = htmlspecialchars((string)$this->classprj->getLogo());
+
+                    if ($logo == '!none!' || $logo === '')
+                        $logourl = 'public/images/icons/project-logo_128.png';
+                    elseif (file_exists(CT_BASEDIR.'/public/upload/projects/'.$dbname.'/'.$logo))
+                        $logourl = 'project/'.$dbname.'/upload/'.$logo;
                     else
-                        $id = $project['id'];
+                        $logourl = $logo;
 
-                    $this->classprj->load($id);
-                    $prj = array();
-
-                    if ($this->classprj->getValidity())
-                    {
-                        $prj['name'] = htmlspecialchars($this->classprj->getName());
-                        $prj['lname'] = map_str(htmlspecialchars($this->classprj->getName()), 25);
-                        $prj['dbname'] = htmlspecialchars($this->classprj->getDbname());
-                        $logo = htmlspecialchars($this->classprj->getLogo());
-                        $prj['downloads'] = $this->classprj->getDownloads();
-                        $pop = $this->classprj->getPopularity();
-                        $prj['popularity'] = (($overall > 0) ?
-                               number_format(($pop / $overall * 100), 2) : 0 );
-
-                        if ($type == 'projects')
-                            $arr = 'own_projects';
-                        else
-                            $arr = 'contrib_projects';
-
-                        array_push($construct[$arr], $prj);
-                    }
-                    $this->classprj->unload();
+                    $construct['projects'][] = array('name'      => htmlspecialchars($this->classprj->getName()),
+                                                     'dbname'    => $dbname,
+                                                     'logourl'   => $logourl,
+                                                     'role'      => $working[$role ?: 'projectleader'] ?? $working['contributer'],
+                                                     'is_leader' => (!$role || $role == 'projectleader'),
+                                                     'private'   => (bool)$this->classprj->getPrivacy());
                 }
-        }
-        function dashboard_prjcmp($a, $b)
-        {
-            if (strtoupper($a['name']) == strtoupper($b['name']))
-                return 0;
-
-            return (strtoupper($a['name']) < strtoupper($b['name'])) ? -1 : 1;
-        }
-        uasort($construct['own_projects'], 'dashboard_prjcmp');
-        uasort($construct['contrib_projects'], 'dashboard_prjcmp');
+                $this->classprj->unload();
+            }
+        usort($construct['projects'], function ($a, $b) {
+            return ($b['is_leader'] <=> $a['is_leader']) ?: strcasecmp($a['name'], $b['name']);
+        });
+        $construct['leading'] = count(array_filter($construct['projects'], function ($p) { return $p['is_leader']; }));
 
         $construct['timeline'] = array();
         $construct['tfeeds'] = $this->tfeeds;
 
-        // Teams
+        // Teams: the ones the member leads, and the ones they belong to
         $construct['teams'] = array();
-        $teams = getClass('teams.teams', $this->ct_db);
-        $teams_array = $teams->getInvolvedTeam($this->cuser->getId());
-
-        foreach ($teams_array as $team)
+        foreach ($this->ct_db->select('', '',
+                     't.name, t.dbname, t.logo, t.rule, t.leader_id FROM teams AS t LEFT JOIN teams_members AS m ON m.team_id = t.id AND m.user_id = '.$uid.' WHERE (m.user_id IS NOT NULL OR t.leader_id = '.$uid.') GROUP BY t.id',
+                     'ORDER BY t.name') as $t)
         {
-            $t = array('name'   => htmlspecialchars($team['name']),
-                       'dbname' => htmlspecialchars($team['dbname']));
+            $dbname = htmlspecialchars($t['dbname']);
+            $logo = htmlspecialchars((string)$t['logo']);
+            if ($logo == '!none!' || $logo === '')
+                $logourl = 'public/images/icons/teams_128.png';
+            elseif (is_file(CT_BASEDIR.'/public/upload/teams/'.$dbname.'/'.$logo))
+                $logourl = 'public/upload/teams/'.$dbname.'/'.$logo;
+            else
+                $logourl = $logo;
 
-            array_push($construct['teams'], $t);
+            $construct['teams'][] = array('name'    => htmlspecialchars($t['name']),
+                                          'dbname'  => $dbname,
+                                          'logourl' => $logourl,
+                                          'private' => ($t['rule'] == 'private'),
+                                          'leader'  => ((int)$t['leader_id'] == $uid));
         }
+        usort($construct['teams'], function ($a, $b) {
+            return ($b['leader'] <=> $a['leader']) ?: strcasecmp($a['name'], $b['name']);
+        });
+
+        // Kinds of events of the timeline
+        $construct['filters'] = array();
+        foreach (array('bugs'          => array(i18n('Bugs'), 'fas fa-bug', 'bugs'),
+                       'bugs-updates'  => array(i18n('Bugs updates'), 'fas fa-history', 'bugs'),
+                       'code'          => array(i18n('Code'), 'fas fa-code', 'browse'),
+                       'forum'         => array(i18n('Forum'), 'fas fa-comments', 'forum'),
+                       'forum-answers' => array(i18n('Forum answers'), 'fas fa-reply', 'forum'),
+                       'news'          => array(i18n('News'), 'fas fa-newspaper', 'news'),
+                       'download'      => array(i18n('Download'), 'fas fa-download', 'download'),
+                       'doc'           => array(i18n('Documentation'), 'fas fa-book', 'doc'),
+                       'i18n'          => array(i18n('Internationalization'), 'fas fa-globe-africa', 'i18n')) as $key => $f)
+            $construct['filters'][] = array('key'     => $key,
+                                            'label'   => $f[0],
+                                            'icon'    => $f[1],
+                                            'kind'    => $f[2],
+                                            'checked' => !empty($this->tfeeds[$key]));
+        $construct['all_kinds'] = (count($this->f) == count($construct['filters']));
+        $construct['days'] = $this->tdays;
 
         // Feed
+        $construct['feed_rss'] = 'rss/dashboard/default'.$this->tlink;
+        $construct['feed_atom'] = 'atom/dashboard/default'.$this->tlink;
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
          array('rss' => '<a href="rss/dashboard/default'.$this->tlink.'">'.
                         i18n('RSS').'</a>',
@@ -336,6 +376,7 @@ class View {
 
             array_push($construct['timeline'], $items);
         }
+        $construct['events'] = array_sum(array_map(function ($day) { return count($day[1]); }, $construct['timeline']));
 
         return $construct;
     }
