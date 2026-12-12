@@ -41,6 +41,7 @@ class View {
 
     public $metatags, $maincontent;
     private $ct_session, $ct_db, $page, $error, $langlist, $lang, $URI, $svnsurf;
+    private $git_browser = NULL;
 
     function __construct($session, $db, $page, $error, $langlist, $lang)
     {
@@ -137,6 +138,14 @@ class View {
         {
             $this->mode = 'log';
             $this->rev = FALSE;
+            $this->linkr = '';
+
+            // The history of a Git branch or tag
+            if ($this->is_git && $this->parseRevision($_GET['rev'] ?? FALSE) !== FALSE)
+            {
+                $this->rev = $this->parseRevision($_GET['rev']);
+                $this->linkr = '/?rev='.rawurlencode(self::revisionName($this->rev));
+            }
 
             if (!isset($this->page[5]))
             {
@@ -198,7 +207,7 @@ class View {
             if (isset($_GET['rev']) && $this->parseRevision($_GET['rev']) !== FALSE)
             {
                 $this->rev = $this->parseRevision($_GET['rev']);
-                $this->linkr = '/?rev='.$this->rev;
+                $this->linkr = '/?rev='.rawurlencode(self::revisionName($this->rev));
 
                 if (isset($this->page[4]))
                 {
@@ -249,9 +258,53 @@ class View {
         $value = (string)$value;
 
         if ($this->is_git)
-            return preg_match('/^[0-9a-f]{4,64}$/D', $value) ? $value : FALSE;
+        {
+            if (preg_match('/^[0-9a-f]{4,64}$/D', $value))
+                return $value;
+
+            // A branch or a tag: its full reference
+            if ($value === '' || strlen($value) > 200)
+                return FALSE;
+
+            $browse = $this->gitBrowser();
+            if (Gitbrowser::isRef($value))
+                $value = preg_replace('#^refs/(heads|tags)/#', '', $value);
+
+            return $browse->resolveRef($value);
+        }
 
         return preg_match('/^-?[0-9]+$/D', $value) ? (int)$value : FALSE;
+    }
+
+
+    /**
+     * Git browser
+     *
+     * @return
+     *   The Git code browser, created once.
+     */
+    private function gitBrowser()
+    {
+        if ($this->git_browser === NULL)
+        {
+            require_once(CT_BASEDIR.'/inc/modules/project/models/browser.git.php');
+            $this->git_browser = new Gitbrowser(array($this->dbname, $this->error));
+        }
+
+        return $this->git_browser;
+    }
+
+
+    /**
+     * Revision name
+     *
+     * @return
+     *   A revision as the user writes it: a branch or tag name rather than
+     *   its full Git reference.
+     */
+    private static function revisionName($rev)
+    {
+        return preg_replace('#^refs/(heads|tags)/#', '', (string)$rev);
     }
 
 
@@ -307,8 +360,7 @@ class View {
         }
         elseif (file_exists(CT_BASEDIR.'/public/git/'.$this->dbname))
         {
-            require_once(CT_BASEDIR.'/inc/modules/project/models/browser.git.php');
-            $browse = new Gitbrowser(array($this->dbname, $this->error));
+            $browse = $this->gitBrowser();
             $scm_type = 'Git';
             $scm_url = CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.htmlspecialchars($this->dbname);
             $scm_clone = 'git clone '.$scm_url;
@@ -330,6 +382,7 @@ class View {
         $construct['rev_short'] = self::shortRevision($this->rev);
         $construct['linkr'] = htmlspecialchars((string)$this->linkr);
         $construct['crumbs'] = self::crumbs($this->path);
+        $construct['branch_menu'] = $this->branchMenu($browse, $base);
 
         if ($this->mode == 'explore')
         {
@@ -406,7 +459,7 @@ class View {
                     require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
                     $geshi = new GeSHi();
                     $lang = $geshi->get_language_name_from_extension($ext);
-                    $link = array(getURLByTags($this->page).(($this->rev) ? '/?rev='.$this->rev : ''), '');
+                    $link = array(getURLByTags($this->page).htmlspecialchars((string)$this->linkr), '');
                     // A last line break does not make an empty line
                     $construct['code'] = HTMLSourceView(preg_replace('/\r?\n$/', '', $content),
                                                         $lang, FALSE, $link, TRUE, 1);
@@ -750,7 +803,7 @@ class View {
         if ($rev === FALSE || $rev === NULL)
             return '';
 
-        $rev = (string)$rev;
+        $rev = self::revisionName($rev);
         if (preg_match('/^[0-9a-f]{8,}$/D', $rev))
             $rev = mb_substr($rev, 0, 7);
 
@@ -888,6 +941,92 @@ class View {
         return array('name' => htmlspecialchars($readme['name'], ENT_QUOTES, 'UTF-8'),
                      'url'  => $base.self::urlPath($readme['path']),
                      'html' => $html);
+    }
+
+
+    /**
+     * Branch menu
+     *
+     * @param $browse
+     *   The code browser.
+     * @param $base
+     *   The URL of the code browser.
+     * @return
+     *   FALSE when there is nothing to choose, else an array: 'current'
+     *   (what is shown), 'icon', and 'groups' (title, icon and items, each
+     *   with name, url, current and default).
+     */
+    private function branchMenu($browse, $base)
+    {
+        // Mercurial and Subversion have no history of a branch here
+        if ($this->mode == 'diff' || ($this->mode == 'log' && $this->is_hg()))
+            return FALSE;
+
+        $list = $browse->getBranches();
+        if (empty($list['branches']) && empty($list['tags']))
+            return FALSE;
+
+        $is_svn = file_exists(CT_BASEDIR.'/public/svn/'.$this->dbname);
+        $prefix = ($this->mode == 'log') ? $base.'/log' : $base;
+        $current = FALSE;
+        $groups = array();
+
+        foreach (array('branches' => array(i18n('Branches'), 'fa-code-branch'),
+                       'tags'     => array(i18n('Tags'), 'fa-tag')) as $kind => $about)
+        {
+            $items = array();
+            foreach ($list[$kind] as $name => $target)
+            {
+                $name = (string)$name;
+
+                if ($is_svn)
+                {
+                    $is_current = ($this->path == $target || strpos($this->path, $target.'/') === 0);
+                    $url = $prefix.self::urlPath($target).htmlspecialchars((string)$this->linkr);
+                }
+                else
+                {
+                    if ($this->rev === FALSE || $this->rev === '')
+                        $is_current = ($kind == 'branches' && $name === $list['default']);
+                    else
+                        $is_current = ($this->rev === $target);
+
+                    $url = $prefix.'/?rev='.rawurlencode($this->is_git ? $name : (string)$target);
+                }
+
+                if ($is_current && $current === FALSE)
+                    $current = array(htmlspecialchars($name), $about[1]);
+
+                $items[] = array('name'    => htmlspecialchars($name),
+                                 'url'     => htmlspecialchars($url),
+                                 'current' => $is_current,
+                                 'default' => ($kind == 'branches' && $name === $list['default']));
+            }
+
+            if (!empty($items))
+                $groups[] = array('title' => $about[0], 'icon' => $about[1], 'items' => $items);
+        }
+
+        // A commit outside any branch, or a path outside the branches
+        if ($current === FALSE)
+            $current = ($this->rev !== FALSE && !$is_svn) ?
+                       array(self::shortRevision($this->rev), 'fa-dot-circle') :
+                       array(i18n('Branches'), 'fa-code-branch');
+
+        return array('current' => $current[0], 'icon' => $current[1], 'groups' => $groups,
+                     'filter' => (count($list['branches']) + count($list['tags']) > 8));
+    }
+
+
+    /**
+     * Is Mercurial
+     *
+     * @return
+     *   TRUE if the repository is a Mercurial one.
+     */
+    private function is_hg()
+    {
+        return !$this->is_git && !file_exists(CT_BASEDIR.'/public/svn/'.$this->dbname);
     }
 
 

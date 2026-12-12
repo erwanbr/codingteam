@@ -388,6 +388,39 @@ class Hgbrowser extends CodeBrowser {
 
 
     /**
+     * Get branches
+     *
+     * See CodeBrowser::getBranches(). A branch is shown at its head.
+     */
+    public function getBranches()
+    {
+        $list = array('branches' => array(), 'tags' => array(), 'default' => FALSE);
+
+        foreach (array('branches', 'tags') as $kind)
+        {
+            $out = self::cmdlaunch('hg --cwd '.escapeshellarg($this->hg).' '.$kind.
+                                   ' --template '.escapeshellarg('{'.(($kind == 'branches') ? 'branch' : 'tag').'}\x1f{rev}\n').
+                                   ' 2>/dev/null');
+            foreach (explode("\n", $out) as $line)
+            {
+                $data = explode("\x1f", $line);
+                if (count($data) != 2 || !ctype_digit($data[1]) || $data[0] === 'tip')
+                    continue;
+
+                $list[$kind][$data[0]] = (int)$data[1];
+            }
+        }
+
+        $tip = trim(self::cmdlaunch('hg --cwd '.escapeshellarg($this->hg).
+                                    ' log -r tip --template {branch} 2>/dev/null'));
+        if (isset($list['branches'][$tip]))
+            $list['default'] = $tip;
+
+        return $list;
+    }
+
+
+    /**
      * Get README
      *
      * See CodeBrowser::getReadme().

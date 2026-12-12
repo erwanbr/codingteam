@@ -378,6 +378,44 @@ class Svnbrowser extends CodeBrowser {
 
 
     /**
+     * Get branches
+     *
+     * See CodeBrowser::getBranches(). With the usual layout, the branches
+     * are /trunk and the folders of /branches, the tags those of /tags.
+     */
+    public function getBranches()
+    {
+        $list = array('branches' => array(), 'tags' => array(), 'default' => FALSE);
+
+        $dirs = function ($dir) {
+            $names = array();
+            $out = self::cmdlaunchRaw('svn ls '.escapeshellarg($this->svn.'/'.$dir).' 2>/dev/null');
+            foreach (explode("\n", $out) as $entry)
+                if (substr($entry, -1) == '/' && $entry !== '/')
+                    $names[] = substr($entry, 0, -1);
+            return $names;
+        };
+
+        $root = $dirs('');
+        if (!in_array('branches', $root) && !in_array('tags', $root))
+            return $list;
+
+        if (in_array('trunk', $root))
+        {
+            $list['branches']['trunk'] = '/trunk';
+            $list['default'] = 'trunk';
+        }
+
+        foreach (array('branches', 'tags') as $kind)
+            if (in_array($kind, $root))
+                foreach ($dirs($kind) as $name)
+                    $list[$kind][$name] = '/'.$kind.'/'.$name;
+
+        return $list;
+    }
+
+
+    /**
      * Get README
      *
      * See CodeBrowser::getReadme(). A Subversion repository often keeps its

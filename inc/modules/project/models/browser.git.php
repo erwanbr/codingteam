@@ -495,7 +495,80 @@ class Gitbrowser extends CodeBrowser {
      */
     public static function isRevision($rev)
     {
-        return is_string($rev) && preg_match('/^[0-9a-f]{4,64}$/D', $rev) === 1;
+        return is_string($rev) &&
+               (preg_match('/^[0-9a-f]{4,64}$/D', $rev) === 1 || self::isRef($rev));
+    }
+
+
+    /**
+     * Is a reference
+     *
+     * @return
+     *   TRUE if it is a full branch or tag name (refs/heads/x, refs/tags/x).
+     */
+    public static function isRef($ref)
+    {
+        return is_string($ref) &&
+               preg_match('#^refs/(heads|tags)/[A-Za-z0-9._+/-]+$#D', $ref) === 1 &&
+               strpos($ref, '..') === FALSE && strpos($ref, '//') === FALSE &&
+               substr($ref, -1) != '/' && substr($ref, -5) != '.lock';
+    }
+
+
+    /**
+     * Resolve a name
+     *
+     * @param $name
+     *   A branch or tag name, as the user gives it.
+     * @return
+     *   Its full reference (a branch first), or FALSE if there is none.
+     */
+    public function resolveRef($name)
+    {
+        foreach (array('refs/heads/', 'refs/tags/') as $prefix)
+        {
+            $ref = $prefix.$name;
+            if (!self::isRef($ref))
+                return FALSE;
+
+            $out = trim(self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).
+                                        ' git show-ref --verify '.escapeshellarg($ref).' 2>/dev/null'));
+            if ($out !== '')
+                return $ref;
+        }
+
+        return FALSE;
+    }
+
+
+    /**
+     * Get branches
+     *
+     * See CodeBrowser::getBranches().
+     */
+    public function getBranches()
+    {
+        $list = array('branches' => array(), 'tags' => array(), 'default' => FALSE);
+
+        $out = self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).
+                               ' git for-each-ref '.escapeshellarg('--format=%(refname)').' refs/heads refs/tags 2>/dev/null');
+        foreach (explode("\n", $out) as $ref)
+        {
+            if (!self::isRef($ref))
+                continue;
+
+            if (strpos($ref, 'refs/heads/') === 0)
+                $list['branches'][substr($ref, 11)] = $ref;
+            else
+                $list['tags'][substr($ref, 10)] = $ref;
+        }
+
+        $head = trim(self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).
+                                     ' git symbolic-ref --short HEAD 2>/dev/null'));
+        if (isset($list['branches'][$head]))
+            $list['default'] = $head;
+
+        return $list;
     }
 
 

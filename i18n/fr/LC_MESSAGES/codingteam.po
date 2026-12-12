@@ -6702,3 +6702,15 @@ msgstr "Voir le fichier"
 
 msgid "No differences to show for this file."
 msgstr "Aucune différence à afficher pour ce fichier."
+
+msgid "Branches"
+msgstr "Branches"
+
+msgid "Switch branches or tags"
+msgstr "Changer de branche ou de tag"
+
+msgid "Find a branch or a tag…"
+msgstr "Chercher une branche ou un tag…"
+
+msgid "default"
+msgstr "par défaut"

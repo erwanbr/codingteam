@@ -183,5 +183,19 @@ abstract class CodeBrowser {
      *   'content'.
      */
     abstract public function getReadme();
+
+
+    /**
+     * Get branches
+     *
+     * @return
+     *   An array: 'branches' and 'tags' (each name => what to browse: a
+     *   Git reference, a Mercurial revision or a Subversion path) and
+     *   'default' (the name of the branch shown by default, or FALSE).
+     */
+    public function getBranches()
+    {
+        return array('branches' => array(), 'tags' => array(), 'default' => FALSE);
+    }
 }
 ?>

@@ -3,6 +3,26 @@
 (function () {
   'use strict';
 
+  // Filter the list of branches and tags
+  document.addEventListener('input', function (event) {
+    var input = event.target;
+    if (!input.classList || !input.classList.contains('cb-branch-filter'))
+      return;
+
+    var query = input.value.trim().toLowerCase();
+    var panel = input.closest('.cb-branch-panel');
+    panel.querySelectorAll('.cb-branch-group').forEach(function (group) {
+      var shown = 0;
+      group.querySelectorAll('li').forEach(function (item) {
+        var match = item.textContent.toLowerCase().indexOf(query) !== -1;
+        item.hidden = !match;
+        if (match)
+          shown++;
+      });
+      group.hidden = (shown === 0);
+    });
+  });
+
   function copy(text, button) {
     function done() {
       button.classList.add('cb-copied');
@@ -62,8 +82,8 @@
         return;
       }
 
-      // A click outside the clone panel closes it
-      document.querySelectorAll('details.cb-clone[open]').forEach(function (panel) {
+      // A click outside the clone or branch panel closes it
+      document.querySelectorAll('details.cb-clone[open], details.cb-branch[open]').forEach(function (panel) {
         if (!panel.contains(event.target))
           panel.open = false;
       });
@@ -71,9 +91,18 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape')
-        document.querySelectorAll('details.cb-clone[open]').forEach(function (panel) {
+        document.querySelectorAll('details.cb-clone[open], details.cb-branch[open]').forEach(function (panel) {
           panel.open = false;
         });
+    });
+
+    // Opening the branch panel puts the cursor in its filter
+    document.querySelectorAll('details.cb-branch').forEach(function (menu) {
+      menu.addEventListener('toggle', function () {
+        var filter = menu.querySelector('.cb-branch-filter');
+        if (menu.open && filter)
+          filter.focus();
+      });
     });
 
     highlightLine();
