@@ -358,6 +358,29 @@ array('projects_forum.projectid'        => $projectid,
 
 
     /**
+     * Get latest topics
+     *
+     * Get the topics of every category of a project's forum, the latest
+     * active first.
+     * @param $projectid
+     *   The project's identifier.
+     * @param $sql (optional)
+     *   SQL to add (a LIMIT).
+     * @return
+     *   An array of topics.
+     */
+    function getLatestTopics($projectid, $sql='')
+    {
+        return $this->ct_db->select('projects_forum',
+        'AS a WHERE a.projectid='.(int)$projectid.
+        ' ORDER BY IFNULL(last_answer_datetime, UNIX_TIMESTAMP(a.datetime)) '.
+        'DESC '.$sql,
+        '*, (SELECT UNIX_TIMESTAMP(datetime) FROM `projects_forum_answers` '.
+        'AS b WHERE b.id=a.last_answer_id) AS last_answer_datetime');
+    }
+
+
+    /**
      * Delete a topic
      *
      * Delete a topic in the forum (due to SQL foreign keys, answers will be

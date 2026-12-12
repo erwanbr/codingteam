@@ -1,40 +1,38 @@
-<h1><?=i18n('Forum');?></h1>
+<div class="fo fo-compose">
+  <nav class="fo-crumbs" aria-label="<?=i18n('Path');?>">
+    <a href="project/<?=$_dbname;?>/forum"><i class="fas fa-comments"></i><?=i18n('Discussions');?></a>
+  </nav>
 
-<?php if ($_action == 'edit'): ?>
-  <h2><?=i18n('Edit a reply');?></h2>
-<?php else: ?>
-  <h2><?=i18n('Post a new reply');?></h2>
-<?php endif; ?>
+  <h1><?=(($_action == 'edit') ? i18n('Edit a reply') : i18n('Post a new reply'));?></h1>
 
-<?php if (is_string($form_error)): ?>
-  <div class="box error"><?=$form_error;?></div>
-<?php endif; ?>
-
-<form action="<?=getURLbyTags($this->page);?>" method="post" id="form">
-  <p>
-    <strong><?=i18n('Message:');?></strong><br />
-    <?=$textview;?>
-  </p>
-
-  <?php if (!$is_logged): ?>
-    <div style="margin: 20px;width: 400px;padding-left: 15px;" class="border_left">
-      <strong><?=i18n('Captcha security:');?></strong><br />
-      <?=i18n('In order to check you are not a robot, please answer to that simple question:');?><br />
-
-      <div class="justify">
-        <?=$captcha[0];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-        <input type="text" style="width:40px;" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" />
-        <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
-      </div><br />
-
-      <strong><?=i18n('Nickname:');?></strong><br />
-      <input type="text" style="width: 98%;" maxlength="255" name="nickname" value="<?=$form_nick;?>" />
-    </div>
+  <?php if (is_string($form_error)): ?>
+    <div class="box error"><?=$form_error;?></div>
   <?php endif; ?>
 
-  <p>
-    <br />
-    <input type="submit" class="submit" value="<?=i18n('Post');?>" />
-  </p>
-</form>
+  <form action="<?=getURLbyTags($this->page);?>" method="post" id="form" class="fo-form">
+    <div class="fo-field">
+      <span><?=i18n('Message');?></span>
+      <?=$textview;?>
+    </div>
+
+    <?php if (!$is_logged): ?>
+      <div class="fo-guest">
+        <label>
+          <span><?=i18n('Nickname:');?></span>
+          <input type="text" maxlength="255" name="nickname" value="<?=$form_nick;?>" />
+        </label>
+        <div class="fo-captcha">
+          <span><?=i18n('In order to check you are not a robot, please answer to that simple question:');?></span>
+          <span class="fo-captcha-q"><?=$captcha[0];?>
+            <input type="text" maxlength="255" name="<?=$_SESSION['captcha'];?>" value="" size="4" />
+            <input type="text" name="captcha_" value="<?=$captcha[1];?>" class="captcha" />
+          </span>
+        </div>
+      </div>
+    <?php endif; ?>
+
+    <div class="fo-form-actions">
+      <button type="submit" class="fo-btn fo-btn-primary"><i class="fas fa-paper-plane"></i><?=i18n('Post');?></button>
+    </div>
+  </form>
+</div>

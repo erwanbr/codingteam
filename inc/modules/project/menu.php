@@ -209,17 +209,9 @@ class ProjectMenu {
                 </div>';
             }
             */
+            // The forum shows its categories itself
             elseif ($this->page[3] == 'forum')
-                $additional = '
-                <div id="page_menu">
-                  <ul>
-                    <li><a href="project/'.$this->dbname.'/forum/category/global" '.((isset($this->page[5]) && $this->page[5] == 'global') ? 'class="current"' : '').'>'.i18n('Global').' '.(($messages_global > 0) ? '<span class="info">'.$messages_global.'</span>' : '').'</a></li>
-                    <li><a href="project/'.$this->dbname.'/forum/category/userscomments" '.((isset($this->page[5]) && $this->page[5] == 'userscomments') ? 'class="current"' : '').'>'.i18n('Users comments').' '.(($messages_userscomments > 0) ? '<span class="info">'.$messages_userscomments.'</span>' : '').'</a></li>
-                    <li><a href="project/'.$this->dbname.'/forum/category/developement" '.((isset($this->page[5]) && $this->page[5] == 'developement') ? 'class="current"' : '').'>'.i18n('Developement').' '.(($messages_developement > 0) ? '<span class="info">'.$messages_developement.'</span>' : '').'</a></li>
-                    <li><a href="project/'.$this->dbname.'/forum/category/help" '.((isset($this->page[5]) && $this->page[5] == 'help') ? 'class="current"' : '').'>'.i18n('Help').' '.(($messages_help > 0) ? '<span class="info">'.$messages_help.'</span>' : '').'</a></li>
-                    <li><a href="project/'.$this->dbname.'/forum/add" '.((isset($this->page[4]) && $this->page[4] == 'add') ? 'class="current"' : '').'>'.i18n('Create a topic').'</a></li>
-                  </ul>
-                </div>';
+                $additional = '<div id="page_nomenu">&nbsp;</div>';
             /* TODO: move this.
             elseif ($this->page[3] == 'statistics')
                 $additional = '

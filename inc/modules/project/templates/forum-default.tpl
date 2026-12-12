@@ -1,28 +1,15 @@
-<h1><?=i18n('Forum');?></h1>
-<div class="feed"><?=$feed;?></div>
+<div class="fo">
+  <header class="fo-head">
+    <div class="fo-head-title">
+      <h1><?=i18n('Discussions');?></h1>
+      <p><?=i18n('%(topics)d topics, %(messages)d messages', array('topics' => $nb_topics, 'messages' => $nb_messages));?></p>
+    </div>
+    <div class="fo-head-actions">
+      <a class="fo-btn fo-btn-icon" href="<?=$feed_url;?>" title="<?=i18n('RSS');?>" aria-label="<?=i18n('RSS');?>"><i class="fas fa-rss"></i></a>
+      <a class="fo-btn fo-btn-primary" href="project/<?=$_dbname;?>/forum/add"><i class="fas fa-plus"></i><?=i18n('New topic');?></a>
+    </div>
+  </header>
 
-<ul class="actiontools" style="width: 250px;float: right;">
-  <li><a href="project/<?=$_dbname;?>/forum/add" style="background-image: url('public/images/icons/add.png');"><?=i18n('Post a new topic');?></a></li>
-</ul>
-
-<p class="spacer" style="clear: both;">&nbsp;</p>
-
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th><?=i18n('Categories');?></th>
-      <th style="width: 15%;" class="center"><?=i18n('Topics');?></th>
-      <th style="width: 15%;" class="center"><?=i18n('Messages');?></th>
-    </tr>
-  </thead>
-  <tbody>
-    <?php for($i=0; $i<sizeof($categories); $i++): ?>
-    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-      <tr>
-        <td class="<?=$cl;?>"><h3><a href="project/<?=$_dbname;?>/forum/category/<?=$categories[$i]['key'];?>"><?=$categories[$i]['value'];?></a></h3></td>
-        <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$categories[$i]['topics'];?></td>
-        <td class="center <?=$cl;?>" style="font-weight: bold;"><?=$categories[$i]['messages'];?></td>
-      </tr>
-    <?php endfor; ?>
-  </tbody>
-</table>
+  <?php include(__DIR__.'/forum-cats.tpl'); ?>
+  <?php include(__DIR__.'/forum-topics.tpl'); ?>
+</div>

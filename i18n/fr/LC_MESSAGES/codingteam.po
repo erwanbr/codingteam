@@ -6744,3 +6744,66 @@ msgstr "Traduction(s) disponible(s)"
 
 msgid "Created"
 msgstr "Création"
+
+msgid "Discussions"
+msgstr "Discussions"
+
+msgid "1 answer"
+msgstr "1 réponse"
+
+msgid "%(nb)d answers"
+msgstr "%(nb)d réponses"
+
+msgid "1 topic"
+msgstr "1 sujet"
+
+msgid "%(nb)d topics"
+msgstr "%(nb)d sujets"
+
+msgid "answer"
+msgstr "réponse"
+
+msgid "answers"
+msgstr "réponses"
+
+msgid "Be the first to start a discussion."
+msgstr "Lancez la première discussion."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Close this topic"
+msgstr "Fermer ce sujet"
+
+msgid "Reopen this topic"
+msgstr "Rouvrir ce sujet"
+
+msgid "Link to this answer"
+msgstr "Lien vers cette réponse"
+
+msgid "Moderation"
+msgstr "Modération"
+
+msgid "New topic"
+msgstr "Nouveau sujet"
+
+msgid "No answer yet."
+msgstr "Pas encore de réponse."
+
+msgid "Reply"
+msgstr "Répondre"
+
+msgid "This topic is closed: nobody can answer it any more."
+msgstr "Ce sujet est fermé : on ne peut plus y répondre."
+
+msgid "%(topics)d topics, %(messages)d messages"
+msgstr "%(topics)d sujets, %(messages)d messages"
+
+msgid "What is it about?"
+msgstr "De quoi s'agit-il ?"
+
+msgid "%(who)s answered %(when)s"
+msgstr "%(who)s a répondu %(when)s"
+
+msgid "Your answer"
+msgstr "Votre réponse"

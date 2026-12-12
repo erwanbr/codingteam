@@ -567,29 +567,18 @@ class View {
 
         if (empty($this->page[4]))
         {
-            // Categories
+            // Latest topics of every category
             $construct['__tpl__'] = 'forum-default.tpl';
             $construct['_dbname'] = $this->dbname;
+            $construct['categories'] = $this->categoryList();
 
-            $construct['categories'] = array();
-            foreach ($this->categories as $key => $value)
-            {
-                $topics = $this->project_forum->countTopics($key, $this->id);
-                $mess = $this->project_forum->countMessages($key, $this->id);
+            $construct['topics'] = array();
+            foreach ($this->project_forum->getLatestTopics($this->id, ' LIMIT 0,20') as $topic)
+                $construct['topics'][] = $this->topicItem($topic);
 
-                array_push($construct['categories'],
-                           array('key'      => $key,
-                                 'value'    => $value,
-                                 'topics'   => $topics,
-                                 'messages' => $mess));
-            }
-
-            // Feed
-            $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-                array('rss' => '<a href="rss/project/'.$this->dbname.'/forum">'.
-                               i18n('RSS').'</a>',
-                      'atom' => '<a href="atom/project/'.$this->dbname.'/forum">'.
-                                i18n('Atom').'</a>'));
+            $construct['nb_topics'] = array_sum(array_column($construct['categories'], 'topics'));
+            $construct['nb_messages'] = array_sum(array_column($construct['categories'], 'messages'));
+            $construct['feed_url'] = 'rss/project/'.$this->dbname.'/forum';
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'category' &&
                 !empty($this->page[5]))
@@ -634,77 +623,10 @@ class View {
 
             $construct['topics'] = array();
             foreach ($topics as $topic)
-            {
-                if (!empty($topic['unregistered_nick']))
-                    $nick = htmlspecialchars($topic['unregistered_nick']);
-                else
-                {
-                    $user = getUser($topic['registered_id'], $this->ct_db);
-                    $nickname = htmlspecialchars($user->getNickname());
-                    $nick = '<a href="users/show/'.$nickname.'">'.$nickname.'</a>';
-                }
+                $construct['topics'][] = $this->topicItem($topic);
 
-                $is_open = (bool)$topic['is_open'];
-                if (!$is_open)
-                    $title = map_str(htmlspecialchars($topic['title']), 50);
-                else
-                    $title = map_str(htmlspecialchars($topic['title']), 60);
-
-                $max = 10;
-                $total = $topic['answers'];
-                $pages = (int)(ceil($total / $max));
-                $strpages = '';
-
-                if ($pages > 1)
-                {
-                    $return = '';
-                    for ($a=1; $a<=$pages; $a++)
-                        if ($a != 1)
-                            $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'/'.$a.'">'.$a.'</a>';
-                        else
-                            $return .= ' <a href="project/'.$this->dbname.'/forum/show/'.$topic['id'].'">'.$a.'</a>';
-
-                    $strpages .= i18n('Pages:%(list)s.', array('list' => $return));
-                }
-
-                if ($topic['last_answer_id'] == 0)
-                {
-                    $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'];
-                    $l_datetime = i18nDate($topic['datetime'], $this->lang);
-                    $l_nick = $nick;
-                }
-                else
-                {
-                    if (isset($a))
-                        $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'].'/'.($a - 1).'#answer'.$topic['last_answer_id'];
-                    else
-                        $l_link = 'project/'.$this->dbname.'/forum/show/'.$topic['id'].'#answer'.$topic['last_answer_id'];
-
-                    $answer = $this->project_forum->loadAnswer($topic['last_answer_id']);
-                    $l_datetime = i18nDate($answer['datetime'], $this->lang, FALSE);
-
-                    if (!empty($answer['unregistered_nick']))
-                        $l_nick = htmlspecialchars($answer['unregistered_nick']);
-                    else
-                    {
-                        $l_user = getUser($answer['registered_id'], $this->ct_db);
-                        $l_nickname = htmlspecialchars($l_user->getNickname());
-                        $l_nick = '<a href="users/show/'.$l_nickname.'">'.$l_nickname.'</a>';
-                    }
-                }
-                $latest = array($l_link, $l_datetime, $l_nick);
-
-                array_push($construct['topics'],
-                           array('id'      => $topic['id'],
-                                 'is_open' => $is_open,
-                                 'title'   => $title,
-                                 'date'    => i18nDate($topic['datetime'], $this->lang),
-                                 'pages'   => $strpages,
-                                 'nick'    => $nick,
-                                 'answers' => $topic['answers'],
-                                 'latest'  => $latest));
-            }
-
+            $construct['categories'] = $this->categoryList();
+            $construct['nb_topics'] = $nb_topics;
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'show' &&
                 !empty($this->page[5]))
@@ -740,10 +662,12 @@ class View {
 
                 if (!empty($this->post_unregistered_nick))
                     $construct['stopic_user'] = show_user_infos($this->post_unregistered_nick,
-                                                                $this->ct_db, $this->lang);
+                                                                $this->ct_db, $this->lang, 'simple');
                 else
                     $construct['stopic_user'] = show_user_infos($this->post_registered_id,
-                                                                $this->ct_db, $this->lang);
+                                                                $this->ct_db, $this->lang, 'simple');
+
+                $construct['stopic_date_rel'] = i18nDate($this->project_forum->getDatetime(), $this->lang, TRUE);
 
                 $construct['stopic_date'] = i18n('Posted on %(date)s.',
                   array('date' => i18nDate($this->project_forum->getDatetime(), $this->lang)));
@@ -776,10 +700,14 @@ class View {
             {
                 if (!empty($answer['unregistered_nick']))
                     $user = show_user_infos($answer['unregistered_nick'],
-                                            $this->ct_db, $this->lang);
+                                            $this->ct_db, $this->lang, 'simple');
                 else
                     $user = show_user_infos($answer['registered_id'],
-                                            $this->ct_db, $this->lang);
+                                            $this->ct_db, $this->lang, 'simple');
+
+                // The author of the topic
+                $is_op = (!empty($answer['registered_id']) && $answer['registered_id'] == $this->post_registered_id) ||
+                         (!empty($answer['unregistered_nick']) && $answer['unregistered_nick'] === $this->post_unregistered_nick);
 
                 $date = i18n('Posted on %(date)s.',
                     array('date' => i18nDate($answer['datetime'], $this->lang)));
@@ -797,6 +725,8 @@ class View {
                            array('id'       => $answer['id'],
                                  'user'     => $user,
                                  'date'     => $date,
+                                 'date_rel' => i18nDate($answer['datetime'], $this->lang, TRUE),
+                                 'is_op'    => $is_op,
                                  'text'     => $text,
                                  'can_edit' => $can_edit));
             }
@@ -838,6 +768,19 @@ class View {
                                                      array('start' => $write,
                                                            'max'   => $total,
                                                            'total' => $answers[0]));
+            $construct['nb_answers'] = $answers[0];
+            $construct['cat_icon'] = self::categoryIcon($this->post_cat);
+
+            // Quick reply, at the bottom of the topic
+            $construct['reply'] = FALSE;
+            if ($construct['_post_isopen'] || $construct['is_logged'])
+            {
+                $reply_view = getClass('textview');
+                $reply_view->setProjectLanguages($this->project->getLanguages());
+                $construct['reply'] = array('textview'  => $reply_view->loadView('', TRUE),
+                                            'is_logged' => $this->ct_session->isLogged(),
+                                            'captcha'   => ($this->ct_session->isLogged()) ? FALSE : generateCaptcha());
+            }
         }
         elseif (!empty($this->page[4]) && $this->page[4] == 'add')
         {
@@ -942,6 +885,106 @@ class View {
         }
 
         return $construct;
+    }
+
+
+    /**
+     * Category list
+     *
+     * @return
+     *   The categories: key, value, icon, topics and messages.
+     */
+    private function categoryList()
+    {
+        $list = array();
+        foreach ($this->categories as $key => $value)
+            $list[] = array('key'      => $key,
+                            'value'    => $value,
+                            'icon'     => self::categoryIcon($key),
+                            'topics'   => $this->project_forum->countTopics($key, $this->id),
+                            'messages' => $this->project_forum->countMessages($key, $this->id));
+
+        return $list;
+    }
+
+
+    /**
+     * Category icon
+     *
+     * @return
+     *   The Font Awesome icon of a category.
+     */
+    private static function categoryIcon($key)
+    {
+        $icons = array('help'          => 'fa-life-ring',
+                       'developement'  => 'fa-code',
+                       'userscomments' => 'fa-comment-dots',
+                       'global'        => 'fa-bullhorn');
+
+        return $icons[$key] ?? 'fa-comments';
+    }
+
+
+    /**
+     * Topic item
+     *
+     * @param $topic
+     *   A topic, as the model returns it.
+     * @return
+     *   What a list of topics shows of it.
+     */
+    private function topicItem($topic)
+    {
+        $url = 'project/'.$this->dbname.'/forum/show/'.$topic['id'];
+
+        if (!empty($topic['unregistered_nick']))
+            $author = show_user_infos($topic['unregistered_nick'], $this->ct_db, $this->lang, 'simple');
+        else
+            $author = show_user_infos($topic['registered_id'], $this->ct_db, $this->lang, 'simple');
+
+        // An excerpt of the message, as text
+        $textview = getClass('textview');
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(
+                    $textview->prepare($topic['text'], $topic['allow_nl2br'])), ENT_QUOTES, 'UTF-8')));
+        $excerpt = htmlspecialchars((mb_strlen($text) > 180) ? mb_substr($text, 0, 177).'…' : $text);
+
+        // Its pages and its latest answer
+        $pages = max(1, (int)ceil($topic['answers'] / 10));
+        $last = FALSE;
+        if ($topic['last_answer_id'] != 0)
+        {
+            $answer = $this->project_forum->loadAnswer($topic['last_answer_id']);
+            if ($answer)
+            {
+                if (!empty($answer['unregistered_nick']))
+                    $who = htmlspecialchars($answer['unregistered_nick']);
+                else
+                    $who = htmlspecialchars(getUser($answer['registered_id'], $this->ct_db)->getNickname());
+
+                $last = array('url'  => $url.(($pages > 1) ? '/'.$pages : '').'#answer'.$topic['last_answer_id'],
+                              'who'  => $who,
+                              'date' => i18nDate($answer['datetime'], $this->lang, TRUE));
+            }
+        }
+
+        $page_links = array();
+        if ($pages > 1)
+            for ($n = 1; $n <= $pages; $n++)
+                $page_links[] = array($n, $url.(($n > 1) ? '/'.$n : ''));
+
+        return array('id'       => (int)$topic['id'],
+                     'url'      => $url,
+                     'title'    => htmlspecialchars($topic['title']),
+                     'excerpt'  => $excerpt,
+                     'is_open'  => (bool)$topic['is_open'],
+                     'category' => $topic['category'],
+                     'cat_name' => $this->categories[$topic['category']] ?? '',
+                     'cat_icon' => self::categoryIcon($topic['category']),
+                     'author'   => $author,
+                     'date'     => i18nDate($topic['datetime'], $this->lang, TRUE),
+                     'answers'  => (int)$topic['answers'],
+                     'last'     => $last,
+                     'pages'    => $page_links);
     }
 }
 ?>
