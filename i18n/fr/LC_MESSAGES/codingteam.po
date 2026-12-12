@@ -8132,3 +8132,90 @@ msgstr "Vous ne pouvez pas voir cette page"
 
 msgid "You may need to log in, or to be a member of this project."
 msgstr "Il faut peut-être vous connecter, ou être membre de ce projet."
+
+msgid "%(nb)d contributions on %(date)s"
+msgstr "%(nb)d contributions le %(date)s"
+
+msgid "%(nb)s contributions in the last year"
+msgstr "%(nb)s contributions sur les douze derniers mois"
+
+msgid "%(nick)s is not a member of any project yet."
+msgstr "%(nick)s n'est encore membre d'aucun projet."
+
+msgid "Also contributed to"
+msgstr "A aussi contribué à"
+
+msgid "Commented a ticket in %(project)s"
+msgstr "A commenté un ticket dans %(project)s"
+
+msgid "Committed in %(project)s"
+msgstr "A commité dans %(project)s"
+
+msgid "Edit my profile"
+msgstr "Modifier mon profil"
+
+msgid "Edit the profile"
+msgstr "Modifier le profil"
+
+msgid "Edited the documentation of %(project)s"
+msgstr "A modifié la documentation de %(project)s"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Forum replies"
+msgstr "Réponses sur le forum"
+
+msgid "Forum topics"
+msgstr "Sujets sur le forum"
+
+msgid "Fri"
+msgstr "ven."
+
+msgid "Last contribution: %(date)s"
+msgstr "Dernière contribution : %(date)s"
+
+msgid "Leader"
+msgstr "Responsable"
+
+msgid "Less"
+msgstr "Moins"
+
+msgid "Member since %(date)s"
+msgstr "Membre depuis le %(date)s"
+
+msgid "Mon"
+msgstr "lun."
+
+msgid "No contribution yet."
+msgstr "Aucune contribution pour l'instant."
+
+msgid "Opened a ticket in %(project)s"
+msgstr "A ouvert un ticket dans %(project)s"
+
+msgid "Private project"
+msgstr "Projet privé"
+
+msgid "Published a news in %(project)s"
+msgstr "A publié une actualité dans %(project)s"
+
+msgid "Recent activity"
+msgstr "Activité récente"
+
+msgid "Replied in %(project)s"
+msgstr "A répondu dans %(project)s"
+
+msgid "Send a message"
+msgstr "Envoyer un message"
+
+msgid "Started a topic in %(project)s"
+msgstr "A lancé un sujet dans %(project)s"
+
+msgid "Ticket comments"
+msgstr "Commentaires de tickets"
+
+msgid "Wed"
+msgstr "mer."
+
+msgid "You are not a member of any project yet."
+msgstr "Vous n'êtes encore membre d'aucun projet."
