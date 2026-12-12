@@ -219,16 +219,18 @@ class ErrorHandler
         $temp['tpl:logosimages'] = 'public/images/logos/';
         $temp['erstat'] = $status;
 
+        $debug_output = '';
+
         // Error
         if ($status < 3)
             $temp['error'] = $error;
         else
         {
-            $temp['error'] = i18n('An error occured.').'<br />'.nl2br($error[1]).
-                             ' ('.$error[0].' - '.$errmsg.')<br />'.
+            $temp['error'] = '<strong>'.nl2br(htmlspecialchars($error[1])).'</strong>'.
+                             '<span class="sp-where">'.$errmsg.' ('.(int)$error[0].') · '.
                              i18n('In: %(file)s at line %(line)d',
-                                  array('file' => $error[2],
-                                        'line' => $error[3]));
+                                  array('file' => '<code>'.htmlspecialchars($error[2]).'</code>',
+                                        'line' => $error[3])).'</span>';
 
             if ($this->show_debug)
             {
@@ -259,29 +261,15 @@ class ErrorHandler
                 else
                     $code = '';
 
-                $dbimg = 'public/images/icons/alert.png';
-                $debug_output = '<h2 style="margin-top: 30px;">'.i18n('Debug informations').'</h2>
-<table style="width: 100%;margin-top: 0px;">
-  <tr>
-    <td style="vertical-align:top;width: 67%;">
-      <h4>'.i18n('Code').'</h4>
-      <strong>'.$error[2].'</strong>
-      <div style="margin-top: -5px;">'.$code.'</div>
-    </td>
-    <td style="vertical-align:top;">
-      <h4>'.i18n('Memory dump').'</h4>
-      <strong>PHP '.PHP_VERSION.' ('.PHP_OS.')</strong>
-      <textarea cols="40" rows="10" readonly="readonly" style="width: 98%;height: 169px;">'.
-      $datas.'</textarea>
-    </td>
-  </tr>
-</table>
-
-<div style="background-image: url(\''.$dbimg.'\');background-repeat: '.
-  'no-repeat;padding-left: 20px;padding-top: 1px;height: 18px;margin-left: 50px;">
-  '.i18n('You can see a memory dump and the source code because '.
-         '<strong>show_debug</strong> is activated in the configuration.').'
-</div>';
+                $debug_output = '<details class="sp-details sp-debug" open="open">
+  <summary><i class="fas fa-terminal"></i>'.i18n('Debug informations').'</summary>
+  <p class="sp-note"><i class="fas fa-eye"></i><span>'.i18n('You can see a memory dump and the source code because '.
+         '<strong>show_debug</strong> is activated in the configuration.').'</span></p>
+  <h3>'.i18n('Code').' <code>'.htmlspecialchars($error[2]).'</code></h3>
+  <div class="sp-code">'.$code.'</div>
+  <h3>'.i18n('Memory dump').' <code>PHP '.PHP_VERSION.' ('.PHP_OS.')</code></h3>
+  <pre class="sp-dump">'.$datas.'</pre>
+</details>';
             }
         }
 
@@ -289,43 +277,54 @@ class ErrorHandler
          *
          * Load login.tpl, warning.tpl or error.tpl and fill it.
          */
+        $temp['forge'] = 'CodingTeam';
+        $temp['url'] = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/', ENT_QUOTES);
+
         if ($status == 0)
         {
             $html = file_get_contents(CT_BASEDIR.'/inc/templates/warning.tpl');
 
-            $temp['title'] = i18n('Something went wrong');
-            $temp['header'] = i18n('Warning! Something went wrong…');
+            // The HTTP status, or the one the message starts with
+            $code = '';
+            if (preg_match('/^([1-5][0-9]{2})\b/', (string)$http, $m) ||
+                preg_match('/^([1-5][0-9]{2}) /', (string)$error, $m))
+                $code = $m[1];
 
-            $temp['error'] = $error;
-
-            $temp['link-index'] = i18n('Go to the index');
-
-            $temp['url'] = $_SERVER['REQUEST_URI'];
-
-            $in_array = array('projects'       => i18n('Projects'),
-                              'projects-bugs'  => i18n('Bugs'),
-                              'projects-doc'   => i18n('Documentation'),
-                              'projects-forum' => i18n('Forum'),
-                              'projects-news'  => i18n('News'),
-                              'notepad'        => i18n('Notepad'),
-                              'users'          => i18n('Users'));
-
-            $str = '';
-            foreach ($in_array as $key => $value)
+            if ($code == '404')
             {
-            $explode = explode('-', $key);
-            if (isset($explode[1]))
-                $value = '&nbsp;&nbsp;'.$value;
-
-                $str .= '<option value="'.$key.'">'.$value.'</option>';
+                $temp['kind'] = 'notfound';
+                $temp['icon'] = 'fas fa-map-signs';
+                $temp['header'] = i18n('This page does not exist');
+                $temp['lead'] = i18n('The address may be mistyped, or the page was moved or deleted.');
+            }
+            elseif ($code == '403' || $code == '401')
+            {
+                $temp['kind'] = 'forbidden';
+                $temp['icon'] = 'fas fa-lock';
+                $temp['header'] = i18n('You can not see this page');
+                $temp['lead'] = i18n('You may need to log in, or to be a member of this project.');
+            }
+            else
+            {
+                $temp['kind'] = 'warning';
+                $temp['icon'] = 'fas fa-exclamation';
+                $temp['header'] = i18n('This page can not be shown');
+                $temp['lead'] = i18n('Here is what happened, and where you can go from here.');
             }
 
-            $temp['header-search'] = i18n('Search');
-            $temp['select-search'] = $str;
-            $temp['button-search'] = i18n('Search');
+            // "404 Document not found." says nothing more than the title
+            $message = trim(preg_replace('/^[1-5][0-9]{2} [^.]*\.\s*/', '', (string)$error));
+            $temp['error'] = $message;
+            $temp['message'] = ($message !== '') ? '<p class="sp-message"><i class="fas fa-info-circle"></i><span>'.$message.'</span></p>' : '';
 
-            $temp['text-search'] = i18n('If you were trying to find something'.
-                                ' on the forge, you should try to search it.');
+            $temp['code'] = $code;
+            $temp['title'] = strip_tags($temp['header']);
+            $temp['link-index'] = i18n('Go to the home page');
+            $temp['link-back'] = i18n('Back to the previous page');
+            $temp['text-search'] = i18n('Looking for a project or a member? Search the forge.');
+            $temp['placeholder-search'] = i18n('Project name, member…');
+            $temp['button-search'] = i18n('Search');
+            $temp['url-label'] = i18n('Requested address:');
         }
         elseif ($status == -1)
         {
@@ -342,27 +341,34 @@ class ErrorHandler
 
             $temp['error'] = $errstat;
             $temp['title'] = i18n('Access denied');
-            $temp['header'] = i18n('This forge is not public!');
+            $temp['header'] = i18n('This forge is private');
         }
         else
         {
             $html = file_get_contents(CT_BASEDIR.'/inc/templates/error.tpl');
 
             $temp['title'] = i18n('An error has occured');
-            $temp['header'] = i18n('An error has occured.');
+            $temp['header'] = i18n('Something broke on our side');
+            $temp['lead'] = i18n('The forge could not finish this request. It is not your fault: trying again in a moment often works.');
+            $temp['link-retry'] = i18n('Try again');
+            $temp['link-index'] = i18n('Go to the home page');
+            $temp['url-raw'] = ltrim($temp['url'], '/');
+            $temp['copy-report'] = i18n('Copy the report');
+            $temp['copied'] = i18n('Copied');
 
-            $temp['header-report'] = i18n('Report');
+            $temp['header-report'] = i18n('Details for the administrators');
 
-            $version = file_get_contents(CT_BASEDIR.'/VERSION');
-            $server = str_replace('address', 'strong',
-                                  $_SERVER['SERVER_SIGNATURE']);
+            $version = htmlspecialchars(trim((string)@file_get_contents(CT_BASEDIR.'/VERSION')));
+            $server = trim(strip_tags($_SERVER['SERVER_SIGNATURE'] ?? ''));
+            if ($server === '')
+                $server = htmlspecialchars($_SERVER['SERVER_SOFTWARE'] ?? '—');
 
             $temp['table-bugstatus-key'] = i18n('Bug status:');
             $temp['table-bugstatus-value'] = $erstat;
             $temp['table-affects-key'] = i18n('Affects:');
-            $temp['table-affects-value'] = $_SERVER['SERVER_NAME'];
+            $temp['table-affects-value'] = htmlspecialchars($_SERVER['SERVER_NAME'] ?? '');
             $temp['table-url-key'] = i18n('URL:');
-            $temp['table-url-value'] = $_SERVER['REQUEST_URI'];
+            $temp['table-url-value'] = $temp['url'];
             $temp['table-version-key'] = i18n('CodingTeam version:');
             $temp['table-version-value'] = $version;
             $temp['table-server-key'] = i18n('Server identification:');
@@ -370,8 +376,7 @@ class ErrorHandler
             $temp['table-date-key'] = i18n('Date/time:');
             $temp['table-date-value'] = date('Y-m-d H:i:s');
 
-            $temp['header-reproduce'] = i18n('What to do if you can reproduce'.
-                                             ' this bug');
+            $temp['header-reproduce'] = i18n('If it happens again');
 
             $temp['contact-srvadmin'] = i18n('Contact your server admin');
             $temp['contact-srvadmin-more'] = i18n('It is the first thing to '.
@@ -382,8 +387,8 @@ class ErrorHandler
             $temp['report-upstream-more'] = i18n('You can send all datas on '.
             'this page to the CodingTeam bug tracker at this page: %(url)s.',
             array('url' => '<a href="http://codingteam.net/project/codingteam/'.
-                  'bugs">http://codingteam.net/project/codingteam/bugs</a>')).
-            '<br />'.
+                  'bugs">codingteam.net</a>')).
+            ' '.
             i18n('Be careful not to transmit private data! Also, be sure that'.
                  ' this bug concerns only the CodingTeam development team.');
 

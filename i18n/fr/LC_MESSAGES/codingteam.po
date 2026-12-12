@@ -8075,3 +8075,60 @@ msgstr "Votre message"
 
 msgid "Your messages"
 msgstr "Vos messages"
+
+msgid "Back to the previous page"
+msgstr "Revenir à la page précédente"
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Copy the report"
+msgstr "Copier le rapport"
+
+msgid "Details for the administrators"
+msgstr "Détails pour les administrateurs"
+
+msgid "Go to the home page"
+msgstr "Aller à l'accueil"
+
+msgid "Here is what happened, and where you can go from here."
+msgstr "Voici ce qui s'est passé, et où aller ensuite."
+
+msgid "If it happens again"
+msgstr "Si cela se reproduit"
+
+msgid "Looking for a project or a member? Search the forge."
+msgstr "Vous cherchez un projet ou un membre ? Cherchez dans la forge."
+
+msgid "Project name, member…"
+msgstr "Nom du projet, membre…"
+
+msgid "Requested address:"
+msgstr "Adresse demandée :"
+
+msgid "Something broke on our side"
+msgstr "Quelque chose s'est cassé de notre côté"
+
+msgid "The address may be mistyped, or the page was moved or deleted."
+msgstr "L'adresse est peut-être mal saisie, ou la page a été déplacée ou supprimée."
+
+msgid "The forge could not finish this request. It is not your fault: trying again in a moment often works."
+msgstr "La forge n'a pas pu terminer cette requête. Ce n'est pas de votre faute : réessayer dans un instant suffit souvent."
+
+msgid "This forge is private"
+msgstr "Cette forge est privée"
+
+msgid "This page can not be shown"
+msgstr "Cette page ne peut pas être affichée"
+
+msgid "This page does not exist"
+msgstr "Cette page n'existe pas"
+
+msgid "Try again"
+msgstr "Réessayer"
+
+msgid "You can not see this page"
+msgstr "Vous ne pouvez pas voir cette page"
+
+msgid "You may need to log in, or to be a member of this project."
+msgstr "Il faut peut-être vous connecter, ou être membre de ce projet."

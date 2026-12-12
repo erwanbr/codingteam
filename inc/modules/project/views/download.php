@@ -58,7 +58,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -108,7 +108,7 @@ class View {
             if (!preg_match('#^(https?|ftp)://#i', $extern) ||
                 (!$this->project_downloads->downloadFile($this->id, $extern) &&
                  !$this->project_downloads->downloadFile($this->id, urldecode($_GET['extern']))))
-                $this->error->displayError(i18n('Download not found.'), 0);
+                $this->error->displayError(i18n('Download not found.'), 0, '404 Not Found');
 
             $new = $this->downloads + 1;
             $this->project->setDownloads($new);

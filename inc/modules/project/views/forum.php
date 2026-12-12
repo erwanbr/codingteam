@@ -74,7 +74,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -127,7 +127,7 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'show' && !empty($this->page[5]))
         {
             if (!$this->project_forum->load($this->page[5]))
-                $this->error->displayError(i18n('Post not found.'), 0);
+                $this->error->displayError(i18n('Post not found.'), 0, '404 Not Found');
 
             if ($this->project_forum->getProjectid() != $this->id)
                 exit('Error.');
@@ -149,7 +149,7 @@ class View {
                 $this->action = 'edit';
 
                 if (!$this->project_forum->load($this->page[5]))
-                    $this->error->displayError(i18n('Post not found.'), 0);
+                    $this->error->displayError(i18n('Post not found.'), 0, '404 Not Found');
 
                 if (!$this->project_forum->getIs_open())
                     $this->error->displayError(i18n('Topic is closed.'), 0);
@@ -191,7 +191,7 @@ class View {
         elseif (!empty($this->page[4]) && $this->page[4] == 'answer')
         {
             if (!$this->project_forum->load($this->page[5]))
-                $this->error->displayError(i18n('Post not found.'), 0);
+                $this->error->displayError(i18n('Post not found.'), 0, '404 Not Found');
 
             if (!$this->project_forum->getIs_open())
                 $this->error->displayError(i18n('Topic is closed.'), 0);
@@ -205,7 +205,7 @@ class View {
 
                 $answer = $this->project_forum->loadAnswer($this->page[6]);
                 if (!$answer)
-                    $this->error->displayError(i18n('Reply not found.'), 0);
+                    $this->error->displayError(i18n('Reply not found.'), 0, '404 Not Found');
 
                 $this->post_text = $answer['text'];
                 $this->allow_nl2br = (int)$answer['allow_nl2br'];
@@ -296,7 +296,7 @@ class View {
                         $post_pid = $this->ct_db->cleanentry($_POST['parentpostid'], FALSE);
 
                         if (!$this->project_forum->load($post_pid))
-                            $this->error->displayError(i18n('Post not found.'), 0);
+                            $this->error->displayError(i18n('Post not found.'), 0, '404 Not Found');
 
                         if ($this->id != $this->project_forum->getProjectid())
                             exit('Error.');

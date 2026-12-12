@@ -223,7 +223,7 @@ class View {
             usort($construct['projects'], 'cmp');
         }
         else
-            $this->error->displayError(i18n('User not found.'), 0);
+            $this->error->displayError(i18n('User not found.'), 0, '404 Not Found');
 
         return $construct;
     }

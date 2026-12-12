@@ -85,7 +85,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($project_to_show, 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->userid = $this->project->getUserid();

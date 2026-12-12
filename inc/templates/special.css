@@ -1,131 +1,640 @@
 @import url('default/screen.css');
 
-/* Error, warning and login pages: a centred card, without the global menu */
+/* Error, warning and login pages: a centred card, without the global menu.
+   They are shown when the rest of the forge may be broken, so they only
+   rely on this file, the theme variables and the icons. */
 html, body {
-  background-color: {color_100};
+  min-height: 100%;
 }
 
-#container {
-  padding: 48px 16px;
-  box-sizing: border-box;
-}
-
-#forgebanner {
+body.sp {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  background: linear-gradient(135deg, #4F94CD 0%, #2f6fb0 100%);
-  padding: 12px 20px;
-  margin-bottom: 20px;
-}
-
-#forgebanner img {
-  width: 40px;
-  height: 40px;
-}
-
-#forgebanner h1 a {
-  line-height: 40px;
-  color: #fff;
-  font-size: 1.1em;
-  letter-spacing: 0.02em;
-}
-
-#forgebanner h1 a:hover {
-  text-decoration: none;
-}
-
-#page {
-  padding: 0;
-  max-width: 990px;
-  margin-left: auto;
-  margin-right: auto;
-  overflow: hidden;
-  background-color: {color_50};
-  border: 1px {color_200} solid;
-  border-radius: var(--ct-radius-lg);
-  box-shadow: var(--ct-shadow);
-  animation: ct-page-in 0.35s var(--ct-ease);
-}
-
-#page::after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
-#page h1.title {
-  font-size: 1.8em;
-  padding: 0 20px;
-}
-
-#page div.error, #page div.info {
-  background-image: url('../../public/images/icons/alert.png');
-  background-position: 7px 50%;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: {color_100};
+  background-image:
+    radial-gradient(1200px 500px at 50% -10%, color-mix(in srgb, {color_500} 14%, transparent), transparent 70%);
   background-repeat: no-repeat;
-  padding-left: 30px;
-}
-
-#page div.pagecontent {
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-bottom: 30px;
-}
-
-#page div.pagecontent::after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
-#page div.box:empty {
-  display: none;
-}
-
-#page input {
-  background-repeat: no-repeat;
-  background-position: 6px center;
-  padding-left: 26px;
   color: {color_900};
 }
 
-#page label {
-  padding-left: 5px;
+body.sp a {
+  color: {color_500};
+  text-decoration: none;
 }
 
-#page input.submit {
-  padding-left: 0px;
-  margin-left: 100px;
-  width: 80px;
+body.sp a:hover {
+  text-decoration: underline;
+}
+
+body.sp code {
+  padding: 1px 6px;
+  border-radius: var(--ct-radius-sm);
+  background-color: {color_200};
+  font-family: Inconso, "Inconsolata", monospace;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+/* The top bar */
+header.sp-top {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 24px;
+}
+
+a.sp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: {color_900} !important;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+a.sp-brand img {
+  width: 30px;
+  height: 30px;
+}
+
+/* The card */
+main.sp-main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 16px 48px;
+}
+
+section.sp-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 40px 32px;
+  border: 1px solid {color_200};
+  border-radius: 20px;
+  background-color: {color_50};
+  box-shadow: var(--ct-shadow);
   text-align: center;
+  animation: sp-in 0.4s var(--ct-ease);
+}
+
+main.sp-main-wide section.sp-card {
+  max-width: 780px;
+}
+
+main.sp-main-narrow section.sp-card {
+  max-width: 420px;
+}
+
+@keyframes sp-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+div.sp-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 20px;
 }
 
-#page #userlinks img {
-  width: 10px;
-  height: 10px;
+span.sp-code {
+  background: linear-gradient(180deg, {color_500}, color-mix(in srgb, {color_500} 35%, {color_50}));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 6.5em;
+  font-weight: bold;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
-#page #userlinks a {
+span.sp-code:empty {
+  display: none;
+}
+
+span.sp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, {color_500} 12%, {color_50});
+  color: {color_500};
+  font-size: 1.7em;
+}
+
+span.sp-code:not(:empty) + span.sp-icon {
+  position: absolute;
+  right: calc(50% - 120px);
+  bottom: -10px;
+  width: 44px;
+  height: 44px;
+  border: 4px solid {color_50};
+  font-size: 1.1em;
+}
+
+body.sp-error span.sp-icon {
+  background-color: color-mix(in srgb, #e5484d 12%, {color_50});
+  color: #e5484d;
+}
+
+body.sp-forbidden span.sp-icon {
+  background-color: color-mix(in srgb, #f2a600 16%, {color_50});
+  color: #c98a00;
+}
+
+section.sp-card h1 {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  color: {color_900};
+  font-size: 1.75em;
+  line-height: 1.25;
+}
+
+section.sp-card h2 {
+  margin: 28px 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 1.1em;
+  text-align: left;
+}
+
+p.sp-lead {
+  max-width: 440px;
+  margin: 0 auto 20px;
+  color: {color_700};
+  font-size: 1.05em;
+  line-height: 1.55;
+}
+
+.sp-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  border-radius: var(--ct-radius);
+  background-color: {color_100};
+  color: {color_800};
+  line-height: 1.5;
+  text-align: left;
+}
+
+.sp-message > i {
+  margin-top: 3px;
+  color: {color_500};
+}
+
+.sp-message-error {
+  border: 1px solid color-mix(in srgb, #e5484d 30%, transparent);
+  background-color: color-mix(in srgb, #e5484d 7%, {color_50});
+}
+
+.sp-message-error > i {
+  color: #e5484d;
+}
+
+.sp-message-error strong {
   display: block;
-  margin-bottom: 10px;
+  overflow-wrap: anywhere;
 }
 
-#page #userlinks span {
-  padding-left: 5px;
+span.sp-where {
+  display: block;
+  margin-top: 4px;
+  color: {color_700};
+  font-size: 0.88em;
+}
+
+/* Buttons */
+div.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sp-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid {color_300};
+  border-radius: var(--ct-radius);
+  background-color: {color_50};
+  color: {color_800} !important;
+  font: inherit;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--ct-shadow-sm);
+  text-decoration: none !important;
+  transition: transform var(--ct-fast) var(--ct-ease), box-shadow var(--ct-fast) ease, border-color var(--ct-fast) ease;
+}
+
+.sp-btn:hover {
+  border-color: {color_400};
+  box-shadow: var(--ct-shadow);
+  transform: translateY(-1px);
+}
+
+.sp-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, {color_500} 88%, #fff), {color_500});
+  color: #fff !important;
+}
+
+.sp-btn-primary:hover {
+  border-color: transparent;
+}
+
+.sp-btn-small {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 0.9em;
+}
+
+.sp-btn[hidden] {
+  display: none;
+}
+
+/* Search */
+form.sp-search {
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid {color_200};
+  text-align: left;
+}
+
+form.sp-search label {
+  display: block;
+  margin-bottom: 8px;
+  color: {color_700};
+  font-size: 0.92em;
+}
+
+div.sp-search-row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+div.sp-search-row > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: {color_400};
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+div.sp-search-row input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  border: 1px solid {color_300};
+  border-radius: var(--ct-radius);
+  background-color: {color_100};
+  color: {color_900};
+  font: inherit;
+}
+
+div.sp-search-row input:focus, div.sp-login-form input[type="text"]:focus, div.sp-login-form input[type="password"]:focus {
+  border-color: {color_500};
+  outline: none;
+  background-color: {color_50};
+  box-shadow: 0 0 0 3px color-mix(in srgb, {color_500} 28%, transparent);
+}
+
+p.sp-url {
+  margin: 20px 0 0;
+  color: {color_400};
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+/* Details of an internal error */
+details.sp-details {
+  margin: 24px 0 0;
+  border: 1px solid {color_200};
+  border-radius: var(--ct-radius);
+  text-align: left;
+}
+
+details.sp-details summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.sp-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.sp-details summary::after {
+  margin-left: auto;
+  color: {color_400};
+  content: "\25BE";
+  transition: transform var(--ct-fast) ease;
+}
+
+details.sp-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+details.sp-details summary i {
+  color: {color_500};
+}
+
+dl.sp-report {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 16px;
   margin: 0;
+  padding: 4px 14px 14px;
+  font-size: 0.92em;
 }
 
-#page td {
-  padding: 5px;
+dl.sp-report dt {
+  color: {color_700};
 }
 
-.boxreproduce {
-  margin-top: 10px;
+dl.sp-report dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-#page div.code span.linenumber {
+details.sp-details > button {
+  margin: 0 14px 14px;
+}
+
+details.sp-debug > *:not(summary) {
+  margin-right: 14px;
+  margin-left: 14px;
+}
+
+details.sp-debug h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+
+p.sp-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  color: {color_700};
+  font-size: 0.88em;
+}
+
+div.sp-code {
+  overflow-x: auto;
+  border-radius: var(--ct-radius-sm);
+  font-size: 0.88em;
+}
+
+div.sp-code div.code {
+  display: flex;
+  width: auto !important;
+}
+
+div.sp-code div.lines {
+  padding: 4px 8px;
+  color: {color_400};
+  text-align: right;
+  white-space: pre;
+}
+
+div.sp-code div.src {
+  flex: 1;
+  min-width: 0;
+}
+
+div.sp-code pre {
+  margin: 0;
+  padding: 4px 0;
+}
+
+div.sp-code span.line {
+  display: block;
+  padding: 0 8px;
+}
+
+div.sp-code span.background_original {
+  background-color: color-mix(in srgb, #e5484d 14%, transparent);
+}
+
+div.sp-code span.linenumber, div.sp-code pre, pre.sp-dump {
   font-family: Inconso, "Inconsolata", monospace;
-  font-size: 1.0em;
-  line-height: 1.51em;
+  line-height: 1.5em;
+}
+
+pre.sp-dump {
+  max-height: 260px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: var(--ct-radius-sm);
+  background-color: {color_100};
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+ol.sp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sp-step;
+  text-align: left;
+}
+
+ol.sp-steps li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 40px;
+  line-height: 1.5;
+  counter-increment: sp-step;
+}
+
+ol.sp-steps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, {color_500} 12%, {color_50});
+  color: {color_500};
+  content: counter(sp-step);
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+ol.sp-steps strong, ol.sp-steps span {
+  display: block;
+}
+
+ol.sp-steps span {
+  color: {color_700};
+}
+
+/* The login form of a private forge */
+div.sp-login-form {
+  text-align: left;
+}
+
+div.sp-login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+div.sp-login-form input[type="text"], div.sp-login-form input[type="password"] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px 0 38px;
+  border: 1px solid {color_300};
+  border-radius: var(--ct-radius);
+  background-color: {color_100};
+  background-position: 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  color: {color_900};
+  font: inherit;
+}
+
+div.sp-login-form div.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: {color_700};
+}
+
+div.sp-login-form input.submit {
+  height: 42px;
+  border: 0;
+  border-radius: var(--ct-radius);
+  background: linear-gradient(180deg, color-mix(in srgb, {color_500} 88%, #fff), {color_500});
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--ct-shadow-sm);
+}
+
+div.sp-login-form #userlinks {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid {color_200};
+}
+
+div.sp-login-form #userlinks ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+div.sp-login-form #userlinks a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+div.sp-login-form #userlinks img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  header.sp-top {
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  main.sp-main {
+    padding: 8px 12px 32px;
+  }
+
+  section.sp-card {
+    padding: 28px 20px 24px;
+    border-radius: 16px;
+  }
+
+  span.sp-code {
+    font-size: 5em;
+  }
+
+  span.sp-code:not(:empty) + span.sp-icon {
+    right: calc(50% - 96px);
+  }
+
+  section.sp-card h1 {
+    font-size: 1.45em;
+  }
+
+  div.sp-actions {
+    flex-direction: column;
+  }
+
+  div.sp-actions .sp-btn {
+    width: 100%;
+  }
+
+  div.sp-search-row {
+    flex-wrap: wrap;
+  }
+
+  div.sp-search-row button {
+    width: 100%;
+  }
+
+  div.sp-search-row > i {
+    top: 20px;
+  }
+
+  dl.sp-report {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  dl.sp-report dd {
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.sp-card {
+    animation: none;
+  }
 }

@@ -1,36 +1,33 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
+<!DOCTYPE html>
+<html lang="{tpl:lang}">
   <head>
+    <meta charset="utf-8" />
     <base href="{tpl:baseurl}" />
     <title>{title} - CodingTeam</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <link href="{tpl:cssdir}special.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="{tpl:baseurl}inc/libs/fontawesome/css/all.css" rel="stylesheet" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
-  <body>
+  <body class="sp sp-login">
+    <header class="sp-top">
+      <a class="sp-brand" href="{tpl:baseurl}"><img src="public/images/logos/ct_cube.png" alt="" /><span>{forge}</span></a>
+    </header>
 
-    <div id="container">
+    <main class="sp-main sp-main-narrow">
+      <section class="sp-card" aria-labelledby="sp-title">
+        <div class="sp-visual" aria-hidden="true">
+          <span class="sp-icon"><i class="fas fa-lock"></i></span>
+        </div>
 
-      <div id="page">
-          <div id="forgebanner">
-            <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
-            <h1><a href="">CodingTeam</a></h1>
-          </div>
+        <h1 id="sp-title">{header}</h1>
+        <p class="sp-lead">{header-login}</p>
 
-          <h1 class="title">{header}</h1>
-          <div class="box info">{error}</div>
-
-          <p>&nbsp;</p>
-
-          <div class="pagecontent">
-
-            <h2>{header-login}</h2>
-            {form}
-
-          </div>
-      </div>
-
-    </div>
-
+        <div class="sp-login-form">
+          {form}
+        </div>
+      </section>
+    </main>
   </body>
 </html>

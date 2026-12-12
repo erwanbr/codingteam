@@ -319,8 +319,10 @@ class CodingTeam
             }
 
             if (!$ct_session->isLogged())
+                // The style sheets are needed by the login page itself
                 if ($ct_get_uri != '/users/register' &&
-                    $ct_get_uri != '/users/password')
+                    $ct_get_uri != '/users/password' &&
+                    !preg_match('#^/inc/templates/([a-z0-9_-]+/)?[a-z0-9_-]+\.css$#', $ct_get_uri))
                     $error->displayError(array(i18n('Please log in.'),
                                          $ct_session, $ct_db), -1,
                                          '401 Unauthorized');

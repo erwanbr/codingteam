@@ -56,7 +56,7 @@ class View {
         $this->team = getClass('teams.teams', $this->ct_db);
         $team = $this->team->load($this->page[3], 'dbname');
         if (!$team)
-            $this->error->displayError(i18n('Team not found.'), 0);
+            $this->error->displayError(i18n('Team not found.'), 0, '404 Not Found');
 
         $this->id = $this->team->getId();
         $this->name = htmlspecialchars($this->team->getName());
@@ -84,7 +84,7 @@ class View {
         }
 
         if ($this->rule == 'private' && $this->user_in_team == FALSE)
-            $this->error->displayError(i18n('Team not found.'), 0);
+            $this->error->displayError(i18n('Team not found.'), 0, '404 Not Found');
 
         // Get the role
         if ($_SESSION['id'] == $this->leader_id)

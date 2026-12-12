@@ -1024,7 +1024,7 @@ function check_can_see_project($valid, $private, $pid, $uid, $session, $db, $e,
         }
 
         if (!$can_see_that_project)
-            $e->displayError(i18n('Project not found.'), 0);
+            $e->displayError(i18n('Project not found.'), 0, '404 Not Found');
     }
 }
 

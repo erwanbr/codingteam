@@ -71,7 +71,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[3], 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -139,7 +139,7 @@ class View {
 
                     $down = $this->project_downloads->load($downid);
                     if (!$down)
-                        $this->error->displayError(i18n('Download not found.'), 0);
+                        $this->error->displayError(i18n('Download not found.'), 0, '404 Not Found');
 
                     if ($this->project_downloads->getProjectid() != $this->id)
                         $this->error->displayError(i18n('You cannot edit or delete a download that are not yours.'), 0);
@@ -377,7 +377,7 @@ class View {
 
             $down = $this->project_downloads->load($this->edit);
             if (!$down)
-                $this->error->displayError(i18n('Download not found.'), 0);
+                $this->error->displayError(i18n('Download not found.'), 0, '404 Not Found');
 
             $this->projectid = $this->project_downloads->getProjectid();
             if ($this->projectid != $this->id)

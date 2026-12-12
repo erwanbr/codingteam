@@ -70,7 +70,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -449,7 +449,7 @@ class View {
                             // project), and only a plain file name
                             if (count($return) != 1 ||
                                 $return[0]['bugid'] != $this->project_bugs->getId())
-                                $this->error->displayError(i18n('Attachment not found.'), 0);
+                                $this->error->displayError(i18n('Attachment not found.'), 0, '404 Not Found');
 
                             $file = CT_BASEDIR.'/public/upload/projects/'.$this->dbname.'/bugs/'.$return[0]['file'];
                             if ($return[0]['file'] === basename($return[0]['file']) &&

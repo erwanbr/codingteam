@@ -60,7 +60,7 @@ class View {
         $this->project = getClass('projects.projects', $this->ct_db);
         $projects = $this->project->load($this->page[2], 'dbname');
         if (!$projects)
-            $this->error->displayError(i18n('Project not found.'), 0);
+            $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
         $this->id = $this->project->getId();
         $this->name = htmlspecialchars($this->project->getName());
@@ -276,7 +276,7 @@ class View {
                                             array('id' => (int)$tid,
                                                   'projectid' => $this->id));
             if (count($strings) != 1)
-                $this->error->displayError(i18n('This string does not exist.'), 0);
+                $this->error->displayError(i18n('This string does not exist.'), 0, '404 Not Found');
 
             $string = $this->postedTranslation($strings[0], $lang, 'prop');
             if ($string === FALSE)
@@ -547,7 +547,7 @@ class View {
 
             $strings = $this->project_i18n->getStrings($this->id, $lang, array('id' => $stringid));
             if (count($strings) != 1)
-                $this->error->displayError(i18n('This string does not exist.'), 0);
+                $this->error->displayError(i18n('This string does not exist.'), 0, '404 Not Found');
 
             list($item, $props) = $strings[0];
             $construct['string'] = $this->stringInfos($item, $props);

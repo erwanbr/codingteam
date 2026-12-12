@@ -67,7 +67,7 @@ class View {
             // Load informations
             $team = $this->team->load($this->page[3], 'dbname');
             if (!$team)
-                $this->error->displayError(i18n('Team not found.'), 0);
+                $this->error->displayError(i18n('Team not found.'), 0, '404 Not Found');
 
             $this->team_name = htmlspecialchars($this->team->getName());
             $this->team_dbname = htmlspecialchars($this->team->getDbname());

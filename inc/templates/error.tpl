@@ -1,77 +1,92 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="{tpl:lang}" xml:lang="{tpl:lang}">
+<!DOCTYPE html>
+<html lang="{tpl:lang}">
   <head>
+    <meta charset="utf-8" />
     <base href="{tpl:baseurl}" />
     <title>{title} - CodingTeam</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <link href="{tpl:cssdir}special.css" rel="stylesheet" type="text/css" />
+    <link href="{tpl:baseurl}inc/libs/fontawesome/css/all.css" rel="stylesheet" />
     <link href="{tpl:logosimages}ct_cube.ico" rel="shortcut icon" />
   </head>
-  <body>
+  <body class="sp sp-error">
+    <header class="sp-top">
+      <a class="sp-brand" href="{tpl:baseurl}"><img src="public/images/logos/ct_cube.png" alt="" /><span>{forge}</span></a>
+    </header>
 
-    <div id="container">
+    <main class="sp-main sp-main-wide">
+      <section class="sp-card" aria-labelledby="sp-title">
+        <div class="sp-visual" aria-hidden="true">
+          <span class="sp-icon"><i class="fas fa-bug"></i></span>
+        </div>
 
-      <div id="page">
-          <div id="forgebanner">
-            <img src="public/images/logos/ct_cube.png" alt="CodingTeam" />
-            <h1><a href="">CodingTeam</a></h1>
-          </div>
+        <h1 id="sp-title">{header}</h1>
+        <p class="sp-lead">{lead}</p>
+        <div class="sp-message sp-message-error"><i class="fas fa-exclamation-triangle"></i><div>{error}</div></div>
 
-        <h1 class="title">{header}</h1>
+        <div class="sp-actions">
+          <a class="sp-btn sp-btn-primary" href="{tpl:baseurl}{url-raw}" data-sp-reload="1"><i class="fas fa-redo"></i>{link-retry}</a>
+          <a class="sp-btn" href="{tpl:baseurl}"><i class="fas fa-home"></i>{link-index}</a>
+        </div>
 
-        <div class="box error">{error}</div>
-        <p>&nbsp;</p>
-
-        <div class="pagecontent">
-
-        <h2>{header-report}</h2>
-        <table style="width: 100%;">
-          <tr>
-            <td class="background_table_first">{table-bugstatus-key}</td>
-            <td class="background_table_first"><strong>{table-bugstatus-value}</strong></td>
-          </tr>
-          <tr>
-            <td class="background_table_second">{table-affects-key}</td>
-            <td class="background_table_second"><strong><a href="http://{table-affects-value}">{table-affects-value}</a></strong></td>
-          </tr>
-          <tr>
-            <td class="background_table_first">{table-url-key}</td>
-            <td class="background_table_first"><strong><a href="http://{table-affects-value}{table-url-value}">{table-url-value}</a></strong></td>
-          </tr>
-          <tr>
-            <td class="background_table_second">{table-version-key}</td>
-            <td class="background_table_second"><strong>{table-version-value}</strong></td>
-          </tr>
-          <tr>
-            <td class="background_table_first" style="width: 150px;">{table-server-key}</td>
-            <td class="background_table_first">{table-server-value}</td>
-          </tr>
-          <tr>
-            <td class="background_table_second">{table-date-key}</td>
-            <td class="background_table_second">{table-date-value}</td>
-          </tr>
-        </table>
+        <details class="sp-details">
+          <summary><i class="fas fa-clipboard-list"></i>{header-report}</summary>
+          <dl class="sp-report" id="sp-report">
+            <dt>{table-bugstatus-key}</dt><dd><strong>{table-bugstatus-value}</strong></dd>
+            <dt>{table-affects-key}</dt><dd>{table-affects-value}</dd>
+            <dt>{table-url-key}</dt><dd><code>{table-url-value}</code></dd>
+            <dt>{table-version-key}</dt><dd>{table-version-value}</dd>
+            <dt>{table-server-key}</dt><dd>{table-server-value}</dd>
+            <dt>{table-date-key}</dt><dd>{table-date-value}</dd>
+          </dl>
+          <button type="button" class="sp-btn sp-btn-small" data-sp-copy="sp-report" data-sp-copied="{copied}"><i class="far fa-copy"></i><span>{copy-report}</span></button>
+        </details>
 
         {debug}
 
-        <p>&nbsp;</p>
-
         <h2>{header-reproduce}</h2>
-        <div class="boxreproduce">
-          <ul>
-            <li class="li"><strong>{contact-srvadmin}</strong><br />
-              {contact-srvadmin-more}</li>
+        <ol class="sp-steps">
+          <li><strong>{contact-srvadmin}</strong><span>{contact-srvadmin-more}</span></li>
+          <li><strong>{report-upstream}</strong><span>{report-upstream-more}</span></li>
+        </ol>
+      </section>
+    </main>
 
-            <li class="li"><strong>{report-upstream}</strong><br />
-              {report-upstream-more}</li>
-          </ul>
-        </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
+    <script>
+      document.querySelectorAll('[data-sp-reload]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          window.location.reload();
+        });
+      });
+      document.querySelectorAll('[data-sp-copy]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var report = document.getElementById(button.getAttribute('data-sp-copy'));
+          var lines = [document.getElementById('sp-title').textContent.trim()];
+          var message = document.querySelector('.sp-message-error');
+          if (message)
+            lines.push(message.textContent.trim().replace(/\s+/g, ' '));
+          report.querySelectorAll('dt').forEach(function (dt) {
+            lines.push(dt.textContent.trim() + ' ' + dt.nextElementSibling.textContent.trim().replace(/\s+/g, ' '));
+          });
+          var text = lines.join('\n');
+          var done = function () {
+            button.querySelector('span').textContent = button.getAttribute('data-sp-copied');
+          };
+          if (navigator.clipboard && window.isSecureContext)
+            navigator.clipboard.writeText(text).then(done);
+          else {
+            var area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            done();
+          }
+        });
+      });
+    </script>
   </body>
 </html>

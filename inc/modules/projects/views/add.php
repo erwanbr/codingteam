@@ -92,7 +92,7 @@ class View {
             $projects = $this->project->load($this->page[3], 'dbname');
             
             if (!$projects)
-                $this->error->displayError(i18n('Project not found.'), 0);
+                $this->error->displayError(i18n('Project not found.'), 0, '404 Not Found');
 
             // Verify if user can do this
             if (!is_level($_SESSION['id'], 'administrator', $this->ct_db) &&
