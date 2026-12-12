@@ -68,6 +68,8 @@ class View {
             exit('Error.');
 
         $first_text = $this->paste->getSource();
+        $construct['first_title'] = htmlspecialchars($this->paste->getTitle());
+        $construct['first_id'] = (int)$this->firstpaste;
 
         // Unload
         $this->paste->unload();
@@ -88,7 +90,14 @@ class View {
         array('first' => '<a href="paste/show/'.$this->firstpaste.'">'.$this->firstpaste.'</a>',
               'second' => '<a href="paste/show/'.$this->secondpaste.'">'.$this->secondpaste.'</a>'));
 
-        $construct['diff'] = $diff->output;
+        $construct['second_id'] = (int)$this->secondpaste;
+
+        // Classes instead of the colours of the library
+        $construct['diff'] = str_replace(array('<div style="background: #C1FFC1;">', '<div style="background: #FAEBD7;">', "<br />\n", '<br />'),
+                                         array('<div class="ps-diff-add">', '<div class="ps-diff-del">', '<pre> </pre>', '<pre> </pre>'),
+                                         $diff->output);
+        $construct['added'] = substr_count($construct['diff'], 'ps-diff-add');
+        $construct['removed'] = substr_count($construct['diff'], 'ps-diff-del');
 
         return $construct;
     }

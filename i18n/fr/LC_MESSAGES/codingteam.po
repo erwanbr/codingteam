@@ -9179,3 +9179,60 @@ msgstr "Chercher plutôt dans le contenu"
 
 msgid "Search in the projects"
 msgstr "Chercher dans les projets"
+
+msgid "Snippets"
+msgstr "Extraits de code"
+
+msgid "Share a piece of code, a log or a configuration in a few seconds, with colours and line numbers."
+msgstr "Partagez un bout de code, un journal ou une configuration en quelques secondes, avec coloration et numéros de ligne."
+
+msgid "New snippet"
+msgstr "Nouvel extrait"
+
+msgid "No snippet yet."
+msgstr "Aucun extrait pour l'instant."
+
+msgid "Paste the first one"
+msgstr "Coller le premier"
+
+msgid "Last 20 snippets posted"
+msgstr "Les 20 derniers extraits"
+
+msgid "+%(n)d lines"
+msgstr "+%(n)d lignes"
+
+msgid "New revision"
+msgstr "Nouvelle révision"
+
+msgid "Change the code below: the new snippet keeps a link to the previous one, to compare them."
+msgstr "Modifiez le code ci-dessous : le nouvel extrait garde un lien vers le précédent, pour les comparer."
+
+msgid "Paste your code, pick its language and share the link."
+msgstr "Collez votre code, choisissez son langage et partagez le lien."
+
+msgid "What is this code about?"
+msgstr "De quoi parle ce code ?"
+
+msgid "Paste your code here…"
+msgstr "Collez votre code ici…"
+
+msgid "Keep it for"
+msgstr "Le garder"
+
+msgid "%(n)d lines"
+msgstr "%(n)d lignes"
+
+msgid "Expires on %(date)s"
+msgstr "Expire le %(date)s"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "Address of the snippet"
+msgstr "Adresse de l'extrait"
+
+msgid "A link to one line: click its number."
+msgstr "Pour un lien vers une ligne, cliquez sur son numéro."
+
+msgid "Back to the snippets"
+msgstr "Retour aux extraits"

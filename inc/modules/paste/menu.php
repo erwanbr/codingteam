@@ -52,9 +52,8 @@ class PasteMenu {
     {
         $this->pagemenu .= '';
 
-        $show = TRUE;
-        if (isset($this->page[2]) && $this->page[2] == 'new')
-            $show = FALSE;
+        // The pages carry their own button to paste something
+        $show = FALSE;
 
         if ($show)
             $this->pagemenu .= '<a href="paste/new" id="page_add_content"><img src="public/images/icons/icon_write.png" alt="notepad-add" /><span class="title">'.i18n('Paste something on the notepad').'</span></a>';

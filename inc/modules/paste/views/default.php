@@ -141,6 +141,7 @@ class View {
         $_list = array();
         foreach ($list as $paste)
         {
+            $avatar = 'public/images/icons/user-avatar_128.png';
             if (!empty($paste['unregistered_nick']))
                 $nick = htmlspecialchars($paste['unregistered_nick']);
             else
@@ -148,16 +149,34 @@ class View {
                 $user = getUser($paste['registered_id'], $this->ct_db);
                 $nck = htmlspecialchars($user->getNickname());
                 $nick = '<a href="users/show/'.$nck.'">'.$nck.'</a>';
+                $avatar = user_avatar_url($user, $this->ct_db);
             }
+
+            // The first lines of the code, for a preview
+            $lines = explode("\n", str_replace("\r", '', (string)$paste['source']));
+            $preview = array_slice($lines, 0, 8);
 
             array_push($_list,
             array('link' => 'paste/show/'.$paste['id'],
                   'title' => map_str(htmlspecialchars($paste['title']), 45),
                   'nick' => $nick,
-                  'lang' => $language[$paste['language']]));
+                  'avatar' => $avatar,
+                  'lang' => $language[$paste['language']] ?? htmlspecialchars($paste['language']),
+                  'lang_key' => htmlspecialchars($paste['language']),
+                  'preview' => htmlspecialchars(rtrim(implode("\n", $preview))),
+                  'more' => max(0, count($lines) - count($preview)),
+                  'lines' => count($lines),
+                  'date' => i18nDate(mb_substr($paste['date'], 0, 10), $this->lang)));
 
         }
         $construct['list'] = $_list;
+
+        // The languages of the listed snippets, to filter them
+        $construct['languages'] = array();
+        foreach ($_list as $item)
+            $construct['languages'][$item['lang_key']] = $item['lang'];
+        asort($construct['languages']);
+        $construct['is_logged'] = $this->ct_session->isLogged();
 
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
                                   array('rss' => '<a href="rss/paste">'.

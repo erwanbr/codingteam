@@ -102,6 +102,19 @@ class View {
                 $construct['user_infos'] = show_user_infos($this->paste->getRegistered_id(),
                                                            $this->ct_db, $this->lang);
 
+            // The author, for the header of the page
+            $construct['author_avatar'] = 'public/images/icons/user-avatar_128.png';
+            $construct['author_link'] = FALSE;
+            if (!empty($this->paste->getUnregistered_nick()))
+                $construct['author_nick'] = htmlspecialchars($this->paste->getUnregistered_nick());
+            else
+            {
+                $author = getUser($this->paste->getRegistered_id(), $this->ct_db);
+                $construct['author_nick'] = htmlspecialchars($author->getNickname());
+                $construct['author_link'] = 'users/show/'.$construct['author_nick'];
+                $construct['author_avatar'] = user_avatar_url($author, $this->ct_db);
+            }
+
             $construct['date'] = i18n('Added on %(date)s',
                               array('date' => i18nDate($this->paste->getDate(),
                                                        $this->lang)));
@@ -146,12 +159,26 @@ class View {
                 }
             }
 
-            $_code = $this->paste->getCode();
+            $_code = rtrim($this->paste->getCode(), "\r\n");
             $_lang = $this->paste->getLanguage();
             $link = array(getURLByTags($this->page), '');
-            $code = HTMLSourceView($_code, $_lang, FALSE, $link);
+            $code = HTMLSourceView($_code, $_lang, FALSE, $link, TRUE, 1);
 
             $construct['code'] = $code;
+
+            // Language, size and lifetime, for the page
+            require(CT_BASEDIR.'/inc/data/language.php');
+            $construct['lang_key'] = htmlspecialchars($_lang);
+            $construct['lang_name'] = $language[$_lang] ?? htmlspecialchars($_lang);
+            $construct['lines'] = count(explode("\n", rtrim(str_replace("\r", '', $this->paste->getSource()))));
+            $construct['size'] = format_size(strlen($this->paste->getSource()));
+            $added = new DateTime($this->paste->getDate());
+            $time = $this->paste->getTime();
+            if ($time == 'd' || $time == 'm')
+                $construct['expires'] = i18nDate($added->modify(($time == 'd') ? '+1 day' : '+1 month')->format('Y-m-d H:i:s'), $this->lang);
+            else
+                $construct['expires'] = FALSE;
+            $construct['date_short'] = i18nDate(mb_substr($this->paste->getDate(), 0, 10), $this->lang);
         }
         else
             $construct['paste_exists'] = FALSE;
