@@ -90,7 +90,8 @@ class View {
         // Meta tags
         $this->metatags = array('title'       => i18n('Download - %(name)s', array('name' => $this->name)),
                                 'description' => '',
-                                'keywords'    => ''
+                                'keywords'    => '',
+                                'javascript'  => array('public/code-browser.js', 'public/download.js')
                                );
 
         // Download the file
@@ -169,124 +170,136 @@ class View {
 
     function constructView()
     {
-        $versions = $this->project_versions->getVersions($this->id);
-        $available_status = array('planned'     => i18n('Planned'),
-                                  'development' => i18n('Development'),
-                                  'testing'     => i18n('Testing'),
-                                  'alpha'       => i18n('Alpha'),
-                                  'beta'        => i18n('Beta'),
-                                  'stable'      => i18n('Stable'),
-                                  'abandonned'  => i18n('Abandonned'));
-
-        $colors = array('planned'     => 'AFEEEE',
-                        'development' => 'E0FFFF',
-                        'testing'     => 'FAEBD7',
-                        'alpha'       => 'EEE9BF',
-                        'beta'        => 'FFFACD',
-                        'stable'      => 'C1FFC1',
-                        'abandonned'  => 'EEE8AA');
-
-        // Downloads: home
         $construct['__tpl__'] = 'download.tpl';
         $construct['_dbname'] = $this->dbname;
         $construct['_project_name'] = $this->name;
-
-        $construct['all_versions_array'] = array();
-
-        // Feed
-        $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',
-         array('rss' => '<a href="rss/project/'.$this->dbname.'/download">'.
-                        i18n('RSS').'</a>',
-               'atom' => '<a href="atom/project/'.$this->dbname.'/download">'.
-                         i18n('Atom').'</a>'));
-
-        if (count($versions) >= 1)
-            $construct['has_version'] = TRUE;
-        else
-            $construct['has_version'] = FALSE;
-
         $construct['lang'] = $this->lang;
 
-        if ($this->project_downloads->countFiles($this->id) >= 1)
+        $versions = $this->project_versions->getVersions($this->id);
+        usort($versions, 'invertedvsort');
+
+        // A version given in the address (the feeds link to it)
+        $focus = (isset($this->page[4]) && $this->page[4] !== '' && $this->page[4] != 'file') ? urldecode($this->page[4]) : FALSE;
+
+        $construct['releases'] = array();
+        $construct['total_downloads'] = 0;
+        $construct['total_files'] = 0;
+        $latest_date = FALSE;
+
+        foreach ($versions as $ver)
         {
-            $export_versions = array();
+            $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
+            if (count($downloads) == 0)
+                continue;
 
-            $classed = $versions;
-            usort($classed, 'invertedvsort');
-
-            foreach ($classed as $ver)
+            $files = array();
+            $count = 0;
+            $date = FALSE;
+            foreach ($downloads as $down)
             {
-                $downloads = $this->project_downloads->getDownloadsByVersion($this->id, $ver['version']);
+                $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
+                $is_local = ($down['file'] !== '' && strpos($down['file'], '/') === FALSE && is_file(CT_BASEDIR.'/'.$file));
 
-                if (count($downloads) > 0)
-                    array_push($export_versions, $ver['version']);
-
-                foreach ($downloads as $down)
+                if ($is_local)
                 {
-                    $v = array('name'  => $ver['version'],
-                               'color' => $colors[$ver['status']],
-                               'state' => $available_status[$ver['status']]);
-
-                    if (!isset($construct['all_versions_array'][$ver['version']]))
-                        $construct['all_versions_array'][$ver['version']] = array($v, array(), array('size' => 0, 'number' => 0));
-
-                    $file = 'public/upload/projects/'.$this->dbname.'/releases/'.$down['file'];
-
-                    if (file_exists(CT_BASEDIR.'/'.$file))
-                        $url = 'project/'.$this->dbname.'/download/file/'.urlencode(htmlspecialchars($down['file']));
-                    else
-                        $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
-
-                    if (file_exists(CT_BASEDIR.'/'.$file))
-                    {
-                        $filesize = filesize(CT_BASEDIR.'/'.$file);
-
-                        $size = format_size($filesize);
-                        $construct['all_versions_array'][$ver['version']][2]['size'] += $filesize;
-
-                        $hash = md5_file(CT_BASEDIR.'/'.$file);
-                    }
-                    else
-                    {
-                        $size = '-';
-                        $hash = '-';
-                    }
-
-                    $date = i18nDate($down['date'], $this->lang, TRUE);
-
-                    $construct['all_versions_array'][$ver['version']][2]['number'] += $down['downloads'];
-
-                    array_push($construct['all_versions_array'][$ver['version']][1],
-                        array('url'     => $url,
-                              'title'   => htmlspecialchars($down['name']),
-                              'id'      => $down['id'],
-                              'text'    => map_str(htmlspecialchars($down['text']), 40),
-                              'date'    => $date,
-                              'number'  => i18nNumber($down['downloads'], $this->lang),
-                              'hash'    => $hash,
-                              'size'    => $size));
+                    $url = 'project/'.$this->dbname.'/download/file/'.rawurlencode($down['file']);
+                    $size = format_size(filesize(CT_BASEDIR.'/'.$file));
+                    $hash = md5_file(CT_BASEDIR.'/'.$file);
+                }
+                else
+                {
+                    $url = 'project/'.$this->dbname.'/download/file?extern='.urlencode(htmlspecialchars($down['file']));
+                    $size = FALSE;
+                    $hash = FALSE;
                 }
 
-                //$first_version_show = array_shift($construct['all_versions_array']);
+                $count += $down['downloads'];
+                if ($date === FALSE || $down['date'] > $date)
+                    $date = $down['date'];
 
+                $files[] = array('url'       => $url,
+                                 'title'     => htmlspecialchars($down['name']),
+                                 'file'      => htmlspecialchars($is_local ? $down['file'] : parse_url($down['file'], PHP_URL_HOST)),
+                                 'is_local'  => $is_local,
+                                 'kind'      => self::fileKind($down['file'], $is_local),
+                                 'text'      => htmlspecialchars($down['text']),
+                                 'date'      => i18nDate($down['date'], $this->lang, TRUE),
+                                 'downloads' => i18nNumber($down['downloads'], $this->lang),
+                                 'hash'      => $hash,
+                                 'size'      => $size);
             }
 
+            $construct['total_downloads'] += $count;
+            $construct['total_files'] += count($files);
+            if ($latest_date === FALSE || $date > $latest_date)
+                $latest_date = $date;
 
-
-
-            $construct['versions_list'] = '';
-            $i = 1;
-            foreach($export_versions as $key => $value)
-            {
-                $endstr = (($i == count($export_versions)) ? "'" : "', ");
-                $construct['versions_list'] .= "'".$value.$endstr;
-                $i ++;
-            }
+            $construct['releases'][] = array('version'   => htmlspecialchars($ver['version']),
+                                             'anchor'    => 'v'.preg_replace('/[^0-9A-Za-z_.-]/', '-', $ver['version']),
+                                             'status'    => $ver['status'],
+                                             'date'      => i18nDate($date, $this->lang, TRUE),
+                                             'date_abs'  => i18nDate($date, $this->lang),
+                                             'downloads' => i18nNumber($count, $this->lang),
+                                             'files'     => $files,
+                                             'focus'     => ($focus !== FALSE && $focus === $ver['version']));
         }
-        else
-            $construct['versions_list'] = '';
+
+        // The recommended release: the latest stable one, else the latest
+        $construct['recommended'] = FALSE;
+        foreach ($construct['releases'] as $key => $release)
+            if ($release['status'] == 'stable')
+            {
+                $construct['recommended'] = $key;
+                break;
+            }
+        if ($construct['recommended'] === FALSE && count($construct['releases']) > 0)
+            foreach ($construct['releases'] as $key => $release)
+                if ($release['status'] != 'abandonned')
+                {
+                    $construct['recommended'] = $key;
+                    break;
+                }
+
+        $construct['has_version'] = (count($versions) >= 1);
+        $construct['latest_date'] = ($latest_date !== FALSE) ? i18nDate($latest_date, $this->lang, TRUE) : FALSE;
+        $construct['total_downloads'] = i18nNumber($construct['total_downloads'], $this->lang);
+        $construct['has_browse'] = (empty($this->features) || in_array('browse', explode('_', $this->features)));
+
+        $construct['is_admin'] = $this->ct_session->isLogged() &&
+                                 (is_affiliation($_SESSION['id'], $this->id, $this->ct_db) ||
+                                  is_level($_SESSION['id'], 'administrator', $this->ct_db));
 
         return $construct;
+    }
+
+
+    /**
+     * File kind
+     *
+     * @return
+     *   What a file is for: windows, mac, linux, android, source,
+     *   document, link or file; it gives its icon.
+     */
+    private static function fileKind($file, $is_local)
+    {
+        if (!$is_local)
+            return 'link';
+
+        $name = mb_strtolower($file);
+        if (preg_match('/\.(exe|msi|msix)$/', $name))
+            return 'windows';
+        if (preg_match('/\.(dmg|pkg)$/', $name))
+            return 'mac';
+        if (preg_match('/\.(deb|rpm|appimage|flatpak|snap)$/', $name))
+            return 'linux';
+        if (preg_match('/\.apk$/', $name))
+            return 'android';
+        if (preg_match('/\.(tar\.gz|tgz|tar\.bz2|tbz2|tar\.xz|txz|tar\.zst|zip|7z|tar)$/', $name))
+            return 'source';
+        if (preg_match('/\.(pdf|txt|md|html)$/', $name))
+            return 'document';
+
+        return 'file';
     }
 }
 ?>

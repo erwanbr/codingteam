@@ -7092,3 +7092,105 @@ msgstr "Pas encore de ticket."
 
 msgid "Report a bug or suggest a feature: the milestones and their progress will show here."
 msgstr "Signalez un bogue ou proposez une fonctionnalité : les jalons et leur avancée s'afficheront ici."
+
+msgid "1 file"
+msgstr "1 fichier"
+
+msgid "1 release"
+msgstr "1 version"
+
+msgid "Add a file"
+msgstr "Ajouter un fichier"
+
+msgid "Browse the source code"
+msgstr "Parcourir le code source"
+
+msgid "Check a file"
+msgstr "Vérifier un fichier"
+
+msgid "Compare the MD5 checksum of the file you downloaded with the one given here:"
+msgstr "Comparez la somme de contrôle MD5 du fichier téléchargé avec celle donnée ici :"
+
+msgid "Copy the MD5 checksum"
+msgstr "Copier la somme de contrôle MD5"
+
+#, python-format
+msgid "Copy the MD5 checksum: %(hash)s"
+msgstr "Copier la somme de contrôle MD5 : %(hash)s"
+
+#, python-format
+msgid "Download %(project)s %(version)s"
+msgstr "Télécharger %(project)s %(version)s"
+
+msgid "downloads"
+msgstr "téléchargements"
+
+msgid "External link"
+msgstr "Lien externe"
+
+msgid "files"
+msgstr "fichiers"
+
+msgid "Follow the releases"
+msgstr "Suivre les versions"
+
+msgid "For your system"
+msgstr "Pour votre système"
+
+msgid "Get the latest code from the repository and build it yourself."
+msgstr "Récupérez le dernier code depuis le dépôt et compilez-le vous-même."
+
+#, python-format
+msgid "Latest file added %(when)s"
+msgstr "Dernier fichier ajouté %(when)s"
+
+msgid "Latest stable"
+msgstr "Dernière stable"
+
+#, python-format
+msgid "%(nb)d files"
+msgstr "%(nb)d fichiers"
+
+#, python-format
+msgid "%(nb)d releases"
+msgstr "%(nb)d versions"
+
+#, python-format
+msgid "%(nb)s downloads"
+msgstr "%(nb)s téléchargements"
+
+msgid "Next versions"
+msgstr "Prochaines versions"
+
+msgid "No version has been published yet."
+msgstr "Aucune version n'a encore été publiée."
+
+msgid "Older versions"
+msgstr "Versions précédentes"
+
+msgid "Or choose another file below."
+msgstr "Ou choisissez un autre fichier ci-dessous."
+
+msgid "Prefer the sources?"
+msgstr "Vous préférez les sources ?"
+
+msgid "Pre-release"
+msgstr "Préversion"
+
+msgid "release"
+msgstr "version"
+
+msgid "releases"
+msgstr "versions"
+
+msgid "The files of the next release will be here."
+msgstr "Les fichiers de la prochaine version apparaîtront ici."
+
+msgid "There is nothing to download yet."
+msgstr "Il n'y a encore rien à télécharger."
+
+msgid "Download file"
+msgstr "Télécharger"
+
+msgid "Open the link"
+msgstr "Ouvrir le lien"
