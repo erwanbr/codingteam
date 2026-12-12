@@ -277,7 +277,11 @@ class ErrorHandler
          *
          * Load login.tpl, warning.tpl or error.tpl and fill it.
          */
-        $temp['forge'] = 'CodingTeam';
+        // The name of the forge, from the configuration keys when they
+        // could be read (the database may be the cause of the error)
+        global $ct_dbconfig;
+        $title = (string)($ct_dbconfig['global']['title']['value'] ?? '');
+        $temp['forge'] = ($title !== '') ? htmlspecialchars($title) : 'CodingTeam';
         $temp['url'] = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/', ENT_QUOTES);
 
         if ($status == 0)
