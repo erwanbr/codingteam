@@ -183,10 +183,9 @@ class View {
                         if (isset($_POST[$power]))
                             if (in_array($power, array('bug', 'news', 'forum')))
                             {
-                                // "none" withdraws the power
                                 if (in_array($_POST[$power], array('full', 'basic')))
                                     array_push($granted_powers, $power.'-'.$_POST[$power]);
-                                elseif ($_POST[$power] != 'none')
+                                else
                                     exit('Error.');
                             }
                             else
@@ -268,10 +267,9 @@ class View {
                         if (isset($_POST[$power]))
                             if (in_array($power, array('bug', 'news', 'forum')))
                             {
-                                // "none" withdraws the power
                                 if (in_array($_POST[$power], array('full', 'basic')))
                                     array_push($granted_powers, $power.'-'.$_POST[$power]);
-                                elseif ($_POST[$power] != 'none')
+                                else
                                     exit('Error.');
                             }
                             else

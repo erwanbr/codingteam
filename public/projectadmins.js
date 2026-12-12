@@ -154,3 +154,17 @@ function change_role_powers_presets()
         }
     }
 }
+
+// "No" is not a level: the power is withdrawn by not sending its field
+document.addEventListener('submit', function (event) {
+    event.target.querySelectorAll('input[type=radio][value=none]:checked').forEach(function (radio) {
+        radio.disabled = true;
+    });
+});
+
+// The form stays usable after going back in the history
+window.addEventListener('pageshow', function () {
+    document.querySelectorAll('input[type=radio][value=none]').forEach(function (radio) {
+        radio.disabled = false;
+    });
+});
