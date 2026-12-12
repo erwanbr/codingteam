@@ -314,7 +314,7 @@ class View {
 
                     $file = 'public/upload/projects/'.$dbname.'/'.$logo;
 
-                    if ($logo == '!none!')
+                    if ($logo == '!none!' || $logo === '')
                         $logourl = 'public/images/icons/project-logo_128.png';
                     elseif (file_exists(CT_BASEDIR.'/'.$file))
                         $logourl = 'project/'.$dbname.'/upload/'.$logo;
@@ -599,6 +599,140 @@ class View {
         return $items;
     }
 
+    /**
+     * Top categories
+     *
+     * The main categories that hold public projects, with the number of
+     * projects in each, the fullest first.
+     */
+    private function topCategories()
+    {
+        $rows = $this->ct_db->select('projects',
+                    array('is_valid' => TRUE, 'is_private' => FALSE),
+                    '`category`, COUNT(*) AS n', 'GROUP BY `category`');
+
+        $counts = array();
+        foreach ((array)$rows as $row)
+        {
+            $main = explode('-', (string)$row['category'])[0];
+            if (!isset($this->categories[$main]))
+                continue;
+            $counts[$main] = ($counts[$main] ?? 0) + (int)$row['n'];
+        }
+        arsort($counts);
+
+        $list = array();
+        foreach ($counts as $key => $n)
+            $list[] = array('key' => $key, 'name' => $this->categories[$key], 'count' => $n);
+
+        return $list;
+    }
+
+
+    /**
+     * Top tags
+     *
+     * The tags most used by public projects.
+     */
+    private function topTags($limit)
+    {
+        $rows = $this->ct_db->select('projects',
+                    array('is_valid' => TRUE, 'is_private' => FALSE), '`tags`');
+
+        $counts = array();
+        foreach ((array)$rows as $row)
+            foreach (preg_split('/[\s,]+/', (string)$row['tags'], -1, PREG_SPLIT_NO_EMPTY) as $tag)
+                $counts[$tag] = ($counts[$tag] ?? 0) + 1;
+        arsort($counts);
+
+        $list = array();
+        foreach (array_slice($counts, 0, $limit, TRUE) as $tag => $n)
+            $list[] = array('url' => htmlspecialchars(rawurlencode($tag)),
+                            'name' => htmlspecialchars($tag), 'count' => $n);
+
+        return $list;
+    }
+
+
+    /**
+     * Latest news
+     *
+     * The latest news of public projects.
+     */
+    private function latestNews($limit)
+    {
+        $rows = $this->ct_db->select('',
+                    'FROM `projects_news` n JOIN `projects` p ON p.`id` = n.`projectid` '.
+                    'LEFT JOIN `users` u ON u.`id` = n.`authorid` '.
+                    'WHERE p.`is_private` = 0 AND p.`is_valid` = 1',
+                    'n.`id`, n.`link`, n.`title`, n.`text`, n.`datetime`, p.`name` AS project, '.
+                    'p.`dbname`, p.`logo`, u.`nickname`',
+                    'ORDER BY n.`datetime` DESC LIMIT '.(int)$limit);
+
+        $list = array();
+        foreach ((array)$rows as $r)
+        {
+            $text = trim(preg_replace('/[#*_`>\[\]()!]+/', '', strip_tags((string)$r['text'])));
+            $list[] = array('link' => htmlspecialchars('project/'.$r['dbname'].'/news/show/'.$r['id'].'-'.$r['link']),
+                            'title' => htmlspecialchars($r['title']),
+                            'text' => htmlspecialchars(map_str(preg_replace('/\s+/', ' ', $text), 120)),
+                            'project' => htmlspecialchars($r['project']),
+                            'dbname' => htmlspecialchars($r['dbname']),
+                            'logourl' => $this->logoUrl($r['dbname'], $r['logo']),
+                            'author' => htmlspecialchars((string)$r['nickname']),
+                            'date' => i18nDate(mb_substr($r['datetime'], 0, 10), $this->lang));
+        }
+
+        return $list;
+    }
+
+
+    /**
+     * Top contributors
+     *
+     * The authors of the most commits on public projects in the last days.
+     */
+    private function topContributors($days, $limit)
+    {
+        $since = date('Y-m-d H:i:s', time() - 86400 * $days);
+        $rows = $this->ct_db->select('',
+                    'FROM `projects_commits` c JOIN `projects` p ON p.`id` = c.`projectid` '.
+                    "WHERE p.`is_private` = 0 AND p.`is_valid` = 1 AND c.`datetime` >= '".$since."'",
+                    'c.`author`, COUNT(*) AS n, COUNT(DISTINCT c.`projectid`) AS projects',
+                    'GROUP BY c.`author` ORDER BY n DESC LIMIT '.(int)$limit);
+
+        $list = array();
+        $max = 1;
+        foreach ((array)$rows as $r)
+        {
+            $name = trim(preg_replace('/<[^>]*>/', '', (string)$r['author']));
+            $max = max($max, (int)$r['n']);
+            $list[] = array('name' => htmlspecialchars($name !== '' ? $name : '?'),
+                            'initial' => htmlspecialchars(mb_strtoupper(mb_substr($name !== '' ? $name : '?', 0, 1))),
+                            'commits' => (int)$r['n'],
+                            'projects' => (int)$r['projects']);
+        }
+        foreach ($list as &$item)
+            $item['share'] = round($item['commits'] / $max * 100);
+
+        return $list;
+    }
+
+
+    /**
+     * The address of the logo of a project
+     */
+    private function logoUrl($dbname, $logo)
+    {
+        $dbname = htmlspecialchars($dbname);
+        $logo = htmlspecialchars((string)$logo);
+        if ($logo == '!none!' || $logo === '')
+            return 'public/images/icons/project-logo_128.png';
+        if (file_exists(CT_BASEDIR.'/public/upload/projects/'.$dbname.'/'.$logo))
+            return 'project/'.$dbname.'/upload/'.$logo;
+        return $logo;
+    }
+
     function showAPI()
     {
         $xml = new DOMDocument('1.0', 'utf-8');
@@ -674,79 +808,18 @@ class View {
         foreach ($page_data as $key => $value)
             $construct[$key] = $value;
 
-        /* TODO: Delete or re-integrate ?
-        // Latest news
-        $a = 0;
-        $news = getClass('project.news', $this->ct_db);
-        $list = $news->getGlobalLastNews($news_limit * 2);
-        $_news = array();
-        for ($i=0; $i<count($list); $i++)
-        {
-            $this->project->load($list[$i]['projectid']);
-            $project_dbname = htmlspecialchars($this->project->getDbname());
-            $project_name = htmlspecialchars($this->project->getName());
-            $project_logo = htmlspecialchars($this->project->getLogo());
-
-            $valid = $this->project->getValidity();
-            $private = $this->project->getPrivacy();
-
-            if (!$valid || $private)
-            {
-                $this->project->unload();
-                continue;
-            }
-
-            if ($a >= $news_limit)
-            {
-                $this->project->unload();
-                break;
-            }
-
-            $user = getUser($list[$i]['authorid'], $this->ct_db);
-            $user_name = htmlspecialchars($user->getNickname());
-
-            $_new['link'] = 'project/'.$project_dbname.'/news/show/'.
-                            $list[$i]['id'].'-'.
-                            htmlspecialchars($list[$i]['link']);
-
-            $_new['title'] = htmlspecialchars($list[$i]['title']);
-            $_new['news'] = map_str(htmlspecialchars($list[$i]['title']), 73);
-            $_new['news_full'] = htmlspecialchars($list[$i]['title']);
-
-            require_once(CT_BASEDIR.'/inc/classes/textview.php');
-            $textview = new Textview();
-
-            $basetext = map_str($list[$i]['text'], 100);
-            $txt = $textview->prepare($basetext, $list[$i]['allow_nl2br']);
-            $_new['text'] = $txt;
-
-            $_new['infos_a'] = i18n('Written by %(author)s',
-                                     array('author' => '<a href="users/show/'.
-                                           $user_name.'">'.$user_name.'</a>'));
-
-            $_new['infos_b'] = i18nDate($list[$i]['datetime'],
-                                        $this->lang, TRUE);
-
-            $_new['project'] = 'project/'.$project_dbname;
-
-            $fi = 'public/upload/projects/'.$project_dbname.'/'.$project_logo;
-            if ($project_logo == '!none!')
-                $_new['logourl'] = 'public/images/icons/project-logo_128.png';
-            elseif (file_exists(CT_BASEDIR.'/'.$fi))
-                $_new['logourl'] = 'project/'.$project_dbname.
-                                   '/upload/'.$project_logo;
-            else
-                $_new['logourl'] = $project_logo;
-
-            $_new['infos_date'] = i18nDate($list[$i]['datetime'], $this->lang);
-
-            array_push($_news, $_new);
-            $this->project->unload();
-
-            $a ++;
-        }
-        $construct['news'] = $_news;
-        */
+        // The rest only serves the page, not the API
+        $cfg = getClass('config', $this->ct_db);
+        $construct['forge_title'] = htmlspecialchars($cfg->get('global', 'title'));
+        $construct['is_logged'] = $this->ct_session->isLogged();
+        $construct['allow_adding'] = ($cfg->get('projects', 'allow-adding') !== 'false');
+        $construct['allow_registration'] = ($cfg->get('users', 'allow-registration') !== 'false');
+        $construct['is_home'] = ($this->listby == 'all');
+        $construct['listby'] = $this->listby;
+        $construct['home_categories'] = $this->topCategories();
+        $construct['home_tags'] = $this->topTags(18);
+        $construct['home_news'] = $this->latestNews(4);
+        $construct['home_contributors'] = $this->topContributors(90, 5);
 
 
 

@@ -9074,3 +9074,63 @@ msgstr "Modifier, fermer et supprimer"
 
 msgid "Not granted:"
 msgstr "Non accordé :"
+
+msgid "Trending"
+msgstr "Tendances"
+
+msgid "Most downloaded"
+msgstr "Les plus téléchargés"
+
+msgid "Most recent"
+msgstr "Les plus récents"
+
+msgid "Build free software together"
+msgstr "Construisons ensemble des logiciels libres"
+
+msgid "Host your code, follow its tasks, publish its releases and translate it, with everyone who wants to help."
+msgstr "Hébergez votre code, suivez ses tâches, publiez ses versions et traduisez-le, avec toutes celles et ceux qui veulent aider."
+
+msgid "Find a project, a task, a snippet…"
+msgstr "Trouver un projet, une tâche, un extrait de code…"
+
+msgid "Join the forge"
+msgstr "Rejoindre la forge"
+
+msgid "Share a snippet"
+msgstr "Partager un extrait de code"
+
+msgid "Browse"
+msgstr "Parcourir"
+
+msgid "All the projects"
+msgstr "Tous les projets"
+
+msgid "Subcategories"
+msgstr "Sous-catégories"
+
+msgid "Sort the projects"
+msgstr "Trier les projets"
+
+msgid "Created on"
+msgstr "Créé le"
+
+msgid "News from the projects"
+msgstr "Actualités des projets"
+
+msgid "Popular tags"
+msgstr "Tags populaires"
+
+msgid "Most active contributors"
+msgstr "Contributeurs les plus actifs"
+
+msgid "Commits of the last 90 days"
+msgstr "Commits des 90 derniers jours"
+
+msgid "Life of the forge"
+msgstr "La vie de la forge"
+
+msgid "Browsing <strong>%s</strong> projects"
+msgstr "<strong>%s</strong> projets"
+
+msgid "Projects list"
+msgstr "Liste des projets"
