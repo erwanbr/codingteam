@@ -21,6 +21,7 @@ class View {
            $dbname,
            $features,
            $id,
+           $is_git,
            $isprivate,
            $isvalid,
            $linkr,
@@ -93,14 +94,19 @@ class View {
         $this->config->update('projects', 'overall-popularity', $new_overall);
 
         // Meta tags
-        $this->metatags = array('title' => i18n('Code browser - %(prj)s',
-                                                array('prj' => $this->name)));
+        $this->metatags = array('title'      => i18n('Code browser - %(prj)s',
+                                                     array('prj' => $this->name)),
+                                'javascript' => 'public/code-browser.js?v='.@filemtime(CT_BASEDIR.'/public/code-browser.js'));
 
         // Die if no repository
         if (!is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname) &&
             !is_dir(CT_BASEDIR.'/public/hg/'.$this->dbname) &&
             !is_dir(CT_BASEDIR.'/public/git/'.$this->dbname))
             $this->error->displayError(i18n('Repository not available.'), 0);
+
+        // The code browser picks Subversion, then Mercurial, then Git
+        $this->is_git = !is_dir(CT_BASEDIR.'/public/svn/'.$this->dbname) &&
+                        !is_dir(CT_BASEDIR.'/public/hg/'.$this->dbname);
 
         $tg = array();
         foreach ($this->page as $item)
@@ -115,20 +121,9 @@ class View {
             else
                 $this->mode = 'downloaddiff';
 
-            if (isset($this->page[5]) && is_numeric($this->page[5]))
-                $this->prev_rev = (int)$this->page[5];
-            elseif (isset($this->page[5]) && $this->scm == 'git' &&
-                    preg_match('/^[0-9a-f]{4,64}$/D', $this->page[5]))
-                $this->prev_rev = $this->page[5];
-            else
-                exit('Error.');
-
-            if (isset($this->page[6]) && is_numeric($this->page[6]))
-                $this->next_rev = (int)$this->page[6];
-            elseif (isset($this->page[6]) && $this->scm == 'git' &&
-                    preg_match('/^[0-9a-f]{4,64}$/D', $this->page[6]))
-                $this->next_rev = $this->page[6];
-            else
+            $this->prev_rev = $this->parseRevision($this->page[5] ?? FALSE);
+            $this->next_rev = $this->parseRevision($this->page[6] ?? FALSE);
+            if ($this->prev_rev === FALSE || $this->next_rev === FALSE)
                 exit('Error.');
 
                 $tags = $this->page;
@@ -165,10 +160,7 @@ class View {
         {
             $this->mode = 'download';
 
-            if (isset($_GET['rev']))
-                $this->rev = (int)$_GET['rev'];
-            else
-                $this->rev = FALSE;
+            $this->rev = $this->parseRevision($_GET['rev'] ?? FALSE);
 
             if (!isset($this->page[5]))
             {
@@ -203,9 +195,9 @@ class View {
         {
             $this->mode = 'explore';
 
-            if (isset($_GET['rev']))
+            if (isset($_GET['rev']) && $this->parseRevision($_GET['rev']) !== FALSE)
             {
-                $this->rev = (int)$_GET['rev'];
+                $this->rev = $this->parseRevision($_GET['rev']);
                 $this->linkr = '/?rev='.$this->rev;
 
                 if (isset($this->page[4]))
@@ -240,6 +232,28 @@ class View {
             }
         }
     }
+
+    /**
+     * Parse revision
+     *
+     * @param $value
+     *   A revision from the URL.
+     * @return
+     *   A commit hash (Git) or a number, or FALSE if it is not one.
+     */
+    private function parseRevision($value)
+    {
+        if (!is_string($value) && !is_int($value))
+            return FALSE;
+
+        $value = (string)$value;
+
+        if ($this->is_git)
+            return preg_match('/^[0-9a-f]{4,64}$/D', $value) ? $value : FALSE;
+
+        return preg_match('/^-?[0-9]+$/D', $value) ? (int)$value : FALSE;
+    }
+
 
     function showFeed()
     {
@@ -281,6 +295,7 @@ class View {
             $browse = new Svnbrowser(array($this->dbname, $this->error));
             $scm_type = 'Subversion';
             $scm_url = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.htmlspecialchars($this->dbname);
+            $scm_clone = 'svn checkout '.$scm_url;
         }
         elseif (file_exists(CT_BASEDIR.'/public/hg/'.$this->dbname))
         {
@@ -288,6 +303,7 @@ class View {
             $browse = new Hgbrowser(array($this->dbname, $this->error));
             $scm_type = 'Mercurial';
             $scm_url = CT_HG_SUBDOMAIN.CT_HG_LOCATION.htmlspecialchars($this->dbname);
+            $scm_clone = 'hg clone '.$scm_url;
         }
         elseif (file_exists(CT_BASEDIR.'/public/git/'.$this->dbname))
         {
@@ -295,22 +311,34 @@ class View {
             $browse = new Gitbrowser(array($this->dbname, $this->error));
             $scm_type = 'Git';
             $scm_url = CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.htmlspecialchars($this->dbname);
+            $scm_clone = 'git clone '.$scm_url;
         }
         else
             exit('Error.');
 
+        $base = 'project/'.$this->dbname.'/browse';
+
         $construct['_scm_type'] = $scm_type;
         $construct['_scm_url'] = $scm_url;
-
-        $icons = $browse->getIcons();
+        $construct['_scm_clone'] = $scm_clone;
+        $construct['dbname'] = $this->dbname;
+        $construct['base'] = $base;
+        $construct['mode'] = $this->mode;
+        $construct['path'] = htmlspecialchars($this->path);
+        $construct['url_path'] = self::urlPath($this->path);
+        $construct['rev'] = $this->rev;
+        $construct['rev_short'] = self::shortRevision($this->rev);
+        $construct['linkr'] = htmlspecialchars((string)$this->linkr);
+        $construct['crumbs'] = self::crumbs($this->path);
 
         if ($this->mode == 'explore')
         {
             $infos = $browse->getInfos($this->path, $this->rev);
-            if (count($infos) == 0)
+            if (count($infos) == 0 || !in_array($infos['type'], array('dir', 'file')))
                 $this->error->displayError(i18n('There is nothing here.'), 0);
 
             $type = $infos['type'];
+            $construct['commit'] = $this->commitCard($browse, $infos);
 
             /* Browse - Explore - Dir
              * List a directory.
@@ -318,182 +346,90 @@ class View {
             if ($type == 'dir')
             {
                 $construct['__tpl__'] = 'browse-folder.tpl';
-                $construct['links'] = $this->links;
-                $construct['linkr'] = $this->linkr;
 
-                $construct['rev'] = $infos['revision'];
+                $construct['ls'] = array();
+                $dir = rtrim($construct['url_path'], '/');
 
-                if ($infos['more'])
+                foreach ($browse->listDirectory($this->path, $this->rev) as $item)
                 {
-                    $user = getDVCSUser($infos['more']['a'], $this->ct_db);
-                    if ($user)
-                    {
-                        $u = $user->getId();
-                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
-                    }
-                    else
-                    {
-                        $name = getDVCSUserName($infos['more']['a']);
-                        $u = getDVCSUser($name, $this->ct_db);
+                    $date = convertDate($item['date'], 'svn', 'datetime');
+                    $name = htmlspecialchars($item['name']);
 
-                        if ($u)
-                            $_u = $u;
-                        else
-                            $_u = $name;
-
-                        $construct['l_author'] = show_user_infos($_u, $this->ct_db, $this->lang, 'simple');
-                    }
-
-                    $construct['l_msg'] = $infos['more']['m'];
+                    array_push($construct['ls'],
+                               array('name'     => $name,
+                                     'type'     => $item['type'],
+                                     'icon'     => self::fileIcon($item['name'], $item['type']),
+                                     'url'      => $base.$dir.'/'.rawurlencode($item['name']).$construct['linkr'],
+                                     'log'      => $base.'/log'.$dir.'/'.rawurlencode($item['name']),
+                                     'rev'      => htmlspecialchars((string)$item['revision']),
+                                     'rev_short'=> self::shortRevision($item['revision']),
+                                     'author'   => htmlspecialchars($this->authorName($item['author'])),
+                                     'date'     => ($date) ? i18nDate($date, $this->lang) : '',
+                                     'date_rel' => ($date) ? i18nDate($date, $this->lang, TRUE) : ''));
                 }
 
-                $construct['dbname'] = $this->dbname;
+                $construct['content'] = (count($construct['ls']) > 0);
+                $construct['parent'] = ($this->path != '/' && $this->path != '') ?
+                    $base.self::urlPath(dirname(rtrim($this->path, '/'))).$construct['linkr'] : FALSE;
 
-                $_t = array();
-                foreach ($this->tags as $key)
-                {
-                    $max = (int)(array_search($key, $this->tags) + 1);
-                    $str = '';
-                    for ($i=0; $i<$max; $i++)
-                        $str .= '/'.$this->tags[$i];
-
-                    $_t[$key] = $str;
-                }
-                $construct['tags'] = $_t;
-
-                $ls = $browse->listDirectory($this->path, $this->rev);
-
-                if (count($ls) > 0)
-                {
-                    $construct['content'] = TRUE;
-
-                    $construct['ls'] = array();
-                    foreach ($ls as $item)
-                    {
-                        $date_ = convertDate($item['date'], 'svn', 'datetime');
-                        $date = i18nDate($date_, $this->lang);
-                        $name = htmlspecialchars($item['name']);
-
-                        $user = getDVCSUser($item['author'], $this->ct_db);
-                        if ($user)
-                            $u = $user->getNickname();
-                        else
-                        {
-                            $_n = getDVCSUserName($item['author']);
-                            $_u = getDVCSUser($_n, $this->ct_db);
-
-                            if ($_u)
-                            {
-                                $u = $_u->getNickname();
-                            }
-                            else
-                                $u = $_n;
-                        }
-                        $author = htmlspecialchars($u);
-
-                        $tbl = explode('.', $name);
-                        $ext = $tbl[count($tbl) - 1];
-                        if (array_key_exists($ext, $icons) && count($tbl) > 1)
-                            $img = 'public/images/icons/'.$icons[$ext];
-                        elseif ($item['type'] == 'dir')
-                            $img = 'public/images/icons/folder.png';
-                        else
-                            $img = 'public/images/icons/document.png';
-
-                        $size = format_size($item['size']);
-
-                        array_push($construct['ls'],
-                                   array('name'        => $name,
-                                         'size'        => $size,
-                                         'type'        => $item['type'],
-                                         'last_author' => $author,
-                                         'last_rev'    => $item['revision'],
-                                         'last_date'   => $date,
-                                         'img'         => $img));
-                    }
-
-                }
-                else
-                    $construct['content'] = FALSE;
+                // The README of the root, as on the project page
+                $construct['readme'] = FALSE;
+                if (($this->path == '/' || $this->path == '') && !$this->rev)
+                    $construct['readme'] = self::renderReadme($browse, $base);
             }
             /* Browse - Explore - File
              * Show a file.
              */
-            elseif ($type == 'file')
+            else
             {
                 $construct['__tpl__'] = 'browse-file.tpl';
 
-                $_t = array();
-                foreach ($this->tags as $key)
+                $name = basename($this->path);
+                $construct['name'] = htmlspecialchars($name);
+                $construct['download'] = $base.'/download'.$construct['url_path'].$construct['linkr'];
+                $construct['log'] = $base.'/log'.$construct['url_path'];
+                $construct['is_binary'] = FALSE;
+                $construct['preview'] = FALSE;
+
+                $content = ($browse->isBinary($this->path, $this->rev)) ?
+                           FALSE : $browse->getFile($this->path, $this->rev);
+
+                $tbl = explode('.', $name);
+                $ext = strtolower($tbl[count($tbl) - 1]);
+
+                if ($content !== FALSE && strpos(substr($content, 0, 8000), "\0") === FALSE)
                 {
-                    $max = (int)(array_search($key, $this->tags) + 1);
-                    $str = '';
-                    for ($i=0; $i<$max; $i++)
-                        $str .= '/'.$this->tags[$i];
+                    $construct['size'] = format_size(strlen($content));
+                    $construct['lines'] = ($content === '') ? 0 :
+                        substr_count($content, "\n") + ((substr($content, -1) == "\n") ? 0 : 1);
 
-                    $_t[$key] = $str;
-                }
-                $construct['tags'] = $_t;
-                $construct['linkr'] = $this->linkr;
-                $construct['dbname'] = $this->dbname;
-
-                $construct['links'] = $this->links;
-                $construct['rev'] = $infos['revision'];
-
-                if ($infos['more'])
-                {
-                    $user = getDVCSUser($infos['more']['a'], $this->ct_db);
-                    if ($user)
-                    {
-                        $u = $user->getId();
-                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
-                    }
-                    else
-                    {
-                        $u = getDVCSUserName($infos['more']['a']);
-                        $construct['l_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
-                    }
-
-                    $construct['l_msg'] = $infos['more']['m'];
-                }
-
-                if (!$browse->isBinary($this->path, $this->rev))
-                {
-                    $construct['is_binary'] = FALSE;
-                    $content = $browse->getFile($this->path, $this->rev);
-
-                    $tbl = explode('.', $this->path);
-                    $ext = $tbl[count($tbl) - 1];
-
-                    require(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
+                    require_once(CT_BASEDIR.'/inc/libs/geshi/geshi.php');
                     $geshi = new GeSHi();
                     $lang = $geshi->get_language_name_from_extension($ext);
                     $link = array(getURLByTags($this->page).(($this->rev) ? '/?rev='.$this->rev : ''), '');
-                    $code = HTMLSourceView($content, $lang, FALSE, $link);
+                    // A last line break does not make an empty line
+                    $construct['code'] = HTMLSourceView(preg_replace('/\r?\n$/', '', $content),
+                                                        $lang, FALSE, $link, TRUE, 1);
 
-                    $construct['code'] = $code;
+                    // Markdown files are shown rendered, as on the project page
+                    if (in_array($ext, array('md', 'markdown')))
+                    {
+                        $dir = trim(dirname($this->path), '/');
+                        $textview = getClass('textview');
+                        $construct['preview'] = $textview->prepare(
+                            self::utf8($content), Textview::FORMAT_MARKDOWN, FALSE,
+                            array('breaks' => FALSE,
+                                  'base'   => array('dir'  => ($dir === '') ? '' : $dir.'/',
+                                                    'link' => $base.'/',
+                                                    'file' => $base.'/download/')));
+                    }
                 }
                 else
                 {
                     $construct['is_binary'] = TRUE;
-
-                    if ($this->scm == 'mercurial')
-                        $binary_urlbase = CT_HG_SUBDOMAIN.CT_HG_LOCATION;
-                    elseif ($this->scm == 'git')
-                        $binary_urlbase = CT_GIT_SUBDOMAIN.CT_GIT_LOCATION;
-                    else
-                        $binary_urlbase = CT_SVN_SUBDOMAIN.CT_SVN_LOCATION;
-
-                    $tbl = explode('.', $this->path);
-                    $ext = $tbl[count($tbl) - 1];
-                    if (!in_array($ext, array('png', 'jpg', 'jpeg', 'gif', 'ico')))
-                        $construct['message'] = i18n('This is a binary file: %(link)s',
-                         array('link' => '<a href="'.$binary_urlbase.$this->dbname.$this->path.'">'.i18n('click here to download it.').'</a>'));
-                    else
-                    {
-                        $rev = (($this->rev) ? '/!svn/bc/'.$this->rev : '');
-                        $construct['img'] = $binary_urlbase.$this->dbname.$rev.$this->path;
-                    }
+                    $construct['size'] = ($content !== FALSE) ? format_size(strlen($content)) : '';
+                    $construct['image'] = in_array($ext, array('png', 'jpg', 'jpeg', 'gif', 'ico', 'webp', 'svg')) ?
+                                          $construct['download'] : FALSE;
                 }
             }
         }
@@ -535,53 +471,41 @@ class View {
                             i18n('RSS').'</a>',
                    'atom' => '<a href="atom/project/'.$this->dbname.'/browse">'.
                              i18n('Atom').'</a>'));
-
-            if ($this->path == '/')
-                $construct['root'] = TRUE;
-            else
-                $construct['root'] = FALSE;
-
-            $_t = array();
-            foreach ($this->tags as $key)
-            {
-                $max = (int)(array_search($key, $this->tags) + 1);
-                $str = '';
-                for ($i=0; $i<$max; $i++)
-                    $str .= '/'.$this->tags[$i];
-
-                $_t[$key] = $str;
-            }
-            $construct['tags'] = $_t;
-            $construct['dbname'] = $this->dbname;
-
-            $tbl_ = explode('/', $this->path);
-            $tbl = strstr($tbl_[count($tbl_) - 1], '.');
-            if ($tbl)
-                $construct['type'] = 'file';
-            else
-                $construct['type'] = 'dir';
+            $construct['root'] = ($this->path == '/');
 
             $log = $browse->getLog($this->path, $this->rev);
 
-            $construct['log'] = array();
-            foreach ($log as $item)
+            $construct['days'] = array();
+            $nb = count($log);
+            for ($i=0; $i<$nb; $i++)
             {
+                $item = $log[$i];
                 $rev = $item['revision'];
-                $msg = nl2br($item['msg']);
-                $date = i18nDate($item['date'], $this->lang);
 
-                $user = getDVCSUser($item['author'], $this->ct_db);
-                if ($user)
-                    $u = $user->getNickname();
+                // The previous commit of this history (Git), else rev - 1
+                if ($this->is_git)
+                    $prev = ($i + 1 < $nb) ? $log[$i + 1]['revision'] :
+                                             $browse->getParent($rev);
                 else
-                    $u = getDVCSUserName($item['author']);
+                    $prev = (int)$rev - 1;
 
-                $author = htmlspecialchars($u);
+                list($title, $body) = self::splitMessage(nl2br($item['msg']));
+                $day = mb_substr($item['date'], 0, 10);
 
-                array_push($construct['log'], array('rev'    => $rev,
-                                                    'author' => $author,
-                                                    'date'   => $date,
-                                                    'msg'    => $msg));
+                if (!isset($construct['days'][$day]))
+                    $construct['days'][$day] = array(i18nDay($day, $this->lang), array());
+
+                $construct['days'][$day][1][] = array(
+                    'rev'       => htmlspecialchars((string)$rev),
+                    'rev_short' => self::shortRevision($rev),
+                    'title'     => $title,
+                    'body'      => $body,
+                    'author'    => htmlspecialchars($this->authorName($item['author'])),
+                    'date'      => i18nDate($item['date'], $this->lang),
+                    'date_rel'  => i18nDate($item['date'], $this->lang, TRUE),
+                    'diff'      => ($prev !== FALSE && $prev !== '') ?
+                                   $base.'/diff/'.$prev.'/'.$rev.$construct['url_path'] : FALSE,
+                    'browse'    => $base.$construct['url_path'].'/?rev='.$rev);
             }
         }
         /* Browse - Download diff
@@ -608,33 +532,28 @@ class View {
         {
             $construct['__tpl__'] = 'browse-diff.tpl';
 
-            $construct['dbname'] = $this->dbname;
-
-            $construct['prev_rev'] = $this->prev_rev;
-            $construct['next_rev'] = $this->next_rev;
-            $construct['path'] = $this->path;
-
-            $tbl_ = explode('/', $this->path);
-            $tbl = strstr($tbl_[count($tbl_) - 1], '.');
-            if ($tbl)
-                $construct['type'] = 'file';
-            else
-                $construct['type'] = 'dir';
+            $construct['prev_rev'] = htmlspecialchars((string)$this->prev_rev);
+            $construct['next_rev'] = htmlspecialchars((string)$this->next_rev);
+            $construct['prev_short'] = self::shortRevision($this->prev_rev);
+            $construct['next_short'] = self::shortRevision($this->next_rev);
+            $construct['patch'] = $base.'/downloaddiff/'.$this->prev_rev.'/'.$this->next_rev.$construct['url_path'];
 
             $sum = $browse->getDifferencesSummary($this->path, $this->prev_rev, $this->next_rev);
 
-            if (is_array($sum))
-            {
-                $added = array();
-                $deleted = array();
-                $modified = $sum;
-            }
-            else
-            {
-                $added = array();
-                $deleted = array();
-                $modified = array();
+            $added = array();
+            $deleted = array();
+            $modified = array();
 
+            if (is_array($sum) && isset($sum['modified']))
+            {
+                $added = $sum['added'];
+                $deleted = $sum['deleted'];
+                $modified = $sum['modified'];
+            }
+            elseif (is_array($sum))
+                $modified = $sum;
+            elseif (is_object($sum))
+            {
                 foreach ($sum as $item)
                 {
                     $attr = $item->attributes();
@@ -655,166 +574,452 @@ class View {
                             array_push($modified, $name);
                     }
                 }
-
-                sort($added);
-                sort($deleted);
-                sort($modified);
             }
 
-            $construct['sum'] = array($added, $deleted, $modified);
-            $construct['nb'] = count($deleted) + count($added) + count($modified);
-
-            if (($this->prev_rev + 1) == $this->next_rev)
+            // Is it one commit?
+            if ($this->is_git)
             {
-                $construct['is_commit'] = TRUE;
-
-                $infos = $browse->getInfos($this->path, $this->next_rev);
-
-                $user = getDVCSUser($infos['more']['a'], $this->ct_db);
-                if ($user)
-                {
-                    $u = $user->getId();
-                    $construct['c_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
-                }
-                else
-                {
-                    $u = getDVCSUserName($infos['more']['a']);
-                    $construct['c_author'] = show_user_infos($u, $this->ct_db, $this->lang, 'simple');
-                }
-
-                $construct['rev'] = $infos['revision'];
-                $construct['c_date'] = i18nDate($infos['more']['d'], $this->lang, TRUE);
-                $construct['c_msg'] = $infos['more']['m'];
+                $parent = $browse->getParent($this->next_rev);
+                $is_commit = ($parent !== FALSE &&
+                              (strpos($parent, (string)$this->prev_rev) === 0 ||
+                               strpos((string)$this->prev_rev, $parent) === 0));
             }
             else
-                $construct['is_commit'] = FALSE;
+                $is_commit = (($this->prev_rev + 1) == $this->next_rev);
 
-            $construct['diff'] = array();
-            $construct['tags'] = array();
-            foreach ($modified as $item)
+            $construct['commit'] = FALSE;
+            if ($is_commit)
+                $construct['commit'] = $this->commitCard($browse,
+                    $browse->getInfos($this->is_git ? '/' : $this->path, $this->next_rev));
+
+            // Files and their differences
+            $files = array();
+            foreach (array('added' => $added, 'deleted' => $deleted,
+                           'modified' => $modified) as $status => $list)
+                foreach ($list as $item)
+                    $files[$item] = $status;
+            ksort($files, SORT_NATURAL | SORT_FLAG_CASE);
+
+            $construct['files'] = array();
+            $construct['additions'] = 0;
+            $construct['deletions'] = 0;
+            $n = 0;
+
+            foreach ($files as $item => $status)
             {
-                $diff = $browse->getDifferences($item, $this->prev_rev, $this->next_rev);
+                $n ++;
 
-                $_t = array();
-                $_r = explode('/', $item);
-                array_shift($_r);
-                foreach ($_r as $key)
-                {
-                    $max = (int)(array_search($key, $_r) + 1);
-                    $str = '';
+                // Subversion and Mercurial cannot show the differences of an
+                // added or deleted file: show its content instead
+                if ($status == 'modified' || $this->is_git)
+                    $diff = $browse->getDifferences($item, $this->prev_rev, $this->next_rev);
+                else
+                    $diff = self::wholeFileDiff(
+                        $browse->getFile($item, ($status == 'added') ? $this->next_rev : $this->prev_rev),
+                        ($status == 'added') ? '+' : '-');
 
-                    for ($i=0; $i<$max; $i++)
-                        $str .= '/'.$_r[$i];
+                list($rows, $add, $del) = self::diffRows($diff, $item);
+                $construct['additions'] += $add;
+                $construct['deletions'] += $del;
 
-                    $_t[$key] = $str;
-                }
-                $construct['tags'][$item] = $_t;
-
-                $show_other_lines = TRUE;
-
-                $return = '';
-                if (count($diff) > 0)
-                    foreach ($diff as $part)
-                    {
-                        $LNum_old = $part['start-'];
-                        $LNum_new = $part['start+'];
-                        foreach($part['code'] as $line)
-                        {
-                            switch (mb_substr($line, 0, 1))
-                            {
-                                case '-':
-                                    $line_ = htmlspecialchars($line);
-                                    $line = mb_substr($line_, 1, strlen($line_));
-                                    $return .=  '<tr>
-                                    <td style="text-align: center;"><pre>'.$LNum_old.'</pre></td>
-                                    <td>&nbsp;</td>
-                                    <td class="background_diff_del">
-                                      <pre>'.$line.'</pre>
-                                    </td>';
-                                    $LNum_old++;
-                                    $return .=  '</tr>';
-    
-                                    $latest_del = $line;
-                                    break;
-
-                                case '+':
-                                    $line_ = htmlspecialchars($line);
-                                    $line = mb_substr($line_, 1, strlen($line_));
-    
-                                    if (!empty($latest_del) && !empty($line))
-                                    {
-                                        $start = 0;
-                                        $end = 0;
-
-                                        for ($i=0; $i<strlen($latest_del); $i++)
-                                            if (isset($line[$i]) && ($latest_del[$i] != $line[$i]))
-                                            {
-                                                $start = $i;
-                                                break;
-                                            }
-    
-                                        $p_len = mb_strlen($latest_del) - 1;
-                                        $n_len = mb_strlen($line) - 1;
-                                        $i = max($p_len, $n_len);
-                                        while ($i >= 0)
-                                        {
-                                            if ((isset($line[$n_len]) && isset($latest_del[$p_len])) && ($latest_del[$p_len] != $line[$n_len]))
-                                            {
-                                                $end = $i + 1;
-                                                break;
-                                            }
-    
-                                            $p_len --;
-                                            $n_len --;
-                                            $i --;
-                                        }
-    
-                                        $new = mb_substr($line, $start, $end - $start);
-                                        $line = str_replace($new, '<span class="diffnew">'.$new.'</span>', $line);
-                                        $latest_del = '';
-                                    }
-                                    $return .=  '<tr>
-                                    <td>&nbsp;</td>
-                                    <td style="text-align: center;"><pre>'.$LNum_new.'</pre></td>
-                                    <td class="background_diff_add">
-                                      <pre>'.$line.'</pre>
-                                    </td>';
-                                    $LNum_new++;
-                                    $return .=  '</tr>';
-                                    break;
-    
-                                case '\\':
-                                    break;
-    
-                                default:
-                                    // Don't show property changes
-                                    $file = mb_substr($item, 1);
-                                    $str = 'Property changes on: '.$file;
-                                    if ($line == $str)
-                                        $show_other_lines = FALSE;
-
-                                    if ($show_other_lines)
-                                    {
-                                        $line = htmlspecialchars($line);
-                                        $return .=  '<tr>
-                                        <td style="text-align: center;"><pre>'.$LNum_old.'</pre></td>
-                                        <td style="text-align: center;"><pre>'.$LNum_new.'</pre></td>
-                                        <td>
-                                          <pre>'.mb_substr($line, 1, strlen($line)).'</pre>
-                                        </td>';
-                                        $LNum_old++;
-                                        $LNum_new++;
-                                        $return .=  '</tr>';
-                                   }
-                            }
-                        }
-
-                        $construct['diff'][$item] = $return;
-                    }
+                $rev = ($status == 'deleted') ? $this->prev_rev : $this->next_rev;
+                $construct['files'][] = array(
+                    'id'     => 'file'.$n,
+                    'path'   => htmlspecialchars($item),
+                    'status' => $status,
+                    'url'    => $base.self::urlPath($item).'/?rev='.$rev,
+                    'add'    => $add,
+                    'del'    => $del,
+                    'rows'   => $rows);
             }
         }
 
         return $construct;
+    }
+
+
+    /**
+     * Commit card
+     *
+     * @param $browse
+     *   The code browser.
+     * @param $infos
+     *   What getInfos() returned.
+     * @return
+     *   FALSE, or the last commit of a path, ready for the templates.
+     */
+    private function commitCard($browse, $infos)
+    {
+        if (empty($infos['more']) || $infos['more']['a'] == '-' || $infos['revision'] === '')
+            return FALSE;
+
+        $rev = $infos['revision'];
+
+        $user = getDVCSUser($infos['more']['a'], $this->ct_db);
+        if ($user)
+            $author = show_user_infos($user->getId(), $this->ct_db, $this->lang, 'simple');
+        else
+        {
+            $name = getDVCSUserName($infos['more']['a']);
+            $u = getDVCSUser($name, $this->ct_db);
+            $author = show_user_infos(($u) ? $u : self::withoutEmail($name), $this->ct_db, $this->lang, 'simple');
+        }
+
+        if ($this->is_git)
+            $prev = $browse->getParent($rev);
+        else
+            $prev = ((int)$rev > 0) ? (int)$rev - 1 : FALSE;
+
+        list($title, $body) = self::splitMessage($infos['more']['m']);
+        $date = $infos['more']['d'];
+
+        return array('rev'       => htmlspecialchars((string)$rev),
+                     'rev_short' => self::shortRevision($rev),
+                     'author'    => $author,
+                     'title'     => $title,
+                     'body'      => $body,
+                     'date'      => ($date) ? i18nDate($date, $this->lang) : '',
+                     'date_rel'  => ($date) ? i18nDate($date, $this->lang, TRUE) : '',
+                     'diff'      => ($prev !== FALSE) ?
+                                    'project/'.$this->dbname.'/browse/diff/'.$prev.'/'.$rev : FALSE);
+    }
+
+
+    /**
+     * Author name
+     *
+     * @param $author
+     *   The author as the repository knows it.
+     * @return
+     *   The nickname on the forge, or the name (not escaped).
+     */
+    private function authorName($author)
+    {
+        $user = getDVCSUser($author, $this->ct_db);
+        if ($user)
+            return $user->getNickname();
+
+        $name = getDVCSUserName($author);
+        $user = getDVCSUser($name, $this->ct_db);
+
+        // "Name <e-mail>": the name only
+        return ($user) ? $user->getNickname() : self::withoutEmail($name);
+    }
+
+
+    /**
+     * Without e-mail
+     *
+     * @return
+     *   An author ("Name <e-mail>") without the e-mail address.
+     */
+    private static function withoutEmail($author)
+    {
+        $name = trim(preg_replace('/\s*<[^>]*>\s*$/', '', (string)$author));
+        return ($name === '') ? (string)$author : $name;
+    }
+
+
+    /**
+     * Split message
+     *
+     * @param $html
+     *   A commit message, escaped, with <br /> for the line breaks.
+     * @return
+     *   The first line and the rest.
+     */
+    private static function splitMessage($html)
+    {
+        $lines = preg_split('#<br\s*/?>\s*#i', trim((string)$html), 2);
+        $title = trim($lines[0]);
+        $body = trim($lines[1] ?? '');
+        $body = preg_replace('#^(<br\s*/?>\s*)+#i', '', $body);
+
+        return array(($title === '' || $title == '-') ? '' : $title, $body);
+    }
+
+
+    /**
+     * Short revision
+     *
+     * @return
+     *   A revision as shown: the seven first characters of a commit hash.
+     */
+    private static function shortRevision($rev)
+    {
+        if ($rev === FALSE || $rev === NULL)
+            return '';
+
+        $rev = (string)$rev;
+        if (preg_match('/^[0-9a-f]{8,}$/D', $rev))
+            $rev = mb_substr($rev, 0, 7);
+
+        return htmlspecialchars($rev);
+    }
+
+
+    /**
+     * URL path
+     *
+     * @param $path
+     *   A path inside the repository.
+     * @return
+     *   The path for an URL ("" for the root, else "/a/b").
+     */
+    private static function urlPath($path)
+    {
+        $parts = array();
+        foreach (explode('/', (string)$path) as $part)
+            if ($part !== '' && $part !== '.')
+                $parts[] = rawurlencode($part);
+
+        return (count($parts) > 0) ? '/'.implode('/', $parts) : '';
+    }
+
+
+    /**
+     * Crumbs
+     *
+     * @param $path
+     *   A path inside the repository.
+     * @return
+     *   The name and the URL path of each directory of the path.
+     */
+    private static function crumbs($path)
+    {
+        $crumbs = array();
+        $url = '';
+        foreach (explode('/', (string)$path) as $part)
+        {
+            if ($part === '' || $part === '.')
+                continue;
+
+            $url .= '/'.rawurlencode($part);
+            $crumbs[] = array(htmlspecialchars($part), $url);
+        }
+
+        return $crumbs;
+    }
+
+
+    /**
+     * File icon
+     *
+     * @return
+     *   The Font Awesome icon of a file or a directory.
+     */
+    private static function fileIcon($name, $type)
+    {
+        if ($type == 'dir')
+            return 'fa-folder';
+
+        $tbl = explode('.', strtolower($name));
+        $ext = (count($tbl) > 1) ? end($tbl) : '';
+
+        $kinds = array('fa-file-image'   => array('png', 'jpg', 'jpeg', 'gif', 'svg', 'ico', 'webp', 'bmp', 'xcf'),
+                       'fa-file-archive' => array('zip', 'gz', 'tgz', 'bz2', 'xz', 'tar', '7z', 'rar'),
+                       'fa-file-pdf'     => array('pdf'),
+                       'fa-file-alt'     => array('md', 'markdown', 'txt', 'rst', 'po', 'pot'),
+                       'fa-file-code'    => array('php', 'py', 'js', 'ts', 'c', 'h', 'cpp', 'hpp', 'cc',
+                                                  'java', 'rb', 'rs', 'go', 'sh', 'pl', 'cs', 'vala',
+                                                  'html', 'htm', 'css', 'xml', 'json', 'yml', 'yaml',
+                                                  'tpl', 'sql', 'ini', 'cfg', 'conf', 'toml', 'lua',
+                                                  'kt', 'swift', 'm', 'mk', 'cmake', 'in', 'am'));
+
+        foreach ($kinds as $icon => $exts)
+            if (in_array($ext, $exts))
+                return $icon;
+
+        $lname = strtolower($name);
+        if (in_array($lname, array('makefile', 'dockerfile', 'configure', 'meson.build')))
+            return 'fa-file-code';
+        if (preg_match('/^(readme|license|copying|authors|changelog|news|install|todo)/', $lname))
+            return 'fa-file-alt';
+
+        return 'fa-file';
+    }
+
+
+    /**
+     * UTF-8
+     *
+     * @return
+     *   The text in UTF-8, without byte order mark.
+     */
+    private static function utf8($content)
+    {
+        if (strncmp($content, "\xEF\xBB\xBF", 3) == 0)
+            $content = substr($content, 3);
+        if (!mb_check_encoding($content, 'UTF-8'))
+            $content = mb_convert_encoding($content, 'UTF-8', 'ISO-8859-1');
+
+        return $content;
+    }
+
+
+    /**
+     * Render README
+     *
+     * @return
+     *   FALSE, or the README of the root: 'name', 'url' and 'html'.
+     */
+    private function renderReadme($browse, $base)
+    {
+        $readme = $browse->getReadme();
+        if (!$readme)
+            return FALSE;
+
+        $content = self::utf8($readme['content']);
+        $dir = (strpos($readme['path'], '/') !== FALSE) ?
+               mb_substr($readme['path'], 0, strrpos($readme['path'], '/') + 1) : '';
+
+        if (preg_match('/\.(md|markdown)$/iD', $readme['name']))
+        {
+            $textview = getClass('textview');
+            $html = $textview->prepare($content, Textview::FORMAT_MARKDOWN, FALSE,
+                                       array('breaks' => FALSE,
+                                             'base'   => array('dir'  => $dir,
+                                                               'link' => $base.'/',
+                                                               'file' => $base.'/download/')));
+        }
+        else
+            $html = '<pre class="readme_text">'.htmlspecialchars($content, ENT_QUOTES, 'UTF-8').'</pre>';
+
+        return array('name' => htmlspecialchars($readme['name'], ENT_QUOTES, 'UTF-8'),
+                     'url'  => $base.self::urlPath($readme['path']),
+                     'html' => $html);
+    }
+
+
+    /**
+     * Whole file diff
+     *
+     * @param $content
+     *   The content of an added or deleted file.
+     * @param $sign
+     *   "+" for an added file, "-" for a deleted one.
+     * @return
+     *   Its differences, as getDifferences() returns them.
+     */
+    private static function wholeFileDiff($content, $sign)
+    {
+        if (!is_string($content) || $content === '' || strpos(substr($content, 0, 8000), "\0") !== FALSE)
+            return array();
+
+        $code = array();
+        foreach (explode("\n", preg_replace('/\r?\n$/', '', $content)) as $line)
+            $code[] = $sign.$line;
+
+        return array(array('start-' => ($sign == '-') ? 1 : 0,
+                           'start+' => ($sign == '+') ? 1 : 0,
+                           'code'   => $code));
+    }
+
+
+    /**
+     * Diff rows
+     *
+     * @param $diff
+     *   The differences of a file, as getDifferences() returns them.
+     * @param $item
+     *   The path of the file.
+     * @return
+     *   The rows of the table (HTML), the number of added lines and the
+     *   number of deleted lines.
+     */
+    private static function diffRows($diff, $item)
+    {
+        $rows = '';
+        $add = 0;
+        $del = 0;
+
+        foreach ($diff as $part)
+        {
+            if (!isset($part['code']))
+                continue;
+
+            $old = (int)$part['start-'];
+            $new = (int)$part['start+'];
+            $show = TRUE;
+            $latest_del = '';
+
+            $rows .= '<tr class="d-hunk"><td class="ln"></td><td class="ln"></td><td class="code">'.
+                     '@@ -'.$old.' +'.$new.' @@</td></tr>';
+
+            foreach ($part['code'] as $line)
+            {
+                $first = mb_substr($line, 0, 1);
+
+                if ($first == '\\')
+                    continue;
+
+                if (!$show)
+                    continue;
+
+                $code = htmlspecialchars(mb_substr($line, 1));
+
+                if ($first == '-')
+                {
+                    $rows .= '<tr class="d-del"><td class="ln">'.$old.'</td><td class="ln"></td>'.
+                             '<td class="code"><span class="d-sign">-</span>'.$code.'</td></tr>';
+                    $old ++;
+                    $del ++;
+                    $latest_del = $code;
+                }
+                elseif ($first == '+')
+                {
+                    // Show what changed in a line
+                    if ($latest_del !== '' && $code !== '')
+                    {
+                        $start = 0;
+                        $max = min(strlen($latest_del), strlen($code));
+                        while ($start < $max && $latest_del[$start] == $code[$start])
+                            $start ++;
+
+                        $end = 0;
+                        while ($end < $max - $start &&
+                               $latest_del[strlen($latest_del) - 1 - $end] == $code[strlen($code) - 1 - $end])
+                            $end ++;
+
+                        // Do not cut an entity or a multibyte character
+                        $changed = substr($code, $start, strlen($code) - $end - $start);
+                        if ($changed !== '' && $changed !== $code &&
+                            mb_check_encoding($changed, 'UTF-8') &&
+                            !preg_match('/&[a-z#0-9]*$|^[a-z#0-9]*;/', $changed) &&
+                            !preg_match('/&[a-z#0-9]*$/', substr($code, 0, $start)))
+                            $code = substr($code, 0, $start).'<span class="diffnew">'.$changed.'</span>'.
+                                    substr($code, strlen($code) - $end);
+
+                        $latest_del = '';
+                    }
+
+                    $rows .= '<tr class="d-add"><td class="ln"></td><td class="ln">'.$new.'</td>'.
+                             '<td class="code"><span class="d-sign">+</span>'.$code.'</td></tr>';
+                    $new ++;
+                    $add ++;
+                }
+                else
+                {
+                    // Do not show the property changes (Subversion)
+                    if ($line == 'Property changes on: '.mb_substr($item, 1))
+                    {
+                        $show = FALSE;
+                        continue;
+                    }
+
+                    if ($line === '' )
+                        continue;
+
+                    $rows .= '<tr class="d-ctx"><td class="ln">'.$old.'</td><td class="ln">'.$new.'</td>'.
+                             '<td class="code"><span class="d-sign"> </span>'.$code.'</td></tr>';
+                    $old ++;
+                    $new ++;
+                    $latest_del = '';
+                }
+            }
+        }
+
+        return array($rows, $add, $del);
     }
 }
 ?>

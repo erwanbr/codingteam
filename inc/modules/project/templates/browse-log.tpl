@@ -1,56 +1,50 @@
-<h1><?=i18n('Browse the code');?></h1>
+<?php include(__DIR__.'/browse-header.tpl'); ?>
 
 <?php if ($root): ?>
-  <div class="feed"><?=$feed;?></div>
+  <div class="feed cb-feed"><?=$feed;?></div>
 <?php endif; ?>
 
-<p class="spacer">&nbsp;</p>
+<?php if (count($days) == 0): ?>
+  <div class="cb-box"><p class="cb-empty"><i class="fas fa-history"></i><?=i18n('There is nothing here.');?></p></div>
+<?php endif; ?>
 
-<div class="fstree">
-  <ul>
-    <li class="dir">
-      <a href="project/<?=$dbname;?>/browse">/</a>
-    </li>
-    <?php foreach ($tags as $key => $value): ?>
-      <?php ((end($tags) == $value) ? $cl = 'current' : $cl = ''); ?>
-      <li class="<?=((end($tags) == $value) ? $type : 'dir');?> <?=$cl;?>">
-        <a href="project/<?=$dbname;?>/browse<?=$value;?>"><?=$key;?></a>
-      </li>
-    <?php endforeach; ?>
-  </ul>
-</div>
-
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 7%;"><?=i18n('Revision');?></th>
-      <th style="width: 7%;"><?=i18n('Differences');?></th>
-      <th style="width: 10%;"><?=i18n('Author');?></th>
-      <th style="width: 15%;"><?=i18n('Date');?></th>
-      <th><?=i18n('Message');?></th>
-    </tr>
-  </thead>
-  <tbody>
-    <?php for($i=0; $i<sizeof($log); $i++): ?>
-    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-      <tr class="<?=$cl;?>">
-        <td class="center">
-          <a href="project/<?=$dbname;?>/browse<?=$value;?>/?rev=<?=$log[$i]['rev'];?>"><?=((strlen($log[$i]['rev']) == 40) ? mb_substr($log[$i]['rev'], 0, 7) : $log[$i]['rev']);?></a>
-        </td>
-        <td class="center">
-          <a href="project/<?=$dbname;?>/browse/diff/<?=($log[$i]['rev'] - 1);?>/<?=$log[$i]['rev'];?><?=$value;?>">
-          <img src="public/images/icons/project-code-diff.png" alt="differences" /></a>
-        </td>
-        <td class="center">
-          <a href="users/show/<?=$log[$i]['author'];?>"><?=$log[$i]['author'];?></a>
-        </td>
-        <td class="center">
-          <?=$log[$i]['date'];?>
-        </td>
-        <td>
-          <?=$log[$i]['msg'];?>
-        </td>
-      </tr>
-    <?php endfor; ?>
-  </tbody>
-</table>
+<?php foreach ($days as $day): ?>
+  <section class="cb-day">
+    <h2><i class="fas fa-dot-circle fa-fw"></i><?=$day[0];?></h2>
+    <ul class="cb-box cb-commits">
+      <?php foreach ($day[1] as $c): ?>
+        <li>
+          <div class="cb-commits-main">
+            <div class="cb-commits-title">
+              <?php if ($c['title'] === ''): ?>
+                <em><?=i18n('No message');?></em>
+              <?php elseif ($c['diff']): ?>
+                <a href="<?=$c['diff'];?>"><?=$c['title'];?></a>
+              <?php else: ?>
+                <?=$c['title'];?>
+              <?php endif; ?>
+              <?php if ($c['body'] !== ''): ?>
+                <details class="cb-more"><summary title="<?=i18n('Show the whole message');?>">…</summary><div><?=$c['body'];?></div></details>
+              <?php endif; ?>
+            </div>
+            <div class="cb-commits-meta text_minus">
+              <a href="users/show/<?=$c['author'];?>"><strong><?=$c['author'];?></strong></a>
+              · <span title="<?=$c['date'];?>"><?=$c['date_rel'];?></span>
+            </div>
+          </div>
+          <div class="cb-commits-actions">
+            <span class="cb-rev-group">
+              <?php if ($c['diff']): ?>
+                <a class="cb-rev-pill" href="<?=$c['diff'];?>" title="<?=i18n('Show the differences');?>"><?=$c['rev_short'];?></a>
+              <?php else: ?>
+                <span class="cb-rev-pill"><?=$c['rev_short'];?></span>
+              <?php endif; ?>
+              <button type="button" class="cb-copy-btn" data-copy="<?=$c['rev'];?>" title="<?=i18n('Copy the revision');?>" aria-label="<?=i18n('Copy the revision');?>"><i class="far fa-copy"></i></button>
+            </span>
+            <a class="cb-btn" href="<?=$c['browse'];?>" title="<?=i18n('Browse the files at this revision');?>" aria-label="<?=i18n('Browse the files at this revision');?>"><i class="fas fa-code"></i></a>
+          </div>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </section>
+<?php endforeach; ?>

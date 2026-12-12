@@ -324,7 +324,7 @@ class Textview {
         $link = array($url, 'c'.self::$code_blocks_count);
 
         return HTMLSourceView(rtrim($code, "\n"), self::getGeshiLanguage($lang),
-                              FALSE, $link, TRUE);
+                              FALSE, $link, TRUE, 1);
     }
 
 

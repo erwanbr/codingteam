@@ -25,6 +25,9 @@ require(CT_BASEDIR.'/inc/modules/project/models/browser.php');
 
 
 class Gitbrowser extends CodeBrowser {
+    /** The tree of an empty repository: the parent of the first commit */
+    const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+
     public $git, $error, $manifest;
 
     function __construct($arg)
@@ -131,40 +134,49 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getInfos($path, $rev=FALSE)
     {
-        if ($path == '/')
-            return array('type'     => 'dir',
-                         'revision' => $rev,
-                          'more'     => array(
-                            'a' => '-',
-                            'm' => '-',
-                            'd' => '-'));
+        $tree = self::isRevision($rev) ? $rev : 'HEAD';
+        $file = trim(mb_substr($path, 1), '/');
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log -n 1 -- '.escapeshellarg(mb_substr($path, 1));
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log -n 1 '.
+               '--format=%h%n%an%x20%x3c%ae%x3e%n%ai%n%B '.escapeshellarg($tree).
+               (($file !== '') ? ' -- '.escapeshellarg($file) : '').' 2>/dev/null';
+        $lines = explode("\n", rtrim(self::cmdlaunch($cmd), "\n"));
 
-        $output = self::cmdlaunch($cmd);
+        if (count($lines) < 3)
+            return array('type'     => ($file === '') ? 'dir' : self::getObjectType($path, $rev),
+                         'revision' => self::isRevision($rev) ? $rev : '',
+                         'more'     => array('a' => '-', 'm' => '-', 'd' => ''));
 
-        $lines = explode("\n", $output);
+        $commit = array_shift($lines);
+        $author = array_shift($lines);
+        $datetime = convertDate(array_shift($lines), 'git', 'datetime');
 
-        $commit = str_replace('commit ', '', $lines[0]);
-        $author = str_replace('Author: ', '', $lines[1]);
-        $datetime = convertDate(str_replace('Date:   ', '', $lines[2]), 'git', 'datetime');
+        return array('type'     => ($file === '') ? 'dir' : self::getObjectType($path, $rev),
+                     'revision' => $commit,
+                     'more'     => array('a' => $author,
+                                         'm' => nl2br(htmlspecialchars(trim(implode("\n", $lines)))),
+                                         'd' => $datetime));
+    }
 
-        array_pop($lines);
-        for($i=0; $i<4; $i++)
-            array_shift($lines);
 
-        $log = '';
-        foreach ($lines as $line)
-            $log .= mb_substr($line, 4)."\n";
+    /**
+     * Get parent
+     *
+     * @param $rev
+     *   A commit.
+     * @return
+     *   The (short) hash of its first parent, or the hash of the empty tree
+     *   for the first commit.
+     */
+    public function getParent($rev)
+    {
+        if (!self::isRevision($rev))
+            return FALSE;
 
-        $log_object = array('type'     => self::getObjectType($path),
-                            'revision' => mb_substr($commit, 0, 7),
-                            'more'     => array(
-                              'a' => $author,
-                              'm' => $log,
-                              'd' => $datetime));
+        $out = trim(self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).
+                                    ' git rev-parse --short '.escapeshellarg($rev.'^').' 2>/dev/null'));
 
-        return $log_object;
+        return self::isRevision($out) ? $out : self::EMPTY_TREE;
     }
 
 
@@ -181,49 +193,26 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getLog($path, $rev=FALSE)
     {
-        $path = mb_substr($path, 1);
-        $path = ((empty($path)) ? '' : '-- '.escapeshellarg($path));
+        $tree = self::isRevision($rev) ? $rev : 'HEAD';
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log --format="%n%h %at %aN <%aE>%n%B" '.$path;
+        // Fields separated by 0x1F, commits by 0x1E: messages may hold
+        // anything, blank lines included
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git log '.
+               '--format=%h%x1f%at%x1f%aN%x20%x3c%aE%x3e%x1f%B%x1e '.
+               escapeshellarg($tree).self::shellPath($path).' 2>/dev/null';
         $output = self::cmdlaunch($cmd);
 
-        $blocks = explode("\n\n", $output);
         $log_object = array();
-
-        foreach ($blocks as $item)
+        foreach (explode("\x1e", $output) as $item)
         {
-            $lines = explode("\n", $item);
-            array_shift($lines);
+            $data = explode("\x1f", ltrim($item, "\n"), 4);
+            if (count($data) < 4)
+                continue;
 
-            if (count($lines) == 0)
-                break;
-
-            $commit = mb_substr($lines[0], 0, 7);
-
-            $str = str_split(mb_substr($lines[0], 8));
-            $datetime = '';
-            $pos = 8;
-
-            foreach ($str as $char)
-                if (is_numeric($char))
-                {
-                    $datetime .= $char;
-                    $pos ++;
-                }
-            $datetime = date("Y-m-d H:i:s", $datetime);
-
-            $author = mb_substr($lines[0], ($pos + 1));
-
-            array_shift($lines);
-
-            $log = '';
-            foreach ($lines as $line)
-                $log .= $line."\n";
-
-            array_push($log_object, array('revision' => $commit,
-                                          'author'   => $author,
-                                          'msg'      => mb_substr($log, 0, -1),
-                                          'date'     => $datetime));
+            array_push($log_object, array('revision' => $data[0],
+                                          'author'   => $data[2],
+                                          'msg'      => htmlspecialchars(trim($data[3])),
+                                          'date'     => date('Y-m-d H:i:s', (int)$data[1])));
         }
 
         return $log_object;
@@ -349,36 +338,17 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getFile($path, $rev=FALSE)
     {
-        $exp = explode('/', mb_substr($path, 1));
-        $latest = end($exp);
+        $tree = self::isRevision($rev) ? $rev : 'HEAD';
+        $file = trim(mb_substr($path, 1), '/');
 
-        $t = $this->manifest['/'];
-
-        if (count($exp) == 1)
-        {
-            foreach ($t as $key => $value)
-                if ($value == $exp[0])
-                    $path = $key;
-        }
-        else
-        {
-            foreach ($exp as $pname)
-                if ($pname != $latest)
-                    $t = $t[$pname];
-
-            $key = array_keys($t);
-            $path = $key[0];
-        }
-
-        // $path must now be a blob hash taken from the manifest: never give
-        // a path coming from the URL to the shell.
-        if (!self::isRevision($path))
+        if ($file === '')
             return '';
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git show '.escapeshellarg($path);
-        $output = self::cmdlaunch($cmd);
+        // "<tree>:<path>" starts with a hash or HEAD: it cannot be an option
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git cat-file blob '.
+               escapeshellarg($tree.':'.$file).' 2>/dev/null';
 
-        return $output;
+        return self::cmdlaunch($cmd);
     }
 
 
@@ -397,24 +367,45 @@ class Gitbrowser extends CodeBrowser {
      */
     public function getDifferencesSummary($path, $prev_rev, $next_rev)
     {
+        $sum = array('added' => array(), 'deleted' => array(), 'modified' => array());
+
         if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
-            return array();
+            return $sum;
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff --summary '.escapeshellarg($prev_rev).' '.escapeshellarg($next_rev);
-        $output = self::cmdlaunch($cmd, FALSE);
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff --name-status --no-renames '.
+               escapeshellarg($prev_rev).' '.escapeshellarg($next_rev).self::shellPath($path).
+               ' 2>/dev/null';
 
-        $lines = explode("\n", $output);
-        $modified = array();
-
-        foreach ($lines as $line)
+        foreach (explode("\n", self::cmdlaunch($cmd)) as $line)
         {
-            $data = explode(' ', $line);
-            array_shift($data);
-            if (count($data) > 0)
-                array_push($modified, '/'.$data[3]);
+            $data = explode("\t", $line, 2);
+            if (count($data) < 2)
+                continue;
+
+            if ($data[0] == 'A')
+                $sum['added'][] = '/'.$data[1];
+            elseif ($data[0] == 'D')
+                $sum['deleted'][] = '/'.$data[1];
+            else
+                $sum['modified'][] = '/'.$data[1];
         }
 
-        return $modified;
+        return $sum;
+    }
+
+
+    /**
+     * Shell path
+     *
+     * @param $path
+     *   A path of the code browser, starting with a slash.
+     * @return
+     *   An empty string for the root, or " -- 'path'".
+     */
+    private static function shellPath($path)
+    {
+        $path = trim(mb_substr($path, 1), '/');
+        return ($path === '') ? '' : ' -- '.escapeshellarg($path);
     }
 
 
@@ -483,7 +474,8 @@ class Gitbrowser extends CodeBrowser {
         if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
             return '';
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff -p '.escapeshellarg($prev_rev).' '.escapeshellarg($next_rev);
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff -p --no-renames '.escapeshellarg($prev_rev).' '.
+               escapeshellarg($next_rev).self::shellPath($path).' 2>/dev/null';
 
         $output = self::cmdlaunch($cmd, FALSE);
         return $output;
@@ -507,41 +499,23 @@ class Gitbrowser extends CodeBrowser {
     }
 
 
-    private function getObjectType($path)
+    private function getObjectType($path, $rev=FALSE)
     {
-        $kind = 'file';
+        $tree = self::isRevision($rev) ? $rev : 'HEAD';
+        $file = trim(mb_substr($path, 1), '/');
 
-        $manifest = self::getManifest();
-        $exp = explode('/', mb_substr($path, 1));
-        $latest = end($exp);
+        if ($file === '')
+            return 'dir';
 
-        if ($path == '')
-        {
+        $type = trim(self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).' git cat-file -t '.
+                                     escapeshellarg($tree.':'.$file).' 2>/dev/null'));
 
-        }
-        elseif (count($exp) <= 1)
-        {
-            foreach ($manifest['/'] as $key => $value)
-                if ($key == mb_substr($path, 1) && is_array($value))
-                    $kind = 'dir';
-        }
-        else
-        {
-            $t = $manifest['/'];
+        if ($type == 'tree')
+            return 'dir';
+        if ($type == 'blob')
+            return 'file';
 
-            foreach ($exp as $pname)
-                if (isset($t[$pname]))
-                    $t = $t[$pname];
-
-            $lastname = array_values($t);
-
-            if (is_array($t))
-                $kind = 'dir';
-            if ($lastname[0] == $latest)
-                $kind = 'file';
-        }
-
-        return $kind;
+        return '';
     }
 
 

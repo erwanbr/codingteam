@@ -6378,9 +6378,6 @@ msgstr ""
 #~ msgid "Go to code browsing"
 #~ msgstr "Aller à l'exploration du code"
 
-#~ msgid "History"
-#~ msgstr "Historique"
-
 #~ msgid "The list of months, with the evolution of commits number."
 #~ msgstr "La liste des mois, avec l'évolution du nombre de commits."
 
@@ -6633,3 +6630,75 @@ msgstr "%(nb)d événements"
 
 msgid "1 event"
 msgstr "1 événement"
+
+msgid "History"
+msgstr "Historique"
+
+msgid "Clone"
+msgstr "Cloner"
+
+msgid "Clone with %(scm)s"
+msgstr "Cloner avec %(scm)s"
+
+msgid "Repository URL"
+msgstr "Adresse du dépôt"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Path"
+msgstr "Chemin"
+
+msgid "Copy the path"
+msgstr "Copier le chemin"
+
+msgid "Latest"
+msgstr "Dernière"
+
+msgid "Back to the latest revision"
+msgstr "Revenir à la dernière révision"
+
+msgid "No message"
+msgstr "Pas de message"
+
+msgid "Show the whole message"
+msgstr "Afficher tout le message"
+
+msgid "Parent directory"
+msgstr "Dossier parent"
+
+msgid "1 line"
+msgstr "1 ligne"
+
+msgid "%(nb)d lines"
+msgstr "%(nb)d lignes"
+
+msgid "Copy the content"
+msgstr "Copier le contenu"
+
+msgid "Copy the revision"
+msgstr "Copier la révision"
+
+msgid "Browse the files at this revision"
+msgstr "Parcourir les fichiers à cette révision"
+
+msgid "Differences between %(prev)s and %(next)s"
+msgstr "Différences entre %(prev)s et %(next)s"
+
+msgid "1 changed file"
+msgstr "1 fichier modifié"
+
+msgid "%(nb)d changed files"
+msgstr "%(nb)d fichiers modifiés"
+
+msgid "Added"
+msgstr "Ajouté"
+
+msgid "Modified"
+msgstr "Modifié"
+
+msgid "View the file"
+msgstr "Voir le fichier"
+
+msgid "No differences to show for this file."
+msgstr "Aucune différence à afficher pour ce fichier."

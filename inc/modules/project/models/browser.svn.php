@@ -104,8 +104,9 @@ class Svnbrowser extends CodeBrowser {
             $commit_author = $author;
 
             $log = self::getLog('/', $rev);
+            // getLog() already escaped the message
             $msg = $log[0]['msg'];
-            $commit_msg = nl2br(htmlspecialchars($msg));
+            $commit_msg = nl2br($msg);
 
             $date = (string)$xml->entry->commit->date;
             $commit_date = convertDate($date, 'svn', 'datetime');

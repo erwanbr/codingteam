@@ -1327,10 +1327,13 @@ function spamfilter($userinput, $ct_db)
  *   An optional link base for lines anchors.
  * @param $n (optional)
  *   FALSE if you don't want to add line breaks.
+ * @param $first (optional)
+ *   The number of the first line (0 for the old links to the lines).
  * @return
  *   The HTMLSourceView.
  */
-function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
+function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE,
+                        $first=0)
 {
     //if (file_exists('/usr/share/php-geshi/geshi.php'))
     //    require_once('/usr/share/php-geshi/geshi.php');
@@ -1373,14 +1376,14 @@ function HTMLSourceView($source, $lang, $hlline=FALSE, $link=FALSE, $n=TRUE)
 
         if ($link)
         {
-            $f = '<a href="'.$url.'#'.$hash.'line-'.$i.'">';
+            $f = '<a href="'.$url.'#'.$hash.'line-'.($i + $first).'">';
             $l = '</a>';
         }
 
         $code .= '<span class="linenumber" '.((!$hlline) ? 'id="'.$hash.
-                 'line-'.$i.'"' : '').'>'.
+                 'line-'.($i + $first).'"' : '').'>'.
                    (($hlline && $hl_lines[$i] == $hl_line) ? '<strong>' : '').
-                   ((!$link) ? $hl_lines[$i] : $f.$i.$l).
+                   ((!$link) ? $hl_lines[$i] : $f.($i + $first).$l).
                    (($hlline && $hl_lines[$i] == $hl_line) ? '</strong>' : '').
                  '</span>'.(($n) ? "\n" : '');
 
