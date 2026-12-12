@@ -6720,3 +6720,27 @@ msgstr "Plus"
 
 msgid "More sections"
 msgstr "Autres sections"
+
+msgid "Latest version"
+msgstr "Dernière version"
+
+msgid "Open tasks"
+msgstr "Tâches ouvertes"
+
+msgid "Members"
+msgstr "Membres"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Language(s)"
+msgstr "Langage(s)"
+
+msgid "Targeted system(s)"
+msgstr "Système(s) visé(s)"
+
+msgid "Available translation(s)"
+msgstr "Traduction(s) disponible(s)"
+
+msgid "Created"
+msgstr "Création"

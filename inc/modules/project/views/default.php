@@ -326,9 +326,9 @@ class View {
 
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
 
-        if ($this->logo == '!none!')
+        if ($this->logo == '!none!' || $this->logo === '')
             $construct['logourl'] = 'public/images/icons/project-logo_128.png';
-        elseif (file_exists(CT_BASEDIR.'/'.$file))
+        elseif (is_file(CT_BASEDIR.'/'.$file))
             $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
         else
             $construct['logourl'] = $this->logo;
@@ -353,8 +353,14 @@ class View {
         $construct['working'] = $working;
         $construct['admins'] = array();
         $i = 1;
+        $seen = array($this->userid => TRUE);
         foreach ($admins as $admin)
         {
+            // The leader is shown apart, and a member once
+            if (isset($seen[$admin['userid']]))
+                continue;
+            $seen[$admin['userid']] = TRUE;
+
             array_push($construct['admins'],
                         array('nick' => show_user_infos($admin['userid'], $this->ct_db, $this->lang, 'nickname'),
                               'user' => show_user_infos($admin['userid'], $this->ct_db, $this->lang, 'simple'),
@@ -390,15 +396,16 @@ class View {
 
                 // Logo
                 $file = 'public/upload/teams/'.$te['dbname'].'/'.$te['logo'];
-                if ($te['logo'] == '!none!')
+                if ($te['logo'] == '!none!' || $te['logo'] === '')
                     $logourl = 'public/images/icons/teams_128.png';
-                elseif (file_exists(CT_BASEDIR.'/'.$file))
+                elseif (is_file(CT_BASEDIR.'/'.$file))
                     $logourl = $file;
                 else
                     $logourl = $te['logo'];
 
                 foreach ($prj as $k => $value)
-                    if ($value == $this->id && $te['rule'] != 'private')
+                    if ($value == $this->id && $te['rule'] != 'private' &&
+                        !in_array(htmlspecialchars($te['dbname']), array_column($construct['teams'], 'dbname')))
                         array_push($construct['teams'], array(
                             'name' => htmlspecialchars($te['name']),
                             'dbname' => htmlspecialchars($te['dbname']),
@@ -482,12 +489,41 @@ class View {
         }
 
         $construct['_tags'] = array();
-        $tags_list = explode(' ', $this->tags);
+        // Tags are separated by spaces (or commas, for some old projects)
+        $tags_list = preg_split('/[\s,]+/', $this->tags);
         for($i=0; $i<sizeof($tags_list); $i++)
             if (!empty($tags_list[$i]))
                 array_push($construct['_tags'],
                            array(urlencode($tags_list[$i]),
                                  $tags_list[$i]));
+
+        // Key figures of the header
+        $construct['oneline'] = htmlspecialchars((string)$this->project->getOneline());
+        $construct['members'] = 1 + count($construct['admins']);
+        $construct['created'] = i18nDay($this->date, $this->lang);
+
+        $status_names = array('planned'     => i18n('Planned'),
+                              'development' => i18n('Development'),
+                              'testing'     => i18n('Testing'),
+                              'alpha'       => i18n('Alpha'),
+                              'beta'        => i18n('Beta'),
+                              'stable'      => i18n('Stable'),
+                              'abandonned'  => i18n('Abandonned'));
+        $last = $this->project_versions->getLastVersion($this->id);
+        $construct['version'] = ($last && isset($last[0]['version'])) ?
+            array('name'   => htmlspecialchars($last[0]['version']),
+                  'status' => preg_replace('/[^a-z]/', '', (string)$last[0]['status']),
+                  'label'  => $status_names[$last[0]['status']] ?? htmlspecialchars((string)$last[0]['status'])) :
+            FALSE;
+
+        $construct['open_tasks'] = FALSE;
+        if ($this->feat_act['bugs'])
+        {
+            $bugs = getClass('project.bugs', $this->ct_db);
+            $construct['open_tasks'] = $bugs->count(array('projectid' => $this->id)) -
+                                       $bugs->count(array('projectid' => $this->id, 'status' => 'resolved')) -
+                                       $bugs->count(array('projectid' => $this->id, 'status' => 'rejected'));
+        }
 
         $construct['laststable'] = $this->project_versions->getLastVersion($this->id, 'stable');
         $construct['lastdev'] = $this->project_versions->getLastVersion($this->id, 'development');
