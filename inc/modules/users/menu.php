@@ -48,7 +48,8 @@ class UsersMenu {
         $this->pagemenu .= '';
 
         $show = TRUE;
-        if (isset($this->page[2]) && $this->page[2] == 'new')
+        // The messages page has its own button
+        if (isset($this->page[2]) && $this->page[2] == 'messages')
             $show = FALSE;
 
         if ($show)

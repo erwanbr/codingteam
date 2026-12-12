@@ -7985,3 +7985,93 @@ msgstr "Aucun commit n’a encore été enregistré."
 
 msgid "And %(people)d others: %(nb)s commits."
 msgstr "Et %(people)d autres : %(nb)s commits."
+
+msgid "%(month)s %(day)d"
+msgstr "%(day)d %(month)s"
+
+msgid "%(nick)s can not receive messages anymore."
+msgstr "%(nick)s ne peut plus recevoir de messages."
+
+msgid "Back to the conversations"
+msgstr "Retour aux conversations"
+
+msgid "Choose a conversation"
+msgstr "Choisissez une conversation"
+
+msgid "Choose who to write to."
+msgstr "Choisissez à qui écrire."
+
+msgid "Conversations"
+msgstr "Conversations"
+
+msgid "Mark everything as read"
+msgstr "Tout marquer comme lu"
+
+msgid "Markdown is supported. Ctrl+Enter sends the message."
+msgstr "Markdown est pris en charge. Ctrl+Entrée envoie le message."
+
+msgid "New conversation with %(nick)s"
+msgstr "Nouvelle conversation avec %(nick)s"
+
+msgid "New message"
+msgstr "Nouveau message"
+
+msgid "New messages"
+msgstr "Nouveaux messages"
+
+msgid "New messages: show them"
+msgstr "Nouveaux messages : les afficher"
+
+msgid "Nickname of the member"
+msgstr "Pseudo du membre"
+
+msgid "No conversation matches your search."
+msgstr "Aucune conversation ne correspond à votre recherche."
+
+msgid "No conversation yet."
+msgstr "Aucune conversation pour l'instant."
+
+msgid "Only you and the member you write to can read it."
+msgstr "Seuls vous et le membre à qui vous écrivez pouvez le lire."
+
+msgid "Search the conversations"
+msgstr "Rechercher dans les conversations"
+
+msgid "See all the conversations"
+msgstr "Voir toutes les conversations"
+
+msgid "Seen"
+msgstr "Vu"
+
+msgid "Sent"
+msgstr "Envoyé"
+
+msgid "This conversation does not exist."
+msgstr "Cette conversation n'existe pas."
+
+msgid "This member can not receive messages anymore."
+msgstr "Ce membre ne peut plus recevoir de messages."
+
+msgid "To"
+msgstr "À"
+
+msgid "Unread messages"
+msgstr "Messages non lus"
+
+msgid "Write a message"
+msgstr "Écrire un message"
+
+msgid "Write privately to any member of the forge: a question about a project, a thank you, an idea."
+msgstr "Écrivez en privé à n'importe quel membre de la forge : une question sur un projet, un remerciement, une idée."
+
+msgid "Write to %(nick)s…"
+msgstr "Écrire à %(nick)s…"
+
+msgid "You:"
+msgstr "Vous :"
+
+msgid "Your message"
+msgstr "Votre message"
+
+msgid "Your messages"
+msgstr "Vos messages"

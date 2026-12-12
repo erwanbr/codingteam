@@ -22,6 +22,7 @@ class View {
            $form_nickname,
            $form_subject,
            $messages,
+           $pid,
            $view;
 
     private $ct_session, $ct_db, $page, $error, $langlist, $lang;
@@ -43,8 +44,17 @@ class View {
 
         $this->messages = getClass('users.messages', $this->ct_db);
 
-        if (!empty($this->page[3]) && !empty($this->page[4]) && $this->page[3] == 'show')
+        if (!empty($this->page[3]) && $this->page[3] == 'show')
+        {
+            // Only the two members of a conversation can see it
+            if (empty($this->page[4]) || !ctype_digit((string)$this->page[4]))
+                $this->error->displayError(i18n('This conversation does not exist.'), 0, '404 Not Found');
+            $this->pid = (int)$this->page[4];
+            $infos = $this->messages->getThreadInfos($this->pid);
+            if (!is_array($infos) || !in_array($_SESSION['id'], $infos))
+                $this->error->displayError(i18n('This conversation does not exist.'), 0, '404 Not Found');
             $this->view = 'show';
+        }
         elseif (!empty($this->page[3]) && $this->page[3] == 'new')
             $this->view = 'new';
         else
@@ -52,7 +62,7 @@ class View {
 
         // Meta tags
         $this->metatags = array('title' => i18n('Messages'),
-                                'javascript' => 'public/textview-func.js');
+                                'javascript' => 'public/messages.js');
     }
 
     function showAPI()
@@ -61,7 +71,7 @@ class View {
         $user = getUser($_SESSION['id'], $this->ct_db);
 
         // Get unread messages number
-        $unread = $user->getUnread_messages();
+        $unread = $this->messages->syncUnread($_SESSION['id']);
 
         // Get number of unread elements in the dashboard
         $act = count_new_dashboard_elements($this->ct_db, $user->getId(),
@@ -92,274 +102,265 @@ class View {
     function treatForms()
     {
         // Start error handler
-        $this->form_error = 0;  
+        $this->form_error = 0;
 
         // Clean POST values
         foreach ($_POST as $key => $value)
             if (!is_scalar($value))
                 exit('Error.');
 
-        if (!empty($this->page[3]) && !empty($this->page[4]) && $this->page[3] == 'show' && count($_POST) > 0)
+        if (count($_POST) == 0)
+            return;
+
+        require_once(CT_BASEDIR.'/inc/classes/textview.php');
+
+        if (isset($_POST['readall']))
         {
-            if (is_numeric($this->page[4]))
-                $pid = (int)$this->page[4];
-            else
-                exit('Error.');
+            $this->messages->markAllRead($_SESSION['id']);
+            Header('Location: '.CT_BASEURL.'users/messages');
+            exit();
+        }
 
-            $infos = $this->messages->getThreadInfos($pid);
-            if ((!$infos) || (!in_array($_SESSION['id'], $infos)))
-                exit('Error.');
+        if ($this->view == 'show')
+        {
+            $infos = $this->messages->getThreadInfos($this->pid);
+            $recipient = ($infos[0] == $_SESSION['id']) ? $infos[1] : $infos[0];
 
-            if ($infos[0] == $_SESSION['id'])
-                $recipient = $infos[1];
-            else
-                $recipient = $infos[0];
+            $text = trim($this->ct_db->cleanentry($_POST['text'] ?? '', FALSE));
+            if ($text === '')
+            {
+                $this->form_error = i18n('Please write a text!');
+                return;
+            }
 
-            $text = $this->ct_db->cleanentry($_POST['text'], FALSE);
+            // A member who left can not be written to
+            $other = getUser($recipient, $this->ct_db);
+            if (!$other || in_array($other->getLevel(), array('banned', 'deleted')))
+            {
+                $this->form_error = i18n('This member can not receive messages anymore.');
+                return;
+            }
 
-            // Texts are now written in Markdown
-            require_once(CT_BASEDIR.'/inc/classes/textview.php');
-            $allow_nl2br = Textview::FORMAT_MARKDOWN;
+            $id = $this->messages->answer(array('pid'       => $this->pid,
+                                                'sender'    => $_SESSION['id'],
+                                                'recipient' => $recipient,
+                                                'datetime'  => date('Y-m-d H:i:s'),
+                                                'message'   => $text,
+                                                'nl2br'     => Textview::FORMAT_MARKDOWN));
 
-            if (!empty($text))
-                $this->messages->answer(array(
-                                            'pid'       => $pid,
-                                            'sender'    => $_SESSION['id'],
-                                            'recipient' => $recipient,
-                                            'datetime'  => date('Y-m-d H:i:s'),
-                                            'message'   => $text,
-                                            'nl2br'     => $allow_nl2br
-                                           ));
+            Header('Location: '.CT_BASEURL.'users/messages/show/'.$this->pid.'#m-a'.$id);
+            exit();
+        }
+        elseif ($this->view == 'new')
+        {
+            $this->form_nickname = trim($this->ct_db->cleanentry($_POST['nickname'] ?? '', TRUE));
+            $this->form_subject = trim($this->ct_db->cleanentry($_POST['subject'] ?? '', TRUE));
+            $this->form_message = trim($this->ct_db->cleanentry($_POST['text'] ?? '', FALSE));
+
+            $sendto = ($this->form_nickname !== '') ? getUser($this->form_nickname, $this->ct_db, 'nickname') : FALSE;
+
+            if ($this->form_nickname === '')
+                $this->form_error = i18n('Choose who to write to.');
+            elseif (!$sendto || in_array($sendto->getLevel(), array('banned', 'deleted')))
+                $this->form_error = i18n('This member was not found!');
+            elseif ($sendto->getId() == $_SESSION['id'])
+                $this->form_error = i18n('So you want to talk with… you?');
+            elseif ($this->form_subject === '')
+                $this->form_error = i18n('Please write a subject!');
+            elseif ($this->form_message === '')
+                $this->form_error = i18n('Please write a text!');
+
+            if ($this->form_error)
+                return;
+
+            $pid = $this->messages->send(array('sender'    => $_SESSION['id'],
+                                               'recipient' => $sendto->getId(),
+                                               'datetime'  => date('Y-m-d H:i:s'),
+                                               'subject'   => mb_substr($this->form_subject, 0, 200),
+                                               'message'   => $this->form_message,
+                                               'nl2br'     => Textview::FORMAT_MARKDOWN));
 
             Header('Location: '.CT_BASEURL.'users/messages/show/'.$pid);
-        }
-        elseif (isset($this->page[3]) && $this->page[3] == 'new' && count($_POST) > 0)
-        {
-            $usernick = $this->ct_db->cleanentry($_POST['nickname'], TRUE);
-            $this->form_nickname = $usernick;
-
-            $sendto = getUser($usernick, $this->ct_db, 'nickname');
-            if (!$sendto)
-                $this->form_error = i18n('This member was not found!');
-            else
-            {
-                $recipient = $sendto->getId();
-
-                if ($recipient == $_SESSION['id'])
-                    $this->form_error = i18n('So you want to talk with… you?');
-            }
-
-            if (empty($_POST['subject']))
-                $this->form_error = i18n('Please write a subject!');
-            else
-            {
-                $subject = $this->ct_db->cleanentry($_POST['subject'], TRUE);
-                $this->form_subject = $subject;
-            }
-
-            if (empty($_POST['text']))
-                $this->form_error = i18n('Please write a text!');
-            else
-            {
-                $text = $this->ct_db->cleanentry($_POST['text'], FALSE);
-                $this->form_message = $text;
-            }
-
-            // Texts are now written in Markdown
-            require_once(CT_BASEDIR.'/inc/classes/textview.php');
-            $allow_nl2br = Textview::FORMAT_MARKDOWN;
-
-            if (!$this->form_error)
-            {
-                $this->messages->send(array('sender'    => $_SESSION['id'],
-                                            'recipient' => $recipient,
-                                            'datetime'  => date('Y-m-d H:i:s'),
-                                            'subject'   => $subject,
-                                            'message'   => $text,
-                                            'nl2br'     => $allow_nl2br));
-
-                Header('Location: '.CT_BASEURL.'users/messages');
-            }
+            exit();
         }
     }
+
+
+    /**
+     * A member: nickname, avatar and whether they can still be written to
+     */
+    private function member($userid)
+    {
+        static $cache = array();
+
+        if (!isset($cache[$userid]))
+        {
+            $user = getUser($userid, $this->ct_db);
+            $cache[$userid] = array('id'     => (int)$userid,
+                                    'nick'   => ($user) ? htmlspecialchars($user->getNickname()) : i18n('Deleted user'),
+                                    'name'   => ($user) ? trim(htmlspecialchars($user->getName()).' '.htmlspecialchars($user->getSurname())) : '',
+                                    'avatar' => user_avatar_url($user, $this->ct_db),
+                                    'active' => ($user && !in_array($user->getLevel(), array('banned', 'deleted'))));
+        }
+
+        return $cache[$userid];
+    }
+
+
+    /**
+     * A short date for the list: the time today, the day this year, or the
+     * full date
+     */
+    private function shortDate($datetime)
+    {
+        $time = strtotime($datetime);
+        if (date('Y-m-d', $time) == date('Y-m-d'))
+            return date('H:i', $time);
+        if (date('Y-m-d', $time) == date('Y-m-d', strtotime('-1 day')))
+            return i18n('Yesterday');
+
+        $month = i18n(date('F', $time));
+        if (mb_substr($this->lang, 0, 2) == 'fr')
+            $month = mb_strtolower($month);
+        $month = mb_substr($month, 0, 3).((mb_strlen($month) > 4) ? '.' : mb_substr($month, 3));
+
+        if (date('Y', $time) == date('Y'))
+            return i18n('%(month)s %(day)d', array('month' => $month, 'day' => date('j', $time)));
+
+        return date((mb_substr($this->lang, 0, 2) == 'fr') ? 'd/m/Y' : 'm/d/Y', $time);
+    }
+
+
+    /**
+     * The text of a message on one line
+     */
+    private static function snippet($markdown)
+    {
+        $text = preg_replace('/```.*?```/s', ' … ', (string)$markdown);
+        $text = preg_replace('/[*_`>#~\[\]]+|\(https?:[^)]*\)/', '', $text);
+        $text = trim(preg_replace('/\s+/u', ' ', $text));
+
+        return htmlspecialchars((mb_strlen($text) > 90) ? rtrim(mb_substr($text, 0, 90)).'…' : $text);
+    }
+
 
     function constructView()
     {
         $textview = getClass('textview');
+        $me = (int)$_SESSION['id'];
 
         $construct = array();
-        $construct['__tpl__'] = 'messages-'.$this->view.'.tpl';
+        $construct['__tpl__'] = 'messages.tpl';
+        $construct['view'] = $this->view;
+        $construct['me'] = $this->member($me);
+        $construct['form_error'] = $this->form_error;
 
-        /*if ($this->view == 'default')
-        {*/
-            if (isset($this->page[3]))
-                $page = (int)$this->page[3];
-            else
-                $page = FALSE;
-
-            $max = 10;
-            if(!$page)
-            {
-                $start = 0;
-                $page = 0;
-            }
-            else
-                $start = ($page-1) * $max;
-            $__mess__ = $this->messages->getMessages($_SESSION['id'],
-                                                     'LIMIT '.$start.','.$max);
-
-            list($messages, $totalmessages) = $__mess__;
-
-            $pagination = generate_pagination($totalmessages, $max, $page, 'users/messages/');
-            $write = $pagination[1]['write'];
-            $total = $pagination[1]['total'];
-            $construct['pagination']['links'] = $pagination[0];
-            $construct['pagination']['infos'] = i18n('%(start)d → %(max)d of %(total)d',
-                                                     array('start' => $write,
-                                                           'max'   => $total,
-                                                           'total' => $totalmessages));
-
-            $mess = array();
-            foreach ($messages as $m)
-            {
-                if (empty($m['last_answer_datetime']))
-                    $date = i18nDate($m['datetime'], $this->lang);
-                else
-                {
-                    $dt = date("Y-m-d H:i:s", $m['last_answer_datetime']);
-                    $date = i18nDate($m['datetime'], $this->lang);
-                }
-
-                $subject = htmlspecialchars($m['subject']);
-                if (empty($subject))
-                    $subject = i18n('[no subject]');
-
-                $message = map_str(strip_tags($m['message']), 70);
-
-                if (isset($m['last_answer_sender']))
-                    $sender = $m['last_answer_sender'];
-                else
-                    $sender = $m['sender_id'];
-
-                if ($sender == $_SESSION['id'])
-                {
-                    if (isset($m['last_answer_reads']))
-                        $read = $m['last_answer_reads'];
-                    else
-                        $read = $m['read_sender'];
-                }
-                else
-                {
-                    if (isset($m['last_answer_readr']))
-                        $read = $m['last_answer_readr'];
-                    else
-                        $read = $m['read_recipient'];
-                }
-
-                if ($m['sender_id'] == $_SESSION['id'])
-                    $id = $m['recipient_id'];
-                else
-                    $id = $m['sender_id'];
-
-                $sender = show_user_infos($id, $this->ct_db, $this->lang);
-
-                array_push($mess, array('postid'  => $m['id'],
-                                        'date'    => $date,
-                                        'subject' => $subject,
-                                        'message' => $message,
-                                        'sender'  => $sender,
-                                        'read'    => $read));
-            }
-
-            $construct['messages'] = $mess;
-        /*}
-        else*/if ($this->view == 'show')
-        {
-            if (is_numeric($this->page[4]))
-                $pid = (int)$this->page[4];
-            else
-                exit('Error.');
-
-            // Only involved users can see the conversation
-            $infos = $this->messages->getThreadInfos($pid);
-            if (!is_array($infos) || !in_array($_SESSION['id'], $infos))
-                exit('Error.');
-
-            $thread = $this->messages->getThread($pid, $_SESSION['id']);
-
-            $mess = array();
-            $s = '';
-            foreach ($thread as $m)
-            {
-                $date = i18nDate($m['datetime'], $this->lang);
-
-                if (array_key_exists('subject', $m))
-                    $subject = htmlspecialchars($m['subject']);
-                else
-                    $subject = '';
-
-                $message = $textview->prepare($m['message'], $m['allow_nl2br']);
-
-                $sender = show_user_infos($m['sender_id'], $this->ct_db,
-                                          $this->lang, 'mini');
-
-                if ($m['sender_id'] == $_SESSION['id'])
-                    $current = TRUE;
-                else
-                    $current = FALSE;
-
-                array_push($mess, array('date'    => $date,
-                                        'subject' => $subject,
-                                        'message' => $message,
-                                        'sender'  => $sender,
-                                        'read'    => $m['read'],
-                                        'isme'    => $current));
-
-                $s = $subject;
-            }
-
-            foreach ($infos as $id)
-                if ($id != $_SESSION['id'])
-                    $other = $id;
-
-            $construct['contact'] = show_user_infos($other, $this->ct_db,
-                                                    $this->lang, 'nickname');
-
-            $construct['messages'] = $mess;
-            $construct['thread'] = $s;
-            $construct['pid'] = $pid;
-
-            $construct['textview'] = $textview->loadView('', TRUE, FALSE, TRUE);
-        }
+        // Opening a conversation reads it: before the list and its counts
+        if ($this->view == 'show')
+            $thread = $this->messages->getThread($this->pid, $me);
         else
+            $this->messages->syncUnread($me);
+
+        // The conversations, with a search
+        $q = (isset($_GET['q']) && is_string($_GET['q'])) ? trim(mb_substr($_GET['q'], 0, 100)) : '';
+        $construct['q'] = htmlspecialchars($q);
+        $construct['conversations'] = array();
+        $construct['unread_total'] = 0;
+        $contacts = array();
+        foreach ($this->messages->getConversations($me) as $c)
         {
-            $construct['form_error'] = $this->form_error;
+            $other = $this->member($c['other']);
+            $contacts[$other['nick']] = TRUE;
+            $construct['unread_total'] += $c['unread'];
 
-            $construct['_ctuserslist'] = array();
+            $subject = ($c['subject'] !== '') ? htmlspecialchars($c['subject']) : i18n('[no subject]');
+            $snippet = self::snippet($c['last']['message']);
+
+            if ($q !== '' && mb_stripos(html_entity_decode($subject.' '.$other['nick'].' '.$other['name'].' '.$snippet, ENT_QUOTES, 'UTF-8'), $q) === FALSE)
+                continue;
+
+            $construct['conversations'][] = array('id'      => $c['id'],
+                                                  'url'     => 'users/messages/show/'.$c['id'],
+                                                  'subject' => $subject,
+                                                  'other'   => $other,
+                                                  'snippet' => $snippet,
+                                                  'mine'    => ($c['last']['sender_id'] == $me),
+                                                  'date'    => $this->shortDate($c['last']['datetime']),
+                                                  'title'   => i18nDate($c['last']['datetime'], $this->lang),
+                                                  'unread'  => $c['unread'],
+                                                  'nb'      => $c['nb'],
+                                                  'current' => ($this->view == 'show' && $c['id'] == $this->pid));
+        }
+        $construct['has_conversations'] = (count($contacts) > 0);
+
+        if ($this->view == 'show')
+        {
+            $infos = $this->messages->getThreadInfos($this->pid);
+            $other = $this->member(($infos[0] == $me) ? $infos[1] : $infos[0]);
+            $construct['pid'] = $this->pid;
+            $construct['other'] = $other;
+            $construct['subject'] = ($thread[0]['subject'] !== '') ? htmlspecialchars($thread[0]['subject']) : i18n('[no subject]');
+            $construct['started'] = i18nDay($thread[0]['datetime'], $this->lang);
+
+            // Messages grouped by day, then by sender
+            $construct['days'] = array();
+            $previous = NULL;
+            $last_mine = NULL;
+            foreach ($thread as $n => $m)
+            {
+                $day = i18nDay($m['datetime'], $this->lang);
+                $mine = ($m['sender_id'] == $me);
+                $item = array('anchor' => (($n == 0) ? 'm-' : 'm-a').$m['id'],
+                              'mine'   => $mine,
+                              'html'   => $textview->prepare($m['message'], $m['allow_nl2br']),
+                              'time'   => date('H:i', strtotime($m['datetime'])),
+                              'date'   => i18nDate($m['datetime'], $this->lang),
+                              'seen'   => (bool)$m['seen'],
+                              'new'    => (!$mine && !$m['read_recipient']),
+                              'first'  => ($previous === NULL || $previous['sender_id'] != $m['sender_id'] ||
+                                           strtotime($m['datetime']) - strtotime($previous['datetime']) > 1800 ||
+                                           $day != i18nDay($previous['datetime'], $this->lang)));
+                $construct['days'][$day][] = $item;
+                if ($mine)
+                    $last_mine = array($day, count($construct['days'][$day]) - 1);
+                $previous = $m;
+            }
+
+            // "Seen" under the latest message the member sent, when it is
+            // the last of the conversation
+            $construct['seen_at'] = ($last_mine && $previous['sender_id'] == $me) ? $last_mine : FALSE;
+            $construct['draft'] = (is_string($this->form_error) && isset($_POST['text'])) ? htmlspecialchars($_POST['text']) : '';
+        }
+        elseif ($this->view == 'new')
+        {
+            // Members who can be written to: the contacts first
+            $construct['members'] = array_keys($contacts);
             $userclass = getClass('users.user', $this->ct_db);
-            $userslist = $userclass->getUsersList(FALSE, '');
-            foreach ($userslist[1] as $user)
-                array_push($construct['_ctuserslist'], htmlspecialchars($user['nickname']));
-            natsort($construct['_ctuserslist']);
+            $list = $userclass->getUsersList(FALSE, 'LIMIT 1000');
+            $others = array();
+            foreach ($list[1] as $user)
+                if ($user['id'] != $me && !in_array($user['level'], array('banned', 'deleted')) &&
+                    !isset($contacts[htmlspecialchars($user['nickname'])]))
+                    $others[] = htmlspecialchars($user['nickname']);
+            natcasesort($others);
+            $construct['members'] = array_merge($construct['members'], $others);
 
-            if (isset($this->form_message))
-                $form_message = htmlspecialchars($this->form_message);
-            else
-                $form_message = '';
-
-            if (isset($this->form_subject))
-                $construct['form_subject'] = htmlspecialchars($this->form_subject);
-            else
-                $construct['form_subject'] = '';
-
+            $construct['form_subject'] = htmlspecialchars($this->form_subject ?? '');
+            $construct['form_message'] = htmlspecialchars($this->form_message ?? '');
             if (isset($this->form_nickname))
                 $construct['form_nickname'] = htmlspecialchars($this->form_nickname);
-            elseif (isset($this->page[4]))
+            elseif (isset($this->page[4]) && preg_match('/^[0-9A-Za-z_.-]+$/D', $this->page[4]))
                 $construct['form_nickname'] = htmlspecialchars($this->page[4]);
             else
                 $construct['form_nickname'] = '';
 
-            $construct['textview'] = $textview->loadView($form_message, TRUE, FALSE);
+            $construct['recipient'] = FALSE;
+            if ($construct['form_nickname'] !== '')
+            {
+                $user = getUser(htmlspecialchars_decode($construct['form_nickname']), $this->ct_db, 'nickname');
+                if ($user && $user->getId() != $me)
+                    $construct['recipient'] = $this->member($user->getId());
+            }
         }
 
         return $construct;

@@ -645,9 +645,9 @@ function i18nDate($date, $lang, $relative=FALSE)
             elseif ($interval->h > 1)
                 $txt = i18n('%(h)d hours ago.', array('h' => $interval->h));
         }
-        elseif ($interval->m > 45)
+        elseif ($interval->i > 45)
             $txt = i18n('About one hour ago.');
-        elseif ($interval->m > 10)
+        elseif ($interval->i > 10)
             $txt = i18n('%(m)d minutes ago.', array('m' => $interval->i));
         else
             $txt = i18n('A moment ago.');
@@ -1634,6 +1634,41 @@ function count_new_dashboard_elements($ct_db, $userid, $usernick, $lastseen)
 
 
 /**
+ * User avatar URL
+ *
+ * @param $user
+ *   A User object.
+ * @param $ct_db
+ *   The database.
+ * @return
+ *   The address of the avatar of the user, escaped for HTML.
+ */
+function user_avatar_url($user, $ct_db)
+{
+    $baseavatar = 'public/images/icons/user-avatar_128.png';
+
+    if (!$user)
+        return $baseavatar;
+
+    $avatar = $user->getAvatar();
+    $nick = htmlspecialchars($user->getNickname());
+
+    if ($avatar == '!jabber!')
+    {
+        $config = getClass('config', $ct_db);
+        return $config->get('jabber', 'omnipresence-url').'avatar.php?hash='.
+               md5(htmlspecialchars($user->getJid())).'&amp;default='.CT_BASEURL.$baseavatar;
+    }
+    if ($avatar == '!deleted!')
+        return 'public/images/icons/user-deleted_128.png';
+    if ($avatar != '!no!' && is_file(CT_BASEDIR.'/public/upload/avatars/'.$nick))
+        return 'users/avatar/'.$nick;
+
+    return $baseavatar;
+}
+
+
+/**
  * Show user infos
  *
  * Show the nickname, the avatar and other informations about an user.
@@ -1700,19 +1735,7 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
         $user_email = htmlspecialchars($user->getEmail());
         $user_level = $user->getLevel();
 
-        $file = 'public/upload/avatars/'.$user_nick;
-
-        if ($avatar == '!jabber!')
-            $user_avatar = $omnipresence_url.'avatar.php?hash='.md5($jabberid).
-                           '&amp;default='.CT_BASEURL.$baseavatar;
-        elseif ($avatar == '!no!')
-            $user_avatar = $baseavatar;
-        elseif ($avatar == '!deleted!')
-            $user_avatar = $deleavatar;
-        elseif (is_file(CT_BASEDIR.'/'.$file))
-            $user_avatar = 'users/avatar/'.$user_nick;
-        else
-            $user_avatar = $baseavatar;
+        $user_avatar = user_avatar_url($user, $ct_db);
     }
 
     // Now, we have all the data to show
