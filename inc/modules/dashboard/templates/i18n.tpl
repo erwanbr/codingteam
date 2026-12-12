@@ -1,11 +1,6 @@
-<div class="tk tr">
-  <nav class="tk-crumbs">
-    <a href="dashboard"><?=i18n('Dashboard');?></a>
-    <span class="tk-crumbs-sep">/</span>
-    <a href="dashboard/edit/<?=$dbname;?>"><?=$prjname;?></a>
-    <span class="tk-crumbs-sep">/</span>
-    <span><?=i18n('Internationalization');?></span>
-  </nav>
+<div class="tk tr adm pm">
+  <?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+  <?=pm_crumbs($dbname, $prjname, i18n('Internationalization'));?>
 
   <header class="tk-head">
     <div class="tk-head-title">
@@ -143,19 +138,8 @@
     </div>
 
     <aside class="tk-side">
-      <section class="tk-card tr-dash-navcard"><nav class="tr-dash-nav">
-        <h2><i class="fas fa-tachometer-alt"></i><?=$prjname;?></h2>
-        <a href="dashboard/edit/<?=$dbname;?>"><i class="fas fa-home"></i><?=i18n('Overview');?></a>
-        <a href="dashboard/versions/<?=$dbname;?>"><i class="fas fa-flag"></i><?=i18n('Versions, milestones');?></a>
-        <a href="dashboard/accessrights/<?=$dbname;?>"><i class="fas fa-user-shield"></i><?=i18n('Access rights');?></a>
-        <a href="dashboard/features/<?=$dbname;?>"><i class="fas fa-sliders-h"></i><?=i18n('Features');?></a>
-        <a href="dashboard/briefcase/<?=$dbname;?>"><i class="fas fa-briefcase"></i><?=i18n('Briefcase');?></a>
-        <a href="dashboard/downloads/<?=$dbname;?>"><i class="fas fa-download"></i><?=i18n('Downloads');?></a>
-        <a href="dashboard/i18n/<?=$dbname;?>" class="tk-current"><i class="fas fa-language"></i><?=i18n('Internationalization');?></a>
-        <a href="dashboard/news/<?=$dbname;?>"><i class="fas fa-newspaper"></i><?=i18n('News');?></a>
-        <a href="dashboard/screenshots/<?=$dbname;?>"><i class="fas fa-image"></i><?=i18n('Screenshots');?></a>
-        <a href="projects/add/<?=$dbname;?>"><i class="fas fa-cog"></i><?=i18n('Edit the project');?></a>
-      </nav></section>
+      <?=pm_side_nav($dbname, $prjname, 'i18n');?>
+
 
       <section class="tk-card">
         <h2><i class="far fa-lightbulb"></i><?=i18n('How it works');?></h2>

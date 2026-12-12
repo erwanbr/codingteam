@@ -1,195 +1,84 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<div class="tk adm pm">
+  <?=pm_crumbs($dbname, $prjname, i18n('Versions, milestones'));?>
 
-<p class="spacer">&nbsp;</p>
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('Versions, milestones');?></h1>
+      <p><?=i18n('Versions and milestones have to be created in order to add versioned content on your project (releases, screenshots…).');?></p>
+    </div>
+  </header>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+  <?php if (is_string($form_error)): ?>
+    <div class="adm-notice adm-notice-error" role="alert"><i class="fas fa-exclamation-circle"></i><span><?=$form_error;?></span></div>
+  <?php endif; ?>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
+  <div class="tk-layout">
+    <div class="tk-main">
+      <form action="<?=getURLbyTags($this->page);?>" method="post" class="tk-card pm-add">
+        <h2><i class="fas fa-plus"></i><?=i18n('Add a version');?></h2>
+        <div class="pm-add-row">
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Version');?></span>
+            <input type="text" name="version" maxlength="15" required="required" pattern="[0-9A-Za-z._\-]+" placeholder="1.2.0" class="adm-input" />
+          </label>
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Status');?></span>
+            <select name="status" class="adm-input">
+              <?php foreach ($available_status as $key => $value): ?>
+                <option value="<?=$key;?>"><?=$value;?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-plus"></i><?=i18n('Add this version');?></button>
+        </div>
+        <small class="fm-hint"><?=i18n('Letters, digits, dots, dashes and underscores only.');?></small>
+      </form>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Versions, milestones');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-
-              <?php if ($has_versions): ?>
-
-                <p><?=i18n('Versions and milestones have to be created in order to add versioned content on your project (releases, screenshots…).');?></p>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Current versions');?></h2>
-
-                <table style="width: 100%;">
-                  <thead>
-                    <tr>
-                      <th class="current-th"><?=i18n('Version');?></th>
-                      <th><?=i18n('Status');?></th>
-                      <th><?=i18n('Position');?></th>
-                      <th>&nbsp;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  <?php $i = 0; ?>
-                  <?php foreach ($adm_versions as $version): ?>
-                    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-                    <form action="<?=getURLbyTags($this->page);?>" method="post">
-                      <tr>
-                        <td class="<?=$cl;?>"><strong><?=$version['version'];?></strong></td>
-                        <td style="width: 160px;background-color: #<?=$colors[$version['status']];?>;" class="center">
-                          <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
-                          <select name="status" style="width: 150px;">
-                            <?php foreach ($available_status as $key => $value): ?>
-                              <option value="<?=$key;?>" <?=(($key == $version['status']) ? 'selected="selected"' : '');?>><?=$value;?></option>
-                            <?php endforeach; ?>
-                          </select>
-                        </td>
-                        <td class="<?=$cl;?> center" style="width: 100px;">
-                          <input type="text" name="posid" value="<?=$version['posid'];?>" style="width: 25px;" />
-                        </td>
-                        <td class="<?=$cl;?> center" style="width: 150px;">
-                          <input type="submit" value="<?=i18n('Edit');?>" style="font-weight: bold;" class="submit"/>
-                          <input type="submit" value="<?=i18n('Delete');?>" name="delete" class="submit"
-                            onclick="javascript: return confirm('<?=i18n('Do you really want to delete this version?\n'.
-                            'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
-                            'some of your content will be broken.');?>');" />
-                        </td>
-                      </tr>
-                    </form>
-                    <?php $i ++; ?>
+      <section class="tk-card">
+        <h2><i class="fas fa-flag"></i><?=i18n('Current versions');?><?php if ($has_versions): ?><span class="tk-count"><?=count($adm_versions);?></span><?php endif; ?></h2>
+        <?php if ($has_versions): ?>
+          <p class="pm-lead"><?=i18n('The position orders the versions in the lists: the highest comes first.');?></p>
+          <div class="adm-rows pm-versions">
+            <?php foreach ($adm_versions as $version): ?>
+              <form action="<?=getURLbyTags($this->page);?>" method="post" class="adm-row pm-version" data-pm-row="1">
+                <input type="hidden" name="version-currentname" value="<?=$version['version'];?>" />
+                <span class="pm-version-name"><i class="fas fa-tag"></i><?=$version['version'];?></span>
+                <select name="status" class="adm-input" aria-label="<?=i18n('Status');?>">
+                  <?php foreach ($available_status as $key => $value): ?>
+                    <option value="<?=$key;?>"<?=(($key == $version['status']) ? ' selected="selected"' : '');?>><?=$value;?></option>
                   <?php endforeach; ?>
-                  </tbody>
-                </table>
-              <?php endif; ?>
+                </select>
+                <input type="number" name="posid" value="<?=$version['posid'];?>" class="adm-input pm-posid" aria-label="<?=i18n('Position');?>" title="<?=i18n('Position');?>" />
+                <button type="submit" class="tk-btn tk-btn-small" disabled="disabled"><?=i18n('Save');?></button>
+                <button type="submit" name="delete" value="1" class="ms-icon-btn adm-danger" title="<?=i18n('Delete');?>" aria-label="<?=i18n('Delete');?>"
+                  onclick="return confirm('<?=i18n('Do you really want to delete this version?\n'.
+                  'In CodingTeam, a lot of content depends on a version, so, if you delete a linked version, '.
+                  'some of your content will be broken.');?>');"><i class="far fa-trash-alt"></i></button>
+              </form>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="tk-empty"><i class="fas fa-flag"></i><p><?=i18n('No version yet. Add the first one above.');?></p></div>
+        <?php endif; ?>
+      </section>
+    </div>
 
-          <p>&nbsp;</p>
+    <aside class="tk-side">
+      <?=pm_side_nav($dbname, $prjname, 'versions');?>
+    </aside>
+  </div>
+</div>
 
-          <h2><?=i18n('Add a version');?></h2>
-          <form action="<?=getURLbyTags($this->page);?>" method="post">
-            <table style="width: 60%;">
-              <tr>
-                <td>
-                  <strong><?=i18n('Version: ');?></strong><br />&nbsp;
-                  <input type="text" name="version" maxlength="15" style="margin-bottom: 5px;width: 200px;" />
-                </td>
-                <td>
-                  <strong><?=i18n('Status: ');?></strong><br />&nbsp;
-                  <select name="status" style="margin-bottom: 5px;width: 205px;margin-right: 40px;">
-                    <?php foreach ($available_status as $key => $value): ?>
-                      <option value="<?=$key;?>"><?=$value;?></option>
-                    <?php endforeach; ?>
-                  </select>
-                </td>
-                <td>
-                  &nbsp;<br />&nbsp;
-                  <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this version');?>" />
-                </td>
-              </tr>
-            </table>
-          </form>
-
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+<script type="text/javascript">
+//<![CDATA[
+// Save is offered once a row has changed
+document.querySelectorAll('form[data-pm-row]').forEach(function (form) {
+  var button = form.querySelector('button.tk-btn');
+  form.addEventListener('input', function () {
+    button.disabled = false;
+    button.classList.add('tk-btn-primary');
+  });
+});
+//]]>
+</script>

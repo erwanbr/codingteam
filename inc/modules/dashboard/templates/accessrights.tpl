@@ -1,329 +1,150 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<div class="tk adm pm">
+  <?php if ($_view == 'list'): ?>
+    <?=pm_crumbs($dbname, $prjname, i18n('Access rights'));?>
 
-<p class="spacer">&nbsp;</p>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('Access rights');?></h1>
+        <p><?=i18n('The members who manage the project, and what each of them can do.');?></p>
+      </div>
+    </header>
+  <?php else: ?>
+    <nav class="tk-crumbs">
+      <a href="dashboard"><?=i18n('Dashboard');?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/edit/<?=$dbname;?>"><?=$prjname;?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/accessrights/<?=$dbname;?>"><?=i18n('Access rights');?></a><span class="tk-crumbs-sep">/</span>
+      <span><?=$nick;?></span>
+    </nav>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('Edit rights for %(n)s', array('n' => $nick));?></h1>
+        <p><?=i18n('Pick a role to apply its usual powers, then adjust them one by one.');?></p>
+      </div>
+      <div class="tk-head-actions">
+        <a class="tk-btn" href="dashboard/accessrights/<?=$dbname;?>"><i class="fas fa-arrow-left"></i><?=i18n('All the administrators');?></a>
+      </div>
+    </header>
+  <?php endif; ?>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
+  <?php if (is_string($form_error)): ?>
+    <div class="adm-notice adm-notice-error" role="alert"><i class="fas fa-exclamation-circle"></i><span><?=$form_error;?></span></div>
+  <?php endif; ?>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$_dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <?php if ($_view == 'list'): ?>
+        <div class="adm-notice <?=($is_private ? 'adm-notice-warn' : 'adm-notice-ok');?>">
+          <i class="fas <?=($is_private ? 'fa-lock' : 'fa-globe-europe');?>"></i>
+          <span><?=i18n('You project is currently %(st)s.', array('st' => '<strong>'.$_state.'</strong>'));?>
+            <?php if ($is_private): ?><?=i18n('Only the administrators below can see it.');?><?php endif; ?></span>
+        </div>
 
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$_dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
+        <section class="tk-card">
+          <h2><i class="fas fa-user-shield"></i><?=i18n('Project administrators');?><span class="tk-count"><?=(count($admins) + 1);?></span></h2>
+          <div class="adm-rows pm-admins">
+            <?php list($icons, $nb, $all) = pm_power_summary(NULL, $_access); ?>
+            <div class="adm-row pm-admin">
+              <span class="pm-admin-who">
+                <a href="users/show/<?=$_username;?>"><strong>@<?=$_username;?></strong></a>
+                <span class="pm-admin-role"><?=i18n('Project leader');?></span>
+              </span>
+              <?=$icons;?>
+              <span class="adm-pill adm-pill-blue"><i class="fas fa-star"></i><?=i18n('Initiator');?></span>
+            </div>
+            <?php foreach ($admins as $admin): ?>
+              <?php list($icons, $nb, $all) = pm_power_summary($admin['pws'], $_access); ?>
+              <div class="adm-row pm-admin">
+                <span class="pm-admin-who">
+                  <a href="users/show/<?=$admin['nick'];?>"><strong>@<?=$admin['nick'];?></strong></a>
+                  <span class="pm-admin-role"><?=$admin['role'];?> · <?=i18n('%(n)s of %(t)s powers', array('n' => $nb, 't' => $all));?></span>
+                </span>
+                <?=$icons;?>
+                <span class="pm-admin-actions">
+                  <a class="tk-btn tk-btn-small" href="dashboard/accessrights/<?=$dbname;?>/?edit=<?=urlencode($admin['nick']);?>"><i class="fas fa-pen"></i><?=i18n('Edit');?></a>
+                  <form action="<?=getURLbyTags($this->page);?>" method="post"
+                        onsubmit="return confirm('<?=addslashes(i18n('Remove %(n)s from the administrators of the project?', array('n' => $admin['nick'])));?>');">
+                    <input type="hidden" name="delete-admin" value="<?=$admin['nick'];?>" />
+                    <button type="submit" class="ms-icon-btn adm-danger" title="<?=i18n('Remove');?>" aria-label="<?=i18n('Remove');?>"><i class="fas fa-user-minus"></i></button>
+                  </form>
+                </span>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </section>
 
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$_dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
+        <form action="<?=getURLbyTags($this->page);?>" method="post" class="tk-card pm-add">
+          <h2><i class="fas fa-user-plus"></i><?=i18n('Add an administrator');?></h2>
+          <div class="pm-add-row">
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Member');?></span>
+              <input type="text" name="nickname" required="required" list="ctuseraccounts" autocomplete="off" placeholder="<?=i18n('Their nickname');?>" class="adm-input" />
+              <datalist id="ctuseraccounts">
+                <?php foreach($_ctuserslist as $user): ?>
+                  <option value="<?=$user;?>"></option>
+                <?php endforeach; ?>
+              </datalist>
+            </label>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Role');?></span>
+              <select name="role" class="adm-input" onchange="change_role_powers();" id="rolesetter">
+                <?php foreach ($working as $key => $value): ?>
+                  <option value="<?=$key;?>"><?=$value;?></option>
+                <?php endforeach; ?>
+              </select>
+            </label>
+            <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-user-plus"></i><?=i18n('Add this admin');?></button>
+          </div>
+          <h3 class="pm-subtitle"><?=i18n('Granted powers');?></h3>
+          <?=pm_power_fields();?>
+        </form>
+      <?php else: ?>
+        <script type="text/javascript">
+          var powers = <?=$_js_powers;?>;
+        </script>
 
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$_dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
+        <form action="" method="post" class="tk-card pm-add">
+          <input type="hidden" name="edit-admin" value="1" />
+          <input type="hidden" name="role_bis" value="<?=$_role_bis;?>" />
+          <h2><i class="fas fa-user-cog"></i><?=i18n('Role and powers');?></h2>
+          <label class="fm-field pm-role-field">
+            <span class="fm-label"><?=i18n('Role');?></span>
+            <select name="role" class="adm-input" onchange="change_role_powers();" id="rolesetter">
+              <option value="cur"><?=i18n('Current rights');?></option>
+              <option disabled="disabled">–</option>
+              <?php foreach ($working as $key => $value): ?>
+                <option value="<?=$key;?>"><?=$value;?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <h3 class="pm-subtitle"><?=i18n('Granted powers');?></h3>
+          <?=pm_power_fields($_frm_powers);?>
+          <div class="fm-actions">
+            <a class="tk-btn" href="dashboard/accessrights/<?=$dbname;?>"><?=i18n('Cancel');?></a>
+            <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-check"></i><?=i18n('Edit this admin');?></button>
+          </div>
+        </form>
+      <?php endif; ?>
+    </div>
 
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$_dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$_dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$_dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$_dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$_dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$_dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=( ($_view == 'list') ? i18n('Access rights') : i18n('Edit rights for %(n)s', array('n' => $nick)) );?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-              <?php if ($_view == 'list'): ?>
-                <p>
-                  <?=i18n('You project is currently %(st)s.', array('st' => '<strong>'.$_state.'</strong>'));?>
-                </p>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Project administrators');?></h2>
-
-                <table style="width: 100%;">
-                  <tr>
-                    <td class="background_minor <?=$admin_css;?>"><a href="users/show/<?=$_username;?>"><?=$_username;?></a></td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 16px;">
-                      <img src="public/images/accessrights/project.png" class="powersbuttons" alt="project" title="<?=$_access['project'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/commit.png" class="powersbuttons" alt="commit" title="<?=$_access['commit'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/version.png" class="powersbuttons" alt="version" title="<?=$_access['version'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/download.png" class="powersbuttons" alt="download" title="<?=$_access['download'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/bug-full.png" class="powersbuttons" alt="bug-full" title="<?=$_access['bug-full'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/translate.png" class="powersbuttons" alt="translate" title="<?=$_access['translate'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/translate-reset.png" class="powersbuttons" alt="translate-reset" title="<?=$_access['translate-reset'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/news-full.png" class="powersbuttons" alt="news-full" title="<?=$_access['news-full'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/forum-full.png" class="powersbuttons" alt="forum-full" title="<?=$_access['forum-full'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/screenshot.png" class="powersbuttons" alt="screenshot" title="<?=$_access['screenshot'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/accessright.png" class="powersbuttons" alt="accessright" title="<?=$_access['accessright'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/feature.png" class="powersbuttons" alt="feature" title="<?=$_access['feature'];?>" />
-                    </td>
-                    <td class="background_minor <?=$admin_css;?>" style="width: 18px;">
-                      <img src="public/images/accessrights/briefcase.png" class="powersbuttons" alt="briefcase" title="<?=$_access['briefcase'];?>" />
-                    </td>
-                    <td style="width: 15%;" class="background_minor <?=$admin_css;?> center"><?=i18n('Project leader');?></td>
-                    <td style="width: 10%;" class="background_minor <?=$admin_css;?> center"><strong><?=i18n('Initiator');?></strong></td>
-                  </tr>
-                  <?php foreach ($admins as $admin): ?>
-                    <tr>
-                      <td class="background_minor border_bottom_dotted"><a href="users/show/<?=$admin['nick'];?>"><?=$admin['nick'];?></a></td>
-
-                      <?php foreach($admin['pws'] as $key => $value): ?>
-                        <?php if (mb_substr($key, mb_strlen($key)-5, mb_strlen($key)) != 'basic'): ?>
-                        <td class="background_minor <?=$admin_css;?>" style="width: 16px;">
-                          <?php $keybis = mb_substr($key, 0, mb_strlen($key)-5).'-basic'; ?>
-                          <?php if ($value): ?>
-                            <img src="public/images/accessrights/<?=$key;?>.png" class="powersbuttons" alt="<?=$key;?>" title="<?=$_access[$key];?>" />
-                          <?php elseif (mb_substr($key, mb_strlen($key)-5, 5) == '-full' && $admin['pws'][$keybis]): ?>
-                            <img src="public/images/accessrights/<?=$keybis;?>.png" class="powersbuttons" alt="<?=$keybis;?>" title="<?=$_access[$keybis];?>" />
-                          <?php else: ?>
-                            <img src="public/images/accessrights/no.png" class="powersbuttons" />
-                          <?php endif; ?>
-                        </td>
-                        <?php endif; ?>
-                      <?php endforeach; ?>
-
-                      <td class="background_minor border_bottom_dotted center"><?=$admin['role'];?></td>
-                      <td class="background_minor border_bottom_dotted">
-                        <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
-                          <form action="<?=getURLbyTags($this->page);?>/" method="get">
-                            <p style="padding:0;margin:0;float:left;padding-right:5px;">
-                              <input type="hidden" name="edit" value="<?=$admin['nick'];?>" />
-                              <input type="image" src="public/images/icons/edit.png" style="margin:0;" />
-                            </p>
-                          </form>
-                          <form action="<?=getURLbyTags($this->page);?>" method="post">
-                            <p style="padding:0;margin:0;">
-                              <input type="hidden" name="delete-admin" value="<?=$admin['nick'];?>" />
-                              <input type="image" src="public/images/icons/delete.png" style="margin:0;" />
-                            </p>
-                          </form>
-                        </div>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                </table>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Add an administrator');?></h2>
-
-                <form action="<?=getURLbyTags($this->page);?>" method="post">
-                  <table style="width: 60%;">
-                    <tr>
-                      <td>
-                        <strong><?=i18n('Nickname: ');?></strong>&nbsp;
-                        <input type="text" name="nickname" style="margin-bottom: 5px;width: 200px;" list="ctuseraccounts" autocomplete="off" />
-                        <datalist id="ctuseraccounts">
-                          <?php foreach($_ctuserslist as $user): ?>
-                            <option value="<?=$user;?>">
-                          <?php endforeach; ?>
-                        </datalist>
-                      </td>
-                      <td>
-                        <strong><?=i18n('Role: ');?></strong>&nbsp;
-                        <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
-                          <?php foreach ($working as $key => $value): ?>
-                            <option value="<?=$key;?>"><?=$value;?></option>
-                          <?php endforeach; ?>
-                        </select>
-                      </td>
-                      <td>
-                        &nbsp;
-                        <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this admin');?>" />
-                      </td>
-                    </tr>
-                  </table>
-
-                  <div class="accessrightsconfig">
-                    <p>
-                      <strong><?=i18n('Granted powers:');?></strong><br />
-
-                      <label><input type="checkbox" id="adm_chk_project" name="project" checked="checked" />&nbsp;<?=i18n('Edit/delete the project');?></label>
-                      <label><input type="checkbox" id="adm_chk_commit" name="commit" checked="checked" />&nbsp;<?=i18n('Code commits');?></label>
-                      <label><input type="checkbox" id="adm_chk_version" name="version" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a version');?></label>
-                      <label><input type="checkbox" id="adm_chk_download" name="download" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a download');?></label>
-                      <label><input type="radio" id="adm_chk_bug_f" name="bug" value="full" checked="checked" />&nbsp;<?=i18n('Edit/delete a bug report');?></label>
-                      <label><input type="radio" id="adm_chk_bug_b" name="bug" value="basic" />&nbsp;<?=i18n('Edit a bug report');?></label>
-                      <label><input type="checkbox" id="adm_chk_translate" name="translate" checked="checked" />&nbsp;<?=i18n('Import/export translation files');?></label>
-                      <label><input type="checkbox" id="adm_chk_translatereset" name="translate-reset" checked="checked" />&nbsp;<?=i18n('Delete all translated files');?></label>
-                      <label><input type="radio" id="adm_chk_news_f" name="news" value="full" checked="checked" />&nbsp;<?=i18n('Add/edit/delete a news');?></label>
-                      <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" />&nbsp;<?=i18n('Add/edit a news');?></label>
-                      <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" checked="checked" />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
-                      <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" />&nbsp;<?=i18n('Edit a topic');?></label>
-                      <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" checked="checked" />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
-                      <label><input type="checkbox" id="adm_chk_accessright" name="accessright" checked="checked" />&nbsp;<?=i18n('Add/edit/delete access rights');?></label>
-                      <label><input type="checkbox" id="adm_chk_feature" name="feature" checked="checked" />&nbsp;<?=i18n('Enable/disable features');?></label>
-                      <label><input type="checkbox" id="adm_chk_briefcase" name="briefcase" checked="checked" />&nbsp;<?=i18n('Add/delete a file (briefcase)');?></label>
-                    </p>
-                  </div>
-                </form>
-              <?php else: ?>
-                <script type="text/javascript">
-                  var powers = <?=$_js_powers;?>
-                </script>
-
-                <form action="" method="post">
-                  <p>
-                    <input type="hidden" name="edit-admin" value="1" />
-                    <strong><?=i18n('Role: ');?></strong><br />&nbsp;
-                    <input type="hidden" name="role_bis" value="<?=$_role_bis;?>" />
-                    <select name="role" style="margin-bottom: 5px;width: 205px;margin-right: 40px;" onchange="javascript:change_role_powers();" id="rolesetter">
-                      <option value="cur"><?=i18n('Current rights');?></option>
-                      <option disabled="disabled" class="center">–</option>
-                      <?php foreach ($working as $key => $value): ?>
-                        <option value="<?=$key;?>"><?=$value;?></option>
-                      <?php endforeach; ?>
-                    </select>
-                  <p>
-
-                  <div class="accessrightsconfig">
-                    <p>
-                      <strong><?=i18n('Granted powers:');?></strong><br />
-
-                      <label><input type="checkbox" id="adm_chk_project" name="project" <?=(($_frm_powers['project']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/delete the project');?></label>
-                      <label><input type="checkbox" id="adm_chk_commit" name="commit" <?=(($_frm_powers['commit']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Code commits');?></label>
-                      <label><input type="checkbox" id="adm_chk_version" name="version" <?=(($_frm_powers['version']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a version');?></label>
-                      <label><input type="checkbox" id="adm_chk_download" name="download" <?=(($_frm_powers['download']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a download');?></label>
-                      <label><input type="radio" id="adm_chk_bug_f" name="bug" value="full" <?=(($_frm_powers['bug-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/delete a bug report');?></label>
-                      <label><input type="radio" id="adm_chk_bug_b" name="bug" value="basic" <?=(($_frm_powers['bug-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a bug report');?></label>
-                      <label><input type="checkbox" id="adm_chk_translate" name="translate" <?=(($_frm_powers['translate']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Import/export translation files');?></label>
-                      <label><input type="checkbox" id="adm_chk_translatereset" name="translate-reset" <?=(($_frm_powers['translate-reset']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Delete all translated files');?></label>
-                      <label><input type="radio" id="adm_chk_news_f" name="news" value="full" <?=(($_frm_powers['news-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete a news');?></label>
-                      <label><input type="radio" id="adm_chk_news_b" name="news" value="basic" <?=(($_frm_powers['news-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit a news');?></label>
-                      <label><input type="radio" id="adm_chk_forum_f" name="forum" value="full" <?=(($_frm_powers['forum-full']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit/close/delete a topic');?></label>
-                      <label><input type="radio" id="adm_chk_forum_b" name="forum" value="basic" <?=(($_frm_powers['forum-basic']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Edit a topic');?></label>
-                      <label><input type="checkbox" id="adm_chk_screenshot" name="screenshot" <?=(($_frm_powers['screenshot']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a screenshot');?></label>
-                      <label><input type="checkbox" id="adm_chk_accessright" name="accessright" <?=(($_frm_powers['accessright']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/edit/delete access rights');?></label>
-                      <label><input type="checkbox" id="adm_chk_feature" name="feature" <?=(($_frm_powers['feature']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Enable/disable features');?></label>
-                      <label><input type="checkbox" id="adm_chk_briefcase" name="briefcase" <?=(($_frm_powers['briefcase']) ? 'checked="checked"' : '');?> />&nbsp;<?=i18n('Add/delete a file (briefcase)');?></label>
-                    </p>
-                  </div>
-
-                  <p>
-                    <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Edit this admin');?>" />
-                  </p>
-                </form>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Current rights');?></h2>
-
-                <table style="width: 100%;">
-                  <?php foreach($_powers as $power): ?>
-                    <tr>
-                      <td class="background_minor border_bottom_dotted" style="width: 16px;">
-                        <img src="public/images/accessrights/<?=$power;?>.png" class="powersbuttons" alt="<?=$power;?>'" title="<?=$_access[$power];?>"/>
-                      </td>
-                      <td class="background_minor border_bottom_dotted">
-                        <em><?=$_access[$power];?></em>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                </table>
-              <?php endif; ?>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+    <aside class="tk-side">
+      <?php if ($_view != 'list'): ?>
+        <section class="tk-card pm-current">
+          <h2><i class="fas fa-key"></i><?=i18n('Current rights');?></h2>
+          <?php if ($_powers): ?>
+            <ul>
+              <?php $pm_icons = pm_power_icons(); ?>
+              <?php foreach($_powers as $power): ?>
+                <li><i class="<?=$pm_icons[preg_replace('/-(full|basic)$/', '', $power)];?> fa-fw"></i><?=$_access[$power];?></li>
+              <?php endforeach; ?>
+            </ul>
+          <?php else: ?>
+            <p class="pm-lead"><?=i18n('No power yet.');?></p>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
+      <?=pm_side_nav($dbname, $prjname, 'accessrights');?>
+    </aside>
+  </div>
+</div>

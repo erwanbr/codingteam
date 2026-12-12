@@ -261,6 +261,7 @@ class View {
                                 'image'   => $url,
                                 'id'      => $screenshot['id'],
                                 'version' => $version['version'],
+                                'status'  => $version['status'],
                                 'color'   => $colors[$version['status']]));
                 }
             }

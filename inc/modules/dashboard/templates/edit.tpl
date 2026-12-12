@@ -1,139 +1,90 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<?php
+  $pm_tiles = array(
+      array('projects/add/'.$dbname, 'fas fa-cog', i18n('Edit the project'), i18n('Name, description, logo, category and license.'), ''),
+      array('dashboard/versions/'.$dbname, 'fas fa-flag', i18n('Versions, milestones'), i18n('The versions the downloads and reports refer to.'), $nb_versions),
+      array('dashboard/downloads/'.$dbname, 'fas fa-download', i18n('Downloads'), i18n('The files people can download, by version.'), $nb_files),
+      array('dashboard/screenshots/'.$dbname, 'fas fa-image', i18n('Screenshots'), i18n('Pictures of the project, shown on its page.'), $nb_shots),
+      array('dashboard/news/'.$dbname, 'fas fa-newspaper', i18n('News'), i18n('Tell the users what is new.'), $nb_news),
+      array('dashboard/i18n/'.$dbname, 'fas fa-language', i18n('Internationalization'), i18n('The strings to translate and the translations.'), ''),
+      array('dashboard/accessrights/'.$dbname, 'fas fa-user-shield', i18n('Access rights'), i18n('Who manages the project, and what they can do.'), $nb_admins),
+      array('dashboard/features/'.$dbname, 'fas fa-sliders-h', i18n('Features'), i18n('The sections of the project page.'), ''),
+      array('dashboard/briefcase/'.$dbname, 'fas fa-briefcase', i18n('Briefcase'), i18n('Files shared between the members of the project.'), ''));
+?>
+<div class="tk adm pm">
+  <?=pm_crumbs($dbname, $prjname);?>
 
-<p class="spacer">&nbsp;</p>
+  <header class="tk-head pm-hero">
+    <img src="<?=$logourl;?>" alt="" class="pm-logo" />
+    <div class="tk-head-title">
+      <h1><?=$prjname;?>
+        <?php if (!$is_valid): ?><span class="adm-pill adm-pill-warn"><i class="fas fa-hourglass-half"></i><?=i18n('Waiting for validation');?></span><?php endif; ?>
+        <?php if ($is_private): ?><span class="adm-pill adm-pill-off"><i class="fas fa-lock"></i><?=i18n('Private project');?></span><?php endif; ?>
+      </h1>
+      <p><?=(($desc !== '') ? $desc : i18n('Manage the project'));?></p>
+      <?php if ($_tags): ?>
+        <p class="pm-tags">
+          <?php foreach ($_tags as $tag): ?>
+            <a href="projects/browse/tags/<?=$tag[0];?>">#<?=$tag[1];?></a>
+          <?php endforeach; ?>
+        </p>
+      <?php endif; ?>
+    </div>
+    <div class="tk-head-actions">
+      <a class="tk-btn" href="project/<?=$dbname;?>"><i class="fas fa-external-link-alt"></i><?=i18n('See the project');?></a>
+    </div>
+  </header>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <div class="adm-stats pm-stats">
+        <a href="project/<?=$dbname;?>/download" class="adm-stat">
+          <i class="fas fa-download"></i>
+          <strong><?=i18nNumber($_downloads, $ui_lang);?></strong>
+          <span><?=i18n('Downloads');?></span>
+        </a>
+        <a href="project/<?=$dbname;?>/bugs" class="adm-stat">
+          <i class="fas fa-tasks"></i>
+          <strong><?=i18nNumber($nb_bugs, $ui_lang);?></strong>
+          <span><?=i18n('Open tasks');?></span>
+        </a>
+        <a href="project/<?=$dbname;?>/statistics" class="adm-stat">
+          <i class="fas fa-fire"></i>
+          <strong><?=$_popcon_pop;?>%</strong>
+          <span><?=i18n('Popularity');?></span>
+        </a>
+        <a href="index" class="adm-stat">
+          <i class="fas fa-trophy"></i>
+          <strong><?=(($_popcon_pos) ? '#'.$_popcon_pos : '–');?></strong>
+          <span><?=i18n('Ranking');?></span>
+        </a>
+      </div>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
+      <section class="tk-card">
+        <h2><i class="fas fa-th-large"></i><?=i18n('Manage the project');?></h2>
+        <div class="pm-tiles">
+          <?php foreach ($pm_tiles as $tile): ?>
+            <a href="<?=$tile[0];?>" class="pm-tile">
+              <span class="adm-module-icon"><i class="<?=$tile[1];?>"></i></span>
+              <span class="pm-tile-text">
+                <strong><?=$tile[2];?><?php if ($tile[4] !== ''): ?> <span class="tk-count"><?=$tile[4];?></span><?php endif; ?></strong>
+                <small><?=$tile[3];?></small>
+              </span>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      </section>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
+      <section class="tk-card">
+        <h2><i class="fas fa-users"></i><?=i18n('Contributors');?></h2>
+        <div class="pm-chart">
+          <object data="svg/project/<?=$dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
+        </div>
+      </section>
+    </div>
 
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Overview');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 60px;">
-              <img src="<?=$logourl;?>" alt="<?=$dbname;?>" style="width: 60px;padding-right: 5px;" />
-            </td>
-            <td style="width: 200px;">
-              <h1 style="overflow: hidden;"><a href="project/<?=$dbname;?>"><?=$prjname;?></a></h1>
-            </td>
-            <td>
-              <?=$desc;?>
-            </td>
-          </tr>
-          <tr>
-            <td colspan="3" style="vertical-align: top;">
-              <div class="tags" style="width: 500px;display: block;margin-left: auto;margin-right: auto;">
-                <?php foreach ($_tags as $tag): ?>
-                  <p><a href="projects/browse/tags/<?=$tag[0];?>" class="ptag"><span><?=$tag[1];?></span></a></p>
-                <?php endforeach; ?>
-              </div>
-
-              <hr />
-
-              <div style="width: 460px;margin-left: auto;margin-right: auto;display: block;">
-                <object data="svg/project/<?=$dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart" style="padding-right: 0px;margin-right: 0px;"></object>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+    <aside class="tk-side">
+      <?=pm_side_nav($dbname, $prjname, 'edit');?>
+    </aside>
+  </div>
+</div>

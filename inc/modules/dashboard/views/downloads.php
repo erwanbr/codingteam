@@ -446,6 +446,8 @@ class View {
                                   'number'  => $down['downloads'],
                                   'size'    => $size,
                                   'version' => $ver['version'],
+                                  'status'  => $ver['status'],
+                                  'status_label' => $available_status[$ver['status']],
                                   'color'   => $colors[$ver['status']]));
                     }
                 }

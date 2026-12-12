@@ -183,9 +183,10 @@ class View {
                         if (isset($_POST[$power]))
                             if (in_array($power, array('bug', 'news', 'forum')))
                             {
+                                // "none" withdraws the power
                                 if (in_array($_POST[$power], array('full', 'basic')))
                                     array_push($granted_powers, $power.'-'.$_POST[$power]);
-                                else
+                                elseif ($_POST[$power] != 'none')
                                     exit('Error.');
                             }
                             else
@@ -267,9 +268,10 @@ class View {
                         if (isset($_POST[$power]))
                             if (in_array($power, array('bug', 'news', 'forum')))
                             {
+                                // "none" withdraws the power
                                 if (in_array($_POST[$power], array('full', 'basic')))
                                     array_push($granted_powers, $power.'-'.$_POST[$power]);
-                                else
+                                elseif ($_POST[$power] != 'none')
                                     exit('Error.');
                             }
                             else
@@ -305,6 +307,9 @@ class View {
         $construct['nick'] = htmlspecialchars($this->cuser->getNickname());
         $construct['prjname'] = $this->name;
         $construct['_dbname'] = $this->dbname;
+        $construct['dbname'] = $this->dbname;
+        $construct['form_error'] = $this->form_error;
+        $construct['is_private'] = (bool)$this->isprivate;
 
         $initiator = getUser($this->userid, $this->ct_db);
         $construct['_username'] = htmlspecialchars($initiator->getNickname());

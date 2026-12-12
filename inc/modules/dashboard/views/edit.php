@@ -120,7 +120,7 @@ class View {
         $construct['_popcon_pos'] = $this->position;
 
         $file = 'public/upload/projects/'.$this->dbname.'/'.$this->logo;
-        if ($this->logo == '!none!')
+        if ($this->logo == '!none!' || $this->logo === '')
             $construct['logourl'] = 'public/images/icons/project-logo_128.png';
         elseif (file_exists(CT_BASEDIR.'/'.$file))
             $construct['logourl'] = 'project/'.$this->dbname.'/upload/'.$this->logo;
@@ -130,12 +130,30 @@ class View {
         $construct['desc'] = $this->onedesc;
 
         $construct['_tags'] = array();
-        $tags_list = explode(' ', $this->tags);
+        $tags_list = preg_split('/[\s,]+/', $this->tags);
         for($i=0; $i<sizeof($tags_list); $i++)
             if (!empty($tags_list[$i]))
                 array_push($construct['_tags'],
                            array(urlencode($tags_list[$i]),
                                  $tags_list[$i]));
+
+        // The project at a glance, and the state of each section
+        $count = function ($table) {
+            $req = $this->ct_db->select($table, array('projectid' => $this->id), 'COUNT(*)');
+            return (int)$req[0]['COUNT(*)'];
+        };
+        $construct['nb_versions'] = $count('projects_versions');
+        $construct['nb_files'] = $count('projects_downloads');
+        $construct['nb_news'] = $count('projects_news');
+        $construct['nb_shots'] = $count('projects_screenshots');
+        $construct['nb_admins'] = $count('projects_admins');
+        $req = $this->ct_db->select('', '', 'COUNT(*) AS nb FROM projects_bugs WHERE projectid = '.
+                                    (int)$this->id." AND status NOT IN ('resolved', 'rejected')");
+        $construct['nb_bugs'] = (int)$req[0]['nb'];
+        $construct['is_private'] = (bool)$this->isprivate;
+        $construct['is_valid'] = (bool)$this->isvalid;
+        $construct['features'] = $this->features;
+        $construct['ui_lang'] = $this->lang;
 
         return $construct;
     }

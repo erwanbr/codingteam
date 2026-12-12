@@ -8903,3 +8903,174 @@ msgstr "Valider un projet crée son dépôt et prévient son initiateur."
 
 msgid "Written in Markdown. The page is updated for everybody as soon as it is saved."
 msgstr "Écrit en Markdown. La page est mise à jour pour tout le monde dès l'enregistrement."
+
+msgid "Name, description, logo, category and license."
+msgstr "Nom, description, logo, catégorie et licence."
+
+msgid "The versions the downloads and reports refer to."
+msgstr "Les versions auxquelles se rattachent les téléchargements et les rapports."
+
+msgid "The files people can download, by version."
+msgstr "Les fichiers proposés au téléchargement, par version."
+
+msgid "Pictures of the project, shown on its page."
+msgstr "Des images du projet, affichées sur sa page."
+
+msgid "Tell the users what is new."
+msgstr "Annoncez les nouveautés aux utilisateurs."
+
+msgid "The strings to translate and the translations."
+msgstr "Les chaînes à traduire et les traductions."
+
+msgid "Who manages the project, and what they can do."
+msgstr "Qui gère le projet, et ce que chacun peut faire."
+
+msgid "The sections of the project page."
+msgstr "Les rubriques de la page du projet."
+
+msgid "Files shared between the members of the project."
+msgstr "Les fichiers partagés entre les membres du projet."
+
+msgid "Waiting for validation"
+msgstr "En attente de validation"
+
+msgid "Manage the project"
+msgstr "Gérer le projet"
+
+msgid "Ranking"
+msgstr "Classement"
+
+msgid "All the downloads"
+msgstr "Tous les téléchargements"
+
+msgid "See the downloads page"
+msgstr "Voir la page de téléchargement"
+
+msgid "No file to download yet."
+msgstr "Aucun fichier à télécharger pour l'instant."
+
+msgid "Details of the file"
+msgstr "Détails du fichier"
+
+msgid "One line on what this file is for"
+msgstr "Une ligne pour dire à quoi sert ce fichier"
+
+msgid "Keep the current file"
+msgstr "Garder le fichier actuel"
+
+msgid "Link to a file"
+msgstr "Lien vers un fichier"
+
+msgid "Choose a file"
+msgstr "Choisir un fichier"
+
+msgid "Letters, digits, dots, dashes and underscores only."
+msgstr "Lettres, chiffres, points, tirets et tirets bas uniquement."
+
+msgid "The position orders the versions in the lists: the highest comes first."
+msgstr "La position ordonne les versions dans les listes : la plus élevée vient en premier."
+
+msgid "No version yet. Add the first one above."
+msgstr "Aucune version pour l'instant. Ajoutez la première ci-dessus."
+
+msgid "Copy the address"
+msgstr "Copier l'adresse"
+
+msgid "The briefcase is empty."
+msgstr "Le porte-documents est vide."
+
+msgid "The members who manage the project, and what each of them can do."
+msgstr "Les membres qui gèrent le projet, et ce que chacun d'eux peut faire."
+
+msgid "Pick a role to apply its usual powers, then adjust them one by one."
+msgstr "Choisissez un rôle pour appliquer ses pouvoirs habituels, puis ajustez-les un par un."
+
+msgid "All the administrators"
+msgstr "Tous les administrateurs"
+
+msgid "Only the administrators below can see it."
+msgstr "Seuls les administrateurs ci-dessous peuvent le voir."
+
+msgid "%(n)s of %(t)s powers"
+msgstr "%(n)s pouvoirs sur %(t)s"
+
+msgid "Remove %(n)s from the administrators of the project?"
+msgstr "Retirer %(n)s des administrateurs du projet ?"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Their nickname"
+msgstr "Son pseudonyme"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "Granted powers"
+msgstr "Pouvoirs accordés"
+
+msgid "Role and powers"
+msgstr "Rôle et pouvoirs"
+
+msgid "No power yet."
+msgstr "Aucun pouvoir pour l'instant."
+
+msgid "Sections of the project page"
+msgstr "Rubriques de la page du projet"
+
+msgid "Always on"
+msgstr "Toujours actif"
+
+msgid "Save the features"
+msgstr "Enregistrer les fonctionnalités"
+
+msgid "Pictures"
+msgstr "Images"
+
+msgid "No picture yet."
+msgstr "Aucune image pour l'instant."
+
+msgid "Main window"
+msgstr "Fenêtre principale"
+
+msgid "Picture"
+msgstr "Image"
+
+msgid "Write a post"
+msgstr "Écrire un billet"
+
+msgid "Posts"
+msgstr "Billets"
+
+msgid "No post yet."
+msgstr "Aucun billet pour l'instant."
+
+msgid "Save the post"
+msgstr "Enregistrer le billet"
+
+msgid "Publish the post"
+msgstr "Publier le billet"
+
+msgid "Releases"
+msgstr "Publications"
+
+msgid "Bug reports"
+msgstr "Rapports de bogue"
+
+msgid "Edit and delete"
+msgstr "Modifier et supprimer"
+
+msgid "Edit only"
+msgstr "Modifier seulement"
+
+msgid "Add, edit and delete"
+msgstr "Ajouter, modifier et supprimer"
+
+msgid "Add and edit only"
+msgstr "Ajouter et modifier seulement"
+
+msgid "Edit, close and delete"
+msgstr "Modifier, fermer et supprimer"
+
+msgid "Not granted:"
+msgstr "Non accordé :"

@@ -1,271 +1,160 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<?php
+  $pm_edit = ($_view != 'default');
+  $pm_tone = array('planned' => 'blue', 'development' => 'blue', 'testing' => 'warn', 'alpha' => 'warn', 'beta' => 'warn', 'stable' => 'on', 'abandonned' => 'off');
+  if ($pm_edit)
+    $pm_versions = $versions;
+  elseif ($add_down)
+    $pm_versions = $add_down_array;
+  else
+    $pm_versions = array();
+?>
+<div class="tk adm pm">
+  <?php if ($pm_edit): ?>
+    <nav class="tk-crumbs">
+      <a href="dashboard"><?=i18n('Dashboard');?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/edit/<?=$dbname;?>"><?=$prjname;?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/downloads/<?=$dbname;?>"><?=i18n('Downloads');?></a><span class="tk-crumbs-sep">/</span>
+      <span><?=$name;?></span>
+    </nav>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('Edit %(name)s', array('name' => $name));?></h1>
+      </div>
+      <div class="tk-head-actions">
+        <a class="tk-btn" href="dashboard/downloads/<?=$dbname;?>"><i class="fas fa-arrow-left"></i><?=i18n('All the downloads');?></a>
+      </div>
+    </header>
+  <?php else: ?>
+    <?=pm_crumbs($dbname, $prjname, i18n('Downloads'));?>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('Downloads');?></h1>
+        <p><?=i18n('The files people can download, by version.');?></p>
+      </div>
+      <div class="tk-head-actions">
+        <a class="tk-btn" href="project/<?=$dbname;?>/download"><i class="fas fa-external-link-alt"></i><?=i18n('See the downloads page');?></a>
+      </div>
+    </header>
+  <?php endif; ?>
 
-<p class="spacer">&nbsp;</p>
+  <?php if (is_string($form_error)): ?>
+    <div class="adm-notice adm-notice-error" role="alert"><i class="fas fa-exclamation-circle"></i><span><?=$form_error;?></span></div>
+  <?php endif; ?>
+  <?php if (is_string($form_info)): ?>
+    <div class="adm-notice adm-notice-ok" role="status"><i class="fas fa-check-circle"></i><span><?=$form_info;?></span></div>
+  <?php endif; ?>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <?php if (!$pm_edit && $add_down): ?>
+        <section class="tk-card">
+          <h2><i class="fas fa-download"></i><?=i18n('Files');?><span class="tk-count"><?=count($all_versions_array);?></span></h2>
+          <?php if ($all_versions_array): ?>
+            <div class="adm-rows">
+              <?php foreach ($all_versions_array as $v): ?>
+                <div class="adm-row pm-download">
+                  <span class="adm-module-icon"><i class="far fa-file-archive"></i></span>
+                  <span class="pm-feature-text">
+                    <a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a>
+                    <?php if ($v['text'] !== ''): ?><small><?=$v['text'];?></small><?php endif; ?>
+                  </span>
+                  <span class="adm-pill adm-pill-<?=$pm_tone[$v['status']];?>" title="<?=$v['status_label'];?>"><i class="fas fa-tag"></i><?=$v['version'];?></span>
+                  <span class="pm-download-count" title="<?=i18n('Downloads');?>"><i class="fas fa-arrow-down"></i><?=$v['number'];?></span>
+                  <span class="pm-admin-actions">
+                    <a class="ms-icon-btn" href="dashboard/downloads/<?=$dbname;?>/?edit=<?=$v['id'];?>" title="<?=i18n('Edit');?>" aria-label="<?=i18n('Edit');?>"><i class="fas fa-pen"></i></a>
+                    <form action="<?=getURLbyTags($this->page);?>" method="post" onsubmit="return confirm('<?=i18n('Do you really want to delete this donwload?');?>');">
+                      <input type="hidden" name="downid" value="<?=$v['id'];?>" />
+                      <input type="hidden" name="delete" value="1" />
+                      <button type="submit" class="ms-icon-btn adm-danger" title="<?=i18n('Delete');?>" aria-label="<?=i18n('Delete');?>"><i class="far fa-trash-alt"></i></button>
+                    </form>
+                  </span>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?>
+            <div class="tk-empty"><i class="fas fa-download"></i><p><?=i18n('No file to download yet.');?></p></div>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
+      <?php if (!$pm_edit && !$add_down): ?>
+        <div class="adm-notice adm-notice-warn"><i class="fas fa-flag"></i>
+          <span><?=i18n('This project has no version. You could not add a file!');?>
+            <a href="dashboard/versions/<?=$dbname;?>"><?=i18n('Add a version');?></a></span>
+        </div>
+      <?php else: ?>
+        <form action="<?=($pm_edit ? '' : getURLbyTags($this->page));?>" method="post" enctype="multipart/form-data" class="tk-card pm-add">
+          <?php if ($pm_edit): ?><input type="hidden" name="edit" value="TRUE" /><?php endif; ?>
+          <h2><i class="fas <?=($pm_edit ? 'fa-pen' : 'fa-plus');?>"></i><?=($pm_edit ? i18n('Details of the file') : i18n('Add a file to download'));?></h2>
+          <div class="pm-grid2">
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Name');?></span>
+              <input type="text" name="filename" class="adm-input" value="<?=($pm_edit ? $name : '');?>" placeholder="<?=i18n('Source code');?>"<?=($pm_edit ? ' required="required"' : '');?> />
+            </label>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Version');?></span>
+              <select name="version" class="adm-input">
+                <?php foreach ($pm_versions as $key => $value): ?>
+                  <option value="<?=$key;?>"<?=(($pm_edit && $key == $version) ? ' selected="selected"' : '');?>><?=$value;?></option>
+                <?php endforeach; ?>
+              </select>
+            </label>
+          </div>
+          <label class="fm-field">
+            <span class="fm-label"><?=i18n('Description');?> <em><?=i18n('optional');?></em></span>
+            <input type="text" name="description" class="adm-input" value="<?=($pm_edit ? $text : '');?>" placeholder="<?=i18n('One line on what this file is for');?>" />
+          </label>
 
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=( ($_view == 'default') ? i18n('Downloads') : i18n('Edit %(name)s', array('name' => $name)) );?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-
-              <?php if ($_view == 'default'): ?>
-
-                <?php if ($has_versions): ?>
-                  <table style="width: 100%;">
-                  <thead>
-                    <tr>
-                      <th class="current-th"><?=i18n('Name');?></th>
-                      <th><?=i18n('Version');?></th>
-                      <th><?=i18n('Downloads');?></th>
-                      <th>&nbsp;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tbody>
-                    <?php $i = 0; ?>
-                    <?php foreach ($all_versions_array as $v): ?>
-                      <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-                      <tr>
-                        <td class="border_bottom_dotted <?=$cl;?>" style="width: 70%;"><a href="<?=$v['url'];?>"><strong><?=$v['title'];?></strong></a></td>
-                        <td class="border_bottom_dotted center" style="width: 20%;background-color: #<?=$v['color'];?>;"><?=$v['version'];?></td>
-                        <td class="border_bottom_dotted <?=$cl;?> center" style="width: 10%;"><?=$v['number'];?></td>
-                        <td class="border_bottom_dotted <?=$cl;?>">
-                          <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
-                            <form action="<?=getURLbyTags($this->page);?>/" method="get">
-                              <p style="padding:0;margin:0;float:left;padding-right:5px;">
-                                <input type="hidden" name="edit" value="<?=$v['id'];?>" />
-                                <input type="image" src="public/images/icons/edit.png" style="margin:0;" />
-                              </p>
-                            </form>
-                            <form action="<?=getURLbyTags($this->page);?>" method="post">
-                              <p style="padding:0;margin:0;">
-                                <input type="hidden" name="downid" value="<?=$v['id'];?>" />
-                                <input type="hidden" name="delete" value="1" />
-                                <input type="image" src="public/images/icons/delete.png" style="margin:0;"
-                                  onclick="javascript: return confirm('<?=i18n('Do you really want to delete this donwload?');?>');" />
-                              </p>
-                            </form>
-                          </div>
-                        </td>
-                      </tr>
-                      <?php $i ++; ?>
-                    <?php endforeach; ?>
-                    </tbody>
-                  </table>
-                <?php endif; ?>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Add a file to download');?></h2>
-
-                <?php if ($add_down): ?>
-                  <?php if (is_string($form_error)): ?>
-                    <div class="box error"><?=$form_error;?></div>
-                  <?php endif; ?>
-
-                  <?php if (is_string($form_info)): ?>
-                    <div class="box info"><?=$form_info;?></div>
-                  <?php endif; ?>
-
-                  <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
-                    <table style="width: 100%;">
-                      <tr>
-                        <td>
-                          <strong><?=i18n('Download name: ');?></strong><br />
-                          &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                          <strong><?=i18n('Small description of the download: ');?></strong><br />
-                          &nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                          <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-                          &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                            <?php foreach ($add_down_array as $key => $value): ?>
-                              <option value="<?=$key;?>"><?=$value;?></option>
-                            <?php endforeach; ?>
-                          </select>
-                        </td>
-                        <td>
-                          <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
-
-                          <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                            <label><input type="radio" name="file" value="upload" checked="checked" />
-                              <strong>&nbsp;<?=('By upload:');?></strong></label><br />
-                            <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                            <label><input type="radio" name="file" value="url" />
-                              <strong>&nbsp;<?=('By URL:');?></strong></label><br />
-                            <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                          </span><br />
-                        </td>
-                      </tr>
-                      <tr>
-                        <td colspan="2" style="text-align: center;padding: 10px;" class="background_normal">
-                          <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Add this file');?>" />
-                        </td>
-                      </tr>
-                    </table>
-                  </form>
-                <?php else: ?>
-                  <p>
-                    <?=i18n('This project has no version. You could not add a file!');?>
-                  </p>
-                <?php endif; ?>
-
-              <?php else: ?>
-                <?php if (is_string($form_error)): ?>
-                  <div class="box error"><?=$form_error;?></div>
-                <?php endif; ?>
-
-                <?php if (is_string($form_info)): ?>
-                  <div class="box info"><?=$form_info;?></div>
-                <?php endif; ?>
-
-                <form action="" method="post" enctype="multipart/form-data">
-                  <table style="width: 100%;">
-                    <tr>
-                      <td>
-                        <input type="hidden" name="edit" value="TRUE" />
-
-                        <strong><?=i18n('Download name: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-                        &nbsp;<input type="text" name="filename" style="margin-bottom: 5px;width: 200px;" value="<?=$name;?>" /><br />
-
-                        <strong><?=i18n('Small description of the download: ');?></strong><br />
-                        &nbsp;<input type="text" name="description" style="margin-bottom: 5px;width: 200px;" value="<?=$text;?>" /><br />
-
-                        <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />
-                        &nbsp;<select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                          <?php foreach ($versions as $key => $value): ?>
-                            <option value="<?=$key;?>" <?=(($key == $version) ? 'selected="selected"' : '');?>><?=$value;?></option>
-                          <?php endforeach; ?>
-                        </select>
-                      </td>
-                      <td>
-                        <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
-                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                          <label><input type="radio" name="file" value="nochange" checked="checked" /><strong>&nbsp;<?=("Don't change");?></strong></label><br />
-
-                          <label><input type="radio" name="file" value="upload" /><strong>&nbsp;<?=('By upload:');?></strong></label><br />
-                          <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                          <label><input type="radio" name="file" value="url" /><strong>&nbsp;<?=('By URL:');?></strong></label><br />
-                          <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                        </span><br />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input style="width: 200px;" class="submit" type="submit" value="<?=i18n('Edit this file');?>" />
-                      </td>
-                    </tr>
-                  </table>
-                </form>
+          <div class="fm-field pm-source" data-pm-source="1">
+            <span class="fm-label"><?=i18n('File');?></span>
+            <span class="pm-seg">
+              <?php if ($pm_edit): ?>
+                <label><input type="radio" name="file" value="nochange" checked="checked" /><span><i class="fas fa-check"></i> <?=i18n('Keep the current file');?></span></label>
               <?php endif; ?>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+              <label><input type="radio" name="file" value="upload"<?=($pm_edit ? '' : ' checked="checked"');?> /><span><i class="fas fa-upload"></i> <?=i18n('Upload a file');?></span></label>
+              <label><input type="radio" name="file" value="url" /><span><i class="fas fa-link"></i> <?=i18n('Link to a file');?></span></label>
+            </span>
+            <label class="pm-drop" data-pm-for="upload">
+              <i class="fas fa-file-upload"></i>
+              <span data-pm-file><?=i18n('Choose a file');?></span>
+              <input name="file_upload" type="file" />
+            </label>
+            <input name="file_url" type="url" class="adm-input" data-pm-for="url" placeholder="https://" />
+          </div>
+
+          <div class="fm-actions">
+            <?php if ($pm_edit): ?><a class="tk-btn" href="dashboard/downloads/<?=$dbname;?>"><?=i18n('Cancel');?></a><?php endif; ?>
+            <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-check"></i><?=($pm_edit ? i18n('Edit this file') : i18n('Add this file'));?></button>
+          </div>
+        </form>
+      <?php endif; ?>
+    </div>
+
+    <aside class="tk-side">
+      <?=pm_side_nav($dbname, $prjname, 'downloads');?>
+    </aside>
+  </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+// Show the field of the chosen source only
+document.querySelectorAll('[data-pm-source]').forEach(function (box) {
+  var sync = function () {
+    var checked = box.querySelector('input[name=file]:checked');
+    box.querySelectorAll('[data-pm-for]').forEach(function (field) {
+      field.hidden = (!checked || field.getAttribute('data-pm-for') != checked.value);
+    });
+  };
+  box.querySelectorAll('input[name=file]').forEach(function (r) { r.addEventListener('change', sync); });
+  sync();
+});
+document.querySelectorAll('label.pm-drop input[type=file]').forEach(function (input) {
+  input.addEventListener('change', function () {
+    if (input.files.length)
+      input.parentNode.querySelector('[data-pm-file]').textContent = input.files[0].name;
+  });
+});
+//]]>
+</script>

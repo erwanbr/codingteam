@@ -1,194 +1,112 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<?php $pm_tone = array('planned' => 'blue', 'development' => 'blue', 'testing' => 'warn', 'alpha' => 'warn', 'beta' => 'warn', 'stable' => 'on', 'abandonned' => 'off'); ?>
+<div class="tk adm pm">
+  <?=pm_crumbs($dbname, $prjname, i18n('Screenshots'));?>
+  <header class="tk-head">
+    <div class="tk-head-title">
+      <h1><?=i18n('Screenshots');?></h1>
+      <p><?=i18n('Pictures of the project, shown on its page.');?></p>
+    </div>
+  </header>
 
-<p class="spacer">&nbsp;</p>
+  <?php if (isset($form_error) && is_string($form_error)): ?>
+    <div class="adm-notice adm-notice-error" role="alert"><i class="fas fa-exclamation-circle"></i><span><?=$form_error;?></span></div>
+  <?php endif; ?>
+  <?php if (isset($form_info) && is_string($form_info)): ?>
+    <div class="adm-notice adm-notice-ok" role="status"><i class="fas fa-check-circle"></i><span><?=$form_info;?></span></div>
+  <?php endif; ?>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <?php if (!$has_versions): ?>
+        <div class="adm-notice adm-notice-warn"><i class="fas fa-flag"></i>
+          <span><?=trim(i18n(' This project has no version. You could not add a screenshot! '));?>
+            <a href="dashboard/versions/<?=$dbname;?>"><?=i18n('Add a version');?></a></span>
+        </div>
+      <?php else: ?>
+      <section class="tk-card">
+        <h2><i class="fas fa-image"></i><?=i18n('Pictures');?><span class="tk-count"><?=count($screenshots);?></span></h2>
+        <?php if ($screenshots): ?>
+          <div class="pm-shots">
+            <?php foreach ($screenshots as $v): ?>
+              <figure class="pm-shot">
+                <a href="<?=$v['image'];?>"><img src="<?=$v['image'];?>" alt="<?=$v['name'];?>" loading="lazy" /></a>
+                <figcaption>
+                  <strong><?=$v['name'];?></strong>
+                  <span class="adm-pill adm-pill-<?=$pm_tone[$v['status']];?>"><i class="fas fa-tag"></i><?=$v['version'];?></span>
+                  <form action="<?=getURLbyTags($this->page);?>" method="post" onsubmit="return confirm('<?=i18n('Do you really want to delete this screenshot?');?>');">
+                    <input type="hidden" name="id" value="<?=$v['id'];?>" />
+                    <input type="hidden" name="delete-screenshot" value="valid" />
+                    <button type="submit" class="ms-icon-btn adm-danger" title="<?=i18n('Delete');?>" aria-label="<?=i18n('Delete');?>"><i class="far fa-trash-alt"></i></button>
+                  </form>
+                </figcaption>
+              </figure>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="tk-empty"><i class="fas fa-image"></i><p><?=i18n('No picture yet.');?></p></div>
+        <?php endif; ?>
+      </section>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
-
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Screenshots');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-
-              <table style="width: 100%;">
-                <tbody>
-                <?php $i = 0; ?>
-                <?php foreach ($screenshots as $v): ?>
-                  <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-                  <tr>
-                    <td class="border_bottom_dotted <?=$cl;?> center" style="width: 60px;"><a href="<?=$v['image'];?>"><img src="<?=$v['image'];?>" alt="screenshot" style="width: 50px;" /></a></td>
-                    <td class="border_bottom_dotted <?=$cl;?>" style="width: 60%;"><strong><?=$v['name'];?></strong></td>
-                    <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;background-color: #<?=$v['color'];?>;"><?=$v['version'];?></td>
-                    <td class="border_bottom_dotted <?=$cl;?> center">
-                      <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
-                        <form action="<?=getURLbyTags($this->page);?>" method="post">
-                          <p style="padding:0;margin:0;">
-                            <input type="hidden" name="id" value="<?=$v['id'];?>" />
-                            <input type="hidden" name="delete-screenshot" value="valid" />
-                            <input type="image" src="public/images/icons/delete.png" style="margin:0;"
-                              onclick="javascript: return confirm('<?=i18n('Do you really want to delete this screenshot?');?>');" />
-                          </p>
-                        </form>
-                      </div>
-                    </td>
-                  </tr>
-                  <?php $i ++; ?>
+        <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data" class="tk-card pm-add">
+          <h2><i class="fas fa-plus"></i><?=i18n('Add a screenshot');?></h2>
+          <div class="pm-grid2">
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Name');?></span>
+              <input type="text" name="name" required="required" class="adm-input" placeholder="<?=i18n('Main window');?>" />
+            </label>
+            <label class="fm-field">
+              <span class="fm-label"><?=i18n('Version');?></span>
+              <select name="version" class="adm-input">
+                <?php foreach ($versions as $key => $value): ?>
+                  <option value="<?=$key;?>"><?=$value;?></option>
                 <?php endforeach; ?>
-                </tbody>
-              </table>
+              </select>
+            </label>
+          </div>
+          <div class="fm-field pm-source" data-pm-source="1">
+            <span class="fm-label"><?=i18n('Picture');?></span>
+            <span class="pm-seg">
+              <label><input type="radio" name="file" value="upload" checked="checked" /><span><i class="fas fa-upload"></i> <?=i18n('Upload a file');?></span></label>
+              <label><input type="radio" name="file" value="url" /><span><i class="fas fa-link"></i> <?=i18n('Link to a file');?></span></label>
+            </span>
+            <label class="pm-drop" data-pm-for="upload">
+              <i class="fas fa-file-image"></i>
+              <span data-pm-file><?=i18n('Choose a picture');?></span>
+              <input name="file_upload" type="file" accept="image/*" />
+            </label>
+            <input name="file_url" type="url" class="adm-input" data-pm-for="url" placeholder="https://" />
+          </div>
+          <div class="fm-actions">
+            <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-check"></i><?=i18n('Add this picture');?></button>
+          </div>
+        </form>
+      <?php endif; ?>
+    </div>
 
-              <p>&nbsp;</p>
+    <aside class="tk-side">
+      <?=pm_side_nav($dbname, $prjname, 'screenshots');?>
+    </aside>
+  </div>
+</div>
 
-              <h2><?=i18n('Add a screenshot');?></h2>
-
-              <?php if (!$has_versions): ?>
-                <p><?=i18n(' This project has no version. You could not add a screenshot! ');?></p>
-              <?php else: ?>
-                <?php if (is_string($form_error)): ?>
-                  <div class="box error"><?=$form_error;?></div>
-                <?php endif; ?>
-              
-                <?php if (is_string($form_info)): ?>
-                  <div class="box info"><?=$form_info;?></div>
-                <?php endif; ?>
-
-                <form action="<?=getURLbyTags($this->page);?>" method="post" enctype="multipart/form-data">
-                  <table style="width: 100%;">
-                    <tr>
-                      <td>
-                        <strong><?=i18n('Name: ');?><span style="color: red;">&nbsp;*</span></strong><br />&nbsp;
-                        <input type="text" name="name" style="margin-bottom: 5px;width: 200px;" /><br />
-
-                        <strong><?=i18n('Version: ');?><span style="color: red;">&nbsp;*</span></strong><br />&nbsp;
-                        <select name="version" style="margin-bottom: 8px;width: 205px;margin-right: 40px;">
-                          <?php foreach ($versions as $key => $value): ?>
-                            <option value="<?=$key;?>"><?=$value;?></option>
-                          <?php endforeach; ?>
-                        </select>
-                      </td>
-                      <td>
-                        <strong><?=i18n('File');?><span style="color: red;">&nbsp;*</span></strong>
-                        <span style="display: block;padding: 5px;margin-left: 10px;" class="border_left_dotted">
-                          <label><input type="radio" name="file" value="upload" checked="checked" /><strong>&nbsp;<?=('By upload:');?></strong></label><br />
-                          <input name="file_upload" type="file" style="margin-bottom: 5px;width: 200px;" /><br />
- 
-                          <label><input type="radio" name="file" value="url" /><strong>&nbsp;<?=('By URL:');?></strong></label><br />
-                          <input name="file_url" type="text" style="margin-bottom: 5px;width: 200px;" />
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input style="width: 200px;margin-top: 10px;" class="submit" type="submit" value="<?=i18n('Add this picture');?>" />
-                      </td>
-                    </tr>
-                  </table>
-                </form>
-              <?php endif; ?>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+<script type="text/javascript">
+//<![CDATA[
+document.querySelectorAll('[data-pm-source]').forEach(function (box) {
+  var sync = function () {
+    var checked = box.querySelector('input[name=file]:checked');
+    box.querySelectorAll('[data-pm-for]').forEach(function (field) {
+      field.hidden = (!checked || field.getAttribute('data-pm-for') != checked.value);
+    });
+  };
+  box.querySelectorAll('input[name=file]').forEach(function (r) { r.addEventListener('change', sync); });
+  sync();
+});
+document.querySelectorAll('label.pm-drop input[type=file]').forEach(function (input) {
+  input.addEventListener('change', function () {
+    if (input.files.length)
+      input.parentNode.querySelector('[data-pm-file]').textContent = input.files[0].name;
+  });
+});
+//]]>
+</script>

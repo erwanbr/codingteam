@@ -1,178 +1,84 @@
-<h1><?=i18n('Dashboard for %(nick)s', array('nick' => $nick));?></h1>
+<?php require_once(CT_BASEDIR.'/inc/modules/dashboard/nav.php'); ?>
+<?php $pm_edit = ($_view != 'default'); ?>
+<div class="tk adm pm">
+  <?php if ($pm_edit): ?>
+    <nav class="tk-crumbs">
+      <a href="dashboard"><?=i18n('Dashboard');?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/edit/<?=$dbname;?>"><?=$prjname;?></a><span class="tk-crumbs-sep">/</span>
+      <a href="dashboard/news/<?=$dbname;?>"><?=i18n('News');?></a><span class="tk-crumbs-sep">/</span>
+      <span><?=$name;?></span>
+    </nav>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('Edit %(name)s', array('name' => $name));?></h1>
+      </div>
+      <div class="tk-head-actions">
+        <a class="tk-btn" href="dashboard/news/<?=$dbname;?>"><i class="fas fa-arrow-left"></i><?=i18n('All the news');?></a>
+      </div>
+    </header>
+  <?php else: ?>
+    <?=pm_crumbs($dbname, $prjname, i18n('News'));?>
+    <header class="tk-head">
+      <div class="tk-head-title">
+        <h1><?=i18n('News');?></h1>
+        <p><?=i18n('Tell the users what is new.');?></p>
+      </div>
+      <div class="tk-head-actions">
+        <a class="tk-btn tk-btn-primary" href="dashboard/news/<?=$dbname;?>#pm-write"><i class="fas fa-pen"></i><?=i18n('Write a post');?></a>
+      </div>
+    </header>
+  <?php endif; ?>
 
-<p class="spacer">&nbsp;</p>
+  <div class="tk-layout">
+    <div class="tk-main">
+      <?php if (!$pm_edit): ?>
+        <section class="tk-card">
+          <h2><i class="fas fa-newspaper"></i><?=i18n('Posts');?><span class="tk-count"><?=count($news);?></span></h2>
+          <?php if ($news): ?>
+            <div class="adm-rows">
+              <?php foreach ($news as $v): ?>
+                <div class="adm-row pm-download">
+                  <span class="adm-module-icon"><i class="far fa-newspaper"></i></span>
+                  <span class="pm-feature-text">
+                    <a href="<?=$v['link'];?>"><strong><?=$v['title'];?></strong></a>
+                    <small><?=$v['date'];?> · <a href="users/show/<?=$v['author'];?>">@<?=$v['author'];?></a></small>
+                  </span>
+                  <span class="pm-admin-actions">
+                    <a class="ms-icon-btn" href="dashboard/news/<?=$dbname;?>/?edit=<?=$v['id'];?>" title="<?=i18n('Edit');?>" aria-label="<?=i18n('Edit');?>"><i class="fas fa-pen"></i></a>
+                    <form action="<?=getURLbyTags($this->page);?>" method="post" onsubmit="return confirm('<?=i18n('Do you really want to delete this post?');?>');">
+                      <input type="hidden" name="id" value="<?=$v['id'];?>" />
+                      <input type="hidden" name="delete-post" value="valid" />
+                      <button type="submit" class="ms-icon-btn adm-danger" title="<?=i18n('Delete');?>" aria-label="<?=i18n('Delete');?>"><i class="far fa-trash-alt"></i></button>
+                    </form>
+                  </span>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?>
+            <div class="tk-empty"><i class="fas fa-newspaper"></i><p><?=i18n('No post yet.');?></p></div>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
-<h2><?=i18n('Dashboard');?> → <?=$prjname;?></h2>
+      <form action="" method="post" id="form" class="tk-card pm-add">
+        <h2 id="pm-write"><i class="fas fa-pen"></i><?=($pm_edit ? i18n('Post') : i18n('Add a new post'));?></h2>
+        <label class="fm-field">
+          <span class="fm-label"><?=i18n('Title');?></span>
+          <input type="text" maxlength="255" name="title" value="<?=$title;?>" required="required" class="adm-input" />
+        </label>
+        <div class="fm-field">
+          <span class="fm-label"><?=i18n('Content');?></span>
+          <?=$textview;?>
+        </div>
+        <div class="fm-actions">
+          <?php if ($pm_edit): ?><a class="tk-btn" href="dashboard/news/<?=$dbname;?>"><?=i18n('Cancel');?></a><?php endif; ?>
+          <button type="submit" class="tk-btn tk-btn-primary"><i class="fas fa-check"></i><?=($pm_edit ? i18n('Save the post') : i18n('Publish the post'));?></button>
+        </div>
+      </form>
+    </div>
 
-<table style="width: 100%;">
-  <tr>
-    <td style="vertical-align: top;width: 22%;">
-
-      <table style="width: 100%;margin-bottom: 20px;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=i18n('Administration');?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-versions.png" alt="vm" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/versions/<?=$dbname;?>"><strong><?=i18n('Versions, milestones');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/accessrights.png" alt="ar" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/accessrights/<?=$dbname;?>"><strong><?=i18n('Access rights');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/settings.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/features/<?=$dbname;?>"><strong><?=i18n('Features');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/user-briefcase.png" alt="func" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/briefcase/<?=$dbname;?>"><strong><?=i18n('Briefcase');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/project-download.png" alt="dwl" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/downloads/<?=$dbname;?>"><strong><?=i18n('Downloads');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-i18n.png" alt="i18n" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/i18n/<?=$dbname;?>"><strong><?=i18n('Internationalization');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/project-news.png" alt="news" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/news/<?=$dbname;?>"><strong><?=i18n('News');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-bottom: 10px;" class="border_bottom">
-              <img src="public/images/icons/picture.png" alt="shot" style="float: left;padding-right: 5px;" />
-              <a href="dashboard/screenshots/<?=$dbname;?>"><strong><?=i18n('Screenshots');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;padding-top: 10px;">
-              <img src="public/images/icons/user-projectadd.png" alt="edit" style="float: left;padding-right: 5px;" />
-              <a href="projects/add/<?=$dbname;?>"><strong><?=i18n('Edit the project');?></strong>
-              </a>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="width: 65%;">
-              <img src="public/images/icons/delete.png" alt="delete" style="float: left;padding-right: 5px;" />
-              <a href="projects/delete/<?=$dbname;?>"><strong><?=i18n('Delete the project');?></strong>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </td>
-    <td style="vertical-align: top;width: 68%;">
-
-      <table style="width: 100%;">
-        <thead>
-          <tr>
-            <th colspan="4"><?=( ($_view == 'default') ? i18n('News') : i18n('Edit %(name)s', array('name' => $name)) );?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="reportbox">
-
-              <?php if ($_view == 'default'): ?>
-                <table style="width: 100%;">
-                  <thead>
-                    <tr>
-                      <th class="current-th"><?=i18n('Title');?></th>
-                      <th><?=i18n('Author');?></th>
-                      <th><?=i18n('Date');?></th>
-                      <th>&nbsp;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  <?php $i = 0; ?>
-                  <?php foreach ($news as $v): ?>
-                    <?php (($i & 1) ? $cl = 'background_table_second' : $cl = 'background_table_first'); ?>
-                    <tr>
-                      <td class="border_bottom_dotted <?=$cl;?>" style="width: 60%;"><a href="<?=$v['link'];?>"><strong><?=$v['title'];?></strong></a></td>
-                      <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><a href="users/show/<?=$v['author'];?>"><?=$v['author'];?></a></td>
-                      <td class="border_bottom_dotted <?=$cl;?> center" style="width: 20%;"><?=$v['date'];?></td>
-                      <td class="border_bottom_dotted <?=$cl;?>">
-                        <div style="display:block;width:50px;margin-left:auto;margin-right:auto;">
-                          <form action="<?=getURLbyTags($this->page);?>/" method="get">
-                            <p style="padding:0;margin:0;float:left;padding-right:5px;">
-                              <input type="hidden" name="edit" value="<?=$v['id'];?>" />
-                              <input type="image" src="public/images/icons/edit.png" style="margin:0;" />
-                            </p>
-                          </form>
-                          <form action="<?=getURLbyTags($this->page);?>" method="post">
-                            <p style="padding:0;margin:0;">
-                              <input type="hidden" name="id" value="<?=$v['id'];?>" />
-                              <input type="hidden" name="delete-post" value="valid" />
-                              <input type="image" src="public/images/icons/delete.png" style="margin:0;"
-                                onclick="javascript: return confirm('<?=i18n('Do you really want to delete this post?');?>');" />
-                            </p>
-                          </form>
-                        </div>
-                      </td>
-                    </tr>
-                    <?php $i ++; ?>
-                  <?php endforeach; ?>
-                  </tbody>
-                </table>
-
-                <p>&nbsp;</p>
-
-                <h2><?=i18n('Add a new post');?></h2>
-              <?php endif; ?>
-
-                <form action="" method="post" id="form">
-                  <p>
-                    <strong><?=i18n('Post title:');?></strong><br />
-                    <input type="text" style="width:200px;" maxlength="255" name="title" value="<?=$title;?>" />
-                    <br /><br />
-                    <strong><?=i18n('Content:');?></strong><br />
-                    <?=$textview;?>
-                    <br /><br />
-
-                    <input class="submit" style="width: 100px;font-weight: bold;" type="submit" value="<?=i18n('Set up');?>" />
-                  </p>
-                </form>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+    <aside class="tk-side">
+      <?=pm_side_nav($dbname, $prjname, 'news');?>
+    </aside>
+  </div>
+</div>
