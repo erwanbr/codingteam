@@ -17475,3 +17475,21 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   color: var(--ct-text-muted);
   opacity: 1;
 }
+
+/* Open card: one soft shadow, small enough to fade out before the edge
+   of the clipping, around the card and its detail */
+#page section.hm-life details.statcard[open] {
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+}
+
+#page section.hm-life div.statcard_detail {
+  box-shadow: 0 16px 28px -10px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  clip-path: inset(0 -48px -48px -48px);
+}
+
+@media (max-width: 800px) {
+  #page section.hm-life div.statcard_detail {
+    box-shadow: none;
+    clip-path: none;
+  }
+}
