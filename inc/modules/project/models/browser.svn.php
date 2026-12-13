@@ -248,6 +248,10 @@ class Svnbrowser extends CodeBrowser {
         else
             $cmd = 'svn pg svn:mime-type '.$p;
 
+        // Since Subversion 1.9 a missing property is an error: keep it out
+        // of the server log
+        $cmd .= ' 2>/dev/null';
+
         $output = self::cmdlaunch($cmd, FALSE);
 
         if ($output == "application/octet-stream\n")
