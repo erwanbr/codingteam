@@ -18,6 +18,7 @@
    Colours come from the palette (color.php); everything else (radii,
    shadows, motion, sizes) is shared here by screen.css and global.css. */
 :root {
+  color-scheme: {color_scheme};
   --ct-accent: {color_500};
   --ct-accent-soft: color-mix(in srgb, {color_500} 12%, transparent);
   --ct-accent-ring: color-mix(in srgb, {color_500} 28%, transparent);
@@ -133,7 +134,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* GLOBAL MENU */
 #globalmenu {
-  background: linear-gradient(180deg, {color_700} 0%, {color_800} 100%);
+  background: linear-gradient(180deg, {color_menu} 0%, {color_menu_end} 100%);
   width: var(--ct-menu-w);
   position: fixed;
   top: 0;
@@ -153,7 +154,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 #globalmenu li a {
-  color: {color_300};
+  color: rgba(255, 255, 255, 0.8);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -204,7 +205,7 @@ div#globalmenu #entries li a i {
   align-items: center;
   height: var(--ct-header-h);
   padding: 0 0 0 8px;
-  color: {color_200};
+  color: rgba(255, 255, 255, 0.92);
   font-weight: bold;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -244,7 +245,7 @@ html.ct-menu-collapsed #globalmenu li.title a i {
   margin-left: auto;
   margin-right: auto;
   display: block;
-  color: {color_400};
+  color: rgba(255, 255, 255, 0.55);
   margin-top: 6px;
 }
 
