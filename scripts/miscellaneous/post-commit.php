@@ -43,6 +43,21 @@ elseif (!empty($argv[1]) && preg_match('/^[0-9a-z_-]+$/D', $argv[1]))
 else
     exit('Error.');
 
+/**
+ * The tasks that a line of a commit message names after one of the keywords:
+ * "fixes #42", "closes #42, #43 and #44", "Resolved: #42", "corrige #42"...
+ */
+function commit_bug_ids ($line, $keywords)
+{
+    $ids = array();
+    if (preg_match_all('/(?<![\pL\pN_])(?:'.$keywords.')(?![\pL\pN_])\s*:?\s*(#[0-9]+(?:\s*(?:,|and|et|&)?\s*#[0-9]+)*)/iu', $line, $m))
+        foreach ($m[1] as $list)
+            if (preg_match_all('/#([0-9]+)/', $list, $n))
+                $ids = array_merge($ids, $n[1]);
+
+    return array_values(array_unique($ids));
+}
+
 // Find were we are
 $base = dirname(__FILE__);
 $whereis = '/scripts/miscellaneous';
@@ -160,10 +175,8 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         $lines = explode("\n", $log);
         foreach ($lines as $line)
         {
-            if (preg_match('/.*fixe[d|s] #([0-9]+).*/Di', $line, $ret))
-                if (isset($ret[1]))
+            foreach (commit_bug_ids($line, 'fix(?:es|ed)?|close[sd]?|resolve[sd]?|corrige|corrigée?s?|ferme|fermée?s?|résout|résolue?s?') as $bugid)
                 {
-                    $bugid = $ret[1];
 
                     // Get the bug
                     $bug_class = getClass('project.bugs', $ct_db);
@@ -221,10 +234,8 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                     }
                 }
 
-            if (preg_match('/.*reference[d|s]? #([0-9]+).*/Di', $line, $ret))
-                if (isset($ret[1]))
+            foreach (commit_bug_ids($line, 'reference[sd]?|refs?') as $bugid)
                 {
-                    $bugid = $ret[1];
 
                     // Get the bug
                     $bug_class = getClass('project.bugs', $ct_db);
