@@ -94,7 +94,8 @@ class View {
 
         // Meta tags
         $this->metatags = array('title'      => i18n('Timeline - %(name)s', array('name' => $this->name)),
-                                'feed'       => 'project/'.$this->dbname.'/timeline');
+                                'feed'       => 'project/'.$this->dbname.'/timeline',
+                                'javascript' => 'public/dashboard.js');
 
         // Timeline options
         if (isset($_GET['date']))
@@ -209,6 +210,26 @@ class View {
         $construct['tdate'] = htmlspecialchars($this->tdate);
         $construct['tdays'] = htmlspecialchars($this->tdays);
         $construct['tfeeds'] = $this->tfeeds;
+        $construct['tdbname'] = $this->dbname;
+        $construct['tdate_label'] = i18nDay($this->tdate, $this->lang);
+        $construct['ttoday'] = ($this->tdate == date('Y-m-d'));
+        $construct['tdefault'] = ($construct['ttoday'] && $this->tdays == 30 && !in_array(FALSE, $this->tfeeds, TRUE));
+        $construct['feed_rss'] = 'rss/project/'.$this->dbname.'/timeline'.$this->tlink;
+        $construct['feed_atom'] = 'atom/project/'.$this->dbname.'/timeline'.$this->tlink;
+
+        // The kinds of events, as on the dashboard
+        $construct['filters'] = array();
+        foreach (array('bugs'          => array(i18n('Bugs'), 'fas fa-bug', 'bugs'),
+                       'bugs-updates'  => array(i18n('Bugs updates'), 'fas fa-history', 'bugs'),
+                       'code'          => array(i18n('Code'), 'fas fa-code', 'browse'),
+                       'download'      => array(i18n('Download'), 'fas fa-download', 'download'),
+                       'news'          => array(i18n('News'), 'fas fa-newspaper', 'news'),
+                       'doc'           => array(i18n('Documentation'), 'fas fa-book', 'doc'),
+                       'forum'         => array(i18n('Forum'), 'fas fa-comments', 'forum'),
+                       'forum-answers' => array(i18n('Forum answers'), 'fas fa-reply', 'forum'),
+                       'i18n'          => array(i18n('Internationalization'), 'fas fa-globe-africa', 'i18n')) as $key => $f)
+            $construct['filters'][] = array('key' => $key, 'label' => $f[0], 'icon' => $f[1], 'kind' => $f[2],
+                                            'checked' => $this->tfeeds[$key]);
 
         // Feed
         $construct['feed'] = i18n('Feed subscription: %(rss)s or %(atom)s.',

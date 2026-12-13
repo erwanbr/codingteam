@@ -2,32 +2,57 @@
                          'news' => 'fa-newspaper', 'doc' => 'fa-book',
                          'browse' => 'fa-code', 'forum' => 'fa-comments',
                          'i18n' => 'fa-globe-africa'); ?>
+<?php $tl_nb = 0; foreach ($timeline as $output) $tl_nb += count($output[1]); ?>
 <div class="tl-header">
-  <h1><?=i18n('Timeline');?></h1>
-  <div class="feed"><?=$feed;?></div>
+  <div>
+    <h1><?=i18n('Timeline');?></h1>
+    <p class="tl-lead"><?=(($tl_nb == 1) ? i18n('1 event') : i18n('%(nb)d events', array('nb' => $tl_nb)));?> · <?=(($ttoday) ? i18n('last %(nb)d days', array('nb' => $tdays)) : i18n('%(nb)d days until %(date)s', array('nb' => $tdays, 'date' => $tdate_label)));?></p>
+  </div>
+  <div class="db-feeds tl-feeds">
+    <span><i class="fas fa-rss"></i><?=i18n('Follow this timeline');?></span>
+    <a href="<?=$feed_rss;?>" class="tk-btn tk-btn-small"><?=i18n('RSS');?></a>
+    <a href="<?=$feed_atom;?>" class="tk-btn tk-btn-small"><?=i18n('Atom');?></a>
+  </div>
 </div>
 
-<details class="tl-filters">
-  <summary><i class="fas fa-sliders-h fa-fw"></i><?=i18n('Configure this timeline');?><i class="fas fa-chevron-down tl-filters-more"></i></summary>
-  <form action="<?=getURLbyTags($this->page);?>/" method="get">
-    <div class="tl-filters-dates">
-      <label><span><?=i18n('View activity from:');?></span>
-        <input type="text" name="date" value="<?=$tdate;?>" size="10" /></label>
-      <label><span><?=i18n('Days back:');?></span>
-        <input type="text" name="days" value="<?=$tdays;?>" size="3" /></label>
+<section class="tk-card tl-filter">
+  <form action="project/<?=$tdbname;?>/timeline/" method="get" data-db-filter="1">
+    <div class="tl-filter-row">
+      <div class="tl-period" role="radiogroup" aria-label="<?=i18n('Period');?>">
+        <?php $tl_periods = array(7 => i18n('7 days'), 30 => i18n('30 days'), 90 => i18n('3 months'), 365 => i18n('1 year'));
+              if (!isset($tl_periods[(int)$tdays])) $tl_periods[(int)$tdays] = i18n('%(nb)d days', array('nb' => $tdays));
+              ksort($tl_periods); ?>
+        <?php foreach ($tl_periods as $nb => $label): ?>
+          <label><input type="radio" name="days" value="<?=$nb;?>"<?=(($nb == $tdays) ? ' checked="checked"' : '');?> /><span><?=$label;?></span></label>
+        <?php endforeach; ?>
+      </div>
+      <label class="tl-until">
+        <span><?=i18n('Until');?></span>
+        <input type="date" name="date" value="<?=$tdate;?>" max="<?=date('Y-m-d');?>" />
+      </label>
+      <?php if (!$tdefault): ?><a href="project/<?=$tdbname;?>/timeline" class="tl-reset"><i class="fas fa-undo"></i><?=i18n('Reset');?></a><?php endif; ?>
     </div>
-    <div class="tl-chips">
-      <?php foreach (array('forum' => 'Forum', 'forum-answers' => 'Forum answers',
-                           'download' => 'Download', 'news' => 'News',
-                           'bugs' => 'Bugs', 'bugs-updates' => 'Bugs updates',
-                           'doc' => 'Documentation', 'code' => 'Code',
-                           'i18n' => 'Internationalization') as $tkey => $tname): ?>
-        <label class="tl-chip"><input type="checkbox" name="<?=$tkey;?>" value="1" <?=(($tfeeds[$tkey]) ? 'checked="checked"' : '');?> /><?=i18n($tname);?></label>
+    <div class="db-kinds">
+      <?php foreach ($filters as $f): ?>
+        <label class="db-kind db-kind-<?=$f['kind'];?>">
+          <input type="checkbox" name="<?=$f['key'];?>" value="1"<?=(($f['checked']) ? ' checked="checked"' : '');?> />
+          <i class="<?=$f['icon'];?> fa-fw"></i><span><?=$f['label'];?></span>
+        </label>
       <?php endforeach; ?>
     </div>
-    <p><input type="submit" value="<?=i18n('Update');?>" class="submit" /></p>
+    <p class="db-filter-actions">
+      <button type="submit" class="tk-btn tk-btn-small tk-btn-primary"><i class="fas fa-check"></i><?=i18n('Update');?></button>
+    </p>
   </form>
-</details>
+</section>
+
+<?php if (!$timeline): ?>
+  <section class="tk-card tl-empty">
+    <i class="far fa-calendar"></i>
+    <p><?=i18n('Nothing happened over this period.');?></p>
+    <?php if (!$tdefault): ?><a href="project/<?=$tdbname;?>/timeline" class="tk-btn tk-btn-small"><?=i18n('Reset');?></a><?php endif; ?>
+  </section>
+<?php endif; ?>
 
 <?php foreach ($timeline as $output): ?>
   <section class="tl-day">

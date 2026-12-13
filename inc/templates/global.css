@@ -2452,102 +2452,117 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 }
 
 /* Settings of the project timeline */
-#page details.tl-filters {
+#page p.tl-lead {
+  margin: 2px 0 0 0;
+  color: var(--ct-text-muted);
+}
+
+#page div.tl-header div.tl-feeds {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+#page section.tl-filter {
   margin: 16px 0 8px 0;
-  border: 1px solid {color_200};
-  border-radius: var(--ct-radius-lg);
-  background-color: {color_100};
 }
 
-#page details.tl-filters summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  cursor: pointer;
-  list-style: none;
-  font-weight: bold;
-  color: {color_700};
-  border-radius: var(--ct-radius-lg);
+#page section.tl-filter form {
+  margin: 0;
 }
 
-#page details.tl-filters summary::-webkit-details-marker {
-  display: none;
-}
-
-#page details.tl-filters summary:hover {
-  color: {color_500};
-}
-
-#page details.tl-filters .tl-filters-more {
-  margin-left: auto;
-  transition: transform var(--ct-fast) ease;
-}
-
-#page details.tl-filters[open] .tl-filters-more {
-  transform: rotate(180deg);
-}
-
-#page details.tl-filters form {
-  padding: 4px 14px 14px 14px;
-  animation: ct-rise var(--ct-slow) var(--ct-ease);
-}
-
-#page div.tl-filters-dates {
+#page div.tl-filter-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
+  align-items: center;
+  gap: 10px 18px;
   margin-bottom: 12px;
 }
 
-#page div.tl-filters-dates label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-#page div.tl-filters-dates label span {
-  font-weight: bold;
-  font-size: 0.9em;
-}
-
-#page details.tl-filters p {
-  margin: 12px 0 0 0;
-}
-
-/* Kinds of events: checkboxes drawn as chips */
-#page div.tl-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-#page label.tl-chip {
+#page div.tl-period {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px 4px 8px;
-  border: 1px solid {color_300};
-  border-radius: 999px;
-  background-color: {color_50};
-  font-size: 0.9em;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: var(--ct-radius);
+  background-color: {color_100};
+  border: 1px solid var(--ct-line);
+}
+
+#page div.tl-period label {
+  position: relative;
   cursor: pointer;
-  user-select: none;
-  transition: background-color var(--ct-fast) ease, border-color var(--ct-fast) ease, color var(--ct-fast) ease;
 }
 
-#page label.tl-chip:hover {
-  border-color: {color_500};
+#page div.tl-period input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-#page label.tl-chip:has(input:checked) {
-  border-color: {color_500};
-  background-color: var(--ct-accent-soft);
+#page div.tl-period span {
+  display: block;
+  padding: 5px 12px;
+  border-radius: var(--ct-radius-sm);
+  color: {color_600};
+  font-size: 0.88em;
+  transition: background-color var(--ct-fast) ease, color var(--ct-fast) ease;
+}
+
+#page div.tl-period label:hover span {
   color: {color_900};
 }
 
-#page label.tl-chip input {
-  margin: 0;
+#page div.tl-period input:checked + span {
+  background-color: {color_50};
+  box-shadow: var(--ct-shadow-sm);
+  color: {color_900};
+  font-weight: bold;
+}
+
+#page div.tl-period input:focus-visible + span {
+  outline: 2px solid var(--ct-accent-ring);
+}
+
+#page label.tl-until {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: {color_600};
+  font-size: 0.88em;
+}
+
+#page label.tl-until input {
+  padding: 5px 8px;
+  border: 1px solid var(--ct-line-strong);
+  border-radius: var(--ct-radius-sm);
+  background-color: {color_50};
+  color: {color_900};
+  font-size: 1em;
+}
+
+#page a.tl-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.88em;
+}
+
+#page section.tl-empty {
+  margin-top: 16px;
+  padding: 32px 20px;
+  color: {color_600};
+  text-align: center;
+}
+
+#page section.tl-empty i {
+  margin-bottom: 8px;
+  color: {color_400};
+  font-size: 1.8em;
+}
+
+#page section.tl-empty p {
+  margin: 0 0 12px 0;
 }
 
 /* Days */

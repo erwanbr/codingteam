@@ -9377,3 +9377,33 @@ msgstr "Il y a %(nb)d ans"
 
 msgid "Since %(date)s · active one month"
 msgstr "Depuis %(date)s · actif un mois"
+
+msgid "last %(nb)d days"
+msgstr "%(nb)d derniers jours"
+
+msgid "%(nb)d days until %(date)s"
+msgstr "%(nb)d jours jusqu’au %(date)s"
+
+msgid "7 days"
+msgstr "7 jours"
+
+msgid "30 days"
+msgstr "30 jours"
+
+msgid "3 months"
+msgstr "3 mois"
+
+msgid "1 year"
+msgstr "1 an"
+
+msgid "%(nb)d days"
+msgstr "%(nb)d jours"
+
+msgid "Until"
+msgstr "Jusqu’au"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Nothing happened over this period."
+msgstr "Rien ne s’est passé sur cette période."
