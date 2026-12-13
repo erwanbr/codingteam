@@ -338,3 +338,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+/* Palette switch of the account menu: light, dark or the one of the
+   system, kept in this browser; without a choice, the configuration
+   decides (see the inline script of main.tpl) */
+document.addEventListener('DOMContentLoaded', function () {
+  var group = document.querySelector('#header_page div.hm-palette');
+  if (!group)
+    return;
+
+  var root = document.documentElement;
+  var buttons = group.querySelectorAll('button[data-palette]');
+  var show = function () {
+    var current = root.getAttribute('data-palette') || group.getAttribute('data-default');
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-checked', (b.getAttribute('data-palette') == current) ? 'true' : 'false');
+    });
+  };
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-palette');
+      root.setAttribute('data-palette', p);
+      try { localStorage.setItem('ct-palette', p); } catch (e) {}
+      show();
+    });
+  });
+  show();
+});

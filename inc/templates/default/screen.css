@@ -1282,6 +1282,46 @@ a#page_add_content:hover span.title {
   color: #e5484d;
 }
 
+#header_page div.hm-palette {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 8px 4px 2px 10px;
+  border-top: 1px solid {color_200};
+}
+
+#header_page div.hm-palette span {
+  flex: 1;
+  color: {color_800};
+  font-size: 0.93em;
+}
+
+#header_page div.hm-palette button {
+  width: 34px;
+  height: 30px;
+  border-radius: var(--ct-radius);
+  background: transparent;
+  color: {color_600};
+  cursor: pointer;
+  transition: background-color var(--ct-fast) var(--ct-ease), color var(--ct-fast) var(--ct-ease);
+}
+
+#header_page div.hm-palette button:hover {
+  background-color: var(--ct-accent-soft);
+  color: {color_900};
+}
+
+#header_page div.hm-palette button[aria-checked="true"] {
+  background-color: {color_500};
+  color: #fff;
+}
+
+#header_page div.hm-palette button:focus-visible {
+  outline: 2px solid var(--ct-accent-ring);
+  outline-offset: 1px;
+}
+
 /* The login form */
 #header_page form.hm-form {
   display: flex;

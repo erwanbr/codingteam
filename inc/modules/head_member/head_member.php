@@ -213,6 +213,12 @@ class head_member {
                     $item('teams/create', 'fas fa-users', i18n('Create a team')).
                     ((is_level($_SESSION['id'], 'administrator', $this->ct_db)) ? $item('admin', 'fas fa-shield-alt', i18n('Administration')) : '').'
                   </nav>
+                  <div class="hm-palette" role="radiogroup" aria-label="'.i18n('Theme').'" data-default="'.htmlspecialchars(CT_TEMPLATE_COLORPALETTE).'">
+                    <span>'.i18n('Theme').'</span>
+                    <button type="button" role="radio" data-palette="light" title="'.i18n('Light').'" aria-label="'.i18n('Light').'"><i class="fas fa-sun"></i></button>
+                    <button type="button" role="radio" data-palette="dark" title="'.i18n('Dark').'" aria-label="'.i18n('Dark').'"><i class="fas fa-moon"></i></button>
+                    <button type="button" role="radio" data-palette="system" title="'.i18n('Same as the system').'" aria-label="'.i18n('Same as the system').'"><i class="fas fa-desktop"></i></button>
+                  </div>
                   <nav class="hm-links">'.
                     $item('users/logout', 'fas fa-sign-out-alt', i18n('Log out')).'
                   </nav>

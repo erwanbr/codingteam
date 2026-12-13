@@ -9287,3 +9287,15 @@ msgstr "Assistant d'IA"
 
 msgid "Written with the help of %(ai)s"
 msgstr "Écrit avec l'aide de %(ai)s"
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Same as the system"
+msgstr "Comme le système"

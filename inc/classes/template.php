@@ -1029,15 +1029,38 @@ class Template {
         $input_css = file_get_contents(CT_BASEDIR.implode('/', $this->page));
 
         require_once(CT_BASEDIR.'/inc/templates/'.CT_TEMPLATE_THEME.'/color.php');
-        $palette = $color_palette[$colorpalette];
+        if (!isset($color_palette[$colorpalette]))
+            $colorpalette = array_key_first($color_palette);
 
-        // Edit the CSS
-        foreach ($palette as $key => $value)
+        /* The colours become CSS variables, so that a user can choose a
+         * palette other than the one of the configuration (data-palette
+         * on the html element, set by functions.js): "system" follows the
+         * light or dark mode of the device.
+         */
+        $vars = function ($palette) {
+            $out = '';
+            foreach ($palette as $key => $value)
+                $out .= '--ct-'.$key.': '.$value.'; ';
+            return $out;
+        };
+        $search = $replace = array();
+        foreach ($color_palette[$colorpalette] as $key => $value)
         {
             $search[] = '{'.$key.'}';
-            $replace[] = $value;
+            $replace[] = 'var(--ct-'.$key.')';
         }
+        $head = ':root { '.$vars($color_palette[$colorpalette])."}\n";
+        foreach ($color_palette as $name => $palette)
+            $head .= 'html[data-palette="'.$name.'"] { '.$vars($palette)."}\n";
+        if (isset($color_palette['light'], $color_palette['dark']))
+            $head .= 'html[data-palette="system"] { '.$vars($color_palette['light'])."}\n".
+                     '@media (prefers-color-scheme: dark) { html[data-palette="system"] { '.
+                     $vars($color_palette['dark'])."} }\n";
+
+        // @import must stay at the top of the style sheet
         $css = str_replace($search, $replace, $input_css);
+        if (preg_match('/^(\s*(?:\/\*.*?\*\/\s*)*(?:@import[^;]+;\s*)*)/s', $css, $m))
+            $css = $m[1].$head.substr($css, strlen($m[1]));
 
         // Create the CSS document
         Header("Content-Type: text/css; charset=utf-8");
