@@ -1,4 +1,4 @@
-// Statistics: the activity chart (Chart.js 2)
+// Statistics: the activity chart (Chart.js 2.9)
 (function () {
   'use strict';
 
