@@ -116,7 +116,44 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                                   'SQL'                     => 'sql',
                                   'Tcl/Tk'                  => 'tcl',
                                   'Visual Basic'            => 'vb',
-                                  'XML'                     => 'xml');
+                                  'XML'                     => 'xml',
+                                  // The names of the recent versions of cloc
+                                  'JavaScript'              => 'javascript',
+                                  'Objective-C'             => 'objc',
+                                  'Bourne Shell'            => 'bash',
+                                  'Korn Shell'              => 'bash',
+                                  'zsh'                     => 'bash',
+                                  'make'                    => 'make',
+                                  'CMake'                   => 'cmake',
+                                  'Go'                      => 'go',
+                                  'Rust'                    => 'rust',
+                                  'Kotlin'                  => 'kotlin',
+                                  'Swift'                   => 'swift',
+                                  'Dart'                    => 'dart',
+                                  'Vala'                    => 'vala',
+                                  'OCaml'                   => 'ocaml',
+                                  'F#'                      => 'fsharp',
+                                  'Erlang'                  => 'erlang',
+                                  'Clojure'                 => 'clojure',
+                                  'CoffeeScript'            => 'coffeescript',
+                                  'Julia'                   => 'julia',
+                                  'R'                       => 'rsplus',
+                                  'Scheme'                  => 'scheme',
+                                  'Racket'                  => 'racket',
+                                  'Prolog'                  => 'prolog',
+                                  'Smalltalk'               => 'smalltalk',
+                                  'PowerShell'              => 'powershell',
+                                  'Visual Basic .NET'       => 'vbnet',
+                                  'Raku'                    => 'perl6',
+                                  'QML'                     => 'qml',
+                                  'Sass'                    => 'sass',
+                                  'SCSS'                    => 'sass',
+                                  'GLSL'                    => 'glsl',
+                                  'VHDL'                    => 'vhdl',
+                                  'Verilog-SystemVerilog'   => 'verilog',
+                                  'Haxe'                    => 'haxe',
+                                  'TeX'                     => 'latex',
+                                  'YAML'                    => 'yaml');
 
     // Database connection
     require($basedir.'/inc/classes/db.php');
@@ -141,59 +178,72 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
         echo 'Creating stats for '.$dbname.'…';
 
         // Do we really need to do the job?
+        $new_latest_commit = $last_commit_id = NULL;
+        $commits_cl = getClass('projects.commits', $ct_db);
+        $latest = $commits_cl->getLatests($prj['id'], 1);
+        if (count($latest) == 1)
+            $new_latest_commit = $latest[0]['id'];
+
         $datafile = $basedir.'/public/codestats/reports/'.$dbname;
         if (is_file($datafile))
         {
-            // Get the latest commit
-            $commits_cl = getClass('projects.commits', $ct_db);
-            $latest = $commits_cl->getLatests($prj['id'], 1);
-            if (count($latest) == 1)
-                $new_latest_commit = $latest[0]['id'];
-
-            // Get the latest stored commit
-            $content = unserialize(file_get_contents($datafile));
-            if (array_key_exists('last_commit_id', $content))
+            $content = @unserialize(file_get_contents($datafile));
+            if (is_array($content) && array_key_exists('last_commit_id', $content))
                 $last_commit_id = $content['last_commit_id'];
 
-            // Compare these values
-            if (isset($new_latest_commit) && isset($last_commit_id))
+            if (!is_null($new_latest_commit) && $new_latest_commit == $last_commit_id)
             {
-                if ($new_latest_commit == $last_commit_id)
-                {
-                    echo " nothing new over there.\n";
-                    $global_statistics['delayed'] += 1;
-                    continue;
-                }
+                echo " nothing new over there.\n";
+                $global_statistics['delayed'] += 1;
+                continue;
             }
         }
 
-        // Get the sources
-        if ($scm == 'subversion' && is_dir($basedir.'/public/svn/'.$dbname))
-        {
-            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
-                $command = 'svn co '.CT_SVN_SUBDOMAIN.CT_SVN_LOCATION.$dbname;
-            else
-                $command = 'svn up';
+        /* Get the sources of the main line only, straight from the
+         * repository of the forge, without their history: the other
+         * branches and the tags would count the same code several times.
+         *  - Subversion: trunk/ if it exists, else the whole repository;
+         *  - Git: main, else master, else the branch of HEAD;
+         *  - Mercurial: default, else main.
+         */
+        $tempfile = $basedir.'/public/codestats/temp/'.$dbname;
+        exec('rm -rf '.escapeshellarg($tempfile));
+        $repo = FALSE;
+        $command = FALSE;
 
-            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
+        if ($scm == 'subversion' && is_dir($repo = $basedir.'/public/svn/'.$dbname))
+        {
+            $url = 'file://'.$repo;
+            exec('svn ls '.escapeshellarg($url.'/trunk').' >/dev/null 2>&1', $out, $code);
+            if ($code == 0)
+                $url .= '/trunk';
+            $command = 'svn export --quiet --force '.escapeshellarg($url).' '.escapeshellarg($tempfile);
         }
-        elseif ($scm == 'mercurial' && is_dir($basedir.'/public/hg/'.$dbname))
+        elseif ($scm == 'git' && is_dir($repo = $basedir.'/public/git/'.$dbname))
         {
-            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
-                $command = 'hg clone '.CT_HG_SUBDOMAIN.CT_HG_LOCATION.$dbname;
-            else
-                $command = 'hg pull';
-
-            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
+            $git = 'GIT_DIR='.escapeshellarg($repo).' git ';
+            $branch = FALSE;
+            foreach (array('main', 'master') as $name)
+            {
+                exec($git.'show-ref --verify --quiet '.escapeshellarg('refs/heads/'.$name), $out, $code);
+                if ($code == 0)
+                {
+                    $branch = $name;
+                    break;
+                }
+            }
+            if (!$branch)
+                $branch = trim((string)shell_exec($git.'symbolic-ref --short HEAD 2>/dev/null'));
+            if ($branch !== '')
+                $command = 'mkdir -p '.escapeshellarg($tempfile).' && '.$git.'archive '.
+                           escapeshellarg('refs/heads/'.$branch).' | tar -x -C '.escapeshellarg($tempfile);
         }
-        elseif ($scm == 'git' && is_dir($basedir.'/public/git/'.$dbname))
+        elseif ($scm == 'mercurial' && is_dir($repo = $basedir.'/public/hg/'.$dbname))
         {
-            if (!is_dir($basedir.'/public/codestats/temp/'.$dbname))
-                $command = 'git clone '.CT_GIT_SUBDOMAIN.CT_GIT_LOCATION.$dbname;
-            else
-                $command = 'git pull';
-
-            exec('cd '.$basedir.'/public/codestats/temp && '.$command);
+            $hg = 'hg --cwd '.escapeshellarg($repo).' ';
+            $branch = (trim((string)shell_exec($hg.'log -r '.escapeshellarg('max(branch(default))').' --template x 2>/dev/null')) === 'x')
+                    ? 'default' : 'main';
+            $command = $hg.'archive -r '.escapeshellarg('max(branch('.$branch.'))').' --type files '.escapeshellarg($tempfile);
         }
 
         $stats = array('total' => array('files'         => 0,
@@ -202,7 +252,9 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
                                         'lines_comment' => 0,
                                         'comment_ratio' => 0));
 
-        $tempfile = $basedir.'/public/codestats/temp/'.$dbname;
+        if ($command)
+            exec($command.' 2>/dev/null');
+
         if (!is_dir($tempfile))
         {
             echo " no repository.\n";
@@ -210,30 +262,22 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
             continue;
         }
 
-        // If SCM is Subversion, try to select the trunk
-        if ($scm == 'subversion')
-        {
-            $n = $tempfile .= '/trunk';
-            if (is_dir($n))
-                $tempfile = $n;
-        }
-
         ob_start();
-        passthru('cloc --quiet --xml '.$tempfile.' 2>/dev/null');
+        passthru('cloc --quiet --xml '.escapeshellarg($tempfile).' 2>/dev/null');
         $return = ob_get_clean();
 
-        $cleaning = explode("\n", $return);
-        array_shift($cleaning);
-        $clean_return = implode("\n", $cleaning);
+        // Only the XML document, whatever cloc writes before it
+        $start = strpos((string)$return, '<?xml');
+        $xml = ($start === FALSE) ? FALSE : @simplexml_load_string(substr($return, $start));
 
-        if (empty($clean_return))
+        if (!$xml || !isset($xml->languages))
         {
+            exec('rm -rf '.escapeshellarg($tempfile));
             echo " cloc returned nothing.\n";
             $global_statistics['failures'] += 1;
             continue;
         }
 
-        $xml = simplexml_load_string($clean_return);
         $stats['languages'] = array();
 
         foreach ($xml->languages->language as $language)
@@ -287,10 +331,10 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
             $lang['percentage']['lines_comment'] = round($p_lines_comment, 2);
         }
 
-        $p_ratio = $stats['total']['lines_comment'] / $stats['total']['lines'] * 100;
+        $p_ratio = ($stats['total']['lines'] > 0) ? $stats['total']['lines_comment'] / $stats['total']['lines'] * 100 : 0;
         $stats['total']['comment_ratio'] = round($p_ratio, 2);
 
-        if (isset($new_latest_commit))
+        if (!is_null($new_latest_commit))
             $stats['last_commit_id'] = $new_latest_commit;
 
         $stats_serialized = serialize($stats);
@@ -298,7 +342,7 @@ if (mb_substr($base, $length, mb_strlen($base)) == $whereis)
 
         $prj_class->unload();
         deleteCacheVersion('/project/'.$dbname.'/statistics', TRUE);
-        exec('rm -rf '.$basedir.'/public/codestats/temp/'.$dbname);
+        exec('rm -rf '.escapeshellarg($tempfile));
         echo " ok.\n";
         $global_statistics['successes'] += 1;
     }
