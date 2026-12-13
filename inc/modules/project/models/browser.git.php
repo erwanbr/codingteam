@@ -77,7 +77,7 @@ class Gitbrowser extends CodeBrowser {
         if (is_array($this->manifest))
             return $this->manifest;
 
-        $out = self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).' git ls-tree '.
+        $out = self::cmdlaunch('GIT_DIR='.escapeshellarg($this->git).' git -c core.quotePath=false ls-tree '.
                                '-rl --full-tree '.escapeshellarg($tree));
 
         $exp = explode("\n", $out, -1);
@@ -372,7 +372,7 @@ class Gitbrowser extends CodeBrowser {
         if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
             return $sum;
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff --name-status --no-renames '.
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git -c core.quotePath=false diff --name-status --no-renames '.
                escapeshellarg($prev_rev).' '.escapeshellarg($next_rev).self::shellPath($path).
                ' 2>/dev/null';
 
@@ -474,7 +474,7 @@ class Gitbrowser extends CodeBrowser {
         if (!self::isRevision($prev_rev) || !self::isRevision($next_rev))
             return '';
 
-        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git diff -p --no-renames '.escapeshellarg($prev_rev).' '.
+        $cmd = 'GIT_DIR='.escapeshellarg($this->git).' git -c core.quotePath=false diff -p --no-renames '.escapeshellarg($prev_rev).' '.
                escapeshellarg($next_rev).self::shellPath($path).' 2>/dev/null';
 
         $output = self::cmdlaunch($cmd, FALSE);
