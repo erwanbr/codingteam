@@ -90,10 +90,23 @@
 
     <section class="tk-card db-card db-filter">
       <h2><i class="fas fa-filter"></i><?=i18n('Filter the timeline');?>
-        <?php if (!$all_kinds): ?><a href="dashboard/" class="db-reset"><?=i18n('Show all');?></a><?php endif; ?>
+        <?php if (!$tdefault): ?><a href="dashboard/" class="db-reset"><?=i18n('Reset');?></a><?php endif; ?>
       </h2>
-      <p class="db-hint"><?=i18n('Choose the events shown from your projects, over the last %(nb)d days.', array('nb' => $days));?></p>
+      <p class="db-hint"><?=(($ttoday) ? i18n('Choose the events shown from your projects, over the last %(nb)d days.', array('nb' => $days))
+                                       : i18n('Choose the events shown from your projects, over %(nb)d days until %(date)s.', array('nb' => $days, 'date' => $tdate_label)));?></p>
       <form action="<?=getURLbyTags($this->page);?>/" method="get" data-db-filter="1">
+        <div class="tl-period db-period" role="radiogroup" aria-label="<?=i18n('Period');?>">
+          <?php $db_periods = array(7 => i18n('7 days'), 30 => i18n('30 days'), 90 => i18n('3 months'), 365 => i18n('1 year'));
+                if (!isset($db_periods[$days])) $db_periods[$days] = i18n('%(nb)d days', array('nb' => $days));
+                ksort($db_periods); ?>
+          <?php foreach ($db_periods as $nb => $label): ?>
+            <label><input type="radio" name="days" value="<?=$nb;?>"<?=(($nb == $days) ? ' checked="checked"' : '');?> /><span><?=$label;?></span></label>
+          <?php endforeach; ?>
+        </div>
+        <label class="tl-until db-until">
+          <span><?=i18n('Until');?></span>
+          <input type="date" name="date" value="<?=$tdate;?>" max="<?=date('Y-m-d');?>" />
+        </label>
         <div class="db-kinds">
           <?php foreach ($filters as $f): ?>
             <label class="db-kind db-kind-<?=$f['kind'];?>">

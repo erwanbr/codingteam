@@ -9407,3 +9407,12 @@ msgstr "Réinitialiser"
 
 msgid "Nothing happened over this period."
 msgstr "Rien ne s’est passé sur cette période."
+
+msgid "Choose the events shown from your projects, over %(nb)d days until %(date)s."
+msgstr "Choisissez les événements de vos projets à afficher, sur %(nb)d jours jusqu’au %(date)s."
+
+
+
+
+
+

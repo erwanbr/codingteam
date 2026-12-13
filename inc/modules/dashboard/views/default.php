@@ -76,8 +76,14 @@ class View {
         // Timeline
         $this->project_timeline = getClass('project.timeline', $this->ct_db);
 
+        // The period: the last 30 days unless another one is asked
         $this->tdate = date('Y-m-d');
+        if (isset($_GET['date']) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', (string)$_GET['date'], $d) &&
+            checkdate((int)$d[2], (int)$d[3], (int)$d[1]) && $_GET['date'] < $this->tdate)
+            $this->tdate = $_GET['date'];
         $this->tdays = 30;
+        if (isset($_GET['days']) && ctype_digit((string)$_GET['days']) && (int)$_GET['days'] >= 1)
+            $this->tdays = min(3650, (int)$_GET['days']);
 
         $feed = array('download', 'bugs', 'bugs-updates', 'news', 'doc',
                       'code', 'forum', 'forum-answers', 'i18n');
@@ -117,7 +123,7 @@ class View {
             else
                 $more .= '&amp;'.$key.'=0';
 
-        $this->tlink = '/?vars=yes'.$more.$finallink;
+        $this->tlink = '/?vars=yes&amp;days='.$this->tdays.$more.$finallink;
 
         // Get the global timeline
         $this->classadm = getClass('project.admins', $this->ct_db);
@@ -301,6 +307,10 @@ class View {
                                             'checked' => !empty($this->tfeeds[$key]));
         $construct['all_kinds'] = (count($this->f) == count($construct['filters']));
         $construct['days'] = $this->tdays;
+        $construct['tdate'] = $this->tdate;
+        $construct['ttoday'] = ($this->tdate == date('Y-m-d'));
+        $construct['tdate_label'] = i18nDay($this->tdate, $this->lang);
+        $construct['tdefault'] = ($construct['ttoday'] && $this->tdays == 30 && $construct['all_kinds']);
 
         // Feed
         $construct['feed_rss'] = 'rss/dashboard/default'.$this->tlink;

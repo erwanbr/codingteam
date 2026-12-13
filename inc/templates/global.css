@@ -3494,6 +3494,31 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   outline-offset: 1px;
 }
 
+#page div.db-period {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+#page div.db-period label {
+  flex: 1;
+  text-align: center;
+}
+
+#page div.db-period span {
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+
+#page label.db-until {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+#page label.db-until input {
+  flex: 1;
+  min-width: 0;
+}
+
 #page p.db-filter-actions {
   margin: 12px 0 0;
 }
