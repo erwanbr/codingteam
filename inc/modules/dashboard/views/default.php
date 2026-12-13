@@ -366,6 +366,7 @@ class View {
                                      'type'       => $type,
                                      '_type'      => $item['type'],
                                      'text'       => $text,
+                                     'ai'         => $item['ai'] ?? '',
                                      'prj_dbname' => $item['prj_dbname'],
                                      'prj_name'   => $item['prj_name'],
                                      'prj_logo'   => $item['prj_logo'],

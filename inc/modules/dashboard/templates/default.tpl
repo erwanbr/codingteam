@@ -136,7 +136,7 @@
                     </div>
                     <span class="title"><?=i18n('%(title)s by %(nick)s in %(type)s', array('title' => '<strong>'.$item['title'].'</strong>', 'nick' => $item['nick'], 'type' => $item['type']));?></span>
                     <?php if (trim($item['text']) !== ''): ?><p class="content"><?=$item['text'];?></p><?php endif; ?>
-                    <div class="tl-foot"><?=$item['author'];?><span class="text_minus"><?=$item['idate'];?></span></div>
+                    <div class="tl-foot"><?=$item['author'];?><?=$item['ai'] ?? '';?><span class="text_minus"><?=$item['idate'];?></span></div>
                   </div>
                 </li>
               <?php endforeach; ?>

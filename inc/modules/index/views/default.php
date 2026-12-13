@@ -551,7 +551,7 @@ class View {
             {
                 $log = trim(strtok((string)$r['log'], "\n"));
                 $items[] = array('link' => 'project/'.$r['dbname'].'/timeline',
-                                 'name' => map_str($log !== '' ? $log : '…', 60),
+                                 'name' => map_str($log !== '' ? $log : '…', 60).commitAIBadge($r['log'], TRUE),
                                  'info' => $r['project'].' · '.$r['author'],
                                  'date' => $r['datetime']);
             }

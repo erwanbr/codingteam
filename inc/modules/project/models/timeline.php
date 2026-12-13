@@ -87,6 +87,7 @@ class Timeline {
                                      'author'     => $item['author'],
                                      'text'       => map_str($item['text'], 100),
                                      'type'       => $item['type'],
+                                     'ai'         => $item['ai'] ?? '',
                                      'prj_id'     => $projectid,
                                      'prj_dbname' => $dbname,
                                      'prj_name'   => $name,
@@ -302,6 +303,7 @@ class Timeline {
                                               'link'   => $link,
                                               'author' => $author,
                                               'text'   => $item['log'],
+                                              'ai'     => commitAIBadge($item['log']),
                                               'type'   => 'browse'));
                 }
                 break;

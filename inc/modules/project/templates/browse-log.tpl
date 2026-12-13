@@ -30,6 +30,7 @@
             <div class="cb-commits-meta text_minus">
               <a href="users/show/<?=$c['author'];?>"><strong><?=$c['author'];?></strong></a>
               · <span title="<?=$c['date'];?>"><?=$c['date_rel'];?></span>
+              <?=$c['ai'];?>
             </div>
           </div>
           <div class="cb-commits-actions">

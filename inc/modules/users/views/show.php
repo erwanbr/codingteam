@@ -127,7 +127,7 @@ class View {
     {
         $uid = (int)$user->getId();
         $items = array();
-        $add = function ($type, $projectid, $datetime, $title, $url) use (&$items, $projects) {
+        $add = function ($type, $projectid, $datetime, $title, $url, $ai='') use (&$items, $projects) {
             if (!isset($projects[(int)$projectid]))
                 return;
             $p = $projects[(int)$projectid];
@@ -135,6 +135,7 @@ class View {
                              'project'  => $p,
                              'datetime' => $datetime,
                              'title'    => $title,
+                             'ai'       => $ai,
                              'url'      => 'project/'.$p['dbname'].'/'.$url);
         };
 
@@ -178,7 +179,8 @@ class View {
             $log = trim(strtok((string)$r['log'], "\n"));
             $rev = (strlen($r['new_rev']) == 40) ? mb_substr($r['new_rev'], 0, 7) : 'r'.$r['new_rev'];
             $add('commit', $r['projectid'], $r['datetime'], ($log !== '') ? $log : $rev,
-                 'browse/diff/'.rawurlencode($r['prev_rev']).'/'.rawurlencode($r['new_rev']));
+                 'browse/diff/'.rawurlencode($r['prev_rev']).'/'.rawurlencode($r['new_rev']),
+                 commitAIBadge($r['log'], TRUE));
         }
 
         usort($items, function ($a, $b) {
@@ -428,6 +430,7 @@ class View {
                                            'type'  => $it['type'],
                                            'what'  => str_replace('%(project)s', '<a href="project/'.$it['project']['dbname'].'">'.$it['project']['name'].'</a>', $verbs[$it['type']]),
                                            'title' => htmlspecialchars($it['title']),
+                                           'ai'    => $it['ai'],
                                            'url'   => $it['url'],
                                            'date'  => i18nDate($it['datetime'], $this->lang, TRUE),
                                            'full'  => i18nDate($it['datetime'], $this->lang));

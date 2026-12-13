@@ -17493,3 +17493,59 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
     clip-path: none;
   }
 }
+
+
+/* AI BADGE OF A COMMIT (ai-*) */
+#page span.ai-badge {
+  --ai-c: #6b7280;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 8px 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--ai-c) 35%, transparent);
+  border-radius: var(--ct-radius-pill);
+  background-color: color-mix(in srgb, var(--ai-c) 10%, transparent);
+  color: color-mix(in srgb, var(--ai-c) 85%, #000);
+  font-size: 0.78em;
+  font-weight: bold;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: help;
+}
+
+#page span.ai-badge i {
+  font-size: 0.9em;
+}
+
+#page span.ai-badge-compact {
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+#page span.ai-badge-compact span.ai-badge-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#page span.ai-claude { --ai-c: #d97757; }
+#page span.ai-openai, #page span.ai-codex { --ai-c: #10a37f; }
+#page span.ai-deepseek { --ai-c: #4d6bfe; }
+#page span.ai-gemini { --ai-c: #4285f4; }
+#page span.ai-copilot { --ai-c: #8957e5; }
+#page span.ai-cursor { --ai-c: #374151; }
+#page span.ai-aider { --ai-c: #14b014; }
+#page span.ai-mistral { --ai-c: #fa520f; }
+#page span.ai-qwen { --ai-c: #615ced; }
+#page span.ai-llama { --ai-c: #0668e1; }
+#page span.ai-grok { --ai-c: #111827; }
+#page span.ai-windsurf { --ai-c: #0b9e8f; }
+#page span.ai-amazonq { --ai-c: #ff9900; }
+#page span.ai-many { --ai-c: #7c4ddb; }

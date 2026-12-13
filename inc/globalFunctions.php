@@ -1848,4 +1848,105 @@ function show_user_infos($user, $ct_db, $lang, $view='default')
 
     return $return;
 }
+
+
+/**
+ * AI assistants of a commit
+ *
+ * Find the AI assistants that helped to write a commit, from the marks
+ * their tools leave in its message: a trailer such as "Co-authored-by:"
+ * or "Assisted-by:" naming an assistant, or a line such as "Generated
+ * with Claude Code".
+ *
+ * @param $message
+ *   A commit message, raw or escaped.
+ * @return
+ *   An array of key => name, empty when no assistant is found.
+ */
+function commitAIAssistants($message)
+{
+    // Key, name and pattern of the known assistants
+    static $known = array(
+        array('claude',   'Claude',         '/\b(claude|anthropic)\b/i'),
+        array('codex',    'Codex',          '/\bcodex\b/i'),
+        array('openai',   'ChatGPT',        '/\b(chat\s*gpt|openai|gpt-?[0-9o]+)\b/i'),
+        array('deepseek', 'DeepSeek',       '/\bdeep\s*seek\b/i'),
+        array('gemini',   'Gemini',         '/\b(gemini|jules)\b/i'),
+        array('copilot',  'GitHub Copilot', '/\bcopilot\b/i'),
+        array('cursor',   'Cursor',         '/\bcursor(\s+agent)?\b/i'),
+        array('aider',    'Aider',          '/\baider\b/i'),
+        array('mistral',  'Mistral',        '/\b(mistral|devstral|le\s+chat)\b/i'),
+        array('qwen',     'Qwen',           '/\bqwen\b/i'),
+        array('llama',    'Llama',          '/\b(code\s*)?llama\b/i'),
+        array('grok',     'Grok',           '/\bgrok\b/i'),
+        array('windsurf', 'Windsurf',       '/\b(windsurf|codeium)\b/i'),
+        array('amazonq',  'Amazon Q',       '/\b(amazon\s+q|codewhisperer)\b/i'),
+        array('junie',    'Junie',          '/\bjunie\b/i'),
+        array('tabnine',  'Tabnine',        '/\btabnine\b/i'),
+        array('devin',    'Devin',          '/\bdevin(-ai)?\b/i'));
+
+    $text = preg_replace('#<br\s*/?>#i', "\n", (string)$message);
+    $text = html_entity_decode(strip_tags($text), ENT_QUOTES, 'UTF-8');
+    $found = array();
+
+    $name = function ($value) use ($known) {
+        foreach ($known as $assistant)
+            if (preg_match($assistant[2], $value))
+                return array($assistant[0], $assistant[1]);
+        return FALSE;
+    };
+
+    foreach (preg_split('/\R/u', $text) as $line)
+    {
+        $line = trim($line);
+
+        // A trailer: "Co-authored-by: Claude <noreply@anthropic.com>"
+        if (preg_match('/^(co-authored-by|assisted-by|generated-by|ai-assisted-by|'.
+                       'ai-agent|ai-model|ai-tool|coding-agent|made-with)\s*:\s*(.+)$/i', $line, $m))
+        {
+            $assistant = $name($m[2]);
+            if ($assistant)
+                $found[$assistant[0]] = $assistant[1];
+            // An explicit AI trailer with an unknown name
+            elseif (strtolower($m[1]) != 'co-authored-by')
+                $found['ai'] = i18n('AI assistant');
+        }
+        // A signature: "Generated with Claude Code", "aider: ..."
+        elseif (preg_match('/^(\W+\s*)?(generated|written|created|made)\s+(with|by|using)\s+(.+)$/iu', $line, $m) ||
+                preg_match('/^(aider)\s*:/i', $line, $m))
+        {
+            $assistant = $name(end($m));
+            if ($assistant)
+                $found[$assistant[0]] = $assistant[1];
+        }
+    }
+
+    return $found;
+}
+
+
+/**
+ * AI badge of a commit
+ *
+ * @param $message
+ *   A commit message, raw or escaped.
+ * @param $compact
+ *   TRUE to show the icon only, the names being in its tooltip.
+ * @return
+ *   The HTML of a badge, or an empty string.
+ */
+function commitAIBadge($message, $compact=FALSE)
+{
+    $assistants = commitAIAssistants($message);
+    if (count($assistants) == 0)
+        return '';
+
+    $names = htmlspecialchars(implode(', ', $assistants));
+    $title = i18n('Written with the help of %(ai)s', array('ai' => $names));
+    $key = (count($assistants) == 1) ? key($assistants) : 'many';
+
+    return '<span class="ai-badge ai-'.$key.(($compact) ? ' ai-badge-compact' : '').
+           '" title="'.$title.'"><i class="fas fa-robot" aria-hidden="true"></i>'.
+           '<span'.(($compact) ? ' class="ai-badge-name"' : '').'>'.(($compact) ? $title : $names).'</span></span>';
+}
 ?>

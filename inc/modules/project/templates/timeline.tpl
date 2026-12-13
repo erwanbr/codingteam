@@ -42,7 +42,7 @@
               <time class="tl-time" title="<?=$item['idate'];?>"><?=mb_substr($item['time'], 0, 5);?></time>
             </div>
             <?php if (trim($item['text']) !== ''): ?><p class="content"><?=$item['text'];?></p><?php endif; ?>
-            <div class="tl-foot"><?=$item['author'];?><span class="text_minus"><?=$item['idate'];?></span></div>
+            <div class="tl-foot"><?=$item['author'];?><?=$item['ai'] ?? '';?><span class="text_minus"><?=$item['idate'];?></span></div>
           </div>
         </li>
       <?php endforeach; ?>

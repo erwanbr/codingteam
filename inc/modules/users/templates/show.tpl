@@ -147,7 +147,7 @@ $pf_levels = array('administrator' => array(i18n('Administrator'), 'fas fa-shiel
                   <span class="pf-feed-icon"><i class="<?=$r['icon'];?>"></i></span>
                   <div>
                     <p class="pf-feed-what"><?=$r['what'];?></p>
-                    <a class="pf-feed-title" href="<?=$r['url'];?>"><?=$r['title'];?></a>
+                    <a class="pf-feed-title" href="<?=$r['url'];?>"><?=$r['title'];?></a><?=$r['ai'];?>
                     <time title="<?=$r['full'];?>"><?=$r['date'];?></time>
                   </div>
                 </li>

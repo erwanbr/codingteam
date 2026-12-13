@@ -262,6 +262,7 @@ class View {
                                      'type'   => $type,
                                      '_type'  => $item['type'],
                                      'text'   => $text,
+                                     'ai'     => $item['ai'] ?? '',
                                      'author' => show_user_infos($_usr, $this->ct_db, $this->lang, 'simple'),
                                      'idate'  => i18nDate($date[0].' '.$item['time'], $this->lang, TRUE)));
                 }

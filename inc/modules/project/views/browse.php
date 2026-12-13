@@ -554,6 +554,7 @@ class View {
                     'title'     => $title,
                     'body'      => $body,
                     'author'    => htmlspecialchars($this->authorName($item['author'])),
+                    'ai'        => commitAIBadge($item['msg']),
                     'date'      => i18nDate($item['date'], $this->lang),
                     'date_rel'  => i18nDate($item['date'], $this->lang, TRUE),
                     'diff'      => ($prev !== FALSE && $prev !== '') ?
@@ -729,6 +730,7 @@ class View {
         return array('rev'       => htmlspecialchars((string)$rev),
                      'rev_short' => self::shortRevision($rev),
                      'author'    => $author,
+                     'ai'        => commitAIBadge($infos['more']['m']),
                      'title'     => $title,
                      'body'      => $body,
                      'date'      => ($date) ? i18nDate($date, $this->lang) : '',

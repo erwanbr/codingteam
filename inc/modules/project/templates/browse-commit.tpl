@@ -21,6 +21,7 @@
         <span class="cb-rev-pill"><?=$commit['rev_short'];?></span>
       <?php endif; ?>
       <span class="text_minus" title="<?=$commit['date'];?>"><?=$commit['date_rel'];?></span>
+      <?=$commit['ai'];?>
     </div>
   </div>
 <?php endif; ?>
