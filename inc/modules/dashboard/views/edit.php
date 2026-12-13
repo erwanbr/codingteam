@@ -155,6 +155,56 @@ class View {
         $construct['features'] = $this->features;
         $construct['ui_lang'] = $this->lang;
 
+        /* The contributors: commits, share, last commit and activity of the
+         * last 12 months, the same person (with or without e-mail) under one
+         * name */
+        $months = array();
+        for ($i = 11; $i >= 0; $i--)
+            $months[] = date('Y-m', strtotime('first day of -'.$i.' month'));
+        $req = $this->ct_db->select('', '', "author, DATE_FORMAT(datetime, '%Y-%m') AS month, COUNT(*) AS nb, ".
+                                    'MAX(datetime) AS last FROM projects_commits WHERE projectid = '.(int)$this->id.
+                                    ' GROUP BY author, month');
+        $people = array();
+        $total = 0;
+        foreach ((array)$req as $row)
+        {
+            $name = trim(preg_replace('/\s*<[^>]*>\s*$/', '', (string)$row['author']));
+            if ($name === '')
+                $name = (string)$row['author'];
+            $p = $people[$name] ?? array('nb' => 0, 'last' => '', 'months' => array_fill_keys($months, 0));
+            $p['nb'] += (int)$row['nb'];
+            $p['last'] = max($p['last'], $row['last']);
+            if (isset($p['months'][$row['month']]))
+                $p['months'][$row['month']] += (int)$row['nb'];
+            $people[$name] = $p;
+            $total += (int)$row['nb'];
+        }
+        uasort($people, function ($a, $b) { return $b['nb'] <=> $a['nb']; });
+
+        $construct['contrib_total'] = i18nNumber($total, $this->lang);
+        $construct['contrib_people'] = count($people);
+        $construct['contributors'] = array();
+        $top = $people ? reset($people)['nb'] : 0;
+        $peak = 0;
+        foreach (array_slice($people, 0, 8, TRUE) as $p)
+            $peak = max($peak, max($p['months']));
+        foreach (array_slice($people, 0, 8, TRUE) as $name => $p)
+        {
+            $spark = array();
+            foreach ($p['months'] as $month => $nb)
+                $spark[] = array('h' => ($peak > 0 && $nb > 0) ? max(12, round($nb / $peak * 100)) : 0,
+                                 'title' => i18nNumber($nb, $this->lang).' · '.$month);
+            $construct['contributors'][] = array(
+                'name'    => htmlspecialchars($name),
+                'initial' => htmlspecialchars(mb_strtoupper(mb_substr($name, 0, 1))),
+                'nb'      => i18nNumber($p['nb'], $this->lang),
+                'percent' => i18nNumber(round($p['nb'] / max(1, $total) * 100, 1), $this->lang),
+                'width'   => ($top > 0) ? round($p['nb'] / $top * 100, 1) : 0,
+                'last'    => i18nDate($p['last'], $this->lang, TRUE),
+                'spark'   => $spark);
+        }
+        $construct['contrib_others'] = max(0, count($people) - 8);
+
         return $construct;
     }
 }

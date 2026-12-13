@@ -9299,3 +9299,15 @@ msgstr "Sombre"
 
 msgid "Same as the system"
 msgstr "Comme le système"
+
+msgid "%(nb)s commits in all · activity of the last 12 months"
+msgstr "%(nb)s commits au total · activité des 12 derniers mois"
+
+msgid "Last commit"
+msgstr "Dernier commit"
+
+msgid "Commits of the last 12 months"
+msgstr "Commits des 12 derniers mois"
+
+msgid "And %(nb)d other contributors."
+msgstr "Et %(nb)d autres contributeurs."

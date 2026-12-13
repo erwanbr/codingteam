@@ -17560,3 +17560,136 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 #page div.code span[style*="color:#000"] {
   color: inherit !important;
 }
+
+/* Project management: the contributors */
+#page div.pm-contrib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#page div.pm-contrib-head h2 {
+  margin-bottom: 0;
+}
+
+#page p.pm-contrib-lead {
+  margin: 4px 0 12px 0;
+  font-size: 0.85em;
+}
+
+#page p.pm-contrib-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px 0;
+}
+
+#page ol.pm-contrib {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page ol.pm-contrib li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid {color_200};
+}
+
+#page ol.pm-contrib li:first-child {
+  border-top: 0;
+}
+
+#page div.pm-contrib-main {
+  flex: 1;
+  min-width: 0;
+}
+
+#page div.pm-contrib-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+#page div.pm-contrib-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page div.pm-contrib-top span {
+  overflow: hidden;
+  font-size: 0.8em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page div.pm-contrib-bar {
+  height: 6px;
+  border-radius: 999px;
+  background-color: {color_200};
+}
+
+#page div.pm-contrib-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, {color_500} 70%, {color_50}), {color_500});
+}
+
+#page div.pm-contrib-spark {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  width: 96px;
+  height: 28px;
+}
+
+#page div.pm-contrib-spark span {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  height: 100%;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, {color_200} 60%, transparent);
+}
+
+#page div.pm-contrib-spark i {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  background-color: {color_500};
+}
+
+#page div.pm-contrib-nb {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 48px;
+  line-height: 1.2;
+}
+
+#page div.pm-contrib-nb small {
+  color: var(--ct-text-muted);
+  font-size: 0.78em;
+}
+
+@media (max-width: 800px) {
+  #page div.pm-contrib-spark {
+    display: none;
+  }
+
+  #page div.pm-contrib-top {
+    flex-direction: column;
+    gap: 0;
+  }
+}

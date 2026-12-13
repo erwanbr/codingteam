@@ -76,10 +76,36 @@
       </section>
 
       <section class="tk-card">
-        <h2><i class="fas fa-users"></i><?=i18n('Contributors');?></h2>
-        <div class="pm-chart">
-          <object data="svg/project/<?=$dbname;?>/contributors" width="450" height="270" type="image/svg+xml" class="chart"></object>
+        <div class="pm-contrib-head">
+          <h2><i class="fas fa-users"></i><?=i18n('Contributors');?><?php if ($contrib_people > 0): ?> <span class="tk-count"><?=$contrib_people;?></span><?php endif; ?></h2>
+          <a class="tk-btn" href="project/<?=$dbname;?>/statistics"><i class="fas fa-chart-bar"></i><span class="tk-hide-sm"><?=i18n('Statistics');?></span></a>
         </div>
+        <?php if (!$contributors): ?>
+          <p class="tk-muted pm-contrib-empty"><i class="fas fa-code-branch"></i><?=i18n('No commit has been recorded yet.');?></p>
+        <?php else: ?>
+          <p class="tk-muted pm-contrib-lead"><?=i18n('%(nb)s commits in all · activity of the last 12 months', array('nb' => $contrib_total));?></p>
+          <ol class="pm-contrib">
+            <?php foreach ($contributors as $c): ?>
+              <li>
+                <span class="hm-initial"><?=$c['initial'];?></span>
+                <div class="pm-contrib-main">
+                  <div class="pm-contrib-top">
+                    <strong><?=$c['name'];?></strong>
+                    <span class="tk-muted" title="<?=i18n('Last commit');?>"><i class="far fa-clock"></i> <?=$c['last'];?></span>
+                  </div>
+                  <div class="pm-contrib-bar"><span style="width: <?=$c['width'];?>%"></span></div>
+                </div>
+                <div class="pm-contrib-spark" role="img" aria-label="<?=i18n('Commits of the last 12 months');?>">
+                  <?php foreach ($c['spark'] as $m): ?><span title="<?=$m['title'];?>"><i style="height: <?=$m['h'];?>%"></i></span><?php endforeach; ?>
+                </div>
+                <div class="pm-contrib-nb"><strong><?=$c['nb'];?></strong><small><?=$c['percent'];?>%</small></div>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+          <?php if ($contrib_others > 0): ?>
+            <p class="tk-muted pm-contrib-lead"><?=i18n('And %(nb)d other contributors.', array('nb' => $contrib_others));?></p>
+          <?php endif; ?>
+        <?php endif; ?>
       </section>
     </div>
 
