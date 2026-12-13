@@ -2451,6 +2451,145 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   margin-bottom: 0;
 }
 
+/* Project timeline: the events, and the filters on the right */
+#page div.tl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+#page aside.tl-aside {
+  position: sticky;
+  top: calc(var(--ct-header-h) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#page aside.tl-aside section.tl-filter {
+  margin: 0;
+}
+
+#page aside.tl-aside div.tl-filter-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#page aside.tl-aside div.tl-period {
+  display: flex;
+}
+
+#page aside.tl-aside div.tl-period label {
+  flex: 1;
+  text-align: center;
+}
+
+#page aside.tl-aside div.tl-period span {
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+
+#page aside.tl-aside label.tl-until input {
+  flex: 1;
+  min-width: 0;
+}
+
+#page section.tl-follow div.tl-feeds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#page section.tl-summary ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page section.tl-summary li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 28px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.88em;
+}
+
+#page section.tl-summary li::before {
+  content: none;
+}
+
+#page span.tl-summary-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page span.tl-summary-name i {
+  margin-right: 6px;
+  color: var(--tl-color);
+}
+
+#page section.tl-summary li strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#page span.tl-summary-bar {
+  height: 6px;
+  border-radius: 999px;
+  background-color: {color_200};
+}
+
+#page span.tl-summary-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--tl-color);
+}
+
+#page section.tl-summary li { --tl-color: {color_600}; }
+#page section.tl-summary li.t-bugs { --tl-color: #e5484d; }
+#page section.tl-summary li.t-download { --tl-color: #30a46c; }
+#page section.tl-summary li.t-news { --tl-color: #f76b15; }
+#page section.tl-summary li.t-doc { --tl-color: #8e4ec6; }
+#page section.tl-summary li.t-browse { --tl-color: #0090ff; }
+#page section.tl-summary li.t-forum { --tl-color: #12a594; }
+#page section.tl-summary li.t-i18n { --tl-color: #d6409f; }
+
+/* Narrower: the filters above the events, the rest below */
+@media (max-width: 1100px) {
+  #page div.tl-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #page aside.tl-aside {
+    display: contents;
+  }
+
+  #page aside.tl-aside section.tl-filter {
+    order: -1;
+  }
+
+  #page aside.tl-aside div.tl-filter-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  #page div.tl-main {
+    width: 100%;
+  }
+}
+
 /* Settings of the project timeline */
 #page p.tl-lead {
   margin: 2px 0 0 0;
@@ -2567,7 +2706,11 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 /* Days */
 #page section.tl-day {
-  margin-top: 22px;
+  margin-top: 18px;
+}
+
+#page div.tl-main > section.tl-day:first-child {
+  margin-top: 4px;
 }
 
 #page section.tl-day > h2 {
@@ -2605,7 +2748,7 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page ul.timeline li {
   position: relative;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   padding: 0;
   list-style: none;
   animation: ct-rise var(--ct-slow) var(--ct-ease) both;
@@ -2617,13 +2760,13 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page ul.timeline span.tl-dot {
   position: absolute;
-  top: 10px;
-  left: -46px;
+  top: 8px;
+  left: -44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   color: #fff;
   background-color: var(--tl-color);
@@ -2633,7 +2776,7 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 }
 
 #page ul.timeline div.tl-card {
-  padding: 10px 14px;
+  padding: 8px 12px;
   border: 1px solid {color_200};
   border-left: 3px solid var(--tl-color);
   border-radius: var(--ct-radius);
@@ -2655,8 +2798,13 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page ul.timeline div.tl-head {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+#page ul.timeline div.tl-head span.title {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 #page ul.timeline div.tl-head > :first-child {
@@ -2688,10 +2836,11 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 }
 
 #page ul.timeline p.content {
-  margin: 4px 0 0 0;
+  margin: 2px 0 0 0;
   color: {color_700};
+  font-size: 0.93em;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -2702,8 +2851,8 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  margin-top: 8px;
-  font-size: 0.9em;
+  margin-top: 4px;
+  font-size: 0.82em;
 }
 
 #page ul.timeline div.tl-foot div.simple-avatar {
@@ -2715,6 +2864,8 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page ul.timeline div.tl-foot div.simple-avatar img {
   float: none;
+  width: 18px;
+  height: 18px;
   margin: 0 6px 0 0;
 }
 
@@ -2760,7 +2911,7 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page ul.timeline div.tl-head > a.tl-project {
   flex: 0 1 auto;
-  margin-right: auto;
+  max-width: 40%;
 }
 
 #page ul.timeline a.tl-project:hover {
@@ -2782,14 +2933,59 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   white-space: nowrap;
 }
 
-#page div.tl-board ul.timeline span.title {
-  margin-top: 6px;
+
+/* On wide enough screens, an event holds in two lines: what happened,
+   who and when on the first one, its text on the second */
+@media (min-width: 801px) {
+  #page ul.timeline div.tl-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  #page ul.timeline div.tl-head {
+    display: contents;
+  }
+
+  #page ul.timeline div.tl-head > a.tl-project {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 220px;
+  }
+
+  #page ul.timeline div.tl-head > span.title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #page ul.timeline div.tl-head:not(:has(> a.tl-project)) > span.title {
+    grid-column: 1 / 3;
+  }
+
+  #page ul.timeline div.tl-foot {
+    grid-column: 3;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  #page ul.timeline div.tl-head > time.tl-time {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  #page ul.timeline p.content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 @media (max-width: 800px) {
   #page ul.timeline { padding-left: 38px; }
   #page ul.timeline::before { left: 13px; }
-  #page ul.timeline span.tl-dot { left: -38px; width: 28px; height: 28px; font-size: 0.75em; }
+  #page ul.timeline span.tl-dot { left: -38px; width: 26px; height: 26px; font-size: 0.75em; }
   #page ul.timeline div.tl-card { padding: 9px 11px; }
 }
 
@@ -3131,9 +3327,52 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 #page div.dashboard-layout {
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  gap: 32px;
+  gap: 24px 32px;
   align-items: start;
   margin-top: 10px;
+}
+
+/* The filter above the timeline, or on its right on wide screens */
+@media (min-width: 1001px) {
+  #page div.dashboard-layout > aside.db-side {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  #page div.dashboard-layout > aside.db-right {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  #page div.dashboard-layout > div.dashboard-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1500px) {
+  #page div.dashboard-layout {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) 300px;
+  }
+
+  #page div.dashboard-layout > aside.db-side {
+    grid-row: 1;
+  }
+
+  #page div.dashboard-layout > div.dashboard-main {
+    grid-row: 1;
+  }
+
+  #page div.dashboard-layout > aside.db-right {
+    grid-column: 3;
+    grid-template-columns: minmax(0, 1fr);
+    position: sticky;
+    top: calc(var(--ct-header-h) + 16px);
+  }
 }
 
 #page aside.db-side {
@@ -3562,13 +3801,18 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   }
 
   /* The member first, then the timeline, then the lists */
-  #page aside.db-side {
+  #page aside.db-side, #page div.dashboard-layout > aside.db-right {
     display: contents;
+  }
+
+  #page section.tl-summary.db-card {
+    grid-column: 1 / -1;
+    order: -3;
   }
 
   #page section.db-hero {
     grid-column: 1 / -1;
-    order: -2;
+    order: -4;
   }
 
   #page section.db-hero {
@@ -3590,13 +3834,13 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
   #page div.dashboard-main {
     grid-column: 1 / -1;
-    order: -1;
+    order: -2;
   }
 
   /* The filter goes with the timeline */
   #page section.db-filter {
     grid-column: 1 / -1;
-    order: -1;
+    order: -3;
   }
 
   #page section.db-filter h2 {

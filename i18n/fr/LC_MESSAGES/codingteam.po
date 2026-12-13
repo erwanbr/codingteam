@@ -9416,3 +9416,6 @@ msgstr "Choisissez les événements de vos projets à afficher, sur %(nb)d jours
 
 
 
+
+msgid "Over this period"
+msgstr "Sur cette période"
