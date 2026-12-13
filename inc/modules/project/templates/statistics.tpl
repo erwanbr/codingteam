@@ -14,6 +14,7 @@ $st_n = function ($nb) use ($_lang) { return i18nNumber($nb, $_lang); };
     <div class="tk-head-actions">
       <a class="tk-btn" href="project/<?=$_dbname;?>/statistics#st-activity"><i class="fas fa-chart-bar"></i><span class="tk-hide-sm"><?=i18n('Activity');?></span></a>
       <a class="tk-btn" href="project/<?=$_dbname;?>/statistics#st-code"><i class="fas fa-code"></i><span class="tk-hide-sm"><?=i18n('Source code');?></span></a>
+      <a class="tk-btn" href="project/<?=$_dbname;?>/statistics#st-people"><i class="fas fa-users"></i><span class="tk-hide-sm"><?=i18n('Contributors');?></span></a>
     </div>
   </header>
 
@@ -62,20 +63,20 @@ $st_n = function ($nb) use ($_lang) { return i18nNumber($nb, $_lang); };
                   <?php foreach ($st_kinds as $k): ?><th scope="col"><span class="st-swatch st-bg<?=$k[1];?>"></span><?=$k[0];?></th><?php endforeach; ?>
                 </tr>
               </thead>
-              <?php foreach ($years as $year => $y): ?>
-                <tbody>
+              <?php $st_first_year = TRUE; foreach ($years as $year => $y): ?>
+                <tbody class="st-year-group<?=(($st_first_year) ? ' st-open' : '');?>">
                   <tr class="st-year">
-                    <th scope="row"><?=$year;?></th>
+                    <th scope="row"><button type="button" class="st-year-toggle" aria-expanded="<?=(($st_first_year) ? 'true' : 'false');?>"><i class="fas fa-chevron-right"></i><?=$year;?></button></th>
                     <?php foreach ($st_kinds as $kind => $k): ?><td><?=$st_n($y['total'][$kind]);?></td><?php endforeach; ?>
                   </tr>
                   <?php foreach ($y['months'] as $m): ?>
-                    <tr>
+                    <tr class="st-month">
                       <th scope="row"><?=$months[$m['month']];?></th>
                       <?php foreach ($st_kinds as $kind => $k): ?><td<?=(($m[$kind] == 0) ? ' class="st-zero"' : '');?>><?=$st_n($m[$kind]);?></td><?php endforeach; ?>
                     </tr>
                   <?php endforeach; ?>
                 </tbody>
-              <?php endforeach; ?>
+              <?php $st_first_year = FALSE; endforeach; ?>
             </table>
           </div>
         </details>
@@ -137,6 +138,62 @@ $st_n = function ($nb) use ($_lang) { return i18nNumber($nb, $_lang); };
           </div>
         <?php endif; ?>
       </section>
+
+      <section class="tk-card" id="st-people">
+        <div class="st-card-head">
+          <h2><i class="fas fa-users"></i><?=i18n('Contributors');?><?php if ($contrib['people'] > 0): ?> <span class="tk-count"><?=$contrib['people'];?></span><?php endif; ?></h2>
+        </div>
+        <?php if (!$contrib['list']): ?>
+          <div class="st-empty">
+            <i class="fas fa-code-branch"></i>
+            <p><?=i18n('No commit has been recorded yet.');?></p>
+          </div>
+        <?php else: ?>
+          <div class="st-code-facts st-people-facts">
+            <div><span class="tk-muted"><?=i18n('Commits');?></span><strong><?=$contrib_total;?></strong></div>
+            <div><span class="tk-muted"><?=i18n('Active in the last 90 days');?></span><strong><?=$contrib['active'];?></strong></div>
+            <div><span class="tk-muted"><?=i18n('Arrived in the last 12 months');?></span><strong><?=$contrib['newcomers'];?></strong></div>
+            <div title="<?=i18n('The fewest people who wrote half of the commits: the lower it is, the more the project depends on a few people.');?>"><span class="tk-muted"><?=i18n('Bus factor');?> <i class="far fa-question-circle"></i></span><strong><?=$contrib['busfactor'];?></strong></div>
+          </div>
+
+          <div class="st-people-head" aria-hidden="true">
+            <span><?=i18n('Contributor');?></span>
+            <span><?=i18n('Commits');?></span>
+            <span><?=i18n('Last 12 months');?></span>
+            <span><?=i18n('Last commit');?></span>
+          </div>
+          <ol class="st-people">
+            <?php foreach ($contrib['list'] as $i => $c): ?>
+              <li<?=(($i >= 10) ? ' class="st-people-more" hidden' : '');?>>
+                <div class="st-people-who">
+                  <?php if ($c['avatar']): ?><img src="<?=$c['avatar'];?>" alt="" class="st-people-avatar" /><?php else: ?><span class="hm-initial st-people-avatar"><?=$c['initial'];?></span><?php endif; ?>
+                  <div>
+                    <div class="st-people-name">
+                      <?php if ($c['nick']): ?><a href="users/show/<?=$c['nick'];?>"><strong><?=$c['name'];?></strong></a><?php else: ?><strong><?=$c['name'];?></strong><?php endif; ?>
+                      <?php if ($c['recent']): ?><span class="st-people-active"><?=i18n('Active');?></span><?php endif; ?>
+                    </div>
+                    <small class="tk-muted"><?=(($c['months'] > 1) ? i18n('Since %(date)s · active %(nb)d months', array('date' => $c['first'], 'nb' => $c['months'])) : i18n('Since %(date)s · active one month', array('date' => $c['first'])));?></small>
+                  </div>
+                </div>
+                <div class="st-people-share">
+                  <div class="st-people-nb"><strong><?=$c['nb'];?></strong><small class="tk-muted"><?=$c['percent'];?>%</small></div>
+                  <div class="pm-contrib-bar"><span style="width: <?=$c['width'];?>%"></span></div>
+                </div>
+                <div class="pm-contrib-spark st-people-spark" role="img" aria-label="<?=i18n('Commits of the last 12 months');?>">
+                  <?php foreach ($c['spark'] as $m): ?><span title="<?=$m['title'];?>"><i style="height: <?=$m['h'];?>%"></i></span><?php endforeach; ?>
+                </div>
+                <div class="st-people-last tk-muted" title="<?=$c['lastdate'];?>"><?=$c['last'];?></div>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+          <?php if (count($contrib['list']) > 10): ?>
+            <button type="button" class="tk-btn st-people-toggle" data-more="<?=i18n('Show the %(nb)d others', array('nb' => count($contrib['list']) - 10));?>" data-less="<?=i18n('Show fewer');?>"><i class="fas fa-chevron-down"></i><span><?=i18n('Show the %(nb)d others', array('nb' => count($contrib['list']) - 10));?></span></button>
+          <?php endif; ?>
+          <?php if ($contrib['others'] > 0): ?>
+            <p class="tk-muted st-side-text"><?=i18n('And %(nb)d other contributors.', array('nb' => $contrib['others']));?></p>
+          <?php endif; ?>
+        <?php endif; ?>
+      </section>
     </div>
 
     <aside class="tk-side">
@@ -157,21 +214,23 @@ $st_n = function ($nb) use ($_lang) { return i18nNumber($nb, $_lang); };
       </section>
 
       <section class="tk-card">
-        <h2><i class="fas fa-users"></i><?=i18n('Committers');?> <span class="tk-count"><?=$committers_total;?></span></h2>
-        <?php if (count($committers) == 0): ?>
-          <p class="tk-muted st-side-text"><?=i18n('No commit has been recorded yet.');?></p>
+        <h2><i class="fas fa-tasks"></i><?=i18n('Tickets');?></h2>
+        <?php if ($tickets['open'] + $tickets['closed'] == 0): ?>
+          <p class="tk-muted st-side-text"><?=i18n('No ticket has been opened yet.');?></p>
         <?php else: ?>
-          <ol class="st-people">
-            <?php foreach ($committers as $c): ?>
-              <li>
-                <div class="st-people-top"><span class="st-people-name"><?=$c['name'];?></span><span class="tk-muted"><?=$c['nb'];?> · <?=$st_n($c['percent']);?>%</span></div>
-                <div class="st-people-bar"><span style="width: <?=$c['width'];?>%"></span></div>
-              </li>
-            <?php endforeach; ?>
-          </ol>
-          <?php if ($committers_others['people'] > 0): ?>
-            <p class="tk-muted st-side-text"><?=i18n('And %(people)d others: %(nb)s commits.', array('people' => $committers_others['people'], 'nb' => $committers_others['nb']));?></p>
-          <?php endif; ?>
+          <div class="st-tickets-rate">
+            <div><strong><?=$tickets['rate'];?>%</strong><span class="tk-muted"><?=i18n('closed');?></span></div>
+            <div class="st-tickets-bar" role="img" aria-label="<?=i18n('%(closed)d closed, %(open)d open', array('closed' => $tickets['closed'], 'open' => $tickets['open']));?>"><span style="width: <?=$tickets['rate'];?>%"></span></div>
+          </div>
+          <dl class="st-facts">
+            <div><dt><a href="project/<?=$_dbname;?>/bugs"><?=i18n('Open');?></a></dt><dd><?=$st_n($tickets['open']);?></dd></div>
+            <div><dt><?=i18n('Closed');?></dt><dd><?=$st_n($tickets['closed']);?></dd></div>
+            <div><dt><?=i18n('Opened in the last 30 days');?></dt><dd><?=$st_n($tickets['opened30']);?></dd></div>
+            <div><dt><?=i18n('Closed in the last 30 days');?></dt><dd><?=$st_n($tickets['closed30']);?></dd></div>
+            <?php if ($tickets['median'] !== ''): ?>
+              <div><dt title="<?=i18n('Half of the tickets are closed faster');?>"><?=i18n('Median time to close');?></dt><dd><?=$tickets['median'];?></dd></div>
+            <?php endif; ?>
+          </dl>
         <?php endif; ?>
       </section>
     </aside>

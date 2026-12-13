@@ -1949,4 +1949,146 @@ function commitAIBadge($message, $compact=FALSE)
            '" title="'.$title.'"><i class="fas fa-robot" aria-hidden="true"></i>'.
            '<span'.(($compact) ? ' class="ai-badge-name"' : '').'>'.(($compact) ? $title : $names).'</span></span>';
 }
+
+
+/**
+ * Project contributors
+ *
+ * The committers of a project, the same person (with or without e-mail)
+ * under one name, the most active first, each with the activity of the
+ * last 12 months and, when they can be found, their account on the forge.
+ *
+ * @param $projectid
+ *   A project's unique identifier.
+ * @param $ct_db
+ *   The database.
+ * @param $lang
+ *   A language code.
+ * @param $limit
+ *   The number of contributors to describe.
+ * @return
+ *   An array: total, people (count), others, active (last 90 days),
+ *   newcomers (first commit in the last 12 months), busfactor (the fewest
+ *   people who wrote half of the commits) and list (the contributors).
+ */
+function project_contributors($projectid, $ct_db, $lang, $limit=8)
+{
+    $months = array();
+    for ($i = 11; $i >= 0; $i--)
+        $months[] = date('Y-m', strtotime('first day of -'.$i.' month'));
+
+    $people = array();
+    $total = 0;
+    foreach ((array)$ct_db->select('projects_commits', array('projectid' => $projectid), 'author, datetime') as $row)
+    {
+        $author = (string)$row['author'];
+        $name = trim(preg_replace('/\s*<[^>]*>\s*$/', '', $author));
+        if ($name === '')
+            $name = $author;
+        if (!isset($people[$name]))
+            $people[$name] = array('nb' => 0, 'first' => $row['datetime'], 'last' => $row['datetime'],
+                                   'email' => '', 'active' => array(), 'months' => array_fill_keys($months, 0));
+        $p = &$people[$name];
+        $p['nb'] ++;
+        $p['first'] = min($p['first'], $row['datetime']);
+        $p['last'] = max($p['last'], $row['datetime']);
+        $month = substr($row['datetime'], 0, 7);
+        $p['active'][$month] = TRUE;
+        if (isset($p['months'][$month]))
+            $p['months'][$month] ++;
+        if ($p['email'] === '' && preg_match('/<([^>]+@[^>]+)>\s*$/', $author, $m))
+            $p['email'] = $m[1];
+        unset($p);
+        $total ++;
+    }
+    uasort($people, function ($a, $b) { return $b['nb'] <=> $a['nb']; });
+
+    $out = array('total' => $total, 'people' => count($people), 'others' => max(0, count($people) - $limit),
+                 'active' => 0, 'newcomers' => 0, 'busfactor' => 0, 'list' => array());
+    $sum = 0;
+    foreach ($people as $p)
+    {
+        if (strtotime($p['last']) > time() - 90 * 86400)
+            $out['active'] ++;
+        if (strtotime($p['first']) > time() - 365 * 86400)
+            $out['newcomers'] ++;
+        if ($sum * 2 < $total)
+        {
+            $sum += $p['nb'];
+            $out['busfactor'] ++;
+        }
+    }
+
+    // Their accounts on the forge: same e-mail, nickname or full name
+    $shown = array_slice($people, 0, $limit, TRUE);
+    $accounts = array();
+    if ($shown)
+    {
+        $q = function ($v) use ($ct_db) { return $ct_db->dbclass->quote($v); };
+        $emails = $names = array();
+        foreach ($shown as $name => $p)
+        {
+            $names[] = $q(mb_strtolower($name));
+            if ($p['email'] !== '')
+                $emails[] = $q(mb_strtolower($p['email']));
+        }
+        $where = 'LOWER(nickname) IN ('.implode(', ', $names).') OR LOWER(CONCAT(name, \' \', surname)) IN ('.implode(', ', $names).')'.
+                 (($emails) ? ' OR LOWER(email) IN ('.implode(', ', $emails).')' : '');
+        foreach ((array)$ct_db->select('', '', 'id, nickname, name, surname, email FROM users WHERE '.$where) as $u)
+        {
+            $accounts['e:'.mb_strtolower($u['email'])] = $u;
+            $accounts['n:'.mb_strtolower($u['nickname'])] = $u;
+            $accounts['n:'.mb_strtolower($u['name'].' '.$u['surname'])] = $u;
+        }
+    }
+
+    // "12 days ago" rather than "about 12 days and 3 hours ago."
+    $ago = function ($date) use ($lang) {
+        $days = (int)floor((strtotime(date('Y-m-d')) - strtotime(substr($date, 0, 10))) / 86400);
+        if ($days <= 0)
+            return i18n('Today');
+        if ($days == 1)
+            return i18n('Yesterday');
+        if ($days < 60)
+            return i18n('%(nb)d days ago', array('nb' => $days));
+        if ($days < 730)
+            return i18n('%(nb)d months ago', array('nb' => round($days / 30.4)));
+        return i18n('%(nb)d years ago', array('nb' => floor($days / 365.25)));
+    };
+
+    $top = $people ? reset($people)['nb'] : 0;
+    $peak = 0;
+    foreach ($shown as $p)
+        $peak = max($peak, max($p['months']));
+    foreach ($shown as $name => $p)
+    {
+        $spark = array();
+        foreach ($p['months'] as $month => $nb)
+            $spark[] = array('h' => ($peak > 0 && $nb > 0) ? max(12, round($nb / $peak * 100)) : 0,
+                             'title' => i18nNumber($nb, $lang).' · '.$month);
+
+        $u = $accounts['e:'.mb_strtolower($p['email'])] ?? $accounts['n:'.mb_strtolower($name)] ?? NULL;
+        $user = ($u) ? getClass('users.user', $ct_db) : NULL;
+        if ($user && !$user->load($u['id'], 'id'))
+            $user = NULL;
+
+        $out['list'][] = array(
+            'name'     => htmlspecialchars($name),
+            'initial'  => htmlspecialchars(mb_strtoupper(mb_substr($name, 0, 1))),
+            'nick'     => ($u) ? htmlspecialchars($u['nickname']) : '',
+            'avatar'   => ($user && strpos($avatar = user_avatar_url($user, $ct_db), 'user-avatar_128.png') === FALSE) ? $avatar : '',
+            'nb'       => i18nNumber($p['nb'], $lang),
+            'percent'  => i18nNumber(round($p['nb'] / max(1, $total) * 100, 1), $lang),
+            'width'    => ($top > 0) ? round($p['nb'] / $top * 100, 1) : 0,
+            'first'    => (function ($m) use ($lang) { return (mb_substr($lang, 0, 2) == 'fr') ? mb_strtolower($m) : $m; })(i18n(date('F', strtotime($p['first'])))).
+                          ' '.date('Y', strtotime($p['first'])),
+            'last'     => $ago($p['last']),
+            'lastdate' => i18nDate($p['last'], $lang),
+            'months'   => count($p['active']),
+            'recent'   => strtotime($p['last']) > time() - 90 * 86400,
+            'spark'    => $spark);
+    }
+
+    return $out;
+}
 ?>

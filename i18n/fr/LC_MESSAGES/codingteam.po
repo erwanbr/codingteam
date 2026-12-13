@@ -9311,3 +9311,69 @@ msgstr "Commits des 12 derniers mois"
 
 msgid "And %(nb)d other contributors."
 msgstr "Et %(nb)d autres contributeurs."
+
+msgid "Active in the last 90 days"
+msgstr "Actifs ces 90 derniers jours"
+
+msgid "Arrived in the last 12 months"
+msgstr "Arrivés ces 12 derniers mois"
+
+msgid "The fewest people who wrote half of the commits: the lower it is, the more the project depends on a few people."
+msgstr "Le plus petit nombre de personnes ayant écrit la moitié des commits : plus il est bas, plus le projet dépend de quelques personnes."
+
+msgid "Bus factor"
+msgstr "Facteur d’autobus"
+
+msgid "Contributor"
+msgstr "Contributeur"
+
+msgid "Since %(date)s · active %(nb)d months"
+msgstr "Depuis %(date)s · actif %(nb)d mois"
+
+msgid "Show the %(nb)d others"
+msgstr "Afficher les %(nb)d autres"
+
+msgid "Show fewer"
+msgstr "Afficher moins"
+
+msgid "No ticket has been opened yet."
+msgstr "Aucun ticket n’a encore été ouvert."
+
+msgid "closed"
+msgstr "fermés"
+
+msgid "%(closed)d closed, %(open)d open"
+msgstr "%(closed)d fermés, %(open)d ouverts"
+
+msgid "Opened in the last 30 days"
+msgstr "Ouverts ces 30 derniers jours"
+
+msgid "Closed in the last 30 days"
+msgstr "Fermés ces 30 derniers jours"
+
+msgid "Half of the tickets are closed faster"
+msgstr "La moitié des tickets sont fermés plus vite"
+
+msgid "Median time to close"
+msgstr "Délai médian de fermeture"
+
+msgid "Less than a day"
+msgstr "Moins d’un jour"
+
+msgid "%(nb)s days"
+msgstr "%(nb)s jours"
+
+msgid "%(nb)s months"
+msgstr "%(nb)s mois"
+
+msgid "%(nb)d days ago"
+msgstr "Il y a %(nb)d jours"
+
+msgid "%(nb)d months ago"
+msgstr "Il y a %(nb)d mois"
+
+msgid "%(nb)d years ago"
+msgstr "Il y a %(nb)d ans"
+
+msgid "Since %(date)s · active one month"
+msgstr "Depuis %(date)s · actif un mois"

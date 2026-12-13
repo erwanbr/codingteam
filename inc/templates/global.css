@@ -10450,6 +10450,36 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   font-weight: bold;
 }
 
+#page tbody.st-year-group tr.st-month {
+  display: none;
+}
+
+#page tbody.st-year-group.st-open tr.st-month {
+  display: table-row;
+}
+
+#page button.st-year-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#page button.st-year-toggle i {
+  width: 10px;
+  color: {color_600};
+  font-size: 0.8em;
+  transition: transform var(--ct-fast) var(--ct-ease);
+}
+
+#page button.st-year-toggle[aria-expanded="true"] i {
+  transform: rotate(90deg);
+}
+
 #page div.st-table-scroll td.st-zero {
   color: {color_400};
 }
@@ -10551,47 +10581,6 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
 
 #page span.st-down {
   color: var(--tk-red);
-}
-
-#page ol.st-people {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-#page ol.st-people li {
-  margin: 0;
-}
-
-#page div.st-people-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-  font-size: 0.88em;
-}
-
-#page span.st-people-name {
-  overflow: hidden;
-  font-weight: bold;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-#page div.st-people-bar {
-  height: 6px;
-  border-radius: 999px;
-  background-color: {color_100};
-}
-
-#page div.st-people-bar span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background-color: #257de0;
 }
 
 #page p.st-side-text {
@@ -17691,5 +17680,183 @@ ul.iconlist li.featurerequest a:first-child::before {  content: "\f055"; }
   #page div.pm-contrib-top {
     flex-direction: column;
     gap: 0;
+  }
+}
+
+/* Statistics: the contributors */
+#page div.st-people-facts {
+  margin-bottom: 16px;
+}
+
+#page div.st-people-head, #page ol.st-people li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 200px) 132px 150px;
+  align-items: center;
+  gap: 18px;
+}
+
+#page div.st-people-head {
+  padding: 0 0 8px 0;
+  border-bottom: 1px solid {color_200};
+  color: {color_600};
+  font-size: 0.78em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#page ol.st-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page ol.st-people li {
+  margin: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid {color_200};
+}
+
+#page ol.st-people li[hidden] {
+  display: none;
+}
+
+#page div.st-people-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+#page div.st-people-who > div {
+  min-width: 0;
+}
+
+#page .st-people-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#page div.st-people-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#page div.st-people-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page div.st-people-name a {
+  min-width: 0;
+  color: {color_900};
+}
+
+#page span.st-people-active {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--tk-green, #2da44e) 14%, transparent);
+  color: color-mix(in srgb, var(--tk-green, #2da44e) 75%, {color_900});
+  font-size: 0.72em;
+  font-weight: bold;
+}
+
+#page div.st-people-who small {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page div.st-people-nb {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#page div.st-people-nb small {
+  font-size: 0.78em;
+}
+
+#page div.st-people-spark {
+  width: 132px;
+}
+
+#page div.st-people-last {
+  font-size: 0.85em;
+}
+
+#page button.st-people-toggle {
+  margin-top: 12px;
+}
+
+#page button.st-people-toggle[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+/* Statistics: the tickets */
+#page div.st-tickets-rate {
+  margin: 4px 0 12px 0;
+}
+
+#page div.st-tickets-rate > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+#page div.st-tickets-rate strong {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+#page div.st-tickets-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, #f47230 30%, {color_200});
+}
+
+#page div.st-tickets-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #00b894;
+}
+
+@media (max-width: 1100px) {
+  #page div.st-people-head, #page ol.st-people li {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 180px) 132px;
+  }
+
+  #page div.st-people-head span:last-child, #page div.st-people-last {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  #page div.st-people-head {
+    display: none;
+  }
+
+  #page ol.st-people li {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 12px;
+  }
+
+  #page div.st-people-spark {
+    display: none;
   }
 }

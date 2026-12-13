@@ -28,7 +28,7 @@
             data: serie.data.slice(start),
             backgroundColor: COLORS[i],
             hoverBackgroundColor: COLORS[i],
-            borderColor: '#ffffff',
+            borderColor: getComputedStyle(document.body).backgroundColor || '#ffffff',
             borderWidth: 1,
             barPercentage: 0.8,
             maxBarThickness: 40,
@@ -94,3 +94,26 @@
     });
   });
 })();
+
+// Statistics: the years of the table and the other contributors
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  document.querySelectorAll('#page button.st-year-toggle').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var open = button.closest('tbody').classList.toggle('st-open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  var more = document.querySelector('#page button.st-people-toggle');
+  if (more) {
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', function () {
+      var open = more.getAttribute('aria-expanded') != 'true';
+      document.querySelectorAll('#page li.st-people-more').forEach(function (li) { li.hidden = !open; });
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.querySelector('span').textContent = more.getAttribute(open ? 'data-less' : 'data-more');
+    });
+  }
+});

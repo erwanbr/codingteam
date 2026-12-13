@@ -98,16 +98,6 @@ class View {
     {
     }
 
-    /**
-     * The name of a committer, without the email address
-     */
-    private static function committer($author)
-    {
-        $name = trim(preg_replace('/\s*<[^>]*>\s*$/', '', (string)$author));
-        return ($name === '') ? (string)$author : $name;
-    }
-
-
     function constructView()
     {
         $construct = array();
@@ -224,30 +214,41 @@ class View {
         $construct['o_doc'] = i18nNumber(count(getClass('project.doc', $this->ct_db)->getPages($this->id)), $this->lang);
         $construct['o_commits'] = i18nNumber($construct['totals']['commits'], $this->lang);
 
-        // Committers, the same person under one name
-        $committers = array();
-        foreach ($commits->getProjectContributors($this->id) as $author => $nb)
-        {
-            $name = self::committer($author);
-            $committers[$name] = ($committers[$name] ?? 0) + $nb;
-        }
-        arsort($committers);
+        // The contributors
+        $construct['contrib'] = project_contributors($this->id, $this->ct_db, $this->lang, 50);
+        $construct['contrib_total'] = i18nNumber($construct['contrib']['total'], $this->lang);
 
-        $construct['committers'] = array();
-        $construct['committers_total'] = count($committers);
-        $others = 0;
-        $i = 0;
-        foreach ($committers as $name => $nb)
+        // The tickets: how many are open, how fast they are closed
+        $tickets = array('open' => 0, 'closed' => 0, 'opened30' => 0, 'closed30' => 0, 'delays' => array());
+        $req = $this->ct_db->select('', '', 'b.datetime AS opened, b.status, MIN(l.datetime) AS closed '.
+                                    'FROM projects_bugs b LEFT JOIN projects_bugs_log l ON l.bugid = b.id '.
+                                    "AND l.status IN ('resolved', 'rejected') WHERE b.projectid = ".(int)$this->id.
+                                    ' GROUP BY b.id, b.datetime, b.status');
+        foreach ((array)$req as $row)
         {
-            if ($i++ < 8)
-                $construct['committers'][] = array('name'    => htmlspecialchars($name),
-                                                   'nb'      => i18nNumber($nb, $this->lang),
-                                                   'percent' => ($construct['totals']['commits'] > 0) ? round($nb / $construct['totals']['commits'] * 100, 1) : 0,
-                                                   'width'   => ($i == 1 || reset($committers) == 0) ? 100 : round($nb / reset($committers) * 100, 1));
-            else
-                $others += $nb;
+            $done = in_array($row['status'], array('resolved', 'rejected'));
+            $tickets[($done) ? 'closed' : 'open'] ++;
+            if (strtotime($row['opened']) > time() - 30 * 86400)
+                $tickets['opened30'] ++;
+            if ($done && $row['closed'])
+            {
+                if (strtotime($row['closed']) > time() - 30 * 86400)
+                    $tickets['closed30'] ++;
+                $tickets['delays'][] = max(0, strtotime($row['closed']) - strtotime($row['opened']));
+            }
         }
-        $construct['committers_others'] = array('nb' => i18nNumber($others, $this->lang), 'people' => count($committers) - 8);
+        $tickets['rate'] = ($tickets['open'] + $tickets['closed'] > 0) ? round($tickets['closed'] / ($tickets['open'] + $tickets['closed']) * 100) : 0;
+        $tickets['median'] = '';
+        if ($tickets['delays'])
+        {
+            sort($tickets['delays']);
+            $days = $tickets['delays'][intdiv(count($tickets['delays']), 2)] / 86400;
+            $tickets['median'] = ($days < 1) ? i18n('Less than a day')
+                               : (($days < 60) ? i18n('%(nb)s days', array('nb' => i18nNumber(round($days), $this->lang)))
+                                               : i18n('%(nb)s months', array('nb' => i18nNumber(round($days / 30), $this->lang))));
+        }
+        unset($tickets['delays']);
+        $construct['tickets'] = $tickets;
 
         // The analysis of the source code
         require_once(CT_BASEDIR.'/inc/data/language.php');

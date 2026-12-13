@@ -87,11 +87,11 @@
           <ol class="pm-contrib">
             <?php foreach ($contributors as $c): ?>
               <li>
-                <span class="hm-initial"><?=$c['initial'];?></span>
+                <?php if ($c['avatar']): ?><img src="<?=$c['avatar'];?>" alt="" class="st-people-avatar" /><?php else: ?><span class="hm-initial st-people-avatar"><?=$c['initial'];?></span><?php endif; ?>
                 <div class="pm-contrib-main">
                   <div class="pm-contrib-top">
-                    <strong><?=$c['name'];?></strong>
-                    <span class="tk-muted" title="<?=i18n('Last commit');?>"><i class="far fa-clock"></i> <?=$c['last'];?></span>
+                    <?php if ($c['nick']): ?><a href="users/show/<?=$c['nick'];?>"><strong><?=$c['name'];?></strong></a><?php else: ?><strong><?=$c['name'];?></strong><?php endif; ?>
+                    <span class="tk-muted" title="<?=i18n('Last commit');?> · <?=$c['lastdate'];?>"><i class="far fa-clock"></i> <?=$c['last'];?></span>
                   </div>
                   <div class="pm-contrib-bar"><span style="width: <?=$c['width'];?>%"></span></div>
                 </div>
