@@ -292,7 +292,12 @@ html.ct-menu-collapsed div#globalmenu #entries li a {
   -webkit-backdrop-filter: saturate(1.6) blur(12px);
   backdrop-filter: saturate(1.6) blur(12px);
   border-bottom: 1px solid {color_200};
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 20px -12px rgba(16, 24, 40, 0.18);
+  box-shadow: 0 1px 0 {color_highlight};
+  transition: box-shadow var(--ct-fast, 0.15s) ease;
+}
+
+html.ct-scrolled #header {
+  box-shadow: 0 1px 0 {color_highlight}, 0 8px 24px -6px {color_shadow};
 }
 
 /* GLOBAL MENU AND HEADER BAR */

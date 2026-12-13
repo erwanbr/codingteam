@@ -9,6 +9,8 @@
 //   color_menu, color_menu_end          the side menu, top to bottom
 //   color_scheme                        light or dark, for the browser's
 //                                       own controls and scrollbars
+//   color_shadow, color_highlight       the shadow under the header, and
+//                                       the light line along its edge
 $color_palette = array('light' => array('color_50'  => '#fff',
                                         'color_100' => '#f8f9fb',
                                         'color_200' => '#eceef2',
@@ -21,7 +23,9 @@ $color_palette = array('light' => array('color_50'  => '#fff',
                                         'color_900' => '#1d2129',
                                         'color_menu'     => '#5A5E6B',
                                         'color_menu_end' => '#4D515C',
-                                        'color_scheme'   => 'light'),
+                                        'color_scheme'   => 'light',
+                                        'color_shadow'    => 'rgba(16, 24, 40, 0.18)',
+                                        'color_highlight' => 'rgba(255, 255, 255, 0.4)'),
                        'dark'  => array('color_50'  => '#14191f',
                                         'color_100' => '#1b2129',
                                         'color_200' => '#2a323d',
@@ -34,5 +38,7 @@ $color_palette = array('light' => array('color_50'  => '#fff',
                                         'color_900' => '#eef1f5',
                                         'color_menu'     => '#1c232c',
                                         'color_menu_end' => '#10151a',
-                                        'color_scheme'   => 'dark'));
+                                        'color_scheme'   => 'dark',
+                                        'color_shadow'    => 'rgba(0, 0, 0, 0.7)',
+                                        'color_highlight' => 'rgba(0, 0, 0, 0.35)'));
 ?>

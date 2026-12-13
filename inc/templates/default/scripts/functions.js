@@ -366,3 +366,12 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   show();
 });
+
+// The header casts its shadow only once the page has scrolled under it
+(function () {
+  var update = function () {
+    document.documentElement.classList.toggle('ct-scrolled', window.scrollY > 4);
+  };
+  window.addEventListener('scroll', update, {passive: true});
+  document.addEventListener('DOMContentLoaded', update);
+})();
